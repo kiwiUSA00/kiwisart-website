@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T23:44:04.059Z",
+ "updated": "2026-11-29T07:36:49.963Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,59 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10001090-1795852800-1795881600@www.prospectpark.org",
-   "title": "Greenmarket at Grand Army Plaza",
-   "start": "2026-11-28T08:00:00",
-   "end": "2026-11-28T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
-   "tags": [
-    "Food",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2026-11-28/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10021112-1795860000-1795867200@www.prospectpark.org",
-   "title": "Introduction to Birdwatching Outings",
-   "start": "2026-11-28T10:00:00",
-   "end": "2026-11-28T12:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Whether you’re new to birding or looking to build your skills, this introductory outing is a great way to explore Prospect Park and learn about the birds that visit throughout the year. Join a member of the Brooklyn Bird…",
-   "tags": [
-    "Audubon Center",
-    "Birdwatching",
-    "Free",
-    "Nature Programs"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2026-11-28/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:983580",
-   "title": "Holiday Crafts - Music in the Plaza",
-   "start": "2026-11-28T11:30:00",
-   "end": "2026-11-28T17:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
   {
    "id": "permits:898942",
    "title": "Carroll Gardens Greenmarket Sunday",
