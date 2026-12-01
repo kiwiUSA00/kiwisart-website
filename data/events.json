@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T13:53:01.412Z",
+ "updated": "2026-12-01T05:51:22.179Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -14,59 +14,10 @@
    "home": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx"
   }
  },
- "errors": [],
+ "errors": [
+  "permits: 500 https://data.cityofnewyork.us/resource/tvpp-9vvx.json?%24where=event_borough%3D%27Brooklyn%27+AND+event_type+in%28%27Street+Festival%27%2C%27Single+Block+Festival%27%2C%27Block+Party%27%2C%27Parade%27%2C%27Farmers+Market%27%2C%27Plaza+Event%27%2C%27Plaza+Partner+Event%27%2C%27Open+Street+Partner+Event%27%29+AND+end_date_time+%3E%3D+%272026-12-01T00%3A00%3A00%27+AND+start_date_time+%3C+%272027-03-01T00%3A00%3A00%27&%24order=start_date_time&%24limit=2000"
+ ],
  "events": [
-  {
-   "id": "ppa:10020057-1796032800-1796050800@www.prospectpark.org",
-   "title": "Sexual Health Mobile Medical Unit",
-   "start": "2026-11-30T10:00:00",
-   "end": "2026-11-30T15:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
-   "tags": [
-    "Free",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
-   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit-2/2026-11-30/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:980218",
-   "title": "Holiday Tree Lighting",
-   "start": "2026-11-30T17:00:00",
-   "end": "2026-11-30T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Knickerbocker Plaza: Knickerbocker Plaza Myrtle Avenue between Knickerbocker Avenue and Greene Avenue",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:990106",
-   "title": "Giving Tuesday Nonprofit Awareness Event",
-   "start": "2026-12-01T10:00:00",
-   "end": "2026-12-01T15:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Albee Square Plaza: Albee Square Plaza Albee Square between Fulton Street and Bond Street",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
   {
    "id": "ppa:10000767-1796198400-1796220000@www.prospectpark.org",
    "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
@@ -135,40 +86,6 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
    "url": "https://www.prospectpark.org/event/winter-corps-5/2026-12-03/",
    "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:915900",
-   "title": "Dumbo Holiday Tree Lighting",
-   "start": "2026-12-03T16:00:00",
-   "end": "2026-12-03T19:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Pearl Street Plaza: Pearl Triangle (Pearl Street Plaza) Pearl Street between Water Street and Anchorage Place",
-   "summary": "",
-   "tags": [
-    "Plaza Partner Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:936854",
-   "title": "CHIPS Distribution",
-   "start": "2026-12-04T11:30:00",
-   "end": "2026-12-04T12:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
    "canceled": false
   },
   {
@@ -258,23 +175,6 @@
    "canceled": false
   },
   {
-   "id": "permits:967826",
-   "title": "Santa Land 7th Annual Community Parade",
-   "start": "2026-12-05T12:00:00",
-   "end": "2026-12-05T16:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Washington Avenue between Atlantic Avenue and Dean Street",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
    "id": "ppa:10025449-1796473800-1796474700@www.prospectpark.org",
    "title": "Skate with Santa at Lakeside",
    "start": "2026-12-05T12:30:00",
@@ -330,23 +230,6 @@
    "canceled": false
   },
   {
-   "id": "permits:968140",
-   "title": "Tree Lighting Ceremony",
-   "start": "2026-12-05T17:30:00",
-   "end": "2026-12-05T20:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "82 Street between Colonial Road and Narrows Avenue",
-   "summary": "",
-   "tags": [
-    "Block Party"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
    "id": "ppa:10025488-1796498100-1796502600@www.prospectpark.org",
    "title": "Grand Army Plaza Menorah Lighting",
    "start": "2026-12-05T19:15:00",
@@ -375,57 +258,6 @@
    "image": null,
    "url": "https://www.brooklynbp.nyc.gov/event/2027-brooklyn-pin-competition-apply-by-december-6-2026-at-1159-pm/",
    "source": "bp",
-   "canceled": false
-  },
-  {
-   "id": "permits:898942",
-   "title": "Carroll Gardens Greenmarket Sunday",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Carroll Street between Smith Street and Court Street",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:898937",
-   "title": "Cortelyou Greenmarket Sunday",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Cortelyou Road between Rugby Road and Argyle Road",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:893705",
-   "title": "Down to Earth Park Slope Farmers Market",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "4th Street between Fifth Avenue and Dead End",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
    "canceled": false
   },
   {
@@ -480,23 +312,6 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2026/10/DSC-0202-Nature-Exploration-Kids-Week-Bx-2-21-17-mp-cropped__66904b89bf04a.jpg",
    "url": "https://www.prospectpark.org/event/urban-park-rangers-doggie-day-hike/",
    "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:976868",
-   "title": "Winter Wonderland Holiday Block Party",
-   "start": "2026-12-06T12:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Tompkins Avenue between Putnam Avenue and Jefferson Avenue",
-   "summary": "",
-   "tags": [
-    "Block Party"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
    "canceled": false
   },
   {
@@ -2231,6 +2046,566 @@
    ],
    "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
    "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2027-01-30/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10020066-1801476000-1801494000@www.prospectpark.org",
+   "title": "Sexual Health Mobile Medical Unit",
+   "start": "2027-02-01T10:00:00",
+   "end": "2027-02-01T15:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
+   "tags": [
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
+   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit-2/2027-02-01/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10000776-1801641600-1801663200@www.prospectpark.org",
+   "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
+   "start": "2027-02-03T08:00:00",
+   "end": "2027-02-03T14:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
+   "tags": [
+    "Food",
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2027-02-03/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10019498-1801735200-1801753200@www.prospectpark.org",
+   "title": "Sexual Health Mobile Medical Unit",
+   "start": "2027-02-04T10:00:00",
+   "end": "2027-02-04T15:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
+   "tags": [
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
+   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit/2027-02-04/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025544-1801735200-1801746000@www.prospectpark.org",
+   "title": "Winter Corps",
+   "start": "2027-02-04T10:00:00",
+   "end": "2027-02-04T13:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Prospect Park Alliance every Thursday from early December through the end of March for Winter Corps, a special seasonal volunteer program! Volunteers will assist with raking, light shoveling, litter pickup and other…",
+   "tags": [
+    "Environment",
+    "Volunteer"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
+   "url": "https://www.prospectpark.org/event/winter-corps-5/2027-02-04/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10001100-1801900800-1801929600@www.prospectpark.org",
+   "title": "Greenmarket at Grand Army Plaza",
+   "start": "2027-02-06T08:00:00",
+   "end": "2027-02-06T16:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
+   "tags": [
+    "Food",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2027-02-06/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10024623-1801908000-1801915200@www.prospectpark.org",
+   "title": "Introduction to Birdwatching Outings",
+   "start": "2027-02-06T10:00:00",
+   "end": "2027-02-06T12:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Whether you’re new to birding or looking to build your skills, this introductory outing is a great way to explore Prospect Park and learn about the birds that visit throughout the year. Join a member of the Brooklyn Bird…",
+   "tags": [
+    "Audubon Center",
+    "Birdwatching",
+    "Free",
+    "Nature Programs"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2027-02-06/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10024665-1801994400-1802007000@www.prospectpark.org",
+   "title": "Birdwatching: First Sunday Outings",
+   "start": "2027-02-07T10:00:00",
+   "end": "2027-02-07T13:30:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join a member of the Brooklyn Bird Club to explore Prospect Park in search of the many bird species found throughout the year. Along the way, you’ll learn about the park’s diverse habitats, the birds that depend on them…",
+   "tags": [
+    "Audubon Center",
+    "Birdwatching",
+    "Free",
+    "Nature Programs"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/87/33/8733fc50-b84f-43b9-9aa2-587be973a6d8/bird_watching_elizabeth_keegin_colley_dsc_4889-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/birdwatching-first-sunday-outings-6/2027-02-07/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10020067-1802080800-1802098800@www.prospectpark.org",
+   "title": "Sexual Health Mobile Medical Unit",
+   "start": "2027-02-08T10:00:00",
+   "end": "2027-02-08T15:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
+   "tags": [
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
+   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit-2/2027-02-08/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10000777-1802246400-1802268000@www.prospectpark.org",
+   "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
+   "start": "2027-02-10T08:00:00",
+   "end": "2027-02-10T14:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
+   "tags": [
+    "Food",
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2027-02-10/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10019499-1802340000-1802358000@www.prospectpark.org",
+   "title": "Sexual Health Mobile Medical Unit",
+   "start": "2027-02-11T10:00:00",
+   "end": "2027-02-11T15:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
+   "tags": [
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
+   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit/2027-02-11/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025545-1802340000-1802350800@www.prospectpark.org",
+   "title": "Winter Corps",
+   "start": "2027-02-11T10:00:00",
+   "end": "2027-02-11T13:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Prospect Park Alliance every Thursday from early December through the end of March for Winter Corps, a special seasonal volunteer program! Volunteers will assist with raking, light shoveling, litter pickup and other…",
+   "tags": [
+    "Environment",
+    "Volunteer"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
+   "url": "https://www.prospectpark.org/event/winter-corps-5/2027-02-11/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10001101-1802505600-1802534400@www.prospectpark.org",
+   "title": "Greenmarket at Grand Army Plaza",
+   "start": "2027-02-13T08:00:00",
+   "end": "2027-02-13T16:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
+   "tags": [
+    "Food",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2027-02-13/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10024624-1802512800-1802520000@www.prospectpark.org",
+   "title": "Introduction to Birdwatching Outings",
+   "start": "2027-02-13T10:00:00",
+   "end": "2027-02-13T12:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Whether you’re new to birding or looking to build your skills, this introductory outing is a great way to explore Prospect Park and learn about the birds that visit throughout the year. Join a member of the Brooklyn Bird…",
+   "tags": [
+    "Audubon Center",
+    "Birdwatching",
+    "Free",
+    "Nature Programs"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2027-02-13/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10020068-1802685600-1802703600@www.prospectpark.org",
+   "title": "Sexual Health Mobile Medical Unit",
+   "start": "2027-02-15T10:00:00",
+   "end": "2027-02-15T15:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
+   "tags": [
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
+   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit-2/2027-02-15/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025520-1802692800-1802707200@www.prospectpark.org",
+   "title": "Birds, Binoculars & Brooklyn! The Great Backyard Bird Count at Prospect Park",
+   "start": "2027-02-15T12:00:00",
+   "end": "2027-02-15T16:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Calling all curious kids, bird lovers, and backyard explorers! Did you know that Prospect Park is home to an incredible variety of birds, even in the middle of winter? Join Prospect Park Alliance at the Boathouse for a…",
+   "tags": [
+    "Audubon Center",
+    "Birdwatching",
+    "Free",
+    "Kids",
+    "Nature Programs"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/RS13_01-26-14_Winter-Beauty_c.-Paul-Martinka_Select_011.jpg",
+   "url": "https://www.prospectpark.org/event/birds-binoculars-brooklyn-the-great-backyard-bird-count/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025552-1802768400-1802815200@www.prospectpark.org",
+   "title": "Mid-Winter Recess",
+   "start": "2027-02-16T09:00:00",
+   "end": "2027-02-16T22:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Prospect Park Alliance at the Prospect Park Audubon Center, LeFrak Center at Lakeside and the Tennis Center for the Mid-Winter Recess School Holiday in Prospect Park! Nature Exploration, 12–4 PM Prospect Park…",
+   "tags": [
+    "Audubon Center",
+    "Free",
+    "Kids",
+    "Lakeside",
+    "Nature Programs",
+    "Tennis"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS6481_Pop-Up-Audubon_2016_Seck11.jpg",
+   "url": "https://www.prospectpark.org/event/mid-winter-recess-4/2027-02-16/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10000778-1802851200-1802872800@www.prospectpark.org",
+   "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
+   "start": "2027-02-17T08:00:00",
+   "end": "2027-02-17T14:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
+   "tags": [
+    "Food",
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2027-02-17/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025553-1802854800-1802901600@www.prospectpark.org",
+   "title": "Mid-Winter Recess",
+   "start": "2027-02-17T09:00:00",
+   "end": "2027-02-17T22:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Prospect Park Alliance at the Prospect Park Audubon Center, LeFrak Center at Lakeside and the Tennis Center for the Mid-Winter Recess School Holiday in Prospect Park! Nature Exploration, 12–4 PM Prospect Park…",
+   "tags": [
+    "Audubon Center",
+    "Free",
+    "Kids",
+    "Lakeside",
+    "Nature Programs",
+    "Tennis"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS6481_Pop-Up-Audubon_2016_Seck11.jpg",
+   "url": "https://www.prospectpark.org/event/mid-winter-recess-4/2027-02-17/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10019500-1802944800-1802962800@www.prospectpark.org",
+   "title": "Sexual Health Mobile Medical Unit",
+   "start": "2027-02-18T10:00:00",
+   "end": "2027-02-18T15:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
+   "tags": [
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
+   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit/2027-02-18/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025546-1802944800-1802955600@www.prospectpark.org",
+   "title": "Winter Corps",
+   "start": "2027-02-18T10:00:00",
+   "end": "2027-02-18T13:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Prospect Park Alliance every Thursday from early December through the end of March for Winter Corps, a special seasonal volunteer program! Volunteers will assist with raking, light shoveling, litter pickup and other…",
+   "tags": [
+    "Environment",
+    "Volunteer"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
+   "url": "https://www.prospectpark.org/event/winter-corps-5/2027-02-18/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025528-1802952000-1802966400@www.prospectpark.org",
+   "title": "Mid-Winter Recess",
+   "start": "2027-02-18T12:00:00",
+   "end": "2027-02-18T16:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Prospect Park Alliance at the Prospect Park Audubon Center, LeFrak Center at Lakeside and the Tennis Center for the Mid-Winter Recess School Holiday in Prospect Park! Nature Exploration, 12–4 PM Prospect Park…",
+   "tags": [
+    "Audubon Center",
+    "Free",
+    "Kids",
+    "Lakeside",
+    "Nature Programs",
+    "Tennis"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS6481_Pop-Up-Audubon_2016_Seck11.jpg",
+   "url": "https://www.prospectpark.org/event/mid-winter-recess-4/2027-02-18/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025529-1803038400-1803052800@www.prospectpark.org",
+   "title": "Mid-Winter Recess",
+   "start": "2027-02-19T12:00:00",
+   "end": "2027-02-19T16:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Prospect Park Alliance at the Prospect Park Audubon Center, LeFrak Center at Lakeside and the Tennis Center for the Mid-Winter Recess School Holiday in Prospect Park! Nature Exploration, 12–4 PM Prospect Park…",
+   "tags": [
+    "Audubon Center",
+    "Free",
+    "Kids",
+    "Lakeside",
+    "Nature Programs",
+    "Tennis"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS6481_Pop-Up-Audubon_2016_Seck11.jpg",
+   "url": "https://www.prospectpark.org/event/mid-winter-recess-4/2027-02-19/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10001102-1803110400-1803139200@www.prospectpark.org",
+   "title": "Greenmarket at Grand Army Plaza",
+   "start": "2027-02-20T08:00:00",
+   "end": "2027-02-20T16:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
+   "tags": [
+    "Food",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2027-02-20/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10024625-1803117600-1803124800@www.prospectpark.org",
+   "title": "Introduction to Birdwatching Outings",
+   "start": "2027-02-20T10:00:00",
+   "end": "2027-02-20T12:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Whether you’re new to birding or looking to build your skills, this introductory outing is a great way to explore Prospect Park and learn about the birds that visit throughout the year. Join a member of the Brooklyn Bird…",
+   "tags": [
+    "Audubon Center",
+    "Birdwatching",
+    "Free",
+    "Nature Programs"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2027-02-20/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025530-1803200400-1803211200@www.prospectpark.org",
+   "title": "Cherry Tree 10-Miler + Relay",
+   "start": "2027-02-21T09:00:00",
+   "end": "2027-02-21T12:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Do you think you have what it takes to run three loops of Prospect Park in the middle of February? Join Prospect Park Track Club for the Cherry Tree 10 Miler + Relay! Run the entire course or split it with two other…",
+   "tags": [
+    "Fitness",
+    "Running + Walking"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2023/01/220220_PPTC_CC10_KH_002.jpg",
+   "url": "https://www.prospectpark.org/event/cherry-tree-10-miler-relay-2/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10020069-1803290400-1803308400@www.prospectpark.org",
+   "title": "Sexual Health Mobile Medical Unit",
+   "start": "2027-02-22T10:00:00",
+   "end": "2027-02-22T15:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
+   "tags": [
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
+   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit-2/2027-02-22/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10000779-1803456000-1803477600@www.prospectpark.org",
+   "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
+   "start": "2027-02-24T08:00:00",
+   "end": "2027-02-24T14:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
+   "tags": [
+    "Food",
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2027-02-24/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10019501-1803549600-1803567600@www.prospectpark.org",
+   "title": "Sexual Health Mobile Medical Unit",
+   "start": "2027-02-25T10:00:00",
+   "end": "2027-02-25T15:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
+   "tags": [
+    "Free",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
+   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit/2027-02-25/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025547-1803549600-1803560400@www.prospectpark.org",
+   "title": "Winter Corps",
+   "start": "2027-02-25T10:00:00",
+   "end": "2027-02-25T13:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Prospect Park Alliance every Thursday from early December through the end of March for Winter Corps, a special seasonal volunteer program! Volunteers will assist with raking, light shoveling, litter pickup and other…",
+   "tags": [
+    "Environment",
+    "Volunteer"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
+   "url": "https://www.prospectpark.org/event/winter-corps-5/2027-02-25/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10001103-1803715200-1803744000@www.prospectpark.org",
+   "title": "Greenmarket at Grand Army Plaza",
+   "start": "2027-02-27T08:00:00",
+   "end": "2027-02-27T16:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
+   "tags": [
+    "Food",
+    "Wellness"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2027-02-27/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10024626-1803722400-1803729600@www.prospectpark.org",
+   "title": "Introduction to Birdwatching Outings",
+   "start": "2027-02-27T10:00:00",
+   "end": "2027-02-27T12:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Whether you’re new to birding or looking to build your skills, this introductory outing is a great way to explore Prospect Park and learn about the birds that visit throughout the year. Join a member of the Brooklyn Bird…",
+   "tags": [
+    "Audubon Center",
+    "Birdwatching",
+    "Free",
+    "Nature Programs"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2027-02-27/",
    "source": "ppa",
    "canceled": false
   }
