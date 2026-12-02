@@ -12,14 +12,16 @@
   --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
   --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
   --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --lbbg:#fff3c4;
   --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
-  --ok:#4fc386; --bad:#ff7b6e; --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+  --lbbg:#3b3212; --ok:#4fc386; --bad:#ff7b6e; --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
-  --ok:#4fc386; --bad:#ff7b6e; --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}
+  --lbbg:#3b3212; --ok:#4fc386; --bad:#ff7b6e; --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}
+html{touch-action:manipulation}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums}
@@ -311,7 +313,6 @@ h1{font-size:clamp(1.05rem,4.2vw,1.6rem);white-space:nowrap}
 .playing .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 2px 14px}
 .playing .bar .btn{min-height:32px;padding:3px 18px;font-size:.78rem;flex:0 0 auto;min-width:82px}
 .playing .bar .meter{margin-right:auto}
-.boardGrid,.trayBox{will-change:transform}
 #timer{font-variant-numeric:tabular-nums}
 #clear.confirm{background:#ffd9d9;color:#8a1c1c}
 .help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none}
@@ -357,6 +358,15 @@ body.howonly .wrap>:not(.rules){display:none!important}
 .lbfoot{font-size:.78rem;margin:6px 0 0}
 .lbf{display:flex;gap:8px;margin:6px 0;min-width:0}.lbf .btn{width:auto;flex:0 0 auto;white-space:nowrap}.lbf input{flex:1 1 0;width:0;min-width:0;font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--line,#2b3d5c);background:transparent;color:inherit}
 .lbn.warn{color:#e66}
+.lbask{background:var(--lbbg);border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.lbask .lbn{margin:0;font-size:.86rem;color:var(--mute)}
+.lbask .lbf{margin:2px 0 0}
+.lbask .lbf input{border-color:var(--gold);background:var(--card);font-weight:600}
+.lbask .lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.lbask .lbf .btn.primary{background:var(--gold);color:#141414;border-color:#141414}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+@media (prefers-reduced-motion: reduce){.lbask{animation:none}}
 
 .wl:active{transform:translateY(2px);box-shadow:none}
 @media (min-width:881px){ .layout{grid-template-columns:auto minmax(0,380px);justify-content:center} }
@@ -787,12 +797,12 @@ function load(level, idx){
       S.locked = true; S.solved = true; S.started = true;
       S.placed = puz.sol.map(q => ({id:q[0], a:q[1], b:q[2], va:q[3], vb:q[4], given: puz.givens.some(g => g.id === q[0])}));
       S.revealed = !!(run && run.peeked);
-      S.hints = Math.min(+(run && run.hints) || 0, MAX_HINTS);
+      S.hints = Math.min(+(run && run.hints) || 0, HINT_CAP);
       S.elapsed = (R[key] && R[key].best) || (+(run && run.el) || 0);
       S.rating = S.revealed ? 'Revealed' : S.hints === 0 ? 'Clean solve' : 'Solved';
     }
     else if (run){
-      S.t0 = Date.now() - (+run.el || 0); S.started = (+run.el || 0) > 0; S.hints = Math.min(+run.hints || 0, MAX_HINTS); S.hintSeen = Array.isArray(run.seen) ? run.seen.filter(n => Number.isInteger(n)) : []; S.peeked = !!run.peeked;
+      S.t0 = Date.now() - (+run.el || 0); S.started = (+run.el || 0) > 0; S.hints = Math.min(+run.hints || 0, HINT_CAP); S.hintSeen = Array.isArray(run.seen) ? run.seen.filter(n => Number.isInteger(n)) : []; S.peeked = !!run.peeked;
       const used = new Set(S.placed.map(p => p.id)), occ = new Set(); S.placed.forEach(p => { occ.add(p.a); occ.add(p.b); });
       (run.placed || []).forEach(q => {
         const [id, a, b, va, vb] = q;
@@ -963,7 +973,7 @@ function renderRecords(){
 function renderNotes(){
   let h = '<div><h2>How it works</h2><p class="lede">Each number outside the board is the total its row or column must reach. Every puzzle has exactly one solution.</p></div>';
   h += renderRecords();
-  h += '<ul class="legend"><li><b>Clean solve</b> means you finished without a hint.</li><li><b>Hint</b> (3 per puzzle) lights a correct domino or fixes a wrong one.</li><li><b>Reveal</b> fills in the solution and ends the puzzle for the day. A revealed puzzle isn\u2019t timed and doesn\u2019t count on the leaderboard.</li></ul>';
+  h += '<ul class="legend"><li><b>Clean solve</b> means you finished without a hint.</li><li><b>Hint</b> (Easy 2, Medium 3, Hard 5, Insane 7 per puzzle) lights a correct domino or fixes a wrong one.</li><li><b>Reveal</b> fills in the solution and ends the puzzle for the day. A revealed puzzle isn\u2019t timed and doesn\u2019t count on the leaderboard.</li></ul>';
   $('notes').innerHTML = h;
 }
 
@@ -1030,8 +1040,8 @@ function renderAll(){
   $('flipb').disabled = !act; $('retb').disabled = !act;
   $('undo').disabled = (!S.history.length && !S.draft) || S.solved || !!S.viewSol;
   $('clear').disabled = S.solved || !!S.viewSol || S.placed.every(p => p.given);
-  $('hint').disabled = S.solved || !!S.viewSol || !!S.hintId || !hintCands().length || S.hints >= MAX_HINTS;
-  $('hint').textContent = S.hints >= MAX_HINTS ? 'No hints' : 'Hint \u00b7 ' + (MAX_HINTS - S.hints);
+  $('hint').disabled = S.solved || !!S.viewSol || !!S.hintId || !hintCands().length || S.hints >= maxHints();
+  $('hint').textContent = S.hints >= maxHints() ? 'No hints' : 'Hint \u00b7 ' + Math.max(0, maxHints() - S.hints);
   $('reveal').disabled = S.solved;
   $('reveal').textContent = S.viewSol ? 'My board' : S.confirmReveal ? 'Confirm' : S.peeked ? 'Solution' : 'Reveal';
   $('reveal').classList.toggle('confirm', !!S.confirmReveal && !S.viewSol);
@@ -1299,7 +1309,7 @@ async function lbSubmit(name){
   lsSet('hd-name', name);
   const lv = S.level; S.lb = {state:'posting', name}; renderDone();
   try {
-    const ok = await lbPost({day: S.dayId || DAY.id, level: lv, idx: S.idx, name, secs: Math.max(2, Math.round(S.elapsed / 1000)), hints: Math.min(3, S.hints), pid: playerId()});
+    const ok = await lbPost({day: S.dayId || DAY.id, level: lv, idx: S.idx, name, secs: Math.max(2, Math.round(S.elapsed / 1000)), hints: Math.min(HINT_CAP, S.hints), pid: playerId()});
     if (!S || S.level !== lv) return;
     if (!ok){ S.lb = {state:'error', name}; renderDone(); return; }
     S.lb = {state:'posted', name}; renderDone(); track('post_score', {level: lv});
@@ -1315,8 +1325,9 @@ function lbBlock(){
   const L = S.lb || {state:'ask'};
   if (L.state === 'posting') return '<p class="st lbn">Posting your score…</p>';
   if (L.state === 'posted') return '<p class="st lbn">On the leaderboard as <b>' + escH(L.name) + '</b> (' + (S.hints ? S.hints + (S.hints === 1 ? ' hint' : ' hints') : 'no hints') + ')' + (L.rank ? ' · #' + L.rank + ' today on ' + LV_SHORT[S.level] : '') + '</p><button class="btn" type="button" data-openboard="1">View leaderboard</button>';
-  return (L.state === 'error' ? '<p class="st lbn warn">Could not reach the leaderboard. Try again.</p>' : '<p class="st lbn">Add your time to today’s leaderboard: ' + fmt(S.elapsed) + ' with ' + (S.hints ? S.hints + (S.hints === 1 ? ' hint' : ' hints') : 'no hints') + '.</p>') +
-    '<form class="lbf" id="lbForm"><input id="lbName" maxlength="16" placeholder="Your name" autocomplete="nickname" value="' + escH(lsGet('hd-name') || '') + '"><button class="btn small primary" type="submit">Post score</button></form>' +
+  return '<div class="lbask"><h3><span aria-hidden="true">🏆</span> Get on today’s leaderboard</h3>' +
+    (L.state === 'error' ? '<p class="st lbn warn">Could not reach the leaderboard. Try again.</p>' : '<p class="st lbn">Type your name to post ' + fmt(S.elapsed) + ' with ' + (S.hints ? S.hints + (S.hints === 1 ? ' hint' : ' hints') : 'no hints') + '.</p>') +
+    '<form class="lbf" id="lbForm"><input id="lbName" maxlength="16" placeholder="Your name" aria-label="Your name for the leaderboard" autocomplete="nickname" value="' + escH(lsGet('hd-name') || '') + '"><button class="btn small primary" type="submit">Post score</button></form></div>' +
     '<button class="btn" type="button" data-openboard="1">View leaderboard</button>';
 }
 let LBUI = null;
@@ -1427,7 +1438,7 @@ const RSTEPS = [
     '<ul class="rlist"><li>A small number under a target shows your sum so far.</li><li>A target turns green when it matches, and red if you go over or finish the line wrong.</li><li>Each puzzle has exactly one solution, and the fixed dominoes plus the totals are enough to find it.</li></ul>' },
   { t:'Finish', h:() =>
     '<p>You finish when every row and column total matches.</p>' +
-    '<ul class="rlist"><li><b>Hint</b> (3 per puzzle) lights a correct domino or fixes a wrong one. <b>Reveal</b> fills in the solution and ends the puzzle for the day. A revealed puzzle isn\u2019t timed and doesn\u2019t count on the leaderboard.</li>' +
+    '<ul class="rlist"><li><b>Hint</b> (Easy 2, Medium 3, Hard 5, Insane 7 per puzzle) lights a correct domino or fixes a wrong one. <b>Reveal</b> fills in the solution and ends the puzzle for the day. A revealed puzzle isn\u2019t timed and doesn\u2019t count on the leaderboard.</li>' +
     '<li>Finishing with no hints earns a <b>Clean solve</b>.</li></ul>' }
 ];
 let rStep = 0;
@@ -1485,11 +1496,14 @@ function flashHint(id){
   clearTimeout(S.hintT); S.hintId = id;
   S.hintT = setTimeout(() => { if (S){ S.hintId = null; renderAll(); } }, 3600);
 }
-const MAX_HINTS = 3;
+// Hints per puzzle by level.
+const HINTS_BY_LEVEL = {easy:2, medium:3, hard:5, insane:7};
+const HINT_CAP = 7;   // highest of the above; the leaderboard accepts 0 to 7
+function maxHints(lv){ return HINTS_BY_LEVEL[lv || (S && S.level)] || 3; }
 function useHint(){
   if (S.viewSol || S.solved) return;
   if (S.hintId) return;   // one hint at a time: wait until the lit-up domino fades
-  if (S.hints >= MAX_HINTS){ S.msg = 'No hints left for this puzzle.'; S.warn = true; renderAll(); return; }
+  if (S.hints >= maxHints()){ S.msg = 'No hints left for this puzzle.'; S.warn = true; renderAll(); return; }
   if (S.draft) cancelDraft();
   // Every hint is about a different domino: S.hintSeen remembers each domino already hinted on this puzzle.
   const seen = S.hintSeen = S.hintSeen || [];
@@ -1656,7 +1670,7 @@ function dropDrag(e){
   settleDraft();
 }
 document.addEventListener('pointerdown', e => {
-  if (!S || S.solved || S.viewSol || (e.button && e.button > 0) || drag) return;
+  if (!S || S.solved || S.viewSol || (e.button && e.button > 0) || drag || touchPts.size > 1) return;
   const td = e.target.closest('.td'), dm = e.target.closest('.dom');
   if (!td && !dm) return;
   if (dm && dm.classList.contains('given')) return;
@@ -1672,12 +1686,21 @@ document.addEventListener('pointerup', e => {
   if (!drag.on){ drag = null; return; }
   dropDrag(e);
 });
-document.addEventListener('pointercancel', e => {
-  if (!drag || e.pointerId !== drag.pid) return;
+function cancelDrag(){
+  if (!drag) return;
   if (drag.ghost) drag.ghost.remove();
   document.querySelectorAll('.cell.dropt').forEach(c => c.classList.remove('dropt'));
   const was = drag.on; drag = null; if (was){ dragEndT = Date.now(); renderAll(); }
+}
+document.addEventListener('pointercancel', e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  cancelDrag();
 });
+// Pinch-zoom: a second finger on the screen means the player is zooming, not dragging. Drop any drag in progress.
+const touchPts = new Set();
+document.addEventListener('pointerdown', e => { if (e.pointerType === 'touch'){ touchPts.add(e.pointerId); if (touchPts.size > 1) cancelDrag(); } }, true);
+['pointerup','pointercancel'].forEach(t => document.addEventListener(t, e => { touchPts.delete(e.pointerId); }, true));
+document.addEventListener('gesturestart', () => cancelDrag());
 
 window.__hd = {get S(){ return S; }, get R(){ return R; }, get DAY(){ return DAY; }, get PUZZLES(){ return PUZZLES; }, checkDay, load, guess, useHint, reveal, rotateDraft, flipDraft, commitDraft, discardDraft, cancelDraft, openRules, afterChange};
 $('dayChip').textContent = 'Daily set \u00b7 ' + DAY.label;
