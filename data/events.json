@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T02:49:45.272Z",
+ "updated": "2026-12-03T02:31:18.604Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,23 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "permits:990106",
-   "title": "Giving Tuesday Nonprofit Awareness Event",
-   "start": "2026-12-01T10:00:00",
-   "end": "2026-12-01T15:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Albee Square Plaza: Albee Square Plaza Albee Square between Fulton Street and Bond Street",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
   {
    "id": "ppa:10000767-1796198400-1796220000@www.prospectpark.org",
    "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
@@ -735,6 +718,23 @@
    "canceled": false
   },
   {
+   "id": "permits:992730",
+   "title": "Our Lady of Guadalupe",
+   "start": "2026-12-11T20:15:00",
+   "end": "2026-12-11T21:15:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Bleecker Street between Wyckoff Avenue and Irving Avenue",
+   "summary": "",
+   "tags": [
+    "Parade"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
    "id": "ppa:10001092-1797062400-1797091200@www.prospectpark.org",
    "title": "Greenmarket at Grand Army Plaza",
    "start": "2026-12-12T08:00:00",
@@ -980,6 +980,23 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
    "url": "https://www.prospectpark.org/event/winter-corps-5/2026-12-17/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "permits:936858",
+   "title": "CHIPS Distribution",
+   "start": "2026-12-18T11:30:00",
+   "end": "2026-12-18T12:30:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
+   "summary": "",
+   "tags": [
+    "Plaza Event"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
