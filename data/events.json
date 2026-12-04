@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T02:31:18.604Z",
+ "updated": "2026-12-04T04:27:26.858Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,42 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10000767-1796198400-1796220000@www.prospectpark.org",
-   "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
-   "start": "2026-12-02T08:00:00",
-   "end": "2026-12-02T14:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
-   "tags": [
-    "Food",
-    "Free",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2026-12-02/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025470-1796205600-1796214600@www.prospectpark.org",
-   "title": "Lawn and Field Care Volunteering",
-   "start": "2026-12-02T10:00:00",
-   "end": "2026-12-02T12:30:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Join Prospect Park Alliance this fall to help spruce up the park’s lawns and sports fields after a busy summer season. Adult volunteers will have the opportunity to help our Lawn and Field staff on a variety of projects.…",
-   "tags": [
-    "Environment",
-    "Free",
-    "Volunteer"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/RS21702_112319-ppa-volunteer-leaves-raking_49121858733_o.jpg",
-   "url": "https://www.prospectpark.org/event/lawn-and-field-care-2/2026-12-02/",
-   "source": "ppa",
-   "canceled": false
-  },
   {
    "id": "ppa:10019489-1796292000-1796310000@www.prospectpark.org",
    "title": "Sexual Health Mobile Medical Unit",
