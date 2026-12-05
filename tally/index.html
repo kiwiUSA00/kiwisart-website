@@ -687,6 +687,11 @@ window.__tallyPause = () => { try { pauseClock(); saveRun(); } catch(e) {} };
 window.__tallyResume = () => { try { if (!document.body.classList.contains('welcoming') && !document.body.classList.contains('howonly')) resumeClock(); checkDay(); } catch(e) {} };
 window.__tallyReminder = st => { if (APP){ APP.reminder = st || {}; renderRemind(); } };
 document.addEventListener('click', e => { if (e.target.closest('#wRemind')) appPost({type: 'reminder'}); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-mine]') || !S) return;
+  reveal();
+  try { $('boardGrid').scrollIntoView({behavior: 'smooth', block: 'center'}); } catch(_) {}
+});
 /* ---------- Google Analytics (only when config.js sets ga: 'G-...') ---------- */
 /* ---------- Ads between levels (website only; AdSense H5 Games Ad Placement API) ---------- */
 const ADS_CFG = window.TALLY_CONFIG || {};
@@ -940,7 +945,7 @@ function statusText(c){
   }
   if (S.confirmReveal) return 'Tap Confirm to see the solution. This ends the puzzle for today and it won\'t be timed.';
   if (S.msg) return S.msg;
-  if (S.revealed) return 'Solved after viewing the solution (not timed).';
+  if (S.revealed) return S.mine && S.mine.length ? 'Solution shown. Tap My board to see your own pieces, with wrong ones outlined in red.' : 'Solved after viewing the solution (not timed).';
   if (S.solved) return 'Board complete in ' + fmt(S.elapsed) + '.';
   if (S.draft) return 'Keep tapping to spin it around that square, even past the edge. It sets itself down when you stop.';
   if (S.sel !== null) return 'Tap an empty cell to drop it. Tap it in the tray to spin it.';
@@ -1008,7 +1013,8 @@ function renderResult(){
       '<span>Hints ' + S.hints + '</span></div>';
   }
   const nx = nextRef();
-  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">' + nextBtn() + '</div>';
+  const mineBtn = S.revealed && S.mine && S.mine.length ? '<button class="btn" type="button" data-mine="1">' + (S.viewMine ? 'See the solution' : 'See my board') + '</button>' : '';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">' + mineBtn + nextBtn() + '</div>';
   el.innerHTML = h;
 }
 
