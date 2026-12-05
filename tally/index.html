@@ -208,6 +208,9 @@ body.howonly .gad{display:none}
 .gw .dom{left:0;top:0;transform:scale(1.05);padding:3px;opacity:1}
 .cell.dropt{outline:4px solid var(--ink);outline-offset:-4px;z-index:2}
 .dom.dragsrc{visibility:hidden}
+.dom.wrong .domin{outline:4px solid var(--bad);outline-offset:-1px}
+.dom.wrong .half{background:color-mix(in srgb, var(--bad) 22%, #fffdf6)}
+.dom.wrong::after{content:"\2715";position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--bad);color:#fff;font:800 12px/20px var(--body);text-align:center;z-index:3}
 .half.diff::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px var(--bad);background:color-mix(in srgb,var(--bad) 20%,transparent);pointer-events:none}
 .boardGrid.sol .board{box-shadow:0 0 0 4px var(--c1),var(--shadow)}
 .boardGrid.sol .dom{cursor:default}
@@ -779,7 +782,7 @@ function saveRun(){
     const all = runAll(), out = {};
     Object.keys(all).forEach(k => { if (k.indexOf(DAY.id + ':') === 0) out[k] = all[k]; });
     out[rkey(S.level, S.idx)] = {el: Math.max(0, Math.round(runElapsed())), hints: S.hints, seen: (S.hintSeen || []).slice(0, 12), peeked: !!S.peeked, solved: !!S.solved,
-      placed: S.placed.filter(p => !p.given).map(p => [p.id, p.a, p.b, p.va, p.vb])};
+      placed: S.placed.filter(p => !p.given).map(p => [p.id, p.a, p.b, p.va, p.vb]), mine: S.mine || undefined};
     localStorage.setItem('hd-run', JSON.stringify(out));
   } catch(e) {}
 }
@@ -797,6 +800,7 @@ function load(level, idx){
       S.locked = true; S.solved = true; S.started = true;
       S.placed = puz.sol.map(q => ({id:q[0], a:q[1], b:q[2], va:q[3], vb:q[4], given: puz.givens.some(g => g.id === q[0])}));
       S.revealed = !!(run && run.peeked);
+      S.mine = S.revealed && run && Array.isArray(run.mine) ? run.mine.filter(q => Array.isArray(q) && q.length === 5) : null;
       S.hints = Math.min(+(run && run.hints) || 0, HINT_CAP);
       S.elapsed = (R[key] && R[key].best) || (+(run && run.el) || 0);
       S.rating = S.revealed ? 'Revealed' : S.hints === 0 ? 'Clean solve' : 'Solved';
@@ -834,7 +838,14 @@ function solPlaced(){
   const gi = new Set(S.puz.givens.map(g => g.id));
   return S.puz.sol.map(q => ({id:q[0], a:q[1], b:q[2], va:q[3], vb:q[4], given:gi.has(q[0])}));
 }
-const curPlaced = () => S.viewSol ? solPlaced() : S.placed;
+const minePlaced = () => S.placed.filter(p => p.given).concat((S.mine || []).map(q => ({id:q[0], a:q[1], b:q[2], va:q[3], vb:q[4]})));
+const curPlaced = () => S.viewMine ? minePlaced() : S.viewSol ? solPlaced() : S.placed;
+// Pieces on the player's own board that don't match the solution (checked by the values on each square, so twin dominoes count as right).
+function wrongMine(){
+  const sol = HD.buildVals(S.puz, solPlaced()), w = new Set();
+  (S.mine || []).forEach(q => { if (sol[q[1]] !== q[3] || sol[q[2]] !== q[4]) w.add(q[0]); });
+  return w;
+}
 function diffSet(){
   const mine = HD.buildVals(S.puz, S.placed), sol = HD.buildVals(S.puz, solPlaced()), d = new Set();
   for (let i = 0; i < sol.length; i++) if (mine[i] !== sol[i]) d.add(i);
@@ -861,7 +872,7 @@ function renderLevels(){
 
 function renderBoard(c){
   const {puz} = S, n = puz.n, {ev, bad, occ} = c;
-  const metaSet = new Set(), dset = S.viewSol ? diffSet() : new Set();
+  const metaSet = new Set(), dset = S.viewSol ? diffSet() : new Set(), wset = S.viewMine ? wrongMine() : new Set();
   const glowSet = new Set(); if (S.glow !== null){ const gl = [].concat(S.glow); for (let i = 0; i < n*n; i++) if (gl.includes(puz.dist[i])) glowSet.add(i); }
   let h = '<div class="colTot" style="--n:' + n + '">';
   for (let k = 0; k < n; k++) h += tot(puz.cols[k], ev.colSum[k], ev.colOk[k], ev.colOver[k]);
@@ -878,7 +889,7 @@ function renderBoard(c){
   curPlaced().forEach(p => {
     const r = (p.a/n)|0, col = p.a%n, hz = p.b === p.a + 1;
     const st = 'left:' + (col/n*100) + '%;top:' + (r/n*100) + '%;width:' + ((hz?2:1)/n*100) + '%;height:' + ((hz?1:2)/n*100) + '%';
-    h += '<div class="dom ' + (p.given ? 'given ' : '') + (hz ? 'h' : 'v') + (p.id === S.active && !p.given ? ' active' : '') + (p.id === S.hintId ? ' hinted' : '') + '" data-id="' + p.id + '" style="' + st + '">' +
+    h += '<div class="dom ' + (p.given ? 'given ' : '') + (hz ? 'h' : 'v') + (p.id === S.active && !p.given ? ' active' : '') + (p.id === S.hintId ? ' hinted' : '') + (wset.has(p.id) ? ' wrong' : '') + '" data-id="' + p.id + '" style="' + st + '">' +
       '<div class="domin">' + half(p.a, p.va, bad, metaSet, glowSet, dset) + half(p.b, p.vb, bad, metaSet, glowSet, dset) + '</div></div>';
   });
   if (S.draft && !S.viewSol){
@@ -922,6 +933,11 @@ function renderTray(){
 function statusText(c){
   const {ev} = c, total = S.puz.tray.length;
   if (S.viewSol) return 'Solution view: red squares differ from your board. Tap My board to go back.';
+  if (S.viewMine){
+    const w = wrongMine().size, t = (S.mine || []).length;
+    return w === 0 ? 'Your board: all ' + t + ' of your pieces were right. Tap Solution to see the rest.'
+      : 'Your board: ' + w + ' of your ' + t + ' pieces ' + (w === 1 ? 'was' : 'were') + ' in the wrong place (outlined in red). Tap Solution to go back.';
+  }
   if (S.confirmReveal) return 'Tap Confirm to see the solution. This ends the puzzle for today and it won\'t be timed.';
   if (S.msg) return S.msg;
   if (S.revealed) return 'Solved after viewing the solution (not timed).';
@@ -999,7 +1015,8 @@ function renderResult(){
 function fitTray(){
   try {
     const tr = $('tray'), lay = document.querySelector('.layout'); if (!tr || !lay || !S) return;
-    const W = document.documentElement.clientWidth, H = window.innerHeight, wide = W > 880;
+    if (window.visualViewport && window.visualViewport.scale > 1.02) return; // pinch-zoomed in: keep the current size
+    const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight || window.innerHeight, wide = W > 880;
     const all = [].concat(BANK.easy, BANK.medium, BANK.hard, BANK.insane);
     const refN = Math.max.apply(null, all.map(p => p.n));
     const refCnt = Math.max.apply(null, all.map(p => p.tray.length - p.givens.length));
@@ -1026,6 +1043,7 @@ function fitTray(){
   } catch(e) {}
 }
 window.addEventListener('resize', () => { if (typeof S !== 'undefined' && S) fitTray(); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (typeof S !== 'undefined' && S && window.visualViewport.scale <= 1.02) fitTray(); });
 function renderAll(){
   const c = ctx();
   document.body.classList.toggle('playing', !(S.solved || S.peeked));
@@ -1042,8 +1060,9 @@ function renderAll(){
   $('clear').disabled = S.solved || !!S.viewSol || S.placed.every(p => p.given);
   $('hint').disabled = S.solved || !!S.viewSol || !!S.hintId || !hintCands().length || S.hints >= maxHints();
   $('hint').textContent = S.hints >= maxHints() ? 'No hints' : 'Hint \u00b7 ' + Math.max(0, maxHints() - S.hints);
-  $('reveal').disabled = S.solved;
-  $('reveal').textContent = S.viewSol ? 'My board' : S.confirmReveal ? 'Confirm' : S.peeked ? 'Solution' : 'Reveal';
+  const canMine = !!(S.revealed && S.mine && S.mine.length);
+  $('reveal').disabled = S.solved && !canMine;
+  $('reveal').textContent = canMine ? (S.viewMine ? 'Solution' : 'My board') : S.viewSol ? 'My board' : S.confirmReveal ? 'Confirm' : S.peeked ? 'Solution' : 'Reveal';
   $('reveal').classList.toggle('confirm', !!S.confirmReveal && !S.viewSol);
   $('btnMode').textContent = mode === 'pips' ? 'Numbers' : 'Pips';
   document.querySelectorAll('.board,.td .half').forEach(el => el.style.setProperty('--n', el.classList.contains('board') ? S.puz.n : 2));
@@ -1143,7 +1162,56 @@ function revertDraft(msg){
   S.draft = null; S.draftSnap = null; S.flip = false; S.msg = msg || null; S.warn = !!msg;
   afterChange();
 }
-function settleDraft(){ if (S.draft && !commitDraft()) revertDraft('That spot is taken. The domino went back.'); }
+function settleDraft(){
+  if (!S.draft || commitDraft()) return;
+  const id = S.draft.id, el = document.querySelector('#boardGrid .dom.float');
+  const from = el ? flySource(el) : null;
+  revertDraft();
+  flyHome(from, id);
+}
+// Copy a domino element so it can fly on its own, fixed to the screen.
+function flySource(el){
+  const r = el.getBoundingClientRect(); if (!r.width) return null;
+  const c = el.cloneNode(true);
+  c.classList.remove('float', 'active', 'hinted', 'dragsrc');
+  c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:60;pointer-events:none;transform:none';
+  return c;
+}
+// Animate a copied domino back to where that domino now sits (its tray slot or its old board square).
+function flyHome(c, id){
+  if (!c) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t = document.querySelector('#tray .td[data-t="' + id + '"] .domin') || document.querySelector('#boardGrid .dom[data-id="' + id + '"]');
+  if (!t || reduce || !c.animate){ c.remove(); return; }
+  document.body.appendChild(c);
+  const a = c.getBoundingClientRect(), b = t.getBoundingClientRect();
+  const k = Math.min(b.width / a.width, b.height / a.height) || 1;
+  const dx = (b.left + b.width/2) - (a.left + a.width/2), dy = (b.top + b.height/2) - (a.top + a.height/2);
+  const host = t.closest('.td, .dom'); if (host) host.style.visibility = 'hidden';
+  const done = () => { c.remove(); if (host) host.style.visibility = ''; };
+  const an = c.animate([{transform:'translate(0,0) scale(1)', opacity:1}, {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity:.9}],
+    {duration: 260, easing: 'cubic-bezier(.3,.7,.4,1)'});
+  an.onfinish = done; an.oncancel = done; setTimeout(done, 600);
+}
+// Forgiving drop: the free spot (same direction) nearest to where the domino was let go, within about one square.
+function bestSpot(x, y, hz, exceptId){
+  const m = boardMetrics(); if (!m) return null;
+  const n = m.n, cw = m.cw, occ = occupiedBy(exceptId);
+  const cx = (x - m.r.left) / cw + (hz ? 0.5 : 0), cy = (y - m.r.top) / cw + (hz ? 0 : 0.5);
+  let best = null, bd = 1e9;
+  for (let r = 0; r < n - (hz ? 0 : 1); r++) for (let c = 0; c < n - (hz ? 1 : 0); c++){
+    const a = r*n + c, b = hz ? a + 1 : a + n;
+    if (occ[a] || occ[b]) continue;
+    const dx = c + (hz ? 1 : .5) - cx, dy = r + (hz ? .5 : 1) - cy, dd = dx*dx + dy*dy;
+    if (dd < bd){ bd = dd; best = {a, b}; }
+  }
+  return best && bd <= 1.2 ? best : null;
+}
+// Let go near the board (within most of a square of its edge) counts as on the board.
+function nearBoard(x, y){
+  const m = boardMetrics(); if (!m) return false; const pad = m.cw * .75;
+  return x > m.r.left - pad && x < m.r.right + pad && y > m.r.top - pad && y < m.r.bottom + pad;
+}
 function armDraft(){ clearTimeout(S.draftT); S.draftT = setTimeout(() => { if (S && S.draft && !drag) settleDraft(); }, 1500); }
 function discardDraft(){
   const d = S.draft; if (!d) return;
@@ -1216,6 +1284,7 @@ function domClick(id, ev){
   rotateDraft();
 }
 function reveal(){
+  if (S.revealed && S.mine){ S.viewMine = !S.viewMine; S.msg = null; renderAll(); return; }
   if (S.solved) return;
   if (S.viewSol){ S.viewSol = false; S.msg = null; renderAll(); return; }
   if (!S.peeked && !S.confirmReveal){
@@ -1225,12 +1294,13 @@ function reveal(){
   }
   clearTimeout(revTimer); S.confirmReveal = false;
   if (S.draft){ const d = S.draft; S.draft = null; if (S.draftSnap){ S.placed = JSON.parse(S.draftSnap); S.draftSnap = null; } else S.sel = d.id; }
-  S.peeked = true; S.sel = null; S.active = null; S.msg = null; S.viewSol = false;
+  S.mine = S.placed.filter(p => !p.given).map(p => [p.id, p.a, p.b, p.va, p.vb]);
+  S.peeked = true; S.sel = null; S.active = null; S.msg = null; S.viewSol = false; S.viewMine = false;
   track('reveal_solution', {level: S.level, puzzle: S.idx + 1});
   // Revealing ends the puzzle: the board shows the solution and can't be played again today.
   S.placed = S.puz.sol.map(q => ({id:q[0], a:q[1], b:q[2], va:q[3], vb:q[4], given: S.puz.givens.some(g => g.id === q[0])}));
   afterChange();
-  say('Solution revealed. This puzzle is finished for today.');
+  say(S.mine.length ? 'Solution revealed. Tap My board to see your pieces, with wrong ones outlined in red.' : 'Solution revealed. This puzzle is finished for today.');
 }
 
 function showModal(html, o){
@@ -1629,44 +1699,34 @@ function dragMove(e){
   const g = drag.ghost, cw = drag.cw;
   g.style.left = (e.clientX - cw/2 - 3) + 'px'; g.style.top = (e.clientY - cw/2 - 3) + 'px';
   document.querySelectorAll('.cell.dropt').forEach(c => c.classList.remove('dropt'));
-  const pv = pointCell(e.clientX, e.clientY);
-  if (pv !== null){
-    const o = resolveTarget(pv, drag.inf.hz ? 1 : S.puz.n);
-    [pv, o].forEach(i => { const c = $('boardGrid').querySelector('.cell[data-i="' + i + '"]'); if (c) c.classList.add('dropt'); });
-  }
+  const s = drag.src, own = s.t === 'dom' && !(S.draft && S.draft.id === s.id) ? s.id : -1;
+  const spot = bestSpot(e.clientX, e.clientY, drag.inf.hz, own);
+  if (spot) [spot.a, spot.b].forEach(i => { const c = $('boardGrid').querySelector('.cell[data-i="' + i + '"]'); if (c) c.classList.add('dropt'); });
 }
 function dropDrag(e){
-  const d = drag, pv = pointCell(e.clientX, e.clientY), s = d.src;
-  if (d.ghost) d.ghost.remove();
+  const d = drag, s = d.src, g = d.ghost;
   document.querySelectorAll('.cell.dropt').forEach(c => c.classList.remove('dropt'));
   drag = null; dragEndT = Date.now();
-  const n = S.puz.n, dir = d.inf.hz ? 1 : n;
-  if (pv === null){
-    // dropped off the board
-    if (s.t === 'dom'){
-      if (S.draft && S.draft.id === s.id) return discardDraft();
-      const p = S.placed.find(q => q.id === s.id); if (!p || p.given) return renderAll();
-      settleDraft();
-      pushHistory(); S.placed = S.placed.filter(q => q.id !== s.id); S.sel = s.id; S.flip = false; S.msg = null; afterChange(); return;
+  const gdom = g && g.querySelector('.dom'), from = gdom ? flySource(gdom) : null;
+  if (g) g.remove();
+  const isDraft = s.t === 'dom' && S.draft && S.draft.id === s.id;
+  if (!isDraft) settleDraft();
+  const p = s.t === 'dom' && !isDraft ? S.placed.find(q => q.id === s.id) : null;
+  if (s.t === 'dom' && !isDraft && (!p || p.given)){ renderAll(); return; }
+  const spot = bestSpot(e.clientX, e.clientY, d.inf.hz, s.t === 'dom' && !isDraft ? s.id : -1);
+  if (!spot){
+    if (!nearBoard(e.clientX, e.clientY) && s.t === 'dom'){
+      // dragged a board piece well away from the board: it goes back to the tray
+      if (isDraft){ discardDraft(); flyHome(from, s.id); return; }
+      pushHistory(); S.placed = S.placed.filter(q => q.id !== s.id); S.sel = s.id; S.flip = false; S.msg = null; afterChange();
+      flyHome(from, s.id); return;
     }
-    return renderAll();
+    // no room near where it was let go: slide back to where it came from
+    renderAll(); flyHome(from, s.id); return;
   }
-  const o = resolveTarget(pv, dir);
-  if (s.t === 'tray'){
-    settleDraft();
-    S.sel = s.id;
-    S.draftSnap = null; startDraft(s.id, pv, d.inf.a, d.inf.b, dir);
-  } else if (S.draft && S.draft.id === s.id){
-    S.draft.fd = undefined; S.draft.pv = pv; S.draft.pvVal = d.inf.a; S.draft.oVal = d.inf.b;
-  } else {
-    settleDraft();
-    const p = S.placed.find(q => q.id === s.id); if (!p || p.given) return renderAll();
-    S.draftSnap = JSON.stringify(S.placed);
-    S.placed = S.placed.filter(q => q.id !== s.id);
-    startDraft(s.id, pv, d.inf.a, d.inf.b, dir);
-  }
-  S.draft.fd = undefined; S.draft.pv = pv; S.draft.o = o; S.draft.pvVal = d.inf.a; S.draft.oVal = d.inf.b; S.sel = null; S.flip = false;
-  const cells = draftCells(S.draft), occ = occupiedBy(-1);
+  if (s.t === 'tray'){ S.draftSnap = null; startDraft(s.id, spot.a, d.inf.a, d.inf.b, d.inf.hz ? 1 : S.puz.n); }
+  else if (!isDraft){ S.draftSnap = JSON.stringify(S.placed); S.placed = S.placed.filter(q => q.id !== s.id); startDraft(s.id, spot.a, d.inf.a, d.inf.b, d.inf.hz ? 1 : S.puz.n); }
+  S.draft.fd = undefined; S.draft.pv = spot.a; S.draft.o = spot.b; S.draft.pvVal = d.inf.a; S.draft.oVal = d.inf.b; S.sel = null; S.flip = false;
   settleDraft();
 }
 document.addEventListener('pointerdown', e => {
