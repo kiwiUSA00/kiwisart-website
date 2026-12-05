@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:33:38.106Z",
+ "updated": "2026-12-05T07:56:52.014Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,40 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "permits:936854",
-   "title": "CHIPS Distribution",
-   "start": "2026-12-04T11:30:00",
-   "end": "2026-12-04T12:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025487-1796398200-1796403600@www.prospectpark.org",
-   "title": "Grand Army Plaza Menorah Lighting",
-   "start": "2026-12-04T15:30:00",
-   "end": "2026-12-04T17:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "The Largest Menorah in Brooklyn has been towering over New York since 1985 and is a must on everyone’s calendar, Jews and non-Jews alike. Every night of Chanukah, thousands celebrate with the accompaniment of live music…",
-   "tags": [
-    "Free",
-    "Holiday"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/Screen-Shot-2022-11-11-at-3.37.40-PM.png",
-   "url": "https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-04/",
-   "source": "ppa",
-   "canceled": false
-  },
   {
    "id": "ppa:10025472-1796454000-1796468400@www.prospectpark.org",
    "title": "NYCRUNS Ugly Sweater 5K",
