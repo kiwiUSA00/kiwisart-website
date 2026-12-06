@@ -144,13 +144,6 @@ a{color:inherit}
       <div class="go"><span class="btn">Play</span><span class="new">New</span></div>
     </div>
   </a>
-  <div class="game soon" aria-label="More games coming soon">
-    <div class="art"><div class="mystery" aria-hidden="true">?</div></div>
-    <div class="body">
-      <h2>More on the way</h2>
-      <p>A new Kiwi Games puzzle is ripening. Check back soon.</p>
-    </div>
-  </div>
 </main>
 
 <style>
@@ -169,7 +162,13 @@ footer a{text-underline-offset:2px}
 .hero p{font-size:.92rem}
 .today{margin-top:2px}
 .shelf{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
-@media (min-width:820px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+@media (min-width:820px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:860px}}
+/* an odd last card on phones spans both columns, picture beside the text */
+@media (max-width:819px){
+  .shelf>.game:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
+  .shelf>.game:last-child:nth-child(odd) .art{width:46%;flex:none;aspect-ratio:auto;min-height:150px}
+  .shelf>.game:last-child:nth-child(odd) .body{justify-content:center}
+}
 .game{border-radius:18px}
 .art{aspect-ratio:4/3}
 .art .fig{width:78%}
