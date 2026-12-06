@@ -406,11 +406,13 @@ body.howonly .wrap>:not(.rules){display:none!important}
 .wlogo .t2{animation:bob 2.6s ease-in-out 1s infinite!important}
 .wlogo .sp{animation:twinkle 2.6s ease-in-out infinite!important}}
 .umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+.welcome{position:relative}.hubBtn{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;box-shadow:0 2px 0 rgba(20,20,20,.2);z-index:5}.hubBtn:active{transform:translateY(1px)}.hubBtn:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 </style>
 <style>html{background:var(--bg);min-height:100%;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}</style></head><body>
 </style>
 
 <section class="welcome" id="welcome" aria-label="Welcome">
+  <a class="hubBtn hubLink" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
   <div class="wlogo" role="img" aria-label="Tally logo">
     <svg class="w0" viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="132" cy="182" rx="96" ry="9" fill="rgba(20,20,20,.16)"/></svg>
     <svg class="t1" viewBox="0 0 260 200" aria-hidden="true"><g class="t1"><g transform="rotate(-17 55 100)">
@@ -439,7 +441,7 @@ body.howonly .wrap>:not(.rules){display:none!important}
   <p class="tag">A new domino puzzle every day. Place every domino so each row and column adds up.</p>
   <p class="wcta" id="wCta">Today’s puzzles are ready. Pick a level.</p>
   <div class="wlevels" id="wLevels"></div>
-  <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button><a class="btn hubLink" href="https://kiwisart.com/games/" style="text-decoration:none;display:inline-grid;place-items:center">More games</a></div>
+  <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <button class="wremind" id="wRemind" type="button" hidden></button>
   <div class="wad" id="wAd"></div>
   <p class="wday" id="wDay"></p>
