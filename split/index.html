@@ -204,7 +204,8 @@ body:not(.welcoming) .welcome{display:none}
   <div class="wlevels" id="wLevels"></div>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <div class="adslot wad" id="wAd"></div>
-  <p class="wday" id="wDay"></p>
+  <p class="wday" id="wDay" hidden></p>
+  <p class="wday">🔥 <span id="wStreak">0</span> day streak</p>
   <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a id="wPriv" href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 </section>
 
@@ -679,13 +680,13 @@ function removeOverlay(){ const o = document.querySelector('.doneOverlay'); if (
 function showDone(fresh){
   render(); removeOverlay();
   const d = S.done, next = ORDER[ORDER.indexOf(level) + 1];
-  const best = store.get('ks1-best-' + level, null), streak = store.get('ks1-streak', { n:0 });
+  const best = store.get('ks1-best-' + level, null), streak = store.get('ks1-streak', { last:null, n:0 });
   const o = document.createElement('div'); o.className = 'doneOverlay';
   o.innerHTML = `<div class="doneCard">
     <div class="eyebrow">${LV[level].name} · ${dayLabel()}</div>
     ${d.revealed ? `<span class="badge rv">Solution revealed</span><h2>Here's how it splits</h2><p style="margin:0;color:var(--mute);font-size:.9rem">A new kiwi arrives tomorrow.</p>`
       : `<span class="badge ${d.newBest ? 'nb' : ''}">${d.newBest ? 'New best time' : 'Kiwi split!'}</span><div class="big">${fmt(d.time)}</div>
-      <div class="cstats"><div class="cstat"><b>${d.hints}</b><span>Hints</span></div><div class="cstat"><b>${best ? fmt(best.time) : '–'}</b><span>Best</span></div><div class="cstat"><b>${streak.n || 1}</b><span>Day streak</span></div></div>`}
+      <div class="cstats"><div class="cstat"><b>${d.hints}</b><span>Hints</span></div><div class="cstat"><b>${best ? fmt(best.time) : '–'}</b><span>Best</span></div><div class="cstat"><b>${streak.last != null && streak.last >= DAY - 1 ? streak.n : 0}</b><span>Day streak</span></div></div>`}
     <div class="lbwrap" id="lbWrap"></div>
     <div class="acts">
       ${next ? `<button class="btn primary wide" data-a="next" type="button">Next: ${LV[next].name} →</button>` : `<button class="btn primary wide" data-a="home" type="button">All levels</button>`}
@@ -749,6 +750,8 @@ function goHome(){
   });
   $('wCta').textContent = allDone ? 'All done for today. New kiwis tomorrow!' : 'Today’s kiwis are ready. Pick a level.';
   $('wDay').textContent = dayLabel();
+  const stk = store.get('ks1-streak', { last:null, n:0 });
+  $('wStreak').textContent = stk.last != null && stk.last >= DAY - 1 ? stk.n : 0;   // still alive if you played today or yesterday
   fillAd($('wAd'));
 }
 $('btnHome').onclick = goHome;

@@ -95,9 +95,6 @@ body:not(.welcoming) .welcome{display:none}
 
 :root{--seed:#f0d3a2}
 @media (prefers-color-scheme: dark){:root{--seed:#c9a66b}}
-.welcome{position:relative}
-.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
-.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
 /* peel stack */
 .stack{display:flex;flex-direction:column;align-items:center;gap:9px;margin:10px 0 6px;min-height:120px;padding:16px 10px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
 .pgroup{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%}
@@ -184,10 +181,11 @@ body:not(.welcoming) .welcome{display:none}
 @media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
 @media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
 
+.welcome{position:relative}.hubBtn{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;box-shadow:0 2px 0 rgba(20,20,20,.2);z-index:5}.hubBtn:active{transform:translateY(1px)}.hubBtn:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 </style></head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
-  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <a class="hubBtn" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
   <div class="wlogo" role="img" aria-label="Peel logo: a smiling kiwi above the letters P, E, E, L; one E is peeled off and falls">
 <svg viewBox="0 0 260 200" aria-hidden="true">
   <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
@@ -214,7 +212,7 @@ body:not(.welcoming) .welcome{display:none}
   <div class="wlevels" id="levels"></div>
   <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
   <div class="ad" id="ad1"></div>
-  <p class="wday" id="dateline"></p>
+  <p class="wday" id="dateline" hidden></p>
   <p class="wday">🔥 <span id="streak">0</span> day streak</p>
   <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 </section>

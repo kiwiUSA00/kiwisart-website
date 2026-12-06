@@ -444,7 +444,8 @@ body.howonly .wrap>:not(.rules){display:none!important}
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <button class="wremind" id="wRemind" type="button" hidden></button>
   <div class="wad" id="wAd"></div>
-  <p class="wday" id="wDay"></p>
+  <p class="wday" id="wDay" hidden></p>
+  <p class="wday">🔥 <span id="wStreak">0</span> day streak</p>
   <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 </section>
 <div class="wrap">
@@ -1848,4 +1849,25 @@ $('btnHome').onclick = goHome;
 initStore();
 </script>
 <script>try { if (typeof APP !== "undefined" && APP) document.querySelectorAll(".hubLink").forEach(e => e.hidden = true); } catch(e) {}</script>
+<script>
+// Day streak for the home screen: consecutive days (ending today, or yesterday if today isn't solved yet)
+// with at least one solved level. Uses what Tally already saves: a best time in hd-times or a solved run in hd-run.
+(function(){
+  function read(k){ try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch(e){ return {}; } }
+  function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function streak(){
+    const T = read('hd-times'), R = read('hd-run'), days = new Set();
+    Object.keys(T).forEach(k => { if (T[k] && T[k].best) days.add(k.split(':')[0]); });
+    Object.keys(R).forEach(k => { if (R[k] && R[k].solved && !R[k].peeked) days.add(k.split(':')[0]); });
+    const d = new Date(); let n = 0;
+    if (!days.has(ymd(d))) d.setDate(d.getDate() - 1);
+    while (days.has(ymd(d)) && n < 5000){ n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function show(){ const el = document.getElementById('wStreak'); if (el) el.textContent = streak(); }
+  show();
+  new MutationObserver(show).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) show(); });
+})();
+</script>
 </body></html>
