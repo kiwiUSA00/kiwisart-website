@@ -182,6 +182,8 @@ body:not(.welcoming) .welcome{display:none}
 @media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
 
 .welcome{position:relative}.hubBtn{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;box-shadow:0 2px 0 rgba(20,20,20,.2);z-index:5}.hubBtn:active{transform:translateY(1px)}.hubBtn:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
 </style></head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
@@ -269,6 +271,7 @@ body:not(.welcoming) .welcome{display:none}
     <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
     <p class="lbn" id="postNote"></p>
   </div>
+  <p class="postedNote" id="postedNote" hidden></p>
   <div class="acts">
     <button class="btn primary" id="bShare" type="button">Share</button>
     <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
@@ -493,14 +496,14 @@ function showWin(){
   const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
   const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
   const lbOn=!!(SB_URL&&SB_KEY);
-  $('gp').style.display=posted?'none':'flex';$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
   $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
   const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
   $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
   window.fillAd('ad3');openM('mWin');
 }
 $('bWHome').onclick=()=>{closeM('mWin');goHome();};
-$('bLbOpen').onclick=()=>{closeM('mWin');openLb(S?S.lv.n:'easy',1);};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
 $('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
 $('bShare').onclick=async()=>{
   const sq=S.res.map(r=>r==='g'?'🟢':r==='b'?'🟤':'🟡').join('');
@@ -526,7 +529,7 @@ $('bPost').onclick=async function(){
   try{
     const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
       body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pid:pid()})});
-    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});closeM('mWin');openLb(S.lv.n,1);}
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
     else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
   }catch(e){toast('Offline – try again later');this.disabled=false;}
 };
@@ -558,6 +561,8 @@ async function loadLb(){
   }catch(e){note('Could not load the leaderboard.');}
 }
 $('bLb').onclick=()=>openLb('easy',1);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You\u2019re on today\u2019s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints&level=eq.${lvn}&day=eq.${DAY}&order=secs.asc,hints.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
 $('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
 
 window.addEventListener('beforeunload',()=>{pause();});
