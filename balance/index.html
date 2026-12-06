@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Balance"><meta name="description" content="A new kiwi mobile every day. Hang every kiwi so each beam balances. Free, no sign-up."><meta property="og:title" content="Balance · Games"><meta property="og:description" content="A new kiwi mobile every day. Hang every kiwi so each beam balances."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Balance"><meta name="description" content="Hang the weights. Balance the beams. A new mobile every day. Free, no sign-up."><meta property="og:title" content="Balance · Games"><meta property="og:description" content="Hang the weights. Balance the beams. A new mobile every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
 <!-- Balance, part of Games on kiwisart.com. Copyright (c) 2026 Troy Evans, kiwisart.com. All rights reserved. The code, puzzles and artwork may not be copied, redistributed or reused without written permission. -->
 <title>Balance · Games</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
@@ -45,7 +45,7 @@ body:not(.welcoming) .welcome{display:none}
 .wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
 .wlogo{width:min(250px,64vw);aspect-ratio:1.25;position:relative}
 .wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-/* logo: chunky like Tally's. The beam rocks and the two kiwis rise and fall with it; eyes blink, sparkles twinkle */
+/* logo: chunky like Tally's. The beam rocks and the two weights rise and fall with it; eyes blink, sparkles twinkle */
 .wlogo{aspect-ratio:260/200}
 .wlogo .bm>g{transform-box:view-box;transform-origin:130px 55px;animation:rock 3s ease-in-out infinite}
 .wlogo .kl>g{animation:kl 3s ease-in-out infinite}
@@ -223,12 +223,14 @@ body:not(.welcoming) .welcome{display:none}
 .vis .cap{margin:0;font:800 .85rem var(--body);color:var(--mute);text-align:center}
 .okFlash{animation:okf .7s ease-out}
 .umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
-.tag{white-space:nowrap}
+p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
 </style></head>
 <body class="welcoming">
 <section class="welcome" aria-label="Welcome">
   <a class="hubBtn hubLink" id="wHub" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
-  <div class="wlogo" role="img" aria-label="Balance logo: two smiling kiwis hanging from a rocking beam">
+  <div class="wlogo" role="img" aria-label="Balance logo: two smiling weights hanging from a rocking beam">
 <svg viewBox="0 0 260 200" aria-hidden="true" class="w0"><ellipse cx="130" cy="188" rx="100" ry="9" fill="rgba(20,20,20,.16)"/></svg>
 <svg viewBox="0 0 260 200" aria-hidden="true" class="kl"><g><line x1="48" y1="60" x2="48" y2="104" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="134" r="34" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="48" cy="134" r="24" fill="#b6dc74"/><circle cx="48" cy="134" r="14" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes"><circle cx="42" cy="131" r="3.4" fill="#141414"/><circle cx="54" cy="131" r="3.4" fill="#141414"/><circle cx="43" cy="129.8" r="1.1" fill="#fffdf6"/><circle cx="55" cy="129.8" r="1.1" fill="#fffdf6"/></g><path d="M43 138 Q48 143 53 138" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/><circle class="cheek" cx="33" cy="140" r="4" fill="#f5a04c"/><circle class="cheek" cx="63" cy="140" r="4" fill="#f5a04c"/></g></svg>
 <svg viewBox="0 0 260 200" aria-hidden="true" class="kr"><g><line x1="212" y1="60" x2="212" y2="96" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="212" cy="126" r="34" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="212" cy="126" r="24" fill="#b6dc74"/><circle cx="212" cy="126" r="14" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes e2"><circle cx="206" cy="123" r="3.4" fill="#141414"/><circle cx="218" cy="123" r="3.4" fill="#141414"/><circle cx="207" cy="121.8" r="1.1" fill="#fffdf6"/><circle cx="219" cy="121.8" r="1.1" fill="#fffdf6"/></g><path d="M207 130 Q212 135 217 130" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/><circle class="cheek" cx="197" cy="132" r="4" fill="#f5a04c"/><circle class="cheek" cx="227" cy="132" r="4" fill="#f5a04c"/></g></svg>
@@ -236,13 +238,13 @@ body:not(.welcoming) .welcome{display:none}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="16" cy="24" r="6" fill="#46bfae"/><circle cx="244" cy="22" r="5" fill="#f5a04c"/><circle cx="92" cy="12" r="5" fill="#ee7aa9"/><path d="M236 176 l7 -12 l7 12 z" fill="#a78bea"/><path d="M118 172 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
   </div>
   <p class="umb">Games</p><h1>Balance</h1>
-  <p class="tag">Hang the weights. Balance the beams.</p>
-  <p class="wcta" id="wCta">Today’s kiwis are ready. Pick a level.</p>
+  <p class="tag">Hang the weights. Balance the beams.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="wStreak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s puzzles are ready. Pick a level.</p>
   <div class="wlevels" id="wLevels"></div>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <div class="adslot wad" id="wAd"></div>
   <p class="wday" id="wDay" hidden></p>
-  <p class="wday">🔥 <span id="wStreak">0</span> day streak</p>
+  
   <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a id="wPriv" href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 </section>
 
@@ -264,11 +266,11 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn reveal" id="reveal" type="button">Reveal</button>
   </div>
   <div class="stage" id="stage">
-    <svg class="board mobile" id="board" role="img" aria-label="Kiwi mobile puzzle"></svg>
+    <svg class="board mobile" id="board" role="img" aria-label="Balance puzzle"></svg>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
   <div class="trayHead"><span>Basket</span><span id="trayCount"></span></div>
-  <div class="tray" id="tray" aria-label="Kiwis to hang"></div>
+  <div class="tray" id="tray" aria-label="Weights to hang"></div>
   <div class="viewbar" id="viewbar" hidden></div>
   <div class="adslot gad" id="gAd"></div>
   </main>
@@ -311,8 +313,8 @@ function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); fo
 function setA(e, k, v){ if ((k === 'fill' || k === 'stroke') && typeof v === 'string' && v.startsWith('var(')){ e.removeAttribute(k); e.style[k] = v; } else { if (k === 'fill' || k === 'stroke') e.style[k] = ''; e.setAttribute(k, v); } }
 // ---------- mobile layout ----------
 const RW = 13, HANG = 34, SUBDROP = 64, GAP = 7, BAR = 7, MAXTILT = 10 * Math.PI / 180;
-// Kiwis hang in a band just under their beam; lower beams hang below that band. So a kiwi only has to
-// clear the other kiwis and strings on its beam, and lower beams only have to clear each other.
+// Weights hang in a band just under their beam; lower beams hang below that band. So a weight only has to
+// clear the other weights and strings on its beam, and lower beams only have to clear each other.
 function prep(p){
   const B = p.beams.map(h => h.map(([d, k, i]) => k === 'b' ? { d, b:i } : { d, w:i }).sort((a, b) => a.d - b.d));
   const u = [], ext = [], depth = [];
@@ -323,9 +325,9 @@ function prep(p){
     for (let i = 0; i < hooks.length; i++) for (let j = i + 1; j < hooks.length; j++){
       const dd = hooks[j].d - hooks[i].d, wi = hooks[i].w != null, wj = hooks[j].w != null;
       let need;
-      if (wi && wj) need = 2*RW + GAP;                       // two kiwis side by side
+      if (wi && wj) need = 2*RW + GAP;                       // two weights side by side
       else if (!wi && !wj) need = ex[i][1] - ex[j][0] + GAP;  // two lower beams side by side
-      else need = RW + 5;                                     // a kiwi next to a string going down
+      else need = RW + 5;                                     // a weight next to a string going down
       uu = Math.max(uu, need / dd);
     }
     u[b] = uu;
@@ -480,8 +482,8 @@ function drawLogos(){
 // ---------- game state ----------
 let level = null, P = null, M = null;
 let S = null;            // saved state for this level/day
-let fixed = [];          // kiwi is a given or a hint
-let sel = 0;             // kiwi value picked in the basket
+let fixed = [];          // weight is a given or a hint
+let sel = 0;             // weight value picked in the basket
 let undoStack = [];
 let tick = null, viewMode = 'solution';
 const key = lv => `kb1-${DAY}-${lv}`;
@@ -507,7 +509,7 @@ function openLevel(lv){
   prevBal = analyse(S.cur).bal;
   render(true); updateTimer();
   if (S.done) showDone(false);
-  else setStatus(S.started ? 'Keep balancing. Drag kiwis from the basket onto the hooks.' : 'Hang every kiwi so each beam balances: weight × distance must match on both sides.');
+  else setStatus(S.started ? 'Keep balancing. Drag weights from the basket onto the hooks.' : 'Hang every weight so each beam balances: weight × distance must match on both sides.');
   startClock();
   scrollTo(0, 0);
   fillAd($('gAd'));
@@ -524,12 +526,12 @@ function render(instant, extra){
   const left = []; for (let v = 1; v <= P.N; v++) if (!onBoard.has(v)) left.push(v);
   left.forEach(v => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tk'; b.dataset.v = v;
-    b.setAttribute('aria-pressed', sel === v); b.setAttribute('aria-label', 'Kiwi ' + v);
+    b.setAttribute('aria-pressed', sel === v); b.setAttribute('aria-label', 'Weight ' + v);
     b.innerHTML = `<span>${v}</span>`;
     if (drag && drag.on && drag.src === 'tray' && drag.v === v) b.classList.add('dragsrc');
     box.appendChild(b);
   });
-  if (!left.length) box.innerHTML = `<span class="empty">${S.done ? '' : 'Every kiwi is hanging.'}</span>`;
+  if (!left.length) box.innerHTML = `<span class="empty">${S.done ? '' : 'Every weight is hanging.'}</span>`;
   $('trayCount').textContent = left.length ? `${left.length} left` : '';
   const hl = LV[level].hints - S.hints.length;
   $('hintMeter').textContent = `Hints ${hl}`;
@@ -557,13 +559,13 @@ function fmt(s){ s = Math.floor(s); const h = Math.floor(s/3600), m = Math.floor
 function updateTimer(){ $('timer').textContent = fmt(S ? S.elapsed : 0); }
 document.addEventListener('visibilitychange', () => { lastT = performance.now(); if (S) save(); });
 
-// ---------- input: drag or tap kiwis onto hooks ----------
+// ---------- input: drag or tap weights onto hooks ----------
 const board = $('board');
 let drag = null;
 const touchPts = new Set();
 function svgPt(x, y){ const m = board.getScreenCTM(); return m ? new DOMPoint(x, y).matrixTransform(m.inverse()) : null; }
 function svgScale(){ const m = board.getScreenCTM(); return m ? m.a : 1; }
-function kiwiAt(x, y){            // placed kiwi under the point
+function kiwiAt(x, y){            // placed weight under the point
   const p = svgPt(x, y); if (!p) return -1;
   let best = -1, bd = Math.max(RW + 6, 24 / svgScale());
   for (let s = 0; s < P.N; s++){ if (!S.cur[s] || !M.hookPos[s]) continue; const [hx, hy] = M.hookPos[s], d = Math.hypot(p.x - hx, p.y - hy); if (d < bd){ bd = d; best = s; } }
@@ -576,7 +578,7 @@ function hookNear(x, y, range){   // any hook (empty or not) near the point
   return best;
 }
 function snapshot(){ undoStack.push(S.cur.slice()); if (undoStack.length > 200) undoStack.shift(); }
-function placeValue(v, s){        // put kiwi v on hook s; whatever was there goes back to the basket
+function placeValue(v, s){        // put weight v on hook s; whatever was there goes back to the basket
   const from = S.cur.indexOf(v);
   const old = S.cur[s];
   if (from >= 0) S.cur[from] = (old && from !== s && !fixed[from]) ? old : 0;   // moving between hooks swaps
@@ -631,24 +633,24 @@ document.addEventListener('pointerup', e => {
     if (d.target >= 0){
       if (d.src === 'slot' && d.target === d.s){ render(); return; }
       snapshot(); placeValue(d.v, d.target); sel = 0;
-      afterMove(`Kiwi ${d.v} hung.`);
+      afterMove(`Weight ${d.v} hung.`);
     } else if (d.src === 'slot'){
-      snapshot(); S.cur[d.s] = 0; afterMove(`Kiwi ${d.v} is back in the basket.`);
+      snapshot(); S.cur[d.s] = 0; afterMove(`Weight ${d.v} is back in the basket.`);
     } else render();
     return;
   }
   // taps
-  if (d.src === 'tray'){ sel = sel === d.v ? 0 : d.v; render(); setStatus(sel ? `Kiwi ${sel} picked. Tap an empty hook to hang it.` : 'Pick a kiwi, then tap a hook.'); return; }
+  if (d.src === 'tray'){ sel = sel === d.v ? 0 : d.v; render(); setStatus(sel ? `Weight ${sel} picked. Tap an empty hook to hang it.` : 'Pick a weight, then tap a hook.'); return; }
   if (d.src === 'slot'){
-    if (fixed[d.s]){ setStatus('Grey kiwis are fixed in place.'); return; }
+    if (fixed[d.s]){ setStatus('Grey weights are fixed in place.'); return; }
     beginTimer(); snapshot();
-    if (sel){ const v = sel; placeValue(v, d.s); sel = 0; afterMove(`Kiwi ${v} hung; kiwi ${d.v} went back to the basket.`); }
-    else { S.cur[d.s] = 0; afterMove(`Kiwi ${d.v} is back in the basket.`); }
+    if (sel){ const v = sel; placeValue(v, d.s); sel = 0; afterMove(`Weight ${v} hung; weight ${d.v} went back to the basket.`); }
+    else { S.cur[d.s] = 0; afterMove(`Weight ${d.v} is back in the basket.`); }
     return;
   }
   if (d.src === 'hook' && d.s >= 0){
-    if (!sel){ setStatus('Pick a kiwi from the basket first, or drag one onto a hook.', 'warn'); nudge($('tray')); return; }
-    beginTimer(); snapshot(); const v = sel; placeValue(v, d.s); sel = 0; afterMove(`Kiwi ${v} hung.`);
+    if (!sel){ setStatus('Pick a weight from the basket first, or drag one onto a hook.', 'warn'); nudge($('tray')); return; }
+    beginTimer(); snapshot(); const v = sel; placeValue(v, d.s); sel = 0; afterMove(`Weight ${v} hung.`);
   }
 }, true);
 document.addEventListener('pointercancel', e => { touchPts.delete(e.pointerId); if (drag && e.pointerId === drag.id) cancelDrag(); }, true);
@@ -668,8 +670,8 @@ function afterMove(msg){
   if (heavy >= 0){
     const side = A.L[heavy] > A.R[heavy] ? 'left' : 'right';
     setStatus(`${heavy === 0 ? 'The top beam' : 'A full beam'} tips to the ${side}: ${A.L[heavy]} on the left vs ${A.R[heavy]} on the right.`, 'warn');
-  } else if (A.empty === 0) setStatus('Every kiwi is hanging, but not every beam balances yet.', 'warn');
-  else setStatus(`${msg ? msg + ' ' : ''}${nb} of ${P.nB} beam${P.nB > 1 ? 's' : ''} balance${nb === 1 ? 's' : ''}. ${A.empty} kiwi${A.empty === 1 ? '' : 's'} left.`);
+  } else if (A.empty === 0) setStatus('Every weight is hanging, but not every beam balances yet.', 'warn');
+  else setStatus(`${msg ? msg + ' ' : ''}${nb} of ${P.nB} beam${P.nB > 1 ? 's' : ''} balance${nb === 1 ? 's' : ''}. ${A.empty} weight${A.empty === 1 ? '' : 's'} left.`);
 }
 function flashBeam(b){ const bar = M.beams[b].bar; bar.classList.remove('okFlash'); void bar.getBBox(); bar.classList.add('okFlash'); }
 
@@ -686,7 +688,7 @@ $('clear').onclick = () => {
   disarmClear();
   if (!S.cur.some((v, s) => v && !fixed[s])) return;
   snapshot(); S.cur = S.cur.map((v, s) => fixed[s] ? v : 0); sel = 0;
-  afterMove(); setStatus('All kiwis are back in the basket. Undo brings them back.');
+  afterMove(); setStatus('All weights are back in the basket. Undo brings them back.');
 };
 function disarmClear(){ clearTimeout(clearArm); clearArm = null; const b = $('clear'); b.textContent = 'Clear'; b.classList.remove('confirm'); }
 
@@ -695,7 +697,7 @@ $('hint').onclick = () => {
   const cand = [];
   for (let s = 0; s < P.N; s++){
     if (fixed[s] || S.cur[s] === P.sol[s]) continue;
-    cand.push([(S.cur[s] ? 2 : 0) + Math.random(), s]);   // fix a wrong kiwi first
+    cand.push([(S.cur[s] ? 2 : 0) + Math.random(), s]);   // fix a wrong weight first
   }
   if (!cand.length) return;
   cand.sort((a, b) => b[0] - a[0]);
@@ -705,7 +707,7 @@ $('hint').onclick = () => {
   undoStack = [];
   afterMove();
   M.slots[s].g.classList.add('hintPulse'); setTimeout(() => M.slots[s] && M.slots[s].g.classList.remove('hintPulse'), 3400);
-  if (!S.done) setStatus(had ? `Hint: kiwi ${had} didn't belong there. Kiwi ${v} is locked in now.` : `Hint: kiwi ${v} hangs here. It's locked in now.`, 'good');
+  if (!S.done) setStatus(had ? `Hint: weight ${had} didn't belong there. Weight ${v} is locked in now.` : `Hint: weight ${v} hangs here. It's locked in now.`, 'good');
 };
 
 let revArm = null;
@@ -770,9 +772,9 @@ function showViewbar(){
   const d = S.done;
   vb.innerHTML = (d.revealed && S.my.some((k, c) => !fixed[c] && k > 0) ? `<button class="btn" id="vbToggle" type="button">${viewMode === 'mine' ? 'See the solution' : 'See my board'}</button>` : '') + `<button class="btn primary" id="vbCard" type="button">Results</button>`;
   const t = $('vbToggle');
-  if (t) t.onclick = () => { viewMode = viewMode === 'mine' ? 'solution' : 'mine'; render(); showViewbar(); setStatus(viewMode === 'mine' ? 'Your mobile: kiwis marked ✕ were on the wrong hook. Empty hooks were never filled.' : 'The solution.'); };
+  if (t) t.onclick = () => { viewMode = viewMode === 'mine' ? 'solution' : 'mine'; render(); showViewbar(); setStatus(viewMode === 'mine' ? 'Your mobile: weights marked ✕ were on the wrong hook. Empty hooks were never filled.' : 'The solution.'); };
   $('vbCard').onclick = () => { viewMode = 'solution'; showDone(false); };
-  setStatus(viewMode === 'mine' ? 'Your mobile: kiwis marked ✕ were on the wrong hook.' : (d.revealed ? 'The solution.' : 'Your balanced mobile.'));
+  setStatus(viewMode === 'mine' ? 'Your mobile: weights marked ✕ were on the wrong hook.' : (d.revealed ? 'The solution.' : 'Your balanced mobile.'));
 }
 function confetti(){
   const box = document.createElement('div'); box.className = 'confetti';
@@ -798,13 +800,13 @@ function goHome(){
   ORDER.forEach(lv => {
     const s = store.get(key(lv), null), p = BANK[lv][0];
     const b = document.createElement('button'); b.type = 'button'; b.className = 'wl'; b.dataset.lv = lv;
-    const detail = s && s.done ? (s.done.revealed ? 'Revealed' : 'Solved in ' + fmt(s.done.time)) : s && s.started ? 'In progress · ' + fmt(s.elapsed) : `${p.beams.length} beams · ${p.N} kiwis`;
+    const detail = s && s.done ? (s.done.revealed ? 'Revealed' : 'Solved in ' + fmt(s.done.time)) : s && s.started ? 'In progress · ' + fmt(s.elapsed) : `${p.beams.length} beams · ${p.N} weights`;
     if (!(s && s.done)) allDone = false;
     b.innerHTML = `<span>${LV[lv].name}<small>${detail}</small></span>${s && s.done ? '<span class="tick">✓</span>' : '<span class="go">→</span>'}`;
     b.onclick = () => openLevel(lv);
     box.appendChild(b);
   });
-  $('wCta').textContent = allDone ? 'All done for today. New kiwis tomorrow!' : 'Today’s kiwis are ready. Pick a level.';
+  $('wCta').textContent = allDone ? 'All done for today. New puzzles tomorrow!' : 'Today’s puzzles are ready. Pick a level.';
   $('wDay').textContent = dayLabel();
   const stk = store.get('kb1-streak', { last:null, n:0 });
   $('wStreak').textContent = stk.last != null && stk.last >= DAY - 1 ? stk.n : 0;   // still alive if you played today or yesterday
@@ -816,9 +818,9 @@ $('wShare').onclick = share;
 // ---------- how to play ----------
 let howPage = 0;
 const HOW = [
-  { t:'Balance the kiwis', body:`<p>Hang every kiwi on a hook so that <b>each beam balances</b>. A kiwi pulls harder the farther out it hangs: <b>weight × distance</b> on the left must equal the right.</p><div class="vis col"><svg id="howA" role="img" aria-label="A beam with kiwi 3 at distance 2 on the left and kiwi 2 at distance 3 on the right"></svg><p class="cap">Left 3 × 2 = 6 · Right 2 × 3 = 6</p></div>` },
-  { t:'Beams hang on beams', body:`<p>A beam hanging from a hook <b>weighs all the kiwis below it</b>. The kiwis are numbered 1, 2, 3 and up, and each one is used once.</p><div class="vis col"><svg id="howB" role="img" aria-label="A lower beam with kiwis 4 and 2 hangs from the top beam and weighs 6"></svg><p class="cap">The lower beam weighs 4 + 2 = 6, so 6 × 1 balances 3 × 2</p></div>` },
-  { t:'Tips', body:`<ul><li><b>Drag</b> a kiwi from the basket onto a hook, or tap a kiwi and then tap a hook. Drag a hanging kiwi to another hook to swap, or off the mobile to take it down.</li><li>The numbers on each beam's ends show the pull on each side. A beam tips toward the heavier side and turns green when it balances.</li><li>The small number under each hook is its distance from the middle. Grey kiwis are fixed.</li><li><b>Hint</b> locks in one correct kiwi. <b>Reveal</b> shows the answer but ends the level for today. The timer pauses when you leave.</li></ul>` },
+  { t:'Balance the weights', body:`<p>Hang every weight on a hook so that <b>each beam balances</b>. A weight pulls harder the farther out it hangs: <b>weight × distance</b> on the left must equal the right.</p><div class="vis col"><svg id="howA" role="img" aria-label="A beam with weight 3 at distance 2 on the left and weight 2 at distance 3 on the right"></svg><p class="cap">Left 3 × 2 = 6 · Right 2 × 3 = 6</p></div>` },
+  { t:'Beams hang on beams', body:`<p>A beam hanging from a hook <b>weighs as much as everything hanging below it</b>. The weights are numbered 1, 2, 3 and up, and each one is used once.</p><div class="vis col"><svg id="howB" role="img" aria-label="A lower beam with weights 4 and 2 hangs from the top beam and weighs 6"></svg><p class="cap">The lower beam weighs 4 + 2 = 6, so 6 × 1 balances 3 × 2</p></div>` },
+  { t:'Tips', body:`<ul><li><b>Drag</b> a weight from the basket onto a hook, or tap a weight and then tap a hook. Drag a hanging weight to another hook to swap, or off the mobile to take it down.</li><li>The numbers on each beam's ends show the pull on each side. A beam tips toward the heavier side and turns green when it balances.</li><li>The small number under each hook is its distance from the middle. Grey weights are fixed.</li><li><b>Hint</b> locks in one correct weight. <b>Reveal</b> shows the answer but ends the level for today. The timer pauses when you leave.</li></ul>` },
 ];
 function drawHow(){
   const h = HOW[howPage];
@@ -979,7 +981,7 @@ $('lbModal').addEventListener('click', async e => {
   if (t.dataset.lbr) return openBoard(LBUI && LBUI.level, t.dataset.lbr);
   if (t.id === 'lbShare'){
     const u = LBUI, rk = u && u.rows ? lbRank(u.rows) : [];
-    const text = rk.length ? `Balance ${LV[u.level].name} leaderboard (${u.range === 'week' ? 'last 7 days' : 'today'}): #1 ${rk[0].name} in ${fmt(rk[0].secs)}. Can you beat it?` : 'Think you can beat me at Balance? A daily kiwi-balancing puzzle.';
+    const text = rk.length ? `Balance ${LV[u.level].name} leaderboard (${u.range === 'week' ? 'last 7 days' : 'today'}): #1 ${rk[0].name} in ${fmt(rk[0].secs)}. Can you beat it?` : 'Think you can beat me at Balance? A daily balancing puzzle.';
     try { if (navigator.share){ await navigator.share({ title:'Balance · Games', text, url: shareURL() }); return; } } catch(err){ if (err && err.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text + ' ' + shareURL()); t.textContent = 'Copied! Paste it to a friend'; } catch(err){ toast('Couldn’t copy from here'); }
   }
@@ -998,4 +1000,5 @@ goHome();
 if (!store.get('kb1-seenHow', 0)) setTimeout(openHow, 400);
 window.__kb = { get S(){ return S; }, get P(){ return P; }, get M(){ return M; }, openLevel };
 </script>
+<script>(()=>{const n=document.getElementById('wStreak'),b=document.getElementById('tStreak');if(!n||!b)return;const u=()=>{const v=parseInt(n.textContent,10)||0;b.hidden=v<1;b.setAttribute('aria-label',v+' day streak');};new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u();})();</script>
 </body></html>

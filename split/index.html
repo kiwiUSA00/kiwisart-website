@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Split"><meta name="description" content="A new kiwi to slice every day. Cut it into pieces that all add up to the same number. Free, no sign-up."><meta property="og:title" content="Split · Games"><meta property="og:description" content="A new kiwi to slice every day. Cut it into pieces that all add up to the same number."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Split"><meta name="description" content="Cut the wheel. Match every piece. A new puzzle every day. Free, no sign-up."><meta property="og:title" content="Split · Games"><meta property="og:description" content="Cut the wheel. Match every piece. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
 <!-- Split, part of Games on kiwisart.com. Copyright (c) 2026 Troy Evans, kiwisart.com. All rights reserved. The code, puzzles and artwork may not be copied, redistributed or reused without written permission. -->
 <title>Split · Games</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
@@ -189,7 +189,9 @@ body:not(.welcoming) .welcome{display:none}
 .welcome{position:relative}.hubBtn{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;box-shadow:0 2px 0 rgba(20,20,20,.2);z-index:5}.hubBtn:active{transform:translateY(1px)}.hubBtn:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 @media (max-width:380px){.wrow{gap:6px}.wrow .btn{padding:6px 11px;font-size:.8rem}}
 .umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
-.tag{white-space:nowrap}
+p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
 </style></head>
 <body class="welcoming">
 <section class="welcome" aria-label="Welcome">
@@ -200,13 +202,13 @@ body:not(.welcoming) .welcome{display:none}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="20" cy="30" r="6" fill="#46bfae"/><circle cx="238" cy="20" r="5" fill="#f5a04c"/><circle cx="130" cy="14" r="5" fill="#ee7aa9"/><path d="M232 168 l7 -12 l7 12 z" fill="#46bfae"/><path d="M14 150 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
   </div>
   <p class="umb">Games</p><h1>Split</h1>
-  <p class="tag">Cut the wheel. Match every piece.</p>
-  <p class="wcta" id="wCta">Today’s kiwis are ready. Pick a level.</p>
+  <p class="tag">Cut the wheel. Match every piece.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="wStreak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s puzzles are ready. Pick a level.</p>
   <div class="wlevels" id="wLevels"></div>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <div class="adslot wad" id="wAd"></div>
   <p class="wday" id="wDay" hidden></p>
-  <p class="wday">🔥 <span id="wStreak">0</span> day streak</p>
+  
   <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a id="wPriv" href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 </section>
 
@@ -228,7 +230,7 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn reveal" id="reveal" type="button">Reveal</button>
   </div>
   <div class="stage" id="stage">
-    <svg class="board" id="board" viewBox="-100 -100 200 200" role="img" aria-label="Kiwi slice puzzle board"></svg>
+    <svg class="board" id="board" viewBox="-100 -100 200 200" role="img" aria-label="Split puzzle board"></svg>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
   <div class="pieces" id="pieces" aria-label="Pieces"></div>
@@ -685,8 +687,8 @@ function showDone(fresh){
   const o = document.createElement('div'); o.className = 'doneOverlay';
   o.innerHTML = `<div class="doneCard">
     <div class="eyebrow">${LV[level].name} · ${dayLabel()}</div>
-    ${d.revealed ? `<span class="badge rv">Solution revealed</span><h2>Here's how it splits</h2><p style="margin:0;color:var(--mute);font-size:.9rem">A new kiwi arrives tomorrow.</p>`
-      : `<span class="badge ${d.newBest ? 'nb' : ''}">${d.newBest ? 'New best time' : 'Kiwi split!'}</span><div class="big">${fmt(d.time)}</div>
+    ${d.revealed ? `<span class="badge rv">Solution revealed</span><h2>Here's how it splits</h2><p style="margin:0;color:var(--mute);font-size:.9rem">A new puzzle arrives tomorrow.</p>`
+      : `<span class="badge ${d.newBest ? 'nb' : ''}">${d.newBest ? 'New best time' : 'Split!'}</span><div class="big">${fmt(d.time)}</div>
       <div class="cstats"><div class="cstat"><b>${d.hints}</b><span>Hints</span></div><div class="cstat"><b>${best ? fmt(best.time) : '–'}</b><span>Best</span></div><div class="cstat"><b>${streak.last != null && streak.last >= DAY - 1 ? streak.n : 0}</b><span>Day streak</span></div></div>`}
     <div class="lbwrap" id="lbWrap"></div>
     <div class="acts">
@@ -719,7 +721,7 @@ function showViewbar(){
   const t = $('vbToggle');
   if (t) t.onclick = () => { viewMode = viewMode === 'mine' ? 'solution' : 'mine'; render(); showViewbar(); setStatus(viewMode === 'mine' ? 'Your board: cells marked ✕ were in the wrong piece. Green cells were never painted.' : 'The solution.'); };
   $('vbCard').onclick = () => { viewMode = 'solution'; showDone(false); };
-  setStatus(viewMode === 'mine' ? 'Your board: cells marked ✕ were in the wrong piece.' : (d.revealed ? 'The solution.' : 'Your finished kiwi.'));
+  setStatus(viewMode === 'mine' ? 'Your board: cells marked ✕ were in the wrong piece.' : (d.revealed ? 'The solution.' : 'Your finished puzzle.'));
 }
 function confetti(){
   const box = document.createElement('div'); box.className = 'confetti';
@@ -751,7 +753,7 @@ function goHome(){
     b.onclick = () => openLevel(lv);
     box.appendChild(b);
   });
-  $('wCta').textContent = allDone ? 'All done for today. New kiwis tomorrow!' : 'Today’s kiwis are ready. Pick a level.';
+  $('wCta').textContent = allDone ? 'All done for today. New puzzles tomorrow!' : 'Today’s puzzles are ready. Pick a level.';
   $('wDay').textContent = dayLabel();
   const stk = store.get('ks1-streak', { last:null, n:0 });
   $('wStreak').textContent = stk.last != null && stk.last >= DAY - 1 ? stk.n : 0;   // still alive if you played today or yesterday
@@ -763,9 +765,9 @@ $('wShare').onclick = share;
 // ---------- how to play ----------
 let howPage = 0;
 const HOW = [
-  { t:'Cut the kiwi', body:`<p>Slice the kiwi into pieces so that <b>every piece adds up to the number in the middle</b>.</p><div class="vis"><svg viewBox="-100 -100 200 200" id="howA"></svg><span class="arrow">→</span><svg viewBox="-100 -100 200 200" id="howB"></svg></div>` },
+  { t:'Cut the wheel', body:`<p>Cut the wheel into pieces so that <b>every piece adds up to the number in the middle</b>.</p><div class="vis"><svg viewBox="-100 -100 200 200" id="howA"></svg><span class="arrow">→</span><svg viewBox="-100 -100 200 200" id="howB"></svg></div>` },
   { t:'One circle per piece', body:`<ul><li>Each piece holds exactly <b>one circled number</b>.</li><li><b>Drag</b> from a circled number to paint its piece. Drag from any painted cell to keep growing it.</li><li>A piece must be <b>joined in one part</b>.</li><li>Striped cells are locked in place.</li></ul>` },
-  { t:'Tips', body:`<ul><li>The chips under the kiwi show each piece's total. They turn green when a piece is right.</li><li><b>Tap</b> a cell of the chosen piece to clear it. <b>Undo</b> takes back your last move.</li><li><b>Hint</b> locks in one correct cell. <b>Reveal</b> shows the answer but ends the level for today.</li><li>The timer starts on your first move and pauses when you leave.</li></ul>` },
+  { t:'Tips', body:`<ul><li>The chips under the wheel show each piece's total. They turn green when a piece is right.</li><li><b>Tap</b> a cell of the chosen piece to clear it. <b>Undo</b> takes back your last move.</li><li><b>Hint</b> locks in one correct cell. <b>Reveal</b> shows the answer but ends the level for today.</li><li>The timer starts on your first move and pauses when you leave.</li></ul>` },
 ];
 function demoPuzzle(){
   // 2 rings x 6 slices, target 10, three pieces
@@ -915,7 +917,7 @@ function drawBoard(){
     const row = (r, i) => `<li${r.name.toLowerCase() === me ? ' class="me"' : ''}><span class="rk">${i + 1}</span><span class="nm">${escH(r.name)}</span><span class="sc"><b>${fmt(r.secs)}</b><small>${wk ? r.n + ' solved' : 'Solved'}${r.hints ? ' · ' + hintTxt(r.hints) : ''}</small></span></li>`;
     h += rk.length ? `<p class="lbtop">Top ${Math.min(20, rk.length)}${rk.length > 20 ? ' of ' + rk.length + ' players' : ''}</p><ol class="lbl">` + rk.slice(0, 20).map(row).join('') +
       (myIdx >= 20 ? '<li class="gap" aria-hidden="true">⋯</li>' + row(rk[myIdx], myIdx) : '') + '</ol>' : '<p class="lbfoot">No scores yet. Be the first!</p>';
-    h += `<p class="lbfoot">${wk ? 'Last 7 days: ranked by kiwis solved, then total time, then fewest hints.' : 'One new kiwi per level each day. Ranked by time, then fewest hints.'} Revealed puzzles don’t count.</p>`;
+    h += `<p class="lbfoot">${wk ? 'Last 7 days: ranked by puzzles solved, then total time, then fewest hints.' : 'One new puzzle per level each day. Ranked by time, then fewest hints.'} Revealed puzzles don’t count.</p>`;
   }
   h += '<button type="button" class="btn" id="lbShare">Share with friends</button><button type="button" class="btn primary" id="lbClose">Close</button>';
   $('lbSheet').innerHTML = h; $('lbModal').hidden = false;
@@ -935,7 +937,7 @@ $('lbModal').addEventListener('click', async e => {
   if (t.dataset.lbr) return openBoard(LBUI && LBUI.level, t.dataset.lbr);
   if (t.id === 'lbShare'){
     const u = LBUI, rk = u && u.rows ? lbRank(u.rows) : [];
-    const text = rk.length ? `Split ${LV[u.level].name} leaderboard (${u.range === 'week' ? 'last 7 days' : 'today'}): #1 ${rk[0].name} in ${fmt(rk[0].secs)}. Can you beat it?` : 'Think you can beat me at Split? A daily kiwi-slicing puzzle.';
+    const text = rk.length ? `Split ${LV[u.level].name} leaderboard (${u.range === 'week' ? 'last 7 days' : 'today'}): #1 ${rk[0].name} in ${fmt(rk[0].secs)}. Can you beat it?` : 'Think you can beat me at Split? A daily slicing puzzle.';
     try { if (navigator.share){ await navigator.share({ title:'Split · Games', text, url: shareURL() }); return; } } catch(err){ if (err && err.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text + ' ' + shareURL()); t.textContent = 'Copied! Paste it to a friend'; } catch(err){ toast('Couldn’t copy from here'); }
   }
@@ -954,4 +956,5 @@ goHome();
 if (!store.get('ks1-seenHow', 0)) setTimeout(openHow, 400);
 window.__ks = { get S(){ return S; }, get P(){ return P; }, openLevel, cellAt, B: () => B };
 </script>
+<script>(()=>{const n=document.getElementById('wStreak'),b=document.getElementById('tStreak');if(!n||!b)return;const u=()=>{const v=parseInt(n.textContent,10)||0;b.hidden=v<1;b.setAttribute('aria-label',v+' day streak');};new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u();})();</script>
 </body></html>

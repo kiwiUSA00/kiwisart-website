@@ -22,6 +22,7 @@ a{color:inherit}
 .btn:active{transform:translateY(2px)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*:not(.art *):not(.hero *){animation:none!important;transition:none!important}}
+.lvls .stk{margin-left:auto;padding:0 5px;flex:none;border-radius:999px;background:rgba(242,183,5,.25);color:var(--ink);font-weight:800}
 </style></head><body>
 
 <style>
@@ -49,7 +50,7 @@ a{color:inherit}
 @keyframes twinkle{50%{opacity:.3;transform:scale(.7) rotate(20deg)}}
 </style>
 <header class="hero">
-  <div class="hlogo" role="img" aria-label="Games: the Tally domino and the Split kiwi">
+  <div class="hlogo" role="img" aria-label="Games: the Tally domino and the Split wheel">
     <svg viewBox="0 0 330 200" aria-hidden="true" class="shd"><ellipse cx="165" cy="188" rx="128" ry="8" fill="rgba(20,20,20,.16)"/></svg>
     <svg viewBox="0 0 330 200" aria-hidden="true" class="kiw1"><g transform="translate(236 104) scale(.95) translate(-130 -118)"><g transform="rotate(-5 130 118)"><circle cx="130" cy="118" r="68" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="130" cy="118" r="57" fill="#b6dc74"/><path d="M130 118L130.0 61.0A57 57 0 0 1 187.0 118.0Z" fill="#f5a04c"/><path d="M130 118L130.0 175.0A57 57 0 0 1 73.0 118.0Z" fill="#46bfae"/><line x1="130.0" y1="88.0" x2="130.0" y2="61.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="160.0" y1="118.0" x2="187.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="130.0" y1="148.0" x2="130.0" y2="175.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="100.0" y1="118.0" x2="73.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="118" r="57" fill="none" stroke="#141414" stroke-width="4"/><circle cx="130" cy="118" r="29" fill="#fffdf6" stroke="#141414" stroke-width="5"/><g class="eyes"><circle cx="120" cy="113" r="5.6" fill="#141414"/><circle cx="140" cy="113" r="5.6" fill="#141414"/><circle cx="121.6" cy="111" r="1.8" fill="#fffdf6"/><circle cx="141.6" cy="111" r="1.8" fill="#fffdf6"/></g><circle class="cheek" cx="113" cy="123" r="4.5" fill="#f5a04c"/><circle class="cheek" cx="147" cy="123" r="4.5" fill="#f5a04c"/><path d="M122 125 Q130 134 138 125" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g></g></svg>
     <svg viewBox="0 0 330 200" aria-hidden="true" class="dom1"><g transform="translate(-28 22) rotate(-9 130 124)">
@@ -110,8 +111,8 @@ a{color:inherit}
     </div></div>
     <div class="body">
       <h2>Tally</h2>
-      <p>Place every domino so each row and column adds up.</p>
-      <div class="lvls" id="tallyLv"><span>4 levels today</span></div>
+      <p>Place dominoes. Make it add up.</p>
+      <div class="lvls" id="tallyLv"><span></span></div>
       <div class="go"><span class="btn">Play</span></div>
     </div>
   </a>
@@ -123,8 +124,8 @@ a{color:inherit}
     </div></div>
     <div class="body">
       <h2>Split</h2>
-      <p>Cut the kiwi into pieces that all add up to the same number.</p>
-      <div class="lvls" id="splitLv"><span>4 levels today</span></div>
+      <p>Cut the wheel. Match every piece.</p>
+      <div class="lvls" id="splitLv"><span></span></div>
       <div class="go"><span class="btn">Play</span></div>
     </div>
   </a>
@@ -139,8 +140,8 @@ a{color:inherit}
     </div></div>
     <div class="body">
       <h2>Balance</h2>
-      <p>Hang every kiwi so each beam of the mobile balances.</p>
-      <div class="lvls" id="balanceLv"><span>4 levels today</span></div>
+      <p>Hang the weights. Balance the beams.</p>
+      <div class="lvls" id="balanceLv"><span></span></div>
       <div class="go"><span class="btn">Play</span></div>
     </div>
   </a>
@@ -167,8 +168,8 @@ a{color:inherit}
   </div></div></div>
     <div class="body">
       <h2>Peel</h2>
-      <p>Peel letters off two words, one at a time. Every step must still spell a word.</p>
-      <div class="lvls" id="peelLv"><span>4 levels today</span></div>
+      <p>Peel a letter. Keep it a word.</p>
+      <div class="lvls" id="peelLv"><span></span></div>
       <div class="go"><span class="btn">Play</span><span class="new">New</span></div>
     </div>
   </a>
@@ -197,8 +198,8 @@ a{color:inherit}
   </div></div></div>
     <div class="body">
       <h2>Ripple</h2>
-      <p>Drop pebbles so their ripples bring every number down to zero.</p>
-      <div class="lvls" id="rippleLv"><span>4 levels today</span></div>
+      <p>Drop pebbles. Find the picture.</p>
+      <div class="lvls" id="rippleLv"><span></span></div>
       <div class="go"><span class="btn">Play</span><span class="new">New</span></div>
     </div>
   </a>
@@ -313,7 +314,26 @@ const doneFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s &
   const done = lv.map(l => { try { return isDone(l); } catch(e){ return false; } });
   const n = done.filter(Boolean).length, box = $(id); box.textContent = '';
   done.forEach((d, i) => { const e = document.createElement('i'); if (d) e.className = 'done'; e.title = names[i] + (d ? ': done' : ''); box.appendChild(e); });
-  const t = document.createElement('span'); t.textContent = n === 4 ? 'All done today' : n ? `${n} of 4 done` : '4 levels today'; box.appendChild(t);
+  const t = document.createElement('span'); t.textContent = n === 4 ? 'All done' : n ? `${n}/4` : ''; t.title = '4 levels today'; box.appendChild(t);
+});
+
+// Day streak per game, shown at the right of the level dots (hidden at 0)
+const ymdOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function tallyStreak(){
+  const days = new Set();
+  Object.keys(tTimes).forEach(k => { if (tTimes[k] && tTimes[k].best) days.add(k.split(':')[0]); });
+  Object.keys(tRun).forEach(k => { if (tRun[k] && tRun[k].solved && !tRun[k].peeked) days.add(k.split(':')[0]); });
+  const d = new Date(now); let n = 0;
+  if (!days.has(ymdOf(d))) d.setDate(d.getDate() - 1);
+  while (days.has(ymdOf(d)) && n < 5000){ n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const keyStreak = key => () => { const s = get(key); if (!s || s.last == null || s.last < DAY - 1) return 0; return +(s.n != null ? s.n : s.count) || 0; };
+[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['peelLv', keyStreak('kp1-streak')], ['rippleLv', keyStreak('kr1-streak')]].forEach(([id, f]) => {
+  let n = 0; try { n = f(); } catch(e){}
+  if (n < 1) return;
+  const b = document.createElement('b'); b.className = 'stk'; b.textContent = '🔥 ' + n; b.title = n + ' day streak'; b.setAttribute('aria-label', n + ' day streak');
+  $(id).appendChild(b);
 });
 
 // ---------- ads + analytics (switched on in config.js) ----------

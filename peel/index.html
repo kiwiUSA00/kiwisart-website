@@ -184,12 +184,14 @@ body:not(.welcoming) .welcome{display:none}
 .welcome{position:relative}.hubBtn{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;box-shadow:0 2px 0 rgba(20,20,20,.2);z-index:5}.hubBtn:active{transform:translateY(1px)}.hubBtn:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 #postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
 #mLb{z-index:55}
-.tag{white-space:nowrap}
+p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
 </style></head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
   <a class="hubBtn" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
-  <div class="wlogo" role="img" aria-label="Peel logo: a smiling kiwi above the letters P, E, E, L; one E is peeled off and falls">
+  <div class="wlogo" role="img" aria-label="Peel logo: a smiling face above the letters P, E, E, L; one E is peeled off and falls">
 <svg viewBox="0 0 260 200" aria-hidden="true">
   <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
   <g class="kiwi">
@@ -210,13 +212,13 @@ body:not(.welcoming) .welcome{display:none}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="22" cy="40" r="6" fill="#46bfae"/><circle cx="240" cy="34" r="5" fill="#f5a04c"/><circle cx="62" cy="14" r="5" fill="#ee7aa9"/><path d="M226 100 l7 -12 l7 12 z" fill="#a78bea"/><path d="M26 100 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
   </div>
   <p class="umb">Games</p><h1>Peel</h1>
-  <p class="tag">Peel a letter. Keep it a word.</p>
-  <p class="wcta" id="wCta">Today’s words are ready. Pick a level.</p>
+  <p class="tag">Peel a letter. Keep it a word.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s words are ready. Pick a level.</p>
   <div class="wlevels" id="levels"></div>
   <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
   <div class="ad" id="ad1"></div>
   <p class="wday" id="dateline" hidden></p>
-  <p class="wday">🔥 <span id="streak">0</span> day streak</p>
+  
   <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 </section>
 
@@ -574,4 +576,5 @@ if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);
 window.__peel={get S(){return S;},LV,DAY,openLevel};
 })();
 </script>
+<script>(()=>{const n=document.getElementById('streak'),b=document.getElementById('tStreak');if(!n||!b)return;const u=()=>{const v=parseInt(n.textContent,10)||0;b.hidden=v<1;b.setAttribute('aria-label',v+' day streak');};new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u();})();</script>
 </body></html>
