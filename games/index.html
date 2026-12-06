@@ -23,6 +23,13 @@ a{color:inherit}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*:not(.art *):not(.hero *){animation:none!important;transition:none!important}}
 .lvls .stk{margin-left:auto;padding:0 5px;flex:none;border-radius:999px;background:rgba(242,183,5,.25);color:var(--ink);font-weight:800}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.head h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head .btn{flex:none;min-height:32px;padding:3px 14px;font-size:.82rem}
+.body{justify-content:flex-start}
+.game:last-child:nth-child(odd) .body{justify-content:center}
+@media (max-width:360px){.body{padding-left:10px!important;padding-right:10px!important}.head{gap:5px}.head h2{font-size:.98rem!important}.head .btn{min-height:28px;padding:2px 8px;font-size:.74rem}}
+.hero p.htag{white-space:nowrap;max-width:none}
 </style></head><body>
 
 <style>
@@ -63,7 +70,7 @@ a{color:inherit}
     <svg viewBox="0 0 330 200" aria-hidden="true" class="sp"><circle cx="18" cy="40" r="6" fill="#46bfae"/><circle cx="318" cy="22" r="5" fill="#f5a04c"/><circle cx="150" cy="10" r="5" fill="#ee7aa9"/><path d="M306 172 l7 -12 l7 12 z" fill="#a78bea"/><path d="M8 158 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></svg>
   </div>
   <h1>Games</h1>
-  <p>Free puzzle games with new puzzles every day. No sign-up, just play.</p>
+  <p class="htag">New puzzles daily. No sign-up.</p>
   <div class="today" id="today"></div>
 </header>
 
@@ -110,10 +117,9 @@ a{color:inherit}
       <svg viewBox="0 0 260 200" class="wd"><g transform="rotate(-5 130 124)"><rect x="50" y="86" width="160" height="80" rx="20" fill="#fffdf6" stroke="#141414" stroke-width="6"/><line x1="130" y1="94" x2="130" y2="158" stroke="#141414" stroke-width="4" stroke-linecap="round" opacity=".5"/><g class="eyes"><circle cx="84" cy="116" r="8.5" fill="#141414"/><circle cx="110" cy="116" r="8.5" fill="#141414"/><circle cx="86.5" cy="113" r="2.6" fill="#fffdf6"/><circle cx="112.5" cy="113" r="2.6" fill="#fffdf6"/></g><circle class="cheek" cx="74" cy="138" r="7" fill="#f5a04c"/><circle class="cheek" cx="120" cy="138" r="7" fill="#f5a04c"/><path d="M146 124 Q170 152 194 124" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/></g></svg>
     </div></div>
     <div class="body">
-      <h2>Tally</h2>
+      <div class="head"><h2>Tally</h2><span class="btn">Play</span></div>
       <p>Place dominoes. Make it add up.</p>
       <div class="lvls" id="tallyLv"><span></span></div>
-      <div class="go"><span class="btn">Play</span></div>
     </div>
   </a>
   <a class="game split" href="https://kiwisart.com/split/" data-path="/split/">
@@ -123,10 +129,9 @@ a{color:inherit}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="spk"><g><circle cx="20" cy="30" r="6" fill="#46bfae"/><circle cx="238" cy="20" r="5" fill="#f5a04c"/><circle cx="130" cy="14" r="5" fill="#ee7aa9"/><path d="M232 168 l7 -12 l7 12 z" fill="#46bfae"/><path d="M14 150 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
     </div></div>
     <div class="body">
-      <h2>Split</h2>
+      <div class="head"><h2>Split</h2><span class="btn">Play</span></div>
       <p>Cut the wheel. Match every piece.</p>
       <div class="lvls" id="splitLv"><span></span></div>
-      <div class="go"><span class="btn">Play</span></div>
     </div>
   </a>
   <a class="game balance" href="https://kiwisart.com/balance/" data-path="/balance/">
@@ -139,10 +144,9 @@ a{color:inherit}
 
     </div></div>
     <div class="body">
-      <h2>Balance</h2>
+      <div class="head"><h2>Balance</h2><span class="btn">Play</span></div>
       <p>Hang the weights. Balance the beams.</p>
       <div class="lvls" id="balanceLv"><span></span></div>
-      <div class="go"><span class="btn">Play</span></div>
     </div>
   </a>
   <a class="game peel" href="https://kiwisart.com/peel/" data-path="/peel/">
@@ -167,10 +171,9 @@ a{color:inherit}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="22" cy="40" r="6" fill="#46bfae"/><circle cx="240" cy="34" r="5" fill="#f5a04c"/><circle cx="62" cy="14" r="5" fill="#ee7aa9"/><path d="M226 100 l7 -12 l7 12 z" fill="#a78bea"/><path d="M26 100 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
   </div></div></div>
     <div class="body">
-      <h2>Peel</h2>
+      <div class="head"><h2>Peel</h2><span class="btn">Play</span></div>
       <p>Peel a letter. Keep it a word.</p>
       <div class="lvls" id="peelLv"><span></span></div>
-      <div class="go"><span class="btn">Play</span><span class="new">New</span></div>
     </div>
   </a>
   <a class="game ripple" href="https://kiwisart.com/ripple/" data-path="/ripple/">
@@ -197,10 +200,9 @@ a{color:inherit}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="22" cy="40" r="6" fill="#46bfae"/><circle cx="240" cy="34" r="5" fill="#f5a04c"/><circle cx="86" cy="18" r="5" fill="#ee7aa9"/><path d="M226 92 l7 -12 l7 12 z" fill="#a78bea"/><path d="M30 96 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
   </div></div></div>
     <div class="body">
-      <h2>Ripple</h2>
+      <div class="head"><h2>Ripple</h2><span class="btn">Play</span></div>
       <p>Drop pebbles. Find the picture.</p>
       <div class="lvls" id="rippleLv"><span></span></div>
-      <div class="go"><span class="btn">Play</span><span class="new">New</span></div>
     </div>
   </a>
 </main>
