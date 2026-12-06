@@ -1853,6 +1853,8 @@ initStore();
 // Day streak for the home screen: consecutive days (ending today, or yesterday if today isn't solved yet)
 // with at least one solved level. Uses what Tally already saves: a best time in hd-times or a solved run in hd-run.
 (function(){
+  // one shared leaderboard name: undo the quoted form older Peel/Ripple builds saved in 'hd-name'
+  try { const v = localStorage.getItem('hd-name'); if (v && v.charAt(0) === '"') localStorage.setItem('hd-name', JSON.parse(v)); } catch(e){}
   function read(k){ try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch(e){ return {}; } }
   function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function streak(){

@@ -891,7 +891,9 @@ function playerId(){   // shared with Tally (same site, same device ID)
   }
   return p;
 }
-const myName = () => lsGet('kb1-name') || lsGet('ks1-name') || lsGet('hd-name') || '';
+// one shared name for every game: plain text in 'hd-name' (also undo the quoted form older Peel/Ripple builds saved)
+function unquote(v){ if (v && v.charAt(0) === '"'){ try { v = JSON.parse(v); lsSet('hd-name', v); } catch(e){} } return v; }
+const myName = () => unquote(lsGet('hd-name')) || lsGet('kb1-name') || '';
 function lbHeaders(extra){
   const c = lbConf(), h = { apikey: c.key, 'Content-Type': 'application/json' };
   if (/^eyJ/.test(c.key)) h.Authorization = 'Bearer ' + c.key;
@@ -928,7 +930,7 @@ function lbBlock(){
 function renderLB(){ const w = $('lbWrap'); if (w) w.innerHTML = lbBlock(); }
 async function lbSubmit(name){
   name = cleanName(name); if (!name || !S || !S.done || S.done.revealed || !lbOn()) return;
-  lsSet('kb1-name', name);
+  lsSet('kb1-name', name); lsSet('hd-name', name);
   const lv = level, st = S;
   st.lb = { state:'posting', name }; renderLB();
   try {
