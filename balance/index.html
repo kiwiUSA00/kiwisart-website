@@ -963,7 +963,8 @@ function drawBoard(){
       (myIdx >= 20 ? '<li class="gap" aria-hidden="true">⋯</li>' + row(rk[myIdx], myIdx) : '') + '</ol>' : '<p class="lbfoot">No scores yet. Be the first!</p>';
     h += `<p class="lbfoot">${wk ? 'Last 7 days: ranked by mobiles solved, then total time, then fewest hints.' : 'One new mobile per level each day. Ranked by time, then fewest hints.'} Revealed puzzles don’t count.</p>`;
   }
-  h += '<button type="button" class="btn" id="lbShare">Share with friends</button><button type="button" class="btn primary" id="lbClose">Close</button>';
+  const lvSt = store.get(key(u.level), null), canPlay = !(lvSt && lvSt.done);
+  h += (canPlay ? `<button type="button" class="btn primary" data-lbplay="${u.level}">Play ${LV[u.level].name} →</button>` : '') + '<button type="button" class="btn" id="lbShare">Share with friends</button><button type="button" class="btn' + (canPlay ? '' : ' primary') + '" id="lbClose">Close</button>';
   $('lbSheet').innerHTML = h; $('lbModal').hidden = false;
 }
 async function openBoard(lv, range){
@@ -977,6 +978,7 @@ function closeBoard(){ $('lbModal').hidden = true; LBUI = null; lastT = performa
 $('lbModal').addEventListener('click', async e => {
   const t = e.target;
   if (t === $('lbModal') || t.id === 'lbClose') return closeBoard();
+  if (t.dataset.lbplay){ const lv = t.dataset.lbplay; closeBoard(); if (!(lv === level && S && !S.done && !document.body.classList.contains('welcoming'))) openLevel(lv); return; }
   if (t.dataset.lbl) return openBoard(t.dataset.lbl, LBUI && LBUI.range);
   if (t.dataset.lbr) return openBoard(LBUI && LBUI.level, t.dataset.lbr);
   if (t.id === 'lbShare'){

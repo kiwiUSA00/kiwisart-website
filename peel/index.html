@@ -289,6 +289,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   <div class="lbtabs" id="lbLv"></div>
   <div class="lbtabs" id="lbRange"><button class="lbt" data-r="1" aria-pressed="true">Today</button><button class="lbt" data-r="7" aria-pressed="false">Last 7 days</button></div>
   <div id="lbBody" style="min-height:80px"></div>
+  <button class="btn primary" id="lbPlay" type="button" hidden></button>
   <button class="btn" onclick="closeM('mLb')">Close</button>
 </div></div>
 
@@ -543,6 +544,8 @@ function openLb(lvn,range){
   lbLv=lvn||lbLv;lbR=range||lbR;$('lbLv').innerHTML='';
   LV.forEach(l=>{const t=document.createElement('button');t.type='button';t.className='lbt';t.setAttribute('aria-pressed',l.n===lbLv?'true':'false');t.textContent=l.t;t.onclick=()=>openLb(l.n,lbR);$('lbLv').appendChild(t);});
   document.querySelectorAll('#lbRange .lbt').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.r===lbR?'true':'false'));
+  {const lv=LV.find(l=>l.n===lbLv),st=lv?status(lv):'done',pb=$('lbPlay');pb.hidden=!(st==='new'||st==='play');
+   if(lv){pb.textContent=(st==='play'?'Continue ':'Play ')+lv.t+' →';pb.onclick=()=>{closeM('mLb');closeM('mWin');const here=S&&S.lv===lv&&S.st==='play'&&!document.body.classList.contains('welcoming');if(here)return;if(S)pause();openLevel(lv);};}}
   openM('mLb');loadLb();
 }
 document.querySelectorAll('#lbRange .lbt').forEach(t=>t.onclick=()=>openLb(lbLv,+t.dataset.r));

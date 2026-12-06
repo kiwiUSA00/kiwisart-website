@@ -1432,7 +1432,8 @@ function drawBoard(){
     h += '<p class="st lbfoot" style="text-align:center">' + (wk ? 'Last 7 days: ranked by puzzles solved, then total time, then fewest hints.' : 'One new puzzle per level each day. Ranked by time, then fewest hints.') + ' Revealed puzzles do not count.</p>';
   }
   h += '<button type="button" class="btn" id="lbShare" style="margin-top:8px">Share with friends</button>';
-  showModal(h, {ok:'Close'});
+  const playBtn = levelDone(u.level) ? '' : '<button type="button" class="btn primary" data-lbplay="' + u.level + '">Play ' + LV_SHORT[u.level] + ' \u2192</button>';
+  showModal(h, {ok:'Close', extra: playBtn});
 }
 async function openBoard(level, range){
   if (!lbOn()) return;
@@ -1641,6 +1642,7 @@ document.addEventListener('click', e => {
   if (q('[data-closedone]')){ S.doneOpen = false; renderAll(); return; }
   if (q('[data-playnext]')){ $('modal').hidden = true; const nx = nextRef(); if (nx) return betweenLevels(() => load(nx[0], nx[1])); }
   if (q('[data-gohome]')){ $('modal').hidden = true; return goHome(); }
+  if ((el = q('[data-lbplay]'))){ $('modal').hidden = true; LBUI = null; if (S) S.doneOpen = false; return enterGame(false, el.dataset.lbplay); }
   if ((el = q('[data-next]'))) return load(S.level, +el.dataset.next);
   if ((el = q('[data-lv]'))) return load(el.dataset.lv, 0);
   if ((el = q('[data-pz]'))) return load(S.level, +el.dataset.pz);
