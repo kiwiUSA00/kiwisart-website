@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:11:17.857Z",
+ "updated": "2026-12-06T07:43:01.270Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -14,200 +14,10 @@
    "home": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx"
   }
  },
- "errors": [],
+ "errors": [
+  "permits: 503 https://data.cityofnewyork.us/resource/tvpp-9vvx.json?%24where=event_borough%3D%27Brooklyn%27+AND+event_type+in%28%27Street+Festival%27%2C%27Single+Block+Festival%27%2C%27Block+Party%27%2C%27Parade%27%2C%27Farmers+Market%27%2C%27Plaza+Event%27%2C%27Plaza+Partner+Event%27%2C%27Open+Street+Partner+Event%27%29+AND+end_date_time+%3E%3D+%272026-12-06T00%3A00%3A00%27+AND+start_date_time+%3C+%272027-03-01T00%3A00%3A00%27&%24order=start_date_time&%24limit=2000"
+ ],
  "events": [
-  {
-   "id": "ppa:10025472-1796454000-1796468400@www.prospectpark.org",
-   "title": "NYCRUNS Ugly Sweater 5K",
-   "start": "2026-12-05T07:00:00",
-   "end": "2026-12-05T11:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Join NYCRUNS for the Ugly Sweater 5K in Prospect Park. What’s better than a few festive holiday sweaters? A whole park full of them! Don your most delightfully tacky holiday knit—or whatever you feel most comfortable…",
-   "tags": [
-    "Running + Walking"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/6e/54/6e548d8e-abdd-448a-90ef-19dfef680f53/turkeytrotrunning.jpg",
-   "url": "https://www.prospectpark.org/event/nycruns-ugly-sweater-5k/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10024642-1796455800-1796459400@www.prospectpark.org",
-   "title": "FIDO Coffee Bark",
-   "start": "2026-12-05T07:30:00",
-   "end": "2026-12-05T08:30:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Coffee Bark is an opportunity for Brooklyn dog owners to chat over coffee and pastries while their dogs romp and play over dog biscuits. With dozens of dogs and people, Coffee Bark is an amazing sight. Look for coffee,…",
-   "tags": [
-    "Dogs",
-    "Free"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2021/06/RS1097_182-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/fido-coffee-bark-3/2026-12-05/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10001091-1796457600-1796486400@www.prospectpark.org",
-   "title": "Greenmarket at Grand Army Plaza",
-   "start": "2026-12-05T08:00:00",
-   "end": "2026-12-05T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
-   "tags": [
-    "Food",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2026-12-05/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10024615-1796464800-1796472000@www.prospectpark.org",
-   "title": "Introduction to Birdwatching Outings",
-   "start": "2026-12-05T10:00:00",
-   "end": "2026-12-05T12:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Whether you’re new to birding or looking to build your skills, this introductory outing is a great way to explore Prospect Park and learn about the birds that visit throughout the year. Join a member of the Brooklyn Bird…",
-   "tags": [
-    "Audubon Center",
-    "Birdwatching",
-    "Free",
-    "Nature Programs"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2026-12-05/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:992193",
-   "title": "Holiday Crafts - Music in the Plaza",
-   "start": "2026-12-05T11:30:00",
-   "end": "2026-12-05T17:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:967826",
-   "title": "Santa Land 7th Annual Community Parade",
-   "start": "2026-12-05T12:00:00",
-   "end": "2026-12-05T16:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Washington Avenue between Atlantic Avenue and Dean Street",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025449-1796473800-1796474700@www.prospectpark.org",
-   "title": "Skate with Santa at Lakeside",
-   "start": "2026-12-05T12:30:00",
-   "end": "2026-12-05T12:45:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Celebrate the holiday season with a magical skating experience at the LeFrak Center at Lakeside in Prospect Park! Santa Claus is trading his sleigh for a pair of skates and joining us on the ice for a limited time this…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-05/1/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025074-1796475600-1796482800@www.prospectpark.org",
-   "title": "Junior Volunteer Corps",
-   "start": "2026-12-05T13:00:00",
-   "end": "2026-12-05T15:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Join Prospect Park Alliance for our fall Junior Volunteer Corps! On select weekends, families and youth groups are invited to rake leaves at various locations around the park. All necessary tools will be provided. Open…",
-   "tags": [
-    "Environment",
-    "Free",
-    "Kids",
-    "Volunteer"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2025/11/RS2268_S06A1442-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/junior-volunteer-corps-8/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025450-1796481000-1796481900@www.prospectpark.org",
-   "title": "Skate with Santa at Lakeside",
-   "start": "2026-12-05T14:30:00",
-   "end": "2026-12-05T14:45:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Celebrate the holiday season with a magical skating experience at the LeFrak Center at Lakeside in Prospect Park! Santa Claus is trading his sleigh for a pair of skates and joining us on the ice for a limited time this…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-05/2/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:968140",
-   "title": "Tree Lighting Ceremony",
-   "start": "2026-12-05T17:30:00",
-   "end": "2026-12-05T20:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "82 Street between Colonial Road and Narrows Avenue",
-   "summary": "",
-   "tags": [
-    "Block Party"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025488-1796498100-1796502600@www.prospectpark.org",
-   "title": "Grand Army Plaza Menorah Lighting",
-   "start": "2026-12-05T19:15:00",
-   "end": "2026-12-05T20:30:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "The Largest Menorah in Brooklyn has been towering over New York since 1985 and is a must on everyone’s calendar, Jews and non-Jews alike. Every night of Chanukah, thousands celebrate with the accompaniment of live music…",
-   "tags": [
-    "Free",
-    "Holiday"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/Screen-Shot-2022-11-11-at-3.37.40-PM.png",
-   "url": "https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-05/",
-   "source": "ppa",
-   "canceled": false
-  },
   {
    "id": "bp:85513-1796515200-1796601599@www.brooklynbp.nyc.gov",
    "title": "2027 Brooklyn Pin Competition (Apply by December 6, 2026, at 11:59 PM.)",
@@ -220,57 +30,6 @@
    "image": null,
    "url": "https://www.brooklynbp.nyc.gov/event/2027-brooklyn-pin-competition-apply-by-december-6-2026-at-1159-pm/",
    "source": "bp",
-   "canceled": false
-  },
-  {
-   "id": "permits:898942",
-   "title": "Carroll Gardens Greenmarket Sunday",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Carroll Street between Smith Street and Court Street",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:898937",
-   "title": "Cortelyou Greenmarket Sunday",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Cortelyou Road between Rugby Road and Argyle Road",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:893705",
-   "title": "Down to Earth Park Slope Farmers Market",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "4th Street between Fifth Avenue and Dead End",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
    "canceled": false
   },
   {
@@ -310,23 +69,6 @@
    "canceled": false
   },
   {
-   "id": "permits:992464",
-   "title": "San Juan Diego",
-   "start": "2026-12-06T10:00:00",
-   "end": "2026-12-06T11:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "20 Avenue between Bay Ridge Parkway and 73 Street",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
    "id": "ppa:10025473-1796551200-1796556600@www.prospectpark.org",
    "title": "Urban Park Rangers | Doggie Day Hike",
    "start": "2026-12-06T10:00:00",
@@ -342,23 +84,6 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2026/10/DSC-0202-Nature-Exploration-Kids-Week-Bx-2-21-17-mp-cropped__66904b89bf04a.jpg",
    "url": "https://www.prospectpark.org/event/urban-park-rangers-doggie-day-hike/",
    "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:976868",
-   "title": "Winter Wonderland Holiday Block Party",
-   "start": "2026-12-06T12:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Tompkins Avenue between Putnam Avenue and Jefferson Avenue",
-   "summary": "",
-   "tags": [
-    "Block Party"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
    "canceled": false
   },
   {
@@ -443,23 +168,6 @@
    "image": null,
    "url": "https://www.brooklynbp.nyc.gov/event/narcan-training-for-restaurant-entertainment-nightlife-business-operators/",
    "source": "bp",
-   "canceled": false
-  },
-  {
-   "id": "permits:988834",
-   "title": "Flatbush Menorah Parade",
-   "start": "2026-12-07T18:00:00",
-   "end": "2026-12-07T19:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "841 Ocean Parkway",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
    "canceled": false
   },
   {
@@ -614,23 +322,6 @@
    "canceled": false
   },
   {
-   "id": "permits:992730",
-   "title": "Our Lady of Guadalupe",
-   "start": "2026-12-11T20:15:00",
-   "end": "2026-12-11T21:15:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Bleecker Street between Wyckoff Avenue and Irving Avenue",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
    "id": "ppa:10001092-1797062400-1797091200@www.prospectpark.org",
    "title": "Greenmarket at Grand Army Plaza",
    "start": "2026-12-12T08:00:00",
@@ -683,23 +374,6 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2026/10/DSC-0202-Nature-Exploration-Kids-Week-Bx-2-21-17-mp-cropped__66904b89bf04a.jpg",
    "url": "https://www.prospectpark.org/event/urban-park-rangers-puppet-making-and-puppet-show/",
    "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:991601",
-   "title": "A FAB Holiday Stroll",
-   "start": "2026-12-12T12:00:00",
-   "end": "2026-12-12T15:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Fowler Square Plaza: Fowler Square Plaza Lafayette Ave between Fulton St and S Elliott Pl",
-   "summary": "",
-   "tags": [
-    "Plaza Partner Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
    "canceled": false
   },
   {
@@ -876,23 +550,6 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
    "url": "https://www.prospectpark.org/event/winter-corps-5/2026-12-17/",
    "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:936858",
-   "title": "CHIPS Distribution",
-   "start": "2026-12-18T11:30:00",
-   "end": "2026-12-18T12:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
    "canceled": false
   },
   {
