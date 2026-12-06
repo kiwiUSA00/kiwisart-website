@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="description" content="Free daily puzzle games from kiwisart.com: Tally, Split, Balance and more. New puzzles every day, no sign-up."><meta property="og:title" content="Kiwi Games"><meta property="og:description" content="Free daily puzzle games. New puzzles every day, no sign-up."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Kiwi Games. Copyright (c) 2026 Troy Evans, kiwisart.com. All rights reserved. -->
+<title>Kiwi Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+/* VOICE: friendly, playful arcade shelf. IDEA: a games shelf where each game is a bright card with its own character.
+   PICTURE: the Kiwi characters (Tally's domino, Split's slice) bobbing together. COLOUR and TYPE: Tally's sky blue, ink outlines, level colours; Libre Franklin. LAYOUT: logo, then the game cards, then the ad and footer. */
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee; --c1:#46bfae; --c2:#ee7aa9; --gold:#f2b705; --ok:#1f9d57;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668; --ok:#4fc386; --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668; --ok:#4fc386; --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));overflow-x:clip}
+a{color:inherit}
+.btn{display:inline-grid;place-items:center;border:2px solid #141414;border-radius:999px;padding:8px 20px;font:800 .95rem var(--body);min-height:44px;text-decoration:none;color:#141414;background:#fff;transition:transform .08s}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*:not(.art *):not(.hero *){animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{max-width:980px;margin:0 auto;padding:28px 0 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hlogo{width:min(330px,82vw);aspect-ratio:330/200;position:relative}
+.hlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero h1{margin:6px 0 0;font:900 clamp(2.3rem,8vw,3.4rem)/1 var(--body);letter-spacing:-.03em}
+.hero p{margin:0;color:var(--mute);font-size:1.05rem;max-width:26em}
+.today{margin-top:6px;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* characters */
+.dom1{animation:bob 2.8s ease-in-out infinite;transform-origin:30% 70%}
+.kiw1{animation:bob 2.8s ease-in-out 1.4s infinite;transform-origin:70% 60%}
+.wdg1{animation:hop 2.8s cubic-bezier(.45,0,.3,1) 1.6s infinite}
+.shd{animation:shd 2.8s ease-in-out infinite;transform-origin:50% 92%}
+.eyes{animation:blink 4.4s infinite;transform-box:fill-box;transform-origin:center}
+.e2{animation-delay:1.3s}.e3{animation-delay:2.1s}
+.cheek{animation:blush 2.8s ease-in-out infinite;opacity:.7}
+.sp *{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sp :nth-child(2){animation-delay:.5s}.sp :nth-child(3){animation-delay:1s}.sp :nth-child(4){animation-delay:1.5s}.sp :nth-child(5){animation-delay:2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3.5%) rotate(-2deg)}}
+@keyframes hop{0%,100%{transform:translate(0,0) rotate(0)}40%{transform:translate(3%,-7%) rotate(8deg)}55%{transform:translate(3%,-7%) rotate(6deg)}85%{transform:translate(0,.5%) rotate(0)}}
+@keyframes shd{50%{transform:scaleX(.92);opacity:.75}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:.95}}
+@keyframes twinkle{50%{opacity:.3;transform:scale(.7) rotate(20deg)}}
+</style>
+<header class="hero">
+  <div class="hlogo" role="img" aria-label="Kiwi Games: the Tally domino and the Split kiwi">
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="shd"><ellipse cx="165" cy="188" rx="128" ry="8" fill="rgba(20,20,20,.16)"/></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="kiw1"><g transform="translate(236 104) scale(.95) translate(-130 -118)"><g transform="rotate(-5 130 118)"><circle cx="130" cy="118" r="68" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="130" cy="118" r="57" fill="#b6dc74"/><path d="M130 118L130.0 61.0A57 57 0 0 1 187.0 118.0Z" fill="#f5a04c"/><path d="M130 118L130.0 175.0A57 57 0 0 1 73.0 118.0Z" fill="#46bfae"/><line x1="130.0" y1="88.0" x2="130.0" y2="61.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="160.0" y1="118.0" x2="187.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="130.0" y1="148.0" x2="130.0" y2="175.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="100.0" y1="118.0" x2="73.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="118" r="57" fill="none" stroke="#141414" stroke-width="4"/><circle cx="130" cy="118" r="29" fill="#fffdf6" stroke="#141414" stroke-width="5"/><g class="eyes"><circle cx="120" cy="113" r="5.6" fill="#141414"/><circle cx="140" cy="113" r="5.6" fill="#141414"/><circle cx="121.6" cy="111" r="1.8" fill="#fffdf6"/><circle cx="141.6" cy="111" r="1.8" fill="#fffdf6"/></g><circle class="cheek" cx="113" cy="123" r="4.5" fill="#f5a04c"/><circle class="cheek" cx="147" cy="123" r="4.5" fill="#f5a04c"/><path d="M122 125 Q130 134 138 125" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g></g></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="dom1"><g transform="translate(-28 22) rotate(-9 130 124)">
+      <rect x="50" y="86" width="160" height="80" rx="20" fill="#fffdf6" stroke="#141414" stroke-width="6"/>
+      <line x1="130" y1="94" x2="130" y2="158" stroke="#141414" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <g class="eyes e3"><circle cx="84" cy="116" r="8.5" fill="#141414"/><circle cx="110" cy="116" r="8.5" fill="#141414"/><circle cx="86.5" cy="113" r="2.6" fill="#fffdf6"/><circle cx="112.5" cy="113" r="2.6" fill="#fffdf6"/></g>
+      <circle class="cheek" cx="74" cy="138" r="7" fill="#f5a04c"/><circle class="cheek" cx="120" cy="138" r="7" fill="#f5a04c"/>
+      <path d="M146 124 Q170 152 194 124" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+    </g></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="sp"><circle cx="18" cy="40" r="6" fill="#46bfae"/><circle cx="318" cy="22" r="5" fill="#f5a04c"/><circle cx="150" cy="10" r="5" fill="#ee7aa9"/><path d="M306 172 l7 -12 l7 12 z" fill="#a78bea"/><path d="M8 158 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></svg>
+  </div>
+  <h1>Kiwi Games</h1>
+  <p>Free puzzle games with new puzzles every day. No sign-up, just play.</p>
+  <div class="today" id="today"></div>
+</header>
+
+<style>
+.shelf{max-width:980px;margin:22px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.game{background:var(--card);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;border:2px solid #141414;transition:transform .15s}
+.game:hover{transform:translateY(-3px)}
+.art{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.art .fig{position:relative;width:62%;aspect-ratio:1.3}
+.art .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tally .art{background:linear-gradient(160deg,#cfe6ff,#a9d2f7)}
+.split .art{background:linear-gradient(160deg,#e3f5c8,#bfe39a)}
+.balance .art{background:linear-gradient(160deg,#fff3cf,#ffd98a)}
+.balance .btn{background:#f6c344}
+.bfig .bm>g{transform-box:view-box;transform-origin:130px 55px;animation:rock 3s ease-in-out infinite}
+.bfig .kl>g{animation:kl 3s ease-in-out infinite}
+.bfig .kr>g{animation:kr 3s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes kl{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}
+@keyframes kr{0%,100%{transform:translateY(-7px)}50%{transform:translateY(7px)}}
+.soon .art{background:repeating-linear-gradient(135deg,var(--tile) 0 14px,transparent 14px 28px)}
+.game .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.game h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.game p{margin:0;color:var(--mute);font-size:.95rem}
+.lvls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:700 .8rem var(--body);color:var(--mute)}
+.lvls i{width:14px;height:14px;border-radius:50%;border:2px solid #141414;background:var(--card)}
+.lvls i.done{background:var(--ok)}
+.go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px}
+.tally .btn{background:#ee7aa9}.split .btn{background:#6cc36c}
+.new{font:800 .7rem var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#141414;border-radius:999px;padding:3px 10px}
+.soon{border-style:dashed;box-shadow:none;cursor:default}
+.soon:hover{transform:none}
+.mystery{width:96px;height:96px;border-radius:24px;background:var(--card);border:3px dashed var(--mute);display:grid;place-items:center;font:900 3rem var(--body);color:var(--mute);animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(6deg) scale(1.05)}}
+.art .fig .dom{animation:bob 2.8s ease-in-out infinite}
+.art .fig .kw{animation:bob 2.8s ease-in-out .6s infinite}
+.art .fig .wd{animation:hop 2.8s cubic-bezier(.45,0,.3,1) .8s infinite}
+</style>
+<main class="shelf" aria-label="Games">
+  <a class="game tally" href="https://kiwisart.com/tally/" data-path="/tally/">
+    <div class="art"><div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 260 200" class="dom"><g transform="rotate(-17 55 100)"><rect x="24" y="36" width="62" height="124" rx="17" fill="#a78bea" stroke="#141414" stroke-width="6"/><line x1="30" y1="98" x2="80" y2="98" stroke="#141414" stroke-width="4" opacity=".5"/><g fill="#fffdf6"><circle cx="42" cy="54" r="7"/><circle cx="68" cy="54" r="7"/><circle cx="42" cy="80" r="7"/><circle cx="68" cy="80" r="7"/><circle cx="55" cy="130" r="7"/></g></g></svg>
+      <svg viewBox="0 0 260 200" class="kw"><g transform="rotate(15 205 92)"><rect x="174" y="28" width="62" height="124" rx="17" fill="#ee7aa9" stroke="#141414" stroke-width="6"/><line x1="180" y1="90" x2="230" y2="90" stroke="#141414" stroke-width="4" opacity=".5"/><g fill="#fffdf6"><circle cx="190" cy="46" r="7"/><circle cx="205" cy="60" r="7"/><circle cx="220" cy="74" r="7"/><circle cx="190" cy="108" r="7"/><circle cx="220" cy="134" r="7"/></g></g></svg>
+      <svg viewBox="0 0 260 200" class="wd"><g transform="rotate(-5 130 124)"><rect x="50" y="86" width="160" height="80" rx="20" fill="#fffdf6" stroke="#141414" stroke-width="6"/><line x1="130" y1="94" x2="130" y2="158" stroke="#141414" stroke-width="4" stroke-linecap="round" opacity=".5"/><g class="eyes"><circle cx="84" cy="116" r="8.5" fill="#141414"/><circle cx="110" cy="116" r="8.5" fill="#141414"/><circle cx="86.5" cy="113" r="2.6" fill="#fffdf6"/><circle cx="112.5" cy="113" r="2.6" fill="#fffdf6"/></g><circle class="cheek" cx="74" cy="138" r="7" fill="#f5a04c"/><circle class="cheek" cx="120" cy="138" r="7" fill="#f5a04c"/><path d="M146 124 Q170 152 194 124" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/></g></svg>
+    </div></div>
+    <div class="body">
+      <h2>Tally</h2>
+      <p>Place every domino so each row and column adds up.</p>
+      <div class="lvls" aria-hidden="true"><span>4 levels today</span></div>
+      <div class="go"><span class="btn">Play</span></div>
+    </div>
+  </a>
+  <a class="game split" href="https://kiwisart.com/split/" data-path="/split/">
+    <div class="art"><div class="fig" aria-hidden="true">
+<svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="132" cy="186" rx="96" ry="9" fill="rgba(20,20,20,.16)"/></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="kw"><g><g transform="rotate(-5 130 118)"><circle cx="130" cy="118" r="68" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="130" cy="118" r="57" fill="#b6dc74"/><path d="M130 118L130.0 61.0A57 57 0 0 1 187.0 118.0Z" fill="#f5a04c"/><path d="M130 118L130.0 175.0A57 57 0 0 1 73.0 118.0Z" fill="#46bfae"/><line x1="130.0" y1="88.0" x2="130.0" y2="61.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="160.0" y1="118.0" x2="187.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="130.0" y1="148.0" x2="130.0" y2="175.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="100.0" y1="118.0" x2="73.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="118" r="57" fill="none" stroke="#141414" stroke-width="4"/><circle cx="130" cy="118" r="29" fill="#fffdf6" stroke="#141414" stroke-width="5"/><g class="eyes"><circle cx="120" cy="113" r="5.6" fill="#141414"/><circle cx="140" cy="113" r="5.6" fill="#141414"/><circle cx="121.6" cy="111" r="1.8" fill="#fffdf6"/><circle cx="141.6" cy="111" r="1.8" fill="#fffdf6"/></g><circle class="cheek" cx="113" cy="123" r="4.5" fill="#f5a04c"/><circle class="cheek" cx="147" cy="123" r="4.5" fill="#f5a04c"/><path d="M122 125 Q130 134 138 125" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g></g></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="spk"><g><circle cx="20" cy="30" r="6" fill="#46bfae"/><circle cx="238" cy="20" r="5" fill="#f5a04c"/><circle cx="130" cy="14" r="5" fill="#ee7aa9"/><path d="M232 168 l7 -12 l7 12 z" fill="#46bfae"/><path d="M14 150 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
+    </div></div>
+    <div class="body">
+      <h2>Split</h2>
+      <p>Cut the kiwi into pieces that all add up to the same number.</p>
+      <div class="lvls" id="splitLv"><span>4 levels today</span></div>
+      <div class="go"><span class="btn">Play</span></div>
+    </div>
+  </a>
+  <a class="game balance" href="https://kiwisart.com/balance/" data-path="/balance/">
+    <div class="art"><div class="fig bfig" aria-hidden="true">
+<svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="100" ry="9" fill="rgba(20,20,20,.16)"/></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="kl"><g><line x1="48" y1="60" x2="48" y2="104" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="134" r="34" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="48" cy="134" r="24" fill="#b6dc74"/><circle cx="48" cy="134" r="14" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes"><circle cx="42" cy="131" r="3.4" fill="#141414"/><circle cx="54" cy="131" r="3.4" fill="#141414"/><circle cx="43" cy="129.8" r="1.1" fill="#fffdf6"/><circle cx="55" cy="129.8" r="1.1" fill="#fffdf6"/></g><path d="M43 138 Q48 143 53 138" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/><circle class="cheek" cx="33" cy="140" r="4" fill="#f5a04c"/><circle class="cheek" cx="63" cy="140" r="4" fill="#f5a04c"/></g></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="kr"><g><line x1="212" y1="60" x2="212" y2="96" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="212" cy="126" r="34" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="212" cy="126" r="24" fill="#b6dc74"/><circle cx="212" cy="126" r="14" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes e2"><circle cx="206" cy="123" r="3.4" fill="#141414"/><circle cx="218" cy="123" r="3.4" fill="#141414"/><circle cx="207" cy="121.8" r="1.1" fill="#fffdf6"/><circle cx="219" cy="121.8" r="1.1" fill="#fffdf6"/></g><path d="M207 130 Q212 135 217 130" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/><circle class="cheek" cx="197" cy="132" r="4" fill="#f5a04c"/><circle class="cheek" cx="227" cy="132" r="4" fill="#f5a04c"/></g></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="bm"><g><line x1="130" y1="6" x2="130" y2="46" stroke="#141414" stroke-width="5" stroke-linecap="round"/><rect x="22" y="46" width="216" height="18" rx="9" fill="#c78f5a" stroke="#141414" stroke-width="6"/><circle cx="130" cy="55" r="7" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="spk"><g><circle cx="16" cy="24" r="6" fill="#46bfae"/><circle cx="244" cy="22" r="5" fill="#f5a04c"/><circle cx="92" cy="12" r="5" fill="#ee7aa9"/><path d="M236 176 l7 -12 l7 12 z" fill="#a78bea"/><path d="M118 172 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
+
+    </div></div>
+    <div class="body">
+      <h2>Balance</h2>
+      <p>Hang every kiwi so each beam of the mobile balances.</p>
+      <div class="lvls" id="balanceLv"><span>4 levels today</span></div>
+      <div class="go"><span class="btn">Play</span><span class="new">New</span></div>
+    </div>
+  </a>
+  <div class="game soon" aria-label="More games coming soon">
+    <div class="art"><div class="mystery" aria-hidden="true">?</div></div>
+    <div class="body">
+      <h2>More on the way</h2>
+      <p>A new Kiwi Games puzzle is ripening. Check back soon.</p>
+    </div>
+  </div>
+</main>
+
+<style>
+.hubad{max-width:728px;margin:30px auto 0}
+.adcard{display:flex;flex-direction:column;gap:6px;border-top:2px dashed var(--line);padding-top:12px}
+.adcard .adlabel{font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center}
+.adcard ins{width:100%;min-height:60px;max-height:280px;border-radius:12px;overflow:hidden;background:var(--tile)}
+.adcard.unfilled,.noads .adslot{display:none!important}
+footer{max-width:980px;margin:30px auto 0;padding:0 0 30px;text-align:center;font-size:.85rem;color:var(--mute)}
+footer a{text-underline-offset:2px}
+
+/* ---- compact layout: 2 columns on phones, 4 across on wide screens ---- */
+.hero{padding:14px 0 0;gap:4px}
+.hlogo{width:min(210px,56vw)}
+.hero h1{font-size:clamp(1.9rem,7vw,2.6rem);margin-top:2px}
+.hero p{font-size:.92rem}
+.today{margin-top:2px}
+.shelf{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
+@media (min-width:820px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.game{border-radius:18px}
+.art{aspect-ratio:4/3}
+.art .fig{width:78%}
+.mystery{width:56px;height:56px;border-radius:16px;font-size:1.8rem;border-width:3px}
+.game .body{padding:10px 12px 12px;gap:5px}
+.game h2{font-size:1.08rem}
+.game p{font-size:.8rem;line-height:1.35}
+.lvls{font-size:.7rem;gap:4px}
+.lvls i{width:11px;height:11px}
+.go{padding-top:4px}
+.go .btn{min-height:36px;padding:4px 16px;font-size:.85rem}
+.new{font-size:.6rem;padding:2px 7px}
+.hubad{margin-top:20px}
+footer{margin-top:20px;padding-bottom:20px}
+@media (max-width:360px){.game p{display:none}}
+</style>
+<div class="adslot hubad" id="hubAd"></div>
+<footer>&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com">kiwisart.com</a> &middot; <a id="priv" href="https://kiwisart.com/games/privacy.html">Privacy</a> &middot; <a href="https://kiwisart.com/contact.html">Contact</a></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const onKiwi = /(^|\.)kiwisart\.com$/.test(location.hostname);
+const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
+// same day numbering as Split (day 0 = 6 Dec 2026)
+const now = new Date();
+const DAY = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 6)) / 864e5);
+$('today').textContent = now.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
+// on kiwisart.com use site-relative links so progress and links stay on the same site
+if (onKiwi){ document.querySelectorAll('[data-path]').forEach(a => a.href = a.dataset.path); $('priv').href = '/games/privacy.html'; }
+// Today's progress for Split and Balance, from this browser
+const lv = ['easy','medium','hard','insane'], names = ['Easy','Medium','Hard','Insane'];
+[['splitLv', 'ks1'], ['balanceLv', 'kb1']].forEach(([id, pre]) => {
+  const done = lv.map(l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && s.done); });
+  const n = done.filter(Boolean).length, box = $(id); box.textContent = '';
+  done.forEach((d, i) => { const e = document.createElement('i'); if (d) e.className = 'done'; e.title = names[i] + (d ? ': done' : ''); box.appendChild(e); });
+  const t = document.createElement('span'); t.textContent = n === 4 ? 'All done today' : n ? `${n} of 4 done today` : '4 levels today'; box.appendChild(t);
+});
+
+// ---------- ads + analytics (switched on in config.js) ----------
+const CFG = { ads:false, adsTest:false, ga:'', client:'ca-pub-1918382369099424', slot:'9753280555' };
+function init(){
+  Object.assign(CFG, window.KIWI_CONFIG || {});
+  const test = !!CFG.adsTest || /[?&]adtest=1\b/.test(location.search), on = !!CFG.ads || test;
+  if (CFG.ga && onKiwi){
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', CFG.ga);
+    const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga); document.head.appendChild(g);
+    document.querySelectorAll('.game[href]').forEach(a => a.addEventListener('click', () => gtag('event', 'select_game', { game: a.querySelector('h2').textContent })));
+  }
+  if (!on) return;
+  const a = document.createElement('script'); a.async = true; a.crossOrigin = 'anonymous';
+  a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CFG.client;
+  a.onerror = () => document.body.classList.add('noads');
+  document.head.appendChild(a);
+  const box = $('hubAd');
+  box.innerHTML = `<div class="adcard"><div class="adlabel">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="${CFG.client}" data-ad-slot="${CFG.slot}" data-ad-format="auto" data-full-width-responsive="true"${test ? ' data-adtest="on"' : ''}></ins></div>`;
+  const ins = box.querySelector('ins');
+  new MutationObserver(() => { if (ins.getAttribute('data-ad-status') === 'unfilled') box.firstChild.classList.add('unfilled'); }).observe(ins, { attributes:true, attributeFilter:['data-ad-status'] });
+  try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){}
+}
+if (onKiwi){ const c = document.createElement('script'); c.src = 'config.js'; c.onload = c.onerror = init; document.head.appendChild(c); } else init();
+}
+</script>
+</body></html>
