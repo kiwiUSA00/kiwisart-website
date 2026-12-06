@@ -111,7 +111,7 @@ a{color:inherit}
     <div class="body">
       <h2>Tally</h2>
       <p>Place every domino so each row and column adds up.</p>
-      <div class="lvls" aria-hidden="true"><span>4 levels today</span></div>
+      <div class="lvls" id="tallyLv"><span>4 levels today</span></div>
       <div class="go"><span class="btn">Play</span></div>
     </div>
   </a>
@@ -177,7 +177,7 @@ footer a{text-underline-offset:2px}
 .game .body{padding:10px 12px 12px;gap:5px}
 .game h2{font-size:1.08rem}
 .game p{font-size:.8rem;line-height:1.35}
-.lvls{font-size:.7rem;gap:4px}
+.lvls{font-size:.7rem;gap:4px;flex-wrap:nowrap;white-space:nowrap}
 .lvls i{width:11px;height:11px}
 .go{padding-top:4px}
 .go .btn{min-height:36px;padding:4px 16px;font-size:.85rem}
@@ -200,13 +200,18 @@ const DAY = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(
 $('today').textContent = now.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
 // on kiwisart.com use site-relative links so progress and links stay on the same site
 if (onKiwi){ document.querySelectorAll('[data-path]').forEach(a => a.href = a.dataset.path); $('priv').href = '/games/privacy.html'; }
-// Today's progress for Split and Balance, from this browser
+// Today's progress for each game, from this browser
 const lv = ['easy','medium','hard','insane'], names = ['Easy','Medium','Hard','Insane'];
-[['splitLv', 'ks1'], ['balanceLv', 'kb1']].forEach(([id, pre]) => {
-  const done = lv.map(l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && s.done); });
+// Tally keeps results by local date ("2026-12-06:easy-0"): a best time in hd-times, or solved/revealed in hd-run
+const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+const tTimes = get('hd-times') || {}, tRun = get('hd-run') || {};
+const tallyDone = l => { const k = `${ymd}:${l}-0`, t = tTimes[k], r = tRun[k]; return !!((t && t.best) || (r && (r.solved || r.peeked))); };
+const doneFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && s.done); };
+[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')]].forEach(([id, isDone]) => {
+  const done = lv.map(l => { try { return isDone(l); } catch(e){ return false; } });
   const n = done.filter(Boolean).length, box = $(id); box.textContent = '';
   done.forEach((d, i) => { const e = document.createElement('i'); if (d) e.className = 'done'; e.title = names[i] + (d ? ': done' : ''); box.appendChild(e); });
-  const t = document.createElement('span'); t.textContent = n === 4 ? 'All done today' : n ? `${n} of 4 done today` : '4 levels today'; box.appendChild(t);
+  const t = document.createElement('span'); t.textContent = n === 4 ? 'All done today' : n ? `${n} of 4 done` : '4 levels today'; box.appendChild(t);
 });
 
 // ---------- ads + analytics (switched on in config.js) ----------
