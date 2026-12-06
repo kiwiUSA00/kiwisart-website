@@ -184,6 +184,7 @@ body:not(.welcoming) .welcome{display:none}
 .welcome{position:relative}.hubBtn{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;box-shadow:0 2px 0 rgba(20,20,20,.2);z-index:5}.hubBtn:active{transform:translateY(1px)}.hubBtn:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 #postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
 #mLb{z-index:55}
+.tag{white-space:nowrap}
 </style></head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
@@ -209,7 +210,7 @@ body:not(.welcoming) .welcome{display:none}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="22" cy="40" r="6" fill="#46bfae"/><circle cx="240" cy="34" r="5" fill="#f5a04c"/><circle cx="62" cy="14" r="5" fill="#ee7aa9"/><path d="M226 100 l7 -12 l7 12 z" fill="#a78bea"/><path d="M26 100 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
   </div>
   <p class="umb">Games</p><h1>Peel</h1>
-  <p class="tag">Two new words every day. Peel the seeded letters one at a time and keep real words at every step.</p>
+  <p class="tag">Peel a letter. Keep it a word.</p>
   <p class="wcta" id="wCta">Today’s words are ready. Pick a level.</p>
   <div class="wlevels" id="levels"></div>
   <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
@@ -501,6 +502,8 @@ function showWin(){
   const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
   $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
   window.fillAd('ad3');openM('mWin');
+  /* like Tally: once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
 }
 $('bWHome').onclick=()=>{closeM('mWin');goHome();};
 $('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};

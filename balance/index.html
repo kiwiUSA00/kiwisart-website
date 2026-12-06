@@ -223,6 +223,7 @@ body:not(.welcoming) .welcome{display:none}
 .vis .cap{margin:0;font:800 .85rem var(--body);color:var(--mute);text-align:center}
 .okFlash{animation:okf .7s ease-out}
 .umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+.tag{white-space:nowrap}
 </style></head>
 <body class="welcoming">
 <section class="welcome" aria-label="Welcome">
@@ -235,7 +236,7 @@ body:not(.welcoming) .welcome{display:none}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="16" cy="24" r="6" fill="#46bfae"/><circle cx="244" cy="22" r="5" fill="#f5a04c"/><circle cx="92" cy="12" r="5" fill="#ee7aa9"/><path d="M236 176 l7 -12 l7 12 z" fill="#a78bea"/><path d="M118 172 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
   </div>
   <p class="umb">Games</p><h1>Balance</h1>
-  <p class="tag">A new kiwi mobile every day. Hang every kiwi so each beam balances.</p>
+  <p class="tag">Hang the weights. Balance the beams.</p>
   <p class="wcta" id="wCta">Today’s kiwis are ready. Pick a level.</p>
   <div class="wlevels" id="wLevels"></div>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
@@ -759,6 +760,8 @@ function showDone(fresh){
   });
   o.addEventListener('submit', ev => { if (ev.target.id === 'lbForm'){ ev.preventDefault(); lbSubmit($('lbName').value); } });
   if (fresh && !d.revealed) confetti();
+  // like Tally: once a name is saved, post automatically
+  if (fresh && !d.revealed && lbOn() && !(S.lb && (S.lb.state === 'posted' || S.lb.state === 'posting'))){ const nm = cleanName(lsGet('hd-name') || myName() || ''); if (nm) lbSubmit(nm); }
   setStatus(d.revealed ? 'Solution revealed. This level is finished for today.' : 'Solved! This level is finished for today.', d.revealed ? '' : 'good');
   $('viewbar').hidden = true;
 }
