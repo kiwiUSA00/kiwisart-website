@@ -192,6 +192,22 @@ body:not(.welcoming) .welcome{display:none}
 p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
 .tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
 .tstreak[hidden]{display:none}
+.race{display:flex;flex-direction:column;gap:3px;margin:6px auto 0;width:min(100%,360px);font:800 .74rem var(--body)}
+.race[hidden]{display:none}
+.rrow{display:grid;grid-template-columns:84px 1fr 40px;align-items:center;gap:6px}
+.rrow .rn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.rrow b{text-align:right}
+.rt{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.rt i{display:block;height:100%;width:0;border-radius:6px;background:var(--easy);transition:width .4s}
+.rt i.g{background:#a78bea}
+.ghostbtn{display:block;margin:6px auto 0;font-size:.8rem;padding:6px 14px}
+.ghostbtn[hidden]{display:none}
+.duelbanner{margin:10px auto 0;max-width:360px;background:color-mix(in srgb,#a78bea 25%,var(--card));border:2px solid #141414;border-radius:16px;padding:10px 12px;text-align:center;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.duelbanner[hidden]{display:none}
+.duelbanner p{margin:0}
+.duelres{margin:0;font-size:.88rem}.duelres.won{color:var(--ok)}.duelres.lost{color:var(--bad)}
+.duelhd{margin:4px 0 0;font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#duelWrap{width:100%;display:flex;flex-direction:column;gap:2px}
 </style></head>
 <body class="welcoming">
 <section class="welcome" aria-label="Welcome">
@@ -204,6 +220,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   <p class="umb">Games</p><h1>Split</h1>
   <p class="tag">Cut the wheel. Match every piece.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="wStreak">0</span></span></p>
   <p class="wcta" id="wCta" hidden>Today’s puzzles are ready. Pick a level.</p>
+  <div class="duelbanner" id="duelBanner" hidden></div>
   <div class="wlevels" id="wLevels"></div>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <div class="adslot wad" id="wAd"></div>
@@ -229,6 +246,8 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
     <button class="btn" id="clear" type="button">Clear</button>
     <button class="btn reveal" id="reveal" type="button">Reveal</button>
   </div>
+  <div class="race" id="race" hidden><div class="rrow"><span class="rn">You</span><div class="rt"><i id="rYou"></i></div><b id="rYouN"></b></div><div class="rrow"><span class="rn" id="rGn">👻</span><div class="rt"><i id="rG" class="g"></i></div><b id="rGN"></b></div></div>
+  <button class="btn ghostbtn" id="bGhost" type="button" hidden>👻 Race a ghost</button>
   <div class="stage" id="stage">
     <svg class="board" id="board" viewBox="-100 -100 200 200" role="img" aria-label="Split puzzle board"></svg>
   </div>
@@ -440,7 +459,7 @@ function freshState(){
   const cur = new Array(P.R*P.W).fill(-1);
   P.stars.forEach((c, k) => cur[c] = k);
   P.givens.forEach(([c, k]) => cur[c] = k);
-  return { cur, hints:[], elapsed:0, started:false, done:null, my:null };
+  return { cur, hints:[], elapsed:0, started:false, done:null, my:null, tl:[] };
 }
 function save(){ store.set(key(level), S); }
 
@@ -455,7 +474,7 @@ function openLevel(lv){
   document.body.classList.remove('welcoming');
   removeOverlay(); $('viewbar').hidden = true;
   prevComplete = analyse(S.cur).complete;
-  render(); updateTimer();
+  render(); updateTimer(); drawRace(); ghostBtn();
   if (S.done) showDone(false);
   else setStatus(S.started ? 'Keep slicing. Drag from a circled number to grow its piece.' : 'Drag from a circled number to paint its piece. Every piece must add up to ' + P.T + '.');
   startClock();
@@ -516,7 +535,7 @@ function startClock(){
   clearInterval(tick); lastT = performance.now();
   tick = setInterval(() => {
     const now = performance.now();
-    if (running()){ S.elapsed += (now - lastT) / 1000; updateTimer(); if (Math.floor(S.elapsed) % 5 === 0) save(); }
+    if (running()){ S.elapsed += (now - lastT) / 1000; updateTimer(); if (S.ghost) drawRace(); if (Math.floor(S.elapsed) % 5 === 0) save(); }
     lastT = now;
   }, 250);
 }
@@ -602,7 +621,8 @@ function nudge(){ const s = $('stage'); s.classList.remove('shake'); void s.offs
 
 let prevComplete = [];
 function afterMove(st){
-  const A = render();
+  logStep();
+  const A = render(); drawRace();
   // celebrate a piece that just became complete
   A.complete.forEach((ok, k) => { if (ok && !prevComplete[k]){ flashPiece(k); try { navigator.vibrate && navigator.vibrate(12); } catch(e){} } });
   prevComplete = A.complete.slice();
@@ -676,7 +696,8 @@ function finish(revealed){
     const st = store.get('ks1-streak', { last:null, n:0 });
     if (st.last !== DAY){ st.n = st.last === DAY - 1 ? st.n + 1 : 1; st.last = DAY; store.set('ks1-streak', st); }
   }
-  save(); render(); showDone(true);
+  save(); render(); drawRace(); ghostBtn(); showDone(true);
+  if (!revealed && cleanName(myName())) postRun().then(() => duelReplies());   // only players who use the leaderboard become ghosts
   track(revealed ? 'puzzle_reveal' : 'puzzle_complete', { game:'kiwi_split', level, seconds:S.done.time, hints:S.done.hints });
 }
 function removeOverlay(){ const o = document.querySelector('.doneOverlay'); if (o) o.remove(); }
@@ -690,20 +711,24 @@ function showDone(fresh){
     ${d.revealed ? `<span class="badge rv">Solution revealed</span><h2>Here's how it splits</h2><p style="margin:0;color:var(--mute);font-size:.9rem">A new puzzle arrives tomorrow.</p>`
       : `<span class="badge ${d.newBest ? 'nb' : ''}">${d.newBest ? 'New best time' : 'Split!'}</span><div class="big">${fmt(d.time)}</div>
       <div class="cstats"><div class="cstat"><b>${d.hints}</b><span>Hints</span></div><div class="cstat"><b>${best ? fmt(best.time) : '–'}</b><span>Best</span></div><div class="cstat"><b>${streak.last != null && streak.last >= DAY - 1 ? streak.n : 0}</b><span>Day streak</span></div></div>`}
+    ${duelLine()}
+    <div id="duelWrap"></div>
     <div class="lbwrap" id="lbWrap"></div>
     <div class="acts">
       ${next ? `<button class="btn primary wide" data-a="next" type="button">Next: ${LV[next].name} →</button>` : `<button class="btn primary wide" data-a="home" type="button">All levels</button>`}
       <button class="btn" data-a="view" type="button">See the board</button>
       <button class="btn" data-a="share" type="button">Share</button>
+      ${!d.revealed && lbOn() ? '<button class="btn wide" data-a="duel" type="button">⚔️ Duel a friend</button>' : ''}
     </div><div class="adslot dad"></div></div>`;
   $('stage').appendChild(o);
-  renderLB();
+  renderLB(); duelReplies();
   fillAd(o.querySelector('.adslot'));
   o.addEventListener('click', ev => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
     if (a.dataset.a === 'next') openLevel(next);
     else if (a.dataset.a === 'home') goHome();
     else if (a.dataset.a === 'share') share();
+    else if (a.dataset.a === 'duel') duelFriend();
     else if (a.dataset.a === 'view'){ removeOverlay(); showViewbar(); }
     else if (a.dataset.a === 'board') openBoard(level, 'today');
   });
@@ -817,6 +842,7 @@ function initServices(){
   }
   $('wBoard').hidden = !lbOn();
   if (S && S.done) renderLB();
+  loadDuel(); if (S) ghostBtn();
   if (!AD.on) return;
   const a = document.createElement('script'); a.async = true; a.crossOrigin = 'anonymous';
   a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CFG.client;
@@ -945,6 +971,120 @@ $('lbModal').addEventListener('click', async e => {
   }
 });
 $('wBoard').onclick = () => openBoard('easy', 'today');
+
+
+// ---------- duels + ghosts (Split Duel) ----------
+// Every finished run is saved with a short progress timeline. "Duel a friend" shares a link to that run;
+// "Race a ghost" borrows a stranger's run from today with a similar time. Ghosts replay pieces done over time.
+const runBase = () => lbConf().url.replace(/\/+$/, '') + '/rest/v1/split_runs';
+const DUEL_RX = /^[a-z0-9]{8}$/;
+function newCode(){ const a = new Uint8Array(8); crypto.getRandomValues(a); return Array.from(a, b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join(''); }
+function myCodes(){ try { return JSON.parse(lsGet('ks1-runs') || '[]'); } catch(e){ return []; } }
+function piecesDone(){ return analyse(S.cur).complete.filter(Boolean).length; }
+function logStep(){
+  if (!S || S.done) return; S.tl = S.tl || [];
+  const A = analyse(S.cur), filled = S.cur.filter(k => k >= 0).length;
+  const row = [Math.round(S.elapsed * 10) / 10, A.complete.filter(Boolean).length, filled];
+  const last = S.tl[S.tl.length - 1];
+  if (last && last[1] === row[1] && last[2] === row[2]) return;
+  if (S.tl.length >= 290) S.tl.splice(1, 1);
+  S.tl.push(row);
+}
+function ghostPieces(g, t){ let p = 0; for (const r of g.tl || []){ if (r[0] <= t) p = r[1]; else break; } return t >= g.secs ? P.stars.length : p; }
+function drawRace(){
+  const r = $('race'); if (!S || !S.ghost){ r.hidden = true; return; }
+  r.hidden = false; const K = P.stars.length, t = S.done ? S.done.time : S.elapsed, g = S.ghost;
+  const me = S.done && !S.done.revealed ? K : piecesDone(), gp = ghostPieces(g, t);
+  $('rYou').style.width = (100 * me / K) + '%'; $('rG').style.width = (100 * gp / K) + '%';
+  $('rYouN').textContent = me + '/' + K; $('rGN').textContent = gp >= K ? fmt(g.secs) : gp + '/' + K;
+  $('rGn').textContent = (S.vs ? '⚔️ ' : '👻 ') + g.name;
+}
+async function postRun(){
+  if (!lbOn() || !S || !S.done || S.done.revealed || (S.run && S.run.code)) return S.run && S.run.code;
+  const st = S, lv = level, code = newCode();
+  const tl = (st.tl || []).slice(); tl.push([st.done.time, P.stars.length, st.cur.length]);
+  const row = { code, day: DAY, level: lv, name: cleanName(myName()) || 'Player', secs: Math.max(2, Math.round(st.done.time)), hints: Math.min(7, st.done.hints), tl: tl.slice(-300), vs: st.vs || null, pid: playerId() };
+  try {
+    const r = await fetch(runBase(), { method:'POST', headers: lbHeaders({ Prefer:'return=minimal' }), body: JSON.stringify(row) });
+    if (!r.ok) return null;
+    st.run = { code }; store.set(key(lv), st);
+    const mine = myCodes(); mine.push(code); lsSet('ks1-runs', JSON.stringify(mine.slice(-60)));
+    return code;
+  } catch(e){ return null; }
+}
+async function getRuns(q){ const r = await fetch(runBase() + '?' + q, { headers: lbHeaders() }); if (!r.ok) throw new Error('runs'); return r.json(); }
+async function raceGhost(){
+  if (!lbOn() || !S || S.done) return;
+  const b = $('bGhost'); b.disabled = true; b.textContent = 'Finding a ghost…';
+  try {
+    const mine = new Set(myCodes());
+    const rows = (await getRuns('select=code,name,secs,hints,tl&day=eq.' + DAY + '&level=eq.' + level + '&order=created_at.desc&limit=200')).filter(x => !mine.has(x.code) && x.tl && x.tl.length);
+    if (!rows.length){ toast('No ghosts yet for this level today. Finish it to become one!'); b.textContent = '👻 Race a ghost'; b.disabled = false; return; }
+    const best = store.get('ks1-best-' + level, null);
+    const aim = best ? best.time : rows.map(x => x.secs).sort((a, b) => a - b)[Math.floor(rows.length / 2)];
+    rows.sort((a, b) => Math.abs(a.secs - aim) - Math.abs(b.secs - aim));
+    const pick = rows[Math.floor(Math.random() * Math.min(3, rows.length))];
+    S.ghost = { code: pick.code, name: pick.name, secs: pick.secs, hints: pick.hints, tl: pick.tl }; save();
+    track('ghost_start', { game:'kiwi_split', level });
+    toast('Racing ' + pick.name + '’s ghost. Go!'); beginTimer(); drawRace(); ghostBtn();
+  } catch(e){ toast('Couldn’t find a ghost right now'); b.textContent = '👻 Race a ghost'; b.disabled = false; }
+}
+function ghostBtn(){ const b = $('bGhost'); b.hidden = !lbOn() || !S || !!S.done || !!S.ghost; b.disabled = false; b.textContent = '👻 Race a ghost'; }
+$('bGhost').onclick = raceGhost;
+function duelLine(){
+  if (!S || !S.done || !S.ghost) return '';
+  const g = S.ghost, me = Math.round(S.done.time);
+  if (S.done.revealed) return `<p class="duelres">${S.vs ? 'Duel' : 'Ghost race'} vs <b>${escH(g.name)}</b>: revealed, no result.</p>`;
+  const d = g.secs - me;
+  return `<p class="duelres ${d > 0 ? 'won' : d < 0 ? 'lost' : ''}">${S.vs ? '⚔️ Duel' : '👻 Ghost race'} vs <b>${escH(g.name)}</b>: ` +
+    (d > 0 ? `you won by ${fmt(d)}!` : d < 0 ? `${escH(g.name)} was ${fmt(-d)} faster.` : 'a dead heat!') + '</p>';
+}
+async function duelReplies(){
+  const w = $('duelWrap'); if (!w || !S || !S.run || !S.run.code || !lbOn()) return;
+  try {
+    const rows = await getRuns('select=name,secs&vs=eq.' + S.run.code + '&order=created_at.asc&limit=20');
+    if (!rows.length || !$('duelWrap')) return;
+    const me = Math.round(S.done.time);
+    $('duelWrap').innerHTML = '<p class="duelhd">Your duel</p>' + rows.map(r => `<p class="duelres ${r.secs < me ? 'lost' : 'won'}"><b>${escH(r.name)}</b> ${fmt(r.secs)} · ${r.secs < me ? 'beat you' : r.secs > me ? 'you won' : 'tie'}</p>`).join('');
+  } catch(e){}
+}
+async function duelFriend(){
+  if (!lbOn()){ toast('Duels work on kiwisart.com'); return; }
+  const code = await postRun(); if (!code){ toast('Couldn’t create a duel right now'); return; }
+  const url = shareURL() + '?duel=' + code, text = `⚔️ I split today’s ${LV[level].name} in ${fmt(S.done.time)}${S.done.hints ? ' with ' + hintTxt(S.done.hints) : ''}. Can you beat me?`;
+  track('duel_create', { game:'kiwi_split', level });
+  try { if (navigator.share){ await navigator.share({ title:'Split duel', text, url }); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Duel link copied. Send it to a friend!'); } catch(e){ toast('Couldn’t copy from here'); }
+}
+let PENDING_DUEL = null;
+async function loadDuel(){
+  const m = location.search.match(/[?&]duel=([a-z0-9]{8})\b/); if (!m || !lbOn()) return;
+  try { history.replaceState(null, '', location.pathname); } catch(e){}
+  try {
+    const [d] = await getRuns('select=code,day,level,name,secs,hints,tl&code=eq.' + m[1]);
+    if (!d){ toast('That duel link didn’t work'); return; }
+    if (myCodes().includes(d.code)){ toast('That’s your own duel. Send it to a friend!'); return; }
+    PENDING_DUEL = d; duelBanner();
+  } catch(e){ toast('Couldn’t load the duel right now'); }
+}
+function duelBanner(){
+  const box = $('duelBanner'), d = PENDING_DUEL; if (!d){ box.hidden = true; return; }
+  box.hidden = false;
+  if (d.day !== DAY){ box.innerHTML = `<p><b>${escH(d.name)}</b>’s duel was for an earlier puzzle. Play today’s and send your own!</p><button class="btn" type="button" data-d="x">OK</button>`; return; }
+  const st = store.get(key(d.level), null);
+  if (st && st.done){
+    const me = Math.round(st.done.time), dd = d.secs - me;
+    box.innerHTML = `<p>⚔️ <b>${escH(d.name)}</b> did ${LV[d.level].name} in ${fmt(d.secs)}. You already did it in ${fmt(me)}: ${st.done.revealed ? 'revealed, no result' : dd > 0 ? 'you win!' : dd < 0 ? 'they win.' : 'a tie!'}</p><button class="btn" type="button" data-d="x">OK</button>`;
+    return;
+  }
+  box.innerHTML = `<p>⚔️ <b>${escH(d.name)}</b> challenged you: ${LV[d.level].name} in <b>${fmt(d.secs)}</b>. Race their ghost!</p><button class="btn primary" type="button" data-d="go">Accept the duel</button><button class="btn" type="button" data-d="x">Not now</button>`;
+}
+$('duelBanner').addEventListener('click', e => {
+  const a = e.target.closest('[data-d]'); if (!a) return; const d = PENDING_DUEL; PENDING_DUEL = null; $('duelBanner').hidden = true;
+  if (a.dataset.d !== 'go' || !d) return;
+  openLevel(d.level);
+  if (!S.done){ S.ghost = { code: d.code, name: d.name, secs: d.secs, hints: d.hints, tl: d.tl || [] }; S.vs = d.code; save(); beginTimer(); drawRace(); ghostBtn(); track('duel_accept', { game:'kiwi_split', level: d.level }); }
+});
 
 // ---------- boot ----------
 drawLogos();
