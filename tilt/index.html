@@ -121,8 +121,7 @@ body:not(.welcoming) .welcome{display:none}
 .pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:8px;justify-content:center;margin:12px 0 6px}
 .pad .btn{padding:0;min-height:0;height:100%;font:900 1.3rem var(--body);display:grid;place-items:center}
 .pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
-.prow2{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:6px 0 0}
-.prow2 .btn[aria-pressed="true"]{background:var(--ok);color:#fff}
+.prow2{display:flex;justify-content:center;margin:6px 0 0}
 .wsent{margin:2px 0 10px;font:800 1.02rem/1.35 var(--body);text-align:center}
 /* logo */
 .wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
@@ -244,7 +243,7 @@ body:not(.welcoming) .welcome{display:none}
   <div class="tbw"><div class="tb" id="board" role="application" aria-label="Sliding letter board. Swipe or use the arrow buttons."></div></div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="pad"><button class="btn u" data-d="U" type="button" aria-label="Slide up">↑</button><button class="btn l" data-d="L" type="button" aria-label="Slide left">←</button><button class="btn d" data-d="D" type="button" aria-label="Slide down">↓</button><button class="btn r" data-d="R" type="button" aria-label="Slide right">→</button></div>
-  <div class="prow2"><button class="btn" id="bRestart" type="button">Restart</button><button class="btn" id="bMotion" type="button" aria-pressed="false" hidden>Tilt phone</button><button class="btn" id="bCenter" type="button" hidden>Recenter</button></div>
+  <div class="prow2"><button class="btn" id="bRestart" type="button">Restart</button></div>
   <div class="ad" id="ad2"></div>
   </main>
 </div>
@@ -260,7 +259,6 @@ body:not(.welcoming) .welcome{display:none}
   <p style="text-align:center;font-weight:800;color:var(--mute)">Swipe: every tile slides until it hits something.</p>
   <ul>
     <li><b>Swipe</b> on the board (or use the arrows) and <b>all tiles slide together</b> until they hit a wall, the edge or another tile.</li>
-    <li>On a phone, tap <b>Tilt phone</b> to slide by tilting the phone itself. Tilt past the point and come back to level for the next move. <b>Recenter</b> sets the current angle as level.</li>
     <li>Get each letter onto the dashed squares so they spell the word, <b>left to right</b>.</li>
     <li>On <b>Easy</b> and <b>Medium</b> the word is shown faintly. On <b>Hard</b> and <b>Insane</b> you must unscramble the word yourself.</li>
     <li>Tiles can get stuck. <b>Undo</b> steps back, <b>Restart</b> resets the board.</li>
@@ -481,48 +479,6 @@ document.addEventListener('keydown',e=>{if(document.body.classList.contains('wel
   const end=e=>{if(!act)return;act=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;
     if(Math.abs(dx)>Math.abs(dy))doMove(dx>0?3:2);else doMove(dy>0?1:0);};
   bd.addEventListener('pointerup',end);bd.addEventListener('pointercancel',()=>{act=false;});})();
-
-/* ---------- tilt the phone (optional) ---------- */
-(function(){
-  const bM=$('bMotion'),bC=$('bCenter');
-  if(!window.DeviceOrientationEvent||!('ontouchstart' in window||navigator.maxTouchPoints>0))return;
-  bM.hidden=false;
-  const TH=22,REARM=10,KEY=P0+'motion';
-  const needsPerm=typeof DeviceOrientationEvent.requestPermission==='function';
-  let on=false,base=null,armed=true,got=false,wd=null;
-  const ang=()=>{const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360;};
-  function xy(e){const g=e.gamma||0,b=e.beta||0,a=ang();
-    if(a===90)return[b,-g];if(a===180)return[-g,-b];if(a===270)return[-b,g];return[g,b];}
-  function onOri(e){
-    if(e.beta==null&&e.gamma==null)return;
-    got=true;const[x,y]=xy(e);
-    if(!base){base=[x,y];armed=false;return;}
-    const dx=x-base[0],dy=y-base[1];
-    if(!armed){if(Math.abs(dx)<REARM&&Math.abs(dy)<REARM)armed=true;return;}
-    if(document.hidden||document.body.classList.contains('welcoming')||document.querySelector('.modal.on')||!S||S.st!=='play')return;
-    if(Math.max(Math.abs(dx),Math.abs(dy))<TH)return;
-    armed=false;
-    const d=Math.abs(dx)>Math.abs(dy)?(dx>0?3:2):(dy>0?1:0);
-    if(doMove(d)&&navigator.vibrate)try{navigator.vibrate(8);}catch(_){}
-  }
-  function set(v){
-    on=v;bM.setAttribute('aria-pressed',v?'true':'false');bM.textContent=v?'Tilt phone: on':'Tilt phone';bC.hidden=!v;
-    if(!needsPerm){try{localStorage.setItem(KEY,v?'1':'0');}catch(_){}}
-    if(v){base=null;armed=true;got=false;window.addEventListener('deviceorientation',onOri);
-      clearTimeout(wd);wd=setTimeout(()=>{if(on&&!got){set(false);toast('No motion sensor found on this device');}},2000);}
-    else{window.removeEventListener('deviceorientation',onOri);clearTimeout(wd);}
-  }
-  bM.onclick=async()=>{
-    if(on){set(false);return;}
-    if(needsPerm){try{const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){toast('Motion access was not allowed. Reload and tap Allow.');return;}}catch(_){toast('Could not turn on motion');return;}}
-    set(true);toast('Tilt the phone to slide. Hold it level to start.');
-  };
-  bC.onclick=()=>{base=null;armed=true;toast('Centered');};
-  window.__motionReset=()=>{base=null;armed=true;};
-  window.__tiltMotion={get on(){return on;},set,onOri};
-  if(!needsPerm){let v='0';try{v=localStorage.getItem(KEY)||'0';}catch(_){}if(v==='1')set(true);}
-})();
-
 $('bUndo').onclick=()=>{if(S.st!=='play'||!S.moves.length)return;S.moves=S.moves.slice(0,-1);S.pos=replay(S.p,S.moves);save();place(false);updateUI();};
 $('bRestart').onclick=()=>{if(S.st!=='play'||!S.moves.length)return;S.moves='';S.pos=replay(S.p,'');save();place(false);updateUI();toast('Board reset');};
 $('bHint').onclick=()=>{
@@ -555,7 +511,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();els
 function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6cc36c','#f6c344','#ef6a6a','#b57bee','#5aa9ee','#ee7aa9'];
   for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p);}
   document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
-function openLevel(lv){if(window.__motionReset)window.__motionReset();
+function openLevel(lv){
   S=load(lv);clearInterval(playT);
   $('dayChip').innerHTML='<span class="lvtag" style="background:'+lv.col+'">'+lv.t+'</span>#'+(DAY+1);
   $('gTime').textContent=fmt(S.st==='done'?S.tot:S.secs);
