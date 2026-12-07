@@ -208,6 +208,18 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
 .duelres{margin:0;font-size:.88rem}.duelres.won{color:var(--ok)}.duelres.lost{color:var(--bad)}
 .duelhd{margin:4px 0 0;font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 #duelWrap{width:100%;display:flex;flex-direction:column;gap:2px}
+.duelhome{display:flex;align-items:center;gap:8px;margin:10px auto 0;width:min(240px,72vw);padding:8px 12px;border-radius:14px;border:2px solid #141414;background:color-mix(in srgb,#a78bea 30%,var(--card));color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 3px 0 #141414}
+.duelhome[hidden]{display:none}
+.duelhome:active{transform:translateY(2px);box-shadow:0 1px 0 #141414}
+.duelhome .dhi{font-size:1.3rem}
+.duelhome .dht{display:flex;flex-direction:column;flex:1;line-height:1.15}
+.duelhome .dht b{font:900 .98rem var(--body)}.duelhome .dht small{font:700 .7rem var(--body);color:var(--mute)}
+.duelhome .new{font:800 .62rem var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#141414;border-radius:999px;padding:3px 8px}
+.dlist{display:flex;flex-direction:column;gap:8px}
+.drow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--tile)}
+.drow b{font:900 .95rem var(--body)}.drow small{display:block;font:700 .74rem var(--body);color:var(--mute)}
+.drow>span{flex:1;min-width:0}
+.drow .btn{font-size:.8rem;padding:7px 12px;white-space:nowrap;width:auto;flex:none}
 </style></head>
 <body class="welcoming">
 <section class="welcome" aria-label="Welcome">
@@ -222,6 +234,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   <p class="wcta" id="wCta" hidden>Today’s puzzles are ready. Pick a level.</p>
   <div class="duelbanner" id="duelBanner" hidden></div>
   <div class="wlevels" id="wLevels"></div>
+  <button class="duelhome" id="wDuel" type="button" hidden><span class="dhi" aria-hidden="true">⚔️</span><span class="dht"><b>Duel a friend</b><small>or race a ghost</small></span><span class="new">New</span></button>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <div class="adslot wad" id="wAd"></div>
   <p class="wday" id="wDay" hidden></p>
@@ -258,6 +271,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   </main>
 </div>
 
+<div class="modal" id="duelModal" hidden><div class="sheet" id="duelSheet" role="dialog" aria-modal="true" aria-label="Duels and ghosts"></div></div>
 <div class="modal" id="lbModal" hidden><div class="sheet" id="lbSheet" role="dialog" aria-modal="true" aria-label="Leaderboard"></div></div>
 <div class="modal" id="howModal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
   <div class="eyebrow" id="howStep">How to play · 1 of 3</div>
@@ -843,6 +857,7 @@ function initServices(){
   $('wBoard').hidden = !lbOn();
   if (S && S.done) renderLB();
   loadDuel(); if (S) ghostBtn();
+  $('wDuel').hidden = !lbOn();
   if (!AD.on) return;
   const a = document.createElement('script'); a.async = true; a.crossOrigin = 'anonymous';
   a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CFG.client;
@@ -1084,6 +1099,27 @@ $('duelBanner').addEventListener('click', e => {
   if (a.dataset.d !== 'go' || !d) return;
   openLevel(d.level);
   if (!S.done){ S.ghost = { code: d.code, name: d.name, secs: d.secs, hints: d.hints, tl: d.tl || [] }; S.vs = d.code; save(); beginTimer(); drawRace(); ghostBtn(); track('duel_accept', { game:'kiwi_split', level: d.level }); }
+});
+
+function openDuels(){
+  const rows = ORDER.map(lv => {
+    const st = store.get(key(lv), null), done = st && st.done;
+    const sub = done ? (done.revealed ? 'Revealed today' : 'You: ' + fmt(done.time)) : (st && st.started ? 'In progress' : 'Not played yet');
+    const act = done ? (done.revealed ? '<button class="btn" type="button" disabled>No duel</button>' : `<button class="btn primary" type="button" data-dsend="${lv}">⚔️ Send duel</button>`)
+      : `<button class="btn" type="button" data-dghost="${lv}">👻 Race a ghost</button>`;
+    return `<div class="drow"><span><b style="color:inherit">${LV[lv].name}</b><small>${sub}</small></span>${act}</div>`;
+  }).join('');
+  $('duelSheet').innerHTML = `<h2 style="text-align:center;margin:0">Duel a friend</h2>
+    <p style="margin:0;text-align:center;color:var(--mute);font-size:.9rem">Finish a level, then send your duel link. Your friend races your run on the same wheel and you both see who won. Or race the ghost of another player from today.</p>
+    <div class="dlist">${rows}</div><button class="btn" type="button" id="duelClose">Close</button>`;
+  $('duelModal').hidden = false; track('duel_menu', { game:'kiwi_split' });
+}
+$('wDuel').onclick = openDuels;
+$('duelModal').addEventListener('click', e => {
+  const t = e.target.closest('button') || e.target;
+  if (t === $('duelModal') || t.id === 'duelClose'){ $('duelModal').hidden = true; return; }
+  if (t.dataset && t.dataset.dsend){ $('duelModal').hidden = true; openLevel(t.dataset.dsend); duelFriend(); return; }
+  if (t.dataset && t.dataset.dghost){ $('duelModal').hidden = true; openLevel(t.dataset.dghost); raceGhost(); }
 });
 
 // ---------- boot ----------
