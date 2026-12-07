@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:20:05.582Z",
+ "updated": "2026-12-07T13:40:46.339Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,212 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "bp:85513-1796515200-1796601599@www.brooklynbp.nyc.gov",
-   "title": "2027 Brooklyn Pin Competition (Apply by December 6, 2026, at 11:59 PM.)",
-   "start": "2026-12-06T00:00:00",
-   "end": "2026-12-06T23:59:59",
-   "allDay": false,
-   "location": "",
-   "summary": "Brooklyn Borough President Antonio Reynoso is calling for Brooklyn-based artists to create the 2027 Brooklyn Pin, a limited-edition collectible that celebrates Brooklyn’s history, culture, and identity. Learn More",
-   "tags": [],
-   "image": null,
-   "url": "https://www.brooklynbp.nyc.gov/event/2027-brooklyn-pin-competition-apply-by-december-6-2026-at-1159-pm/",
-   "source": "bp",
-   "canceled": false
-  },
-  {
-   "id": "permits:898942",
-   "title": "Carroll Gardens Greenmarket Sunday",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Carroll Street between Smith Street and Court Street",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:898937",
-   "title": "Cortelyou Greenmarket Sunday",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Cortelyou Road between Rugby Road and Argyle Road",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:893705",
-   "title": "Down to Earth Park Slope Farmers Market",
-   "start": "2026-12-06T06:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "4th Street between Fifth Avenue and Dead End",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10022389-1796547600-1796565600@www.prospectpark.org",
-   "title": "Sunday Greenmarket at Bartel-Pritchard Square",
-   "start": "2026-12-06T09:00:00",
-   "end": "2026-12-06T14:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
-   "tags": [
-    "Food",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/sunday-greenmarket-at-bartel-pritchard-square-4/2026-12-06/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10024663-1796551200-1796563800@www.prospectpark.org",
-   "title": "Birdwatching: First Sunday Outings",
-   "start": "2026-12-06T10:00:00",
-   "end": "2026-12-06T13:30:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Join a member of the Brooklyn Bird Club to explore Prospect Park in search of the many bird species found throughout the year. Along the way, you’ll learn about the park’s diverse habitats, the birds that depend on them…",
-   "tags": [
-    "Audubon Center",
-    "Birdwatching",
-    "Free",
-    "Nature Programs"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/87/33/8733fc50-b84f-43b9-9aa2-587be973a6d8/bird_watching_elizabeth_keegin_colley_dsc_4889-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/birdwatching-first-sunday-outings-6/2026-12-06/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:992464",
-   "title": "San Juan Diego",
-   "start": "2026-12-06T10:00:00",
-   "end": "2026-12-06T11:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "20 Avenue between Bay Ridge Parkway and 73 Street",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025473-1796551200-1796556600@www.prospectpark.org",
-   "title": "Urban Park Rangers | Doggie Day Hike",
-   "start": "2026-12-06T10:00:00",
-   "end": "2026-12-06T11:30:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Take a stroll through the forest with your four legged friend while playing some dog and human trivia on this dog-friendly hike. Dogs are required to be on-leash. Dog lovers without dogs are also welcomed to participate.…",
-   "tags": [
-    "Dogs",
-    "Free",
-    "Urban Park Rangers"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/10/DSC-0202-Nature-Exploration-Kids-Week-Bx-2-21-17-mp-cropped__66904b89bf04a.jpg",
-   "url": "https://www.prospectpark.org/event/urban-park-rangers-doggie-day-hike/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:976868",
-   "title": "Winter Wonderland Holiday Block Party",
-   "start": "2026-12-06T12:00:00",
-   "end": "2026-12-06T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Tompkins Avenue between Putnam Avenue and Jefferson Avenue",
-   "summary": "",
-   "tags": [
-    "Block Party"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025451-1796560200-1796561100@www.prospectpark.org",
-   "title": "Skate with Santa at Lakeside",
-   "start": "2026-12-06T12:30:00",
-   "end": "2026-12-06T12:45:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Celebrate the holiday season with a magical skating experience at the LeFrak Center at Lakeside in Prospect Park! Santa Claus is trading his sleigh for a pair of skates and joining us on the ice for a limited time this…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-06/1/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025452-1796567400-1796568300@www.prospectpark.org",
-   "title": "Skate with Santa at Lakeside",
-   "start": "2026-12-06T14:30:00",
-   "end": "2026-12-06T14:45:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Celebrate the holiday season with a magical skating experience at the LeFrak Center at Lakeside in Prospect Park! Santa Claus is trading his sleigh for a pair of skates and joining us on the ice for a limited time this…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-06/2/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025489-1796572800-1796583600@www.prospectpark.org",
-   "title": "Grand Army Plaza Menorah Lighting",
-   "start": "2026-12-06T16:00:00",
-   "end": "2026-12-06T19:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "The Largest Menorah in Brooklyn has been towering over New York since 1985 and is a must on everyone’s calendar, Jews and non-Jews alike. Every night of Chanukah, thousands celebrate with the accompaniment of live music…",
-   "tags": [
-    "Free",
-    "Holiday"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/Screen-Shot-2022-11-11-at-3.37.40-PM.png",
-   "url": "https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-06/",
-   "source": "ppa",
-   "canceled": false
-  },
   {
    "id": "ppa:10020058-1796637600-1796655600@www.prospectpark.org",
    "title": "Sexual Health Mobile Medical Unit",
@@ -561,6 +355,57 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
    "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-12/2/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "permits:898942",
+   "title": "Carroll Gardens Greenmarket Sunday",
+   "start": "2026-12-13T06:00:00",
+   "end": "2026-12-13T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Carroll Street between Smith Street and Court Street",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
+   "id": "permits:898937",
+   "title": "Cortelyou Greenmarket Sunday",
+   "start": "2026-12-13T06:00:00",
+   "end": "2026-12-13T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Cortelyou Road between Rugby Road and Argyle Road",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
+   "id": "permits:893705",
+   "title": "Down to Earth Park Slope Farmers Market",
+   "start": "2026-12-13T06:00:00",
+   "end": "2026-12-13T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "4th Street between Fifth Avenue and Dead End",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
