@@ -149,33 +149,6 @@ a{color:inherit}
       <div class="lvls" id="balanceLv"><span></span></div>
     </div>
   </a>
-  <a class="game peel" href="https://kiwisart.com/peel/" data-path="/peel/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgP" aria-hidden="true">
-<svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g class="kiwi">
-    <circle cx="130" cy="58" r="44" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
-    <circle cx="130" cy="58" r="33" fill="#b6dc74"/>
-    <circle cx="130" cy="58" r="19" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
-    <g class="eyes"><circle cx="123" cy="55" r="3.6" fill="#141414"/><circle cx="137" cy="55" r="3.6" fill="#141414"/><circle cx="124" cy="53.8" r="1.1" fill="#fffdf6"/><circle cx="138" cy="53.8" r="1.1" fill="#fffdf6"/></g>
-    <path d="M124 64 Q130 70 136 64" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-    <circle class="cheek" cx="113" cy="65" r="4.2" fill="#f5a04c"/><circle class="cheek" cx="147" cy="65" r="4.2" fill="#f5a04c"/>
-  </g>
-  <g font-family="'Libre Franklin',ui-rounded,system-ui,sans-serif" font-weight="900" font-size="30" text-anchor="middle">
-    <g><rect x="26" y="128" width="44" height="46" rx="11" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="48" y="161" fill="#141414">P</text></g>
-    <g><rect x="76" y="128" width="44" height="46" rx="11" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="98" y="161" fill="#141414">E</text></g>
-    <g class="lf"><rect x="126" y="128" width="44" height="46" rx="11" fill="#f0d3a2" stroke="#141414" stroke-width="5"/><text x="148" y="161" fill="#141414">E</text><circle cx="161" cy="137" r="4.5" fill="#141414"/></g>
-    <g class="ls"><rect x="176" y="128" width="44" height="46" rx="11" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="198" y="161" fill="#141414">L</text></g>
-  </g>
-</svg>
-<svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="22" cy="40" r="6" fill="#46bfae"/><circle cx="240" cy="34" r="5" fill="#f5a04c"/><circle cx="62" cy="14" r="5" fill="#ee7aa9"/><path d="M226 100 l7 -12 l7 12 z" fill="#a78bea"/><path d="M26 100 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
-  </div></div></div>
-    <div class="body">
-      <div class="head"><h2>Peel</h2><span class="btn">Play</span></div>
-      <p>Peel a letter. Keep it a word.</p>
-      <div class="lvls" id="peelLv"><span></span></div>
-    </div>
-  </a>
   <a class="game ripple" href="https://kiwisart.com/ripple/" data-path="/ripple/">
     <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgR" aria-hidden="true">
 <svg viewBox="0 0 260 200" aria-hidden="true">
@@ -203,21 +176,6 @@ a{color:inherit}
       <div class="head"><h2>Ripple</h2><span class="btn">Play</span></div>
       <p>Drop pebbles. Find the picture.</p>
       <div class="lvls" id="rippleLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game slice" href="https://kiwisart.com/slice/" data-path="/slice/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="176" rx="104" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g font-family="'Libre Franklin',ui-rounded,system-ui,sans-serif" font-weight="900" font-size="26" text-anchor="middle">
-    <g class="sl"><rect x="14" y="70" width="40" height="44" rx="10" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="34" y="101">T</text><rect x="58" y="70" width="40" height="44" rx="10" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="78" y="101">O</text></g>
-    <g class="sr"><rect x="108" y="70" width="40" height="44" rx="10" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="128" y="101">N</text><rect x="152" y="70" width="40" height="44" rx="10" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="172" y="101">E</text><rect x="196" y="70" width="40" height="44" rx="10" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="216" y="101">W</text></g>
-  </g>
-  <path d="M103 52 V132" stroke="#e8583f" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 9"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Slice</h2><span class="btn">Play</span></div>
-      <p>Cut the line. Find the words.</p>
-      <div class="lvls" id="sliceLv"><span></span></div>
     </div>
   </a>
   <a class="game tilt" href="https://kiwisart.com/tilt/" data-path="/tilt/">
@@ -354,7 +312,7 @@ const tTimes = get('hd-times') || {}, tRun = get('hd-run') || {};
 const tallyDone = l => { const k = `${ymd}:${l}-0`, t = tTimes[k], r = tRun[k]; return !!((t && t.best) || (r && (r.solved || r.peeked))); };
 const stFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && (s.st === 'done' || s.st === 'rev')); };
 const doneFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && s.done); };
-[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')], ['peelLv', stFor('kp1')], ['rippleLv', stFor('kr1')], ['sliceLv', stFor('kl1')], ['tiltLv', stFor('kt1')]].forEach(([id, isDone]) => {
+[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')]].forEach(([id, isDone]) => {
   const done = lv.map(l => { try { return isDone(l); } catch(e){ return false; } });
   const n = done.filter(Boolean).length, box = $(id); box.textContent = '';
   done.forEach((d, i) => { const e = document.createElement('i'); if (d) e.className = 'done'; e.title = names[i] + (d ? ': done' : ''); box.appendChild(e); });
@@ -373,7 +331,7 @@ function tallyStreak(){
   return n;
 }
 const keyStreak = key => () => { const s = get(key); if (!s || s.last == null || s.last < DAY - 1) return 0; return +(s.n != null ? s.n : s.count) || 0; };
-[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['peelLv', keyStreak('kp1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['sliceLv', keyStreak('kl1-streak')], ['tiltLv', keyStreak('kt1-streak')]].forEach(([id, f]) => {
+[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')]].forEach(([id, f]) => {
   let n = 0; try { n = f(); } catch(e){}
   if (n < 1) return;
   const b = document.createElement('b'); b.className = 'stk'; b.textContent = '🔥 ' + n; b.title = n + ' day streak'; b.setAttribute('aria-label', n + ' day streak');
