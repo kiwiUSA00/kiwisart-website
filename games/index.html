@@ -247,6 +247,29 @@ a{color:inherit}
       <div class="lvls" id="wordliteLv"><span></span></div>
     </div>
   </a>
+  <a class="game spokes" href="https://kiwisart.com/spokes/" data-path="/spokes/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g class="whl2">
+    <circle cx="130" cy="98" r="84" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="98" r="72" fill="#b6dc74" stroke="#141414" stroke-width="4"/>
+    <g stroke="#141414" stroke-width="4"><line x1="130" y1="26" x2="130" y2="170"/><line x1="68" y1="62" x2="192" y2="134"/><line x1="68" y1="134" x2="192" y2="62"/></g>
+    <circle cx="130" cy="98" r="26" fill="#fffdf6" stroke="#141414" stroke-width="4"/>
+  </g>
+  <g class="dom2" font-family="'Libre Franklin',ui-rounded,system-ui,sans-serif" font-weight="900" font-size="20" text-anchor="middle" fill="#141414">
+    <rect x="138" y="34" width="30" height="56" rx="8" fill="#fffdf6" stroke="#141414" stroke-width="5" transform="rotate(30 153 62)"/><line x1="140" y1="62" x2="166" y2="62" stroke="#141414" stroke-width="3" transform="rotate(30 153 62)"/>
+    <text x="158" y="55" transform="rotate(30 153 62)">4</text><text x="148" y="83" transform="rotate(30 153 62)">2</text>
+  </g>
+  <g class="kw4"><g class="eyes"><circle cx="122" cy="95" r="3.4" fill="#141414"/><circle cx="138" cy="95" r="3.4" fill="#141414"/></g>
+    <path d="M123 104 Q130 110 137 104" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="113" cy="105" r="4" fill="#f5a04c"/><circle class="cheek" cx="147" cy="105" r="4" fill="#f5a04c"/></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h2>Spokes</h2><span class="btn">Play</span></div>
+      <p>Place dominoes. Fill every spoke.</p>
+      <div class="lvls" id="spokesLv"><span></span></div>
+    </div>
+  </a>
 </main>
 
 <style>
@@ -330,6 +353,12 @@ footer{margin-top:20px;padding-bottom:20px}
 .ripple .btn{background:#46bfae}
 .lfig{width:74%!important;aspect-ratio:auto!important}
 .lgS{position:relative;width:100%;aspect-ratio:260/200}
+.spokes .art{background:linear-gradient(160deg,#e3f5d0,#bfe3a0)}
+.spokes .btn{background:#6cc36c}
+.spokes .whl2{transform-box:fill-box;transform-origin:center;animation:spkw 7s ease-in-out infinite}
+.spokes .dom2{animation:bob 2.4s ease-in-out infinite}
+@keyframes spkw{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.spokes .whl2,.spokes .dom2{animation:none}}
 .wordlite .art{background:linear-gradient(160deg,#fff1c7,#f6d679)}
 .wordlite .btn{background:#f2b705}
 .wordlite .bm2{stroke-dasharray:420;stroke-dashoffset:420;animation:wlbm 3.4s ease-in-out infinite}
@@ -379,7 +408,7 @@ const tTimes = get('hd-times') || {}, tRun = get('hd-run') || {};
 const tallyDone = l => { const k = `${ymd}:${l}-0`, t = tTimes[k], r = tRun[k]; return !!((t && t.best) || (r && (r.solved || r.peeked))); };
 const stFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && (s.st === 'done' || s.st === 'rev')); };
 const doneFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && s.done); };
-[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')], ['traceLv', stFor('kw1')], ['wordliteLv', stFor('kwl1')]].forEach(([id, isDone]) => {
+[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')], ['traceLv', stFor('kw1')], ['wordliteLv', stFor('kwl1')], ['spokesLv', stFor('kpk1')]].forEach(([id, isDone]) => {
   const done = lv.map(l => { try { return isDone(l); } catch(e){ return false; } });
   const n = done.filter(Boolean).length, box = $(id); box.textContent = '';
   done.forEach((d, i) => { const e = document.createElement('i'); if (d) e.className = 'done'; e.title = names[i] + (d ? ': done' : ''); box.appendChild(e); });
@@ -398,7 +427,7 @@ function tallyStreak(){
   return n;
 }
 const keyStreak = key => () => { const s = get(key); if (!s || s.last == null || s.last < DAY - 1) return 0; return +(s.n != null ? s.n : s.count) || 0; };
-[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')], ['traceLv', keyStreak('kw1-streak')], ['wordliteLv', keyStreak('kwl1-streak')]].forEach(([id, f]) => {
+[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')], ['traceLv', keyStreak('kw1-streak')], ['wordliteLv', keyStreak('kwl1-streak')], ['spokesLv', keyStreak('kpk1-streak')]].forEach(([id, f]) => {
   let n = 0; try { n = f(); } catch(e){}
   if (n < 1) return;
   const b = document.createElement('b'); b.className = 'stk'; b.textContent = '🔥 ' + n; b.title = n + ' day streak'; b.setAttribute('aria-label', n + ' day streak');
