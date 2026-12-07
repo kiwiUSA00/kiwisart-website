@@ -173,6 +173,8 @@ body:not(.welcoming) .welcome{display:none}
 .lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
 .lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
 .lbn.warn{color:var(--bad);font-weight:700}
 .lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
 .lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
@@ -275,9 +277,10 @@ body:not(.welcoming) .welcome{display:none}
   <div class="cstats"><div class="cstat"><b id="wHints">0</b><span>Hints</span></div><div class="cstat"><b id="wMist">0</b><span>Moves</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div><div class="cstat"><b id="wStreak">0</b><span>Streak</span></div></div>
   <div class="lbask" id="gp">
     <h3>🏆 Get on today's leaderboard</h3>
-    <div class="lbf"><input id="nm" maxlength="14" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
+    <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
     <p class="lbn" id="postNote"></p>
   </div>
+  <p class="postedNote" id="postedNote" hidden></p>
   <div class="acts">
     <button class="btn primary" id="bShare" type="button">Share</button>
     <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
@@ -532,14 +535,16 @@ function showWin(){
   const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
   const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
   const lbOn=!!(SB_URL&&SB_KEY);
-  $('gp').style.display=posted?'none':'flex';$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
-  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=ls.get('hd-name','');
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
   const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
   $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
   window.fillAd('ad3');openM('mWin');
+  /* once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
 }
 $('bWHome').onclick=()=>{closeM('mWin');goHome();};
-$('bLbOpen').onclick=()=>{closeM('mWin');openLb(S?S.lv.n:'easy',1);};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
 $('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
 $('bShare').onclick=async()=>{
   const sq=S.p.w.split('').map((c,k)=>['🟧','🟩','🟪','🟦','🟨'][k%5]).join('');
@@ -552,16 +557,21 @@ $('bShare').onclick=async()=>{
 /* ---------- leaderboard ---------- */
 function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
 function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+/* ---------- shared leaderboard name (same plain-text 'hd-name' as Tally, Split, Balance, Peel) ---------- */
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints&level=eq.${lvn}&day=eq.${DAY}&order=secs.asc,hints.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
 $('bPost').onclick=async function(){
-  const name=$('nm').value.trim().replace(/\s+/g,' ');
-  if(name.length<1||name.length>14){toast('Enter a name (1–14 characters)');return;}
-  if(!/^[A-Za-z0-9 _.\-]+$/.test(name)){toast('Letters, numbers, spaces and . _ - only');return;}
-  if(S.st!=='done')return;ls.set('hd-name',name);this.disabled=true;
+  const name=cleanName($('nm').value);
+  if(!name){toast('Type a name first');return;}
+  if(S.st!=='done')return;setName(name);this.disabled=true;
   try{
     const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
-      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot*10)/10),hints:S.hints,pid:pid()})});
-    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});closeM('mWin');openLb(S.lv.n,1);}
-    else{toast('Could not post right now');this.disabled=false;}
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pid:pid()})});
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
+    else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
   }catch(e){toast('Offline – try again later');this.disabled=false;}
 };
 let lbLv='easy',lbR=1;
@@ -581,7 +591,7 @@ async function loadLb(){
     const q=`${TABLE}?select=name,secs,hints,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=secs.asc,hints.asc&limit=20`;
     const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
     if(!rows.length){note('No scores yet – be the first!');return;}
-    const ul=document.createElement('ul');ul.className='lbl';const my=ls.get('hd-name','');
+    const ul=document.createElement('ul');ul.className='lbl';const my=getName();
     rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
       const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
       const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
