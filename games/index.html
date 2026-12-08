@@ -337,6 +337,21 @@ a{color:inherit}
       <div class="lvls" id="lineupLv"><span></span></div>
     </div>
   </a>
+  <a class="game strike" href="https://kiwisart.com/strike/" data-path="/strike/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/><g font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle"><g class="skt s0"><rect x="38" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="137" fill="#141414">W</text></g><g class="skt s1"><rect x="84" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="137" fill="#141414">O</text></g><g class="skt s2"><rect x="136" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="137" fill="#141414">N</text></g><g class="skx s3"><rect x="182" y="112" width="40" height="34" rx="8" fill="#141414" stroke="#141414" stroke-width="4"/><text x="202" y="137" fill="#777">Q</text><path class="skl" d="M190 129 h24" stroke="#e0453a" stroke-width="4" stroke-linecap="round" pathLength="1"/></g><g class="skx s4"><rect x="38" y="150" width="40" height="34" rx="8" fill="#141414" stroke="#141414" stroke-width="4"/><text x="58" y="175" fill="#777">Z</text><path class="skl" d="M46 167 h24" stroke="#e0453a" stroke-width="4" stroke-linecap="round" pathLength="1"/></g><g class="skt s5"><rect x="84" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="175" fill="#141414">A</text></g><g class="skt s6"><rect x="136" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="175" fill="#141414">R</text></g><g class="skt s7"><rect x="182" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="202" y="175" fill="#141414">T</text></g></g><g class="kw6">
+    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
+    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
+    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
+  </g></svg></div></div></div>
+    <div class="body">
+      <div class="head"><h2>Strike</h2><span class="btn">Play</span></div>
+      <p>Strike letters. Leave words.</p>
+      <div class="lvls" id="strikeLv"><span></span></div>
+    </div>
+  </a>
   </div>
   </section>
 </main>
@@ -422,6 +437,16 @@ footer{margin-top:20px;padding-bottom:20px}
 .ripple .btn{background:#46bfae}
 .lfig{width:74%!important;aspect-ratio:auto!important}
 .lgS{position:relative;width:100%;aspect-ratio:260/200}
+.strike .art{background:linear-gradient(160deg,#ffe3ec,#e6e0ff)}
+.strike .btn{background:#ee7aa9}
+.strike .kw6{transform-box:fill-box;transform-origin:50% 100%;animation:nkbob 2.6s ease-in-out infinite}
+.strike .kw6 .eyes{transform-box:fill-box;transform-origin:center;animation:nkblink 4.2s infinite}
+.strike .skt{transform-box:fill-box;transform-origin:center;animation:lnwave 3.4s ease-in-out infinite}
+.strike .s1,.strike .s6{animation-delay:.15s}.strike .s2,.strike .s7{animation-delay:.3s}
+.strike .skx{transform-box:fill-box;transform-origin:center;animation:skstamp 3.4s ease-in-out infinite}.strike .s4{animation-delay:.5s}
+.strike .skl{stroke-dasharray:1;animation:skline 3.4s ease-in-out infinite}.strike .s4 .skl{animation-delay:.5s}
+@keyframes skstamp{0%,40%,100%{transform:scale(1)}48%{transform:scale(1.18)}56%{transform:scale(.94)}64%{transform:scale(1)}}
+@keyframes skline{0%,40%{stroke-dashoffset:1}60%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
 .linkup .art{background:linear-gradient(160deg,#fff1c9,#f8d98a)}
 .linkup .btn{background:#f6c344}
 .lineup .art{background:linear-gradient(160deg,#e3f5d0,#c9e8f7)}
@@ -498,7 +523,7 @@ const tTimes = get('hd-times') || {}, tRun = get('hd-run') || {};
 const tallyDone = l => { const k = `${ymd}:${l}-0`, t = tTimes[k], r = tRun[k]; return !!((t && t.best) || (r && (r.solved || r.peeked))); };
 const stFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && (s.st === 'done' || s.st === 'rev')); };
 const doneFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && s.done); };
-[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')], ['traceLv', stFor('kw1')], ['wordliteLv', stFor('kwl1')], ['spokesLv', stFor('kpk1')], ['linkupLv', stFor('klu1')], ['lineupLv', stFor('kln1')]].forEach(([id, isDone]) => {
+[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')], ['traceLv', stFor('kw1')], ['wordliteLv', stFor('kwl1')], ['spokesLv', stFor('kpk1')], ['linkupLv', stFor('klu1')], ['lineupLv', stFor('kln1')], ['strikeLv', stFor('kst1')]].forEach(([id, isDone]) => {
   const done = lv.map(l => { try { return isDone(l); } catch(e){ return false; } });
   const n = done.filter(Boolean).length, box = $(id); box.textContent = '';
   done.forEach((d, i) => { const e = document.createElement('i'); if (d) e.className = 'done'; e.title = names[i] + (d ? ': done' : ''); box.appendChild(e); });
@@ -517,7 +542,7 @@ function tallyStreak(){
   return n;
 }
 const keyStreak = key => () => { const s = get(key); if (!s || s.last == null || s.last < DAY - 1) return 0; return +(s.n != null ? s.n : s.count) || 0; };
-[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')], ['traceLv', keyStreak('kw1-streak')], ['wordliteLv', keyStreak('kwl1-streak')], ['spokesLv', keyStreak('kpk1-streak')], ['linkupLv', keyStreak('klu1-streak')], ['lineupLv', keyStreak('kln1-streak')]].forEach(([id, f]) => {
+[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')], ['traceLv', keyStreak('kw1-streak')], ['wordliteLv', keyStreak('kwl1-streak')], ['spokesLv', keyStreak('kpk1-streak')], ['linkupLv', keyStreak('klu1-streak')], ['lineupLv', keyStreak('kln1-streak')], ['strikeLv', keyStreak('kst1-streak')]].forEach(([id, f]) => {
   let n = 0; try { n = f(); } catch(e){}
   if (n < 1) return;
   const b = document.createElement('b'); b.className = 'stk'; b.textContent = '🔥 ' + n; b.title = n + ' day streak'; b.setAttribute('aria-label', n + ' day streak');
