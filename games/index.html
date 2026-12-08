@@ -354,6 +354,53 @@ a{color:inherit}
   </a>
   </div>
   </section>
+  <section class="shelfsec" aria-labelledby="secBrain">
+  <div class="shelfh"><h2 id="secBrain">Brain games</h2><span>Memory and seeing in 3D</span></div>
+  <div class="shelf">
+  <a class="game snapshot" href="https://kiwisart.com/snapshot/" data-path="/snapshot/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g class="snc1"><rect x="34" y="112" width="86" height="68" rx="12" fill="#fffdf6" stroke="#141414" stroke-width="5"/>
+    <circle cx="60" cy="138" r="12" fill="#ee7aa9" stroke="#141414" stroke-width="4"/><path d="M90 126 L104 152 L76 152 Z" fill="#4fa3e8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/></g>
+  <g class="snc2"><rect x="140" y="112" width="86" height="68" rx="12" fill="#fffdf6" stroke="#141414" stroke-width="5"/>
+    <circle class="snchg" cx="166" cy="138" r="12" fill="#ee7aa9" stroke="#141414" stroke-width="4"/><path d="M196 126 L210 152 L182 152 Z" fill="#4fa3e8" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+    <circle class="snring" cx="166" cy="138" r="19" fill="none" stroke="#6cc36c" stroke-width="5"/></g>
+  <g class="kw7">
+    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
+    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
+    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
+  </g></svg></div></div></div>
+    <div class="body">
+      <div class="head"><h2>Snapshot</h2><span class="btn">Play</span></div>
+      <p>Look closely. Spot what changed.</p>
+      <div class="lvls" id="snapshotLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game unfold" href="https://kiwisart.com/unfold/" data-path="/unfold/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="5" stroke-linejoin="round">
+    <g class="ufcube"><path d="M72 112 L102 127 L72 142 L42 127 Z" fill="#f6c344"/><path d="M42 127 L72 142 L72 178 L42 163 Z" fill="#ee7aa9"/><path d="M102 127 L72 142 L72 178 L102 163 Z" fill="#4fa3e8"/></g>
+    <rect class="ufs u1" x="160" y="108" width="24" height="24" fill="#f6c344"/><rect class="ufs u2" x="136" y="132" width="24" height="24" fill="#ee7aa9"/><rect class="ufs u3" x="160" y="132" width="24" height="24" fill="#4fa3e8"/><rect class="ufs u4" x="184" y="132" width="24" height="24" fill="#a78bea"/><rect class="ufs u5" x="208" y="132" width="24" height="24" fill="#6cc36c"/><rect class="ufs u6" x="160" y="156" width="24" height="24" fill="#f5a04c"/>
+    <path d="M112 146 h14 m-6 -6 l6 6 l-6 6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="kw8">
+    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
+    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
+    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
+  </g></svg></div></div></div>
+    <div class="body">
+      <div class="head"><h2>Unfold</h2><span class="btn">Play</span></div>
+      <p>Read the cube. Build the net.</p>
+      <div class="lvls" id="unfoldLv"><span></span></div>
+    </div>
+  </a>
+  </div>
+  </section>
 </main>
 
 <style>
@@ -447,6 +494,25 @@ footer{margin-top:20px;padding-bottom:20px}
 .strike .skl{stroke-dasharray:1;animation:skline 3.4s ease-in-out infinite}.strike .s4 .skl{animation-delay:.5s}
 @keyframes skstamp{0%,40%,100%{transform:scale(1)}48%{transform:scale(1.18)}56%{transform:scale(.94)}64%{transform:scale(1)}}
 @keyframes skline{0%,40%{stroke-dashoffset:1}60%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.snapshot .head h2{font-size:clamp(.95rem,4.15vw,1.2rem);letter-spacing:-.02em}
+@media (max-width:389px){.game .head h2{font-size:15px;letter-spacing:-.02em}.game .head .btn{padding:3px 10px}}
+@media (max-width:340px){.head h2{font-size:.84rem!important}.head .btn{padding:2px 7px}}
+.snapshot .art{background:linear-gradient(160deg,#dff3ff,#fff1c9)}
+.snapshot .btn{background:#4fa3e8}
+.unfold .art{background:linear-gradient(160deg,#efe6ff,#ffe6d1)}
+.unfold .btn{background:#a78bea}
+.snapshot .kw7,.unfold .kw8{transform-box:fill-box;transform-origin:50% 100%;animation:nkbob 2.6s ease-in-out infinite}
+.snapshot .kw7 .eyes,.unfold .kw8 .eyes{transform-box:fill-box;transform-origin:center;animation:nkblink 4.3s infinite}
+.snapshot .snchg{animation:snchg 3.6s steps(1) infinite}
+.snapshot .snring{transform-box:fill-box;transform-origin:center;animation:snring 3.6s ease-out infinite}
+.snapshot .snc1,.snapshot .snc2{transform-box:fill-box;transform-origin:50% 100%;animation:nkbob 3s ease-in-out infinite}.snapshot .snc2{animation-delay:.4s}
+@keyframes snchg{0%,45%{fill:#ee7aa9}46%,100%{fill:#f6c344}}
+@keyframes snring{0%,50%{opacity:0;transform:scale(.6)}62%{opacity:1;transform:scale(1.15)}72%,92%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.unfold .ufcube{transform-box:fill-box;transform-origin:center;animation:ufspin 3.6s ease-in-out infinite}
+.unfold .ufs{transform-box:fill-box;transform-origin:center;animation:ufpop 3.6s ease-in-out infinite}
+.unfold .u2{animation-delay:.12s}.unfold .u3{animation-delay:.24s}.unfold .u4{animation-delay:.36s}.unfold .u5{animation-delay:.48s}.unfold .u6{animation-delay:.6s}
+@keyframes ufspin{0%,30%,100%{transform:rotate(0)}12%{transform:rotate(-8deg) scale(1.05)}22%{transform:rotate(4deg)}}
+@keyframes ufpop{0%,30%,100%{transform:scale(1)}40%{transform:scale(.4);opacity:.3}55%{transform:scale(1.15);opacity:1}65%{transform:scale(1)}}
 .linkup .art{background:linear-gradient(160deg,#fff1c9,#f8d98a)}
 .linkup .btn{background:#f6c344}
 .lineup .art{background:linear-gradient(160deg,#e3f5d0,#c9e8f7)}
@@ -523,7 +589,7 @@ const tTimes = get('hd-times') || {}, tRun = get('hd-run') || {};
 const tallyDone = l => { const k = `${ymd}:${l}-0`, t = tTimes[k], r = tRun[k]; return !!((t && t.best) || (r && (r.solved || r.peeked))); };
 const stFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && (s.st === 'done' || s.st === 'rev')); };
 const doneFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && s.done); };
-[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')], ['traceLv', stFor('kw1')], ['wordliteLv', stFor('kwl1')], ['spokesLv', stFor('kpk1')], ['linkupLv', stFor('klu1')], ['lineupLv', stFor('kln1')], ['strikeLv', stFor('kst1')]].forEach(([id, isDone]) => {
+[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')], ['traceLv', stFor('kw1')], ['wordliteLv', stFor('kwl1')], ['spokesLv', stFor('kpk1')], ['linkupLv', stFor('klu1')], ['lineupLv', stFor('kln1')], ['strikeLv', stFor('kst1')], ['snapshotLv', stFor('ksn1')], ['unfoldLv', stFor('kuf1')]].forEach(([id, isDone]) => {
   const done = lv.map(l => { try { return isDone(l); } catch(e){ return false; } });
   const n = done.filter(Boolean).length, box = $(id); box.textContent = '';
   done.forEach((d, i) => { const e = document.createElement('i'); if (d) e.className = 'done'; e.title = names[i] + (d ? ': done' : ''); box.appendChild(e); });
@@ -542,7 +608,7 @@ function tallyStreak(){
   return n;
 }
 const keyStreak = key => () => { const s = get(key); if (!s || s.last == null || s.last < DAY - 1) return 0; return +(s.n != null ? s.n : s.count) || 0; };
-[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')], ['traceLv', keyStreak('kw1-streak')], ['wordliteLv', keyStreak('kwl1-streak')], ['spokesLv', keyStreak('kpk1-streak')], ['linkupLv', keyStreak('klu1-streak')], ['lineupLv', keyStreak('kln1-streak')], ['strikeLv', keyStreak('kst1-streak')]].forEach(([id, f]) => {
+[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')], ['traceLv', keyStreak('kw1-streak')], ['wordliteLv', keyStreak('kwl1-streak')], ['spokesLv', keyStreak('kpk1-streak')], ['linkupLv', keyStreak('klu1-streak')], ['lineupLv', keyStreak('kln1-streak')], ['strikeLv', keyStreak('kst1-streak')], ['snapshotLv', keyStreak('ksn1-streak')], ['unfoldLv', keyStreak('kuf1-streak')]].forEach(([id, f]) => {
   let n = 0; try { n = f(); } catch(e){}
   if (n < 1) return;
   const b = document.createElement('b'); b.className = 'stk'; b.textContent = '🔥 ' + n; b.title = n + ' day streak'; b.setAttribute('aria-label', n + ' day streak');
