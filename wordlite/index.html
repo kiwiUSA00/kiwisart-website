@@ -144,6 +144,10 @@ body:not(.welcoming) .welcome{display:none}
 .bslots .sc.t b{background:color-mix(in srgb,var(--c5) 30%,var(--card))}.bslots .sc.d b{background:color-mix(in srgb,var(--c2) 30%,var(--card))}
 .bslots .sc.ok b{background:var(--easy);color:#141414;border-color:#141414}
 .bslots.win .sc b{background:var(--easy);color:#141414;animation:pop .45s}
+
+#grid .bc.bad .mir{stroke:#e0453a}
+#grid .bc.bad{box-shadow:inset 0 0 0 3px #e0453a}
+.bslots .sc.no b{color:#e0453a}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -373,9 +377,9 @@ let S=null,timerT=null,last=0,busy=false;
 const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
 function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
 function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
-function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0},saveExtra());ls.set(key(S.lv),o);}
-function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false};
-  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;}return [st,sv];}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
 
 /* ---------- home ---------- */
 function renderHome(){
@@ -398,10 +402,11 @@ function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.cla
 function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
 function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
 $('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
-let armed=0;
+var armed=0;
 $('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
   if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
-    pause();S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast('Revealed – see you tomorrow!');return;}
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
   this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
 };
 $('bBack').onclick=()=>{goHome();};
@@ -409,7 +414,8 @@ $('bHelp').onclick=()=>{pause();openM('mHow');};
 $('bHow').onclick=()=>openM('mHow');
 $('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
 document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
-function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;$('bReveal').disabled=S.st!=='play';}
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
 
 /* ---------- WordLite ---------- */
 const CL={};'bdfhklt'.split('').forEach(c=>CL[c]='t');'gjpqy'.split('').forEach(c=>CL[c]='d');CL.i='i';'acemnorsuvwxz'.split('').forEach(c=>CL[c]='s');
@@ -418,6 +424,9 @@ function refl(m,d){const [dr,dc]=DIRS[d];const t=m==='/'?[-dc,-dr]:[dc,dr];retur
 function load(lv){const [st,sv]=baseState(lv);const p=st.p;
   st.m=sv&&sv.m?sv.m:{};st.fix=sv&&sv.fix?sv.fix:[];st.moves=sv&&sv.moves||0;st.seen=sv&&sv.seen?sv.seen:[];st.extra=sv&&sv.extra||0;
   if(st.st!=='play')st.m=Object.assign({},p.m);return st;}
+function snapMine(){const m={};for(const k in S.m)if(!S.fix.includes(k))m[k]=S.m[k];return Object.keys(m).length?Object.assign({},S.m):null;}
+function viewBoard(){S.m=S.viewMine?Object.assign({},S.mine):Object.assign({},S.p.m);}
+function badMirrors(){const b=[];if(!S.viewMine)return b;for(const k in S.mine)if(S.p.m[k]!==S.mine[k])b.push(k);return b;}
 function saveExtra(){return {m:S.m,fix:S.fix,moves:S.moves,seen:S.seen,extra:S.extra};}
 function beam(m){const p=S.p,N=p.g.length;let r=p.r,c=0,d=0,s='';const cells=[],seen=new Set();let exit=true;
   while(r>=0&&c>=0&&r<N&&c<N){const k=r+','+c+','+d;if(seen.has(k)||cells.length>60){exit=false;break;}seen.add(k);
@@ -432,11 +441,11 @@ function build(){
     const bk=document.createElement('i');bk.className='blk '+CL[p.g[r][c]];b.appendChild(bk);const sp=document.createElement('span');sp.textContent='';b.appendChild(sp);b.onclick=()=>tapCell(r,c);g.appendChild(b);}
   $('mMax').textContent=p.k;render();}
 function render(){
-  const p=S.p,N=p.g.length,B=beam(S.m);
+  const p=S.p,N=p.g.length,B=beam(S.m),bad=badMirrors();
   document.querySelectorAll('#grid .bc').forEach(b=>{const rc=b.dataset.rc,o=S.m[rc];
     let sv=b.querySelector('svg');if(sv)sv.remove();
     if(o){sv=el('svg',{viewBox:'0 0 100 100'});sv.appendChild(el('line',o==='/'?{x1:16,y1:84,x2:84,y2:16,class:'mir'}:{x1:16,y1:16,x2:84,y2:84,class:'mir'}));b.prepend(sv);}
-    b.classList.toggle('fix',S.fix.includes(rc));b.classList.remove('lit');});
+    b.classList.toggle('fix',S.fix.includes(rc));b.classList.toggle('bad',bad.includes(rc));b.classList.remove('lit');});
   if(S.st==='play')B.cells.forEach(([r,c])=>{const k=r+','+c;if(!S.seen.includes(k))S.seen.push(k);});
   const showAll=S.st!=='play';
   document.querySelectorAll('#grid .bc').forEach(b=>{const rc=b.dataset.rc,[r,c]=rc.split(',').map(Number),vis=showAll||S.seen.includes(rc);
@@ -452,11 +461,11 @@ function render(){
   ov.appendChild(el('circle',{cx:-46,cy:p.r*100+50,r:20,class:'src'}));
   // slots
   const box=$('slots');box.innerHTML='';box.className='bslots';const L=p.L,s=B.s;
-  for(let i=0;i<L;i++){const e=document.createElement('div');const ch=s[i]||'';e.className='sc '+CL[p.w[i]]+(ch&&ch===p.w[i]&&!S.lv.hide?' ok':'');
-    const bb=document.createElement('b');bb.textContent=S.st!=='play'?p.w[i]:(ch||(!S.lv.hide?'':''));if(!ch&&!S.lv.hide&&S.st==='play'){bb.textContent=p.w[i];bb.style.opacity='.3';}
+  for(let i=0;i<L;i++){const e=document.createElement('div');const ch=s[i]||'';e.className='sc '+CL[p.w[i]]+(ch&&ch===p.w[i]&&(!S.lv.hide||S.viewMine)?' ok':'')+(S.viewMine&&ch!==p.w[i]?' no':'');
+    const bb=document.createElement('b');bb.textContent=S.viewMine?ch:S.st!=='play'?p.w[i]:(ch||(!S.lv.hide?'':''));if(!ch&&!S.lv.hide&&S.st==='play'){bb.textContent=p.w[i];bb.style.opacity='.3';}
     e.appendChild(bb);box.appendChild(e);}
   if(s.length>L){const m=document.createElement('span');m.className='more';m.textContent='+'+(s.length-L);box.appendChild(m);}
-  if(S.st!=='play')box.classList.add('win');
+  if(S.st!=='play'&&!S.viewMine)box.classList.add('win');
   $('mUsed').textContent=Object.keys(S.m).length;
   return B;}
 function tapCell(r,c){
@@ -477,7 +486,8 @@ function doHint(){const sol=S.p.m;const keys=Object.keys(sol);
 function doReveal(){S.m=Object.assign({},S.p.m);S.fix=[];}
 $('bClr').onclick=()=>{if(!S||S.st!=='play')return;const keep={};S.fix.forEach(k=>keep[k]=S.m[k]);S.m=keep;save();render();updateUI();};
 function updateUI(){hintMeter();const play=S.st==='play';$('bClr').disabled=!play||Object.keys(S.m).length<=S.fix.length;
-  if(S.st==='rev'){setMsg('Revealed: '+S.p.w.toUpperCase()+'. See you tomorrow!');return;}
+  if(S.st==='rev'&&S.viewMine){const n=badMirrors().length,B=beam(S.m);setMsg('Your board: the beam read “'+(B.s||'').toUpperCase()+'”. '+(n?n+' mirror'+(n>1?'s were':' was')+' wrong (red). ':'')+'Tap Solution to go back.');return;}
+  if(S.st==='rev'){setMsg('Revealed: '+S.p.w.toUpperCase()+'.'+(S.mine?' Tap My board to see yours.':' See you tomorrow!'));return;}
   if(!play){setMsg('');return;}
   const B=beam(S.m),L=S.p.L;
   if(!B.exit)setMsg('The beam is going round in circles. Turn a mirror.','warn');

@@ -107,6 +107,7 @@ body:not(.welcoming) .welcome{display:none}
 .slots i{font-style:normal;width:min(36px,9.4vw);height:min(42px,11vw);border-radius:9px;border:2.5px dashed var(--line);background:transparent;display:grid;place-items:center;font:900 min(1.35rem,6vw) var(--body);text-transform:uppercase;color:var(--ink)}
 .slots i.f{border:2.5px solid var(--ink);background:var(--card)}
 .slots i.h{border:2.5px solid var(--ink);background:color-mix(in srgb,var(--gold) 55%,var(--card))}
+.slots i.x{color:#e0453a;border-color:#e0453a}
 .slots.ok i{background:var(--easy);border:2.5px solid #141414;color:#141414;animation:pop .45s}
 .slots.bad{animation:shake .3s}
 .kbw{touch-action:none;margin:8px auto 2px;width:min(100%,460px);background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:10px 6px 8px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -365,11 +366,12 @@ function inDict(w){const L=w.length;if(!DICT[L])DICT[L]=new Set((window.TRACE_DI
 function load(lv){
   const p=puzzle(lv);const sv=ls.get(key(lv),null);
   const st={lv,p,i:0,wrong:[[],[],[]],hl:[0,0,0],res:['','',''],hints:0,bruises:0,secs:0,st:'play',tot:0,started:false,typed:''};
-  if(sv&&sv.w===p.join(',')){Object.assign(st,{i:sv.i,wrong:sv.wrong,hl:sv.hl,res:sv.res||['','',''],hints:sv.hints,bruises:sv.bruises,secs:sv.secs,st:sv.st,tot:sv.tot||0});st.started=st.secs>0;}
+  if(sv&&sv.w===p.join(',')){Object.assign(st,{i:sv.i,wrong:sv.wrong,hl:sv.hl,res:sv.res||['','',''],hints:sv.hints,bruises:sv.bruises,secs:sv.secs,st:sv.st,tot:sv.tot||0});st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine?sv.mine:null;}
+  st.viewMine=false;
   if(st.st==='play')st.typed=st.p[st.i].slice(0,st.hl[st.i]);
   return st;
 }
-function save(){if(!S)return;ls.set(key(S.lv),{w:S.p.join(','),i:S.i,wrong:S.wrong,hl:S.hl,res:S.res,hints:S.hints,bruises:S.bruises,secs:Math.floor(S.secs),st:S.st,tot:S.tot});}
+function save(){if(!S)return;ls.set(key(S.lv),{w:S.p.join(','),i:S.i,wrong:S.wrong,hl:S.hl,res:S.res,hints:S.hints,bruises:S.bruises,secs:Math.floor(S.secs),st:S.st,tot:S.tot,mine:S.mine||undefined});}
 function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.w===puzzle(lv).join(',')?sv.st:'new';}
 
 /* ---------- home ---------- */
@@ -487,15 +489,15 @@ function drawTrail(anim){
 }
 function drawHints(){const h=$('hkl');h.innerHTML='';if(S.st!=='play')return;const w=S.p[S.i];
   for(let k=0;k<S.hl[S.i];k++){const p=px(w[k]);const g=el('g',{class:'hk'});g.appendChild(el('circle',{cx:p[0],cy:p[1],r:30}));const t=el('text',{x:p[0],y:p[1]});t.textContent=w[k];g.appendChild(t);h.appendChild(g);}}
-function drawGuess(){const gl=$('gl');gl.innerHTML='';if(S.st!=='play')return;
-  let w=S.lv.live?S.typed:(S.wrong[S.i].slice(-1)[0]||'');if(w.length<2)return;
+function drawGuess(){const gl=$('gl');gl.innerHTML='';if(S.st!=='play'&&!S.viewMine)return;
+  let w=S.viewMine?S.mine.w:S.lv.live?S.typed:(S.wrong[S.i].slice(-1)[0]||'');if(w.length<2)return;
   const P=smooth(pathPts(w));if(P.length<2)return;gl.appendChild(el('polyline',{points:P.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),class:'gs'}));}
 function renderSlots(){
   const box=$('slots');box.className='slots';box.innerHTML='';const w=S.p[Math.min(S.i,2)];
-  const show=S.st==='play'?S.typed:w;
+  const show=S.viewMine?S.mine.w:S.st==='play'?S.typed:w;
   for(let k=0;k<w.length;k++){const i=document.createElement('i');const c=show[k]||'';i.textContent=c;
-    if(c)i.className=(S.st==='play'&&k<S.hl[S.i])?'h':'f';box.appendChild(i);}
-  if(S.st!=='play')box.classList.add('ok');
+    if(c)i.className=(S.st==='play'&&k<S.hl[S.i])?'h':(S.viewMine&&c!==w[k]?'f x':'f');box.appendChild(i);}
+  if(S.st!=='play'&&!S.viewMine)box.classList.add('ok');
   const pr=$('wprog');pr.innerHTML='';const lab=document.createElement('span');lab.textContent=S.st==='play'?'Word '+(S.i+1)+' of 3':(S.st==='rev'?'Revealed':'All 3 traced');pr.appendChild(lab);
   for(let k=0;k<3;k++){const d=document.createElement('i');d.className=S.res[k]==='r'?'rv':(S.res[k]?'ok':(k===S.i&&S.st==='play'?'on':''));pr.appendChild(d);}
 }
@@ -503,11 +505,12 @@ function build(){buildKb();drawTrail(S.st==='play');renderSlots();$('kb').classL
 function updateUI(){
   $('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;
   const play=S.st==='play',w=S.p[Math.min(S.i,2)];
-  $('bHint').disabled=!play||S.hints>=S.lv.h||S.hl[S.i]>=w.length-1;$('bReveal').disabled=!play;$('bReplay').disabled=false;
+  $('bHint').disabled=!play||S.hints>=S.lv.h||S.hl[S.i]>=w.length-1;const cm=S.st==='rev'&&!!S.mine;$('bReveal').disabled=!play&&!cm;if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';$('bReplay').disabled=false;
   $('bDel').disabled=$('bClr').disabled=!play||S.typed.length<=S.hl[S.i];$('bGo').disabled=!play||S.typed.length!==w.length;
   if(updateUI.hold)return;
   const m=$('msg');m.className='status';
-  if(S.st==='rev'){m.textContent='Revealed: '+S.p.join(' · ').toUpperCase()+'. See you tomorrow!';return;}
+  if(S.st==='rev'&&S.viewMine){const w2=S.p[Math.min(S.i,2)],g=S.mine.w;m.textContent='Your last try: '+g.toUpperCase()+(g.length===w2.length?' · '+match(g,w2)+'% path match':'')+'. Red letters were wrong. Tap Solution to go back.';return;}
+  if(S.st==='rev'){m.textContent='Revealed: '+S.p.join(' · ').toUpperCase()+'.'+(S.mine?' Tap My board to see your last try.':' See you tomorrow!');return;}
   if(!play){m.textContent='';return;}
   const nw=S.wrong[S.i].length;
   m.textContent=nw?('Last try '+S.wrong[S.i][nw-1].toUpperCase()+' · '+match(S.wrong[S.i][nw-1],w)+'% path match'):(S.lv.blank?'No letters on the keys. Swipe or tap the word.':'Swipe or tap the '+w.length+'-letter word this trail spells.');
@@ -544,10 +547,11 @@ $('bHint').onclick=()=>{
   startPlay();S.hints++;S.hl[S.i]++;S.typed=w.slice(0,S.hl[S.i]);save();track('hint',{level:S.lv.n});
   renderSlots();drawHints();drawGuess();updateUI();toast('Letter '+S.hl[S.i]+' is '+w[S.hl[S.i]-1].toUpperCase());
 };
-let armed=0;
+var armed=0;
 $('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(!S.mine)return;S.viewMine=!S.viewMine;renderSlots();drawGuess();updateUI();return;}
   if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
-    pause();for(let k=S.i;k<3;k++)S.res[k]='r';S.st='rev';S.typed='';save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast('Revealed – see you tomorrow!');return;}
+    pause();{const t=S.typed.length>S.hl[S.i]?S.typed:(S.wrong[S.i].slice(-1)[0]||'');S.mine=t?{w:t}:null;S.viewMine=false;}for(let k=S.i;k<3;k++)S.res[k]='r';S.st='rev';S.typed='';save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
   this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
 };
 $('bBack').onclick=()=>{goHome();};

@@ -129,6 +129,8 @@ body:not(.welcoming) .welcome{display:none}
 .ktools{display:flex;justify-content:center;gap:8px;margin:8px 0 0}
 .mt{display:flex;gap:3px}.mt i{font-style:normal;width:28px;height:28px;border-radius:7px;border:2px solid #141414;background:var(--ivory);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
 .wsent{margin:2px 0 10px;font:800 1.02rem/1.35 var(--body);text-align:center}
+
+#ksv .dm.bad{stroke:#e0453a;stroke-width:4}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -352,9 +354,9 @@ let S=null,timerT=null,last=0,busy=false;
 const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
 function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
 function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
-function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0},saveExtra());ls.set(key(S.lv),o);}
-function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false};
-  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;}return [st,sv];}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
 
 /* ---------- home ---------- */
 function renderHome(){
@@ -377,10 +379,11 @@ function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.cla
 function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
 function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
 $('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
-let armed=0;
+var armed=0;
 $('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
   if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
-    pause();S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast('Revealed – see you tomorrow!');return;}
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
   this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
 };
 $('bBack').onclick=()=>{goHome();};
@@ -388,13 +391,17 @@ $('bHelp').onclick=()=>{pause();openM('mHow');};
 $('bHow').onclick=()=>openM('mHow');
 $('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
 document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
-function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;$('bReveal').disabled=S.st!=='play';}
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
 
 /* ---------- Spokes ---------- */
 const DCOL=['#f5a04c','#46bfae','#ee7aa9','#a78bea','#5aa9ee','#f2c94c','#6cc36c','#ef8a7a','#9bd3c9','#d7a6f0','#f7c59f','#8fc1f0'];
 function trayOf(p){const g=new Set(p.given.map(x=>x.join(',')));return p.p.filter(x=>!g.has(x.join(','))).map(([i,j])=>{const a=p.v[i],b=p.v[j];return a<=b?[a,b]:[b,a];}).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);}
 function load(lv){const [st,sv]=baseState(lv);st.tray=trayOf(st.p);st.pl=sv&&sv.pl?sv.pl:[];st.hi=sv&&sv.hi?sv.hi:[];st.moves=sv&&sv.moves||0;st.undo=[];
   if(st.st!=='play')st.pl=solPlacements(st);return st;}
+function snapMine(){return S.pl.length?S.pl.map(q=>Object.assign({},q)):null;}
+function viewBoard(){S.pl=S.viewMine?S.mine.map(q=>Object.assign({},q)):solPlacements(S);}
+const badQ=q=>S.viewMine&&(S.p.v[q.a]!==q.va||S.p.v[q.b]!==q.vb);
 function saveExtra(){return {pl:S.pl,hi:S.hi,moves:S.moves};}
 function solPlacements(st){const used=new Array(st.tray.length).fill(false),g=new Set(st.p.given.map(x=>x.join(',')));const out=[];
   st.p.p.forEach(([i,j])=>{if(g.has(i+','+j))return;const a=st.p.v[i],b=st.p.v[j],lo=Math.min(a,b),hi=Math.max(a,b);
@@ -417,7 +424,7 @@ function render(){
   const sv=$('ksv');sv.innerHTML='';const G=geo(),{v,own}=grid(),T=sums(v),done=S.st!=='play';
   // cells
   for(let r=0;r<G.R;r++)for(let k=0;k<G.K;k++){const i=r*G.K+k;const c=el('path',{d:sector(G,r,k),class:'cell'+(i===pend?' pend':'')+(pend>=0&&v[i]==null&&adj(pend,i)?' can':''),'data-i':i},sv);
-    if(own[i]!==-1){c.setAttribute('class','dm'+(own[i]<-1?' giv':''));c.style.fill=own[i]<-1?'var(--ivory)':DCOL[S.pl[own[i]].d%DCOL.length];c.dataset.o=own[i];}}
+    if(own[i]!==-1){c.setAttribute('class','dm'+(own[i]<-1?' giv':'')+(own[i]>=0&&badQ(S.pl[own[i]])?' bad':''));c.style.fill=own[i]<-1?'var(--ivory)':DCOL[S.pl[own[i]].d%DCOL.length];c.dataset.o=own[i];}}
   // values
   v.forEach((x,i)=>{if(x==null)return;const [cx,cy]=center(G,i);el('text',{x:cx,y:cy,class:'dv'},sv).textContent=x;});
   if(pend>=0&&sel>=0){const [cx,cy]=center(G,pend);el('text',{x:cx,y:cy,class:'dv'},sv).textContent=S.tray[sel][flip?1:0];}
@@ -463,7 +470,8 @@ $('bUndo').onclick=()=>{if(!S||S.st!=='play'||!S.undo.length)return;S.pl=S.undo.
 $('bClr').onclick=()=>{if(!S||S.st!=='play'||!S.pl.length)return;S.undo.push(S.pl.slice());S.pl=[];pend=-1;sel=0;save();render();updateUI();};
 function updateUI(){hintMeter();const play=S.st==='play';$('bUndo').disabled=!play||!S.undo.length;$('bFlip').disabled=!play||sel<0;$('bClr').disabled=!play||!S.pl.length;
   if(play&&sel<0&&S.pl.length<S.tray.length)sel=S.tray.findIndex((_,k)=>!S.pl.some(q=>q.d===k));
-  if(S.st==='rev'){setMsg('Revealed. See you tomorrow!');return;}
+  if(S.st==='rev'&&S.viewMine){const n=S.pl.filter(badQ).length,t=S.pl.length;setMsg('Your board: '+(n?(t===1?'your domino was':n+' of your '+t+' dominoes '+(n>1?'were':'was'))+' wrong (outlined in red).':(t===1?'your domino was right.':'all '+t+' of your dominoes were right.'))+' Tap Solution to go back.',n?'warn':'');return;}
+  if(S.st==='rev'){setMsg('Revealed.'+(S.mine?' Tap My board to see your dominoes, with wrong ones in red.':' See you tomorrow!'));return;}
   if(!play){setMsg('');return;}
   const left=S.tray.length-S.pl.length;
   if(!left){setMsg('Every domino is placed, but not every spoke and ring adds up yet.','warn');return;}
