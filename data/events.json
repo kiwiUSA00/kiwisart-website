@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:27:19.244Z",
+ "updated": "2026-12-08T18:40:18.864Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,71 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10020058-1796637600-1796655600@www.prospectpark.org",
-   "title": "Sexual Health Mobile Medical Unit",
-   "start": "2026-12-07T10:00:00",
-   "end": "2026-12-07T15:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
-   "tags": [
-    "Free",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
-   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit-2/2026-12-07/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "bp:85535-1796662800-1796673600@www.brooklynbp.nyc.gov",
-   "title": "Narcan Training: For Restaurant, Entertainment & Nightlife Business Operators",
-   "start": "2026-12-07T17:00:00",
-   "end": "2026-12-07T20:00:00",
-   "allDay": false,
-   "location": "",
-   "summary": "",
-   "tags": [],
-   "image": null,
-   "url": "https://www.brooklynbp.nyc.gov/event/narcan-training-for-restaurant-entertainment-nightlife-business-operators/",
-   "source": "bp",
-   "canceled": false
-  },
-  {
-   "id": "permits:988834",
-   "title": "Flatbush Menorah Parade",
-   "start": "2026-12-07T18:00:00",
-   "end": "2026-12-07T19:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "841 Ocean Parkway",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025490-1796666400-1796671800@www.prospectpark.org",
-   "title": "Grand Army Plaza Menorah Lighting",
-   "start": "2026-12-07T18:00:00",
-   "end": "2026-12-07T19:30:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "The Largest Menorah in Brooklyn has been towering over New York since 1985 and is a must on everyone’s calendar, Jews and non-Jews alike. Every night of Chanukah, thousands celebrate with the accompaniment of live music…",
-   "tags": [
-    "Free",
-    "Holiday"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/Screen-Shot-2022-11-11-at-3.37.40-PM.png",
-   "url": "https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-07/",
-   "source": "ppa",
-   "canceled": false
-  },
   {
    "id": "ppa:10025491-1796752800-1796758200@www.prospectpark.org",
    "title": "Grand Army Plaza Menorah Lighting",
