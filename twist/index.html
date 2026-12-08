@@ -108,8 +108,7 @@ body:not(.welcoming) .welcome{display:none}
 .twc b{color:var(--ink);font-weight:900}
 .twwrap{width:min(100% - 16px,370px,calc(100dvh - 400px));margin:0 auto}
 .twsvg{width:100%;height:auto;display:block;overflow:visible}
-.twsvg.kick{animation:twkick .25s}
-@keyframes twkick{50%{transform:scale(.985)}}
+.twring{transform-box:view-box;transform-origin:0 0}
 .twcell{stroke:#141414;stroke-width:1.6}
 .twv{font:900 9.5px var(--body);text-anchor:middle;dominant-baseline:central;fill:#141414;pointer-events:none}
 .twhub{fill:var(--card);stroke:var(--ink);stroke-width:2}
@@ -406,7 +405,7 @@ function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('b
   if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
 
 /* ---------- Twist ---------- */
-let fl=null,flT=0;
+let fl=null,flT=0,spin=null;
 const RC=['#f6c344','#b6dc74','#8fc1f0','#d7a6f0'];
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(par)par.appendChild(e);return e;};
@@ -426,10 +425,12 @@ function build(){const R=RR(),ctl=$('ctl');ctl.innerHTML='';
   render();}
 function render(){const sv=$('tsv');sv.innerHTML='';const R=RR(),N=NN(),r0=22,r1=86,w=(r1-r0)/R,done=S.st!=='play',T=S.p.t,C=cur();
   const ang=k=>-Math.PI/2+k*2*Math.PI/N,P=(rad,a)=>(rad*Math.cos(a)).toFixed(2)+' '+(rad*Math.sin(a)).toFixed(2);
-  for(let i=0;i<R;i++){const ri=r0+i*w,ro=ri+w;
+  const rg=[];for(let i=0;i<R;i++){const ri=r0+i*w,ro=ri+w;const G=el('g',{class:'twring'},sv);rg.push(G);
     for(let j=0;j<N;j++){const a0=ang(j),a1=ang(j+1);
-      el('path',{d:'M'+P(ri,a0)+'L'+P(ro,a0)+'A'+ro+' '+ro+' 0 0 1 '+P(ro,a1)+'L'+P(ri,a1)+'A'+ri+' '+ri+' 0 0 0 '+P(ri,a0)+'Z',class:'twcell'+(fl&&fl[i]?' fl':''),style:'fill:'+RC[i]},sv);
-      const a=ang(j+.5),rad=ri+w/2;el('text',{x:(rad*Math.cos(a)).toFixed(2),y:(rad*Math.sin(a)).toFixed(2),class:'twv'},sv).textContent=S.p.g[i][md(j-S.c[i],N)];}}
+      el('path',{d:'M'+P(ri,a0)+'L'+P(ro,a0)+'A'+ro+' '+ro+' 0 0 1 '+P(ro,a1)+'L'+P(ri,a1)+'A'+ri+' '+ri+' 0 0 0 '+P(ri,a0)+'Z',class:'twcell'+(fl&&fl[i]?' fl':''),style:'fill:'+RC[i]},G);
+      const a=ang(j+.5),rad=ri+w/2;el('text',{x:(rad*Math.cos(a)).toFixed(2),y:(rad*Math.sin(a)).toFixed(2),class:'twv'},G).textContent=S.p.g[i][md(j-S.c[i],N)];}}
+  if(spin){const sp=spin;spin=null;rg.forEach((G,i)=>{if(!sp[i])return;G.style.transition='none';G.style.transform=`rotate(${-sp[i]*360/N}deg)`;});
+    void sv.getBoundingClientRect();requestAnimationFrame(()=>rg.forEach((G,i)=>{if(!sp[i])return;G.style.transition='transform .38s cubic-bezier(.3,.9,.35,1.15)';G.style.transform='rotate(0deg)';}));}
   el('circle',{r:r0-3,class:'twhub'},sv);
   if(fl)fl.forEach((d,i)=>{if(!d)return;const rad=r0+(i+.5)*w;[0,Math.PI].forEach(a0=>{const a=a0+Math.PI/N,g=el('g',{class:'twar',transform:`translate(${(rad*Math.cos(a)).toFixed(2)} ${(rad*Math.sin(a)).toFixed(2)})`},sv);
     el('circle',{r:6.4},g);el('text',{},g).textContent=d>0?'↻':'↺';});});
@@ -440,13 +441,12 @@ function render(){const sv=$('tsv');sv.innerHTML='';const R=RR(),N=NN(),r0=22,r1
   const p=S.p.par;$('cnt').innerHTML=`<span>Twists <b>${S.tw}</b></span><span>Par <b>${p}</b></span><span>Spokes right <b>${C.filter((v,j)=>v===T[j]).length}/${N}</b></span>`;
   document.querySelectorAll('#ctl .twb').forEach(b=>b.disabled=done);}
 function twist(i,d,fromHint){if(!S||S.st!=='play'||busy)return;startPlay();const R=RR();
-  S.c[i]+=d;if(i+1<R)S.c[i+1]-=d;fl=[];fl[i]=d;if(i+1<R)fl[i+1]=-d;clearTimeout(flT);flT=setTimeout(()=>{fl=null;if(S)render();},700);const N=NN();S.c=S.c.map(x=>md(x,N));S.tw++;S.hist.push([i,d]);
-  const sv=$('tsv');sv.classList.remove('kick');void sv.getBoundingClientRect();sv.classList.add('kick');
+  S.c[i]+=d;if(i+1<R)S.c[i+1]-=d;fl=[];fl[i]=d;if(i+1<R)fl[i+1]=-d;spin=fl.slice();clearTimeout(flT);flT=setTimeout(()=>{fl=null;if(S)render();},700);const N=NN();S.c=S.c.map(x=>md(x,N));S.tw++;S.hist.push([i,d]);
   save();render();updateUI();check();}
 function check(){if(S.c.every(x=>x===0)){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},500);}}
 function doHint(){const N=NN(),R=RR();let m=0;for(let i=0;i<R;i++){m=md(-S.c[i]+m,N);if(m){const d=m<=N/2?1:-1;setTimeout(()=>twist(i,d,true),0);toast('Twisted ring '+(i+1)+(d>0?' right':' left')+' for you');return true;}}return false;}
 function doReveal(){S.c=S.p.g.map(()=>0);}
-$('bUndo').onclick=()=>{if(!S||S.st!=='play'||!S.hist.length)return;const [i,d]=S.hist.pop(),N=NN();fl=[];fl[i]=-d;if(i+1<RR())fl[i+1]=d;clearTimeout(flT);flT=setTimeout(()=>{fl=null;if(S)render();},700);S.c[i]=md(S.c[i]-d,N);if(i+1<RR())S.c[i+1]=md(S.c[i+1]+d,N);S.tw++;save();render();updateUI();};
+$('bUndo').onclick=()=>{if(!S||S.st!=='play'||!S.hist.length)return;const [i,d]=S.hist.pop(),N=NN();fl=[];fl[i]=-d;if(i+1<RR())fl[i+1]=d;spin=fl.slice();clearTimeout(flT);flT=setTimeout(()=>{fl=null;if(S)render();},700);S.c[i]=md(S.c[i]-d,N);if(i+1<RR())S.c[i+1]=md(S.c[i+1]+d,N);S.tw++;save();render();updateUI();};
 function updateUI(){hintMeter();const play=S.st==='play';$('bUndo').disabled=!play||!S.hist.length;
   const left=parFrom(S.c);
   if(S.st==='rev'&&S.viewMine){const C=cur(),n=C.filter((v,j)=>v!==S.p.t[j]).length;setMsg('Your board: '+(n?n+' spoke'+(n>1?'s were':' was')+' off (red), '+left+' twists from done.':'all spokes right.')+' Tap Solution to go back.');return;}
