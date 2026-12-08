@@ -312,11 +312,7 @@ a{color:inherit}
   <a class="game lineup" href="https://kiwisart.com/lineup/" data-path="/lineup/">
     <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
   <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g class="dom2" font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle" stroke="#141414" stroke-width="4">
-    <rect x="38" y="112" width="40" height="34" rx="8" fill="#6cc36c"/><rect x="84" y="112" width="40" height="34" rx="8" fill="#6cc36c"/><rect x="136" y="112" width="40" height="34" rx="8" fill="#6cc36c"/><rect x="182" y="112" width="40" height="34" rx="8" fill="#6cc36c"/>
-    <rect x="38" y="150" width="40" height="34" rx="8" fill="#6cc36c"/><rect x="84" y="150" width="40" height="34" rx="8" fill="#f6c344"/><rect x="136" y="150" width="40" height="34" rx="8" fill="#fffdf6"/><rect x="182" y="150" width="40" height="34" rx="8" fill="#fffdf6"/>
-    <g fill="#141414" stroke="none"><text x="58" y="137">L</text><text x="104" y="137">I</text><text x="156" y="137">N</text><text x="202" y="137">E</text><text x="58" y="175">U</text><text x="104" y="175">P</text></g>
-  </g>
+  <g font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle"><g class="tl t0"><rect x="38" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="137" fill="#141414">L</text></g><g class="tl t1"><rect x="84" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="137" fill="#141414">I</text></g><g class="tl t2"><rect x="136" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="137" fill="#141414">N</text></g><g class="tl t3"><rect x="182" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="202" y="137" fill="#141414">E</text></g><g class="tl t4"><rect x="38" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="175" fill="#141414">U</text></g><g class="tl t5"><rect x="84" y="150" width="40" height="34" rx="8" fill="#f6c344" stroke="#141414" stroke-width="4"/><text x="104" y="175" fill="#141414">P</text></g><g class="tl t6"><rect x="136" y="150" width="40" height="34" rx="8" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g><g class="tl t7"><rect x="182" y="150" width="40" height="34" rx="8" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g></g>
   <g class="kw4">
     <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
     <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
@@ -421,8 +417,17 @@ footer{margin-top:20px;padding-bottom:20px}
 .linkup .btn{background:#f6c344}
 .lineup .art{background:linear-gradient(160deg,#e3f5d0,#c9e8f7)}
 .lineup .btn{background:#6cc36c}
-.linkup .dom2,.lineup .dom2{animation:bob 2.4s ease-in-out infinite}.linkup .d2b{animation-delay:.4s}.linkup .d3b{animation-delay:.8s}
-@media (prefers-reduced-motion:reduce){.linkup .dom2,.lineup .dom2{animation:none}}
+.linkup .kw4,.lineup .kw4{transform-box:fill-box;transform-origin:50% 100%;animation:nkbob 2.6s ease-in-out infinite}
+.linkup .kw4 .eyes,.lineup .kw4 .eyes{transform-box:fill-box;transform-origin:center;animation:nkblink 4.4s infinite}
+.linkup .dom2{transform-box:fill-box;transform-origin:50% 100%;animation:lkhop 2.4s ease-in-out infinite}.linkup .d2b{animation-delay:.3s}.linkup .d3b{animation-delay:.6s}
+.lineup .tl{transform-box:fill-box;transform-origin:center;animation:lnwave 3.2s ease-in-out infinite}
+.lineup .t1,.lineup .t5{animation-delay:.15s}.lineup .t2,.lineup .t6{animation-delay:.3s}.lineup .t3,.lineup .t7{animation-delay:.45s}.lineup .t4,.lineup .t5,.lineup .t6,.lineup .t7{animation-name:lnwave2}
+@keyframes nkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes nkblink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes lkhop{0%,60%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-12px) rotate(-6deg)}40%{transform:translateY(0) rotate(0)}}
+@keyframes lnwave{0%,50%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(-9px) scale(1.08)}30%{transform:translateY(0) scale(1)}}
+@keyframes lnwave2{0%,55%,100%{transform:scaleY(1)}65%{transform:scaleY(.08)}75%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.linkup .dom2,.lineup .tl,.linkup .kw4,.lineup .kw4,.linkup .kw4 .eyes,.lineup .kw4 .eyes{animation:none}}
 .spokes .art{background:linear-gradient(160deg,#e3f5d0,#bfe3a0)}
 .spokes .btn{background:#6cc36c}
 .spokes .whl2{transform-box:fill-box;transform-origin:center;animation:spkw 7s ease-in-out infinite}
