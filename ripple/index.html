@@ -174,7 +174,14 @@ body:not(.welcoming) .welcome{display:none}
 p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
 .tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
 .tstreak[hidden]{display:none}
-</style></head>
+</style><style>/* level buttons: two per row, to leave room for ads */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+</style>
+</head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
   <a class="hubBtn" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
