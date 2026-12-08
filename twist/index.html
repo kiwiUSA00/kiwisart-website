@@ -113,9 +113,9 @@ body:not(.welcoming) .welcome{display:none}
 .twv{font:900 9.5px var(--body);text-anchor:middle;dominant-baseline:central;fill:#141414;pointer-events:none}
 .twhub{fill:var(--card);stroke:var(--ink);stroke-width:2}
 .twt{fill:var(--card);stroke:var(--ink);stroke-width:1.8}.twt.ok{fill:var(--easy)}.twt.bad{fill:color-mix(in srgb,#e0453a 30%,var(--card));stroke:#e0453a}
-.twtt{font:900 8.5px var(--body);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
-.twt.ok+.twtt{fill:#141414}
-.twnow{font:800 5.2px var(--body);text-anchor:middle;dominant-baseline:central;fill:var(--mute)}
+.twtt{font:900 9.5px var(--body);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.twtip.ok .twtt,.twtip.ok .twnow{fill:#141414}.twdiv{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1}.twtip.ok .twdiv{stroke:rgba(20,20,20,.35)}
+.twnow{font:800 7.5px var(--body);text-anchor:middle;dominant-baseline:central;fill:var(--mute)}
 .twctl{display:flex;flex-direction:column;gap:6px;width:min(100% - 16px,380px);margin:8px auto 0}
 .twrow{display:flex;align-items:center;gap:8px}
 .twrow span{flex:1;font:800 .86rem var(--body);display:flex;flex-direction:column;align-items:center;line-height:1.15}
@@ -248,7 +248,7 @@ body:not(.welcoming) .welcome{display:none}
   </div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="twc" id="cnt"></div>
-  <div class="twwrap"><svg class="twsvg" id="tsv" viewBox="-112 -112 224 224" role="img" aria-label="Wheel of number rings"></svg></div>
+  <div class="twwrap"><svg class="twsvg" id="tsv" viewBox="-120 -120 240 240" role="img" aria-label="Wheel of number rings"></svg></div>
   <div class="twctl" id="ctl" aria-label="Ring controls"></div>
 
   <div class="ad" id="ad2"></div>
@@ -434,10 +434,13 @@ function render(){const sv=$('tsv');sv.innerHTML='';const R=RR(),N=NN(),r0=22,r1
   el('circle',{r:r0-3,class:'twhub'},sv);
   if(fl)fl.forEach((d,i)=>{if(!d)return;const rad=r0+(i+.5)*w;[0,Math.PI].forEach(a0=>{const a=a0+Math.PI/N,g=el('g',{class:'twar',transform:`translate(${(rad*Math.cos(a)).toFixed(2)} ${(rad*Math.sin(a)).toFixed(2)})`},sv);
     el('circle',{r:6.4},g);el('text',{},g).textContent=d>0?'↻':'↺';});});
-  for(let j=0;j<N;j++){const a=ang(j+.5),x=100*Math.cos(a),y=100*Math.sin(a),ok=C[j]===T[j];
+  for(let j=0;j<N;j++){const a=ang(j+.5),x=103*Math.cos(a),y=103*Math.sin(a),ok=C[j]===T[j];
     let cls='twt'+(ok?' ok':'');if(S.viewMine&&!ok)cls+=' bad';
-    el('circle',{cx:x,cy:y,r:10,class:cls},sv);el('text',{x,y:y-1,class:'twtt'},sv).textContent=T[j];
-    if(!ok&&!done)el('text',{x,y:y+7.5,class:'twnow'},sv).textContent=C[j];}
+    const g=el('g',{class:'twtip'+(ok?' ok':'')},sv);
+    el('rect',{x:x-12,y:y-15,width:24,height:30,rx:8,class:cls},g);
+    el('line',{x1:x-8,y1:y+1,x2:x+8,y2:y+1,class:'twdiv'},g);
+    el('text',{x,y:y-6.5,class:'twtt'},g).textContent=T[j];
+    el('text',{x,y:y+8.2,class:'twnow'+(ok?' ok':'')},g).textContent=ok?'✓':C[j];}
   const p=S.p.par;$('cnt').innerHTML=`<span>Twists <b>${S.tw}</b></span><span>Par <b>${p}</b></span><span>Spokes right <b>${C.filter((v,j)=>v===T[j]).length}/${N}</b></span>`;
   document.querySelectorAll('#ctl .twb').forEach(b=>b.disabled=done);}
 function twist(i,d,fromHint){if(!S||S.st!=='play'||busy)return;startPlay();const R=RR();
