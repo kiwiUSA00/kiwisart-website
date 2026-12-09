@@ -813,7 +813,7 @@ let howPage = 0;
 const HOW = [
   { t:'Cut the wheel', body:`<p>Cut the wheel into pieces so that <b>every piece adds up to the number in the middle</b>.</p><div class="vis"><svg viewBox="-100 -100 200 200" id="howA"></svg><span class="arrow">→</span><svg viewBox="-100 -100 200 200" id="howB"></svg></div>` },
   { t:'One circle per piece', body:`<ul><li>Each piece holds exactly <b>one circled number</b>.</li><li><b>Drag</b> from a circled number to paint its piece. Drag from any painted cell to keep growing it.</li><li>A piece must be <b>joined in one part</b>.</li><li>Striped cells are locked in place.</li></ul>` },
-  { t:'Tips', body:`<ul><li>The chips under the wheel show each piece's total. They turn green when a piece is right.</li><li><b>Tap</b> a cell of the chosen piece to clear it. <b>Undo</b> takes back your last move.</li><li><b>Hint</b> locks in one correct cell. <b>Reveal</b> shows the answer but ends the level for today.</li><li>The timer starts on your first move and pauses when you leave.</li></ul>` },
+  { t:'Tips', body:`<ul><li><b>Chips</b> under the wheel turn green when a piece adds up.</li><li><b>Tap</b> a cell to clear it. <b>Undo</b> takes back a move.</li><li>💡 <b>Hint</b> locks in one cell.</li></ul>` },
 ];
 function demoPuzzle(){
   // 2 rings x 6 slices, target 10, three pieces

@@ -253,16 +253,10 @@ html[data-theme="dark"] .skt.x{border-color:#8a93a6;background:#05070c}
   <div class="vis" aria-hidden="true">
     <svg viewBox="0 0 122 122" width="150"><g stroke="#141414" stroke-width="2.5"><rect x="2" y="2" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="32" y="2" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="62" y="2" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="92" y="2" width="27" height="27" rx="6" fill="#141414"/><rect x="2" y="32" width="27" height="27" rx="6" fill="#141414"/><rect x="32" y="32" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="62" y="32" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="92" y="32" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="2" y="62" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="32" y="62" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="62" y="62" width="27" height="27" rx="6" fill="#141414"/><rect x="92" y="62" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="2" y="92" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="32" y="92" width="27" height="27" rx="6" fill="#141414"/><rect x="62" y="92" width="27" height="27" rx="6" fill="#6cc36c"/><rect x="92" y="92" width="27" height="27" rx="6" fill="#6cc36c"/></g><g font-size="15" font-weight="900" text-anchor="middle" fill="#141414"><text x="15.5" y="21">C</text><text x="45.5" y="21">O</text><text x="75.5" y="21">P</text><text x="105.5" y="21" fill="#777">G</text><text x="15.5" y="51" fill="#777">E</text><text x="45.5" y="51">P</text><text x="75.5" y="51">I</text><text x="105.5" y="51">N</text><text x="15.5" y="81">A</text><text x="45.5" y="81">T</text><text x="75.5" y="81" fill="#777">N</text><text x="105.5" y="81">E</text><text x="15.5" y="111">B</text><text x="45.5" y="111" fill="#777">K</text><text x="75.5" y="111">E</text><text x="105.5" y="111">T</text></g></svg>
   </div>
-  <ul>
-    <li>Tap a letter to <b>strike</b> it. Strike exactly <b>one letter in every row</b> and <b>one in every column</b>.</li>
-    <li>The letters left over must read as real words: <b>across</b> each row and <b>down</b> each column. Here, striking G, E, N and K leaves COP, PIN, ATE and BET across, and CAB, OPT, PIE and NET down.</li>
-    <li>Tapping another letter in the same row moves that row's strike. Tap a struck letter to undo it.</li>
-    <li>The dots beside each row and under each column show how that line is doing: <b>✓</b> word, <b>✗</b> not a word, <b>!</b> two strikes in one column. Insane has no ✓/✗ checks.</li>
-    <li><b>Hint</b> strikes one row for you and locks it.</li>
-  </ul>
-  <p>Every grid has exactly one answer. New grids every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">👆</span><span>Strike one letter in every row and column</span></li><li><span class="n">2</span><span class="e">🔤</span><span>The letters left must read as words</span></li><li><span class="n">3</span><span class="e">✅</span><span>Every row and column a real word</span></li></ol>
+  <div class="hk"><span>✓ / ✗ beside each line</span><span>💡 Hint strikes a row</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">

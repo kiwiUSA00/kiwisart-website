@@ -251,16 +251,10 @@ body:not(.welcoming) .welcome{display:none}
   <div class="vis" aria-hidden="true">
     <svg viewBox="0 0 150 64" width="170"><g font-size="9" font-weight="900" text-anchor="middle" fill="#141414"><rect x="2" y="4" width="44" height="26" rx="6" fill="#f6c344" stroke="#141414" stroke-width="2.5"/><text x="24" y="21">OAK</text><rect x="52" y="4" width="44" height="26" rx="6" fill="#f6c344" stroke="#141414" stroke-width="2.5"/><text x="74" y="21">ELM</text><rect x="102" y="4" width="44" height="26" rx="6" fill="#f6c344" stroke="#141414" stroke-width="2.5"/><text x="124" y="21">PINE</text><rect x="2" y="35" width="44" height="26" rx="6" fill="#fffdf6" stroke="#141414" stroke-width="2.5"/><text x="24" y="52">JAZZ</text><rect x="52" y="35" width="44" height="26" rx="6" fill="#fffdf6" stroke="#141414" stroke-width="2.5"/><text x="74" y="52">FOLK</text><rect x="102" y="35" width="44" height="26" rx="6" fill="#fffdf6" stroke="#141414" stroke-width="2.5"/><text x="124" y="52">ROCK</text></g></svg>
   </div>
-  <ul>
-    <li>The grid hides <b>groups</b> of words that belong together, like trees or music styles.</li>
-    <li><b>Swap</b> two words that sit side by side (or one above the other): tap one, then the other, or just drag.</li>
-    <li>Get every word of a group into one <b>row</b> or <b>column</b> and it locks in, showing the group's name.</li>
-    <li>Find all the groups to win. Try to beat the <b>target</b> number of swaps.</li>
-    <li><b>Hint</b> shows one group's name and marks its words with a dashed border.</li>
-  </ul>
-  <p>The timer starts when you open a level. New grids every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">🔀</span><span>Swap two words that sit side by side</span></li><li><span class="n">2</span><span class="e">🧲</span><span>Gather words that belong together</span></li><li><span class="n">3</span><span class="e">🔒</span><span>A full row or column of a group locks in</span></li></ol>
+  <div class="hk"><span>Beat the target swaps</span><span>💡 Hint names a group</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">

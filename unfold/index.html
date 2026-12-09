@@ -251,16 +251,10 @@ body:not(.welcoming) .welcome{display:none}
     <b style="font-size:1.4rem">→</b>
     <div style="display:grid;grid-template-columns:repeat(3,20px);gap:2px"><i></i><i style="height:20px;background:#f6c344;border:2px solid #141414"></i><i></i><i style="height:20px;background:#ee7aa9;border:2px solid #141414"></i><i style="height:20px;background:#4fa3e8;border:2px solid #141414"></i><i style="height:20px;background:#a78bea;border:2px solid #141414"></i></div>
   </div>
-  <ul>
-    <li>Two views show the <b>same painted cube</b>: View 1 from the top, View 2 flipped over so you see the other three faces.</li>
-    <li>Below is a flat <b>net</b>. Lay the six faces on it so that, folded up, it makes <b>that exact cube</b>.</li>
-    <li><b>Tap a face</b> below, then a <b>square</b>. Tap a placed arrow face to <b>turn it</b>. To move a face, tap it below, then its new square. Tap it below twice to take it off.</li>
-    <li>On Hard and Insane, faces have <b>arrows</b>: they must point the right way once folded.</li>
-    <li>Any way of holding the cube counts, so there's no single right spot to start. <b>Hint</b> places one face for you.</li>
-  </ul>
-  <p>The timer starts when you open a level. New cubes every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">🎲</span><span>Study both views of the cube</span></li><li><span class="n">2</span><span class="e">🧩</span><span>Place the 6 faces on the flat net</span></li><li><span class="n">3</span><span class="e">📦</span><span>Folded up, it must match the cube</span></li></ol>
+  <div class="hk"><span>Tap a placed arrow face to turn it</span><span>Arrows count on Hard and Insane</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">

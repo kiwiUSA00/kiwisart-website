@@ -268,14 +268,9 @@ body:not(.welcoming) .welcome{display:none}
     <div class="mt"><i class="a">C</i><i class="b">A</i><i class="w"></i><i class="w"></i></div>
   </div>
   <p style="text-align:center;font-weight:800;color:var(--mute)">Swipe: every tile slides until it hits something.</p>
-  <ul>
-    <li><b>Swipe</b> on the board (or use the arrows) and <b>all tiles slide together</b> until they hit a wall, the edge or another tile.</li>
-    <li>Get each letter onto the dashed squares so they spell the word, <b>left to right</b>.</li>
-    <li>On <b>Easy</b> and <b>Medium</b> the word is shown faintly. On <b>Hard</b> and <b>Insane</b> you must unscramble the word yourself.</li>
-    <li>Tiles can get stuck. <b>Undo</b> steps back, <b>Restart</b> resets the board.</li>
-    <li><b>Hint</b> makes the next best move for you. Fewer hints rank higher.</li>
-  </ul>
-  <p>The timer starts on your first move. A new board for each level arrives every day.</p>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">👉</span><span>Swipe: every tile slides at once</span></li><li><span class="n">2</span><span class="e">⬇️</span><span>Land the letters on the dashed squares</span></li><li><span class="n">3</span><span class="e">🔤</span><span>Spell the word left to right</span></li></ol>
+  <div class="hk"><span>Undo and Restart are free</span><span>Fewer hints rank higher</span></div>
   <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 

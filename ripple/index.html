@@ -252,13 +252,9 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
     <div class="mg"><i class="e"></i><i>1</i><i class="e"></i><i>1</i><i class="b">2</i><i>1</i><i class="e"></i><i>1</i><i class="e"></i></div>
   </div>
   <p class="cap" style="text-align:center;margin:0;font-weight:800;color:var(--mute)">A plus pebble takes 1 off the centre and its 4 neighbours.</p>
-  <ul>
-    <li>Pick a <b>pebble</b> from the tray, then tap where its <b>centre</b> should land. Press and slide to aim; lift to drop.</li>
-    <li>Bring <b>every number to 0</b> and the hidden picture appears.</li>
-    <li>Ripples that spill past the edge are lost. Rocks block ripples.</li>
-    <li>A ripple can't touch a square that's already 0. Trying costs <b>5 seconds</b>.</li>
-    <li>Each pebble is used once. <b>Undo</b> is free. <b>Hint</b> drops one correct pebble (and takes back any that can't be right); fewer hints rank higher.</li>
-  </ul>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">🪨</span><span>Pick a pebble from the tray</span></li><li><span class="n">2</span><span class="e">👆</span><span>Tap where its centre should land</span></li><li><span class="n">3</span><span class="e">0️⃣</span><span>Bring every number to 0 to reveal the picture</span></li></ol>
+  <div class="hk"><span>Ripples off the edge are lost</span><span>Touching a 0 costs 5 s</span><span>Undo is free</span></div>
   <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 

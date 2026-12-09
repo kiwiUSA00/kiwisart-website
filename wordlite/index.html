@@ -285,16 +285,10 @@ body:not(.welcoming) .welcome{display:none}
     <div class="mt"><i style="background:#f2b705">G</i><i style="background:#f2b705">L</i><i style="background:#f2b705">O</i></div>
   </div>
   <p style="text-align:center;font-weight:800;color:var(--mute)">Letters stay hidden until the beam lights them.</p>
-  <ul>
-    <li>The grid is dark. Each square shows only its letter's <b>outline</b>: tall (b d f h k l t), low (g j p q y), a dotted i, or a plain short letter.</li>
-    <li>Light enters from the <b>left edge</b>. <b>Tap a square</b> to place a mirror, again to turn it, a third time to remove it. Each mirror turns the beam a quarter turn.</li>
-    <li>The beam lights every square it crosses and shows its letter. Make it spell the word, then leave the grid.</li>
-    <li><b>Easy</b> shows the word. From <b>Medium</b> on you only see its outline, so match the shapes in the dark first.</li>
-    <li>Lit letters stay visible. Each square you light that isn't part of the answer adds <b>2 seconds</b> at the end (the starting row is free), so look before you light.</li>
-  </ul>
-  <p>The timer starts when you open a level. New grids every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">🔦</span><span>Light shines in from the left</span></li><li><span class="n">2</span><span class="e">🪞</span><span>Tap squares to place and turn mirrors</span></li><li><span class="n">3</span><span class="e">✨</span><span>Light up the word, then leave the grid</span></li></ol>
+  <div class="hk"><span>Letter outlines are clues</span><span>Extra lit squares +2 s</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">

@@ -270,16 +270,10 @@ html[data-theme="dark"] .rnwater{fill:#6fb8ff;opacity:.7}
       <rect x="11.5" y="-9" width="9" height="6" rx="3" fill="#dff0ff" stroke="#141414" stroke-width=".5"/><text x="16" y="-4.6" font-size="4.6">3</text>
       <rect x="22.5" y="-9" width="9" height="6" rx="3" fill="#dff0ff" stroke="#141414" stroke-width=".5"/><text x="27" y="-4.6" font-size="4.6">2</text></g></svg>
   </div>
-  <ul>
-    <li>Some towers are already built (grey). <b>Tap a blue tower</b> in the tray, then <b>tap an empty slot</b> to put it there. Tap a placed tower to pick it up again; tap another slot to swap.</li>
-    <li>When every slot is filled, tap <b>Rain</b>. Water pools between taller towers and spills off the ends.</li>
-    <li>A <b>drop</b> above a slot shows how many blocks deep the water must be there (0 means dry).</li>
-    <li>Make every drop come true. Work it out first: fewer rains is better.</li>
-    <li><b>Hint</b> puts one tower in its right slot and locks it.</li>
-  </ul>
-  <p>Every skyline has exactly one answer. New skylines every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">🏢</span><span>Tap a tower, then an empty slot</span></li><li><span class="n">2</span><span class="e">🌧️</span><span>Tap Rain when every slot is full</span></li><li><span class="n">3</span><span class="e">💧</span><span>Make the water depth match every drop</span></li></ol>
+  <div class="hk"><span>0 means dry</span><span>Grey towers are fixed</span><span>Fewer rains is better</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">

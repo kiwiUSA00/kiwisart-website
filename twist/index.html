@@ -262,19 +262,10 @@ body:not(.welcoming) .welcome{display:none}
     <svg viewBox="-50 -50 100 100" width="90"><circle r="44" fill="#b6dc74" stroke="#141414" stroke-width="3"/><circle r="26" fill="#f6c344" stroke="#141414" stroke-width="3"/><circle r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><path d="M0 -44 V44 M-44 0 H44" stroke="#141414" stroke-width="2"/></svg>
     <div style="font:800 .9rem/1.35 var(--body);text-align:left">Inner ring <b>↻</b><br>Next ring out <b>↺</b> too<br><span style="color:var(--mute)">Outer ring turns alone</span></div>
   </div>
-  <ul>
-    <li>The wheel has number <b>rings</b>. The number at each <b>spoke's tip</b> is the total that spoke must add up to.</li>
-    <li>Use the <b>↺ ↻</b> buttons to turn a ring one step.</li>
-    <li><b>The rings are linked.</b> Turning a ring also turns the <b>next ring out</b> one step the <b>opposite way</b>. Only the <b>outer ring</b> turns on its own. Both rings flash, with arrows, so you can see what moved.</li>
-    <li><b>Example:</b> on 3 rings, Ring 1 ↻ also turns Ring 2 ↺. Ring 2 ↻ also turns Ring 3 ↺. Ring 3 just turns.</li>
-    <li><b>Tip:</b> work from the inside out. Fix the inner ring first, then the next one out. The outer ring is your last, free move.</li>
-    <li>Tips turn <b>green</b> when that spoke adds up. Solve it when every spoke is green.</li>
-    <li><b>Par</b> is the fewest twists possible. Match it for a perfect score.</li>
-    <li><b>Hint</b> makes one good twist for you. <b>Undo</b> takes back a twist (it still counts).</li>
-  </ul>
-  <p>The timer starts when you open a level. New wheels every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">🔄</span><span>Turn a ring with ↺ or ↻</span></li><li><span class="n">2</span><span class="e">🔗</span><span>It also turns the next ring out the other way</span></li><li><span class="n">3</span><span class="e">🎯</span><span>Make every spoke add up to its tip</span></li></ol>
+  <div class="hk"><span>Work from the inside out</span><span>Match par for a perfect score</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">

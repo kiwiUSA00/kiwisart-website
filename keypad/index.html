@@ -257,16 +257,10 @@ body:not(.welcoming) .welcome{display:none}
     <span class="arrow">=</span><b style="font:900 1.3rem var(--body)">COT</b>
   </div>
   <p style="text-align:center;font-weight:800;color:var(--mute)">2 = ABC · 3 = DEF · 4 = GHI · 5 = JKL<br>6 = MNO · 7 = PQRS · 8 = TUV · 9 = WXYZ</p>
-  <ul>
-    <li>Each square shows a <b>digit from a phone keypad</b>. Its letter is one of the letters on that key.</li>
-    <li><b>Tap a square</b>, then tap one of its letters below (or type it).</li>
-    <li>Every <b>row</b> (read left to right) and every <b>column</b> (read top to bottom) must spell a word. Crossing words tell you which letter each digit is.</li>
-    <li>When a row or column is full but isn't a word, it turns <b>red</b>.</li>
-    <li><b>Hint</b> fills in one right letter and locks it. Grey letters are given.</li>
-  </ul>
-  <p>Every grid has exactly one answer. Fewer changes is better. New grids every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">👆</span><span>Tap a square</span></li><li><span class="n">2</span><span class="e">☎️</span><span>Pick one of the letters on its phone key</span></li><li><span class="n">3</span><span class="e">🔤</span><span>Every row and column must spell a word</span></li></ol>
+  <div class="hk"><span>Red line = not a word</span><span>Grey letters are given</span><span>💡 Hint fills a letter</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">

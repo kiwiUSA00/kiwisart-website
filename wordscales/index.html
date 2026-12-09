@@ -270,16 +270,10 @@ body:not(.welcoming) .welcome{display:none}
   <div class="vis" aria-hidden="true">
     <div class="wshow"><span class="wst"><i>C<sub>3</sub></i><i>A<sub>1</sub></i><i>T<sub>1</sub></i></span><b>= 5</b></div>
   </div>
-  <ul>
-    <li>Every letter has a <b>weight</b>, shown in its corner. A word weighs the sum of its letters.</li>
-    <li><b>Tap the left or right side of a word's row</b> to slide it onto the left or right pan. Every word must go on a pan.</li>
-    <li>When all the words are on, tap <b>Weigh</b>. The scale tips toward the heavier pan, but it doesn't say by how much.</li>
-    <li>Make both pans weigh exactly the same. Do the adding first: fewer weighs is better.</li>
-    <li><b>Hint</b> puts one word on its right pan and locks it.</li>
-  </ul>
-  <p>Every puzzle has exactly one way to balance (either way round). New words every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">🔢</span><span>Each letter has a weight in its corner</span></li><li><span class="n">2</span><span class="e">👈</span><span>Tap left or right to put each word on a pan</span></li><li><span class="n">3</span><span class="e">⚖️</span><span>Weigh it: make both pans equal</span></li></ol>
+  <div class="hk"><span>The scale shows the heavier side, not by how much</span><span>Fewer weighs is better</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">

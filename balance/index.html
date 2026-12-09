@@ -827,7 +827,7 @@ let howPage = 0;
 const HOW = [
   { t:'Balance the weights', body:`<p>Hang every weight on a hook so that <b>each beam balances</b>. A weight pulls harder the farther out it hangs: <b>weight × distance</b> on the left must equal the right.</p><div class="vis col"><svg id="howA" role="img" aria-label="A beam with weight 3 at distance 2 on the left and weight 2 at distance 3 on the right"></svg><p class="cap">Left 3 × 2 = 6 · Right 2 × 3 = 6</p></div>` },
   { t:'Beams hang on beams', body:`<p>A beam hanging from a hook <b>weighs as much as everything hanging below it</b>. The weights are numbered 1, 2, 3 and up, and each one is used once.</p><div class="vis col"><svg id="howB" role="img" aria-label="A lower beam with weights 4 and 2 hangs from the top beam and weighs 6"></svg><p class="cap">The lower beam weighs 4 + 2 = 6, so 6 × 1 balances 3 × 2</p></div>` },
-  { t:'Tips', body:`<ul><li><b>Drag</b> a weight from the basket onto a hook, or tap a weight and then tap a hook. Drag a hanging weight to another hook to swap, or off the mobile to take it down.</li><li>The numbers on each beam's ends show the pull on each side. A beam tips toward the heavier side and turns green when it balances.</li><li>The small number under each hook is its distance from the middle. Grey weights are fixed.</li><li><b>Hint</b> locks in one correct weight. <b>Reveal</b> shows the answer but ends the level for today. The timer pauses when you leave.</li></ul>` },
+  { t:'Tips', body:`<ul><li><b>Drag</b> a weight onto a hook, or tap the weight then the hook.</li><li>A beam turns <b>green</b> when it balances.</li><li>💡 <b>Hint</b> locks in one weight.</li></ul>` },
 ];
 function drawHow(){
   const h = HOW[howPage];

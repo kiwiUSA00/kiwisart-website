@@ -270,17 +270,10 @@ html[data-theme="dark"] .bobar{stroke:#9cc8ff}
       <path d="M-4 5 H25 V30" fill="none" stroke="#3a9a4e" stroke-width=".8"/>
       <circle cx="25" cy="34" r="3.2" fill="#141414" stroke="#6cc36c"/></svg>
   </div>
-  <ul>
-    <li>The ball starts at the <b>▶</b> on the left and rolls straight until it hits a <b>bumper</b>, which turns it 90°.</li>
-    <li><b>Tap a blue bumper to flip it</b> (/ ↔ \) and change where the ball goes.</li>
-    <li><b>Purple deflectors</b> can't be flipped. The ball bounces off their <b>coloured side</b> but passes straight through from the clear side, so routes can cross and double back.</li>
-    <li>The ball adds up every <b>coin</b> it rolls over. Make it collect <b>exactly the target</b> and leave the board through the <b>⛳</b>.</li>
-    <li>Tap <b>Launch</b> to test your setup. A dotted line shows where it went. Fewer launches is better, so do the adding before you launch.</li>
-    <li><b>Hint</b> sets one bumper on the winning path and locks it.</li>
-  </ul>
-  <p>Several routes reach the ⛳, but only one collects exactly the target. If the ball loops forever, that launch is a miss. New boards every day.</p>
-  
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
+  <ol class="hs"><li><span class="n">1</span><span class="e">👆</span><span>Tap blue bumpers to flip them</span></li><li><span class="n">2</span><span class="e">🚀</span><span>Tap Launch to roll the ball</span></li><li><span class="n">3</span><span class="e">⛳</span><span>Collect exactly the target, then drop in the hole</span></li></ol>
+  <div class="hk"><span>Purple deflectors only bounce one side</span><span>Fewer launches is better</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">
