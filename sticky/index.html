@@ -177,6 +177,28 @@ body:not(.welcoming) .welcome{display:none}
 #drs:empty{display:none}
 .skrow>span{width:44px}
 .skfdesc{margin-left:52px}
+
+#race:empty{display:none}
+#race{display:flex;justify-content:center;margin:10px auto 0;width:min(100% - 16px,400px)}
+.skghost{background:var(--card)}
+.skrace{width:100%;padding:8px 10px;border:2px solid var(--ink);border-radius:14px;background:var(--card)}
+.skrace .who{font:800 .82rem var(--body);margin-bottom:4px}
+.skrace .rr{display:flex;align-items:center;gap:8px;margin:3px 0}.skrace .rr>span{width:64px;font:700 .75rem var(--body);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skrace .rr>div{display:flex;flex-wrap:wrap;gap:2px}
+.skrace i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);font:900 .55rem/11px var(--body);font-style:normal;text-align:center;color:#141414;background:var(--card)}
+.skrace i.d{background:#cfd6c8}.skrace i.s{background:#fff}.skrace i.b{background:#f6a04c}.skrace i.w{background:#d6382d;color:#fff}.skrace i.e{border-style:dashed;color:var(--mute)}
+.skrace p{margin:6px 0 0;font:700 .8rem/1.3 var(--body)}
+.skduelc{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0}
+.skduelc .res{margin:0;font:800 .95rem/1.3 var(--body);text-align:center}
+.skduelc .rep{margin:0;font:600 .8rem var(--body);color:var(--mute)}
+.skban{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 12px;margin:0 auto 10px;border:2.5px solid var(--ink);border-radius:14px;background:#fff3c9;color:#141414;width:100%;box-sizing:border-box}
+.skban b{flex:1 1 60%;font:900 .95rem var(--body)}.skban small{flex:1 1 100%;order:3;font:600 .78rem var(--body);color:#3d4a2e}.skban .btn{order:2}
+
+.skovers i.x,.skrace i.x{background:#a78bea;color:#141414}
+
+#bDuelHome{width:100%;background:#fff3c9;color:#141414;border-color:#141414}
+#bDuelHome small{color:#5a4a1e}
+#bDuelHome .go{color:#141414}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -304,6 +326,7 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn go" id="bGo" type="button">Play ball ▶</button>
   </div>
   <div class="skovers" id="overs" aria-label="Balls bowled"></div>
+  <div id="race"></div>
   <div class="sklog" id="log" aria-live="polite"></div>
   <div class="skprac" id="prac"></div>
 
@@ -493,14 +516,15 @@ function probs(b,field,style,pr,len,k){len=len||'good';k=k||0;const sk=b[style],
   let s=18+b.p*1.4-(b.a-5)+(field==='sweeper'?4:field==='ring'?-6:0);s=clamp(s,6,45);
   return {w,b:bd,s,d:Math.max(0,100-w-bd-s)};}
 // ball k uses the same random numbers for every player
-function ballRand(seed,k){const r=mulberry((seed*7919+k*104729)>>>0);r();return [r()*100,r(),r(),r(),r(),r()];}
-function playBall(b,seed,k,field,style,pr,len,review){const P=probs(b,field,style,pr,len,k),[u,c1,c2,c3,c4,c5]=ballRand(seed,k);
+function ballRand(seed,k){const r=mulberry((seed*7919+k*104729)>>>0);r();return [r()*100,r(),r(),r(),r(),r(),r()];}
+function playBall(b,seed,k,field,style,pr,len,review){const P=probs(b,field,style,pr,len,k),[u,c1,c2,c3,c4,c5,c6]=ballRand(seed,k);
   let out=u<P.w?'W':u<P.w+P.b?'4':u<P.w+P.b+P.s?'1':'0';
+  if(out==='4'){let sx=.22+(b.a-5)*.06+(len==='short'?.1:0)+(style==='spin'&&(len==='short'||len==='yorker')?.15:0)+(field==='bait'?.1:field==='sweeper'?-.15:0);if(c6<clamp(sx,.05,.7))out='6';}
   // a close LBW shout: not out on the field, can be reviewed once per game
   const appeal=out==='0'&&style!=='spin'?(len!=='short'&&c4<.12+Math.max(0,5-b[style])*.04):(out==='0'&&style==='spin'&&len!=='short'&&c4<.08);
   const overturn=appeal&&c5<.32+Math.max(0,5-b[style])*.07+(len===b.lw?.12:0);
   let rv=null;if(appeal&&review){rv=overturn?'out':'stays';if(overturn)out='W';}
-  const npr=out==='0'?pr+1:out==='4'?Math.max(0,pr-2):out==='1'?Math.max(0,pr-1):pr;
+  const npr=out==='0'?pr+1:out==='4'||out==='6'?Math.max(0,pr-2):out==='1'?Math.max(0,pr-1):pr;
   return {out,pr:npr,clue:clueFor(b,field,style,pr,out,c1,c2,c3,len,k),P,appeal,rv};}
 const SN={pace:'pace',swing:'swing',spin:'spin'};
 function pickOf(a,x){return a[Math.floor(x*a.length)%a.length];}
@@ -520,7 +544,7 @@ function clueFor(b,field,style,pr,out,c1,c2,c3,len,k){const sk=b[style];let lvl=
   else if(out!=='W'&&fit<0&&field!=='ring'&&c2<.25)txt.push('That field isn’t bothering him.');
   else if(out==='0'&&b.p>=7&&c2<.5)txt.push('Happy to leave it.');
   else if(b.c<=3&&pr>=4&&c2<.6)txt.push('Looking nervous.');
-  else if(out==='4'&&b.a>=8&&c2<.5)txt.push('Swings hard at everything.');
+  else if(out==='6'&&c2<.6)txt.push('Cleared the rope!');else if(out==='4'&&b.a>=8&&c2<.5)txt.push('Swings hard at everything.');
   return {t:txt.join(' '),s:strength,tone};}
 function dismissal(style,field,x,len){if(len==='yorker'&&style!=='spin'&&x<.6)return 'Yorked! Bowled!';if(len==='short'&&field==='legtrap'&&x<.6)return 'Hooked, caught at fine leg!';const FD={slips:'Caught in the slips!',legtrap:x<.5?'Caught at short leg!':'Hooked, caught at fine leg!',closein:'Bat-pad, caught!',bait:'Caught on the boundary!'};if(FD[field]&&x<.75)return FD[field];const D={pace:['Bowled!','LBW!','Caught behind!'],swing:['Edged to slip!','LBW!','Bowled through the gate!'],spin:['Stumped!','Caught at short leg!','Bowled, through the gap!']};
   return pickOf(D[style],x);}
@@ -536,9 +560,9 @@ const el=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.s
 const PLV={n:'practice',t:'Practice',h:1,min:0,col:'#6b8f3a',d:''};
 let anim=0,flash=null,fpos=null;
 const LN={short:'Short',good:'Good',full:'Full',yorker:'Yorker'},FN={slips:'Slips',legtrap:'Leg trap',closein:'Close-in',ring:'Ring',sweeper:'Sweeper',bait:'Bait'},FD={slips:'Slip cordon and gully: waits for an edge off pace or swing.',legtrap:'Short leg and a man back for the hook: traps big hitters against pace.',closein:'Silly point, short leg and slips: crowds the bat for spin.',ring:'Saves the single. Builds pressure with dot balls.',sweeper:'Everyone on the rope. Stops boundaries, frustrates big hitters.',bait:'Leaves a gap with catchers in the deep: tempts a reckless shot.'},SNm={pace:'Pace',swing:'Swing',spin:'Spin'};
-function load(lv){const [st,sv]=baseState(lv);st.b=makeBatter(st.p.s);st.balls=sv&&sv.balls||[];st.f=sv&&FN[sv.f]?sv.f:'ring';st.s=sv&&sv.s||'pace';st.l=sv&&LN[sv.l]?sv.l:'good';st.appeal=false;st.hintTxt=sv&&sv.hintTxt||'';st.prac=false;replay(st);flash=null;return st;}
-function replay(st){let pr=0,runs=0;st.balls.forEach((x,k)=>{x.l=x.l||'good';const r=playBall(st.b,st.p.s,k,x.f,x.s,pr,x.l,!!x.rv);x.out=r.out;x.clue=r.clue;x.appeal=r.appeal;x.rvr=r.rv;pr=r.pr;runs+=x.out==='4'?4:x.out==='1'?1:0;});st.pr=pr;st.runs=runs;st.drs=st.balls.some(x=>x.rv);}
-function saveExtra(){return {balls:S.balls.map(x=>({f:x.f,s:x.s,l:x.l,rv:x.rv?1:0})),f:S.f,s:S.s,l:S.l,hintTxt:S.hintTxt};}
+function load(lv){const [st,sv]=baseState(lv);st.b=makeBatter(st.p.s);st.balls=sv&&sv.balls||[];st.f=sv&&FN[sv.f]?sv.f:'ring';st.s=sv&&sv.s||'pace';st.l=sv&&LN[sv.l]?sv.l:'good';st.appeal=false;st.hintTxt=sv&&sv.hintTxt||'';st.duel=sv&&sv.duel||null;st.runCode=sv&&sv.runCode||null;st.prac=false;replay(st);flash=null;return st;}
+function replay(st){let pr=0,runs=0;st.balls.forEach((x,k)=>{x.l=x.l||'good';const r=playBall(st.b,st.p.s,k,x.f,x.s,pr,x.l,!!x.rv);x.out=r.out;x.clue=r.clue;x.appeal=r.appeal;x.rvr=r.rv;pr=r.pr;runs+=x.out==='6'?6:x.out==='4'?4:x.out==='1'?1:0;});st.pr=pr;st.runs=runs;st.drs=st.balls.some(x=>x.rv);}
+function saveExtra(){return {balls:S.balls.map(x=>({f:x.f,s:x.s,l:x.l,rv:x.rv?1:0})),f:S.f,s:S.s,l:S.l,hintTxt:S.hintTxt,duel:S.duel,runCode:S.runCode};}
 function snapMine(){return null;}
 function viewBoard(){}
 function doReveal(){}
@@ -575,8 +599,8 @@ function render(){const sv=$('ov');sv.innerHTML='';const cx=100,cy=70;
   if(fpos.some((p,i)=>p[0]!==tgt[i][0]||p[1]!==tgt[i][1])){const from=fpos.map(p=>p.slice()),t0=performance.now();fpos=tgt.map(p=>p.slice());
     const stp=now=>{const f=Math.min(1,(now-t0)/380),e=1-Math.pow(1-f,3);fd.forEach((g,i)=>{const x=from[i][0]+(tgt[i][0]-from[i][0])*e,y=from[i][1]+(tgt[i][1]-from[i][1])*e,sc=(.72+.38*((y-14)/112))*1.4;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(2)})`);});if(f<1)requestAnimationFrame(stp);};requestAnimationFrame(stp);}
   el('ellipse',{cx:-99,cy:-99,rx:1.8,ry:.7,class:'skshd',id:'bshd'},sv);el('circle',{cx:-99,cy:-99,r:1.7,class:'skball',id:'ball'},sv);
-  if(flash&&flash.big){const t=el('text',{x:cx,y:cy-2,class:'skbig'+(flash.out==='W'?' w':flash.out==='4'?' f':'')},sv);t.textContent=flash.big;}
-  stats();overs();log();prac();fdesc();drsBox();
+  if(flash&&flash.big){const t=el('text',{x:cx,y:cy-2,class:'skbig'+(flash.out==='W'?' w':flash.out==='4'||flash.out==='6'?' f':'')},sv);t.textContent=flash.big;}
+  stats();overs();log();prac();fdesc();drsBox();race();
   $('bGo').disabled=S.st!=='play'||!!anim||busy;}
 function fdesc(){const d=$('fdesc');if(d)d.textContent=FD[S.f];}
 function stars(n){return n<=18?3:n<=24?2:n<=36?1:0;}
@@ -585,7 +609,7 @@ function stats(){const n=S.balls.length,pr=Math.min(S.pr,8);
   $('stats').innerHTML=`<span>Ball <b>${Math.min(n+(S.st==='play'?1:0),36)}</b>/36</span><span>${PHN[ph]}</span><span>${S.b.hand==='L'?'Left-hander':'Right-hander'}</span><span>Runs <b>${S.runs}</b></span><span>Pressure<span class="skpr">${[...Array(8)].map((_,i)=>`<i class="${i<pr?'on':''}"></i>`).join('')}</span></span>`+(S.st==='play'?`<span>${'⭐'.repeat(stars(n+1))||'—'}</span>`:'');}
 function overs(){const box=$('overs');box.innerHTML='';const n=S.balls.length,shown=Math.max(1,Math.ceil((n+(S.st==='play'?1:0))/6));
   for(let o=0;o<shown;o++){const d=document.createElement('div');d.className='o';for(let k=o*6;k<o*6+6;k++){const i=document.createElement('i');const x=S.balls[k];
-      if(!x)i.className='e';else{i.className=x.out==='W'?'w':x.out==='4'?'b':x.out==='1'?'s':'d';i.textContent=x.out==='0'?'·':x.out;}d.appendChild(i);}box.appendChild(d);}}
+      if(!x)i.className='e';else{i.className=x.out==='W'?'w':x.out==='6'?'x':x.out==='4'?'b':x.out==='1'?'s':'d';i.textContent=x.out==='0'?'·':x.out;}d.appendChild(i);}box.appendChild(d);}}
 function log(){const box=$('log');box.innerHTML='';
   if(S.hintTxt){const d=document.createElement('div');d.className='ln hint';d.innerHTML='<small>💡 Hint</small><span></span>';d.querySelector('span').textContent=S.hintTxt;box.appendChild(d);}
   if(S.st==='rev'||S.st==='done'&&S.balls.length){const c=document.createElement('div');c.className='skcard';const b=S.b;
@@ -595,24 +619,24 @@ function log(){const box=$('log');box.innerHTML='';
   S.balls.slice().reverse().slice(0,6).forEach((x,j)=>{const k=S.balls.length-j;const d=document.createElement('div');d.className='ln '+x.clue.tone;
     d.innerHTML=`<small>${k}. ${SNm[x.s]} · ${LN[x.l]||'Good'} · ${FN[x.f]||x.f}${x.rv?(x.rvr==='out'?' · 📺 out':' · 📺 stays'):x.appeal&&x.out!=='W'?' · LBW shout':''}</small><span></span><em>${'●'.repeat(x.clue.s)}${'○'.repeat(3-x.clue.s)}</em>`;d.querySelector('span').textContent=x.clue.t;box.appendChild(d);});}
 function prac(){const p=$('prac');p.innerHTML='';if(S.st==='play'&&!S.prac)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=S.prac?'New practice batter ▶':'Practice: new batter ▶';b.onclick=startPractice;p.appendChild(b);}
-function startPractice(){closeM('mWin');pause();S=load(PLV);S.prac=true;S.p={s:Math.floor(Math.random()*1e9)+1};S.b=makeBatter(S.p.s);S.balls=[];S.hintTxt='';S.st='play';S.secs=0;S.hints=0;S.started=false;replay(S);flash=null;fpos=null;
+function startPractice(){closeM('mWin');pause();S=load(PLV);S.prac=true;S.p={s:Math.floor(Math.random()*1e9)+1};S.b=makeBatter(S.p.s);S.balls=[];S.hintTxt='';S.st='play';S.secs=0;S.hints=0;S.started=false;S.duel=null;S.runCode=null;replay(S);flash=null;fpos=null;
   $('dayChip').innerHTML='<span class="lvtag" style="background:'+PLV.col+'">Practice</span>';showGame();document.body.classList.remove('win');build();updateUI();}
 $('bGo').onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;startPlay();const k=S.balls.length,r=playBall(S.b,S.p.s,k,S.f,S.s,S.pr,S.l,false);
   const x={f:S.f,s:S.s,l:S.l,out:r.out,clue:r.clue,appeal:r.appeal};S.appeal=false;flash=null;render();
   const ball=$('ball'),shd=$('bshd'),cx=100,cy=70,t0=performance.now(),ang=(r.clue.s*1.7+k)%6.28;anim=1;$('bGo').disabled=true;
-  const bat=[cx,cy-21],rel=[cx-1,cy+30];const end=r.out==='4'?[cx+Math.cos(ang)*90,cy+Math.sin(ang)*52]:r.out==='1'?[cx+Math.cos(ang)*32,cy-19+Math.sin(ang)*18]:[cx,cy-24];
+  const bat=[cx,cy-21],rel=[cx-1,cy+30];const end=r.out==='6'?[cx+Math.cos(ang)*104,cy+Math.sin(ang)*64]:r.out==='4'?[cx+Math.cos(ang)*90,cy+Math.sin(ang)*52]:r.out==='1'?[cx+Math.cos(ang)*32,cy-19+Math.sin(ang)*18]:[cx,cy-24];
   const put=(x,y,h)=>{ball.setAttribute('cx',x.toFixed(1));ball.setAttribute('cy',(y-h).toFixed(1));shd.setAttribute('cx',x.toFixed(1));shd.setAttribute('cy',y.toFixed(1));};
-  const T2=r.out==='4'?560:r.out==='1'?380:140;
+  const T2=r.out==='6'?700:r.out==='4'?560:r.out==='1'?380:140;
   const step=now=>{const t=now-t0;if(t<440){const f=t/440;put(rel[0]+(bat[0]-rel[0])*f,rel[1]+(bat[1]-rel[1])*f,6*Math.sin(Math.PI*Math.min(1,f*1.25)));}
-    else if(t<440+T2){const f=(t-440)/T2;put(bat[0]+(end[0]-bat[0])*f,bat[1]+(end[1]-bat[1])*f,(r.out==='4'?14:4)*Math.sin(Math.PI*f));}
-    else{anim=0;S.balls.push(x);S.pr=r.pr;S.runs+=r.out==='4'?4:r.out==='1'?1:0;
-      flash={out:r.out,big:r.out==='W'?dismissal(x.s,x.f,r.clue.s/3+((k*37)%10)/30,x.l):r.out==='4'?'FOUR!':''};save();render();after(x);return;}
+    else if(t<440+T2){const f=(t-440)/T2;put(bat[0]+(end[0]-bat[0])*f,bat[1]+(end[1]-bat[1])*f,(r.out==='6'?34:r.out==='4'?8:4)*Math.sin(Math.PI*f));}
+    else{anim=0;S.balls.push(x);S.pr=r.pr;S.runs+=r.out==='6'?6:r.out==='4'?4:r.out==='1'?1:0;
+      flash={out:r.out,big:r.out==='W'?dismissal(x.s,x.f,r.clue.s/3+((k*37)%10)/30,x.l):r.out==='6'?'SIX!':r.out==='4'?'FOUR!':''};save();render();after(x);return;}
     requestAnimationFrame(step);};requestAnimationFrame(step);};
 function after(x){if(x.appeal&&x.out==='0'&&!S.drs&&S.st==='play'){S.appeal=true;flash={out:'0',big:'Not out?'};render();}updateUI();
-  if(x.out==='W'){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: wicket in ${S.balls.length} balls ${'⭐'.repeat(stars(S.balls.length))}`);return;}solved();},900);return;}
-  if(S.balls.length>=36){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;pause();S.st='rev';save();build();updateUI();toast('36 balls and no wicket. Here’s who you were bowling to.');},700);}}
+  if(x.out==='W'){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: wicket in ${S.balls.length} balls ${'⭐'.repeat(stars(S.balls.length))}`);return;}solved();autoRun();},900);return;}
+  if(S.balls.length>=36){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;pause();S.st='rev';save();build();updateUI();toast(S.duel?`36 balls and no wicket. ${S.duel.name} wins this one.`:'36 balls and no wicket. Here’s who you were bowling to.');},700);}}
 function review(){if(!S||S.st!=='play'||!S.appeal||S.drs||anim||busy)return;const x=S.balls[S.balls.length-1];x.rv=1;S.appeal=false;replay(S);save();
-  if(x.out==='W'){flash={out:'W',big:'Overturned! LBW!'};render();updateUI();busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: wicket in ${S.balls.length} balls`);return;}solved();},1100);}
+  if(x.out==='W'){flash={out:'W',big:'Overturned! LBW!'};render();updateUI();busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: wicket in ${S.balls.length} balls`);return;}solved();autoRun();},1100);}
   else{flash={out:'0',big:'Umpire’s call'};render();updateUI();say('Review lost: the decision stays not out.',2600,'warn');}}
 function drsBox(){const d=$('drs');if(!d)return;d.innerHTML='';if(S.st!=='play'||!S.appeal||S.drs)return;const b=document.createElement('button');b.type='button';b.className='btn skrv';b.textContent='📺 Review the LBW (1 per game)';b.onclick=review;d.appendChild(b);}
 function doHint(){if(S.hintTxt)return false;S.hintTxt=hintFor(S.b);save();render();say('Hint added to the clue list. Hinted games don’t go on the leaderboard.',2600);return true;}
@@ -621,15 +645,89 @@ function updateUI(){hintMeter();$('bReveal').textContent=S.st==='play'?'Reveal':
   if(S.st==='done'){setMsg(S.prac?`Practice: wicket in ${S.balls.length} balls.`:`Wicket in ${S.balls.length} balls! ${'⭐'.repeat(stars(S.balls.length))}`);return;}
   if(anim)return;
   if(!S.balls.length){setMsg('Pick a field, a ball type and a length, then Play ball. Read the clues.');return;}
-  const x=S.balls[S.balls.length-1];if(S.appeal){setMsg('Big LBW shout… not out! You can review it.');return;}setMsg(x.out==='4'?'FOUR! Clue below.':x.out==='1'?'One run.':'Dot ball.'+(S.pr>=3?' Pressure building.':''));}
+  const x=S.balls[S.balls.length-1];if(S.appeal){setMsg('Big LBW shout… not out! You can review it.');return;}setMsg(x.out==='6'?'SIX! Clue below.':x.out==='4'?'FOUR! Clue below.':x.out==='1'?'One run.':'Dot ball.'+(S.pr>=3?' Pressure building.':''));}
 function winMist(){return S.balls.length;}
 function winSent(){const n=S.balls.length,st=stars(n);return `Wicket in ${n} ball${n>1?'s':''} ${'⭐'.repeat(st)}. It was a ${S.b.name}.`;}
-function shareText(){const sq=[];for(let o=0;o<S.balls.length;o+=6){const ov=S.balls.slice(o,o+6),runs=ov.reduce((a,x)=>a+(x.out==='4'?4:x.out==='1'?1:0),0);sq.push(ov.some(x=>x.out==='W')?'🎯':runs<=3?'🟩':runs<=7?'🟨':'⬜');}
+function shareText(){const sq=[];for(let o=0;o<S.balls.length;o+=6){const ov=S.balls.slice(o,o+6),runs=ov.reduce((a,x)=>a+(x.out==='6'?6:x.out==='4'?4:x.out==='1'?1:0),0);sq.push(ov.some(x=>x.out==='W')?'🎯':runs<=3?'🟩':runs<=7?'🟨':'⬜');}
   return `Sticky #${DAY+1}\n${sq.join('')}\nWicket in ${S.balls.length} balls ${'⭐'.repeat(stars(S.balls.length))}\nhttps://kiwisart.com/sticky/`;}
 // practice button on the home screen
 const _renderHome=renderHome;renderHome=function(){_renderHome();let b=$('bPracHome');if(!b){b=document.createElement('button');b.type='button';b.id='bPracHome';b.className='wl';b.innerHTML='<span><b>Practice</b><small>Unlimited new batters · no streak</small></span><span class="go">›</span>';b.onclick=startPractice;}$('levels').appendChild($('bPracHome')||b);};
 // hinted games and practice don't post
 window.addEventListener('load',()=>{const o=$('bPost').onclick;$('bPost').onclick=function(){if(S&&(S.hints||S.prac)){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Hinted games don’t go on the leaderboard.';return;}return o.call(this);};});
+
+/* ---------- Sticky duels & ghosts ---------- */
+const RUNS='sticky_runs';
+const lbOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
+function mkCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
+const tlOf=st=>st.balls.map(x=>x.out).join('');
+const myCodes=()=>ls.get(P0+'mycodes',[]);
+async function fetchRun(code){const r=await sb(`${RUNS}?select=code,day,name,balls,secs,tl&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
+async function uploadRun(name){if(!S||S.prac||S.st!=='done'||!lbOn())return null;if(S.runCode)return S.runCode;
+  const code=mkCode(),body={code,day:DAY,name,balls:S.balls.length,secs:Math.max(5,Math.round(S.tot)),tl:tlOf(S),vs:S.duel&&S.duel.code||null,pid:pid()};
+  try{const r=await sb(RUNS,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
+  S.runCode=code;save();const m=myCodes();m.push(code);ls.set(P0+'mycodes',m.slice(-40));return code;}
+function autoRun(){const n=getName();if(n)uploadRun(n).then(()=>duelCard());}
+function chips(tl,n,cls){return [...tl.slice(0,n)].map(o=>`<i class="${o==='W'?'w':o==='6'?'x':o==='4'?'b':o==='1'?'s':'d'}">${o==='0'?'·':o}</i>`).join('');}
+function race(){const box=$('race');if(!box)return;box.innerHTML='';if(!S||S.prac)return;
+  if(!S.duel){if(S.st==='play'&&!S.balls.length&&lbOn()){const b=document.createElement('button');b.type='button';b.className='btn skghost';b.textContent='👻 Race a ghost';b.onclick=pickGhost;box.appendChild(b);}return;}
+  const d=S.duel,n=S.balls.length,done=S.st!=='play',shown=done?d.tl.length:Math.min(n,d.tl.length),gw=d.tl.length;
+  const me=tlOf(S),meW=me.endsWith('W');
+  let line=`To beat: wicket in ${gw} ball${gw>1?'s':''}, ${runsOf(d.tl)} runs`;
+  if(!done&&n>=gw)line=`${d.ghost?'👻':'⚔️'} ${esc(d.name)} took the wicket on ball ${gw}. Keep going!`;
+  if(done)line=resultLine();
+  box.innerHTML=`<div class="skrace"><div class="who">${d.ghost?'👻 Ghost race':'⚔️ Duel'} vs <b>${esc(d.name)}</b></div>
+    <div class="rr"><span>You</span><div>${chips(me,n)}</div></div>
+    <div class="rr"><span>${esc(d.name)}</span><div>${chips(d.tl,shown)}${shown<gw?'<i class="e">?</i>':''}</div></div>
+    <p>${line}</p></div>`;}
+const runsOf=tl=>[...tl].reduce((a,o)=>a+(o==='6'?6:o==='4'?4:o==='1'?1:0),0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function resultLine(){const d=S.duel;if(!d)return '';const me=S.balls.length,won=S.st==='done',g=d.tl.length;
+  if(!won)return `${esc(d.name)} wins: wicket in ${g}. You didn't get one.`;
+  if(me<g)return `🏆 You win: ${me} balls vs ${g}.`;if(me>g)return `${esc(d.name)} wins: ${g} balls vs your ${me}.`;
+  const mr=S.runs,gr=runsOf(d.tl);if(mr!==gr)return mr<gr?`🏆 Tied on ${me} balls; you gave away fewer runs (${mr} vs ${gr}).`:`Tied on ${me} balls; ${esc(d.name)} gave away fewer runs (${gr} vs ${mr}).`;
+  const t=Math.round(S.tot);return t<d.secs?`🏆 Tied on balls and runs; you were faster (${fmt(t)} vs ${fmt(d.secs)}).`:t>d.secs?`Tied on balls and runs; ${esc(d.name)} was faster.`:`Dead heat: ${me} balls, ${mr} runs, same time!`;}
+async function pickGhost(){if(!S||S.balls.length||S.st!=='play')return;
+  try{const r=await sb(`${RUNS}?select=code,name,balls,secs,tl&day=eq.${DAY}&order=created_at.desc&limit=300`);if(!r.ok)throw 0;let rows=(await r.json()).filter(x=>!myCodes().includes(x.code));
+    if(!rows.length){toast('No ghosts yet today. Finish and you’ll be one!');return;}
+    rows.sort((a,b)=>a.balls-b.balls||a.secs-b.secs);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3));const g=rows.slice(lo,hi)[Math.floor(Math.random()*(hi-lo))]||rows[0];
+    S.duel={code:g.code,name:g.name,tl:g.tl,secs:+g.secs,ghost:1};save();render();say(`Racing ${g.name}'s ghost: wicket in ${g.balls}.`,2400);}
+  catch(e){toast('Could not find a ghost right now');}}
+// results card: duel result, duel-a-friend button, replies
+function duelCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S||S.prac)return;let c=$('skduel');if(!c){c=document.createElement('div');c.id='skduel';c.className='skduelc';m.insertBefore(c,m.querySelector('.acts'));}
+  c.innerHTML=(S.duel?`<p class="res">${resultLine()}</p>`:'')+(lbOn()?'<button class="btn" id="bDuel" type="button">⚔️ Duel a friend</button><div id="duelReplies"></div>':'');
+  const b=$('bDuel');if(b)b.onclick=duelShare;replies();}
+async function duelShare(){const name=getName()||cleanName(($('nm')||{}).value||'');if(!name){toast('Type your name in the leaderboard box first');const n=$('nm');if(n)n.focus();return;}
+  if(!getName())setName(name);const code=await uploadRun(name);if(!code){toast('Could not create the duel right now');return;}
+  const url=location.origin+location.pathname+'?duel='+code,txt=`⚔️ I took the wicket in ${S.balls.length} balls on Sticky #${DAY+1}. Can you beat me?\n${url}`;
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Duel link copied');}catch(e){toast(url);}}
+async function replies(){const box=$('duelReplies');if(!box||!S.runCode)return;try{const r=await sb(`${RUNS}?select=name,balls,secs,tl&vs=eq.${S.runCode}&order=balls.asc,secs.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
+  const me=[S.balls.length,S.runs,Math.round(S.tot)];const cmp=x=>{const t=[x.balls,runsOf(x.tl),+x.secs];for(let i=0;i<3;i++){if(t[i]<me[i])return '(beat you)';if(t[i]>me[i])return '(you won)';}return '(tie)';};
+  box.innerHTML='<p class="rep">Took your duel:</p>'+rows.map(x=>`<p class="rep">${esc(x.name)}: ${x.balls} balls, ${runsOf(x.tl)} runs ${cmp(x)}</p>`).join('');}catch(e){}}
+const _showWin=showWin;showWin=function(){_showWin.apply(this,arguments);duelCard();};
+// incoming duel link
+let incoming=null;
+async function checkDuelLink(){const code=new URLSearchParams(location.search).get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!lbOn())return;
+  try{incoming=await fetchRun(code);}catch(e){incoming=null;}renderHome();}
+function homeDuel(){const lv=$('levels');if(!lv)return;let c=$('bDuelHome');if(!lbOn()){if(c)c.remove();return;}
+  if(!c){c=document.createElement('button');c.type='button';c.id='bDuelHome';c.className='wl';c.onclick=duelFromHome;}
+  const st=status(LV[0]);c.innerHTML='<span><b>⚔️ Duel</b><small>'+(st==='done'?'Challenge a friend to beat your score':'Race a ghost or challenge a friend')+'</small></span><span class="go">›</span>';
+  const pr=$('bPracHome');if(pr)lv.insertBefore(c,pr);else lv.appendChild(c);}
+async function duelFromHome(){const st=status(LV[0]),sv=saved(LV[0]);
+  if(st==='rev'){toast('Win today’s game to challenge a friend. Try Practice!');return;}
+  openLevel(LV[0]);
+  if(st==='done')return;                        // results card opens with "Duel a friend"
+  if(S&&S.st==='play'&&!S.balls.length&&!S.duel){await pickGhost();if(S&&!S.duel)say('No ghosts yet today. Win, then send a duel link to a friend.',3000);}
+  else if(S&&S.balls.length)say('Finish today’s batter, then duel a friend.',2600);}
+const _rh2=renderHome;renderHome=function(){_rh2();homeDuel();const lv=$('levels');if(!lv)return;let bn=$('duelBan');if(bn)bn.remove();if(!incoming)return;
+  bn=document.createElement('div');bn.id='duelBan';bn.className='skban';const st=status(LV[0]);
+  incoming.runs=runsOf(incoming.tl);if(incoming.day!==DAY){bn.innerHTML=`<b>⚔️ This duel was for an earlier day.</b><small>Play today's batter instead.</small>`;}
+  else if(myCodes().includes(incoming.code)){bn.innerHTML=`<b>⚔️ That's your own duel link.</b><small>Send it to a friend.</small>`;}
+  else if(st==='done'||st==='rev'){const sv=saved(LV[0]);bn.innerHTML=`<b>⚔️ ${esc(incoming.name)}: wicket in ${incoming.balls}</b><small>You already bowled today's batter${st==='done'?' ('+(sv&&sv.balls?sv.balls.length:'?')+' balls)':''}.</small>`;}
+  else{bn.innerHTML=`<b>⚔️ ${esc(incoming.name)} challenged you</b><small>Wicket in ${incoming.balls} balls · ${incoming.runs} runs · ${fmt(incoming.secs)}</small><button class="btn primary" type="button">Accept</button>`;
+    bn.querySelector('button').onclick=()=>{openLevel(LV[0]);if(S&&!S.balls.length){S.duel={code:incoming.code,name:incoming.name,tl:incoming.tl,secs:+incoming.secs};save();render();}};}
+  lv.before(bn);};
+window.addEventListener('load',checkDuelLink);
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
@@ -691,14 +789,14 @@ function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)=
 function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
 const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
 function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
-async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints,balls&level=eq.${lvn}&day=eq.${DAY}&order=balls.asc,secs.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints,balls,runs&level=eq.${lvn}&day=eq.${DAY}&order=balls.asc,runs.asc,secs.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
 $('bPost').onclick=async function(){
   const name=cleanName($('nm').value);
   if(!name){toast('Type a name first');return;}
   if(S.st!=='done')return;setName(name);this.disabled=true;
   try{
     const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
-      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,balls:S.balls.length,pid:pid()})});
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,balls:S.balls.length,runs:S.runs,pid:pid()})});
     if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
     else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
   }catch(e){toast('Offline – try again later');this.disabled=false;}
@@ -717,14 +815,14 @@ async function loadLb(){
   if(!(SB_URL&&SB_KEY)){note('The leaderboard goes live on kiwisart.com once the scores table is set up. Finish a puzzle there to post your time.');return;}
   note('Loading…');
   try{
-    const q=`${TABLE}?select=name,secs,hints,balls,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=balls.asc,secs.asc&limit=20`;
+    const q=`${TABLE}?select=name,secs,hints,balls,runs,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=balls.asc,runs.asc,secs.asc&limit=20`;
     const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
     if(!rows.length){note('No scores yet – be the first!');return;}
     const ul=document.createElement('ul');ul.className='lbl';const my=getName();
     rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
       const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
       const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
-      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=row.balls+' ball'+(row.balls>1?'s':'');sc.appendChild(b);const tm=document.createElement('small');tm.textContent=fmt(row.secs);sc.appendChild(tm);
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=row.balls+' ball'+(row.balls>1?'s':'');sc.appendChild(b);const tm=document.createElement('small');tm.textContent=(row.runs!=null?row.runs+' run'+(row.runs===1?'':'s')+' · ':'')+fmt(row.secs);sc.appendChild(tm);
       if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
       li.append(rk,nm,sc);ul.appendChild(li);});
     body.innerHTML='';body.appendChild(ul);
