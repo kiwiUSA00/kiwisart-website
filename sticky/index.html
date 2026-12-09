@@ -165,6 +165,18 @@ body:not(.welcoming) .welcome{display:none}
 #bPracHome{background:#eef6cf;color:#141414;border-color:#141414}
 #bPracHome small{color:#3d4a2e}
 #bPracHome .go{color:#141414}
+
+.skgrid{display:grid;grid-template-columns:repeat(3,1fr)}
+.skgrid button{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.skgrid button:nth-child(3n){border-right:0}.skgrid button:nth-child(n+4){border-bottom:0}
+.skfdesc{margin:-2px 0 0 46px;align-self:stretch;font:600 .78rem/1.3 var(--body);color:var(--mute);min-height:2.1em}
+
+.skkeep{fill:#8fc1f0;stroke:#141414;stroke-width:.4}
+
+.skrv{background:#2b2b2b;color:#fff;border-color:#141414;font-size:.9rem}
+#drs:empty{display:none}
+.skrow>span{width:44px}
+.skfdesc{margin-left:52px}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -284,8 +296,11 @@ body:not(.welcoming) .welcome{display:none}
   <div class="skwrap"><svg class="sksvg" id="ov" viewBox="0 4 200 136" role="img" aria-label="Cricket field from above"></svg></div>
   <p class="status skout" id="msg" aria-live="polite"></p>
   <div class="skctl">
-    <div class="skrow"><span>Field</span><div class="skseg" id="segF"></div></div>
+    <div class="skrow"><span>Field</span><div class="skseg skgrid" id="segF"></div></div>
+    <p class="skfdesc" id="fdesc"></p>
     <div class="skrow"><span>Bowl</span><div class="skseg" id="segS"></div></div>
+    <div class="skrow"><span>Length</span><div class="skseg" id="segL"></div></div>
+    <div id="drs"></div>
     <button class="btn go" id="bGo" type="button">Play ball ▶</button>
   </div>
   <div class="skovers" id="overs" aria-label="Balls bowled"></div>
@@ -301,8 +316,8 @@ body:not(.welcoming) .welcome{display:none}
   <h2 id="howTitle">Take the wicket</h2>
   <div class="vis" aria-hidden="true"><svg viewBox="0 0 220 78" width="260"><ellipse cx="60" cy="44" rx="56" ry="28" fill="#3f6b34"/><ellipse cx="60" cy="38" rx="56" ry="28" fill="#8fbf5a" stroke="#315C37" stroke-width="1.5"/><path d="M56 22 h8 l3 34 h-14z" fill="#e6d6a6"/><circle cx="60" cy="44" r="3.2" fill="#d6382d" stroke="#141414"/><path d="M57 24 v-7 M60 24 v-7 M63 24 v-7" stroke="#f3ead2" stroke-width="1.6"/><circle cx="30" cy="30" r="2.6" fill="#fff" stroke="#141414"/><circle cx="90" cy="30" r="2.6" fill="#fff" stroke="#141414"/><circle cx="40" cy="52" r="2.6" fill="#fff" stroke="#141414"/><rect x="124" y="20" width="92" height="36" rx="10" fill="#fff" stroke="#141414" stroke-width="1.5"/><text x="170" y="35" font-family="Arial" font-weight="700" font-size="10" text-anchor="middle" fill="#141414">Played and missed</text><text x="170" y="49" font-size="9" text-anchor="middle" fill="#d6382d">●●○</text><path d="M124 38 l-10 4 l10 3z" fill="#fff" stroke="#141414" stroke-width="1.5"/></svg></div>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
-  <ol class="hs"><li><span class="n">1</span><span class="e">🏏</span><span>Pick a field and a ball type</span></li><li><span class="n">2</span><span class="e">🔍</span><span>Read the clue after each ball</span></li><li><span class="n">3</span><span class="e">🎯</span><span>Find the weakness and take the wicket</span></li></ol>
-  <div class="hk"><span>36 balls</span><span>⭐⭐⭐ by ball 18</span><span>Practice: unlimited batters</span></div>
+  <ol class="hs"><li><span class="n">1</span><span class="e">🏏</span><span>Pick a field, a ball type and a length</span></li><li><span class="n">2</span><span class="e">🔍</span><span>Read the clue after each ball</span></li><li><span class="n">3</span><span class="e">🎯</span><span>Find the weakness and take the wicket</span></li></ol>
+  <div class="hk"><span>36 balls</span><span>⭐⭐⭐ by ball 18</span><span>New ball swings, old ball spins</span><span>📺 One LBW review</span><span>Left-handers mirror the field</span></div>
   <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
@@ -340,7 +355,7 @@ body:not(.welcoming) .welcome{display:none}
 
 <script src="../tally/config.js" onerror="void 0"></script>
 <script src="config.js" onerror="void 0"></script>
-<script>window.STICKY_BANK={"easy":[{"s":20261206001},{"s":20261207},{"s":20261208},{"s":20261209001},{"s":20261210002},{"s":20261211001},{"s":20261212001},{"s":20261213},{"s":20261214002},{"s":20261215},{"s":20261216},{"s":20261217005},{"s":20261218003},{"s":20261219},{"s":20261220},{"s":20261221},{"s":20261222},{"s":20261223003},{"s":20261224001},{"s":20261225001},{"s":20261226001},{"s":20261227},{"s":20261228},{"s":20261229001},{"s":20261230},{"s":20261231},{"s":20270101003},{"s":20270102001},{"s":20270103},{"s":20270104002},{"s":20270105001},{"s":20270106001},{"s":20270107002},{"s":20270108002},{"s":20270109001},{"s":20270110},{"s":20270111},{"s":20270112},{"s":20270113002},{"s":20270114001},{"s":20270115},{"s":20270116},{"s":20270117},{"s":20270118001},{"s":20270119001},{"s":20270120},{"s":20270121001},{"s":20270122001},{"s":20270123001},{"s":20270124},{"s":20270125002},{"s":20270126},{"s":20270127},{"s":20270128},{"s":20270129},{"s":20270130001},{"s":20270131},{"s":20270201},{"s":20270202001},{"s":20270203001},{"s":20270204},{"s":20270205001},{"s":20270206},{"s":20270207},{"s":20270208003},{"s":20270209},{"s":20270210},{"s":20270211003},{"s":20270212004},{"s":20270213},{"s":20270214002},{"s":20270215},{"s":20270216001},{"s":20270217002},{"s":20270218},{"s":20270219},{"s":20270220001},{"s":20270221002},{"s":20270222002},{"s":20270223002},{"s":20270224},{"s":20270225},{"s":20270226008},{"s":20270227001},{"s":20270228},{"s":20270301002},{"s":20270302},{"s":20270303004},{"s":20270304003},{"s":20270305001},{"s":20270306002},{"s":20270307002},{"s":20270308001},{"s":20270309},{"s":20270310001},{"s":20270311005},{"s":20270312},{"s":20270313001},{"s":20270314002},{"s":20270315},{"s":20270316005},{"s":20270317001},{"s":20270318001},{"s":20270319},{"s":20270320},{"s":20270321},{"s":20270322001},{"s":20270323},{"s":20270324001},{"s":20270325001},{"s":20270326003},{"s":20270327},{"s":20270328001},{"s":20270329001},{"s":20270330002},{"s":20270331001},{"s":20270401001},{"s":20270402005},{"s":20270403},{"s":20270404},{"s":20270405},{"s":20270406005},{"s":20270407},{"s":20270408},{"s":20270409},{"s":20270410},{"s":20270411001},{"s":20270412},{"s":20270413},{"s":20270414},{"s":20270415},{"s":20270416002},{"s":20270417},{"s":20270418},{"s":20270419001},{"s":20270420},{"s":20270421003},{"s":20270422},{"s":20270423},{"s":20270424},{"s":20270425001},{"s":20270426001},{"s":20270427002},{"s":20270428},{"s":20270429001},{"s":20270430002},{"s":20270501001},{"s":20270502},{"s":20270503},{"s":20270504001},{"s":20270505},{"s":20270506},{"s":20270507},{"s":20270508},{"s":20270509001},{"s":20270510},{"s":20270511},{"s":20270512001},{"s":20270513003},{"s":20270514},{"s":20270515},{"s":20270516002},{"s":20270517},{"s":20270518001},{"s":20270519},{"s":20270520004},{"s":20270521},{"s":20270522},{"s":20270523},{"s":20270524},{"s":20270525},{"s":20270526},{"s":20270527002},{"s":20270528},{"s":20270529},{"s":20270530001},{"s":20270531},{"s":20270601001},{"s":20270602001},{"s":20270603003},{"s":20270604001},{"s":20270605},{"s":20270606},{"s":20270607001},{"s":20270608},{"s":20270609001},{"s":20270610001},{"s":20270611002},{"s":20270612002},{"s":20270613},{"s":20270614001},{"s":20270615},{"s":20270616},{"s":20270617004},{"s":20270618},{"s":20270619001},{"s":20270620001},{"s":20270621001},{"s":20270622002},{"s":20270623},{"s":20270624002},{"s":20270625001},{"s":20270626},{"s":20270627005},{"s":20270628},{"s":20270629001},{"s":20270630},{"s":20270701},{"s":20270702},{"s":20270703002},{"s":20270704002},{"s":20270705002},{"s":20270706},{"s":20270707003},{"s":20270708001},{"s":20270709},{"s":20270710},{"s":20270711001},{"s":20270712},{"s":20270713003},{"s":20270714},{"s":20270715},{"s":20270716},{"s":20270717001},{"s":20270718},{"s":20270719},{"s":20270720},{"s":20270721002},{"s":20270722},{"s":20270723},{"s":20270724004},{"s":20270725},{"s":20270726},{"s":20270727002},{"s":20270728},{"s":20270729004},{"s":20270730003},{"s":20270731},{"s":20270801},{"s":20270802},{"s":20270803001},{"s":20270804},{"s":20270805001},{"s":20270806001},{"s":20270807},{"s":20270808002},{"s":20270809},{"s":20270810},{"s":20270811},{"s":20270812},{"s":20270813},{"s":20270814},{"s":20270815002},{"s":20270816},{"s":20270817002},{"s":20270818001},{"s":20270819},{"s":20270820001},{"s":20270821},{"s":20270822},{"s":20270823},{"s":20270824002},{"s":20270825002},{"s":20270826003},{"s":20270827003},{"s":20270828003},{"s":20270829},{"s":20270830002},{"s":20270831},{"s":20270901003},{"s":20270902},{"s":20270903},{"s":20270904},{"s":20270905},{"s":20270906},{"s":20270907},{"s":20270908008},{"s":20270909002},{"s":20270910003},{"s":20270911001},{"s":20270912},{"s":20270913},{"s":20270914001},{"s":20270915},{"s":20270916},{"s":20270917},{"s":20270918005},{"s":20270919},{"s":20270920001},{"s":20270921001},{"s":20270922},{"s":20270923},{"s":20270924001},{"s":20270925},{"s":20270926},{"s":20270927},{"s":20270928004},{"s":20270929},{"s":20270930001},{"s":20271001},{"s":20271002001},{"s":20271003005},{"s":20271004},{"s":20271005},{"s":20271006},{"s":20271007},{"s":20271008001},{"s":20271009},{"s":20271010001},{"s":20271011},{"s":20271012001},{"s":20271013002},{"s":20271014001},{"s":20271015},{"s":20271016},{"s":20271017002},{"s":20271018},{"s":20271019002},{"s":20271020001},{"s":20271021001},{"s":20271022},{"s":20271023},{"s":20271024001},{"s":20271025002},{"s":20271026003},{"s":20271027},{"s":20271028},{"s":20271029003},{"s":20271030003},{"s":20271031},{"s":20271101},{"s":20271102001},{"s":20271103},{"s":20271104001},{"s":20271105001},{"s":20271106005},{"s":20271107002},{"s":20271108001},{"s":20271109},{"s":20271110},{"s":20271111001},{"s":20271112},{"s":20271113},{"s":20271114},{"s":20271115004},{"s":20271116},{"s":20271117},{"s":20271118},{"s":20271119003},{"s":20271120002},{"s":20271121},{"s":20271122},{"s":20271123001},{"s":20271124},{"s":20271125},{"s":20271126},{"s":20271127001},{"s":20271128},{"s":20271129},{"s":20271130002},{"s":20271201},{"s":20271202},{"s":20271203001},{"s":20271204},{"s":20271205},{"s":20271206002},{"s":20271207},{"s":20271208001},{"s":20271209},{"s":20271210},{"s":20271211},{"s":20271212003},{"s":20271213001},{"s":20271214001},{"s":20271215},{"s":20271216002},{"s":20271217},{"s":20271218},{"s":20271219001},{"s":20271220},{"s":20271221001},{"s":20271222002},{"s":20271223},{"s":20271224006},{"s":20271225},{"s":20271226001},{"s":20271227001},{"s":20271228},{"s":20271229},{"s":20271230003},{"s":20271231},{"s":20280101},{"s":20280102},{"s":20280103},{"s":20280104},{"s":20280105006},{"s":20280106001},{"s":20280107001},{"s":20280108},{"s":20280109},{"s":20280110},{"s":20280111001},{"s":20280112002},{"s":20280113001},{"s":20280114},{"s":20280115003}],"practice":[{"s":1}]};</script>
+<script>window.STICKY_BANK={"easy":[{"s":20261206001},{"s":20261207},{"s":20261208},{"s":20261209001},{"s":20261210001},{"s":20261211001},{"s":20261212005},{"s":20261213},{"s":20261214},{"s":20261215},{"s":20261216},{"s":20261217005},{"s":20261218005},{"s":20261219},{"s":20261220},{"s":20261221002},{"s":20261222004},{"s":20261223004},{"s":20261224001},{"s":20261225001},{"s":20261226004},{"s":20261227},{"s":20261228},{"s":20261229},{"s":20261230},{"s":20261231},{"s":20270101001},{"s":20270102001},{"s":20270103},{"s":20270104},{"s":20270105001},{"s":20270106001},{"s":20270107003},{"s":20270108002},{"s":20270109001},{"s":20270110},{"s":20270111006},{"s":20270112},{"s":20270113001},{"s":20270114001},{"s":20270115},{"s":20270116},{"s":20270117},{"s":20270118007},{"s":20270119},{"s":20270120},{"s":20270121001},{"s":20270122001},{"s":20270123002},{"s":20270124},{"s":20270125001},{"s":20270126},{"s":20270127},{"s":20270128},{"s":20270129},{"s":20270130001},{"s":20270131},{"s":20270201},{"s":20270202003},{"s":20270203001},{"s":20270204},{"s":20270205001},{"s":20270206},{"s":20270207},{"s":20270208003},{"s":20270209},{"s":20270210},{"s":20270211001},{"s":20270212004},{"s":20270213},{"s":20270214002},{"s":20270215002},{"s":20270216001},{"s":20270217001},{"s":20270218005},{"s":20270219},{"s":20270220001},{"s":20270221},{"s":20270222},{"s":20270223002},{"s":20270224},{"s":20270225},{"s":20270226008},{"s":20270227001},{"s":20270228},{"s":20270301002},{"s":20270302},{"s":20270303002},{"s":20270304003},{"s":20270305002},{"s":20270306001},{"s":20270307005},{"s":20270308005},{"s":20270309002},{"s":20270310001},{"s":20270311006},{"s":20270312},{"s":20270313001},{"s":20270314002},{"s":20270315},{"s":20270316004},{"s":20270317001},{"s":20270318003},{"s":20270319},{"s":20270320},{"s":20270321001},{"s":20270322001},{"s":20270323},{"s":20270324001},{"s":20270325001},{"s":20270326003},{"s":20270327},{"s":20270328001},{"s":20270329004},{"s":20270330002},{"s":20270331},{"s":20270401001},{"s":20270402005},{"s":20270403001},{"s":20270404002},{"s":20270405},{"s":20270406005},{"s":20270407},{"s":20270408},{"s":20270409},{"s":20270410},{"s":20270411001},{"s":20270412},{"s":20270413},{"s":20270414},{"s":20270415},{"s":20270416003},{"s":20270417},{"s":20270418},{"s":20270419001},{"s":20270420003},{"s":20270421003},{"s":20270422},{"s":20270423},{"s":20270424},{"s":20270425002},{"s":20270426001},{"s":20270427002},{"s":20270428},{"s":20270429001},{"s":20270430002},{"s":20270501001},{"s":20270502007},{"s":20270503},{"s":20270504001},{"s":20270505},{"s":20270506},{"s":20270507},{"s":20270508},{"s":20270509001},{"s":20270510},{"s":20270511003},{"s":20270512001},{"s":20270513003},{"s":20270514001},{"s":20270515},{"s":20270516002},{"s":20270517},{"s":20270518001},{"s":20270519},{"s":20270520004},{"s":20270521},{"s":20270522},{"s":20270523},{"s":20270524},{"s":20270525},{"s":20270526},{"s":20270527},{"s":20270528},{"s":20270529},{"s":20270530001},{"s":20270531},{"s":20270601001},{"s":20270602001},{"s":20270603},{"s":20270604001},{"s":20270605},{"s":20270606001},{"s":20270607001},{"s":20270608},{"s":20270609004},{"s":20270610001},{"s":20270611002},{"s":20270612002},{"s":20270613002},{"s":20270614001},{"s":20270615001},{"s":20270616},{"s":20270617003},{"s":20270618},{"s":20270619001},{"s":20270620001},{"s":20270621001},{"s":20270622002},{"s":20270623},{"s":20270624002},{"s":20270625001},{"s":20270626},{"s":20270627003},{"s":20270628},{"s":20270629001},{"s":20270630},{"s":20270701},{"s":20270702},{"s":20270703001},{"s":20270704},{"s":20270705003},{"s":20270706},{"s":20270707002},{"s":20270708007},{"s":20270709},{"s":20270710},{"s":20270711},{"s":20270712},{"s":20270713003},{"s":20270714},{"s":20270715},{"s":20270716},{"s":20270717001},{"s":20270718},{"s":20270719},{"s":20270720},{"s":20270721002},{"s":20270722},{"s":20270723},{"s":20270724004},{"s":20270725001},{"s":20270726},{"s":20270727002},{"s":20270728},{"s":20270729003},{"s":20270730003},{"s":20270731007},{"s":20270801001},{"s":20270802},{"s":20270803001},{"s":20270804002},{"s":20270805001},{"s":20270806004},{"s":20270807001},{"s":20270808002},{"s":20270809002},{"s":20270810},{"s":20270811003},{"s":20270812},{"s":20270813003},{"s":20270814},{"s":20270815002},{"s":20270816},{"s":20270817001},{"s":20270818001},{"s":20270819003},{"s":20270820001},{"s":20270821},{"s":20270822},{"s":20270823},{"s":20270824},{"s":20270825002},{"s":20270826},{"s":20270827003},{"s":20270828002},{"s":20270829},{"s":20270830004},{"s":20270831004},{"s":20270901},{"s":20270902},{"s":20270903},{"s":20270904},{"s":20270905},{"s":20270906},{"s":20270907},{"s":20270908004},{"s":20270909004},{"s":20270910010},{"s":20270911001},{"s":20270912},{"s":20270913},{"s":20270914},{"s":20270915},{"s":20270916006},{"s":20270917},{"s":20270918001},{"s":20270919},{"s":20270920002},{"s":20270921002},{"s":20270922},{"s":20270923},{"s":20270924001},{"s":20270925},{"s":20270926},{"s":20270927},{"s":20270928004},{"s":20270929001},{"s":20270930},{"s":20271001},{"s":20271002001},{"s":20271003002},{"s":20271004},{"s":20271005},{"s":20271006},{"s":20271007},{"s":20271008001},{"s":20271009},{"s":20271010002},{"s":20271011},{"s":20271012001},{"s":20271013002},{"s":20271014001},{"s":20271015},{"s":20271016},{"s":20271017002},{"s":20271018001},{"s":20271019002},{"s":20271020},{"s":20271021001},{"s":20271022},{"s":20271023},{"s":20271024001},{"s":20271025002},{"s":20271026},{"s":20271027},{"s":20271028},{"s":20271029003},{"s":20271030001},{"s":20271031},{"s":20271101},{"s":20271102003},{"s":20271103},{"s":20271104001},{"s":20271105001},{"s":20271106},{"s":20271107002},{"s":20271108013},{"s":20271109001},{"s":20271110},{"s":20271111002},{"s":20271112},{"s":20271113001},{"s":20271114},{"s":20271115002},{"s":20271116001},{"s":20271117},{"s":20271118},{"s":20271119004},{"s":20271120002},{"s":20271121004},{"s":20271122},{"s":20271123001},{"s":20271124},{"s":20271125001},{"s":20271126},{"s":20271127001},{"s":20271128},{"s":20271129},{"s":20271130002},{"s":20271201},{"s":20271202001},{"s":20271203001},{"s":20271204},{"s":20271205},{"s":20271206002},{"s":20271207},{"s":20271208001},{"s":20271209},{"s":20271210},{"s":20271211},{"s":20271212},{"s":20271213001},{"s":20271214001},{"s":20271215},{"s":20271216002},{"s":20271217001},{"s":20271218001},{"s":20271219},{"s":20271220},{"s":20271221001},{"s":20271222002},{"s":20271223},{"s":20271224007},{"s":20271225},{"s":20271226001},{"s":20271227001},{"s":20271228},{"s":20271229002},{"s":20271230003},{"s":20271231001},{"s":20280101},{"s":20280102002},{"s":20280103},{"s":20280104},{"s":20280105006},{"s":20280106005},{"s":20280107001},{"s":20280108},{"s":20280109},{"s":20280110},{"s":20280111},{"s":20280112},{"s":20280113001},{"s":20280114},{"s":20280115}],"practice":[{"s":1}]};</script>
 <script>
 (function(){
 'use strict';
@@ -351,7 +366,7 @@ const SB_URL=(CFG.url||TC.url||TC.supabaseUrl||(TC.supabase&&TC.supabase.url)||'
 const SB_KEY=CFG.key||TC.key||TC.supabaseKey||TC.anonKey||(TC.supabase&&(TC.supabase.key||TC.supabase.anonKey))||'';
 const TABLE=CFG.lbTable||'sticky_scores';
 const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
-const P0='kstk1-';
+const P0='kstk3-';
 const PENALTY=5;
 const LV=[
  {n:'easy',t:'Daily',h:1,min:5,col:'#315C37',d:'One batter · 36 balls'}];
@@ -439,51 +454,79 @@ const ARCH=[
  {k:'tail',    name:'Nervous Tailender', a:2, p:3, pace:2, swing:2, spin:2, c:1},
  {k:'dasher',  name:'Dasher',            a:10,p:1, pace:6, swing:5, spin:5, c:2},
  {k:'tech',    name:'Technician',        a:4, p:7, pace:9, swing:9, spin:4, c:9}];
-const STY=['pace','swing','spin'],FLD=['attack','balanced','defend'];
+const LEN=['short','good','full','yorker'],STY=['pace','swing','spin'],FLD=['slips','legtrap','closein','ring','sweeper','bait'];
 function mulberry(a){return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function makeBatter(seed){const r=mulberry(seed*2654435761>>>0);r();const A=ARCH[Math.floor(r()*ARCH.length)];
   const j=v=>clamp(v+Math.round((r()-.5)*2.4),1,10);
   const b={k:A.k,name:A.name,a:j(A.a),p:j(A.p),pace:j(A.pace),swing:j(A.swing),spin:j(A.spin),c:j(A.c)};
   const lo=STY.slice().sort((x,y)=>b[x]-b[y])[0];if(b[lo]>3)b[lo]=3;   // every batter has one real weakness
+  const LW={opener:'short',anchor:'full',spinkill:'yorker',tail:'yorker',dasher:'short',tech:'good'};
+  b.lw=r()<.25?LEN[Math.floor(r()*4)]:LW[A.k];b.hand=r()<.3?'L':'R';
   return b;}
 // probabilities in percent for one ball
-function probs(b,field,style,pr){const sk=b[style],weak=10-sk;
-  let w=.2+Math.max(0,5.5-sk)*2.4;
-  if(field==='attack')w+=b.a>=6?(b.a-5)*.8:-.4;
-  if(field==='defend'){w-=.6;if(b.a>=7&&pr>=3)w+=(b.a-6)*1.3;}
-  w+=Math.min(pr,8)*.22*Math.max(0,8-b.c)/4;
+// how well a field suits this batter and ball (wicket bonus, in percent)
+function fieldFit(b,field,style,pr){const sk=b[style];
+  switch(field){
+    case 'slips':return style!=='spin'?1.2+Math.max(0,6-sk)*.7:-.3;
+    case 'legtrap':return style==='pace'&&b.a>=7?(b.a-5)*1.1:-.3;
+    case 'closein':return style==='spin'?1+Math.max(0,6-sk)*.7+(b.p<=4?1:0):-.3;
+    case 'ring':return 0;
+    case 'sweeper':return b.a>=7&&pr>=3?(b.a-6)*1.3-.6:-.6;
+    case 'bait':return b.a>=8?(b.a-6)*1.2:-.5;}
+  return 0;}
+const phase=k=>k<12?'new':k<24?'mid':'old';
+const PH={new:{pace:1.1,swing:1.3,spin:.75},mid:{pace:1,swing:1,spin:1},old:{pace:.95,swing:.7,spin:1.3}};
+function probs(b,field,style,pr,len,k){len=len||'good';k=k||0;const sk=b[style],weak=10-sk;
+  let w=.2+Math.max(0,5.5-sk)*2.05*PH[phase(k)][style]+fieldFit(b,field,style,pr);
+  let lb=0;
+  if(len===b.lw)w+=1.6;
+  if(len==='short'){lb+=4;if(field==='legtrap'&&b.a>=7)w+=1.5;if(style==='spin'){w-=1.5;lb+=10;}}
+  if(len==='full'){lb+=3;if(field==='slips'&&style!=='spin'&&sk<=5)w+=1;}
+  if(len==='yorker'){if(style==='spin'){w-=1;lb+=8;}else lb-=4;}
+  if(len==='good')lb-=3;
+  w+=Math.min(pr,8)*.22*Math.max(0,8-b.c)/4*(field==='ring'?1.4:1);
   if(style==='spin'&&b.a>=8)w+=1.2;if(style==='pace'&&b.p<=2)w+=1;if(style==='swing'&&b.p>=7&&sk<=5)w+=1;
   w=clamp(w,.3,40);
-  let bd=6+b.a*1.3+sk*.8-weak*.3+(field==='attack'?8:field==='defend'?-10:0);bd=clamp(bd,2,50);
-  let s=18+b.p*1.4-(b.a-5)+(field==='defend'?4:0);s=clamp(s,8,45);
+  const FB={slips:7,legtrap:4,closein:6,ring:0,sweeper:-10,bait:10};
+  let bd=6+b.a*1.3+sk*.8-weak*.3+FB[field]+lb;bd=clamp(bd,2,55);
+  let s=18+b.p*1.4-(b.a-5)+(field==='sweeper'?4:field==='ring'?-6:0);s=clamp(s,6,45);
   return {w,b:bd,s,d:Math.max(0,100-w-bd-s)};}
 // ball k uses the same random numbers for every player
-function ballRand(seed,k){const r=mulberry((seed*7919+k*104729)>>>0);r();return [r()*100,r(),r(),r()];}
-function playBall(b,seed,k,field,style,pr){const P=probs(b,field,style,pr),[u,c1,c2,c3]=ballRand(seed,k);
+function ballRand(seed,k){const r=mulberry((seed*7919+k*104729)>>>0);r();return [r()*100,r(),r(),r(),r(),r()];}
+function playBall(b,seed,k,field,style,pr,len,review){const P=probs(b,field,style,pr,len,k),[u,c1,c2,c3,c4,c5]=ballRand(seed,k);
   let out=u<P.w?'W':u<P.w+P.b?'4':u<P.w+P.b+P.s?'1':'0';
+  // a close LBW shout: not out on the field, can be reviewed once per game
+  const appeal=out==='0'&&style!=='spin'?(len!=='short'&&c4<.12+Math.max(0,5-b[style])*.04):(out==='0'&&style==='spin'&&len!=='short'&&c4<.08);
+  const overturn=appeal&&c5<.32+Math.max(0,5-b[style])*.07+(len===b.lw?.12:0);
+  let rv=null;if(appeal&&review){rv=overturn?'out':'stays';if(overturn)out='W';}
   const npr=out==='0'?pr+1:out==='4'?Math.max(0,pr-2):out==='1'?Math.max(0,pr-1):pr;
-  return {out,pr:npr,clue:clueFor(b,field,style,pr,out,c1,c2,c3),P};}
+  return {out,pr:npr,clue:clueFor(b,field,style,pr,out,c1,c2,c3,len,k),P,appeal,rv};}
 const SN={pace:'pace',swing:'swing',spin:'spin'};
 function pickOf(a,x){return a[Math.floor(x*a.length)%a.length];}
-function clueFor(b,field,style,pr,out,c1,c2,c3){const sk=b[style];let lvl=sk<=4?0:sk<=6?1:2;
+function clueFor(b,field,style,pr,out,c1,c2,c3,len,k){const sk=b[style];let lvl=sk<=4?0:sk<=6?1:2;
   const strength=c1<.6?1:c1<.9?2:3;
   if(strength===1&&c2<.25)lvl=clamp(lvl+(c3<.5?-1:1),0,2);   // weak clues can mislead a little
   const T=[[['Looked a little uneasy.','Not quite sure of that one.'],['Played and missed.','Beaten outside off.','Late on that shot.','Nearly edged it.'],[`Completely deceived by the ${SN[style]}!`,`All at sea against ${SN[style]}.`]],
            [['Fair enough.','Nothing in it.'],['Solid enough in defence.','Watchful.'],[`Reads the ${SN[style]}, but has to work at it.`]],
            [['Looked settled.','Untroubled.'],['Picked the length early.','Comfortably defended.','Right behind the line.'],[`Totally at home against ${SN[style]}.`,`Owns the ${SN[style]} bowling.`]]];
   const txt=[pickOf(T[lvl][strength-1],c3)];let tone=lvl===0?'bad':lvl===2?'good':'mid';
-  if(field==='attack'&&b.a>=7&&c2<.7)txt.push('Eyeing the gaps in that attacking field.');
-  else if(field==='defend'&&b.a>=7&&pr>=3)txt.push('Getting restless. Wants to break free.');
+  const fit=fieldFit(b,field,style,pr),NEAR={slips:'Edged, just short of the slips.',legtrap:'Fended the short one, just over short leg.',closein:'Bat-pad, just out of reach.',bait:'Took the bait: lofted it, just over the deep fielder.',sweeper:'Getting restless. Wants to break free.'};
+  const LC={short:'Hurried by the short one.',full:'Drawn into the drive, nearly nicked it.',yorker:'Jammed by the yorker!',good:'Nagged by that line and length.'};
+  if(len==='short'&&style==='spin'&&c2<.6)txt.push('Long hop. Easy pickings.');
+  else if(len==='yorker'&&style==='spin'&&c2<.6)txt.push('Full toss. Gift.');
+  else if(out!=='W'&&len===b.lw&&c3<.5)txt.push(LC[len]);
+  else if(out!=='W'&&fit>=2&&NEAR[field]&&c2<.55)txt.push(NEAR[field]);
+  else if(out!=='W'&&fit<0&&field!=='ring'&&c2<.25)txt.push('That field isn’t bothering him.');
   else if(out==='0'&&b.p>=7&&c2<.5)txt.push('Happy to leave it.');
   else if(b.c<=3&&pr>=4&&c2<.6)txt.push('Looking nervous.');
   else if(out==='4'&&b.a>=8&&c2<.5)txt.push('Swings hard at everything.');
   return {t:txt.join(' '),s:strength,tone};}
-function dismissal(style,field,x){const D={pace:['Bowled!','LBW!','Caught behind!'],swing:['Edged to slip!','LBW!','Bowled through the gate!'],spin:['Stumped!','Caught at short leg!','Bowled, through the gap!']};
-  return field==='attack'&&style!=='spin'&&x<.5?'Caught in the slips!':pickOf(D[style],x);}
-function hintFor(b){const s=STY.slice().sort((x,y)=>b[x]-b[y]);const w=s[0];
-  if(b[w]<=5)return `This batter dislikes ${w}.`;
-  if(b.a>=8)return 'This batter can’t resist an attacking field.';
+function dismissal(style,field,x,len){if(len==='yorker'&&style!=='spin'&&x<.6)return 'Yorked! Bowled!';if(len==='short'&&field==='legtrap'&&x<.6)return 'Hooked, caught at fine leg!';const FD={slips:'Caught in the slips!',legtrap:x<.5?'Caught at short leg!':'Hooked, caught at fine leg!',closein:'Bat-pad, caught!',bait:'Caught on the boundary!'};if(FD[field]&&x<.75)return FD[field];const D={pace:['Bowled!','LBW!','Caught behind!'],swing:['Edged to slip!','LBW!','Bowled through the gate!'],spin:['Stumped!','Caught at short leg!','Bowled, through the gap!']};
+  return pickOf(D[style],x);}
+function hintFor(b){const s=STY.slice().sort((x,y)=>b[x]-b[y]);const w=s[0];const LN={short:'the short ball',good:'a tight good length',full:'the full ball',yorker:'the yorker'};
+  if(b[w]<=5)return `This batter dislikes ${w}, and struggles with ${LN[b.lw]}.`;
+  if(b.a>=8)return 'This batter can’t resist a big shot: try Bait or a Leg trap.';
   if(b.c<=4)return 'This batter cracks under pressure: string some dot balls together.';
   return `This batter is weakest against ${w}, and gets impatient under pressure.`;}
 
@@ -492,21 +535,24 @@ const NS='http://www.w3.org/2000/svg';
 const el=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(par)par.appendChild(e);return e;};
 const PLV={n:'practice',t:'Practice',h:1,min:0,col:'#6b8f3a',d:''};
 let anim=0,flash=null,fpos=null;
-const FN={attack:'Attack',balanced:'Balanced',defend:'Defend'},SNm={pace:'Pace',swing:'Swing',spin:'Spin'};
-function load(lv){const [st,sv]=baseState(lv);st.b=makeBatter(st.p.s);st.balls=sv&&sv.balls||[];st.f=sv&&sv.f||'balanced';st.s=sv&&sv.s||'pace';st.hintTxt=sv&&sv.hintTxt||'';st.prac=false;replay(st);flash=null;return st;}
-function replay(st){let pr=0,runs=0;st.balls.forEach((x,k)=>{const r=playBall(st.b,st.p.s,k,x.f,x.s,pr);x.out=r.out;x.clue=r.clue;pr=r.pr;runs+=x.out==='4'?4:x.out==='1'?1:0;});st.pr=pr;st.runs=runs;}
-function saveExtra(){return {balls:S.balls.map(x=>({f:x.f,s:x.s})),f:S.f,s:S.s,hintTxt:S.hintTxt};}
+const LN={short:'Short',good:'Good',full:'Full',yorker:'Yorker'},FN={slips:'Slips',legtrap:'Leg trap',closein:'Close-in',ring:'Ring',sweeper:'Sweeper',bait:'Bait'},FD={slips:'Slip cordon and gully: waits for an edge off pace or swing.',legtrap:'Short leg and a man back for the hook: traps big hitters against pace.',closein:'Silly point, short leg and slips: crowds the bat for spin.',ring:'Saves the single. Builds pressure with dot balls.',sweeper:'Everyone on the rope. Stops boundaries, frustrates big hitters.',bait:'Leaves a gap with catchers in the deep: tempts a reckless shot.'},SNm={pace:'Pace',swing:'Swing',spin:'Spin'};
+function load(lv){const [st,sv]=baseState(lv);st.b=makeBatter(st.p.s);st.balls=sv&&sv.balls||[];st.f=sv&&FN[sv.f]?sv.f:'ring';st.s=sv&&sv.s||'pace';st.l=sv&&LN[sv.l]?sv.l:'good';st.appeal=false;st.hintTxt=sv&&sv.hintTxt||'';st.prac=false;replay(st);flash=null;return st;}
+function replay(st){let pr=0,runs=0;st.balls.forEach((x,k)=>{x.l=x.l||'good';const r=playBall(st.b,st.p.s,k,x.f,x.s,pr,x.l,!!x.rv);x.out=r.out;x.clue=r.clue;x.appeal=r.appeal;x.rvr=r.rv;pr=r.pr;runs+=x.out==='4'?4:x.out==='1'?1:0;});st.pr=pr;st.runs=runs;st.drs=st.balls.some(x=>x.rv);}
+function saveExtra(){return {balls:S.balls.map(x=>({f:x.f,s:x.s,l:x.l,rv:x.rv?1:0})),f:S.f,s:S.s,l:S.l,hintTxt:S.hintTxt};}
 function snapMine(){return null;}
 function viewBoard(){}
 function doReveal(){}
 function build(){segs();render();}
 function segs(){const play=S.st==='play';
-  [['segF',['attack','balanced','defend'],FN,'f'],['segS',['pace','swing','spin'],SNm,'s']].forEach(([id,opts,names,key])=>{const box=$(id);box.innerHTML='';
+  [['segF',['slips','legtrap','closein','ring','sweeper','bait'],FN,'f'],['segS',['pace','swing','spin'],SNm,'s'],['segL',['short','good','full','yorker'],LN,'l']].forEach(([id,opts,names,key])=>{const box=$(id);box.innerHTML='';
     opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=names[o];b.setAttribute('aria-pressed',S[key]===o?'true':'false');b.disabled=!play;
       b.onclick=()=>{if(!S||S.st!=='play'||anim)return;S[key]=o;save();segs();render();};box.appendChild(b);});});}
-const FP={attack:[[-14,-38],[-8,-40],[-2,-41],[4,-40],[10,-38],[-16,-24],[16,-26],[-60,10],[62,8]],
-          balanced:[[-34,-30],[34,-30],[-48,0],[48,0],[-36,30],[36,30],[0,40],[-10,-40],[14,-38]],
-          defend:[[-70,-20],[70,-20],[-80,8],[80,8],[-62,34],[62,34],[0,48],[-30,46],[30,46]]};
+const FP={slips:[[-10,-40],[-16,-39],[-22,-37],[-29,-33],[-36,-26],[-44,-4],[30,-20],[-60,22],[62,18]],
+          legtrap:[[10,-28],[14,-38],[-11,-40],[56,-40],[72,-6],[-36,-14],[-22,24],[22,24],[48,40]],
+          closein:[[-9,-24],[9,-24],[-11,-39],[11,-39],[-36,-8],[36,-8],[-18,18],[18,18],[30,46]],
+          ring:[[-34,-30],[34,-30],[-48,0],[48,0],[-36,30],[36,30],[18,44],[-12,-40],[16,-38]],
+          sweeper:[[-70,-20],[70,-20],[-80,8],[80,8],[-62,34],[62,34],[-16,52],[-30,46],[30,46]],
+          bait:[[-34,-30],[-48,0],[-36,30],[-18,44],[-12,-40],[-22,14],[78,-4],[70,22],[50,44]]};
 function fig(par,x,y,cls){const sc=(.72+.38*((y-14)/112))*1.4;const g=el('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(2)})`},par);
   el('ellipse',{cx:0,cy:.6,rx:3.2,ry:1.1,class:'skshd'},g);el('rect',{x:-1.9,y:-5.2,width:3.8,height:5.4,rx:1.6,class:cls},g);el('circle',{cx:0,cy:-6.6,r:1.6,class:'skhead'},g);return g;}
 function render(){const sv=$('ov');sv.innerHTML='';const cx=100,cy=70;
@@ -522,34 +568,37 @@ function render(){const sv=$('ov');sv.innerHTML='';const cx=100,cy=70;
   const out=S.st==='done'||(flash&&flash.out==='W');
   [-2,0,2].forEach(k=>el('line',{x1:cx+k,y1:cy-24,x2:cx+k*(out?1.6:1)+(out?k*.6:0),y2:cy-30+(out&&k?1.2:0),class:'skstump'+(out?' out':'')},sv));
   el('line',{x1:cx-2.6,y1:cy-30,x2:cx+2.6,y2:cy-30,class:'skbail'+(out?' out':'')},sv);
-  fig(sv,cx+4,cy-21,'skbat');fig(sv,cx-1,cy+34,'skbowl');
+  fig(sv,cx,cy-33,'skkeep');fig(sv,cx+4*(S.b.hand==='L'?-1:1),cy-21,'skbat');fig(sv,cx-1,cy+34,'skbowl');
   [-2.6,0,2.6].forEach(k=>el('line',{x1:cx+k,y1:cy+27,x2:cx+k,y2:cy+21,class:'skstump'},sv));
-  const tgt=FP[S.f].map(([x,y])=>[cx+x,cy+y*.85]);if(!fpos)fpos=tgt.map(p=>p.slice());
+  const mir=S.b.hand==='L'?-1:1,tgt=FP[S.f].map(([x,y])=>[cx+x*mir,cy+y*.85]);if(!fpos)fpos=tgt.map(p=>p.slice());
   const fd=tgt.map((p,i)=>fig(sv,fpos[i][0],fpos[i][1],'skfd'));
   if(fpos.some((p,i)=>p[0]!==tgt[i][0]||p[1]!==tgt[i][1])){const from=fpos.map(p=>p.slice()),t0=performance.now();fpos=tgt.map(p=>p.slice());
     const stp=now=>{const f=Math.min(1,(now-t0)/380),e=1-Math.pow(1-f,3);fd.forEach((g,i)=>{const x=from[i][0]+(tgt[i][0]-from[i][0])*e,y=from[i][1]+(tgt[i][1]-from[i][1])*e,sc=(.72+.38*((y-14)/112))*1.4;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(2)})`);});if(f<1)requestAnimationFrame(stp);};requestAnimationFrame(stp);}
   el('ellipse',{cx:-99,cy:-99,rx:1.8,ry:.7,class:'skshd',id:'bshd'},sv);el('circle',{cx:-99,cy:-99,r:1.7,class:'skball',id:'ball'},sv);
   if(flash&&flash.big){const t=el('text',{x:cx,y:cy-2,class:'skbig'+(flash.out==='W'?' w':flash.out==='4'?' f':'')},sv);t.textContent=flash.big;}
-  stats();overs();log();prac();
+  stats();overs();log();prac();fdesc();drsBox();
   $('bGo').disabled=S.st!=='play'||!!anim||busy;}
+function fdesc(){const d=$('fdesc');if(d)d.textContent=FD[S.f];}
 function stars(n){return n<=18?3:n<=24?2:n<=36?1:0;}
 function stats(){const n=S.balls.length,pr=Math.min(S.pr,8);
-  $('stats').innerHTML=`<span>Ball <b>${Math.min(n+(S.st==='play'?1:0),36)}</b>/36</span><span>Runs <b>${S.runs}</b></span><span>Pressure<span class="skpr">${[...Array(8)].map((_,i)=>`<i class="${i<pr?'on':''}"></i>`).join('')}</span></span>`+(S.st==='play'?`<span>${'⭐'.repeat(stars(n+1))||'—'}</span>`:'');}
+  const ph=phase(Math.min(n,35)),PHN={new:'🔴 New ball',mid:'Middle overs',old:'🟤 Old ball'};
+  $('stats').innerHTML=`<span>Ball <b>${Math.min(n+(S.st==='play'?1:0),36)}</b>/36</span><span>${PHN[ph]}</span><span>${S.b.hand==='L'?'Left-hander':'Right-hander'}</span><span>Runs <b>${S.runs}</b></span><span>Pressure<span class="skpr">${[...Array(8)].map((_,i)=>`<i class="${i<pr?'on':''}"></i>`).join('')}</span></span>`+(S.st==='play'?`<span>${'⭐'.repeat(stars(n+1))||'—'}</span>`:'');}
 function overs(){const box=$('overs');box.innerHTML='';const n=S.balls.length,shown=Math.max(1,Math.ceil((n+(S.st==='play'?1:0))/6));
   for(let o=0;o<shown;o++){const d=document.createElement('div');d.className='o';for(let k=o*6;k<o*6+6;k++){const i=document.createElement('i');const x=S.balls[k];
       if(!x)i.className='e';else{i.className=x.out==='W'?'w':x.out==='4'?'b':x.out==='1'?'s':'d';i.textContent=x.out==='0'?'·':x.out;}d.appendChild(i);}box.appendChild(d);}}
 function log(){const box=$('log');box.innerHTML='';
   if(S.hintTxt){const d=document.createElement('div');d.className='ln hint';d.innerHTML='<small>💡 Hint</small><span></span>';d.querySelector('span').textContent=S.hintTxt;box.appendChild(d);}
   if(S.st==='rev'||S.st==='done'&&S.balls.length){const c=document.createElement('div');c.className='skcard';const b=S.b;
+    const LW={short:'Short ball',good:'Good length',full:'Full ball',yorker:'Yorker'};c.dataset.x='1';
     const rows=[['Aggression',b.a],['Patience',b.p],['vs Pace',b.pace],['vs Swing',b.swing],['vs Spin',b.spin],['Composure',b.c]];
-    c.innerHTML=`<h3>${b.name}</h3>`+rows.map(([k,v])=>`<div class="r"><span>${k}</span><i><b class="${(k.startsWith('vs')||k==='Composure')&&v<=4?'lo':''}" style="width:${v*10}%"></b></i><span style="width:16px;text-align:right">${v}</span></div>`).join('');box.appendChild(c);}
+    c.innerHTML=`<h3>${b.name} · ${b.hand==='L'?'left':'right'}-handed</h3><p style="margin:0 0 6px;font:700 .8rem var(--body)">Weak to: ${LW[b.lw]}</p>`+rows.map(([k,v])=>`<div class="r"><span>${k}</span><i><b class="${(k.startsWith('vs')||k==='Composure')&&v<=4?'lo':''}" style="width:${v*10}%"></b></i><span style="width:16px;text-align:right">${v}</span></div>`).join('');box.appendChild(c);}
   S.balls.slice().reverse().slice(0,6).forEach((x,j)=>{const k=S.balls.length-j;const d=document.createElement('div');d.className='ln '+x.clue.tone;
-    d.innerHTML=`<small>${k}. ${SNm[x.s]} · ${FN[x.f]}</small><span></span><em>${'●'.repeat(x.clue.s)}${'○'.repeat(3-x.clue.s)}</em>`;d.querySelector('span').textContent=x.clue.t;box.appendChild(d);});}
+    d.innerHTML=`<small>${k}. ${SNm[x.s]} · ${LN[x.l]||'Good'} · ${FN[x.f]||x.f}${x.rv?(x.rvr==='out'?' · 📺 out':' · 📺 stays'):x.appeal&&x.out!=='W'?' · LBW shout':''}</small><span></span><em>${'●'.repeat(x.clue.s)}${'○'.repeat(3-x.clue.s)}</em>`;d.querySelector('span').textContent=x.clue.t;box.appendChild(d);});}
 function prac(){const p=$('prac');p.innerHTML='';if(S.st==='play'&&!S.prac)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=S.prac?'New practice batter ▶':'Practice: new batter ▶';b.onclick=startPractice;p.appendChild(b);}
 function startPractice(){closeM('mWin');pause();S=load(PLV);S.prac=true;S.p={s:Math.floor(Math.random()*1e9)+1};S.b=makeBatter(S.p.s);S.balls=[];S.hintTxt='';S.st='play';S.secs=0;S.hints=0;S.started=false;replay(S);flash=null;fpos=null;
   $('dayChip').innerHTML='<span class="lvtag" style="background:'+PLV.col+'">Practice</span>';showGame();document.body.classList.remove('win');build();updateUI();}
-$('bGo').onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;startPlay();const k=S.balls.length,r=playBall(S.b,S.p.s,k,S.f,S.s,S.pr);
-  const x={f:S.f,s:S.s,out:r.out,clue:r.clue};flash=null;render();
+$('bGo').onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;startPlay();const k=S.balls.length,r=playBall(S.b,S.p.s,k,S.f,S.s,S.pr,S.l,false);
+  const x={f:S.f,s:S.s,l:S.l,out:r.out,clue:r.clue,appeal:r.appeal};S.appeal=false;flash=null;render();
   const ball=$('ball'),shd=$('bshd'),cx=100,cy=70,t0=performance.now(),ang=(r.clue.s*1.7+k)%6.28;anim=1;$('bGo').disabled=true;
   const bat=[cx,cy-21],rel=[cx-1,cy+30];const end=r.out==='4'?[cx+Math.cos(ang)*90,cy+Math.sin(ang)*52]:r.out==='1'?[cx+Math.cos(ang)*32,cy-19+Math.sin(ang)*18]:[cx,cy-24];
   const put=(x,y,h)=>{ball.setAttribute('cx',x.toFixed(1));ball.setAttribute('cy',(y-h).toFixed(1));shd.setAttribute('cx',x.toFixed(1));shd.setAttribute('cy',y.toFixed(1));};
@@ -557,18 +606,22 @@ $('bGo').onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;startPlay();const 
   const step=now=>{const t=now-t0;if(t<440){const f=t/440;put(rel[0]+(bat[0]-rel[0])*f,rel[1]+(bat[1]-rel[1])*f,6*Math.sin(Math.PI*Math.min(1,f*1.25)));}
     else if(t<440+T2){const f=(t-440)/T2;put(bat[0]+(end[0]-bat[0])*f,bat[1]+(end[1]-bat[1])*f,(r.out==='4'?14:4)*Math.sin(Math.PI*f));}
     else{anim=0;S.balls.push(x);S.pr=r.pr;S.runs+=r.out==='4'?4:r.out==='1'?1:0;
-      flash={out:r.out,big:r.out==='W'?dismissal(x.s,x.f,r.clue.s/3+((k*37)%10)/30):r.out==='4'?'FOUR!':''};save();render();after(x);return;}
+      flash={out:r.out,big:r.out==='W'?dismissal(x.s,x.f,r.clue.s/3+((k*37)%10)/30,x.l):r.out==='4'?'FOUR!':''};save();render();after(x);return;}
     requestAnimationFrame(step);};requestAnimationFrame(step);};
-function after(x){updateUI();
+function after(x){if(x.appeal&&x.out==='0'&&!S.drs&&S.st==='play'){S.appeal=true;flash={out:'0',big:'Not out?'};render();}updateUI();
   if(x.out==='W'){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: wicket in ${S.balls.length} balls ${'⭐'.repeat(stars(S.balls.length))}`);return;}solved();},900);return;}
   if(S.balls.length>=36){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;pause();S.st='rev';save();build();updateUI();toast('36 balls and no wicket. Here’s who you were bowling to.');},700);}}
+function review(){if(!S||S.st!=='play'||!S.appeal||S.drs||anim||busy)return;const x=S.balls[S.balls.length-1];x.rv=1;S.appeal=false;replay(S);save();
+  if(x.out==='W'){flash={out:'W',big:'Overturned! LBW!'};render();updateUI();busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: wicket in ${S.balls.length} balls`);return;}solved();},1100);}
+  else{flash={out:'0',big:'Umpire’s call'};render();updateUI();say('Review lost: the decision stays not out.',2600,'warn');}}
+function drsBox(){const d=$('drs');if(!d)return;d.innerHTML='';if(S.st!=='play'||!S.appeal||S.drs)return;const b=document.createElement('button');b.type='button';b.className='btn skrv';b.textContent='📺 Review the LBW (1 per game)';b.onclick=review;d.appendChild(b);}
 function doHint(){if(S.hintTxt)return false;S.hintTxt=hintFor(S.b);save();render();say('Hint added to the clue list. Hinted games don’t go on the leaderboard.',2600);return true;}
 function updateUI(){hintMeter();$('bReveal').textContent=S.st==='play'?'Reveal':'Reveal';
   if(S.st==='rev'){setMsg(S.balls.length>=36?'No wicket in 36 balls. The batter’s profile is below.':'Revealed: the batter’s profile is below.');return;}
   if(S.st==='done'){setMsg(S.prac?`Practice: wicket in ${S.balls.length} balls.`:`Wicket in ${S.balls.length} balls! ${'⭐'.repeat(stars(S.balls.length))}`);return;}
   if(anim)return;
-  if(!S.balls.length){setMsg('Pick a field and a ball type, then Play ball. Read the clues.');return;}
-  const x=S.balls[S.balls.length-1];setMsg(x.out==='4'?'FOUR! Clue below.':x.out==='1'?'One run.':'Dot ball.'+(S.pr>=3?' Pressure building.':''));}
+  if(!S.balls.length){setMsg('Pick a field, a ball type and a length, then Play ball. Read the clues.');return;}
+  const x=S.balls[S.balls.length-1];if(S.appeal){setMsg('Big LBW shout… not out! You can review it.');return;}setMsg(x.out==='4'?'FOUR! Clue below.':x.out==='1'?'One run.':'Dot ball.'+(S.pr>=3?' Pressure building.':''));}
 function winMist(){return S.balls.length;}
 function winSent(){const n=S.balls.length,st=stars(n);return `Wicket in ${n} ball${n>1?'s':''} ${'⭐'.repeat(st)}. It was a ${S.b.name}.`;}
 function shareText(){const sq=[];for(let o=0;o<S.balls.length;o+=6){const ov=S.balls.slice(o,o+6),runs=ov.reduce((a,x)=>a+(x.out==='4'?4:x.out==='1'?1:0),0);sq.push(ov.some(x=>x.out==='W')?'🎯':runs<=3?'🟩':runs<=7?'🟨':'⬜');}
