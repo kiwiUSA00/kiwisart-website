@@ -624,6 +624,30 @@ a{color:inherit}
       <div class="lvls" id="sparkLv"><span></span></div>
     </div>
   </a>
+  <a class="game sticky" href="https://kiwisart.com/sticky/" data-path="/sticky/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="92" ry="8" fill="rgba(20,20,20,.16)"/>
+  <ellipse cx="130" cy="140" rx="98" ry="46" fill="#8fbf5a" stroke="#141414" stroke-width="5"/>
+  <ellipse cx="130" cy="140" rx="84" ry="36" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5" opacity=".8"/>
+  <rect x="114" y="112" width="32" height="58" rx="5" fill="#e9dcb4" stroke="#141414" stroke-width="4"/>
+  <g class="skst1"><path d="M122 120 v-20 M130 120 v-20 M138 120 v-20" stroke="#141414" stroke-width="5" stroke-linecap="round"/><path d="M119 99 h22" stroke="#c8a24a" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="skb1"><circle cx="130" cy="164" r="8" fill="#d6382d" stroke="#141414" stroke-width="3.5"/><path d="M124 162 q6 3 12 0" fill="none" stroke="#fff" stroke-width="1.6"/></g>
+  <circle cx="72" cy="128" r="6" fill="#fff" stroke="#141414" stroke-width="3"/><circle cx="190" cy="150" r="6" fill="#fff" stroke="#141414" stroke-width="3"/><circle cx="160" cy="112" r="6" fill="#fff" stroke="#141414" stroke-width="3"/>
+  <g class="kw18">
+    <circle cx="130" cy="50" r="36" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="50" r="27" fill="#b6dc74"/>
+    <circle cx="130" cy="50" r="15" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="47" r="3.2" fill="#141414"/><circle cx="136" cy="47" r="3.2" fill="#141414"/></g>
+    <path d="M124 54 Q130 60 136 54" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="115" cy="55" r="4" fill="#f5a04c"/><circle class="cheek" cx="145" cy="55" r="4" fill="#f5a04c"/>
+  </g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h2>Sticky</h2><span class="btn">Play</span></div>
+      <p>Read the batter. Set the trap.</p>
+      <div class="lvls" id="stickyLv"><span></span></div>
+    </div>
+  </a>
   </div>
   </section>
 </main>
@@ -791,6 +815,14 @@ footer{margin-top:20px;padding-bottom:20px}
 @keyframes hrnw{0%{transform:scaleY(.15)}60%,100%{transform:scaleY(1)}}
 .rain .rnd1{animation:hrnd 1.5s ease-in infinite}.rain .rnd2{animation:hrnd 1.5s .7s ease-in infinite}
 @keyframes hrnd{0%{transform:translateY(-14px);opacity:0}30%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+.sticky .art{background:linear-gradient(160deg,#eef6cf,#dcefc0)}
+.sticky .btn{background:#C8E36A}
+.sticky .kw18{transform-box:fill-box;transform-origin:50% 100%;animation:nkbob 2.6s ease-in-out infinite}
+.sticky .kw18 .eyes{transform-box:fill-box;transform-origin:center;animation:nkblink 4.3s infinite}
+.sticky .skb1{animation:hskb 2.4s ease-in infinite}
+@keyframes hskb{0%{transform:translateY(0)}55%{transform:translateY(-52px)}60%,100%{transform:translateY(-52px);opacity:0}}
+.sticky .skst1{transform-box:fill-box;transform-origin:50% 100%;animation:hskst 2.4s infinite}
+@keyframes hskst{0%,55%{transform:rotate(0)}62%{transform:rotate(-14deg)}75%,100%{transform:rotate(0)}}
 .unfold .art{background:linear-gradient(160deg,#efe6ff,#ffe6d1)}
 .unfold .btn{background:#a78bea}
 .snapshot .kw7,.unfold .kw8{transform-box:fill-box;transform-origin:50% 100%;animation:nkbob 2.6s ease-in-out infinite}
@@ -888,6 +920,11 @@ const doneFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s &
   const t = document.createElement('span'); t.textContent = n === 4 ? 'All done' : n ? `${n}/4` : ''; t.title = '4 levels today'; box.appendChild(t);
 });
 
+// Sticky has one daily game: one dot
+(() => { const box = $('stickyLv'); if (!box) return; const s = get(`kstk3-${DAY}-easy`); const d = !!(s && (s.st === 'done' || s.st === 'rev'));
+  box.textContent = ''; const e = document.createElement('i'); if (d) e.className = 'done'; e.title = 'Daily' + (d ? ': done' : ''); box.appendChild(e);
+  const t = document.createElement('span'); t.textContent = d ? (s.st === 'done' ? 'Done' : 'Played') : ''; t.title = 'One batter a day'; box.appendChild(t); })();
+
 // Day streak per game, shown at the right of the level dots (hidden at 0)
 const ymdOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function tallyStreak(){
@@ -900,7 +937,7 @@ function tallyStreak(){
   return n;
 }
 const keyStreak = key => () => { const s = get(key); if (!s || s.last == null || s.last < DAY - 1) return 0; return +(s.n != null ? s.n : s.count) || 0; };
-[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')], ['traceLv', keyStreak('kw1-streak')], ['wordliteLv', keyStreak('kwl1-streak')], ['spokesLv', keyStreak('kpk1-streak')], ['linkupLv', keyStreak('klu1-streak')], ['lineupLv', keyStreak('kln1-streak')], ['strikeLv', keyStreak('kst1-streak')], ['snapshotLv', keyStreak('ksn1-streak')], ['unfoldLv', keyStreak('kuf1-streak')], ['twistLv', keyStreak('ktw1-streak')], ['exitwordsLv', keyStreak('kex1-streak')], ['herdLv', keyStreak('khd1-streak')], ['bounceLv', keyStreak('kbo1-streak')], ['creaseLv', keyStreak('kcr1-streak')], ['keypadLv', keyStreak('kkp1-streak')], ['wordscalesLv', keyStreak('kws1-streak')], ['sparkLv', keyStreak('ksp1-streak')], ['rainLv', keyStreak('krn1-streak')]].forEach(([id, f]) => {
+[['tallyLv', tallyStreak], ['splitLv', keyStreak('ks1-streak')], ['balanceLv', keyStreak('kb1-streak')], ['rippleLv', keyStreak('kr1-streak')], ['tiltLv', keyStreak('kt1-streak')], ['traceLv', keyStreak('kw1-streak')], ['wordliteLv', keyStreak('kwl1-streak')], ['spokesLv', keyStreak('kpk1-streak')], ['linkupLv', keyStreak('klu1-streak')], ['lineupLv', keyStreak('kln1-streak')], ['strikeLv', keyStreak('kst1-streak')], ['snapshotLv', keyStreak('ksn1-streak')], ['unfoldLv', keyStreak('kuf1-streak')], ['twistLv', keyStreak('ktw1-streak')], ['exitwordsLv', keyStreak('kex1-streak')], ['herdLv', keyStreak('khd1-streak')], ['bounceLv', keyStreak('kbo1-streak')], ['creaseLv', keyStreak('kcr1-streak')], ['keypadLv', keyStreak('kkp1-streak')], ['wordscalesLv', keyStreak('kws1-streak')], ['sparkLv', keyStreak('ksp1-streak')], ['rainLv', keyStreak('krn1-streak')], ['stickyLv', keyStreak('kstk3-streak')]].forEach(([id, f]) => {
   let n = 0; try { n = f(); } catch(e){}
   if (n < 1) return;
   const b = document.createElement('b'); b.className = 'stk'; b.textContent = '🔥 ' + n; b.title = n + ' day streak'; b.setAttribute('aria-label', n + ' day streak');
