@@ -614,6 +614,106 @@ $('bLb').onclick=()=>openLb('easy',1);
 $('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
 
 window.addEventListener('beforeunload',()=>{pause();});
+/* duel:start — shared time-race duels & ghosts (kiwisart games) */
+const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
+const duOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
+const duPen=(()=>{try{return /PENALTY/.test(String(solved));}catch(e){return false;}})();
+const duEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const duKey=(lv,k)=>P0+k+'-'+DAY+'-'+lv.n;
+const duMine=()=>ls.get('du-mycodes',[]);
+const duGet=lv=>ls.get(duKey(lv,'duel'),null);
+function duCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
+function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(duPen?(S.bruises||0)*PENALTY:0);}
+const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
+const duH=n=>n+' hint'+(n===1?'':'s');
+(function(){const st=document.createElement('style');st.textContent=`
+.durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}
+.durace .who{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.durace .who small{font-weight:600;color:var(--mute,#777)}
+.durace .dutk{position:relative;height:12px;border-radius:8px;background:var(--line,#e6e6e6);margin:8px 0 4px;overflow:visible}
+.durace .dufill,.durace .dumark{display:block;padding:0;margin:0;border:0;box-shadow:none;background-image:none;min-width:0;font-style:normal}
+.durace .dutk .dufill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--ok,#6cc36c);transition:width .25s linear}
+.durace .dutk .dufill.over{background:var(--bad,#ef6a6a)}
+.durace .dutk .dumark{position:absolute;top:-5px;width:3px;height:22px;border-radius:2px;background:var(--ink,#222)}
+.durace .dutk .dumark:after{content:'👻';position:absolute;top:-17px;left:-7px;font-size:13px}
+.durace .dutk.du-f .dumark:after{content:'⚔️'}
+.durace p{margin:2px 0 0;color:var(--mute,#666);font-weight:600}
+.dughost{display:block;margin:6px auto 0;padding:7px 14px;font-size:13px}
+.ducard{margin:10px 0 4px;text-align:center}
+.ducard .res{font-weight:800;margin:0 0 8px}
+.ducard .rep{margin:4px 0 0;font-size:13px;color:var(--mute,#666)}
+.duban{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:#fff6d8;border:1.5px solid #f2c94c;color:#3a2f00;text-align:left}
+.duban b{flex:1 1 60%}.duban small{flex:1 1 100%;font-weight:600}.duban .btn{padding:6px 14px}
+`;document.head.appendChild(st);})();
+async function duFetch(code){const r=await sb(`${DU_T}?select=code,day,level,name,secs,hints&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
+async function duUpload(name){if(!S||S.st!=='done'||!duOn())return null;const lv=S.lv,have=ls.get(duKey(lv,'run'),null);if(have)return have;
+  const d=duGet(lv),code=duCode(),body={game:DU_G,code,day:DAY,level:lv.n,name,secs:duSecs(),hints:S.hints||0,vs:d&&d.code||null,pid:pid()};
+  try{const r=await sb(DU_T,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
+  ls.set(duKey(lv,'run'),code);const m=duMine();m.push(code);ls.set('du-mycodes',m.slice(-80));return code;}
+function duAuto(){const n=getName();if(n&&S&&S.st==='done')duUpload(n).then(()=>duCard());}
+function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name);
+  if(S.st==='rev')return `${nm} wins: ${fmt(d.secs)}. You revealed this one.`;
+  if(S.st!=='done')return '';const me=duSecs(),h=S.hints||0;
+  if(me<d.secs)return `🏆 You win: ${fmt(me)} vs ${fmt(d.secs)}.`;
+  if(me>d.secs)return `${nm} wins: ${fmt(d.secs)} vs your ${fmt(me)}.`;
+  if(h!==d.hints)return h<d.hints?`🏆 Same time; you used fewer hints (${h} vs ${d.hints}).`:`Same time; ${nm} used fewer hints (${d.hints} vs ${h}).`;
+  return `Dead heat: ${fmt(me)}, ${duH(h)} each!`;}
+function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
+function duRace(){const box=duBox();if(!box)return;if(!S||document.body.classList.contains('welcoming')){if(box.innerHTML)box.innerHTML='';return;}
+  const d=duGet(S.lv);
+  if(!d){const want=S.st==='play'&&duOn()&&S.secs<30;if(want&&!$('duGhostB'))box.innerHTML='<button class="btn dughost" id="duGhostB" type="button">👻 Race a ghost</button>',$('duGhostB').onclick=()=>duPick(S.lv);else if(!want&&box.innerHTML)box.innerHTML='';return;}
+  const me=duClock(),g=d.secs,max=Math.max(g*1.25,me+4),pct=Math.min(100,me/max*100),gp=g/max*100,done=S.st!=='play';
+  let line;if(done)line=duResult();else if(me<g)line=`${fmt(g-me)} left to beat ${duEsc(d.name)}${d.hints?' ('+duH(d.hints)+')':''}`;else line=`${duEsc(d.name)} finished at ${fmt(g)}. Keep going!`;
+  box.innerHTML=`<div class="durace"><div class="who"><span>${d.ghost?'👻 Ghost race':'⚔️ Duel'} vs ${duEsc(d.name)}</span><small>${fmt(me)} / ${fmt(g)}</small></div>
+<div class="dutk${d.ghost?'':' du-f'}"><span class="dufill${me>g?' over':''}" style="width:${pct.toFixed(1)}%"></span><span class="dumark" style="left:calc(${gp.toFixed(1)}% - 1px)"></span></div><p>${line}</p></div>`;}
+setInterval(duRace,500);
+async function duPick(lv){if(!duOn())return false;
+  try{const r=await sb(`${DU_T}?select=code,name,secs,hints&game=eq.${DU_G}&day=eq.${DAY}&level=eq.${lv.n}&order=created_at.desc&limit=300`);if(!r.ok)throw 0;
+    const mine=duMine(),rows=(await r.json()).filter(x=>!mine.includes(x.code));
+    if(!rows.length){toast('No ghosts yet for '+lv.t+'. Finish and you’ll be one!');return false;}
+    rows.sort((a,b)=>a.secs-b.secs||a.hints-b.hints);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3));
+    const g=rows[lo+Math.floor(Math.random()*(hi-lo))]||rows[0];
+    ls.set(duKey(lv,'duel'),{code:g.code,name:g.name,secs:+g.secs,hints:+g.hints||0,ghost:1});
+    if(S&&S.lv===lv)say(`Racing ${g.name}'s ghost: ${fmt(g.secs)}.`,2400);duRace();return true;}
+  catch(e){toast('Could not find a ghost right now');return false;}}
+function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)return;let c=$('duCard');
+  if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
+  const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">⚔️ Duel a friend</button><div id="duReplies"></div>':'');
+  const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
+async function duShare(){const name=getName()||cleanName(($('nm')||{}).value||'');if(!name){toast('Type your name in the leaderboard box first');const n=$('nm');if(n)n.focus();return;}
+  if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the duel right now');return;}
+  const url=location.origin+location.pathname+'?duel='+code,txt=`⚔️ I solved ${DU_NAME} ${S.lv.t} #${DAY+1} in ${fmt(duSecs())}${S.hints?' with '+duH(S.hints):''}. Can you beat me?\n${url}`;
+  track('duel_share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Duel link copied');}catch(e){toast(url);}}
+async function duReplies(){const box=$('duReplies'),code=S&&ls.get(duKey(S.lv,'run'),null);if(!box||!code)return;
+  try{const r=await sb(`${DU_T}?select=name,secs,hints&game=eq.${DU_G}&vs=eq.${code}&order=secs.asc,hints.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
+    const me=duSecs(),h=S.hints||0,cmp=x=>x.secs<me||(x.secs===me&&x.hints<h)?'(beat you)':x.secs>me||x.hints>h?'(you won)':'(tie)';
+    box.innerHTML='<p class="rep">Took your duel:</p>'+rows.map(x=>`<p class="rep">${duEsc(x.name)}: ${fmt(x.secs)}${x.hints?' · '+duH(x.hints):''} ${cmp(x)}</p>`).join('');}catch(e){}}
+const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAuto();};
+{const bp=$('bPost');if(bp)bp.addEventListener('click',()=>setTimeout(duAuto,1500));}
+// incoming duel link
+let duIn=null;
+async function duLink(){const code=new URLSearchParams(location.search).get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
+  try{duIn=await duFetch(code);}catch(e){duIn=null;}if(duIn)renderHome();}
+function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  ls.set(duKey(lv,'duel'),{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0});duIn=null;openLevel(lv);}
+async function duFromHome(){const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
+  if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap ⚔️ Duel a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
+  if(!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);}
+const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
+  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
+    const any=LV.some(l=>status(l)==='new'||status(l)==='play');
+    c.innerHTML='<span><b>⚔️ Duel</b><small>'+(any?'Race a ghost or challenge a friend':'Challenge a friend to beat your time')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
+  let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t} in ${fmt(duIn.secs)}${duIn.hints?' · '+duH(duIn.hints):''}`;
+  if(duIn.day!==DAY)bn.innerHTML=`<b>⚔️ This duel was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
+  else if(duMine().includes(duIn.code))bn.innerHTML=`<b>⚔️ That’s your own duel link.</b><small>Send it to a friend.</small>`;
+  else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>⚔️ ${nm}: ${sc}</b><small>You already ${st==='done'?'finished '+lv.t+' in '+fmt(sv&&sv.tot||0):'revealed '+lv.t} today.</small>`;}
+  else{bn.innerHTML=`<b>⚔️ ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
+  box.before(bn);};
+window.addEventListener('load',duLink);
+/* duel:end */
 renderHome();
 if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
 window.__tilt={get S(){return S;},LV,DAY,openLevel};
