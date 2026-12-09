@@ -108,7 +108,7 @@ body:not(.welcoming) .welcome{display:none}
 .twc b{color:var(--ink);font-weight:900}
 .twwrap{width:min(100% - 16px,370px,calc(100dvh - 400px));margin:0 auto}
 .twsvg{width:100%;height:auto;display:block;overflow:visible}
-.twring{transform-box:view-box;transform-origin:0 0}
+
 .twcell{stroke:#141414;stroke-width:1.6}
 .twv{font:900 9.5px var(--body);text-anchor:middle;dominant-baseline:central;fill:#141414;pointer-events:none}
 .twhub{fill:var(--card);stroke:var(--ink);stroke-width:2}
@@ -429,8 +429,12 @@ function render(){const sv=$('tsv');sv.innerHTML='';const R=RR(),N=NN(),r0=22,r1
     for(let j=0;j<N;j++){const a0=ang(j),a1=ang(j+1);
       el('path',{d:'M'+P(ri,a0)+'L'+P(ro,a0)+'A'+ro+' '+ro+' 0 0 1 '+P(ro,a1)+'L'+P(ri,a1)+'A'+ri+' '+ri+' 0 0 0 '+P(ri,a0)+'Z',class:'twcell'+(fl&&fl[i]?' fl':''),style:'fill:'+RC[i]},G);
       const a=ang(j+.5),rad=ri+w/2;el('text',{x:(rad*Math.cos(a)).toFixed(2),y:(rad*Math.sin(a)).toFixed(2),class:'twv'},G).textContent=S.p.g[i][md(j-S.c[i],N)];}}
-  if(spin){const sp=spin;spin=null;rg.forEach((G,i)=>{if(!sp[i])return;G.style.transition='none';G.style.transform=`rotate(${-sp[i]*360/N}deg)`;});
-    void sv.getBoundingClientRect();requestAnimationFrame(()=>rg.forEach((G,i)=>{if(!sp[i])return;G.style.transition='transform .38s cubic-bezier(.3,.9,.35,1.15)';G.style.transform='rotate(0deg)';}));}
+  if(spin){const sp=spin;spin=null;const t0=performance.now(),D=380,step=360/N;
+    const ease=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+    const frame=now=>{const t=Math.min(1,(now-t0)/D),k=1-ease(t);
+      rg.forEach((G,i)=>{if(sp[i])G.setAttribute('transform','rotate('+(-sp[i]*step*k).toFixed(2)+')');});
+      if(t<1)requestAnimationFrame(frame);};
+    rg.forEach((G,i)=>{if(sp[i])G.setAttribute('transform','rotate('+(-sp[i]*step)+')');});requestAnimationFrame(frame);}
   el('circle',{r:r0-3,class:'twhub'},sv);
   if(fl)fl.forEach((d,i)=>{if(!d)return;const rad=r0+(i+.5)*w;[0,Math.PI].forEach(a0=>{const a=a0+Math.PI/N,g=el('g',{class:'twar',transform:`translate(${(rad*Math.cos(a)).toFixed(2)} ${(rad*Math.sin(a)).toFixed(2)})`},sv);
     el('circle',{r:6.4},g);el('text',{},g).textContent=d>0?'↻':'↺';});});
