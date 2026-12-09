@@ -14,10 +14,60 @@ Disallow: /
 User-agent: GPTBot
 Disallow: /
 
+# AI *search* bots may see the free games so they can appear in answers;
+# the art and the rest of the site stay blocked. AI *training* bots stay fully blocked.
 User-agent: ChatGPT-User
+Allow: /games/
+Allow: /tally/
+Allow: /split/
+Allow: /spokes/
+Allow: /linkup/
+Allow: /balance/
+Allow: /ripple/
+Allow: /bounce/
+Allow: /crease/
+Allow: /rain/
+Allow: /trace/
+Allow: /wordlite/
+Allow: /tilt/
+Allow: /lineup/
+Allow: /strike/
+Allow: /exitwords/
+Allow: /herd/
+Allow: /keypad/
+Allow: /wordscales/
+Allow: /snapshot/
+Allow: /unfold/
+Allow: /twist/
+Allow: /spark/
+Allow: /sticky/
 Disallow: /
 
 User-agent: OAI-SearchBot
+Allow: /games/
+Allow: /tally/
+Allow: /split/
+Allow: /spokes/
+Allow: /linkup/
+Allow: /balance/
+Allow: /ripple/
+Allow: /bounce/
+Allow: /crease/
+Allow: /rain/
+Allow: /trace/
+Allow: /wordlite/
+Allow: /tilt/
+Allow: /lineup/
+Allow: /strike/
+Allow: /exitwords/
+Allow: /herd/
+Allow: /keypad/
+Allow: /wordscales/
+Allow: /snapshot/
+Allow: /unfold/
+Allow: /twist/
+Allow: /spark/
+Allow: /sticky/
 Disallow: /
 
 User-agent: Google-Extended
@@ -36,6 +86,30 @@ User-agent: CCBot
 Disallow: /
 
 User-agent: PerplexityBot
+Allow: /games/
+Allow: /tally/
+Allow: /split/
+Allow: /spokes/
+Allow: /linkup/
+Allow: /balance/
+Allow: /ripple/
+Allow: /bounce/
+Allow: /crease/
+Allow: /rain/
+Allow: /trace/
+Allow: /wordlite/
+Allow: /tilt/
+Allow: /lineup/
+Allow: /strike/
+Allow: /exitwords/
+Allow: /herd/
+Allow: /keypad/
+Allow: /wordscales/
+Allow: /snapshot/
+Allow: /unfold/
+Allow: /twist/
+Allow: /spark/
+Allow: /sticky/
 Disallow: /
 
 User-agent: Bytespider
