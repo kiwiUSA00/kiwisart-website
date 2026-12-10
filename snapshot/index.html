@@ -678,6 +678,9 @@ const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const b
   box.before(bn);};
 window.addEventListener('load',duLink);
 /* duel:end */
+/* howfirst:start — show How to play automatically the first time someone plays this game */
+{const _hfOL=openLevel;openLevel=function(){_hfOL.apply(this,arguments);try{if(S&&S.st==='play'&&!ls.get(P0+'seenHow',false)){ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
 renderHome();
 if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
 window.__game={get S(){return S;},LV,DAY,openLevel};
