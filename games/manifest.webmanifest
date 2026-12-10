@@ -3,7 +3,7 @@
   "short_name": "Kiwi's Art Games",
   "description": "New puzzles daily. No sign-up.",
   "id": "/games/",
-  "start_url": "/games/?source=app",
+  "start_url": "/games/?utm_source=app&utm_medium=installed_app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
