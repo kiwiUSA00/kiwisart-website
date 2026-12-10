@@ -197,6 +197,9 @@ body:not(.welcoming) .welcome{display:none}
 .pslog .ln summary:before{content:'▸ '}.pslog .ln details[open] summary:before{content:'▾ '}
 .pslog .ln details span,.pslog .ln details small{display:block;margin-top:2px}
 .pschips{flex-wrap:wrap;overflow:visible;justify-content:center}
+.endbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 8px}
+.endbtns .btn.primary{font-weight:900}
+#postedNote.miss{color:var(--mute)}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -725,7 +728,7 @@ function log(){const box=$('log');box.innerHTML='';
     d.querySelector('.dv').textContent=r.dev;
     d.querySelector('.dt').textContent=`💨 ${windTxt(kk)} · 🌧️ ${RAIN[kk.rain]}${kk.conv?' · rush '+RUSH[kk.rush]:''} · You: power ${x.P}, height ${x.H}, curve ${x.C===0?0:Math.abs(x.C)+(x.C<0?' L':' R')}`;
     const ins=d.querySelector('.ins');if(r.ins&&r.ins!==GENERIC)ins.textContent=r.ins;else ins.remove();d.querySelector('.tc').textContent=r.tech;box.appendChild(d);});}
-function prac(){const p=$('prac');p.innerHTML='';if(S.st==='play'&&!S.prac)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=S.prac?'New practice match ▶':'Practice: new conditions ▶';b.onclick=startPractice;p.appendChild(b);}
+function prac(){const p=$('prac');p.innerHTML='';if(S.st==='play'&&!S.prac)return;endButtons(p);const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=S.prac?'New practice match ▶':'Practice: new conditions ▶';b.onclick=startPractice;p.appendChild(b);}
 function startPractice(){closeM('mWin');pause();S=load(PLV);S.prac=true;S.p={s:Math.floor(Math.random()*1e9)+1};S.m=makeMatch(S.p.s,'hard');S.ks=[];S.hintTxt='';S.st='play';S.secs=0;S.hints=0;S.started=false;S.P=60;S.H=45;S.C=0;S.clk=null;replay(S);flash=null;
   $('dayChip').innerHTML='<span class="lvtag" style="background:'+PLV.col+'">Practice</span>';showGame();document.body.classList.remove('win');build();updateUI();}
 function after(){updateUI();const C=cfg();if(S.ks.length<C.k)return;busy=true;
@@ -733,7 +736,7 @@ function after(){updateUI();const C=cfg();if(S.ks.length<C.k)return;busy=true;
     if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: ${S.pts} points (target ${C.t}) ${S.pts>=C.t?'✓':''}`);return;}
     record();
     if(S.pts>=C.t){solved();return;}
-    pause();S.st='rev';save();build();updateUI();toast(`${S.pts} of ${C.t} needed. Here’s what was hidden.`);},800);}
+    pause();S.st='rev';save();build();updateUI();setTimeout(showMissed,700);},800);}
 function doHint(){if(S.hintTxt)return false;const dom=dominant(S.m);
   const H={wind:'Coach’s note: the wind is doing more than the flags say.',rain:'Coach’s note: the rain is taking the curl out of the ball.',turf:'Coach’s note: the ground is soaking up power.',rush:'Coach’s note: the rush gets to high kicks.'};
   S.hintTxt=H[dom];save();render();say('Hint added to your notes. Hinted games don’t go on the leaderboard.',2600);return true;}
@@ -757,6 +760,16 @@ const _renderHome=renderHome;renderHome=function(){_renderHome();
   let c=$('homeCar');if(!c){c=document.createElement('div');c.id='homeCar';}c.innerHTML=careerHtml(null);$('levels').after(c);};
 // hinted games and practice don't post
 window.addEventListener('load',()=>{const o=$('bPost').onclick;$('bPost').onclick=function(){if(S&&(S.hints||S.prac)){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Hinted games don’t go on the leaderboard.';return;}return o.call(this);};});
+
+/* ---------- end of a match: results sheet for misses too, and next-level buttons ---------- */
+const WIN_TITLE=$('wTitle').textContent,WIN_EYE=$('wEyebrow').textContent;
+const _swEnd=showWin;showWin=function(){$('wTitle').textContent=WIN_TITLE;$('wEyebrow').textContent=WIN_EYE;$('postedNote').classList.remove('miss');return _swEnd.apply(this,arguments);};
+function nextLevel(){if(!S)return null;const idx=LV.indexOf(S.lv);for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play')return c;}return null;}
+function showMissed(){if(!S||S.st!=='rev')return;S.tot=Math.round(S.secs||0);showWin();$('wTitle').textContent='Missed the target';$('wEyebrow').textContent='Match over';
+  const bd=$('wBadge');bd.className='badge';bd.textContent=`${S.pts} of ${cfg().t} points`;$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.classList.add('miss');pn.textContent='Reach the target to get on the leaderboard. Try the next level, or come back tomorrow.';}
+function endButtons(box){if(!S||S.st==='play'||S.prac)return;const nx=nextLevel();const w=document.createElement('div');w.className='endbtns';
+  if(nx){const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=`Next level: ${nx.t} ▶`;b.onclick=()=>{pause();save();openLevel(nx);};w.appendChild(b);}
+  const r=document.createElement('button');r.type='button';r.className='btn';r.textContent='See results';r.onclick=()=>{if(S.st==='done')showWin();else showMissed();};w.appendChild(r);box.appendChild(w);}
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}

@@ -165,6 +165,9 @@ body:not(.welcoming) .welcome{display:none}
 .jtake{position:relative}.jtake small{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font:800 .6rem var(--body);color:#d6382d;white-space:nowrap}
 .jtake.old .jcard{outline:2px dashed #d6382d;outline-offset:2px}
 #yard{padding-bottom:10px}
+.endbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 8px}
+.endbtns .btn.primary{font-weight:900}
+#postedNote.miss{color:var(--mute)}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -594,7 +597,7 @@ function doAct(a){if(!S||S.st!=='play'||busy)return;startPlay();const before=S.s
   if(S.s.rivTaken.length>rv)say(`🚂 The rival claimed ${rn(S.s.rivTaken[S.s.rivTaken.length-1])}.`,2400);
   updateUI();if(S.s.turn>=S.G.turns)finish();}
 $('bUndo').onclick=()=>{if(!S||S.st!=='play'||busy||!S.acts.length)return;S.acts.pop();recalc(S);S.sel=null;save();render();updateUI();};
-function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}pause();S.st='rev';showBest=true;save();build();updateUI();toast(`${S.sc.total} points, ${target()} needed.`);},700);}
+function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}pause();S.st='rev';showBest=true;save();build();updateUI();setTimeout(showMissed,700);},700);}
 /* ---------- results ---------- */
 function rating(){const t=S.sc.total,b=S.p.best;if(t<target())return 'Missed';if(t>=b)return 'Gold';if(t>=Math.round((target()+b)/2))return 'Silver';return 'Bronze';}
 const MEDAL={Gold:'🥇',Silver:'🥈',Bronze:'🥉',Missed:''};
@@ -603,7 +606,7 @@ function endPanel(){const box=$('end');if(S.st==='play'){box.innerHTML='';return
   h+=`<p class="jl">Routes <b>+${sc.routes}</b></p><p class="jl">Longest unbroken line <b>+${sc.line}</b></p>`+G.tix.map((t,k)=>{const ok=linked(G,s,t.a,t.b);return `<p class="jl" style="--tc:${TKC[k]}"><i></i>${tn(t.a)} → ${tn(t.b)} <b class="${ok?'ok':'no'}">${ok?'+':'−'}${t.v}</b></p>`;}).join('');
   h+=`<button class="btn" id="bBest" type="button">${showBest?'Hide':'Show'} the dispatcher’s line</button>`;
   if(showBest)h+=`<p class="jnote">Dashed glow: the routes the dispatcher claimed for ${b.total} points.</p>`;
-  box.innerHTML=h;$('bBest').onclick=()=>{showBest=!showBest;render();};}
+  box.innerHTML=h;endButtons(box);$('bBest').onclick=()=>{showBest=!showBest;render();};}
 function doHint(){if(S.hintTxt&&S.hints)return false;const G=S.G,s=S.s;let txt;
   if(s.pick){let bk=-1,bv=-1e9;for(let k=0;k<5;k++){if(!canDraw(G,s,k))continue;const s1=cloneSt(s);act(G,s1,'d'+k);const v=dispatcher(G,40,s1).total;if(v>bv){bv=v;bk=k;}}txt=bk<0?'No card left to take.':`Dispatcher: take the ${CNAME[s.yard[bk]]} card.`;}
   else{const b=dispatcher(G,70,s),a=b.acts&&b.acts[0];if(!a)txt='Dispatcher: nothing more to gain.';else if(a[0]==='c'){const [i,c]=a.slice(1).split(':');txt=`Dispatcher: claim ${rn(+i)}${G.E[+i].c==='x'?' with '+CNAME[c]:''}.`;S.sel=+i;}
@@ -626,6 +629,16 @@ const _renderHome=renderHome;renderHome=function(){_renderHome();
   document.querySelectorAll('#levels .wl[data-lv]').forEach(b=>{const lv=LV.find(l=>l.n===b.dataset.lv),st=status(lv),sv=saved(lv),sm=b.querySelector('small');if(!sm)return;
     if(st==='done')sm.textContent=`Scored ${sv.pts||0} points`;else if(st==='rev')sm.textContent=`${sv.pts||0} points · missed the target`;else if(st==='play'&&sv&&sv.acts&&sv.acts.length)sm.textContent='In progress';else sm.textContent=lv.d;});};
 window.addEventListener('load',()=>{const o=$('bPost').onclick;$('bPost').onclick=function(){if(S&&S.hints){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Hinted games don’t go on the leaderboard.';return;}return o.call(this);};});
+
+/* ---------- end of a match: results sheet for misses too, and next-level buttons ---------- */
+const WIN_TITLE=$('wTitle').textContent,WIN_EYE=$('wEyebrow').textContent;
+const _swEnd=showWin;showWin=function(){$('wTitle').textContent=WIN_TITLE;$('wEyebrow').textContent=WIN_EYE;$('postedNote').classList.remove('miss');return _swEnd.apply(this,arguments);};
+function nextLevel(){if(!S)return null;const idx=LV.indexOf(S.lv);for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play')return c;}return null;}
+function showMissed(){if(!S||S.st!=='rev')return;S.tot=Math.round(S.secs||0);showWin();$('wTitle').textContent='Missed the target';$('wEyebrow').textContent='Match over';
+  const bd=$('wBadge');bd.className='badge';bd.textContent=`${S.sc.total} of ${target()} points`;$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.classList.add('miss');pn.textContent='Reach the target to get on the leaderboard. Try the next level, or come back tomorrow.';}
+function endButtons(box){if(!S||S.st==='play'||S.prac)return;const nx=nextLevel();const w=document.createElement('div');w.className='endbtns';
+  if(nx){const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=`Next level: ${nx.t} ▶`;b.onclick=()=>{pause();save();openLevel(nx);};w.appendChild(b);}
+  const r=document.createElement('button');r.type='button';r.className='btn';r.textContent='See results';r.onclick=()=>{if(S.st==='done')showWin();else showMissed();};w.appendChild(r);box.appendChild(w);}
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}

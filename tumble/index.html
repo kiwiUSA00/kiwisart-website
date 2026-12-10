@@ -177,6 +177,9 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
 .tbhl.sc{margin-top:8px;color:var(--mute)}
 .tbhand.lost{opacity:.7}.tbhand.lost b{color:#d6382d}
 .tbt2 .next{font:800 .75rem var(--body);color:#2f8f46}
+.endbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 8px}
+.endbtns .btn.primary{font-weight:900}
+#postedNote.miss{color:var(--mute)}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -616,7 +619,7 @@ function scoreHand(h){if(!S||S.st!=='play'||anim||busy)return;const G=S.G,s=S.s;
   startPlay();act(G,s,'s'+h);S.acts=s.log.slice();S.sel=null;S.aim=null;S.sc={total:total(s)};save();render();updateUI();
   const last=s.scored[s.scored.length-1];turnResult(s.scored.length,G.hands[h].t,last.p);if(s.scored.length>=G.hands.length)finish();else window.scrollTo({top:0,behavior:'smooth'});}
 let trT=0;function turnResult(n,name,p){const b=$('turnRes');if(!b)return;b.className='tbres '+(p?'ok':'no');b.innerHTML=`<small>Turn ${n} scored</small><b>${p?'+'+p:'0'}</b><span>${name}</span>`;b.hidden=false;clearTimeout(trT);trT=setTimeout(()=>{b.hidden=true;},2200);}
-function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}pause();S.st='rev';showBest=true;save();build();updateUI();toast(`${S.sc.total} points, ${target()} needed.`);},600);}
+function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}pause();S.st='rev';showBest=true;save();build();updateUI();setTimeout(showMissed,700);},600);}
 /* ---------- results ---------- */
 function rating(){const t=S.sc.total,b=S.p.best;if(t<target())return 'Missed';if(t>=b)return 'Gold';if(t>=Math.round((target()+b)/2))return 'Silver';return 'Bronze';}
 const MEDAL={Gold:'🥇',Silver:'🥈',Bronze:'🥉',Missed:''};
@@ -624,7 +627,7 @@ function endPanel(){const box=$('end');if(S.st==='play'){box.innerHTML='';return
   let h=`<h3>Your hands</h3><div class="tbsum"><span><b>${S.sc.total}</b>You</span><span><b>${target()}</b>Target</span><span><b>${S.p.best}</b>Best line</span></div>`;
   if(showBest){const bs=replayActs(G,bestLine().acts);h+=`<p class="tbnote">The best line found scores ${total(bs)}. It made: ${bs.scored.filter(x=>x.p).map(x=>G.hands[x.h].t).join(' · ')||'nothing'}.</p>`;}
   else h+=`<button class="btn" id="bBest" type="button">Show the best line</button>`;
-  box.innerHTML=h;const b=$('bBest');if(b)b.onclick=()=>{showBest=true;render();};}
+  box.innerHTML=h;endButtons(box);const b=$('bBest');if(b)b.onclick=()=>{showBest=true;render();};}
 function doHint(){if(S.hintTxt&&S.hints)return false;const G=S.G,s=S.s;let txt;
   if(S.aim==null){const b=solve(G,20,s),a=(b.acts||[]).find(x=>x[0]==='s');if(a){S.aim=+a.slice(1);txt=`Go for “${G.hands[S.aim].t}”.`;}else txt='Nothing more to gain.';}
   else{const p=planFor(S.aim);let best=null;if(p&&s.left>0)s.dice.forEach((d,i)=>{const w=p.want[i];if(w===d[2])return;for(let dir=0;dir<4;dir++){if(!canTip(G,s,i,dir))continue;const nd=tipDie(d,dir),gain=faceCost(d[2],w)-faceCost(nd[2],w);if(gain>0&&(!best||gain>best.g))best={i,dir,g:gain};}});
@@ -646,6 +649,16 @@ const _renderHome=renderHome;renderHome=function(){_renderHome();
   document.querySelectorAll('#levels .wl[data-lv]').forEach(b=>{const lv=LV.find(l=>l.n===b.dataset.lv),st=status(lv),sv=saved(lv),sm=b.querySelector('small');if(!sm)return;
     if(st==='done')sm.textContent=`Scored ${sv.pts||0} points`;else if(st==='rev')sm.textContent=`${sv.pts||0} points · missed the target`;else if(st==='play'&&sv&&sv.acts&&sv.acts.length)sm.textContent='In progress';else sm.textContent=lv.d;});};
 window.addEventListener('load',()=>{const o=$('bPost').onclick;$('bPost').onclick=function(){if(S&&S.hints){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Hinted games don’t go on the leaderboard.';return;}return o.call(this);};});
+
+/* ---------- end of a match: results sheet for misses too, and next-level buttons ---------- */
+const WIN_TITLE=$('wTitle').textContent,WIN_EYE=$('wEyebrow').textContent;
+const _swEnd=showWin;showWin=function(){$('wTitle').textContent=WIN_TITLE;$('wEyebrow').textContent=WIN_EYE;$('postedNote').classList.remove('miss');return _swEnd.apply(this,arguments);};
+function nextLevel(){if(!S)return null;const idx=LV.indexOf(S.lv);for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play')return c;}return null;}
+function showMissed(){if(!S||S.st!=='rev')return;S.tot=Math.round(S.secs||0);showWin();$('wTitle').textContent='Missed the target';$('wEyebrow').textContent='Match over';
+  const bd=$('wBadge');bd.className='badge';bd.textContent=`${S.sc.total} of ${target()} points`;$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.classList.add('miss');pn.textContent='Reach the target to get on the leaderboard. Try the next level, or come back tomorrow.';}
+function endButtons(box){if(!S||S.st==='play'||S.prac)return;const nx=nextLevel();const w=document.createElement('div');w.className='endbtns';
+  if(nx){const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=`Next level: ${nx.t} ▶`;b.onclick=()=>{pause();save();openLevel(nx);};w.appendChild(b);}
+  const r=document.createElement('button');r.type='button';r.className='btn';r.textContent='See results';r.onclick=()=>{if(S.st==='done')showWin();else showMissed();};w.appendChild(r);box.appendChild(w);}
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
