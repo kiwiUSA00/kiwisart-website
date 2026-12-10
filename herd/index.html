@@ -583,6 +583,12 @@ const duH=n=>n+' hint'+(n===1?'':'s');
 .durace .dutk.du-f .dumark:after{content:'⚔️'}
 .durace p{margin:2px 0 0;color:var(--mute,#666);font-weight:600}
 #bDuelHome{background:#62c9f0!important;color:#141414!important;border-color:#141414!important}#bDuelHome small,#bDuelHome .go{color:#141414!important;opacity:.8}
+.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}
+.dusheet{width:min(100%,420px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}
+.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}
+.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}
+.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}
+.dusheet>.btn{margin-top:12px}
 .dughost{display:block;margin:6px auto 0;padding:7px 14px;font-size:13px}
 .ducard{margin:10px 0 4px;text-align:center}
 .ducard .res{font-weight:800;margin:0 0 8px}
@@ -643,7 +649,15 @@ async function duLink(){const code=new URLSearchParams(location.search).get('due
   try{duIn=await duFetch(code);}catch(e){duIn=null;}if(duIn)renderHome();}
 function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   ls.set(duKey(lv,'duel'),{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0});duIn=null;openLevel(lv);}
-async function duFromHome(){const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
+function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
+  const rows=LV.map(lv=>{const st=status(lv),sv=saved(lv),sub=st==='done'?'You: '+fmt(sv&&sv.tot||0):st==='rev'?'Revealed today':st==='play'?'In progress':'Not played yet';
+    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${lv.n}">⚔️ Send duel</button>`:st==='rev'?'<button class="btn" type="button" disabled>No duel</button>':`<button class="btn" type="button" data-dplay="${lv.n}">${st==='play'?'Continue':'Play'}</button>`;
+    return `<div class="durow"><span><b>${lv.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Duel a friend"><h2>⚔️ Duel a friend</h2><p>Finish a level, then send your link. Your friend plays the same puzzle and you both see who was faster.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  document.body.appendChild(m);track('duel_menu',{});
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;
+    const lv=LV.find(l=>l.n===(t.dataset.dsend||t.dataset.dplay));if(!lv)return;m.remove();openLevel(lv);if(t.dataset.dsend&&S&&S.st==='done')duShare();};}
+async function duFromHome(){if(!DU_GHOST){duMenu();return;}const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
   if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap ⚔️ Duel a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
   if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap ⚔️ Duel a friend');}
 const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
