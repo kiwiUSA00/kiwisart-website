@@ -136,6 +136,13 @@ body:not(.welcoming) .welcome{display:none}
 .tbpad .btn{min-width:48px;min-height:44px;font:900 1.2rem var(--body);padding:0 10px}
 .tbpad .btn:disabled{opacity:.3}
 .tbpad .ghost{min-width:40px;font-size:.95rem}
+.tbpad .btn.lit{background:#ffd84a;color:#141414;border-color:#141414;opacity:1}
+.tbpad .btn:disabled{opacity:.28}
+.tbpad span{min-width:84px;text-align:right}
+button.tbface{cursor:pointer;padding:0;box-shadow:0 2px 0 #141414}
+button.tbface.sel{background:#ffd84a;transform:translateY(-2px)}
+button.tbface:disabled{cursor:default;box-shadow:none}
+.tbshow{margin-top:8px}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -246,9 +253,9 @@ body:not(.welcoming) .welcome{display:none}
   </div>
   <div class="tbstats" id="stats"></div>
   <div class="tbwrap"><svg class="tbboard" id="board" viewBox="0 0 200 152" role="img" aria-label="Five dice on a tilted board"></svg></div>
-  <div class="tbpad" id="pad" hidden><span id="padLbl">Tip:</span><button type="button" class="btn" data-d="3" aria-label="Tip left">←</button><button type="button" class="btn" data-d="0" aria-label="Tip away">↑</button><button type="button" class="btn" data-d="2" aria-label="Tip towards you">↓</button><button type="button" class="btn" data-d="1" aria-label="Tip right">→</button><button type="button" class="btn ghost" id="padX" aria-label="Deselect">✕</button></div>
-  <p class="status tbmsg" id="msg" aria-live="polite"></p>
+  <div class="tbpad" id="pad" hidden><span id="padLbl">Tip:</span><button type="button" class="btn" data-d="3" aria-label="Tip left">←</button><button type="button" class="btn" data-d="0" aria-label="Tip away">↑</button><button type="button" class="btn" data-d="2" aria-label="Tip towards you">↓</button><button type="button" class="btn" data-d="1" aria-label="Tip right">→</button></div>
   <div class="tbshow" id="show"></div>
+  <p class="status tbmsg" id="msg" aria-live="polite"></p>
   <div class="tbhands" id="hands"></div>
   <div class="tbbtns" id="ctl"><button class="btn" id="bUndo" type="button">↶ Undo</button></div>
   <div class="tbend" id="end"></div>
@@ -267,7 +274,7 @@ body:not(.welcoming) .welcome{display:none}
 <g stroke="#141414" stroke-width="1.2" stroke-linejoin="round"><path d="M130 30 L160 30 L160 58 L130 58 Z" fill="#efe6cf"/><path d="M134 18 L164 18 L160 30 L130 30 Z" fill="#fffdf6"/></g>
 <circle cx="141" cy="21" r="2.2" fill="#141414"/><circle cx="153" cy="27" r="2.2" fill="#141414"/><circle cx="147" cy="24" r="2.2" fill="#141414"/>
 <text x="186" y="34" font-family="Arial" font-weight="700" font-size="8" fill="#fff" text-anchor="middle">1 → 3</text><text x="186" y="46" font-family="Arial" font-weight="700" font-size="7" fill="#dff5e3" text-anchor="middle">same tip,</text><text x="186" y="55" font-family="Arial" font-weight="700" font-size="7" fill="#dff5e3" text-anchor="middle">same result</text></svg></div>
-  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style><style>.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style><ol class="hs"><li><span class="n">1</span><span class="e">👆</span><span><b>Tap a die</b>, then an arrow (or swipe the die) to tip it onto its side. It rolls one square and a new number comes up</span></li><li><span class="n">2</span><span class="e">🧮</span><span>You have a <b>few tips for the whole game</b>, and at most 3 each turn. Opposite faces add up to 7</span></li><li><span class="n">3</span><span class="e">🎲</span><span><b>Tap a hand</b> to score the five numbers on top. A green hand fits right now</span></li><li><span class="n">4</span><span class="e">🎯</span><span>Each hand is used once. Make all seven, or as many as you can, and <b>reach the target</b></span></li></ol>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style><style>.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style><ol class="hs"><li><span class="n">1</span><span class="e">👆</span><span><b>Pick a die</b> (tap it, or its number), then a <b>lit arrow</b> to tip it onto its side. It rolls one square and a new number comes up</span></li><li><span class="n">2</span><span class="e">🧮</span><span>You have a <b>few tips for the whole game</b>, and at most 3 each turn. Opposite faces add up to 7</span></li><li><span class="n">3</span><span class="e">🎲</span><span><b>Tap a hand</b> to score the five numbers on top. A green hand fits right now</span></li><li><span class="n">4</span><span class="e">🎯</span><span>Each hand is used once. Make all seven, or as many as you can, and <b>reach the target</b></span></li></ol>
   <div class="hk"><span>Dice can’t leave the board or share a square</span><span>No luck: the same tip always gives the same number</span><span>A hand that doesn’t fit scores 0</span><span>Same dice for everyone, every day</span><span>Match the best line for 🥇</span><span>↶ Undo any time</span><span>💡 Hint suggests your next move</span></div>
   <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
@@ -508,26 +515,30 @@ function drawBoard(){const G=S.G,s=S.s,sv=$('board');sv.innerHTML='';
   const order=s.dice.map((dd,i)=>i).sort((a,b)=>s.dice[a][1]-s.dice[b][1]||Math.abs(s.dice[b][0]-1.5)-Math.abs(s.dice[a][0]-1.5));
   order.forEach(i=>{const rolling=anim&&anim.i===i&&anim.f<1;drawDie(sv,rolling?anim.from:s.dice[i],i,rolling?{dir:anim.dir,f:anim.e}:null);});
   arrows.forEach(([p,dir])=>{const g=el('g',{class:'tbarrow','data-dir':dir},sv);el('circle',{cx:p.x,cy:p.y-4,r:6.5},g);const t=el('text',{x:p.x,y:p.y-1.6},g);t.textContent=ARW[dir];});pad();}
-/* input: one listener on the board handles taps and swipes from touch, pen or mouse */
-let swipe=null,touchMode=false;
-function startAt(target,x,y){if(!S||S.st!=='play'||anim||busy)return false;const t=target&&target.closest?target:null;
-  const dirEl=t&&t.closest('[data-dir]');if(dirEl&&S.sel!=null){swipe={dir:+dirEl.getAttribute('data-dir'),x,y};return true;}
-  const dieEl=t&&t.closest('[data-i]');if(dieEl){swipe={i:+dieEl.getAttribute('data-i'),x,y};return true;}return false;}
-function endAt(x,y){if(!swipe)return;const sw=swipe;swipe=null;if(sw.dir!=null){doTip(S.sel,sw.dir);return;}
-  const dx=x-sw.x,dy=y-sw.y;if(Math.hypot(dx,dy)<14){S.sel=S.sel===sw.i?null:sw.i;render();updateUI();return;}
-  const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);S.sel=sw.i;doTip(sw.i,dir);}
-const bd=$('board');
-bd.addEventListener('touchstart',ev=>{touchMode=true;const t=ev.changedTouches[0];if(startAt(ev.target,t.clientX,t.clientY))ev.preventDefault();},{passive:false});
-bd.addEventListener('touchend',ev=>{const t=ev.changedTouches[0];if(swipe){ev.preventDefault();endAt(t.clientX,t.clientY);}},{passive:false});
-bd.addEventListener('touchcancel',()=>{swipe=null;});
-bd.addEventListener('pointerdown',ev=>{if(touchMode||ev.pointerType==='touch')return;if(startAt(ev.target,ev.clientX,ev.clientY))ev.preventDefault();});
-window.addEventListener('pointerup',ev=>{if(touchMode||ev.pointerType==='touch')return;endAt(ev.clientX,ev.clientY);});
-/* arrow pad under the board for the selected die */
-function pad(){const p=$('pad');if(!p)return;const on=S.sel!=null&&S.st==='play';p.hidden=!on;if(!on)return;
-  p.querySelectorAll('[data-d]').forEach(b=>{const d=+b.dataset.d;b.disabled=!!anim||!canTip(S.G,S.s,S.sel,d);});
-  $('padLbl').textContent=`Tip the ${S.s.dice[S.sel][2]}:`;}
+/* input: taps are worked out from the touch position (not from the shape under the finger); swipes from touch or mouse drags */
+const bd=$('board');bd.style.cursor='pointer';
+function svgPt(cx,cy){const m=bd.getScreenCTM();if(!m)return null;const p=bd.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(m.inverse());}
+function dieAt(cx,cy){const p=svgPt(cx,cy);if(!p)return -1;let best=-1,bd2=1e9;S.s.dice.forEach((d,i)=>{const c=PJ(d[0]+.5,d[1]+.5,.4),dist=Math.hypot(c.x-p.x,c.y-p.y);if(dist<bd2){bd2=dist;best=i;}});return bd2<20?best:-1;}
+function dirAt(cx,cy){if(S.sel==null)return -1;const p=svgPt(cx,cy);if(!p)return -1;const d=S.s.dice[S.sel];let best=-1,b2=1e9;
+  for(let dir=0;dir<4;dir++){if(!canTip(S.G,S.s,S.sel,dir))continue;const nd=tipDie(d,dir),c=PJ(nd[0]+.5,nd[1]+.5,0),dist=Math.hypot(c.x-p.x,c.y-p.y);if(dist<b2){b2=dist;best=dir;}}return b2<18?best:-1;}
+function tapAt(cx,cy){if(!S||S.st!=='play'||anim||busy)return;const i=dieAt(cx,cy);
+  if(i>=0&&i!==S.sel){selectDie(i);return;}if(i>=0&&i===S.sel&&dirAt(cx,cy)<0){selectDie(null);return;}
+  const dir=dirAt(cx,cy);if(dir>=0){doTip(S.sel,dir);return;}}
+function selectDie(i){S.sel=i;render();updateUI();}
+let drag=null,swiped=false;
+function dragStart(cx,cy){drag=S&&S.st==='play'&&!anim&&!busy?{i:dieAt(cx,cy),x:cx,y:cy}:null;}
+function dragEnd(cx,cy){const d=drag;drag=null;if(!d||d.i<0)return false;const dx=cx-d.x,dy=cy-d.y;if(Math.hypot(dx,dy)<24)return false;
+  const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);S.sel=d.i;doTip(d.i,dir);return true;}
+bd.addEventListener('touchstart',ev=>{const t=ev.changedTouches[0];swiped=false;dragStart(t.clientX,t.clientY);},{passive:true});
+bd.addEventListener('touchend',ev=>{const t=ev.changedTouches[0];if(dragEnd(t.clientX,t.clientY)){swiped=true;ev.preventDefault();}},{passive:false});
+bd.addEventListener('mousedown',ev=>{swiped=false;dragStart(ev.clientX,ev.clientY);});
+window.addEventListener('mouseup',ev=>{if(drag&&dragEnd(ev.clientX,ev.clientY))swiped=true;});
+bd.addEventListener('click',ev=>{if(swiped){swiped=false;return;}tapAt(ev.clientX,ev.clientY);});
+/* arrow pad: always on screen; only the moves the selected die can make light up */
+function pad(){const p=$('pad');if(!p)return;const play=S.st==='play';p.hidden=!play;if(!play)return;
+  p.querySelectorAll('[data-d]').forEach(b=>{const d=+b.dataset.d,ok=S.sel!=null&&!anim&&canTip(S.G,S.s,S.sel,d);b.disabled=!ok;b.classList.toggle('lit',ok);});
+  const s=S.s;$('padLbl').textContent=S.sel==null?'Pick a die':s.left<=0?'No tips left':s.turnTips>=S.G.cap?'Score a hand':`Tip the ${s.dice[S.sel][2]}`;}
 document.querySelectorAll('#pad [data-d]').forEach(b=>b.addEventListener('click',()=>{if(S&&S.sel!=null)doTip(S.sel,+b.dataset.d);}));
-$('padX').addEventListener('click',()=>{if(!S)return;S.sel=null;render();updateUI();});
 function doTip(i,dir){if(!S||S.st!=='play'||anim||busy)return;const G=S.G,s=S.s;
   if(!canTip(G,s,i,dir)){say(s.left<=0?'No tips left. Score a hand.':s.turnTips>=G.cap?`Only ${G.cap} tips a turn. Score a hand first.`:'Blocked: the edge or another die is in the way.',1800);render();return;}
   startPlay();pendingZero=-1;const from=s.dice[i].slice();act(G,s,'t'+i+dir);S.acts=s.log.slice();S.sc={total:total(s)};
@@ -536,7 +547,8 @@ function doTip(i,dir){if(!S||S.st!=='play'||anim||busy)return;const G=S.G,s=S.s;
   const done=()=>{if(anim!==me)return;anim=null;if(![0,1,2,3].some(d=>canTip(G,s,i,d))&&s.left>0&&s.turnTips<G.cap)S.sel=null;try{render();updateUI();}catch(e){}};
   const step=now=>{if(anim!==me)return;try{me.f=clamp((now-t0)/320,0,1);const f=me.f;me.e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;drawBoard();}catch(e){done();return;}if(me.f<1){requestAnimationFrame(step);return;}done();};
   try{requestAnimationFrame(step);}catch(e){}setTimeout(done,450);}
-function show(){$('show').innerHTML='<span>On top</span>'+tops(S.s).map(v=>`<b class="tbface">${v}</b>`).join('');}
+function show(){const play=S.st==='play';$('show').innerHTML='<span>'+(play?'Dice':'On top')+'</span>'+S.s.dice.map((d,i)=>`<button type="button" class="tbface${S.sel===i?' sel':''}" data-i="${i}" ${play?'':'disabled'} aria-label="Pick the die showing ${d[2]}">${d[2]}</button>`).join('');
+  $('show').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;const i=+b.dataset.i;selectDie(S.sel===i?null:i);});}
 function hands(){const G=S.G,s=S.s,f=tops(s);$('hands').innerHTML=G.hands.map((h,i)=>{const sc=s.scored.find(x=>x.h===i);const fit=!sc&&hits(h,f);
     return `<button type="button" class="tbhand${sc?(sc.p?' won':' lost'):''}${fit?' fit':''}${pendingZero===i?' zero':''}" data-h="${i}" ${sc||S.st!=='play'?'disabled':''}><span>${h.t}</span><b>${sc?(sc.p?'✓ '+sc.p:'✗ 0'):(fit?'✓ ':'')+h.p}</b>${sc?`<small>${sc.f.join(' ')}</small>`:pendingZero===i?'<small>Tap again to score 0</small>':''}</button>`;}).join('');
   $('hands').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>scoreHand(+b.dataset.h));}
@@ -559,8 +571,8 @@ function doHint(){if(S.hintTxt&&S.hints)return false;const G=S.G,s=S.s,b=solve(G
 function updateUI(){hintMeter();const G=S.G,s=S.s;
   if(S.st==='rev'){setMsg(s.scored.length>=G.hands.length?`${S.sc.total} points, ${target()} needed.`:'Revealed: see the best line below.');return;}
   if(S.st==='done'){setMsg(`${S.sc.total} points! ${MEDAL[rating()]} ${rating()}`);return;}
-  if(S.sel!=null){setMsg('Tip it with the arrows below, a highlighted square, or a swipe.');return;}
-  if(!S.acts.length){setMsg('Tap a die, then an arrow to tip it over (or swipe the die). Then tap a hand to score the numbers on top.');return;}
+  if(S.sel!=null){setMsg('Tip it with a lit arrow, a highlighted square, or a swipe.');return;}
+  if(!S.acts.length){setMsg('Pick a die (tap it, or its number below the arrows), then a lit arrow to tip it. Then tap a hand to score the numbers on top.');return;}
   const left=G.hands.length-s.scored.length;
   if(s.left<=0){setMsg(`Out of tips. Score your ${left} remaining hand${left>1?'s':''}.`);return;}
   if(s.turnTips>=G.cap){setMsg(`That’s ${G.cap} tips this turn. Score a hand to go on.`);return;}
