@@ -982,5 +982,5 @@ if(ios&&!app)b.hidden=false;
 b.onclick=async()=>{ev('app_install_tap');if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==='accepted')b.hidden=true;}catch(e){}dp=null;}else if(ios)sh.hidden=false;};
 document.getElementById('appClose').onclick=()=>{sh.hidden=true;};sh.onclick=e=>{if(e.target===sh)sh.hidden=true;};
 addEventListener('appinstalled',()=>{b.hidden=true;ev('app_installed');});})();</script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&/^\/(?:$|index\.html$|about|commission|contact|events|gallery|colouring|404)/.test(u.pathname)){e.preventDefault();open(u.href,'_blank','noopener');}});</script>
+<script src="/games/app.js"></script>
 </body></html>

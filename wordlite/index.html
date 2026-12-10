@@ -711,5 +711,5 @@ if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);
 window.__game={get S(){return S;},LV,DAY,openLevel};
 })();
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&/^\/(?:$|index\.html$|about|commission|contact|events|gallery|colouring|404)/.test(u.pathname)){e.preventDefault();open(u.href,'_blank','noopener');}});</script>
+<script src="/games/app.js"></script>
 </body></html>

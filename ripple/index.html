@@ -796,5 +796,5 @@ window.__ripple={get S(){return S;},LV,DAY,openLevel,tryDrop,solvable};
 })();
 </script>
 <script>(()=>{const n=document.getElementById('streak'),b=document.getElementById('tStreak');if(!n||!b)return;const u=()=>{const v=parseInt(n.textContent,10)||0;b.hidden=v<1;b.setAttribute('aria-label',v+' day streak');};new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u();})();</script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&/^\/(?:$|index\.html$|about|commission|contact|events|gallery|colouring|404)/.test(u.pathname)){e.preventDefault();open(u.href,'_blank','noopener');}});</script>
+<script src="/games/app.js"></script>
 </body></html>
