@@ -1115,5 +1115,5 @@ const _sd=showDone;showDone=function(){_sd.apply(this,arguments);D.card();};
 const _gh=goHome;goHome=function(){_gh.apply(this,arguments);D.home();};
 D.home();})();
 /* duelx:end */</script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&/^\/(?:$|index\.html$|about|commission|contact|events|gallery|colouring|404)/.test(u.pathname)){e.preventDefault();open(u.href,'_blank','noopener');}});</script>
 </body></html>

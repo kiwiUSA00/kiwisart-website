@@ -1,8 +1,9 @@
-/* Kiwi Games app: network first, saved copy when offline */
-const V='kg-v1',PRE=['/games/','/games/manifest.webmanifest','/games/icons/icon-192.png'];
+/* Kiwi's Art Games app: games only. Network first (always the live site), saved copy only when offline. */
+const V='kg-v2',PRE=['/games/','/games/manifest.webmanifest','/games/icons/icon-192.png'];
+const ART=/^\/(?:$|index\.html$|about|commission|contact|events|gallery|colouring|images\/|404)/;   // art site: left to the browser
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).catch(()=>{}));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
-  if(r.method!=='GET'||u.origin!==location.origin)return;            // leaderboards, analytics: never cached
+  if(r.method!=='GET'||u.origin!==location.origin||ART.test(u.pathname))return;   // leaderboards, analytics, art pages: never cached
   e.respondWith(fetch(r).then(res=>{if(res.ok&&res.type==='basic'){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));}return res;})
     .catch(()=>caches.match(r,{ignoreSearch:r.mode==='navigate'}).then(m=>m||(r.mode==='navigate'?caches.match('/games/'):Response.error()))));});
