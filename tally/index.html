@@ -410,7 +410,7 @@ body.howonly .wrap>:not(.rules){display:none!important}
 p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
 .tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
 .tstreak[hidden]{display:none}
-</style>
+.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
 <style>html{background:var(--bg);min-height:100%;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}</style><style>/* level buttons: two per row, to leave room for ads */
 .welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
 .welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
@@ -1518,26 +1518,15 @@ function miniGrid(dom, tap){
 }
 const sbadge = (ch, c) => '<span class="sb" style="background:var(' + c + ')"><i>' + ch + '</i></span>';
 const RSTEPS = [
-  { t:'Place the dominoes', h:() =>
-    '<p>Use every domino in the tray exactly once. Each one covers two touching cells.</p>' +
-    '<div class="vis">' + fig(mini(3, 5, false), '1. Pick a domino in the tray') + fig(miniGrid(null, true), '2. Tap an empty cell') + fig(miniGrid('h'), '3. It drops in') + fig(miniGrid('v'), '4. Tap it to spin') + '</div>' +
-    '<ul class="rlist"><li><b>Drag and drop</b> works too: drag a domino from the tray onto the board, or drag one already placed to move it. Drop it off the board to return it to the tray.</li>' +
-    '<li><b>Tap a domino on the board to spin it.</b> It turns a quarter turn around the square you tap, like a pin in that square. Tap the other half to pivot on that one instead.</li>' +
-    '<li>Keep tapping to keep spinning. When you stop, or tap anywhere else, it sets down. To remove a domino, drag it off the board.</li>' +
-    '<li>Grey dominoes with a heavy outline are fixed. They are given to you and can\u2019t be moved.</li></ul>' },
-  { t:'Match the totals', h:() =>
-    '<p>The number at the end of every row and column is the sum the pips in that line must reach.</p>' +
-    '<div class="vis">' + fig('<div class="rowex">' + mini(2, 3, false) + mini(1, 4, false) + '<div class="tot ok"><span>10</span></div></div>', '2 + 3 + 1 + 4 = 10', 'wide') + '</div>' +
-    '<ul class="rlist"><li>A small number under a target shows your sum so far.</li><li>A target turns green when it matches, and red if you go over or finish the line wrong.</li><li>Each puzzle has exactly one solution, and the fixed dominoes plus the totals are enough to find it.</li></ul>' },
-  { t:'Finish', h:() =>
-    '<p>You finish when every row and column total matches.</p>' +
-    '<ul class="rlist"><li><b>Hint</b> (Easy 2, Medium 3, Hard 5, Insane 7 per puzzle) lights a correct domino or fixes a wrong one. <b>Reveal</b> fills in the solution and ends the puzzle for the day. A revealed puzzle isn\u2019t timed and doesn\u2019t count on the leaderboard.</li>' +
-    '<li>Finishing with no hints earns a <b>Clean solve</b>.</li></ul>' }
+  { t:'Make it add up', h:() =>
+    '<div class="vis">' + fig(miniGrid('h'), 'Place a domino') + fig('<div class="rowex">' + mini(2, 3, false) + mini(1, 4, false) + '<div class="tot ok"><span>10</span></div></div>', '2 + 3 + 1 + 4 = 10', 'wide') + '</div>' +
+    '<ol class="hs"><li><span class="n">1</span><span class="e">🎲</span><span>Pick a domino from the tray</span></li><li><span class="n">2</span><span class="e">👆</span><span>Tap an empty cell to drop it in, tap it again to spin</span></li><li><span class="n">3</span><span class="e">🎯</span><span>Make every row and column add up to its total</span></li></ol><div class="hk"><span>Drag works too</span><span>Drag off the board to remove</span><span>Grey dominoes are fixed</span><span>💡 Hint fixes one</span><span>No hints = Clean solve</span></div>' }
 ];
 let rStep = 0;
 function renderRules(){
   const last = RSTEPS.length - 1;
-  $('rStep').textContent = '· ' + (rStep + 1) + ' of ' + RSTEPS.length;
+  $('rStep').textContent = RSTEPS.length > 1 ? '· ' + (rStep + 1) + ' of ' + RSTEPS.length : '';
+  $('rDots').style.display = RSTEPS.length > 1 ? '' : 'none';
   $('rBody').innerHTML = '<h2>' + RSTEPS[rStep].t + '</h2>' + RSTEPS[rStep].h();
   $('rDots').innerHTML = RSTEPS.map((_, i) => '<i class="' + (i === rStep ? 'on' : '') + '"></i>').join('');
   $('rBack').style.visibility = rStep === 0 ? 'hidden' : 'visible';
