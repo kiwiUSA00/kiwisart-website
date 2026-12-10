@@ -671,7 +671,7 @@ async function uploadRun(name){if(!S||S.prac||S.st!=='done'||!lbOn())return null
 function autoRun(){const n=getName();if(n)uploadRun(n).then(()=>duelCard());}
 function chips(tl,n,cls){return [...tl.slice(0,n)].map(o=>`<i class="${o==='W'?'w':o==='6'?'x':o==='4'?'b':o==='1'?'s':'d'}">${o==='0'?'·':o}</i>`).join('');}
 function race(){const box=$('race');if(!box)return;box.innerHTML='';if(!S||S.prac)return;
-  if(!S.duel){if(S.st==='play'&&!S.balls.length&&lbOn()){const b=document.createElement('button');b.type='button';b.className='btn skghost';b.textContent='👻 Race a ghost';b.onclick=pickGhost;box.appendChild(b);}return;}
+  if(!S.duel){if(GHOSTS&&S.st==='play'&&!S.balls.length&&lbOn()){const b=document.createElement('button');b.type='button';b.className='btn skghost';b.textContent='👻 Race a ghost';b.onclick=pickGhost;box.appendChild(b);}return;}
   const d=S.duel,n=S.balls.length,done=S.st!=='play',shown=done?d.tl.length:Math.min(n,d.tl.length),gw=d.tl.length;
   const me=tlOf(S),meW=me.endsWith('W');
   let line=`To beat: wicket in ${gw} ball${gw>1?'s':''}, ${runsOf(d.tl)} runs`;
@@ -711,14 +711,16 @@ const _showWin=showWin;showWin=function(){_showWin.apply(this,arguments);duelCar
 let incoming=null;
 async function checkDuelLink(){const code=new URLSearchParams(location.search).get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!lbOn())return;
   try{incoming=await fetchRun(code);}catch(e){incoming=null;}renderHome();}
+const GHOSTS=false;/* ghosts off until more players */
 function homeDuel(){const lv=$('levels');if(!lv)return;let c=$('bDuelHome');if(!lbOn()){if(c)c.remove();return;}
   if(!c){c=document.createElement('button');c.type='button';c.id='bDuelHome';c.className='wl';c.onclick=duelFromHome;}
-  const st=status(LV[0]);c.innerHTML='<span><b>⚔️ Duel</b><small>'+(st==='done'?'Challenge a friend to beat your score':'Race a ghost or challenge a friend')+'</small></span><span class="go">›</span>';
+  const st=status(LV[0]);c.innerHTML='<span><b>⚔️ Duel</b><small>'+(st==='done'?'Challenge a friend to beat your score':(GHOSTS?'Race a ghost or challenge a friend':'Win, then challenge a friend'))+'</small></span><span class="go">›</span>';
   const pr=$('bPracHome');if(pr)lv.insertBefore(c,pr);else lv.appendChild(c);}
 async function duelFromHome(){const st=status(LV[0]),sv=saved(LV[0]);
   if(st==='rev'){toast('Win today’s game to challenge a friend. Try Practice!');return;}
   openLevel(LV[0]);
   if(st==='done')return;                        // results card opens with "Duel a friend"
+  if(!GHOSTS){say('Win, then send a duel link to a friend.',3000);return;}
   if(S&&S.st==='play'&&!S.balls.length&&!S.duel){await pickGhost();if(S&&!S.duel)say('No ghosts yet today. Win, then send a duel link to a friend.',3000);}
   else if(S&&S.balls.length)say('Finish today’s batter, then duel a friend.',2600);}
 const _rh2=renderHome;renderHome=function(){_rh2();homeDuel();const lv=$('levels');if(!lv)return;let bn=$('duelBan');if(bn)bn.remove();if(!incoming)return;

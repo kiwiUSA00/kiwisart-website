@@ -565,6 +565,7 @@ $('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
 
 window.addEventListener('beforeunload',()=>{pause();});
 /* duel:start — shared time-race duels & ghosts (kiwisart games) */
+const DU_GHOST=false;/* ghosts off until more players */
 const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
 const duOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
 const duPen=(()=>{try{return /PENALTY/.test(String(solved));}catch(e){return false;}})();
@@ -612,7 +613,7 @@ function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name
 function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
 function duRace(){const box=duBox();if(!box)return;if(!S||document.body.classList.contains('welcoming')){if(box.innerHTML)box.innerHTML='';return;}
   const d=duGet(S.lv);
-  if(!d){const want=S.st==='play'&&duOn()&&S.secs<30;if(want&&!$('duGhostB'))box.innerHTML='<button class="btn dughost" id="duGhostB" type="button">👻 Race a ghost</button>',$('duGhostB').onclick=()=>duPick(S.lv);else if(!want&&box.innerHTML)box.innerHTML='';return;}
+  if(!d){const want=DU_GHOST&&S.st==='play'&&duOn()&&S.secs<30;if(want&&!$('duGhostB'))box.innerHTML='<button class="btn dughost" id="duGhostB" type="button">👻 Race a ghost</button>',$('duGhostB').onclick=()=>duPick(S.lv);else if(!want&&box.innerHTML)box.innerHTML='';return;}
   const me=duClock(),g=d.secs,max=Math.max(g*1.25,me+4),pct=Math.min(100,me/max*100),gp=g/max*100,done=S.st!=='play';
   let line;if(done)line=duResult();else if(me<g)line=`${fmt(g-me)} left to beat ${duEsc(d.name)}${d.hints?' ('+duH(d.hints)+')':''}`;else line=`${duEsc(d.name)} finished at ${fmt(g)}. Keep going!`;
   box.innerHTML=`<div class="durace"><div class="who"><span>${d.ghost?'👻 Ghost race':'⚔️ Duel'} vs ${duEsc(d.name)}</span><small>${fmt(me)} / ${fmt(g)}</small></div>
@@ -651,11 +652,11 @@ function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   ls.set(duKey(lv,'duel'),{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0});duIn=null;openLevel(lv);}
 async function duFromHome(){const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
   if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap ⚔️ Duel a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
-  if(!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);}
+  if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap ⚔️ Duel a friend');}
 const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
   if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
     const any=LV.some(l=>status(l)==='new'||status(l)==='play');
-    c.innerHTML='<span><b>⚔️ Duel</b><small>'+(any?'Race a ghost or challenge a friend':'Challenge a friend to beat your time')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
+    c.innerHTML='<span><b>⚔️ Duel</b><small>'+(DU_GHOST&&any?'Race a ghost or challenge a friend':any?'Finish a level, then challenge a friend':'Challenge a friend to beat your time')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
   let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t} in ${fmt(duIn.secs)}${duIn.hints?' · '+duH(duIn.hints):''}`;
   if(duIn.day!==DAY)bn.innerHTML=`<b>⚔️ This duel was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;

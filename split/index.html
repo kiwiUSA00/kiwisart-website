@@ -243,7 +243,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   <p class="wcta" id="wCta" hidden>Today’s puzzles are ready. Pick a level.</p>
   <div class="duelbanner" id="duelBanner" hidden></div>
   <div class="wlevels" id="wLevels"></div>
-  <button class="duelhome" id="wDuel" type="button" hidden><span class="dhi" aria-hidden="true">⚔️</span><span class="dht"><b>Duel a friend</b><small>or race a ghost</small></span><span class="new">New</span></button>
+  <button class="duelhome" id="wDuel" type="button" hidden><span class="dhi" aria-hidden="true">⚔️</span><span class="dht"><b>Duel a friend</b><small>Beat each other’s time</small></span><span class="new">New</span></button>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <div class="adslot wad" id="wAd"></div>
   <p class="wday" id="wDay" hidden></p>
@@ -1052,7 +1052,8 @@ async function raceGhost(){
     toast('Racing ' + pick.name + '’s ghost. Go!'); beginTimer(); drawRace(); ghostBtn();
   } catch(e){ toast('Couldn’t find a ghost right now'); b.textContent = '👻 Race a ghost'; b.disabled = false; }
 }
-function ghostBtn(){ const b = $('bGhost'); b.hidden = !lbOn() || !S || !!S.done || !!S.ghost; b.disabled = false; b.textContent = '👻 Race a ghost'; }
+const GHOSTS = false; // ghosts off until more players
+function ghostBtn(){ const b = $('bGhost'); b.hidden = !GHOSTS || !lbOn() || !S || !!S.done || !!S.ghost; b.disabled = false; b.textContent = '👻 Race a ghost'; }
 $('bGhost').onclick = raceGhost;
 function duelLine(){
   if (!S || !S.done || !S.ghost) return '';
@@ -1114,11 +1115,11 @@ function openDuels(){
     const st = store.get(key(lv), null), done = st && st.done;
     const sub = done ? (done.revealed ? 'Revealed today' : 'You: ' + fmt(done.time)) : (st && st.started ? 'In progress' : 'Not played yet');
     const act = done ? (done.revealed ? '<button class="btn" type="button" disabled>No duel</button>' : `<button class="btn primary" type="button" data-dsend="${lv}">⚔️ Send duel</button>`)
-      : `<button class="btn" type="button" data-dghost="${lv}">👻 Race a ghost</button>`;
+      : GHOSTS ? `<button class="btn" type="button" data-dghost="${lv}">👻 Race a ghost</button>` : `<button class="btn" type="button" data-dplay="${lv}">Play first</button>`;
     return `<div class="drow"><span><b style="color:inherit">${LV[lv].name}</b><small>${sub}</small></span>${act}</div>`;
   }).join('');
   $('duelSheet').innerHTML = `<h2 style="text-align:center;margin:0">Duel a friend</h2>
-    <p style="margin:0;text-align:center;color:var(--mute);font-size:.9rem">Finish a level, then send your duel link. Your friend races your run on the same wheel and you both see who won. Or race the ghost of another player from today.</p>
+    <p style="margin:0;text-align:center;color:var(--mute);font-size:.9rem">Finish a level, then send your duel link. Your friend races your run on the same wheel and you both see who won.</p>
     <div class="dlist">${rows}</div><button class="btn" type="button" id="duelClose">Close</button>`;
   $('duelModal').hidden = false; track('duel_menu', { game:'kiwi_split' });
 }
@@ -1127,6 +1128,7 @@ $('duelModal').addEventListener('click', e => {
   const t = e.target.closest('button') || e.target;
   if (t === $('duelModal') || t.id === 'duelClose'){ $('duelModal').hidden = true; return; }
   if (t.dataset && t.dataset.dsend){ $('duelModal').hidden = true; openLevel(t.dataset.dsend); duelFriend(); return; }
+  if (t.dataset && t.dataset.dplay){ $('duelModal').hidden = true; openLevel(t.dataset.dplay); return; }
   if (t.dataset && t.dataset.dghost){ $('duelModal').hidden = true; openLevel(t.dataset.dghost); raceGhost(); }
 });
 

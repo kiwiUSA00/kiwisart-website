@@ -1014,6 +1014,7 @@ window.__kb = { get S(){ return S; }, get P(){ return P; }, get M(){ return M; }
 <script>(()=>{const n=document.getElementById('wStreak'),b=document.getElementById('tStreak');if(!n||!b)return;const u=()=>{const v=parseInt(n.textContent,10)||0;b.hidden=v<1;b.setAttribute('aria-label',v+' day streak');};new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u();})();</script>
 <script>/* duelx:start — time-race duels & ghosts for custom-built games (Tally, Balance) */
 function kDuel(A){
+  const GHOST=false;/* ghosts off until more players */
   const T='game_runs',G=A.game,ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
@@ -1049,7 +1050,7 @@ function kDuel(A){
     return `Dead heat: ${fmt(c.secs)}, ${H(c.hints)} each!`;}
   function race(){let box=$('duRace');const an=A.barAnchor();if(!box){if(!an)return;box=document.createElement('div');box.id='duRace';an.after(box);}
     const c=A.inGame()?A.cur():null;if(!c){if(box.innerHTML)box.innerHTML='';return;}const d=getD(c.lv);
-    if(!d){const want=c.st==='play'&&A.on()&&c.clock<30;if(want&&!$('duGhostB')){box.innerHTML='<button class="btn dughost" id="duGhostB" type="button">👻 Race a ghost</button>';$('duGhostB').onclick=()=>pick(c.lv);}else if(!want&&box.innerHTML)box.innerHTML='';return;}
+    if(!d){const want=GHOST&&c.st==='play'&&A.on()&&c.clock<30;if(want&&!$('duGhostB')){box.innerHTML='<button class="btn dughost" id="duGhostB" type="button">👻 Race a ghost</button>';$('duGhostB').onclick=()=>pick(c.lv);}else if(!want&&box.innerHTML)box.innerHTML='';return;}
     const me=c.st==='play'?c.clock:c.secs,g=d.secs,max=Math.max(g*1.25,me+4),pct=Math.min(100,me/max*100),gp=g/max*100;
     const line=c.st!=='play'?result(c):me<g?`${fmt(g-me)} left to beat ${esc(d.name)}${d.hints?' ('+H(d.hints)+')':''}`:`${esc(d.name)} finished at ${fmt(g)}. Keep going!`;
     box.innerHTML=`<div class="durace"><div class="who"><span>${d.ghost?'👻 Ghost race':'⚔️ Duel'} vs ${esc(d.name)}</span><small>${fmt(me)} / ${fmt(g)}</small></div><div class="dutk${d.ghost?'':' du-f'}"><span class="dufill${me>g?' over':''}" style="width:${pct.toFixed(1)}%"></span><span class="dumark" style="left:calc(${gp.toFixed(1)}% - 1px)"></span></div><p>${line}</p></div>`;}
@@ -1081,10 +1082,10 @@ function kDuel(A){
   function home(){const box=A.homeBox();if(!box)return;let b=$('bDuelHome');if(b)b.remove();
     if(A.on()){b=document.createElement('button');b.type='button';b.className='wl';b.id='bDuelHome';b.dataset.duel='1';
       const any=A.levels.some(l=>['new','play'].includes(A.status(l.n)));
-      b.innerHTML='<span>⚔️ Duel<small>'+(any?'Race a ghost or challenge a friend':'Challenge a friend to beat your time')+'</small></span><span class="go">›</span>';
+      b.innerHTML='<span>⚔️ Duel<small>'+(GHOST&&any?'Race a ghost or challenge a friend':any?'Finish a level, then challenge a friend':'Challenge a friend to beat your time')+'</small></span><span class="go">›</span>';
       b.onclick=async ev=>{ev.stopPropagation();const l=A.levels.find(l=>A.status(l.n)==='new')||A.levels.find(l=>A.status(l.n)==='play');
         if(!l){const dn=[...A.levels].reverse().find(l=>A.status(l.n)==='done');if(dn){toast('Tap ⚔️ Duel a friend');A.open(dn.n);}else toast('All revealed today. Come back tomorrow!');return;}
-        if(!getD(l.n)&&!(await pick(l.n)))return;A.open(l.n);};box.appendChild(b);}
+        if(GHOST&&!getD(l.n)&&!(await pick(l.n)))return;A.open(l.n);if(!GHOST)toast('Finish it, then tap ⚔️ Duel a friend');};box.appendChild(b);}
     let bn=$('duBan');if(bn)bn.remove();if(!inc)return;const lv=A.levels.find(l=>l.n===inc.level);if(!lv)return;
     bn=document.createElement('div');bn.id='duBan';bn.className='duban';const s=A.status(lv.n),nm=esc(inc.name),sc=`${lv.t} in ${fmt(inc.secs)}${inc.hints?' · '+H(inc.hints):''}`;
     if(inc.day!==A.day())bn.innerHTML='<b>⚔️ This duel was for an earlier day.</b><small>Play today’s puzzles instead.</small>';
