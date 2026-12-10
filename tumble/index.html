@@ -531,9 +531,11 @@ $('padX').addEventListener('click',()=>{if(!S)return;S.sel=null;render();updateU
 function doTip(i,dir){if(!S||S.st!=='play'||anim||busy)return;const G=S.G,s=S.s;
   if(!canTip(G,s,i,dir)){say(s.left<=0?'No tips left. Score a hand.':s.turnTips>=G.cap?`Only ${G.cap} tips a turn. Score a hand first.`:'Blocked: the edge or another die is in the way.',1800);render();return;}
   startPlay();pendingZero=-1;const from=s.dice[i].slice();act(G,s,'t'+i+dir);S.acts=s.log.slice();S.sc={total:total(s)};
-  const to=s.dice[i];const t0=performance.now();anim={i,from,to,dir,f:0,e:0};
-  const step=now=>{anim.f=clamp((now-t0)/320,0,1);const f=anim.f;anim.e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;drawBoard();if(anim.f<1){requestAnimationFrame(step);return;}anim=null;if(!canTip(G,s,i,0)&&!canTip(G,s,i,1)&&!canTip(G,s,i,2)&&!canTip(G,s,i,3)&&s.left>0&&s.turnTips<G.cap)S.sel=null;save();render();updateUI();};
-  requestAnimationFrame(step);}
+  save();const to=s.dice[i],t0=performance.now(),me={i,from,to,dir,f:0,e:0};anim=me;
+  // the move is already made; the roll is only for show and always ends, even if the browser pauses animations
+  const done=()=>{if(anim!==me)return;anim=null;if(![0,1,2,3].some(d=>canTip(G,s,i,d))&&s.left>0&&s.turnTips<G.cap)S.sel=null;try{render();updateUI();}catch(e){}};
+  const step=now=>{if(anim!==me)return;try{me.f=clamp((now-t0)/320,0,1);const f=me.f;me.e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;drawBoard();}catch(e){done();return;}if(me.f<1){requestAnimationFrame(step);return;}done();};
+  try{requestAnimationFrame(step);}catch(e){}setTimeout(done,450);}
 function show(){$('show').innerHTML='<span>On top</span>'+tops(S.s).map(v=>`<b class="tbface">${v}</b>`).join('');}
 function hands(){const G=S.G,s=S.s,f=tops(s);$('hands').innerHTML=G.hands.map((h,i)=>{const sc=s.scored.find(x=>x.h===i);const fit=!sc&&hits(h,f);
     return `<button type="button" class="tbhand${sc?(sc.p?' won':' lost'):''}${fit?' fit':''}${pendingZero===i?' zero':''}" data-h="${i}" ${sc||S.st!=='play'?'disabled':''}><span>${h.t}</span><b>${sc?(sc.p?'✓ '+sc.p:'✗ 0'):(fit?'✓ ':'')+h.p}</b>${sc?`<small>${sc.f.join(' ')}</small>`:pendingZero===i?'<small>Tap again to score 0</small>':''}</button>`;}).join('');
