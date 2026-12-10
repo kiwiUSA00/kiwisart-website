@@ -181,6 +181,22 @@ body:not(.welcoming) .welcome{display:none}
 #homeCar .pscar{width:100%;box-sizing:border-box}
 #homeCar{width:min(100% - 24px,440px);margin:10px auto 0}#homeCar:empty{display:none}
 #bPracHome{background:#cfe2f8!important;color:#141414!important;border-color:#141414!important}#bPracHome small,#bPracHome .go{color:#141414!important;opacity:.8}
+/* compact conditions: one line, scrolls sideways if needed */
+.pschips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;gap:4px;padding:0 2px;margin:4px auto 6px}
+.pschips::-webkit-scrollbar{display:none}
+.pschips em{flex:none;font:800 .72rem/1.3 var(--body);font-style:normal;color:var(--mute);padding:3px 4px 3px 0;white-space:nowrap}
+.pschips span{flex:none;white-space:nowrap;padding:2px 7px;font:700 .7rem/1.3 var(--body)}
+@media(min-width:420px){.pschips{justify-content:center}}
+/* compact match notes */
+.pslog .ln{gap:1px;padding:6px 10px}
+.pslog .ln .lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pslog .ln .dv{font:600 .82rem/1.3 var(--body)}
+.pslog .ln details{margin-top:2px}
+.pslog .ln summary{cursor:pointer;font:800 .7rem var(--body);color:var(--mute);list-style:none}
+.pslog .ln summary::-webkit-details-marker{display:none}
+.pslog .ln summary:before{content:'▸ '}.pslog .ln details[open] summary:before{content:'▾ '}
+.pslog .ln details span,.pslog .ln details small{display:block;margin-top:2px}
+.pschips{flex-wrap:wrap;overflow:visible;justify-content:center}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -563,9 +579,10 @@ function stats(){const C=cfg(),n=S.ks.length,N=C.k;
   const dots=[...Array(N)].map((_,i)=>{const r=S.res[i];const last=i===N-1;return `<i class="${r?'p'+r.base:i===n&&S.st==='play'?'now':''}${last?' x2':''}">${r?(r.pts||'×'):last?'×2':''}</i>`;}).join('');
   $('stats').innerHTML=`<span>Kick <b>${Math.min(n+(S.st==='play'?1:0),N)}</b>/${N}</span><span>Score <b>${S.pts}</b> / ${C.t}</span><span class="psdots">${dots}</span>`;}
 function cond(){const kk=S.m.kicks[cur()],a=angOf(kk.a);const done=S.st!=='play'&&viewK==null;
-  const top=S.prac?'🏟️ Practice ground':`🏟️ ${venue()} · ${testTxt()}`;
-  const chips=done?[top]:[top,`📏 ${kk.d} m`,`📐 ${a.t}`,`💨 ${windTxt(kk)}`,`🌧️ ${RAIN[kk.rain]}`,`🌱 ${TURF[S.m.turf]}`,`🏉 ${kk.conv?'Conversion · rush '+RUSH[kk.rush]:'Penalty · no rush'}`,`💡 ${S.m.light}${BLUR[S.m.light]?' · coach can’t see well':''}`].concat(cur()===S.m.kicks.length-1?['🔥 Pressure kick: double points']:[]);
-  $('cond').innerHTML=chips.map(t=>`<span class="${t.startsWith('🔥')?'hot':t.startsWith('🏟️')?'ven':''}">${t}</span>`).join('');}
+  // one compact line; wind, rain and light are already drawn on the pitch, so they are not repeated here
+  const ven=S.prac?'Practice':`${venue()}${WD!=null?` · Test ${WD+1}/5`:''}`;
+  const chips=done?[]:[`📏 ${kk.d} m`,`📐 ${a.t}`,`🌱 ${TURF[S.m.turf]}`,kk.conv?`🏉 Conversion${kk.rush?' · rush':''}`:'🎯 Penalty'].concat(cur()===S.m.kicks.length-1?['🔥 ×2']:[]);
+  $('cond').innerHTML=`<em>🏟️ ${ven}</em>`+chips.map(t=>`<span class="${t.startsWith('🔥')?'hot':''}">${t}</span>`).join('');}
 /* ---------- the scene ---------- */
 function drawPitch(){const sv=$('ov');sv.innerHTML='';const kk=S.m.kicks[cur()],a=angOf(kk.a),L=S.m.light,night=L==='Floodlights'||L==='Rain under lights';
   const d=el('defs',{},sv);const lg=(id,x2,y2,stops)=>{const g=el('linearGradient',{id,x1:0,y1:0,x2,y2},d);stops.forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g));};
@@ -632,7 +649,7 @@ function drawPitch(){const sv=$('ov');sv.innerHTML='';const kk=S.m.kicks[cur()],
     if(flash.ex!=null)el('circle',{cx:X(clamp(flash.ex,-13,13)),cy:flash.ey,r:3,class:'pscoachm old'},sv);
     if(flash.big){const t=el('text',{x:100,y:92,class:'psbig'+(flash.pts?'':' no')},sv);t.textContent=flash.big;}}}
 function coachLine(){const c=$('coach');if(S.st!=='play'){c.textContent='';return;}const kk=S.m.kicks[cur()],o=fly(kk,S.m.turf,S.P,S.H,S.C,COACH,cur()),jx=o.x+coachJit(S.m,cur()),g=grade({...o,x:jx}),bl=BLUR[S.m.light];
-  c.innerHTML=`🧢 Coach expects: <b>${g.res}</b>${o.margin<0?'':o.low?'':Math.abs(jx)<.15?' · dead centre':` · ${Math.abs(jx).toFixed(1)} m ${jx>0?'right':'left'}`}${bl?` <span class="psbl">(bad light: could be off by up to ${bl} m)</span>`:''}`;}
+  c.innerHTML=`🧢 Coach expects: <b>${g.res}</b>${o.margin<0?'':o.low?'':Math.abs(jx)<.15?' · dead centre':` · ${Math.abs(jx).toFixed(1)} m ${jx>0?'right':'left'}`}${bl?` <span class="psbl">(bad light: ±${bl} m)</span>`:''}`;}
 /* ---------- ball flight ---------- */
 function flightOf(k,P,H,C){const kk=S.m.kicks[k],a=angOf(kk.a),r=kickOut(S.m,k,P,H,C),bx=100+a.x*22,by=134;
   const short=r.margin<0,tE=short?clamp(.62+r.margin/60,.3,.93):1,hE=short?0:r.miss==='low'?1.1:(58-Math.max(8,30-(H-40)/6))/7;
@@ -701,9 +718,13 @@ const MEDAL={Gold:'🥇',Silver:'🥈',Bronze:'🥉',Missed:''};
 function log(){const box=$('log');box.innerHTML='';
   if(S.hintTxt){const d=document.createElement('div');d.className='ln hint';d.innerHTML='<small>💡 Hint</small><span></span>';d.querySelector('span').textContent=S.hintTxt;box.appendChild(d);}
   if(!S.ks.length)return;const h=document.createElement('h3');h.textContent='Match notes';box.appendChild(h);
+  const GENERIC='Something the coach can’t see moved it.';
   S.res.map((r,k)=>[r,k]).reverse().forEach(([r,k])=>{const kk=S.m.kicks[k],x=S.ks[k];const d=document.createElement('div');d.className='ln '+(r.base>=2?'good':r.pts?'mid':'bad');
-    d.innerHTML=`<small>Kick ${k+1} · ${kk.d} m ${angOf(kk.a).t.toLowerCase()} · 💨 ${windTxt(kk)} · 🌧️ ${RAIN[kk.rain]}${kk.conv?' · rush '+RUSH[kk.rush]:''}<br>You: power ${x.P}, height ${x.H}, curve ${x.C===0?0:Math.abs(x.C)+(x.C<0?' L':' R')}</small><b>${r.res}${r.pts?' +'+r.pts:''}${k===S.m.kicks.length-1?' (pressure kick ×2)':''}</b><span class="dv"></span><span class="ins"></span><span class="tc"></span>`;
-    d.querySelector('.dv').textContent=r.dev;d.querySelector('.ins').textContent=r.ins;d.querySelector('.tc').textContent=r.tech;box.appendChild(d);});}
+    // two short lines; the rest is one tap away
+    d.innerHTML=`<div class="lh"><b>Kick ${k+1}: ${r.res}${r.pts?' +'+r.pts:''}${k===S.m.kicks.length-1?' ×2':''}</b><small>${kk.d} m ${angOf(kk.a).t.toLowerCase()}</small></div><span class="dv"></span><details><summary>More</summary><small class="dt"></small><span class="ins"></span><span class="tc"></span></details>`;
+    d.querySelector('.dv').textContent=r.dev;
+    d.querySelector('.dt').textContent=`💨 ${windTxt(kk)} · 🌧️ ${RAIN[kk.rain]}${kk.conv?' · rush '+RUSH[kk.rush]:''} · You: power ${x.P}, height ${x.H}, curve ${x.C===0?0:Math.abs(x.C)+(x.C<0?' L':' R')}`;
+    const ins=d.querySelector('.ins');if(r.ins&&r.ins!==GENERIC)ins.textContent=r.ins;else ins.remove();d.querySelector('.tc').textContent=r.tech;box.appendChild(d);});}
 function prac(){const p=$('prac');p.innerHTML='';if(S.st==='play'&&!S.prac)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=S.prac?'New practice match ▶':'Practice: new conditions ▶';b.onclick=startPractice;p.appendChild(b);}
 function startPractice(){closeM('mWin');pause();S=load(PLV);S.prac=true;S.p={s:Math.floor(Math.random()*1e9)+1};S.m=makeMatch(S.p.s,'hard');S.ks=[];S.hintTxt='';S.st='play';S.secs=0;S.hints=0;S.started=false;S.P=60;S.H=45;S.C=0;S.clk=null;replay(S);flash=null;
   $('dayChip').innerHTML='<span class="lvtag" style="background:'+PLV.col+'">Practice</span>';showGame();document.body.classList.remove('win');build();updateUI();}
@@ -720,7 +741,7 @@ function updateUI(){hintMeter();
   if(S.st==='rev'){setMsg(S.ks.length>=cfg().k?`${S.pts} points, ${cfg().t} needed. The hidden conditions are below.`:'Revealed: the hidden conditions are below.');return;}
   if(S.st==='done'){setMsg(S.prac?`Practice: ${S.pts} points.`:`${S.pts} points! ${MEDAL[rating()]} ${rating()}`);return;}
   if(anim)return;const left=cfg().k-S.ks.length,need=cfg().t-S.pts;
-  if(!S.ks.length){const wk=!S.prac&&S.m.wd>0?` Test week: same hidden conditions as Monday’s test.`:'';setMsg(`Set power, height and curve. The dashed ring is where the coach expects the ball to go.${clockFull()?' The shot clock starts when you move a slider.':''}${wk}`);return;}
+  if(!S.ks.length){const wk=!S.prac&&S.m.wd>0;setMsg(`Set power, height and curve, then Kick.${wk?' Same hidden conditions as Monday.':''}`);return;}
   if(left===1){const r0=S.res[S.res.length-1];setMsg(`${r0.res}${r0.pts?' +'+r0.pts:''}. 🔥 Pressure kick: double points, ${clockFull()} seconds. ${need>0?`You need ${need}.`:'Target reached!'}`);return;}
   const r=S.res[S.res.length-1];setMsg(`${r.res}${r.pts?' +'+r.pts:''}. ${need>0?`${need} more point${need>1?'s':''} needed, ${left} kick${left>1?'s':''} left.`:'Target reached! Keep kicking for more.'}`);}
 function winMist(){return S.pts;}
