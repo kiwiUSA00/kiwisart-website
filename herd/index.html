@@ -255,7 +255,7 @@ body:not(.welcoming) .welcome{display:none}
   </div>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style>
   <ol class="hs"><li><span class="n">1</span><span class="e">🔀</span><span>Swap two words that sit side by side</span></li><li><span class="n">2</span><span class="e">🧲</span><span>Gather words that belong together</span></li><li><span class="n">3</span><span class="e">🔒</span><span>A full row or column of a group locks in</span></li></ol>
-  <div class="hk"><span>Beat the target swaps</span><span>💡 Hint names a group</span></div>
+  <div class="hk"><span>Swaps jump over locked lines</span><span>Beat the target swaps</span><span>💡 Hint names a group</span></div>
   <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
@@ -419,17 +419,18 @@ function render(){const N=NN(),bd=$('board'),done=S.st!=='play',lc=lockedCells()
 }
 document.addEventListener('pointermove',e=>{if(!drag||!S||S.st!=='play')return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;const N=NN(),r=Math.floor(drag.p/N),c=drag.p%N;let q;
-  if(Math.abs(dx)>Math.abs(dy))q=dx>0?(c<N-1?drag.p+1:-1):(c>0?drag.p-1:-1);else q=dy>0?(r<N-1?drag.p+N:-1):(r>0?drag.p-N:-1);
+  q=Math.abs(dx)>Math.abs(dy)?nbr(drag.p,0,dx>0?1:-1):nbr(drag.p,dy>0?1:-1,0);
   const p=drag.p;drag.moved=true;drag.x=1e9;if(q>=0)trySwap(p,q);});
 document.addEventListener('pointerup',()=>{if(drag&&!drag.moved)drag=null;});
 function fit(){const N=NN(),mx=N===3?17:N===4?15:13.5;document.querySelectorAll('.hdt').forEach(b=>{const w=b.clientWidth-9,len=b.textContent.length;b.style.fontSize=Math.max(8,Math.min(mx,w/(len*0.7)))+'px';});}
 window.addEventListener('resize',()=>{if(S&&document.querySelector('.hdt'))fit();});
-function adj(p,q){const N=NN();return (Math.abs(p-q)===1&&Math.floor(p/N)===Math.floor(q/N))||Math.abs(p-q)===N;}
+function nbr(p,dr,dc){const N=NN(),lc=lockedCells();let r=Math.floor(p/N)+dr,c=p%N+dc;while(r>=0&&r<N&&c>=0&&c<N){const q=r*N+c;if(!lc.has(q))return q;r+=dr;c+=dc;}return -1;}
+function adj(p,q){return [[0,1],[0,-1],[1,0],[-1,0]].some(([a,b])=>nbr(p,a,b)===q);}
 function tapT(p){if(!S||S.st!=='play'||busy)return;startPlay();
   if(sel===null){sel=p;render();return;}
   if(sel===p){sel=null;render();return;}
   if(adj(sel,p)){const a=sel;sel=null;trySwap(a,p);return;}
-  sel=p;render();say('Swap with a word right next to it (up, down, left or right).',1800);}
+  sel=p;render();say('Swap with the next word up, down, left or right. Swaps jump over locked groups.',2200);}
 function trySwap(p,q){if(busy)return;const lc=lockedCells();if(lc.has(p)||lc.has(q)){say('Found groups are locked in place.',1500);return;}
   startPlay();busy=true;sel=null;const N=NN(),bp=document.querySelector(`.hdt[data-p="${p}"]`),bq=document.querySelector(`.hdt[data-p="${q}"]`);
   if(bp&&bq){const r1=bp.getBoundingClientRect(),r2=bq.getBoundingClientRect();bp.style.transform=`translate(${r2.left-r1.left}px,${r2.top-r1.top}px)`;bq.style.transform=`translate(${r1.left-r2.left}px,${r1.top-r2.top}px)`;bp.classList.add('mv');bq.classList.add('mv');}
