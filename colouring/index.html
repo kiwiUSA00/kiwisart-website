@@ -70,7 +70,7 @@
 .colour-card-cta{font-size:.76rem;color:var(--clay);font-weight:500;white-space:nowrap;margin-left:8px}
 .colour-note{font-size:.82rem;color:var(--lede,#7a7d8a);margin-bottom:48px;line-height:1.6}
 </style>
-</head>
+<link rel="manifest" href="/games/manifest.webmanifest"><link rel="apple-touch-icon" href="/games/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Kiwi&#39;s Art Games"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
@@ -163,5 +163,6 @@
   <nav aria-label="Footer"><a href="/gallery.html">Gallery</a> &middot; <a href="/commission.html">Commission</a> &middot; <a href="/events.html">Events</a> &middot; <a href="/games/">Games</a> &middot; <a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a></nav>
 </div></footer>
 <script src="/js/nav.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 </body>
 </html>
