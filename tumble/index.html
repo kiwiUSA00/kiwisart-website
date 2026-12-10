@@ -128,6 +128,8 @@ body:not(.welcoming) .welcome{display:none}
 .tbsum{display:flex;gap:6px;margin:0 0 6px}.tbsum span{flex:1;padding:8px 4px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;font:700 .72rem var(--body);color:var(--mute)}.tbsum b{font:900 1.3rem var(--body);color:var(--ink)}.tbsum span:first-child{border:2px solid #2f8f46}
 .tbnote{font:600 .82rem var(--body);color:var(--ink)}#bBest{margin:6px auto}
 .tbhand.fit,.tbhand.zero{color:#141414}.tbhand.fit small,.tbhand.zero small{color:#4a5260}
+.tbface3{stroke:#141414;stroke-width:.7;stroke-linejoin:round}
+.tbdie.moving{pointer-events:none}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -461,18 +463,32 @@ function render(){stats();drawBoard();show();hands();endPanel();$('ctl').hidden=
 function stats(){const G=S.G,s=S.s;const dots=[...Array(G.tips)].map((_,i)=>`<i class="${i<s.left?'on':''}"></i>`).join('');
   $('stats').innerHTML=`<span class="tips"><em>Tips</em>${dots}<b>${s.left}</b></span><span>This turn <b>${s.turnTips}</b>/${G.cap}</span><span>Score <b>${S.sc.total}</b></span><span>Target <b>${target()}</b></span>`;}
 /* ---------- 3D board ---------- */
-const PJ=(wx,wy,h)=>{const t=clamp(wy/4,-.1,1.1),k=.7+.3*t;return {x:100+(wx-2)*41*k,y:30+102*t*(.8+.2*t)-(h||0)*40*k,k};};
+const PJ=(wx,wy,h)=>{const t=clamp(wy/4,-.1,1.1),k=.7+.3*t;return {x:100+(wx-2)*41*k,y:32+102*t*(.8+.2*t)-(h||0)*31*k,k};};
 const PIPS={1:[[.5,.5]],2:[[.25,.25],[.75,.75]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]],6:[[.25,.22],[.75,.22],[.25,.5],[.75,.5],[.25,.78],[.75,.78]]};
 function quad(par,P,cls){return el('path',{d:`M${P[0].x.toFixed(2)} ${P[0].y.toFixed(2)} L${P[1].x.toFixed(2)} ${P[1].y.toFixed(2)} L${P[2].x.toFixed(2)} ${P[2].y.toFixed(2)} L${P[3].x.toFixed(2)} ${P[3].y.toFixed(2)} Z`,class:cls},par);}
-function pips(par,P,v,squash){const bl=(u,w)=>{const a={x:P[0].x+(P[1].x-P[0].x)*u,y:P[0].y+(P[1].y-P[0].y)*u},b={x:P[3].x+(P[2].x-P[3].x)*u,y:P[3].y+(P[2].y-P[3].y)*u};return {x:a.x+(b.x-a.x)*w,y:a.y+(b.y-a.y)*w};};
-  const w=Math.hypot(P[1].x-P[0].x,P[1].y-P[0].y);(PIPS[v]||[]).forEach(([u,ww])=>{const p=bl(u,ww);el('ellipse',{cx:p.x.toFixed(2),cy:p.y.toFixed(2),rx:(w*.09).toFixed(2),ry:(w*.09*squash).toFixed(2),class:'tbpip'+(v===1?' one':'')},par);});}
-function drawDie(par,d,i,pos,hop){const [x,y,t,n,e]=d,cx=pos?pos.x:x+.5,cy=pos?pos.y:y+.5,s=.7,h0=hop||0,x0=cx-s/2,x1=cx+s/2,y0=cy-s/2,y1=cy+s/2;
-  const g=el('g',{class:'tbdie'+(S.sel===i?' sel':'')+(anim&&anim.i===i?' moving':''),'data-i':i},par);
-  const sh=[PJ(x0+.08,y0+.1,0),PJ(x1+.12,y0+.1,0),PJ(x1+.12,y1+.12,0),PJ(x0+.08,y1+.12,0)];quad(g,sh,'tbshadow').setAttribute('opacity',(.22-h0*.3).toFixed(2));
-  const T=[PJ(x0,y0,s+h0),PJ(x1,y0,s+h0),PJ(x1,y1,s+h0),PJ(x0,y1,s+h0)],F=[PJ(x0,y1,s+h0),PJ(x1,y1,s+h0),PJ(x1,y1,h0),PJ(x0,y1,h0)];
-  const left=cx<2,Sd=left?[PJ(x1,y0,s+h0),PJ(x1,y1,s+h0),PJ(x1,y1,h0),PJ(x1,y0,h0)]:[PJ(x0,y1,s+h0),PJ(x0,y0,s+h0),PJ(x0,y0,h0),PJ(x0,y1,h0)];
-  quad(g,Sd,'tbside');pips(g,Sd,left?e:7-e,1);quad(g,F,'tbfront');pips(g,F,7-n,1);quad(g,T,'tbtop');pips(g,T,t,.62);
+/* a die is a real cube: 8 corners in board space (x east, y towards you, z up), rotated about its bottom edge while it rolls */
+const FACES=[// corner indices in order, which value, outward normal
+  {v:[4,5,6,7],k:'t',n:[0,0,1]},{v:[3,2,1,0],k:'b',n:[0,0,-1]},{v:[0,1,5,4],k:'n',n:[0,-1,0]},{v:[2,3,7,6],k:'s',n:[0,1,0]},{v:[1,2,6,5],k:'e',n:[1,0,0]},{v:[3,0,4,7],k:'w',n:[-1,0,0]}];
+function rot(p,dir,th,piv){const c=Math.cos(th),s=Math.sin(th);let [x,y,z]=p;
+  if(dir===1){const dx=x-piv;return [piv+dx*c+z*s,y,-dx*s+z*c];}if(dir===3){const dx=x-piv;return [piv+dx*c-z*s,y,dx*s+z*c];}
+  if(dir===0){const dy=y-piv;return [x,piv+dy*c-z*s,dy*s+z*c];}const dy=y-piv;return [x,piv+dy*c+z*s,-dy*s+z*c];}
+function cubeFaces(d,roll){const [x,y,t,n,e]=d,S=.7,cx=x+.5,cy=y+.5,h=S/2;
+  let C=[[cx-h,cy-h,0],[cx+h,cy-h,0],[cx+h,cy+h,0],[cx-h,cy+h,0],[cx-h,cy-h,S],[cx+h,cy-h,S],[cx+h,cy+h,S],[cx-h,cy+h,S]];
+  const val={t,b:7-t,n,s:7-n,e,w:7-e};let N=FACES.map(f=>f.n);
+  if(roll){const th=roll.f*Math.PI/2,dir=roll.dir,piv=dir===1?cx+h:dir===3?cx-h:dir===0?cy-h:cy+h;C=C.map(p=>rot(p,dir,th,piv));N=N.map(nv=>{const r=rot(nv,dir,th,0);return r;});}
+  const P=C.map(p=>PJ(p[0],p[1],p[2]));
+  return FACES.map((f,k)=>({pts:f.v.map(i=>P[i]),val:val[f.k],n:N[k],z:f.v.reduce((a,i)=>a+C[i][2],0)/4})).filter(F=>{const p=F.pts;let a=0;for(let i=0;i<4;i++){const q=p[i],r=p[(i+1)%4];a+=q.x*r.y-r.x*q.y;}return a>0;});}
+function pips(par,P,v){const bl=(u,w)=>{const a={x:P[0].x+(P[1].x-P[0].x)*u,y:P[0].y+(P[1].y-P[0].y)*u},b={x:P[3].x+(P[2].x-P[3].x)*u,y:P[3].y+(P[2].y-P[3].y)*u};return {x:a.x+(b.x-a.x)*w,y:a.y+(b.y-a.y)*w};};
+  (PIPS[v]||[]).forEach(([u,w])=>{let d='';for(let k=0;k<10;k++){const an=k/10*Math.PI*2,p=bl(u+Math.cos(an)*.085,w+Math.sin(an)*.085);d+=(k?'L':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2);}el('path',{d:d+'Z',class:'tbpip'+(v===1?' one':'')},par);});}
+function drawDie(par,d,i,roll){const [x,y]=d,SZ=.7;const g=el('g',{class:'tbdie'+(S_sel()===i?' sel':'')+(roll?' moving':''),'data-i':i},par);
+  // shadow follows the roll
+  const f=roll?roll.f:0,ox=roll?([0,1,0,-1][roll.dir])*f:0,oy=roll?([-1,0,1,0][roll.dir])*f:0,cx=x+.5+ox,cy=y+.5+oy,sh=SZ/2+.06+Math.sin(Math.PI*f)*.12;
+  quad(g,[PJ(cx-sh+.08,cy-sh+.1,0),PJ(cx+sh+.1,cy-sh+.1,0),PJ(cx+sh+.1,cy+sh+.12,0),PJ(cx-sh+.08,cy+sh+.12,0)],'tbshadow').setAttribute('opacity','.2');
+  cubeFaces(d,roll).sort((a,b)=>a.z-b.z).forEach(F=>{const light=clamp(.78+.22*F.n[2]+.08*F.n[1]-.05*F.n[0],.55,1);
+    const sel=S_sel()===i,base=sel?[255,236,140]:[255,251,240];const col=`rgb(${base.map(c=>Math.round(c*light)).join(',')})`;
+    const q=quad(g,F.pts,'tbface3');q.setAttribute('fill',col);pips(g,F.pts,F.val);});
   return g;}
+const S_sel=()=>S?S.sel:null;
 function drawBoard(){const G=S.G,s=S.s,sv=$('board');sv.innerHTML='';
   const d=el('defs',{},sv),lg=el('linearGradient',{id:'tbbg',x1:0,y1:0,x2:0,y2:1},d);el('stop',{offset:0,'stop-color':'#ffe7c2'},lg);el('stop',{offset:1,'stop-color':'#ffd3a3'},lg);
   el('rect',{x:0,y:0,width:200,height:152,fill:'url(#tbbg)'},sv);
@@ -483,8 +499,7 @@ function drawBoard(){const G=S.G,s=S.s,sv=$('board');sv.innerHTML='';
   const arrows=[];if(S.sel!=null&&S.st==='play'&&!anim){const dd=s.dice[S.sel];for(let dir=0;dir<4;dir++){if(!canTip(G,s,S.sel,dir))continue;const nd=tipDie(dd,dir),p=PJ(nd[0]+.5,nd[1]+.5,0);arrows.push([p,dir]);const q=[PJ(nd[0]+.08,nd[1]+.08),PJ(nd[0]+.92,nd[1]+.08),PJ(nd[0]+.92,nd[1]+.92),PJ(nd[0]+.08,nd[1]+.92)];quad(sv,q,'tbtarget');}}
   // dice back to front
   const order=s.dice.map((dd,i)=>i).sort((a,b)=>s.dice[a][1]-s.dice[b][1]||Math.abs(s.dice[b][0]-1.5)-Math.abs(s.dice[a][0]-1.5));
-  order.forEach(i=>{let dd=s.dice[i],pos=null,hop=0;if(anim&&anim.i===i){const f=anim.f;dd=f<.5?anim.from:s.dice[i];pos={x:anim.from[0]+.5+(anim.to[0]-anim.from[0])*f,y:anim.from[1]+.5+(anim.to[1]-anim.from[1])*f};hop=Math.sin(Math.PI*f)*.32;}
-    const g=drawDie(sv,dd,i,pos,hop);g.addEventListener('pointerdown',ev=>dieDown(ev,i));});
+  order.forEach(i=>{const rolling=anim&&anim.i===i&&anim.f<1;const g=drawDie(sv,rolling?anim.from:s.dice[i],i,rolling?{dir:anim.dir,f:anim.e}:null);g.addEventListener('pointerdown',ev=>dieDown(ev,i));});
   arrows.forEach(([p,dir])=>{const g=el('g',{class:'tbarrow'},sv);el('circle',{cx:p.x,cy:p.y-4,r:6.5},g);const t=el('text',{x:p.x,y:p.y-1.6},g);t.textContent=ARW[dir];g.addEventListener('click',()=>doTip(S.sel,dir));});}
 let swipe=null;
 function dieDown(ev,i){if(S.st!=='play'||anim||busy)return;ev.preventDefault();swipe={i,x:ev.clientX,y:ev.clientY};}
@@ -494,8 +509,8 @@ window.addEventListener('pointerup',ev=>{if(!swipe)return;const sw=swipe;swipe=n
 function doTip(i,dir){if(!S||S.st!=='play'||anim||busy)return;const G=S.G,s=S.s;
   if(!canTip(G,s,i,dir)){say(s.left<=0?'No tips left. Score a hand.':s.turnTips>=G.cap?`Only ${G.cap} tips a turn. Score a hand first.`:'Blocked: the edge or another die is in the way.',1800);render();return;}
   startPlay();pendingZero=-1;const from=s.dice[i].slice();act(G,s,'t'+i+dir);S.acts=s.log.slice();S.sc={total:total(s)};
-  const to=s.dice[i];const t0=performance.now();anim={i,from,to,f:0};
-  const step=now=>{anim.f=Math.min(1,(now-t0)/230);drawBoard();if(anim.f<1){requestAnimationFrame(step);return;}anim=null;if(!canTip(G,s,i,0)&&!canTip(G,s,i,1)&&!canTip(G,s,i,2)&&!canTip(G,s,i,3)&&s.left>0&&s.turnTips<G.cap)S.sel=null;save();render();updateUI();};
+  const to=s.dice[i];const t0=performance.now();anim={i,from,to,dir,f:0,e:0};
+  const step=now=>{anim.f=clamp((now-t0)/320,0,1);const f=anim.f;anim.e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;drawBoard();if(anim.f<1){requestAnimationFrame(step);return;}anim=null;if(!canTip(G,s,i,0)&&!canTip(G,s,i,1)&&!canTip(G,s,i,2)&&!canTip(G,s,i,3)&&s.left>0&&s.turnTips<G.cap)S.sel=null;save();render();updateUI();};
   requestAnimationFrame(step);}
 function show(){$('show').innerHTML='<span>On top</span>'+tops(S.s).map(v=>`<b class="tbface">${v}</b>`).join('');}
 function hands(){const G=S.G,s=S.s,f=tops(s);$('hands').innerHTML=G.hands.map((h,i)=>{const sc=s.scored.find(x=>x.h===i);const fit=!sc&&hits(h,f);
