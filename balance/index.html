@@ -226,7 +226,7 @@ body:not(.welcoming) .welcome{display:none}
 p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
 .tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
 .tstreak[hidden]{display:none}
-</style><style>/* level buttons: two per row, to leave room for ads */
+.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style><style>/* level buttons: two per row, to leave room for ads */
 .welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
 .welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
 .welcome .wl>span:first-child{min-width:0}
@@ -827,9 +827,7 @@ $('wShare').onclick = share;
 // ---------- how to play ----------
 let howPage = 0;
 const HOW = [
-  { t:'Balance the weights', body:`<p>Hang every weight on a hook so that <b>each beam balances</b>. A weight pulls harder the farther out it hangs: <b>weight × distance</b> on the left must equal the right.</p><div class="vis col"><svg id="howA" role="img" aria-label="A beam with weight 3 at distance 2 on the left and weight 2 at distance 3 on the right"></svg><p class="cap">Left 3 × 2 = 6 · Right 2 × 3 = 6</p></div>` },
-  { t:'Beams hang on beams', body:`<p>A beam hanging from a hook <b>weighs as much as everything hanging below it</b>. The weights are numbered 1, 2, 3 and up, and each one is used once.</p><div class="vis col"><svg id="howB" role="img" aria-label="A lower beam with weights 4 and 2 hangs from the top beam and weighs 6"></svg><p class="cap">The lower beam weighs 4 + 2 = 6, so 6 × 1 balances 3 × 2</p></div>` },
-  { t:'Tips', body:`<ul><li><b>Drag</b> a weight onto a hook, or tap the weight then the hook.</li><li>A beam turns <b>green</b> when it balances.</li><li>💡 <b>Hint</b> locks in one weight.</li></ul>` },
+  { t:'Balance the weights', body:`<p class="hi"><b>Goal:</b> Hang every weight so that every beam balances.</p><div class="vis col"><svg id="howA" role="img" aria-label="A beam with weight 3 at distance 2 on the left and weight 2 at distance 3 on the right"></svg><p class="cap">Left 3 × 2 = 6 · Right 2 × 3 = 6</p></div><ol class="hs"><li><span class="n">1</span><span class="e">🔗</span><span>Drag a weight onto a hook (or tap the weight, then the hook)</span></li><li><span class="n">2</span><span class="e">⚖️</span><span>Weight × distance on the left must equal the right</span></li><li><span class="n">3</span><span class="e">🪝</span><span>A hanging beam weighs everything below it</span></li></ol><div class="hk"><span>Weights are 1, 2, 3… each used once</span><span>A beam turns green when it balances</span><span>💡 Hint locks in one weight</span></div>` },
 ];
 function drawHow(){
   const h = HOW[howPage];
@@ -837,7 +835,8 @@ function drawHow(){
   $('howStep').textContent = `How to play · ${howPage + 1} of ${HOW.length}`;
   [...$('howDots').children].forEach((d, i) => d.classList.toggle('on', i === howPage));
   $('howBack').style.visibility = howPage ? 'visible' : 'hidden';
-  $('howNext').textContent = howPage === HOW.length - 1 ? 'Play' : 'Next';
+  $('howNext').textContent = HOW.length === 1 ? 'Got it' : howPage === HOW.length - 1 ? 'Play' : 'Next';
+  if (HOW.length === 1){ $('howDots').style.display = 'none'; $('howStep').textContent = 'How to play'; $('howBack').style.display = 'none'; $('howNext').parentNode.style.justifyContent = 'center'; }
   if (howPage === 0){ const D = prep({ beams:[[[-2,'w',0],[3,'w',1]]], N:2, givens:[], sol:[3,2] }); const m = buildMobile($('howA'), D); paintMobile(m, D.sol, { instant:true }); }
   if (howPage === 1){ const D = prep({ beams:[[[-1,'b',1],[2,'w',2]],[[-1,'w',0],[2,'w',1]]], N:3, givens:[], sol:[4,2,3] }); const m = buildMobile($('howB'), D); paintMobile(m, D.sol, { instant:true }); }
 }
