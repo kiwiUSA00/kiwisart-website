@@ -166,6 +166,16 @@ button.tbface.keep{border-color:#2f8f46;box-shadow:0 2px 0 #2f8f46}
 button.tbface.need{border-color:#ff7a1a;box-shadow:0 2px 0 #ff7a1a}
 button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px);font:900 .62rem var(--body);font-style:normal;color:#fff;background:#ff7a1a;border-radius:6px;padding:0 4px;white-space:nowrap}
 .tbshow{margin-bottom:14px}
+.tbwrap{position:relative}
+.tbres{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;min-width:180px;max-width:86%;padding:8px 16px;border:2px solid #141414;border-radius:14px;box-shadow:0 3px 0 #141414;text-align:center;animation:tbpop .3s cubic-bezier(.3,1.6,.5,1)}
+.tbres[hidden]{display:none}
+.tbres.ok{background:#2f8f46;color:#fff}.tbres.no{background:#fff;color:#141414}
+.tbres small{font:800 .7rem var(--body);opacity:.85}.tbres b{font:900 1.7rem/1.1 var(--body)}.tbres span{font:700 .8rem var(--body)}
+.tbres.no b{color:#d6382d}
+@keyframes tbpop{from{transform:translateX(-50%) scale(.7);opacity:0}}
+.tbt1 .prog i{display:grid;place-items:center;font:900 8px/1 var(--body);color:#fff}
+.tbhl.sc{margin-top:8px;color:var(--mute)}
+.tbhand.lost{opacity:.7}.tbhand.lost b{color:#d6382d}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -275,13 +285,12 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
   <div class="tbstats" id="stats"></div>
-  <div class="tbwrap"><svg class="tbboard" id="board" viewBox="0 0 200 152" role="img" aria-label="Five dice on a tilted board"></svg></div>
+  <div class="tbwrap"><div class="tbres" id="turnRes" hidden></div><svg class="tbboard" id="board" viewBox="0 0 200 152" role="img" aria-label="Five dice on a tilted board"></svg></div>
   <div class="tbpad" id="pad" hidden><span id="padLbl">Tip:</span><button type="button" class="btn" data-d="3" aria-label="Tip left">←</button><button type="button" class="btn" data-d="0" aria-label="Tip away">↑</button><button type="button" class="btn" data-d="2" aria-label="Tip towards you">↓</button><button type="button" class="btn" data-d="1" aria-label="Tip right">→</button></div>
   <div class="tbshow" id="show"></div>
   <button type="button" class="btn tbscore" id="bScore" hidden>Score</button>
   <p class="status tbmsg" id="msg" aria-live="polite"></p>
   <div class="tbhands" id="hands"></div>
-  <div class="tbbtns" id="ctl"><button class="btn" id="bUndo" type="button">↶ Undo</button></div>
   <div class="tbend" id="end"></div>
 
   <div class="ad" id="ad2"></div>
@@ -299,7 +308,7 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
 <circle cx="141" cy="21" r="2.2" fill="#141414"/><circle cx="153" cy="27" r="2.2" fill="#141414"/><circle cx="147" cy="24" r="2.2" fill="#141414"/>
 <text x="186" y="34" font-family="Arial" font-weight="700" font-size="8" fill="#fff" text-anchor="middle">1 → 3</text><text x="186" y="46" font-family="Arial" font-weight="700" font-size="7" fill="#dff5e3" text-anchor="middle">same tip,</text><text x="186" y="55" font-family="Arial" font-weight="700" font-size="7" fill="#dff5e3" text-anchor="middle">same result</text></svg></div>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style><style>.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style><ol class="hs"><li><span class="n">1</span><span class="e">🎯</span><span><b>Choose a hand</b> to go for. Green hands already fit. The dice it needs get a <b>→ number</b> badge</span></li><li><span class="n">2</span><span class="e">👆</span><span><b>Tip the marked dice:</b> pick a die, then a lit arrow (or swipe). Each tip rolls it one square and a new number comes up</span></li><li><span class="n">3</span><span class="e">✅</span><span>Tap <b>Score</b>. That ends the turn. Seven turns, one hand each</span></li><li><span class="n">4</span><span class="e">🧮</span><span>Tips are limited for the whole game (3 a turn at most), so spend them well and <b>reach the target</b></span></li></ol>
-  <div class="hk"><span>Dice can’t leave the board or share a square</span><span>No luck: the same tip always gives the same number</span><span>Scoring a hand that doesn’t fit gives 0</span><span>Opposite faces add up to 7</span><span>Same dice for everyone, every day</span><span>Match the best line for 🥇</span><span>↶ Undo any time</span><span>💡 Hint suggests your next move</span></div>
+  <div class="hk"><span>Dice can’t leave the board or share a square</span><span>No luck: the same tip always gives the same number</span><span>Scoring a hand that doesn’t fit gives 0</span><span>Opposite faces add up to 7</span><span>Same dice for everyone, every day</span><span>Match the best line for 🥇</span><span>Tips and scores are final</span><span>💡 Hint suggests your next move</span></div>
   <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
@@ -497,7 +506,7 @@ function doReveal(){showBest=true;}
 function build(){render();}
 const target=()=>S.p.t;
 const bestLine=()=>{if(!S._best)S._best=solve(S.G,30);return S._best;};
-function render(){if(S.aim!=null&&S.s.scored.some(x=>x.h===S.aim))S.aim=null;stats();drawBoard();show();hands();scoreBar();endPanel();$('ctl').hidden=S.st!=='play';$('bUndo').disabled=S.st!=='play'||!S.acts.length||busy||!!anim;}
+function render(){if(S.aim!=null&&S.s.scored.some(x=>x.h===S.aim))S.aim=null;stats();drawBoard();show();hands();scoreBar();endPanel();}
 /* ---------- plan: which faces each die needs for the chosen hand (ignores blocking, so tips are "about") ---------- */
 const MSETS=(()=>{const out=[],a=[];const rec=st=>{if(a.length===5){out.push(a.slice());return;}for(let v=st;v<=6;v++){a.push(v);rec(v);a.pop();}};rec(1);return out;})();
 const PERMS=(()=>{const out=[];const rec=(a,rest)=>{if(!rest.length){out.push(a);return;}rest.forEach((x,k)=>rec(a.concat(x),rest.filter((_,j)=>j!==k)));};rec([],[0,1,2,3,4]);return out;})();
@@ -508,7 +517,7 @@ function planFor(h){const s=S.s,key=h+'|'+s.dice.map(d=>d[2]).join('');if(planCa
   if(planCache.size>400)planCache.clear();planCache.set(key,best);return best;}
 function step(){const G=S.G,s=S.s;if(S.st!=='play')return 0;if(S.aim==null)return 1;const fits=hits(G.hands[S.aim],tops(s));if(fits)return 3;return s.left>0&&s.turnTips<G.cap?2:4;}
 function stats(){const G=S.G,s=S.s,turn=Math.min(s.scored.length+1,G.hands.length);
-  const prog=G.hands.map((_,k)=>{const sc=s.scored[k];return `<i class="${sc?(sc.p?'w':'l'):k===s.scored.length&&S.st==='play'?'now':''}"></i>`;}).join('');
+  const prog=G.hands.map((_,k)=>{const sc=s.scored[k];return `<i class="${sc?(sc.p?'w':'l'):k===s.scored.length&&S.st==='play'?'now':''}">${sc?(sc.p?'✓':'✗'):''}</i>`;}).join('');
   const dots=[...Array(G.tips)].map((_,i)=>`<i class="${i<s.left?'on':''}"></i>`).join('');
   const st=step(),lab=['','Choose a hand','Tip the marked dice','Score it','Score it'][st];
   $('stats').innerHTML=`<div class="tbt1"><b>${S.st==='play'?`Turn ${turn} of ${G.hands.length}`:'Final'}</b><span class="prog">${prog}</span><span class="sc">Score <b>${S.sc.total}</b> / ${target()}</span></div>`
@@ -592,9 +601,9 @@ function show(){const play=S.st==='play';$('show').innerHTML='<span>'+(play?'Dic
   $('show').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;const i=+b.dataset.i;selectDie(S.sel===i?null:i);});}
 function hands(){const G=S.G,s=S.s,f=tops(s),play=S.st==='play';
   const order=G.hands.map((h,i)=>i).sort((a,b)=>{const sa=s.scored.some(x=>x.h===a),sb=s.scored.some(x=>x.h===b);if(sa!==sb)return sa?1:-1;if(!sa){const fa=hits(G.hands[a],f),fb=hits(G.hands[b],f);if(fa!==fb)return fa?-1:1;}return a-b;});
-  $('hands').innerHTML=`<p class="tbhl">${play?(S.aim==null?'Choose a hand to go for':'Going for (tap another to switch)'):'Hands'}</p>`+order.map(i=>{const h=G.hands[i],sc=s.scored.find(x=>x.h===i),fit=!sc&&hits(h,f),aim=S.aim===i;
+  let shownHead=false;$('hands').innerHTML=`<p class="tbhl">${play?(S.aim==null?'Choose a hand to go for':'Going for (tap another to switch)'):'Hands'}</p>`+order.map(i=>{const head=!shownHead&&s.scored.some(x=>x.h===i)&&play?(shownHead=true,'<p class="tbhl sc">Scored</p>'):'';return head+(()=>{const h=G.hands[i],sc=s.scored.find(x=>x.h===i),fit=!sc&&hits(h,f),aim=S.aim===i;
     const p=!sc&&play?planFor(i):null,est=sc?'':fit?'Fits now':p?`about ${p.c} tip${p.c===1?'':'s'}`:'';
-    return `<button type="button" class="tbhand${sc?(sc.p?' won':' lost'):''}${fit?' fit':''}${aim?' aim':''}" data-h="${i}" ${sc||!play?'disabled':''}><span>${h.t}</span><b>${sc?(sc.p?'✓ '+sc.p:'✗ 0'):h.p}</b><small>${sc?sc.f.join(' '):aim?'◎ Going for this · '+est:est}</small></button>`;}).join('');
+    return `<button type="button" class="tbhand${sc?(sc.p?' won':' lost'):''}${fit?' fit':''}${aim?' aim':''}" data-h="${i}" ${sc||!play?'disabled':''}><span>${h.t}</span><b>${sc?(sc.p?'✓ '+sc.p:'✗ 0'):h.p}</b><small>${sc?`Turn ${s.scored.findIndex(x=>x.h===i)+1} · ${sc.f.join(' ')}`:aim?'◎ Going for this · '+est:est}</small></button>`;})();}).join('');
   $('hands').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;const h=+b.dataset.h;S.aim=S.aim===h?null:h;S.sel=null;save();render();updateUI();
     if(S.aim!=null)$('board').scrollIntoView({behavior:'smooth',block:'center'});});}
 function scoreBar(){const b=$('bScore');if(!b)return;const G=S.G,s=S.s;if(S.st!=='play'||S.aim==null){b.hidden=true;return;}b.hidden=false;
@@ -602,8 +611,8 @@ function scoreBar(){const b=$('bScore');if(!b)return;const G=S.G,s=S.s;if(S.st!=
 $('bScore').onclick=()=>{if(S&&S.aim!=null)scoreHand(S.aim);};
 function scoreHand(h){if(!S||S.st!=='play'||anim||busy)return;const G=S.G,s=S.s;
   startPlay();act(G,s,'s'+h);S.acts=s.log.slice();S.sel=null;S.aim=null;S.sc={total:total(s)};save();render();updateUI();
-  const last=s.scored[s.scored.length-1];say(last.p?`+${last.p}: ${G.hands[h].t}`:`0 for ${G.hands[h].t}`,1500);if(s.scored.length>=G.hands.length)finish();else window.scrollTo({top:0,behavior:'smooth'});}
-$('bUndo').onclick=()=>{if(!S||S.st!=='play'||busy||anim||!S.acts.length)return;const last=S.acts.pop();recalc(S);S.sel=null;if(last[0]==='s')S.aim=+last.slice(1);save();render();updateUI();};
+  const last=s.scored[s.scored.length-1];turnResult(s.scored.length,G.hands[h].t,last.p);if(s.scored.length>=G.hands.length)finish();else window.scrollTo({top:0,behavior:'smooth'});}
+let trT=0;function turnResult(n,name,p){const b=$('turnRes');if(!b)return;b.className='tbres '+(p?'ok':'no');b.innerHTML=`<small>Turn ${n} scored</small><b>${p?'+'+p:'0'}</b><span>${name}</span>`;b.hidden=false;clearTimeout(trT);trT=setTimeout(()=>{b.hidden=true;},2200);}
 function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}pause();S.st='rev';showBest=true;save();build();updateUI();toast(`${S.sc.total} points, ${target()} needed.`);},600);}
 /* ---------- results ---------- */
 function rating(){const t=S.sc.total,b=S.p.best;if(t<target())return 'Missed';if(t>=b)return 'Gold';if(t>=Math.round((target()+b)/2))return 'Silver';return 'Bronze';}
