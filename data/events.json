@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T21:13:35.953Z",
+ "updated": "2026-12-10T09:45:27.466Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,55 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10000768-1796803200-1796824800@www.prospectpark.org",
-   "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
-   "start": "2026-12-09T08:00:00",
-   "end": "2026-12-09T14:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
-   "tags": [
-    "Food",
-    "Free",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2026-12-09/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025492-1796839200-1796844600@www.prospectpark.org",
-   "title": "Grand Army Plaza Menorah Lighting",
-   "start": "2026-12-09T18:00:00",
-   "end": "2026-12-09T19:30:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "The Largest Menorah in Brooklyn has been towering over New York since 1985 and is a must on everyone’s calendar, Jews and non-Jews alike. Every night of Chanukah, thousands celebrate with the accompaniment of live music…",
-   "tags": [
-    "Free",
-    "Holiday"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/Screen-Shot-2022-11-11-at-3.37.40-PM.png",
-   "url": "https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-09/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "bp:82782-1796839200-1796846400@www.brooklynbp.nyc.gov",
-   "title": "ULURP Public Hearing Meeting",
-   "start": "2026-12-09T18:00:00",
-   "end": "2026-12-09T20:00:00",
-   "allDay": false,
-   "location": "Brooklyn Borough Hall, 209 Joralemon St., Brooklyn, NY, 11201",
-   "summary": "Members of the public may register for a livestream of the hearing on Webex at: https://nycbp.webex.com/weblink/register/r095283de6d3305b633fe64d2f1a04e5e 1) 900 60th Street Rezoning A zoning map amendment from M1-1 to…",
-   "tags": [],
-   "image": "https://www.brooklynbp.nyc.gov/wp-content/uploads/2026/01/FINAL-ULURP-2026-Schedule-2-scaled-e1769702027860.jpg",
-   "url": "https://www.brooklynbp.nyc.gov/event/ulurp-public-hearing-meeting-10/",
-   "source": "bp",
-   "canceled": false
-  },
   {
    "id": "ppa:10019490-1796896800-1796914800@www.prospectpark.org",
    "title": "Sexual Health Mobile Medical Unit",
