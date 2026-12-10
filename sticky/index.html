@@ -714,9 +714,16 @@ async function checkDuelLink(){const code=new URLSearchParams(location.search).g
 const GHOSTS=false;/* ghosts off until more players */
 function homeDuel(){const lv=$('levels');if(!lv)return;let c=$('bDuelHome');if(!lbOn()){if(c)c.remove();return;}
   if(!c){c=document.createElement('button');c.type='button';c.id='bDuelHome';c.className='wl';c.onclick=duelFromHome;}
-  const st=status(LV[0]);c.innerHTML='<span><b>⚔️ Duel</b><small>'+(st==='done'?'Challenge a friend to beat your score':(GHOSTS?'Race a ghost or challenge a friend':'Win, then challenge a friend'))+'</small></span><span class="go">›</span>';
+  const st=status(LV[0]);c.innerHTML='<span><b>⚔️ Duel</b><small>'+(st==='done'?'Challenge a friend to beat your score':(GHOSTS?'Race a ghost or challenge a friend':'Challenge a friend to beat you'))+'</small></span><span class="go">›</span>';
   const pr=$('bPracHome');if(pr)lv.insertBefore(c,pr);else lv.appendChild(c);}
-async function duelFromHome(){const st=status(LV[0]),sv=saved(LV[0]);
+function skMenu(){let m=$('duMenu');if(m)m.remove();if(!$('skMenuCss')){const s=document.createElement('style');s.id='skMenuCss';s.textContent=`.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}.dusheet{width:min(100%,420px);background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}.dusheet>.btn{margin-top:12px}`;document.head.appendChild(s);}
+  const st=status(LV[0]),sv=saved(LV[0]),sub=st==='done'?'You won'+(sv&&sv.balls?' in '+(sv.balls.length||sv.balls)+' balls':''):st==='rev'?'Revealed today':st==='play'?'In progress':'Not played yet';
+  const act=st==='done'?'<button class="btn primary" type="button" data-dsend="1">⚔️ Send duel</button>':st==='rev'?'<button class="btn" type="button" disabled>No duel</button>':`<button class="btn" type="button" data-dplay="1">${st==='play'?'Continue':'Play'}</button>`;
+  m=document.createElement('div');m.id='duMenu';m.className='dumenu';
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Duel a friend"><h2>⚔️ Duel a friend</h2><p>Win today’s game, then send your link. Your friend faces the same batter and you both see who took the wicket sooner.</p><div class="durow"><span><b>Today’s game</b><small>${sub}</small></span>${act}</div><button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  document.body.appendChild(m);
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;m.remove();openLevel(LV[0]);if(t.dataset.dsend&&S&&S.st==='done')duelShare();};}
+async function duelFromHome(){if(!GHOSTS){skMenu();return;}const st=status(LV[0]),sv=saved(LV[0]);
   if(st==='rev'){toast('Win today’s game to challenge a friend. Try Practice!');return;}
   openLevel(LV[0]);
   if(st==='done')return;                        // results card opens with "Duel a friend"

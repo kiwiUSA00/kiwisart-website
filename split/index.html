@@ -1115,7 +1115,7 @@ function openDuels(){
     const st = store.get(key(lv), null), done = st && st.done;
     const sub = done ? (done.revealed ? 'Revealed today' : 'You: ' + fmt(done.time)) : (st && st.started ? 'In progress' : 'Not played yet');
     const act = done ? (done.revealed ? '<button class="btn" type="button" disabled>No duel</button>' : `<button class="btn primary" type="button" data-dsend="${lv}">⚔️ Send duel</button>`)
-      : GHOSTS ? `<button class="btn" type="button" data-dghost="${lv}">👻 Race a ghost</button>` : `<button class="btn" type="button" data-dplay="${lv}">Play first</button>`;
+      : GHOSTS ? `<button class="btn" type="button" data-dghost="${lv}">👻 Race a ghost</button>` : `<button class="btn" type="button" data-dplay="${lv}">${st && st.started ? 'Continue' : 'Play'}</button>`;
     return `<div class="drow"><span><b style="color:inherit">${LV[lv].name}</b><small>${sub}</small></span>${act}</div>`;
   }).join('');
   $('duelSheet').innerHTML = `<h2 style="text-align:center;margin:0">Duel a friend</h2>
