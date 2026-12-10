@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Posts"><meta name="description" content="A daily rugby kicking deduction puzzle. The coach misreads the conditions. Watch where your kicks really go, work out what is hidden, and hit the target score. Free, no sign-up."><meta property="og:title" content="Posts – Free Daily Rugby Kicking Puzzle"><meta property="og:description" content="Read the conditions. Build the model. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Posts, part of Games on kiwisart.com. Copyright (c) 2026 Troy Evans, kiwisart.com. All rights reserved. -->
+<title>Posts · Free Daily Rugby Kicking Puzzle | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+.psstats{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;font:700 .82rem var(--body);color:var(--mute);margin:2px auto 0}
+.psstats b{color:var(--ink);font-weight:900}
+.psdots{display:inline-flex;gap:3px}.psdots i{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:900 .62rem var(--body);font-style:normal;color:#fff;background:var(--card)}
+.psdots i.now{background:var(--ink)}.psdots i.p3{background:#2f8f46}.psdots i.p2{background:#58b06a}.psdots i.p1{background:#e0a92e}.psdots i.p0{background:#d6382d}
+.pschips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:6px auto 0;max-width:420px}
+.pschips span{padding:3px 8px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font:700 .74rem/1.3 var(--body);color:var(--ink)}
+.pswrap{width:min(100% - 16px,400px);margin:6px auto 0;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.pssvg{width:100%;height:auto;display:block}
+.psstand{fill:#5b6c86;opacity:.55}.psgrass{stroke:#2f5a2a;stroke-width:.6}.psmow{stroke:#fff;stroke-width:.5;opacity:.12}.psline{stroke:#fff;stroke-width:.8;opacity:.9}
+.pspost{stroke:#fff;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 .5px #141414)}.pspad{fill:#d6382d;stroke:#141414;stroke-width:.4}
+.pszone{fill:#fff;opacity:.14}
+.pswbg{fill:rgba(255,255,255,.85);stroke:#141414;stroke-width:.8}.pswarr{fill:none;stroke:#1d5fbf;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pswt{font:800 6px var(--body);fill:#141414;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:2px}
+.psrain{stroke:#cfe6ff;stroke-width:.6;opacity:.75}
+.psshd{fill:rgba(0,0,0,.25)}.psdef{fill:#d6382d;stroke:#141414;stroke-width:.4}.pshead{fill:#f2d3b0;stroke:#141414;stroke-width:.35}
+.psball{fill:#c8743a;stroke:#141414;stroke-width:.8}
+.pscoachm{fill:none;stroke:#fff;stroke-width:1.3;stroke-dasharray:2 1.4;filter:drop-shadow(0 0 .6px #141414)}.pscoachm.old{opacity:.7}
+.pscl{font:800 4.6px var(--body);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#141414;stroke-width:1.2px}
+.psland{stroke:#141414;stroke-width:.8}.psland.ok{fill:#58d06a}.psland.no{fill:#ff5a4f}
+.psbig{font:900 15px var(--body);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#141414;stroke-width:3px;letter-spacing:.02em}.psbig.no{fill:#ffd0cc}
+.psout{min-height:2.6em}
+.psctl{width:min(100% - 16px,420px);margin:2px auto 0;display:flex;flex-direction:column;gap:6px}
+.psctl.off{display:none}
+.psrow{display:grid;grid-template-columns:58px 1fr 44px;align-items:center;gap:8px;font:800 .85rem var(--body);color:var(--ink)}
+.psrow b{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.psrow input{width:100%;accent-color:#2f8f46;height:28px}
+.pscoach{margin:0;text-align:center;font:600 .85rem var(--body);color:var(--mute)}.pscoach b{color:var(--ink)}
+.psctl .go{align-self:center;min-width:160px;background:var(--ink);color:var(--card)}
+.psmodel{width:min(100% - 16px,420px);margin:8px auto 0}
+.psmodel h3,.pslog h3{margin:8px 0 6px;font:900 1rem var(--body);text-align:left}
+.psmodel p{margin:0 0 6px;padding:8px 10px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);text-align:left;font:600 .85rem/1.4 var(--body)}
+.psmodel p.dom{border:2px solid #e0a92e}.psmodel p span{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);font:800 .7rem var(--body)}
+.psmodel p.disc{border-style:dashed}
+.pslog{width:min(100% - 16px,420px);margin:6px auto 0}
+.pslog .ln{display:flex;flex-direction:column;gap:2px;padding:8px 10px;margin:0 0 6px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--line);text-align:left;font:600 .84rem/1.35 var(--body)}
+.pslog .ln small{color:var(--mute);font:600 .72rem/1.35 var(--body)}.pslog .ln b{font-weight:900}
+.pslog .ln.good{border-left-color:#2f8f46}.pslog .ln.mid{border-left-color:#e0a92e}.pslog .ln.bad{border-left-color:#d6382d}.pslog .ln.hint{border-left-color:#e0a92e}
+.pslog .ins{font-weight:800}
+.psprac{display:flex;justify-content:center;margin:10px 0}
+.wlogo .psb1{animation:psb 2.6s ease-in-out infinite}
+@keyframes psb{0%{transform:translate(0,0) rotate(0)}60%{transform:translate(0,-70px) rotate(300deg)}61%,100%{transform:translate(0,-70px) rotate(300deg);opacity:0}}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
+
+</style><style>/* level buttons: two per row, to leave room for ads */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+</style>
+
+<link rel="canonical" href="https://kiwisart.com/posts/"><meta property="og:url" content="https://kiwisart.com/posts/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/posts.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Posts: Read the conditions. Build the model."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Posts – Free Daily Rugby Kicking Puzzle"><meta name="twitter:description" content="A daily rugby kicking deduction puzzle. The coach misreads the conditions. Watch where your kicks really go, work out what is hidden, and hit the target score. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/posts.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Posts", "url": "https://kiwisart.com/posts/", "description": "A daily rugby kicking deduction puzzle. The coach misreads the conditions. Watch where your kicks really go, work out what is hidden, and hit the target score. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/posts.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Troy Evans"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Posts", "item": "https://kiwisart.com/posts/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Posts logo: a smiling rugby ball flying up between tall white posts">
+<svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="92" ry="8" fill="rgba(20,20,20,.16)"/>
+  <path d="M30 182 L104 120 L156 120 L230 182 Z" fill="#7fbf55" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M96 124 V14 M164 124 V14 M96 86 H164" stroke="#141414" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <path d="M96 124 V14 M164 124 V14 M96 86 H164" stroke="#fffdf6" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <g class="psb1" style="transform-box:fill-box;transform-origin:center"><g transform="translate(130 150) rotate(-25)"><ellipse rx="26" ry="17" fill="#c8743a" stroke="#141414" stroke-width="5"/><path d="M-10 0 H10 M-5 -4 V4 M0 -4 V4 M5 -4 V4" stroke="#fffdf6" stroke-width="2.4" stroke-linecap="round"/></g>
+  <g transform="translate(130 150)"><circle cx="-8" cy="-2" r="3.4" fill="#141414"/><circle cx="8" cy="-2" r="3.4" fill="#141414"/><circle cx="-14" cy="6" r="3" fill="#f5a04c"/><circle cx="14" cy="6" r="3" fill="#f5a04c"/></g></g>
+</svg>
+  </div>
+  <p class="umb">Games</p><h1>Posts</h1>
+  <p class="tag">Read the conditions. Build the model.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+</section>
+
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand">
+      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><path d="M30 92 V18 M74 92 V18 M30 62 H74" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="52" cy="40" rx="11" ry="7" fill="#c8743a" stroke="currentColor" stroke-width="3" transform="rotate(-30 52 40)"/></svg>
+      <div><p class="umb">Games</p><h1>Posts</h1><p class="day" id="dayChip"></p></div>
+    </div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar" id="bar">
+    <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
+    <button class="btn" id="bHint" type="button">Hint</button>
+    <button class="btn reveal" id="bReveal" type="button">Reveal</button>
+  </div>
+  <div class="psstats" id="stats"></div>
+  <div class="pschips" id="cond"></div>
+  <div class="pswrap"><svg class="pssvg" id="ov" viewBox="0 0 200 150" role="img" aria-label="Rugby posts seen from behind the kicker"></svg></div>
+  <p class="status psout" id="msg" aria-live="polite"></p>
+  <div class="psctl" id="ctl">
+    <label class="psrow"><span>Power</span><input type="range" id="iP" min="30" max="100" step="1"><b id="vP"></b></label>
+    <label class="psrow"><span>Height</span><input type="range" id="iH" min="5" max="95" step="1"><b id="vH"></b></label>
+    <label class="psrow"><span>Curve</span><input type="range" id="iC" min="-50" max="50" step="1"><b id="vC"></b></label>
+    <p class="pscoach" id="coach"></p>
+    <button class="btn go" id="bGo" type="button">Kick ▶</button>
+  </div>
+  <div class="psmodel" id="model"></div>
+  <div class="pslog" id="log" aria-live="polite"></div>
+  <div class="psprac" id="prac"></div>
+
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div>
+  <h2 id="howTitle">Read the conditions</h2>
+  <p class="hi"><b>Goal:</b> You’re the kicker. Your coach misreads today’s conditions. Learn what’s really going on and score enough points from your kicks.</p>
+  <div class="vis" aria-hidden="true"><svg viewBox="0 0 220 80" width="250"><rect x="0" y="0" width="220" height="80" rx="10" fill="#d9efff"/><path d="M40 80 L90 40 L130 40 L180 80 Z" fill="#7fbf55"/><path d="M96 44 V6 M124 44 V6 M96 30 H124" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="20" r="4.5" fill="none" stroke="#141414" stroke-width="1.4" stroke-dasharray="2.5 1.8"/><text x="110" y="11" font-family="Arial" font-weight="700" font-size="6.5" text-anchor="middle" fill="#141414">coach</text><circle cx="132" cy="20" r="4" fill="#ff5a4f" stroke="#141414"/><path d="M114.5 20 H127" stroke="#d6382d" stroke-width="1.4" marker-end="none"/><text x="160" y="23" font-family="Arial" font-weight="700" font-size="7" fill="#d6382d">real kick</text></svg></div>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style><style>.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style><ol class="hs"><li><span class="n">1</span><span class="e">🎚️</span><span>Set <b>power</b>, <b>height</b> and <b>curve</b></span></li><li><span class="n">2</span><span class="e">🧢</span><span>The dashed ring shows where the <b>coach expects</b> the ball to go. Then Kick</span></li><li><span class="n">3</span><span class="e">🔍</span><span>See where it <b>really</b> went and read the match notes</span></li><li><span class="n">4</span><span class="e">🎯</span><span>Work out what the coach is missing and aim around it</span></li></ol>
+  <div class="hk"><span>Perfect +3 · Good +2 · Narrow +1</span><span>Reach the target score</span><span>Hidden: wind, rain, turf or rush</span><span>Adapt early for 🥇</span><span>💡 Hint names the biggest factor</span></div>
+  
+<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+</div></div>
+
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow">Puzzle complete</div>
+  <h2 id="wTitle">Over the posts!</h2>
+  <p class="wsent" id="wSent"></p>
+  <div class="big" id="wTime">0:00</div>
+  <span class="badge" id="wBadge">Solved</span>
+  <div class="cstats"><div class="cstat"><b id="wHints">0</b><span>Hints</span></div><div class="cstat"><b id="wMist">0</b><span>Points</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div><div class="cstat"><b id="wStreak">0</b><span>Streak</span></div></div>
+  <div class="lbask" id="gp">
+    <h3>🏆 Get on today's leaderboard</h3>
+    <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
+    <p class="lbn" id="postNote"></p>
+  </div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts">
+    <button class="btn primary" id="bShare" type="button">Share</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
+    <button class="btn" id="bNext" type="button">Next level</button>
+    <button class="btn" id="bWHome" type="button">Home</button>
+  </div>
+  <div class="ad" id="ad3"></div>
+</div></div>
+
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Leaderboard</div>
+  <div class="lbtabs" id="lbLv"></div>
+  <div class="lbtabs" id="lbRange"><button class="lbt" data-r="1" aria-pressed="true">Today</button><button class="lbt" data-r="7" aria-pressed="false">Last 7 days</button></div>
+  <div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../tally/config.js" onerror="void 0"></script>
+<script src="config.js" onerror="void 0"></script>
+<script>window.POSTS_BANK={"easy":[{"s":20261206033},{"s":20261207005},{"s":20261208007},{"s":20261209020},{"s":20261210},{"s":20261211013},{"s":20261212004},{"s":20261213034},{"s":20261214001},{"s":20261215001},{"s":20261216},{"s":20261217},{"s":20261218015},{"s":20261219003},{"s":20261220012},{"s":20261221001},{"s":20261222017},{"s":20261223002},{"s":20261224004},{"s":20261225007},{"s":20261226001},{"s":20261227},{"s":20261228011},{"s":20261229},{"s":20261230001},{"s":20261231002},{"s":20270101011},{"s":20270102008},{"s":20270103011},{"s":20270104007},{"s":20270105001},{"s":20270106006},{"s":20270107007},{"s":20270108005},{"s":20270109015},{"s":20270110016},{"s":20270111015},{"s":20270112007},{"s":20270113001},{"s":20270114010},{"s":20270115004},{"s":20270116001},{"s":20270117014},{"s":20270118007},{"s":20270119004},{"s":20270120005},{"s":20270121026},{"s":20270122010},{"s":20270123008},{"s":20270124025},{"s":20270125018},{"s":20270126011},{"s":20270127005},{"s":20270128014},{"s":20270129004},{"s":20270130014},{"s":20270131006},{"s":20270201011},{"s":20270202027},{"s":20270203007},{"s":20270204032},{"s":20270205},{"s":20270206},{"s":20270207017},{"s":20270208011},{"s":20270209},{"s":20270210011},{"s":20270211001},{"s":20270212008},{"s":20270213002},{"s":20270214008},{"s":20270215015},{"s":20270216003},{"s":20270217},{"s":20270218007},{"s":20270219005},{"s":20270220003},{"s":20270221002},{"s":20270222},{"s":20270223015},{"s":20270224008},{"s":20270225002},{"s":20270226},{"s":20270227006},{"s":20270228013},{"s":20270301017},{"s":20270302019},{"s":20270303007},{"s":20270304037},{"s":20270305002},{"s":20270306002},{"s":20270307},{"s":20270308024},{"s":20270309001},{"s":20270310006},{"s":20270311008},{"s":20270312002},{"s":20270313003},{"s":20270314006},{"s":20270315},{"s":20270316011},{"s":20270317006},{"s":20270318004},{"s":20270319006},{"s":20270320},{"s":20270321014},{"s":20270322017},{"s":20270323007},{"s":20270324014},{"s":20270325005},{"s":20270326017},{"s":20270327},{"s":20270328012},{"s":20270329018},{"s":20270330014},{"s":20270331001},{"s":20270401018},{"s":20270402007},{"s":20270403005},{"s":20270404026},{"s":20270405005},{"s":20270406003},{"s":20270407011},{"s":20270408002},{"s":20270409001},{"s":20270410004},{"s":20270411009},{"s":20270412023},{"s":20270413026},{"s":20270414},{"s":20270415002},{"s":20270416002},{"s":20270417006},{"s":20270418008},{"s":20270419019},{"s":20270420003},{"s":20270421003},{"s":20270422003},{"s":20270423001},{"s":20270424008},{"s":20270425004},{"s":20270426},{"s":20270427010},{"s":20270428004},{"s":20270429022},{"s":20270430004},{"s":20270501023},{"s":20270502004},{"s":20270503013},{"s":20270504034},{"s":20270505009},{"s":20270506003},{"s":20270507010},{"s":20270508005},{"s":20270509015},{"s":20270510006},{"s":20270511},{"s":20270512006},{"s":20270513002},{"s":20270514036},{"s":20270515007},{"s":20270516003},{"s":20270517004},{"s":20270518008},{"s":20270519013},{"s":20270520011},{"s":20270521022},{"s":20270522002},{"s":20270523004},{"s":20270524018},{"s":20270525011},{"s":20270526008},{"s":20270527025},{"s":20270528001},{"s":20270529},{"s":20270530024},{"s":20270531015},{"s":20270601007},{"s":20270602033},{"s":20270603007},{"s":20270604003},{"s":20270605031},{"s":20270606002},{"s":20270607},{"s":20270608034},{"s":20270609009},{"s":20270610001},{"s":20270611013},{"s":20270612},{"s":20270613012},{"s":20270614017},{"s":20270615018},{"s":20270616},{"s":20270617012},{"s":20270618001},{"s":20270619002},{"s":20270620003},{"s":20270621},{"s":20270622},{"s":20270623},{"s":20270624026},{"s":20270625009},{"s":20270626012},{"s":20270627},{"s":20270628003},{"s":20270629001},{"s":20270630},{"s":20270701013},{"s":20270702009},{"s":20270703007},{"s":20270704003},{"s":20270705022},{"s":20270706005},{"s":20270707014},{"s":20270708015},{"s":20270709004},{"s":20270710005},{"s":20270711001},{"s":20270712004},{"s":20270713028},{"s":20270714014},{"s":20270715009},{"s":20270716008},{"s":20270717002},{"s":20270718004},{"s":20270719014},{"s":20270720025},{"s":20270721029},{"s":20270722},{"s":20270723002},{"s":20270724003},{"s":20270725033},{"s":20270726003},{"s":20270727006},{"s":20270728005},{"s":20270729007},{"s":20270730010},{"s":20270731005},{"s":20270801012},{"s":20270802008},{"s":20270803004},{"s":20270804035},{"s":20270805006},{"s":20270806001},{"s":20270807010},{"s":20270808038},{"s":20270809001},{"s":20270810001},{"s":20270811001},{"s":20270812003},{"s":20270813018},{"s":20270814018},{"s":20270815012},{"s":20270816001},{"s":20270817003},{"s":20270818002},{"s":20270819001},{"s":20270820001},{"s":20270821018},{"s":20270822002},{"s":20270823002},{"s":20270824006},{"s":20270825013},{"s":20270826022},{"s":20270827004},{"s":20270828005},{"s":20270829002},{"s":20270830002},{"s":20270831023},{"s":20270901003},{"s":20270902016},{"s":20270903001},{"s":20270904003},{"s":20270905010},{"s":20270906009},{"s":20270907005},{"s":20270908009},{"s":20270909003},{"s":20270910002},{"s":20270911014},{"s":20270912004},{"s":20270913},{"s":20270914025},{"s":20270915},{"s":20270916003},{"s":20270917003},{"s":20270918002},{"s":20270919001},{"s":20270920011},{"s":20270921012},{"s":20270922008},{"s":20270923012},{"s":20270924016},{"s":20270925016},{"s":20270926009},{"s":20270927004},{"s":20270928005},{"s":20270929003},{"s":20270930},{"s":20271001009},{"s":20271002019},{"s":20271003008},{"s":20271004013},{"s":20271005008},{"s":20271006003},{"s":20271007012},{"s":20271008001},{"s":20271009},{"s":20271010},{"s":20271011023},{"s":20271012010},{"s":20271013003},{"s":20271014017},{"s":20271015025},{"s":20271016004},{"s":20271017015},{"s":20271018006},{"s":20271019025},{"s":20271020002},{"s":20271021010},{"s":20271022001},{"s":20271023001},{"s":20271024010},{"s":20271025003},{"s":20271026006},{"s":20271027},{"s":20271028005},{"s":20271029003},{"s":20271030058},{"s":20271031001},{"s":20271101009},{"s":20271102010},{"s":20271103045},{"s":20271104001},{"s":20271105},{"s":20271106},{"s":20271107023},{"s":20271108008},{"s":20271109011},{"s":20271110},{"s":20271111030},{"s":20271112022},{"s":20271113009},{"s":20271114},{"s":20271115041},{"s":20271116001},{"s":20271117},{"s":20271118001},{"s":20271119005},{"s":20271120004},{"s":20271121},{"s":20271122001},{"s":20271123010},{"s":20271124015},{"s":20271125008},{"s":20271126},{"s":20271127008},{"s":20271128},{"s":20271129003},{"s":20271130007},{"s":20271201021},{"s":20271202023},{"s":20271203002},{"s":20271204038},{"s":20271205007},{"s":20271206006},{"s":20271207},{"s":20271208047},{"s":20271209013},{"s":20271210004},{"s":20271211010},{"s":20271212005},{"s":20271213017},{"s":20271214005},{"s":20271215007},{"s":20271216017},{"s":20271217010},{"s":20271218013},{"s":20271219010},{"s":20271220038},{"s":20271221},{"s":20271222003},{"s":20271223014},{"s":20271224030},{"s":20271225002},{"s":20271226017},{"s":20271227001},{"s":20271228007},{"s":20271229004},{"s":20271230014},{"s":20271231028},{"s":20280101007},{"s":20280102020},{"s":20280103012},{"s":20280104005},{"s":20280105},{"s":20280106004},{"s":20280107017},{"s":20280108001},{"s":20280109006},{"s":20280110005},{"s":20280111009},{"s":20280112001},{"s":20280113006},{"s":20280114017},{"s":20280115001}],"medium":[{"s":20261206003},{"s":20261207003},{"s":20261208001},{"s":20261209},{"s":20261210006},{"s":20261211004},{"s":20261212},{"s":20261213002},{"s":20261214006},{"s":20261215001},{"s":20261216001},{"s":20261217},{"s":20261218001},{"s":20261219},{"s":20261220},{"s":20261221005},{"s":20261222002},{"s":20261223001},{"s":20261224002},{"s":20261225003},{"s":20261226},{"s":20261227},{"s":20261228},{"s":20261229001},{"s":20261230004},{"s":20261231001},{"s":20270101010},{"s":20270102003},{"s":20270103},{"s":20270104001},{"s":20270105005},{"s":20270106},{"s":20270107010},{"s":20270108},{"s":20270109006},{"s":20270110003},{"s":20270111},{"s":20270112002},{"s":20270113005},{"s":20270114002},{"s":20270115005},{"s":20270116001},{"s":20270117009},{"s":20270118003},{"s":20270119007},{"s":20270120003},{"s":20270121004},{"s":20270122004},{"s":20270123004},{"s":20270124002},{"s":20270125006},{"s":20270126010},{"s":20270127},{"s":20270128007},{"s":20270129},{"s":20270130003},{"s":20270131004},{"s":20270201002},{"s":20270202002},{"s":20270203002},{"s":20270204002},{"s":20270205005},{"s":20270206002},{"s":20270207004},{"s":20270208},{"s":20270209005},{"s":20270210001},{"s":20270211001},{"s":20270212007},{"s":20270213002},{"s":20270214009},{"s":20270215007},{"s":20270216},{"s":20270217003},{"s":20270218},{"s":20270219013},{"s":20270220},{"s":20270221001},{"s":20270222},{"s":20270223002},{"s":20270224003},{"s":20270225005},{"s":20270226},{"s":20270227001},{"s":20270228001},{"s":20270301001},{"s":20270302001},{"s":20270303006},{"s":20270304001},{"s":20270305},{"s":20270306002},{"s":20270307006},{"s":20270308001},{"s":20270309001},{"s":20270310007},{"s":20270311},{"s":20270312010},{"s":20270313001},{"s":20270314001},{"s":20270315},{"s":20270316002},{"s":20270317001},{"s":20270318006},{"s":20270319003},{"s":20270320001},{"s":20270321},{"s":20270322},{"s":20270323},{"s":20270324001},{"s":20270325},{"s":20270326001},{"s":20270327003},{"s":20270328001},{"s":20270329001},{"s":20270330008},{"s":20270331001},{"s":20270401001},{"s":20270402},{"s":20270403001},{"s":20270404001},{"s":20270405001},{"s":20270406},{"s":20270407},{"s":20270408001},{"s":20270409},{"s":20270410001},{"s":20270411002},{"s":20270412001},{"s":20270413006},{"s":20270414},{"s":20270415001},{"s":20270416007},{"s":20270417002},{"s":20270418003},{"s":20270419005},{"s":20270420003},{"s":20270421002},{"s":20270422},{"s":20270423},{"s":20270424006},{"s":20270425004},{"s":20270426},{"s":20270427},{"s":20270428},{"s":20270429001},{"s":20270430},{"s":20270501},{"s":20270502001},{"s":20270503},{"s":20270504},{"s":20270505},{"s":20270506},{"s":20270507002},{"s":20270508001},{"s":20270509002},{"s":20270510001},{"s":20270511},{"s":20270512002},{"s":20270513001},{"s":20270514006},{"s":20270515005},{"s":20270516003},{"s":20270517004},{"s":20270518009},{"s":20270519001},{"s":20270520004},{"s":20270521005},{"s":20270522003},{"s":20270523002},{"s":20270524001},{"s":20270525001},{"s":20270526013},{"s":20270527003},{"s":20270528002},{"s":20270529},{"s":20270530},{"s":20270531004},{"s":20270601001},{"s":20270602002},{"s":20270603001},{"s":20270604014},{"s":20270605002},{"s":20270606002},{"s":20270607001},{"s":20270608},{"s":20270609001},{"s":20270610002},{"s":20270611001},{"s":20270612002},{"s":20270613001},{"s":20270614003},{"s":20270615004},{"s":20270616},{"s":20270617001},{"s":20270618004},{"s":20270619002},{"s":20270620003},{"s":20270621001},{"s":20270622005},{"s":20270623001},{"s":20270624003},{"s":20270625001},{"s":20270626003},{"s":20270627},{"s":20270628001},{"s":20270629007},{"s":20270630010},{"s":20270701001},{"s":20270702002},{"s":20270703006},{"s":20270704006},{"s":20270705006},{"s":20270706},{"s":20270707001},{"s":20270708},{"s":20270709001},{"s":20270710001},{"s":20270711},{"s":20270712001},{"s":20270713002},{"s":20270714010},{"s":20270715005},{"s":20270716003},{"s":20270717003},{"s":20270718},{"s":20270719002},{"s":20270720002},{"s":20270721},{"s":20270722009},{"s":20270723005},{"s":20270724006},{"s":20270725005},{"s":20270726009},{"s":20270727001},{"s":20270728001},{"s":20270729},{"s":20270730001},{"s":20270731003},{"s":20270801001},{"s":20270802001},{"s":20270803002},{"s":20270804007},{"s":20270805},{"s":20270806002},{"s":20270807003},{"s":20270808},{"s":20270809005},{"s":20270810003},{"s":20270811},{"s":20270812002},{"s":20270813},{"s":20270814002},{"s":20270815003},{"s":20270816004},{"s":20270817},{"s":20270818001},{"s":20270819007},{"s":20270820002},{"s":20270821},{"s":20270822003},{"s":20270823001},{"s":20270824001},{"s":20270825001},{"s":20270826004},{"s":20270827012},{"s":20270828},{"s":20270829},{"s":20270830002},{"s":20270831005},{"s":20270901008},{"s":20270902001},{"s":20270903001},{"s":20270904},{"s":20270905001},{"s":20270906002},{"s":20270907},{"s":20270908004},{"s":20270909001},{"s":20270910},{"s":20270911},{"s":20270912},{"s":20270913},{"s":20270914001},{"s":20270915001},{"s":20270916001},{"s":20270917},{"s":20270918},{"s":20270919},{"s":20270920001},{"s":20270921001},{"s":20270922001},{"s":20270923},{"s":20270924004},{"s":20270925},{"s":20270926001},{"s":20270927},{"s":20270928},{"s":20270929006},{"s":20270930},{"s":20271001},{"s":20271002001},{"s":20271003006},{"s":20271004001},{"s":20271005},{"s":20271006},{"s":20271007},{"s":20271008001},{"s":20271009001},{"s":20271010003},{"s":20271011},{"s":20271012001},{"s":20271013008},{"s":20271014},{"s":20271015},{"s":20271016002},{"s":20271017017},{"s":20271018004},{"s":20271019005},{"s":20271020},{"s":20271021},{"s":20271022},{"s":20271023},{"s":20271024003},{"s":20271025003},{"s":20271026},{"s":20271027002},{"s":20271028},{"s":20271029},{"s":20271030001},{"s":20271031},{"s":20271101001},{"s":20271102009},{"s":20271103002},{"s":20271104005},{"s":20271105001},{"s":20271106002},{"s":20271107},{"s":20271108},{"s":20271109001},{"s":20271110001},{"s":20271111001},{"s":20271112},{"s":20271113},{"s":20271114},{"s":20271115001},{"s":20271116001},{"s":20271117},{"s":20271118001},{"s":20271119003},{"s":20271120003},{"s":20271121005},{"s":20271122},{"s":20271123001},{"s":20271124002},{"s":20271125002},{"s":20271126},{"s":20271127005},{"s":20271128002},{"s":20271129},{"s":20271130003},{"s":20271201},{"s":20271202007},{"s":20271203001},{"s":20271204005},{"s":20271205001},{"s":20271206},{"s":20271207003},{"s":20271208011},{"s":20271209001},{"s":20271210005},{"s":20271211},{"s":20271212003},{"s":20271213001},{"s":20271214},{"s":20271215},{"s":20271216},{"s":20271217},{"s":20271218},{"s":20271219004},{"s":20271220},{"s":20271221},{"s":20271222003},{"s":20271223},{"s":20271224},{"s":20271225},{"s":20271226001},{"s":20271227012},{"s":20271228003},{"s":20271229001},{"s":20271230},{"s":20271231},{"s":20280101006},{"s":20280102001},{"s":20280103008},{"s":20280104003},{"s":20280105001},{"s":20280106},{"s":20280107002},{"s":20280108},{"s":20280109},{"s":20280110},{"s":20280111003},{"s":20280112009},{"s":20280113},{"s":20280114002},{"s":20280115001}],"hard":[{"s":20261206001},{"s":20261207},{"s":20261208004},{"s":20261209002},{"s":20261210},{"s":20261211001},{"s":20261212002},{"s":20261213002},{"s":20261214002},{"s":20261215004},{"s":20261216001},{"s":20261217002},{"s":20261218003},{"s":20261219},{"s":20261220001},{"s":20261221001},{"s":20261222},{"s":20261223006},{"s":20261224006},{"s":20261225004},{"s":20261226},{"s":20261227006},{"s":20261228},{"s":20261229003},{"s":20261230002},{"s":20261231},{"s":20270101},{"s":20270102001},{"s":20270103004},{"s":20270104005},{"s":20270105},{"s":20270106},{"s":20270107005},{"s":20270108003},{"s":20270109001},{"s":20270110004},{"s":20270111},{"s":20270112},{"s":20270113},{"s":20270114},{"s":20270115005},{"s":20270116},{"s":20270117},{"s":20270118003},{"s":20270119004},{"s":20270120002},{"s":20270121014},{"s":20270122002},{"s":20270123},{"s":20270124002},{"s":20270125},{"s":20270126},{"s":20270127},{"s":20270128001},{"s":20270129001},{"s":20270130005},{"s":20270131001},{"s":20270201},{"s":20270202003},{"s":20270203},{"s":20270204},{"s":20270205},{"s":20270206003},{"s":20270207010},{"s":20270208002},{"s":20270209001},{"s":20270210011},{"s":20270211003},{"s":20270212003},{"s":20270213005},{"s":20270214001},{"s":20270215002},{"s":20270216003},{"s":20270217},{"s":20270218005},{"s":20270219004},{"s":20270220002},{"s":20270221},{"s":20270222002},{"s":20270223002},{"s":20270224002},{"s":20270225002},{"s":20270226},{"s":20270227},{"s":20270228},{"s":20270301002},{"s":20270302002},{"s":20270303},{"s":20270304001},{"s":20270305},{"s":20270306002},{"s":20270307003},{"s":20270308001},{"s":20270309002},{"s":20270310001},{"s":20270311001},{"s":20270312010},{"s":20270313001},{"s":20270314},{"s":20270315004},{"s":20270316},{"s":20270317008},{"s":20270318},{"s":20270319003},{"s":20270320002},{"s":20270321002},{"s":20270322006},{"s":20270323003},{"s":20270324001},{"s":20270325008},{"s":20270326},{"s":20270327002},{"s":20270328},{"s":20270329003},{"s":20270330},{"s":20270331002},{"s":20270401002},{"s":20270402005},{"s":20270403},{"s":20270404004},{"s":20270405004},{"s":20270406004},{"s":20270407},{"s":20270408002},{"s":20270409004},{"s":20270410004},{"s":20270411004},{"s":20270412004},{"s":20270413002},{"s":20270414},{"s":20270415004},{"s":20270416003},{"s":20270417001},{"s":20270418003},{"s":20270419003},{"s":20270420005},{"s":20270421001},{"s":20270422},{"s":20270423},{"s":20270424},{"s":20270425001},{"s":20270426001},{"s":20270427010},{"s":20270428002},{"s":20270429001},{"s":20270430001},{"s":20270501006},{"s":20270502003},{"s":20270503001},{"s":20270504001},{"s":20270505002},{"s":20270506007},{"s":20270507},{"s":20270508003},{"s":20270509003},{"s":20270510001},{"s":20270511001},{"s":20270512003},{"s":20270513},{"s":20270514002},{"s":20270515010},{"s":20270516002},{"s":20270517004},{"s":20270518014},{"s":20270519005},{"s":20270520},{"s":20270521001},{"s":20270522008},{"s":20270523002},{"s":20270524017},{"s":20270525001},{"s":20270526},{"s":20270527002},{"s":20270528002},{"s":20270529006},{"s":20270530},{"s":20270531003},{"s":20270601004},{"s":20270602},{"s":20270603001},{"s":20270604009},{"s":20270605002},{"s":20270606001},{"s":20270607001},{"s":20270608003},{"s":20270609005},{"s":20270610},{"s":20270611001},{"s":20270612001},{"s":20270613001},{"s":20270614002},{"s":20270615},{"s":20270616006},{"s":20270617},{"s":20270618001},{"s":20270619},{"s":20270620},{"s":20270621001},{"s":20270622001},{"s":20270623001},{"s":20270624001},{"s":20270625003},{"s":20270626001},{"s":20270627},{"s":20270628001},{"s":20270629},{"s":20270630004},{"s":20270701006},{"s":20270702},{"s":20270703001},{"s":20270704004},{"s":20270705},{"s":20270706002},{"s":20270707},{"s":20270708002},{"s":20270709},{"s":20270710},{"s":20270711001},{"s":20270712},{"s":20270713003},{"s":20270714001},{"s":20270715005},{"s":20270716},{"s":20270717003},{"s":20270718004},{"s":20270719},{"s":20270720002},{"s":20270721004},{"s":20270722004},{"s":20270723004},{"s":20270724},{"s":20270725002},{"s":20270726},{"s":20270727005},{"s":20270728},{"s":20270729005},{"s":20270730011},{"s":20270731},{"s":20270801004},{"s":20270802},{"s":20270803001},{"s":20270804001},{"s":20270805},{"s":20270806006},{"s":20270807005},{"s":20270808},{"s":20270809002},{"s":20270810004},{"s":20270811001},{"s":20270812},{"s":20270813},{"s":20270814003},{"s":20270815002},{"s":20270816001},{"s":20270817},{"s":20270818001},{"s":20270819001},{"s":20270820002},{"s":20270821004},{"s":20270822},{"s":20270823},{"s":20270824001},{"s":20270825001},{"s":20270826002},{"s":20270827003},{"s":20270828001},{"s":20270829},{"s":20270830},{"s":20270831001},{"s":20270901},{"s":20270902001},{"s":20270903},{"s":20270904003},{"s":20270905003},{"s":20270906013},{"s":20270907},{"s":20270908008},{"s":20270909002},{"s":20270910001},{"s":20270911001},{"s":20270912002},{"s":20270913001},{"s":20270914},{"s":20270915},{"s":20270916002},{"s":20270917002},{"s":20270918002},{"s":20270919003},{"s":20270920},{"s":20270921002},{"s":20270922},{"s":20270923},{"s":20270924},{"s":20270925002},{"s":20270926002},{"s":20270927005},{"s":20270928004},{"s":20270929006},{"s":20270930},{"s":20271001004},{"s":20271002},{"s":20271003010},{"s":20271004001},{"s":20271005},{"s":20271006001},{"s":20271007001},{"s":20271008002},{"s":20271009001},{"s":20271010},{"s":20271011005},{"s":20271012},{"s":20271013},{"s":20271014},{"s":20271015},{"s":20271016008},{"s":20271017},{"s":20271018005},{"s":20271019012},{"s":20271020002},{"s":20271021004},{"s":20271022},{"s":20271023},{"s":20271024},{"s":20271025003},{"s":20271026},{"s":20271027004},{"s":20271028},{"s":20271029},{"s":20271030004},{"s":20271031002},{"s":20271101},{"s":20271102},{"s":20271103019},{"s":20271104003},{"s":20271105001},{"s":20271106001},{"s":20271107001},{"s":20271108},{"s":20271109},{"s":20271110},{"s":20271111},{"s":20271112},{"s":20271113002},{"s":20271114001},{"s":20271115007},{"s":20271116018},{"s":20271117005},{"s":20271118002},{"s":20271119002},{"s":20271120},{"s":20271121001},{"s":20271122001},{"s":20271123003},{"s":20271124005},{"s":20271125},{"s":20271126003},{"s":20271127006},{"s":20271128002},{"s":20271129},{"s":20271130},{"s":20271201002},{"s":20271202003},{"s":20271203001},{"s":20271204002},{"s":20271205004},{"s":20271206002},{"s":20271207},{"s":20271208002},{"s":20271209},{"s":20271210007},{"s":20271211002},{"s":20271212003},{"s":20271213},{"s":20271214005},{"s":20271215001},{"s":20271216001},{"s":20271217003},{"s":20271218},{"s":20271219002},{"s":20271220},{"s":20271221007},{"s":20271222},{"s":20271223001},{"s":20271224},{"s":20271225001},{"s":20271226001},{"s":20271227},{"s":20271228009},{"s":20271229004},{"s":20271230},{"s":20271231},{"s":20280101},{"s":20280102},{"s":20280103005},{"s":20280104001},{"s":20280105001},{"s":20280106},{"s":20280107},{"s":20280108001},{"s":20280109001},{"s":20280110003},{"s":20280111003},{"s":20280112},{"s":20280113002},{"s":20280114002},{"s":20280115004}],"insane":[{"s":20261206002},{"s":20261207},{"s":20261208002},{"s":20261209006},{"s":20261210},{"s":20261211002},{"s":20261212005},{"s":20261213006},{"s":20261214},{"s":20261215008},{"s":20261216002},{"s":20261217006},{"s":20261218},{"s":20261219005},{"s":20261220002},{"s":20261221002},{"s":20261222},{"s":20261223001},{"s":20261224003},{"s":20261225003},{"s":20261226002},{"s":20261227002},{"s":20261228003},{"s":20261229021},{"s":20261230002},{"s":20261231002},{"s":20270101001},{"s":20270102},{"s":20270103016},{"s":20270104003},{"s":20270105004},{"s":20270106},{"s":20270107015},{"s":20270108003},{"s":20270109003},{"s":20270110001},{"s":20270111005},{"s":20270112005},{"s":20270113001},{"s":20270114005},{"s":20270115031},{"s":20270116015},{"s":20270117005},{"s":20270118003},{"s":20270119},{"s":20270120032},{"s":20270121006},{"s":20270122001},{"s":20270123020},{"s":20270124007},{"s":20270125004},{"s":20270126006},{"s":20270127006},{"s":20270128005},{"s":20270129},{"s":20270130010},{"s":20270131006},{"s":20270201006},{"s":20270202006},{"s":20270203006},{"s":20270204009},{"s":20270205021},{"s":20270206005},{"s":20270207006},{"s":20270208004},{"s":20270209010},{"s":20270210007},{"s":20270211},{"s":20270212021},{"s":20270213},{"s":20270214017},{"s":20270215020},{"s":20270216009},{"s":20270217002},{"s":20270218002},{"s":20270219001},{"s":20270220003},{"s":20270221003},{"s":20270222008},{"s":20270223003},{"s":20270224011},{"s":20270225009},{"s":20270226002},{"s":20270227003},{"s":20270228005},{"s":20270301001},{"s":20270302013},{"s":20270303004},{"s":20270304002},{"s":20270305006},{"s":20270306004},{"s":20270307},{"s":20270308002},{"s":20270309003},{"s":20270310007},{"s":20270311002},{"s":20270312001},{"s":20270313018},{"s":20270314001},{"s":20270315003},{"s":20270316001},{"s":20270317},{"s":20270318},{"s":20270319004},{"s":20270320002},{"s":20270321028},{"s":20270322002},{"s":20270323019},{"s":20270324001},{"s":20270325005},{"s":20270326003},{"s":20270327002},{"s":20270328013},{"s":20270329},{"s":20270330004},{"s":20270331},{"s":20270401005},{"s":20270402003},{"s":20270403010},{"s":20270404001},{"s":20270405001},{"s":20270406005},{"s":20270407},{"s":20270408},{"s":20270409006},{"s":20270410031},{"s":20270411007},{"s":20270412025},{"s":20270413002},{"s":20270414005},{"s":20270415},{"s":20270416001},{"s":20270417},{"s":20270418011},{"s":20270419013},{"s":20270420},{"s":20270421007},{"s":20270422001},{"s":20270423003},{"s":20270424013},{"s":20270425009},{"s":20270426008},{"s":20270427006},{"s":20270428005},{"s":20270429002},{"s":20270430005},{"s":20270501006},{"s":20270502},{"s":20270503001},{"s":20270504002},{"s":20270505002},{"s":20270506004},{"s":20270507011},{"s":20270508007},{"s":20270509009},{"s":20270510002},{"s":20270511004},{"s":20270512002},{"s":20270513019},{"s":20270514008},{"s":20270515011},{"s":20270516004},{"s":20270517003},{"s":20270518003},{"s":20270519},{"s":20270520},{"s":20270521},{"s":20270522004},{"s":20270523004},{"s":20270524001},{"s":20270525008},{"s":20270526019},{"s":20270527006},{"s":20270528013},{"s":20270529004},{"s":20270530008},{"s":20270531019},{"s":20270601008},{"s":20270602010},{"s":20270603004},{"s":20270604015},{"s":20270605011},{"s":20270606},{"s":20270607007},{"s":20270608005},{"s":20270609},{"s":20270610003},{"s":20270611005},{"s":20270612001},{"s":20270613012},{"s":20270614008},{"s":20270615009},{"s":20270616},{"s":20270617004},{"s":20270618007},{"s":20270619},{"s":20270620004},{"s":20270621016},{"s":20270622011},{"s":20270623030},{"s":20270624006},{"s":20270625005},{"s":20270626016},{"s":20270627009},{"s":20270628},{"s":20270629012},{"s":20270630002},{"s":20270701004},{"s":20270702007},{"s":20270703009},{"s":20270704005},{"s":20270705019},{"s":20270706004},{"s":20270707001},{"s":20270708004},{"s":20270709006},{"s":20270710},{"s":20270711003},{"s":20270712003},{"s":20270713011},{"s":20270714},{"s":20270715010},{"s":20270716},{"s":20270717003},{"s":20270718002},{"s":20270719024},{"s":20270720001},{"s":20270721014},{"s":20270722012},{"s":20270723004},{"s":20270724007},{"s":20270725003},{"s":20270726001},{"s":20270727001},{"s":20270728},{"s":20270729004},{"s":20270730026},{"s":20270731002},{"s":20270801006},{"s":20270802005},{"s":20270803009},{"s":20270804},{"s":20270805016},{"s":20270806005},{"s":20270807002},{"s":20270808013},{"s":20270809004},{"s":20270810003},{"s":20270811006},{"s":20270812001},{"s":20270813001},{"s":20270814},{"s":20270815007},{"s":20270816008},{"s":20270817002},{"s":20270818009},{"s":20270819004},{"s":20270820001},{"s":20270821002},{"s":20270822001},{"s":20270823010},{"s":20270824002},{"s":20270825002},{"s":20270826011},{"s":20270827006},{"s":20270828003},{"s":20270829},{"s":20270830016},{"s":20270831001},{"s":20270901001},{"s":20270902018},{"s":20270903017},{"s":20270904001},{"s":20270905005},{"s":20270906007},{"s":20270907002},{"s":20270908003},{"s":20270909006},{"s":20270910004},{"s":20270911001},{"s":20270912},{"s":20270913006},{"s":20270914004},{"s":20270915014},{"s":20270916003},{"s":20270917022},{"s":20270918001},{"s":20270919001},{"s":20270920007},{"s":20270921008},{"s":20270922},{"s":20270923001},{"s":20270924004},{"s":20270925007},{"s":20270926},{"s":20270927005},{"s":20270928004},{"s":20270929},{"s":20270930009},{"s":20271001004},{"s":20271002},{"s":20271003004},{"s":20271004002},{"s":20271005016},{"s":20271006008},{"s":20271007},{"s":20271008003},{"s":20271009018},{"s":20271010007},{"s":20271011007},{"s":20271012005},{"s":20271013004},{"s":20271014002},{"s":20271015004},{"s":20271016014},{"s":20271017001},{"s":20271018010},{"s":20271019006},{"s":20271020007},{"s":20271021002},{"s":20271022030},{"s":20271023001},{"s":20271024008},{"s":20271025024},{"s":20271026002},{"s":20271027002},{"s":20271028},{"s":20271029006},{"s":20271030009},{"s":20271031012},{"s":20271101},{"s":20271102011},{"s":20271103003},{"s":20271104005},{"s":20271105001},{"s":20271106002},{"s":20271107005},{"s":20271108021},{"s":20271109025},{"s":20271110003},{"s":20271111014},{"s":20271112002},{"s":20271113},{"s":20271114001},{"s":20271115003},{"s":20271116002},{"s":20271117},{"s":20271118002},{"s":20271119004},{"s":20271120005},{"s":20271121},{"s":20271122},{"s":20271123033},{"s":20271124002},{"s":20271125002},{"s":20271126009},{"s":20271127},{"s":20271128},{"s":20271129003},{"s":20271130022},{"s":20271201008},{"s":20271202013},{"s":20271203005},{"s":20271204015},{"s":20271205017},{"s":20271206015},{"s":20271207002},{"s":20271208024},{"s":20271209006},{"s":20271210004},{"s":20271211017},{"s":20271212003},{"s":20271213004},{"s":20271214004},{"s":20271215},{"s":20271216},{"s":20271217004},{"s":20271218003},{"s":20271219023},{"s":20271220},{"s":20271221020},{"s":20271222001},{"s":20271223005},{"s":20271224010},{"s":20271225001},{"s":20271226},{"s":20271227002},{"s":20271228},{"s":20271229002},{"s":20271230002},{"s":20271231012},{"s":20280101001},{"s":20280102003},{"s":20280103},{"s":20280104005},{"s":20280105014},{"s":20280106001},{"s":20280107006},{"s":20280108003},{"s":20280109007},{"s":20280110005},{"s":20280111012},{"s":20280112008},{"s":20280113},{"s":20280114006},{"s":20280115002}]};</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const CFG=window.POSTS_CONFIG||{};
+const TC=window.TALLY_CONFIG||{};
+const SB_URL=(CFG.url||TC.url||TC.supabaseUrl||(TC.supabase&&TC.supabase.url)||'').replace(/\/$/,'');
+const SB_KEY=CFG.key||TC.key||TC.supabaseKey||TC.anonKey||(TC.supabase&&(TC.supabase.key||TC.supabase.anonKey))||'';
+const TABLE=CFG.lbTable||'posts_scores';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const P0='kpst1-';
+const PENALTY=5;
+const LV=[
+ {n:'easy',  t:'Club',         h:1,min:15,col:'var(--easy)',  d:'1 hidden factor · 6 kicks · target 14'},
+ {n:'medium',t:'Provincial',   h:1,min:20,col:'var(--med)',   d:'2 hidden factors · 7 kicks · target 15'},
+ {n:'hard',  t:'International',h:1,min:25,col:'var(--hard)',  d:'3 hidden factors · 7 kicks · target 14'},
+ {n:'insane',t:'World Cup',    h:1,min:30,col:'var(--insane)',d:'4 hidden factors · 8 kicks · target 16'}];
+const DAY0=Date.UTC(2026,11,6);
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function pid(){let p=ls.get('hd-pid',null);if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function puzzle(lv){const b=window.POSTS_BANK[lv.n];return b[((DAY%b.length)+b.length)%b.length];}
+const key=lv=>P0+DAY+'-'+lv.n;
+
+/* ads + analytics (kiwisart.com only) */
+(function(){
+  const adtest=/[?&]adtest=1/.test(location.search);
+  if(ONSITE&&CFG.ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',CFG.ga);}
+  if(ONSITE&&(CFG.ads||adtest)){
+    const s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.client;
+    s.onerror=()=>document.querySelectorAll('.ad').forEach(a=>a.innerHTML='');
+    document.head.appendChild(s);
+    window.fillAd=function(id){const box=$(id);if(!box||box.dataset.f)return;box.dataset.f=1;
+      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
+      ins.dataset.adClient=CFG.client;ins.dataset.adSlot=CFG.slot;ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+      if(CFG.adsTest||adtest)ins.dataset.adtest='on';
+      box.appendChild(ins);try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};
+  } else window.fillAd=function(){};
+})();
+
+/* ---------- state ---------- */
+let S=null,timerT=null,last=0,busy=false;
+const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
+function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
+function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('dateline').textContent='Puzzle #'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const stk=ls.get(P0+'streak',{last:-9,count:0});const sn=(stk.last>=DAY-1)?stk.count:0;$('streak').textContent=sn;$('tStreak').hidden=!(sn>0);
+  const box=$('levels');box.innerHTML='';
+  LV.forEach(lv=>{
+    const s=status(lv);const sv=saved(lv);const best=ls.get(P0+'best-'+lv.n,null);
+    const b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=lv.n;
+    const sub=s==='done'?('Finished in '+fmt(sv.tot)+(sv.hints?' · '+sv.hints+' hint'+(sv.hints>1?'s':''):'')):s==='rev'?'Revealed':(s==='play'&&sv&&sv.secs)?'In progress · '+fmt(sv.secs):lv.d+(best!=null?' · best '+fmt(best):'');
+    b.innerHTML='<span><b></b><small></small></span>'+(s==='done'||s==='rev'?'<span class="tick">✓</span>':'<span class="go">›</span>');
+    b.querySelector('b').textContent=lv.t;b.querySelector('small').textContent=sub;b.onclick=()=>openLevel(lv);box.appendChild(b);
+  });
+  window.fillAd('ad1');
+}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+function goHome(){pause();save();S=null;renderHome();showHome();document.body.classList.remove('win');}
+function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');clearTimeout(say.t);say.t=setTimeout(()=>{updateUI.hold=false;if(S)updateUI();},ms||2000);}
+function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
+function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
+$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
+var armed=0;
+$('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
+  if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
+  this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
+};
+$('bBack').onclick=()=>{goHome();};
+$('bHelp').onclick=()=>{pause();openM('mHow');};
+$('bHow').onclick=()=>openM('mHow');
+$('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
+document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
+
+/* ---------- Posts engine (pure, seeded) ---------- */
+function mulberry(a){return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const MECH=['wind','rain','turf','rush'];
+const MECHN={wind:'Crosswind drift',rain:'Rain on the ball',turf:'Soft turf',rush:'Fast rush'};
+const ANG=[{k:'C',t:'Central',hw:2.8,x:0},{k:'L',t:'Left',hw:2.4,x:-1},{k:'R',t:'Right',hw:2.4,x:1},{k:'TL',t:'Touchline left',hw:1.9,x:-2},{k:'TR',t:'Touchline right',hw:1.9,x:2}];
+const DIRS=['↑','↗','→','↘','↓','↙','←','↖'];             // arrow = where the wind blows to (↑ = behind the kicker)
+const RAIN=['None','Light','Moderate','Heavy'],TURF=['Firm','Soft','Wet','Muddy'],RUSH=['None','Slow','Standard','Fast','Blitz'];
+const LIGHT=['Clear','Low sun','Sun in eyes','Floodlights','Rain under lights'];
+const LVCFG={easy:{m:1,k:6,dmax:40,t:14},medium:{m:2,k:7,dmax:45,t:15},hard:{m:3,k:7,dmax:50,t:14},insane:{m:4,k:8,dmax:55,t:16}};
+// hidden model for a day + level
+function makeMatch(seed,lvn){const r=mulberry((seed+({easy:0,medium:7919,hard:15881,insane:23869}[lvn]||0))*2654435761>>>0);r();r();const C=LVCFG[lvn]||LVCFG.easy;
+  const pool=MECH.slice();const act=[];const first=r()<.5?'wind':pool[Math.floor(r()*4)];act.push(first);pool.splice(pool.indexOf(first),1);
+  while(act.length<C.m){const i=Math.floor(r()*pool.length);act.push(pool.splice(i,1)[0]);}
+  const M={act,wind:1,rain:.06,turf:.02,rush:.15};
+  if(act.includes('wind'))M.wind=1.6+r()*.6;
+  if(act.includes('rain'))M.rain=.2+r()*.06;
+  if(act.includes('turf'))M.turf=.085+r()*.035;
+  if(act.includes('rush'))M.rush=.9+r()*.3;
+  const turf=act.includes('turf')?1+Math.floor(r()*3):Math.floor(r()*2);   // same ground all match
+  let light=LIGHT[Math.floor(r()*LIGHT.length)];
+  const kicks=[];for(let k=0;k<C.k;k++){
+    const conv=r()<.55;const a=ANG[Math.floor(r()*ANG.length)];
+    let ws=Math.round(r()*30);if(act.includes('wind'))ws=Math.max(ws,10+Math.round(r()*22));
+    let dir=Math.floor(r()*8);if(act.includes('wind')&&(dir===0||dir===4))dir=(dir+1+2*Math.floor(r()*2)*2)%8;
+    let rain=Math.floor(r()*2.2);if(act.includes('rain'))rain=1+Math.floor(r()*3);
+    let rush=conv?1+Math.floor(r()*(act.includes('rush')?4:2)):0;if(act.includes('rush')&&conv&&rush<2)rush=2;
+    const d=15+Math.round(r()*(C.dmax-15));
+    kicks.push({d,a:a.k,ws,dir,rain,rush,conv});}
+  if(light==='Rain under lights'&&!kicks.some(x=>x.rain))light='Floodlights';
+  return {M,turf,kicks,lv:lvn,light};}
+const angOf=k=>ANG.find(a=>a.k===k)||ANG[0];
+const COACH={wind:1,rain:.06,turf:.02,rush:.15};
+// flight of one kick: P power 0-100, H height 0-100, C curve -50..50; model = COACH (what the coach expects) or the hidden M
+function fly(kick,turf,P,H,C,mod,k){const a=angOf(kick.a),th=kick.dir*Math.PI/4,cross=Math.sin(th)*kick.ws,along=Math.cos(th)*kick.ws;
+  const f=kick.d/40*(.55+H/110);
+  const rushHit=kick.rush*mod.rush*Math.max(0,H-38)/50;            // high kicks give the rush time to get there
+  const Pe=P*(1-mod.turf*turf)-rushHit*9;
+  const need=28+1.15*kick.d-along*.35*mod.wind+Math.max(0,40-H)*.45+Math.max(0,H-75)*.3;   // flat kicks die early, sky-high ones lose distance
+  const hLow=10+kick.d*.3;
+  const curveEff=Math.max(.1,1-mod.rain*kick.rain);
+  const slice=rushHit*1.6*(k%2?1:-1);
+  const x=cross*.045*mod.wind*f+C*.11*curveEff+slice;
+  return {x,margin:Pe-need,low:H<hLow,hw:a.hw,parts:{wind:cross*.045*(mod.wind)*f,curve:C*.11*curveEff,slice,pe:Pe,need,turfLoss:P*mod.turf*turf,rushLoss:rushHit*9}};}
+function grade(fl){if(fl.margin<0)return {pts:0,res:fl.margin<-4?'Short':'Just short',miss:'short'};
+  if(fl.low)return {pts:0,res:'Under the bar',miss:'low'};
+  const ax=Math.abs(fl.x);if(ax<.3*fl.hw)return {pts:3,res:'Perfect'};if(ax<.65*fl.hw)return {pts:2,res:'Good'};if(ax<fl.hw)return {pts:1,res:'Narrow'};
+  return {pts:0,res:fl.x>0?'Wide right':'Wide left',miss:'wide'};}
+// the whole kick: coach expectation, what really happened, commentary
+function kickOut(match,k,P,H,C){const kick=match.kicks[k],ex=fly(kick,match.turf,P,H,C,COACH,k),ac=fly(kick,match.turf,P,H,C,match.M,k),g=grade(ac),ge=grade(ex);
+  const tech=[];if(ac.margin<0)tech.push(ac.margin<-4?'Nowhere near enough power.':'Needed a touch more power.');else if(ac.margin>28)tech.push('Plenty of power to spare.');else tech.push('Good power.');
+  if(ac.low)tech.push('Struck too flat.');else if(H>75)tech.push('Very high kick.');else if(H>=35)tech.push('Good height.');
+  const dx=ac.x-ex.x,dm=ac.margin-ex.margin;
+  const c={wind:Math.abs(ac.parts.wind-ex.parts.wind),rain:Math.abs(ac.parts.curve-ex.parts.curve),turf:(ac.parts.turfLoss-ex.parts.turfLoss)/3,rush:(Math.abs(ac.parts.slice-ex.parts.slice)+(ac.parts.rushLoss-ex.parts.rushLoss)/3)};
+  const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0],tot=Object.values(c).reduce((a,b)=>a+b,0);
+  const INS={wind:'The wind pushed it more than the flags suggested.',rain:'The wet ball didn’t curl as much as expected.',turf:'The ball lost power off the surface.',rush:'The rush disrupted your contact.'};
+  let ins='';const explicit=match.lv==='easy'||match.lv==='medium'?.45:.62;
+  if(tot<.35&&Math.abs(dm)<1.5)ins='It went where the coach expected.';else if(c[top]/tot>=explicit)ins=INS[top];else ins='More than one thing is off today.';
+  const side=Math.abs(dx)<.15?'':`${Math.abs(dx).toFixed(1)} m ${dx>0?'right':'left'} of`;
+  const dev=side?`Landed ${side} the coach’s mark`:'Landed on the coach’s mark';
+  const len=Math.abs(dm)>=1.5?` and ${dm<0?'about '+Math.round(-dm)+' power short of':'about '+Math.round(dm)+' power more than'} the coach expected`:'';
+  return {pts:g.pts,res:g.res,miss:g.miss||'',x:ac.x,ex:ex.x,margin:ac.margin,exMargin:ex.margin,hw:ac.hw,coachPts:ge.pts,tech:tech.join(' '),ins,dev:dev+len+'.',top};}
+function dominant(match){if(match._dom)return match._dom;let best='wind',bv=-1;for(const m of match.M.act){const solo={...COACH};solo[m]=match.M[m];let s=0;
+    match.kicks.forEach((kk,k)=>{const a=fly(kk,match.turf,70,45,0,solo,k),e=fly(kk,match.turf,70,45,0,COACH,k);s+=Math.abs(a.x-e.x)+Math.abs(a.margin-e.margin)/4;});
+    if(s>bv){bv=s;best=m;}}return match._dom=best;}
+// best possible inputs for a kick (used by tests, the simulator and Reveal)
+function bestFor(match,k,model,fine){const kk=match.kicks[k];let b=null;
+  for(let P=30;P<=100;P+=fine?1:2)for(let H=5;H<=95;H+=fine?2:5){const f0=fly(kk,match.turf,P,H,0,model,k),kc=.11*Math.max(.1,1-model.rain*kk.rain);
+    const C=clamp(Math.round(-f0.x/kc),-50,50),fl=fly(kk,match.turf,P,H,C,model,k),g=grade(fl);
+    const sc=g.pts*100-Math.abs(fl.x)*10-(fl.margin>0?0:50)-Math.abs(fl.margin-8)*.05;if(!b||sc>b.sc)b={P,H,C,sc,pts:g.pts};}return b;}
+/* ---------- Posts UI ---------- */
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(par)par.appendChild(e);return e;};
+const PLV={n:'hard',t:'Practice',h:1,min:0,col:'#3d6fb0',d:''};
+let anim=0,flash=null;
+function load(lv){const [st,sv]=baseState(lv);st.m=makeMatch(st.p.s,lv.n==='practice'?'hard':lv.n);st.ks=sv&&sv.ks||[];st.P=sv&&sv.P||60;st.H=sv&&sv.H||45;st.C=sv&&sv.C!=null?sv.C:0;
+  st.hintTxt=sv&&sv.hintTxt||'';st.prac=false;replay(st);flash=null;return st;}
+function naiveFor(st,k){st._nv=st._nv||{};if(st._nv[k]==null){const b=bestFor(st.m,k,COACH);st._nv[k]=grade(fly(st.m.kicks[k],st.m.turf,b.P,b.H,b.C,st.m.M,k)).pts;}return st._nv[k];}
+function replay(st){st.res=st.ks.map((x,k)=>kickOut(st.m,k,x.P,x.H,x.C));st.pts=st.res.reduce((a,r)=>a+r.pts,0);}
+function saveExtra(){return {ks:S.ks,P:S.P,H:S.H,C:S.C,hintTxt:S.hintTxt};}
+function snapMine(){return null;}function viewBoard(){}function doReveal(){}
+const cfg=()=>LVCFG[S.m.lv];
+const cur=()=>Math.min(S.ks.length,S.m.kicks.length-1);
+function build(){bindSliders();render();}
+function bindSliders(){[['iP','P'],['iH','H'],['iC','C']].forEach(([id,k])=>{const i=$(id);i.value=S[k];i.disabled=S.st!=='play';
+  i.oninput=()=>{if(!S||S.st!=='play'||anim)return;S[k]=+i.value;startPlay();labels();drawPitch();coachLine();};
+  i.onchange=()=>{if(S&&S.st==='play')save();};});labels();}
+function labels(){$('vP').textContent=S.P;$('vH').textContent=S.H;$('vC').textContent=S.C===0?'0':Math.abs(S.C)+(S.C<0?' L':' R');}
+function windTxt(kk){return kk.ws<3?'Calm':`${DIRS[kk.dir]} ${kk.ws} km/h`;}
+function render(){stats();cond();drawPitch();coachLine();model();log();prac();labels();
+  $('bGo').disabled=S.st!=='play'||!!anim||busy;$('ctl').classList.toggle('off',S.st!=='play');}
+function stats(){const C=cfg(),n=S.ks.length,N=C.k;
+  const dots=[...Array(N)].map((_,i)=>{const r=S.res[i];return `<i class="${r?'p'+r.pts:i===n&&S.st==='play'?'now':''}">${r?(r.pts||'×'):''}</i>`;}).join('');
+  $('stats').innerHTML=`<span>Kick <b>${Math.min(n+(S.st==='play'?1:0),N)}</b>/${N}</span><span>Score <b>${S.pts}</b> / ${C.t}</span><span class="psdots">${dots}</span>`;}
+function cond(){const kk=S.m.kicks[cur()],a=angOf(kk.a);const done=S.st!=='play';
+  $('cond').innerHTML=done?'':[`📏 ${kk.d} m`,`📐 ${a.t}`,`💨 ${windTxt(kk)}`,`🌧️ ${RAIN[kk.rain]}`,`🌱 ${TURF[S.m.turf]}`,`🏉 ${kk.conv?'Conversion · rush '+RUSH[kk.rush]:'Penalty · no rush'}`,`💡 ${S.m.light}`].map(t=>`<span>${t}</span>`).join('');}
+const X=x=>100+x*7;
+function drawPitch(){const sv=$('ov');sv.innerHTML='';const kk=S.m.kicks[cur()],a=angOf(kk.a);
+  const d=el('defs',{},sv);const sky=el('linearGradient',{id:'pssky',x1:0,y1:0,x2:0,y2:1},d);
+  const LC={'Clear':['#9fd0ff','#d9efff'],'Low sun':['#ffc98a','#ffe9c7'],'Sun in eyes':['#ffe27a','#fff6cf'],'Floodlights':['#24365a','#41557f'],'Rain under lights':['#2a3550','#4a5878']}[S.m.light]||['#9fd0ff','#d9efff'];
+  el('stop',{offset:0,'stop-color':LC[0]},sky);el('stop',{offset:1,'stop-color':LC[1]},sky);
+  el('rect',{x:0,y:0,width:200,height:62,fill:'url(#pssky)'},sv);
+  el('rect',{x:0,y:50,width:200,height:12,class:'psstand'},sv);
+  const TC=['#7fbf55','#6da94a','#5f9a52','#7d7a45'][S.m.turf];
+  el('path',{d:'M-30 150 L72 58 L128 58 L230 150 Z',fill:TC,class:'psgrass'},sv);
+  for(let i=1;i<6;i++){const y=58+i*i*2.6;el('line',{x1:0,y1:y,x2:200,y2:y,class:'psmow'},sv);}
+  el('line',{x1:0,y1:58,x2:200,y2:58,class:'psline'},sv);
+  // posts: uprights at ±2.8 m, crossbar 3 m up (7 px per m)
+  el('line',{x1:X(-2.8),y1:58,x2:X(-2.8),y2:4,class:'pspost'},sv);el('line',{x1:X(2.8),y1:58,x2:X(2.8),y2:4,class:'pspost'},sv);el('line',{x1:X(-2.8),y1:37,x2:X(2.8),y2:37,class:'pspost'},sv);
+  el('rect',{x:X(-2.8)-2,y:46,width:4,height:12,rx:1,class:'pspad'},sv);el('rect',{x:X(2.8)-2,y:46,width:4,height:12,rx:1,class:'pspad'},sv);
+  if(a.hw<2.8){const z=a.hw;el('rect',{x:X(-z),y:5,width:z*14,height:31,class:'pszone'},sv);}
+  // wind flag
+  if(kk.ws>=3){const g=el('g',{transform:'translate(20 16)'},sv);el('circle',{r:11,class:'pswbg'},g);const ar=el('g',{transform:`rotate(${kk.dir*45})`},g);el('path',{d:'M0 7 V-6 M-4 -2 L0 -7 L4 -2',class:'pswarr'},ar);
+    const t=el('text',{x:0,y:22,class:'pswt'},g);t.textContent=kk.ws+' km/h';}
+  else{const t=el('text',{x:20,y:20,class:'pswt'},sv);t.textContent='Calm';}
+  // rain
+  if(kk.rain){const r=mulberry(cur()*97+7);for(let i=0;i<kk.rain*14;i++){const x=r()*200,y=r()*150;el('line',{x1:x,y1:y,x2:x-1.4,y2:y+5,class:'psrain'},sv);}}
+  // rush defenders
+  const bx=100+a.x*22,by=134;for(let i=0;i<kk.rush;i++){const fx=bx+(i%2?1:-1)*(16+Math.floor(i/2)*9),fy=112-i*3;const g=el('g',{transform:`translate(${fx} ${fy})`},sv);el('ellipse',{cx:0,cy:7,rx:3.5,ry:1.2,class:'psshd'},g);el('rect',{x:-2.4,y:-2,width:4.8,height:8,rx:2,class:'psdef'},g);el('circle',{cx:0,cy:-4,r:2,class:'pshead'},g);}
+  // tee + ball
+  el('ellipse',{cx:bx,cy:by+5,rx:6,ry:1.8,class:'psshd'},sv);
+  el('ellipse',{cx:bx,cy:by,rx:4.2,ry:6,class:'psball',id:'ball',transform:`rotate(-12 ${bx} ${by})`},sv);
+  // coach's mark for the current inputs
+  if(S.st==='play'&&!anim){const o=fly(kk,S.m.turf,S.P,S.H,S.C,COACH,cur()),y=o.margin<0||o.low?50:Math.max(8,30-(S.H-40)/6);
+    el('circle',{cx:X(clamp(o.x,-13,13)),cy:y,r:3.6,class:'pscoachm'},sv);const t=el('text',{x:X(clamp(o.x,-13,13)),y:y-6,class:'pscl'},sv);t.textContent='coach';}
+  // where the last kick really went
+  if(flash){const y=flash.y;el('circle',{cx:X(clamp(flash.x,-13,13)),cy:y,r:3.2,class:'psland '+(flash.pts?'ok':'no')},sv);
+    if(flash.ex!=null)el('circle',{cx:X(clamp(flash.ex,-13,13)),cy:flash.ey,r:3,class:'pscoachm old'},sv);
+    if(flash.big){const t=el('text',{x:100,y:86,class:'psbig'+(flash.pts?'':' no')},sv);t.textContent=flash.big;}}}
+function coachLine(){const c=$('coach');if(S.st!=='play'){c.textContent='';return;}const kk=S.m.kicks[cur()],o=fly(kk,S.m.turf,S.P,S.H,S.C,COACH,cur()),g=grade(o);
+  c.innerHTML=`🧢 Coach expects: <b>${g.res}</b>${o.margin<0?'':o.low?'':Math.abs(o.x)<.15?' · dead centre':` · ${Math.abs(o.x).toFixed(1)} m ${o.x>0?'right':'left'}`}`;}
+function model(){const box=$('model');box.innerHTML='';if(S.st==='play')return;const M=S.m.M,dom=dominant(S.m);
+  const DESC={wind:`The wind pushed the ball <b>${M.wind.toFixed(1)}×</b> as far as the flags suggested.`,rain:`Rain cut your curl by <b>${Math.round(M.rain*100)}%</b> per level of rain.`,turf:`The ${TURF[S.m.turf].toLowerCase()} turf soaked up <b>${Math.round(M.turf*S.m.turf*100)}%</b> of your power.`,rush:`The rush punished high kicks: less power and a sliced strike.`};
+  const disc=discovered();
+  box.innerHTML=`<h3>The hidden conditions</h3>`+M.act.map(m=>`<p class="${m===dom?'dom':''}"><span>${m===dom?'Dominant':'Also'}</span><b>${MECHN[m]}</b><br>${DESC[m]}</p>`).join('')+(S.ks.length?`<p class="disc">${disc?`You adapted on kick ${disc}.`:'No kick beat what the coach alone would have managed.'}</p>`:'');}
+function discovered(){for(let k=0;k<S.res.length;k++){const r=S.res[k];if(r.pts>=2&&r.pts>naiveFor(S,k))return k+1;}return 0;}
+function rating(){if(S.pts<cfg().t)return 'Missed';const d=discovered();return d&&d<=3?'Gold':d&&d<=5?'Silver':'Bronze';}
+const MEDAL={Gold:'🥇',Silver:'🥈',Bronze:'🥉',Missed:''};
+function log(){const box=$('log');box.innerHTML='';
+  if(S.hintTxt){const d=document.createElement('div');d.className='ln hint';d.innerHTML='<small>💡 Hint</small><span></span>';d.querySelector('span').textContent=S.hintTxt;box.appendChild(d);}
+  if(!S.ks.length)return;const h=document.createElement('h3');h.textContent='Match notes';box.appendChild(h);
+  S.res.map((r,k)=>[r,k]).reverse().forEach(([r,k])=>{const kk=S.m.kicks[k],x=S.ks[k];const d=document.createElement('div');d.className='ln '+(r.pts>=2?'good':r.pts?'mid':'bad');
+    d.innerHTML=`<small>Kick ${k+1} · ${kk.d} m ${angOf(kk.a).t.toLowerCase()} · 💨 ${windTxt(kk)} · 🌧️ ${RAIN[kk.rain]}${kk.conv?' · rush '+RUSH[kk.rush]:''}<br>You: power ${x.P}, height ${x.H}, curve ${x.C===0?0:Math.abs(x.C)+(x.C<0?' L':' R')}</small><b>${r.res}${r.pts?' +'+r.pts:''}</b><span class="dv"></span><span class="ins"></span><span class="tc"></span>`;
+    d.querySelector('.dv').textContent=r.dev;d.querySelector('.ins').textContent=r.ins;d.querySelector('.tc').textContent=r.tech;box.appendChild(d);});}
+function prac(){const p=$('prac');p.innerHTML='';if(S.st==='play'&&!S.prac)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=S.prac?'New practice match ▶':'Practice: new conditions ▶';b.onclick=startPractice;p.appendChild(b);}
+function startPractice(){closeM('mWin');pause();S=load(PLV);S.prac=true;S.p={s:Math.floor(Math.random()*1e9)+1};S.m=makeMatch(S.p.s,'hard');S.ks=[];S.hintTxt='';S.st='play';S.secs=0;S.hints=0;S.started=false;S.P=60;S.H=45;S.C=0;replay(S);flash=null;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+PLV.col+'">Practice</span>';showGame();document.body.classList.remove('win');build();updateUI();}
+$('bGo').onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;startPlay();const k=S.ks.length,kk=S.m.kicks[k];const r=kickOut(S.m,k,S.P,S.H,S.C);
+  const ex=fly(kk,S.m.turf,S.P,S.H,S.C,COACH,k);anim=1;flash=null;render();$('bGo').disabled=true;
+  const ball=$('ball'),a=angOf(kk.a),bx=100+a.x*22,by=134,tx=X(clamp(r.x,-13,13)),ty=r.margin<0||r.miss==='low'?50:Math.max(8,30-(S.H-40)/6),cx=(bx+tx)/2-S.C*.5,cy=Math.min(by,ty)-30-S.H*.4,t0=performance.now(),T=900;
+  const step=now=>{const f=Math.min(1,(now-t0)/T),u=1-f,x=u*u*bx+2*u*f*cx+f*f*tx,y=u*u*by+2*u*f*cy+f*f*ty,s=1-.55*f;
+    ball.setAttribute('cx',x.toFixed(1));ball.setAttribute('cy',y.toFixed(1));ball.setAttribute('rx',(4.2*s).toFixed(2));ball.setAttribute('ry',(6*s).toFixed(2));ball.setAttribute('transform',`rotate(${(-12+f*540).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`);
+    if(f<1){requestAnimationFrame(step);return;}
+    anim=0;S.ks.push({P:S.P,H:S.H,C:S.C});replay(S);flash={x:r.x,y:ty,ex:ex.x,ey:ex.margin<0||ex.low?50:Math.max(8,30-(S.H-40)/6),pts:r.pts,big:r.pts===3?'PERFECT!':r.pts===2?'GOOD!':r.pts===1?'Just in':r.res};save();render();after();};
+  requestAnimationFrame(step);};
+function after(){updateUI();const C=cfg();if(S.ks.length<C.k)return;busy=true;
+  setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;
+    if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: ${S.pts} points (target ${C.t}) ${S.pts>=C.t?'✓':''}`);return;}
+    if(S.pts>=C.t){solved();return;}
+    pause();S.st='rev';save();build();updateUI();toast(`${S.pts} of ${C.t} needed. Here’s what was hidden.`);},800);}
+function doHint(){if(S.hintTxt)return false;const dom=dominant(S.m);
+  const H={wind:'Coach’s note: the wind is doing more than the flags say.',rain:'Coach’s note: the rain is taking the curl out of the ball.',turf:'Coach’s note: the ground is soaking up power.',rush:'Coach’s note: the rush gets to high kicks.'};
+  S.hintTxt=H[dom];save();render();say('Hint added to your notes. Hinted games don’t go on the leaderboard.',2600);return true;}
+function updateUI(){hintMeter();
+  if(S.st==='rev'){setMsg(S.ks.length>=cfg().k?`${S.pts} points, ${cfg().t} needed. The hidden conditions are below.`:'Revealed: the hidden conditions are below.');return;}
+  if(S.st==='done'){setMsg(S.prac?`Practice: ${S.pts} points.`:`${S.pts} points! ${MEDAL[rating()]} ${rating()}`);return;}
+  if(anim)return;const left=cfg().k-S.ks.length,need=cfg().t-S.pts;
+  if(!S.ks.length){setMsg('Set power, height and curve. The dashed ring is where the coach expects the ball to go. Then Kick.');return;}
+  const r=S.res[S.res.length-1];setMsg(`${r.res}${r.pts?' +'+r.pts:''}. ${need>0?`${need} more point${need>1?'s':''} needed, ${left} kick${left>1?'s':''} left.`:'Target reached! Keep kicking for more.'}`);}
+function winMist(){return S.pts;}
+function winSent(){const d=discovered(),rt=rating();return `${S.pts} points (target ${cfg().t}) ${MEDAL[rt]} ${rt}. ${d?`Adapted on kick ${d}.`:''} Dominant: ${MECHN[dominant(S.m)]}.`;}
+function shareText(){const sq=S.res.map((r,k)=>r.pts>=2&&r.pts>naiveFor(S,k)?'🟩':r.pts?'🟨':'⬜').join('');const rt=rating(),d=discovered();
+  return `Posts #${DAY+1} ${S.lv.t}\n${sq}\n${MEDAL[rt]} ${rt} · ${S.pts}/${cfg().t}\nDiscovered: ${MECHN[dominant(S.m)]}${d?' · kick '+d:''}\nhttps://kiwisart.com/posts/`;}
+// practice button on the home screen
+const _renderHome=renderHome;renderHome=function(){_renderHome();let b=$('bPracHome');if(!b){b=document.createElement('button');b.type='button';b.id='bPracHome';b.className='wl';b.innerHTML='<span><b>Practice</b><small>Unlimited new conditions · no streak</small></span><span class="go">›</span>';b.onclick=startPractice;}$('levels').appendChild($('bPracHome')||b);};
+// hinted games and practice don't post
+window.addEventListener('load',()=>{const o=$('bPost').onclick;$('bPost').onclick=function(){if(S&&(S.hints||S.prac)){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Hinted games don’t go on the leaderboard.';return;}return o.call(this);};});
+
+/* ---------- timer ---------- */
+function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
+function resume(){if(!S||S.st!=='play'||timerT)return;last=performance.now();timerT=setInterval(()=>{tick();if(Math.floor(S.secs)%5===0)save();},250);}
+function pause(){if(timerT){tick();clearInterval(timerT);timerT=null;save();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(S&&S.st==='play'&&S.started&&!document.body.classList.contains('welcoming')&&!document.querySelector('.modal.on'))resume();});
+
+/* ---------- open / solve ---------- */
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6cc36c','#f6c344','#ef6a6a','#b57bee','#5aa9ee','#ee7aa9'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+function openLevel(lv){
+  S=load(lv);busy=false;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+lv.col+'">'+lv.t+'</span>#'+(DAY+1);
+  $('gTime').textContent=fmt(S.st==='done'?S.tot:S.secs+S.bruises*PENALTY);
+  showGame();document.body.classList.remove('win');updateUI.hold=false;build();updateUI();window.fillAd('ad2');if(S.st==='play')startPlay();
+  if(S.st==='done')setTimeout(()=>showWin(true),150);
+  track('select_level',{level:lv.n});
+}
+function solved(){
+  pause();S.st='done';S.tot=Math.round((S.secs+S.bruises*PENALTY)*10)/10;S.typed='';save();build();updateUI();
+  const best=ls.get(P0+'best-'+S.lv.n,null);S.newBest=(best==null||S.tot<best);if(S.newBest)ls.set(P0+'best-'+S.lv.n,Math.floor(S.tot));
+  const stk=ls.get(P0+'streak',{last:-9,count:0});
+  if(stk.last!==DAY){stk.count=(stk.last===DAY-1)?stk.count+1:1;stk.last=DAY;ls.set(P0+'streak',stk);}
+  track('puzzle_complete',{level:S.lv.n,secs:Math.floor(S.tot),hints:S.hints,mistakes:S.bruises});
+  document.body.classList.add('win');$('gTime').textContent=fmt(S.tot);confetti();
+  setTimeout(()=>showWin(false),900);
+}
+function showWin(){
+  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();
+  const b=ls.get(P0+'best-'+S.lv.n,null);$('wBest').textContent=b==null?'–':fmt(b);
+  const bd=$('wBadge');bd.className='badge'+(S.newBest?' nb':'');bd.textContent=S.newBest?'New best':'Solved';
+  const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
+  const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
+  const lbOn=!!(SB_URL&&SB_KEY);
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
+  const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
+  $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
+  window.fillAd('ad3');openM('mWin');
+  /* once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
+}
+$('bWHome').onclick=()=>{closeM('mWin');goHome();};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
+$('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
+$('bShare').onclick=async()=>{
+  const txt=shareText();
+  track('share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard');}catch(e){toast('Could not copy');}
+};
+
+/* ---------- leaderboard ---------- */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+/* ---------- shared leaderboard name (same plain-text 'hd-name' as Tally, Split, Balance, Peel) ---------- */
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints,pts&level=eq.${lvn}&day=eq.${DAY}&order=pts.desc,secs.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
+$('bPost').onclick=async function(){
+  const name=cleanName($('nm').value);
+  if(!name){toast('Type a name first');return;}
+  if(S.st!=='done')return;setName(name);this.disabled=true;
+  try{
+    const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pts:S.pts,pid:pid()})});
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
+    else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
+  }catch(e){toast('Offline – try again later');this.disabled=false;}
+};
+let lbLv='easy',lbR=1;
+function openLb(lvn,range){
+  lbLv=lvn||lbLv;lbR=range||lbR;$('lbLv').innerHTML='';
+  LV.forEach(l=>{const t=document.createElement('button');t.type='button';t.className='lbt';t.setAttribute('aria-pressed',l.n===lbLv?'true':'false');t.textContent=l.t;t.onclick=()=>openLb(l.n,lbR);$('lbLv').appendChild(t);});
+  document.querySelectorAll('#lbRange .lbt').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.r===lbR?'true':'false'));
+  openM('mLb');loadLb();
+}
+document.querySelectorAll('#lbRange .lbt').forEach(t=>t.onclick=()=>openLb(lbLv,+t.dataset.r));
+async function loadLb(){
+  const body=$('lbBody');
+  const note=t=>{body.innerHTML='';const p=document.createElement('p');p.className='lbn';p.style.textAlign='center';p.textContent=t;body.appendChild(p);};
+  if(!(SB_URL&&SB_KEY)){note('The leaderboard goes live on kiwisart.com once the scores table is set up. Finish a puzzle there to post your time.');return;}
+  note('Loading…');
+  try{
+    const q=`${TABLE}?select=name,secs,hints,pts,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=pts.desc,secs.asc&limit=20`;
+    const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
+    if(!rows.length){note('No scores yet – be the first!');return;}
+    const ul=document.createElement('ul');ul.className='lbl';const my=getName();
+    rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
+      const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=row.pts+' pts';sc.appendChild(b);const tm=document.createElement('small');tm.textContent=fmt(row.secs);sc.appendChild(tm);
+      if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
+      li.append(rk,nm,sc);ul.appendChild(li);});
+    body.innerHTML='';body.appendChild(ul);
+  }catch(e){note('Could not load the leaderboard.');}
+}
+$('bLb').onclick=()=>openLb('easy',1);
+$('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
+
+window.addEventListener('beforeunload',()=>{pause();});
+/* howfirst:start — show How to play automatically the first time someone plays this game */
+{const _hfOL=openLevel;openLevel=function(){_hfOL.apply(this,arguments);try{if(S&&S.st==='play'&&!ls.get(P0+'seenHow',false)){ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
+renderHome();
+if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
+window.__game={get S(){return S;},LV,DAY,openLevel};
+})();
+</script>
+<script src="/games/app.js"></script>
+</body></html>
