@@ -1,5 +1,5 @@
 /* Kiwi's Art Games app: games only. Network first (always the live site), saved copy only when offline. */
-const V='kg-v3',PRE=['/games/','/games/manifest.webmanifest','/games/icons/icon-192.png'];
+const V='kg-v4',PRE=['/games/','/games/manifest.webmanifest','/games/icons/icon-192.png'];
 const ART=/^\/(?:$|index\.html$|about|commission|contact|events|gallery|colouring|images\/|404)/;   // art site: left to the browser
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).catch(()=>{}));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
