@@ -182,16 +182,17 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
 #postedNote.miss{color:var(--mute)}
 .tbscore.alt{margin-top:6px;padding:8px;font-size:.86rem;box-shadow:none}
 
-.tbveil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;border:0;background:rgba(20,20,20,.42);color:#fff;font:700 .85rem var(--body);text-align:center;cursor:pointer}
-.tbveil[hidden]{display:none}.tbveil small{font:800 .72rem var(--body);opacity:.9}.tbveil b{font:900 1.2rem var(--body)}
-.tbveil .go{margin-top:6px;padding:9px 18px;background:#ffd23f;color:#141414;border:2px solid #141414;border-radius:12px;box-shadow:0 3px 0 #141414;font:900 .95rem var(--body)}
+.tbveil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:10px;border:0;background:linear-gradient(to top,rgba(20,20,20,.7),rgba(20,20,20,0) 55%);color:#fff;font:700 .85rem var(--body);text-align:center;cursor:pointer}
+.tbveil[hidden]{display:none}.tbveil small{font:800 .72rem var(--body);opacity:.9}.tbveil b{font:900 1.05rem var(--body)}
+.tbveil .go{margin-top:4px;padding:7px 16px;background:#ffd23f;color:#141414;border:2px solid #141414;border-radius:12px;box-shadow:0 3px 0 #141414;font:900 .95rem var(--body)}
 .tbveil em{max-width:90%;margin-top:6px;font:700 .78rem var(--body);font-style:normal;background:#2f8f46;padding:4px 10px;border-radius:10px}
 .tbpick{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5)}.tbpick[hidden]{display:none}
 .tbpickbox{position:relative;width:min(100%,460px);max-height:86vh;overflow:auto;padding:18px 16px 22px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;animation:tbpop .25s ease-out}
 .tbpickbox h3{margin:2px 0 6px;font:900 1.3rem var(--body)}.tbpicke{margin:0;font:800 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.tbpickp{margin:0 0 12px;font:600 .88rem var(--body)}
 .tbpickx{position:absolute;right:10px;top:10px;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);font:900 .9rem var(--body)}
-#pickL{display:grid;gap:8px}#pickL .tbhand{width:100%}
+#pickL{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pickL .tbhand{width:100%}
 .tbveil small,.tbveil b{text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.tbmini{display:block;width:62%;margin:0 auto 10px;border:2px solid var(--ink);border-radius:10px}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -310,7 +311,7 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
   <div class="tbhands" id="hands"></div>
   <div class="tbend" id="end"></div>
 
-<div class="tbpick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickT"><div class="tbpickbox"><button type="button" class="tbpickx" id="pickX" aria-label="Close">✕</button><p class="tbpicke" id="pickE">Step 1</p><h3 id="pickT">Choose a hand first</h3><p class="tbpickp">Pick the hand you want to make this turn. The dice it needs get a → number, then you tip them.</p><div id="pickL"></div></div></div>
+<div class="tbpick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickT"><div class="tbpickbox"><button type="button" class="tbpickx" id="pickX" aria-label="Close">✕</button><p class="tbpicke" id="pickE">Step 1</p><h3 id="pickT">Choose a hand first</h3><p class="tbpickp">Pick the hand you want to make this turn. The dice it needs get a → number, then you tip them.</p><svg class="tbmini" id="pickB" viewBox="0 0 200 152" aria-hidden="true"></svg><div id="pickL"></div></div></div>
 
   <div class="ad" id="ad2"></div>
   </main>
@@ -693,6 +694,7 @@ function openPick(){if(!S||S.st!=='play')return;const G=S.G,s=S.s,f=tops(s);$('p
   const ids=G.hands.map((h,i)=>i).filter(i=>!s.scored.some(x=>x.h===i)).sort((a,b)=>(hits(G.hands[b],f)-hits(G.hands[a],f))||a-b);
   $('pickL').innerHTML=ids.map(i=>{const h=G.hands[i],fit=hits(h,f),p=fit?null:planFor(i);return `<button type="button" class="tbhand${fit?' fit':''}" data-ph="${i}"><span>${h.t}</span><b>${h.p}</b><small>${fit?'Fits now':p?`about ${p.c} tip${p.c===1?'':'s'}`:''}</small></button>`;}).join('');
   $('pickL').querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{S.aim=+b.dataset.ph;S.sel=null;closePick();save();render();updateUI();});
+  const mini=$('pickB');if(mini){mini.innerHTML=$('board').innerHTML;mini.querySelectorAll('.tbarrow,.tbtarget').forEach(n=>n.remove());}
   $('pick').hidden=false;}
 function closePick(){$('pick').hidden=true;}
 $('pickX').onclick=closePick;$('pick').addEventListener('click',e=>{if(e.target.id==='pick')closePick();});
