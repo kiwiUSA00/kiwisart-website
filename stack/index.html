@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stack"><meta name="description" content="A daily card puzzle based on War. Both decks are face up: swap your cards a few times, then fight battle by battle to take the most points. Same deal for everyone. Free, no sign-up."><meta property="og:title" content="Stack – Free Daily Card Puzzle"><meta property="og:description" content="Read their deck. Rig the war. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Stack, part of Games on kiwisart.com. Copyright (c) 2026 Troy Evans, kiwisart.com. All rights reserved. -->
+<title>Stack · Free Daily Card Puzzle | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+.shstats{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:6px 0;font:700 .82rem var(--body);color:var(--mute)}.shstats b{color:var(--ink);font-size:1.02rem}
+.swp{display:inline-flex;align-items:center;gap:4px}.swp em{display:inline-flex;gap:3px;font-style:normal}.swp i{width:11px;height:11px;border-radius:3px;border:1.5px solid var(--ink);opacity:.3}.swp i.on{background:#ff9f43;opacity:1}
+.sklegend{display:flex;justify-content:center;gap:14px;margin:2px 0 6px;font:700 .72rem var(--body);color:var(--mute)}.sklegend span:first-child::before{content:'▲ '}.sklegend span:last-child::before{content:'▼ '}
+.skboard{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px;max-width:440px;margin:0 auto;padding:10px 8px;border:2px solid var(--ink);border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#2f8a55,#1f6a3f);box-shadow:0 3px 0 var(--ink)}
+.skp{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border-radius:12px;transition:background .2s}
+.skp .no{font:800 .62rem var(--body);color:#d8efe0}.skp .vs{font:800 .6rem var(--body);color:#d8efe0;text-transform:uppercase}
+.skp.cur{background:rgba(255,210,63,.35)}.skp.won .them{opacity:.55}.skp.lost .skme .pc{opacity:.55}
+.pc{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:62px;border:2px solid #141414;border-radius:8px;background:#fffdf6;color:#141414;line-height:1;flex:none}
+.pc b{font:900 1.1rem var(--body)}.pc i{font-style:normal;font-size:1rem}.pc.r{color:#d6382d}.pc.them{background:#efe6cf}
+.skme{padding:0;border:0;background:none;border-radius:10px;cursor:pointer;touch-action:manipulation}.skme:disabled{cursor:default}
+.skme .pc{box-shadow:0 3px 0 #141414}.skme.sel .pc{background:#ffe680;transform:translateY(-4px);box-shadow:0 7px 0 #141414}
+.skme.swapped .pc{animation:skswap .35s ease-out}@keyframes skswap{0%{transform:scale(.8) rotate(-8deg)}100%{transform:none}}
+.skc{min-width:38px;height:20px;padding:0 6px;border-radius:999px;font:900 .74rem/20px var(--body);text-align:center}
+.skc.w{background:#6cc36c;color:#141414}.skc.l{background:#141414;color:#fff}.skc.t{background:#ffd23f;color:#141414}
+.skfight{display:block;width:100%;max-width:440px;min-height:52px;margin:4px auto 10px;font-size:1.1rem}.skfight[hidden]{display:none}
+.shmsg{min-height:2.6em}
+.shsum{display:flex;justify-content:center;gap:18px;margin:6px 0 10px}.shsum span{display:flex;flex-direction:column;align-items:center;font:700 .78rem var(--body);color:var(--mute)}.shsum b{font:900 1.4rem var(--body);color:var(--ink)}
+.shnote{margin:4px 0;font:700 .9rem var(--body)}.shplan{margin:0 0 10px;padding-left:22px;text-align:left;font:600 .88rem/1.5 var(--body)}
+.tbend{max-width:440px;margin:0 auto;text-align:center}.tbend h3{margin:8px 0 4px}
+.endbtns{display:flex;flex-direction:column;gap:8px;margin:10px auto;max-width:320px}#postedNote.miss{color:var(--mute)}
+@media(max-width:360px){.pc{width:40px;height:56px}.skboard{gap:6px 4px}}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
+
+</style><style>/* level buttons: two per row, to leave room for ads */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+</style>
+
+<link rel="canonical" href="https://kiwisart.com/stack/"><meta property="og:url" content="https://kiwisart.com/stack/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/stack.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Stack: Read their deck. Rig the war."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stack – Free Daily Card Puzzle"><meta name="twitter:description" content="A daily card puzzle based on War. Both decks are face up: swap your cards a few times, then fight battle by battle to take the most points. Same deal for everyone. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/stack.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Stack", "url": "https://kiwisart.com/stack/", "description": "A daily card puzzle based on War. Both decks are face up: swap your cards a few times, then fight battle by battle to take the most points. Same deal for everyone. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/stack.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Troy Evans"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Stack", "item": "https://kiwisart.com/stack/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Stack logo: two smiling playing cards facing off over green felt">
+<svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="96" ry="9" fill="rgba(20,20,20,.16)"/>
+  <rect x="26" y="96" width="208" height="84" rx="30" fill="#2f8a55" stroke="#141414" stroke-width="5"/>
+  <g transform="rotate(-14 84 96)"><rect x="44" y="40" width="76" height="108" rx="12" fill="#efe6cf" stroke="#141414" stroke-width="5"/><text x="58" y="68" font-family="Archivo Black,Arial Black,sans-serif" font-size="22" fill="#141414">9</text><text x="58" y="88" font-size="18" fill="#141414">♣</text><circle cx="74" cy="106" r="5" fill="#141414"/><circle cx="96" cy="106" r="5" fill="#141414"/><path d="M76 124 Q85 117 94 124" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/></g>
+  <g transform="rotate(12 176 92)"><rect x="138" y="36" width="76" height="108" rx="12" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="152" y="64" font-family="Archivo Black,Arial Black,sans-serif" font-size="22" fill="#d6382d">K</text><text x="152" y="84" font-size="18" fill="#d6382d">♦</text><circle cx="166" cy="102" r="5" fill="#141414"/><circle cx="188" cy="102" r="5" fill="#141414"/><circle cx="160" cy="114" r="4.5" fill="#f5a04c"/><circle cx="194" cy="114" r="4.5" fill="#f5a04c"/><path d="M166 116 Q177 128 188 116" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/></g>
+  <text x="130" y="176" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="20" fill="#fffdf6">VS</text>
+</svg>
+  </div>
+  <p class="umb">Games</p><h1>Stack</h1>
+  <p class="tag">Read their deck. Rig the war.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+</section>
+
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand">
+      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><rect x="12" y="28" width="40" height="56" rx="7" fill="#efe6cf" stroke="currentColor" stroke-width="6" transform="rotate(-12 32 56)"/><rect x="54" y="20" width="40" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="6" transform="rotate(10 74 48)"/><path d="M40 92 L66 92" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M60 84 L68 92 L60 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><p class="umb">Games</p><h1>Stack</h1><p class="day" id="dayChip"></p></div>
+    </div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar" id="bar">
+    <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
+    <button class="btn" id="bHint" type="button">Hint</button>
+    <button class="btn reveal" id="bReveal" type="button">Reveal</button>
+  </div>
+  <div class="shstats" id="stats"></div>
+  <div class="sklegend"><span>Their cards (fixed)</span><span>Your cards (tap two to swap)</span></div>
+  <div class="skboard" id="board"></div>
+  <p class="status shmsg" id="msg" aria-live="polite"></p>
+  <button type="button" class="btn primary skfight" id="bFight">Fight!</button>
+  <div class="tbend" id="end"></div>
+
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div>
+  <h2 id="howTitle">Rig the war</h2>
+  <p class="hwhi">It’s the card game War, but <b>both decks are face up</b>. Swap your cards to line them up well, then fight.</p>
+  <style>.hwhi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}
+  .hx{display:flex;gap:8px;justify-content:center;margin:6px 0 4px;padding:8px;border-radius:14px;background:#2f8a55}.hx span{display:flex;flex-direction:column;align-items:center;gap:3px}.hx b{display:grid;place-items:center;width:32px;height:44px;border:2px solid #141414;border-radius:7px;background:#fffdf6;color:#141414;font:900 .9rem var(--body)}.hx b.t{background:#efe6cf}.hx em{font-style:normal;padding:0 6px;border-radius:999px;font:900 .68rem/18px var(--body)}.hx .w{background:#6cc36c;color:#141414}.hx .l{background:#141414;color:#fff}.hx .d{background:#ffd23f;color:#141414}.hxc{margin:0 0 10px;font:600 .82rem/1.35 var(--body);color:var(--mute)}</style>
+  <div class="hx" aria-hidden="true"><span><b class="t">9</b><b>K</b><em class="w">+22</em></span><span><b class="t">5</b><b>5</b><em class="d">War</em></span><span><b class="t">Q</b><b>A</b><em class="w">+36</em></span><span><b class="t">8</b><b>3</b><em class="l">−11</em></span></div>
+  <p class="hxc">Top row: their cards. Bottom row: yours. The 5s tie, so those cards wait in the middle and the A takes them too: 12 + 14 + 5 + 5 = 36.</p>
+  <ol class="hs"><li><span class="n">1</span><span>Each battle: <b>higher card wins</b> both cards.</span></li><li><span class="n">2</span><span>Tap two of <b>your</b> cards to swap them. Swaps are limited and can’t be undone.</span></li><li><span class="n">3</span><span>A <b>tie is War</b>: the cards stay in the middle and the next winner takes them all.</span></li><li><span class="n">4</span><span>Tap <b>Fight!</b> Every card you take scores its value.</span></li></ol>
+  <div class="hk"><span>2–10 face value</span><span>J 11 · Q 12 · K 13 · A 14</span><span>Chips: + you take it, − they take it</span><span>Reach the target to post your score</span></div>
+<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+</div></div>
+
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow">Puzzle complete</div>
+  <h2 id="wTitle">Spoils of war!</h2>
+  <p class="wsent" id="wSent"></p>
+  <div class="big" id="wTime">0:00</div>
+  <span class="badge" id="wBadge">Solved</span>
+  <div class="cstats"><div class="cstat"><b id="wHints">0</b><span>Hints</span></div><div class="cstat"><b id="wMist">0</b><span>Points</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div><div class="cstat"><b id="wStreak">0</b><span>Streak</span></div></div>
+  <div class="lbask" id="gp">
+    <h3>🏆 Get on today's leaderboard</h3>
+    <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
+    <p class="lbn" id="postNote"></p>
+  </div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts">
+    <button class="btn primary" id="bShare" type="button">Share</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
+    <button class="btn" id="bNext" type="button">Next level</button>
+    <button class="btn" id="bWHome" type="button">Home</button>
+  </div>
+  <div class="ad" id="ad3"></div>
+</div></div>
+
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Leaderboard</div>
+  <div class="lbtabs" id="lbLv"></div>
+  <div class="lbtabs" id="lbRange"><button class="lbt" data-r="1" aria-pressed="true">Today</button><button class="lbt" data-r="7" aria-pressed="false">Last 7 days</button></div>
+  <div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../tally/config.js" onerror="void 0"></script>
+<script src="config.js" onerror="void 0"></script>
+<script>window.STACK_BANK={"easy":[{"s":2026120601,"best":95,"t":76},{"s":2026120704,"best":93,"t":74},{"s":2026120801,"best":119,"t":95},{"s":2026120901,"best":99,"t":79},{"s":2026121002,"best":83,"t":66},{"s":20261211,"best":91,"t":72},{"s":2026121201,"best":101,"t":80},{"s":2026121301,"best":97,"t":77},{"s":20261214,"best":74,"t":59},{"s":2026121501,"best":89,"t":71},{"s":2026121601,"best":101,"t":80},{"s":20261217,"best":85,"t":68},{"s":20261218,"best":96,"t":76},{"s":2026121901,"best":81,"t":64},{"s":20261220,"best":69,"t":55},{"s":2026122102,"best":82,"t":65},{"s":2026122201,"best":121,"t":96},{"s":2026122302,"best":108,"t":86},{"s":20261224,"best":124,"t":99},{"s":20261225,"best":103,"t":82},{"s":20261226,"best":89,"t":71},{"s":2026122701,"best":64,"t":51},{"s":2026122804,"best":84,"t":67},{"s":2026122901,"best":155,"t":124},{"s":20261230,"best":88,"t":70},{"s":20261231,"best":69,"t":55},{"s":20270101,"best":101,"t":80},{"s":20270102,"best":111,"t":88},{"s":20270103,"best":71,"t":56},{"s":20270104,"best":113,"t":90},{"s":20270105,"best":110,"t":88},{"s":2027010601,"best":137,"t":109},{"s":20270107,"best":104,"t":83},{"s":20270108,"best":121,"t":96},{"s":20270109,"best":92,"t":73},{"s":20270110,"best":120,"t":96},{"s":20270111,"best":92,"t":73},{"s":20270112,"best":99,"t":79},{"s":20270113,"best":99,"t":79},{"s":2027011401,"best":83,"t":66},{"s":20270115,"best":98,"t":78},{"s":20270116,"best":103,"t":82},{"s":2027011701,"best":71,"t":56},{"s":20270118,"best":93,"t":74},{"s":20270119,"best":104,"t":83},{"s":20270120,"best":94,"t":75},{"s":2027012101,"best":104,"t":83},{"s":2027012201,"best":97,"t":77},{"s":20270123,"best":118,"t":94},{"s":20270124,"best":119,"t":95},{"s":2027012502,"best":67,"t":53},{"s":20270126,"best":129,"t":103},{"s":20270127,"best":60,"t":48},{"s":20270128,"best":109,"t":87},{"s":20270129,"best":100,"t":80},{"s":20270130,"best":119,"t":95},{"s":20270131,"best":109,"t":87},{"s":20270201,"best":95,"t":76},{"s":20270202,"best":68,"t":54},{"s":20270203,"best":86,"t":68},{"s":2027020401,"best":73,"t":58},{"s":2027020501,"best":87,"t":69},{"s":2027020601,"best":94,"t":75},{"s":20270207,"best":90,"t":72},{"s":2027020804,"best":85,"t":68},{"s":20270209,"best":79,"t":63},{"s":20270210,"best":94,"t":75},{"s":20270211,"best":98,"t":78},{"s":2027021203,"best":150,"t":120},{"s":20270213,"best":126,"t":100},{"s":20270214,"best":91,"t":72},{"s":20270215,"best":139,"t":111},{"s":20270216,"best":90,"t":72},{"s":20270217,"best":117,"t":93},{"s":20270218,"best":109,"t":87},{"s":20270219,"best":78,"t":62},{"s":2027022001,"best":67,"t":53},{"s":2027022101,"best":107,"t":85},{"s":20270222,"best":99,"t":79},{"s":20270223,"best":115,"t":92},{"s":20270224,"best":97,"t":77},{"s":2027022501,"best":93,"t":74},{"s":20270226,"best":90,"t":72},{"s":2027022701,"best":111,"t":88},{"s":2027022803,"best":83,"t":66},{"s":2027030101,"best":80,"t":64},{"s":20270302,"best":61,"t":48},{"s":20270303,"best":68,"t":54},{"s":20270304,"best":97,"t":77},{"s":2027030501,"best":77,"t":61},{"s":20270306,"best":88,"t":70},{"s":20270307,"best":117,"t":93},{"s":2027030803,"best":112,"t":89},{"s":20270309,"best":89,"t":71},{"s":2027031001,"best":109,"t":87},{"s":2027031101,"best":122,"t":97},{"s":20270312,"best":79,"t":63},{"s":20270313,"best":80,"t":64},{"s":20270314,"best":107,"t":85},{"s":2027031502,"best":97,"t":77},{"s":2027031604,"best":118,"t":94},{"s":2027031703,"best":93,"t":74},{"s":20270318,"best":103,"t":82},{"s":2027031901,"best":76,"t":60},{"s":2027032002,"best":125,"t":100},{"s":2027032101,"best":67,"t":53},{"s":20270322,"best":76,"t":60},{"s":2027032303,"best":112,"t":89},{"s":20270324,"best":108,"t":86},{"s":20270325,"best":87,"t":69},{"s":2027032602,"best":108,"t":86},{"s":20270327,"best":75,"t":60},{"s":20270328,"best":86,"t":68},{"s":20270329,"best":89,"t":71},{"s":2027033001,"best":85,"t":68},{"s":20270331,"best":115,"t":92},{"s":2027040103,"best":118,"t":94},{"s":20270402,"best":115,"t":92},{"s":2027040302,"best":113,"t":90},{"s":20270404,"best":118,"t":94},{"s":20270405,"best":81,"t":64},{"s":2027040601,"best":78,"t":62},{"s":2027040701,"best":139,"t":111},{"s":20270408,"best":83,"t":66},{"s":20270409,"best":66,"t":52},{"s":20270410,"best":93,"t":74},{"s":2027041101,"best":118,"t":94},{"s":20270412,"best":69,"t":55},{"s":20270413,"best":77,"t":61},{"s":2027041402,"best":99,"t":79},{"s":20270415,"best":74,"t":59},{"s":20270416,"best":100,"t":80},{"s":2027041701,"best":130,"t":104},{"s":2027041801,"best":97,"t":77},{"s":2027041902,"best":115,"t":92},{"s":20270420,"best":66,"t":52},{"s":2027042103,"best":106,"t":84},{"s":2027042201,"best":81,"t":64},{"s":2027042303,"best":78,"t":62},{"s":2027042401,"best":93,"t":74},{"s":2027042501,"best":99,"t":79},{"s":2027042601,"best":98,"t":78},{"s":20270427,"best":95,"t":76},{"s":20270428,"best":60,"t":48},{"s":20270429,"best":88,"t":70},{"s":20270430,"best":83,"t":66},{"s":20270501,"best":93,"t":74},{"s":20270502,"best":68,"t":54},{"s":2027050301,"best":72,"t":57},{"s":20270504,"best":138,"t":110},{"s":2027050501,"best":142,"t":113},{"s":20270506,"best":113,"t":90},{"s":2027050701,"best":65,"t":52},{"s":20270508,"best":103,"t":82},{"s":20270509,"best":107,"t":85},{"s":20270510,"best":96,"t":76},{"s":2027051102,"best":79,"t":63},{"s":2027051201,"best":60,"t":48},{"s":20270513,"best":91,"t":72},{"s":20270514,"best":87,"t":69},{"s":2027051501,"best":92,"t":73},{"s":20270516,"best":74,"t":59},{"s":20270517,"best":83,"t":66},{"s":20270518,"best":128,"t":102},{"s":2027051901,"best":91,"t":72},{"s":2027052002,"best":90,"t":72},{"s":2027052101,"best":101,"t":80},{"s":20270522,"best":79,"t":63},{"s":20270523,"best":81,"t":64},{"s":20270524,"best":75,"t":60},{"s":20270525,"best":113,"t":90},{"s":2027052601,"best":91,"t":72},{"s":2027052702,"best":74,"t":59},{"s":20270528,"best":84,"t":67},{"s":20270529,"best":101,"t":80},{"s":2027053005,"best":156,"t":124},{"s":20270531,"best":90,"t":72},{"s":2027060101,"best":82,"t":65},{"s":20270602,"best":111,"t":88},{"s":20270603,"best":80,"t":64},{"s":2027060401,"best":103,"t":82},{"s":20270605,"best":108,"t":86},{"s":2027060602,"best":75,"t":60},{"s":20270607,"best":88,"t":70},{"s":20270608,"best":128,"t":102},{"s":20270609,"best":110,"t":88},{"s":2027061001,"best":126,"t":100},{"s":20270611,"best":111,"t":88},{"s":20270612,"best":62,"t":49},{"s":2027061302,"best":96,"t":76},{"s":20270614,"best":93,"t":74},{"s":2027061501,"best":73,"t":58},{"s":2027061603,"best":117,"t":93},{"s":20270617,"best":91,"t":72},{"s":20270618,"best":85,"t":68},{"s":2027061901,"best":65,"t":52},{"s":20270620,"best":124,"t":99},{"s":20270621,"best":135,"t":108},{"s":2027062201,"best":108,"t":86},{"s":2027062301,"best":101,"t":80},{"s":20270624,"best":112,"t":89},{"s":2027062502,"best":87,"t":69},{"s":20270626,"best":87,"t":69},{"s":2027062701,"best":69,"t":55},{"s":2027062801,"best":81,"t":64},{"s":2027062901,"best":115,"t":92},{"s":20270630,"best":127,"t":101},{"s":2027070101,"best":80,"t":64},{"s":20270702,"best":80,"t":64},{"s":20270703,"best":97,"t":77},{"s":20270704,"best":107,"t":85},{"s":2027070502,"best":95,"t":76},{"s":20270706,"best":92,"t":73},{"s":20270707,"best":84,"t":67},{"s":2027070801,"best":117,"t":93},{"s":20270709,"best":85,"t":68},{"s":20270710,"best":102,"t":81},{"s":20270711,"best":79,"t":63},{"s":20270712,"best":68,"t":54},{"s":2027071302,"best":71,"t":56},{"s":2027071401,"best":90,"t":72},{"s":20270715,"best":116,"t":92},{"s":2027071601,"best":85,"t":68},{"s":2027071701,"best":95,"t":76},{"s":20270718,"best":106,"t":84},{"s":2027071904,"best":70,"t":56},{"s":2027072002,"best":93,"t":74},{"s":20270721,"best":89,"t":71},{"s":2027072202,"best":99,"t":79},{"s":2027072302,"best":94,"t":75},{"s":20270724,"best":93,"t":74},{"s":20270725,"best":106,"t":84},{"s":2027072602,"best":97,"t":77},{"s":2027072701,"best":95,"t":76},{"s":20270728,"best":94,"t":75},{"s":20270729,"best":84,"t":67},{"s":2027073001,"best":93,"t":74},{"s":2027073103,"best":116,"t":92},{"s":20270801,"best":103,"t":82},{"s":20270802,"best":133,"t":106},{"s":20270803,"best":69,"t":55},{"s":2027080402,"best":90,"t":72},{"s":20270805,"best":67,"t":53},{"s":2027080601,"best":60,"t":48},{"s":20270807,"best":66,"t":52},{"s":20270808,"best":92,"t":73},{"s":20270809,"best":78,"t":62},{"s":20270810,"best":91,"t":72},{"s":2027081101,"best":117,"t":93},{"s":20270812,"best":77,"t":61},{"s":2027081301,"best":72,"t":57},{"s":2027081401,"best":75,"t":60},{"s":2027081501,"best":94,"t":75},{"s":20270816,"best":111,"t":88},{"s":20270817,"best":134,"t":107},{"s":20270818,"best":85,"t":68},{"s":20270819,"best":103,"t":82},{"s":20270820,"best":108,"t":86},{"s":20270821,"best":98,"t":78},{"s":20270822,"best":110,"t":88},{"s":2027082301,"best":90,"t":72},{"s":20270824,"best":122,"t":97},{"s":2027082501,"best":63,"t":50},{"s":20270826,"best":121,"t":96},{"s":2027082701,"best":79,"t":63},{"s":2027082802,"best":63,"t":50},{"s":20270829,"best":107,"t":85},{"s":20270830,"best":60,"t":48},{"s":20270831,"best":78,"t":62},{"s":20270901,"best":84,"t":67},{"s":2027090201,"best":118,"t":94},{"s":2027090301,"best":67,"t":53},{"s":2027090402,"best":100,"t":80},{"s":2027090502,"best":68,"t":54},{"s":20270906,"best":105,"t":84},{"s":2027090701,"best":101,"t":80},{"s":20270908,"best":100,"t":80},{"s":20270909,"best":78,"t":62},{"s":2027091002,"best":96,"t":76},{"s":20270911,"best":114,"t":91},{"s":20270912,"best":79,"t":63},{"s":2027091302,"best":113,"t":90},{"s":20270914,"best":128,"t":102},{"s":20270915,"best":102,"t":81},{"s":2027091601,"best":61,"t":48},{"s":2027091701,"best":62,"t":49},{"s":2027091802,"best":69,"t":55},{"s":20270919,"best":107,"t":85},{"s":2027092001,"best":134,"t":107},{"s":2027092101,"best":108,"t":86},{"s":20270922,"best":114,"t":91},{"s":2027092301,"best":63,"t":50},{"s":2027092403,"best":124,"t":99},{"s":20270925,"best":82,"t":65},{"s":20270926,"best":89,"t":71},{"s":20270927,"best":92,"t":73},{"s":20270928,"best":102,"t":81},{"s":2027092901,"best":147,"t":117},{"s":20270930,"best":123,"t":98},{"s":20271001,"best":118,"t":94},{"s":20271002,"best":91,"t":72},{"s":2027100301,"best":106,"t":84},{"s":2027100401,"best":117,"t":93},{"s":20271005,"best":110,"t":88},{"s":20271006,"best":65,"t":52},{"s":20271007,"best":84,"t":67},{"s":2027100802,"best":97,"t":77},{"s":20271009,"best":134,"t":107},{"s":20271010,"best":86,"t":68},{"s":2027101101,"best":106,"t":84},{"s":20271012,"best":108,"t":86},{"s":2027101305,"best":120,"t":96},{"s":2027101402,"best":90,"t":72},{"s":20271015,"best":84,"t":67},{"s":20271016,"best":92,"t":73},{"s":20271017,"best":97,"t":77},{"s":20271018,"best":61,"t":48},{"s":2027101903,"best":68,"t":54},{"s":20271020,"best":116,"t":92},{"s":20271021,"best":117,"t":93},{"s":2027102201,"best":72,"t":57},{"s":2027102301,"best":83,"t":66},{"s":2027102402,"best":95,"t":76},{"s":20271025,"best":81,"t":64},{"s":20271026,"best":143,"t":114},{"s":20271027,"best":79,"t":63},{"s":20271028,"best":66,"t":52},{"s":2027102901,"best":114,"t":91},{"s":20271030,"best":102,"t":81},{"s":2027103101,"best":71,"t":56},{"s":2027110101,"best":102,"t":81},{"s":2027110201,"best":117,"t":93},{"s":2027110301,"best":91,"t":72},{"s":2027110401,"best":100,"t":80},{"s":20271105,"best":117,"t":93},{"s":20271106,"best":88,"t":70},{"s":2027110701,"best":75,"t":60},{"s":20271108,"best":65,"t":52},{"s":20271109,"best":120,"t":96},{"s":2027111003,"best":127,"t":101},{"s":20271111,"best":81,"t":64},{"s":2027111201,"best":65,"t":52},{"s":20271113,"best":103,"t":82},{"s":2027111404,"best":76,"t":60},{"s":20271115,"best":99,"t":79},{"s":2027111602,"best":84,"t":67},{"s":2027111701,"best":107,"t":85},{"s":2027111805,"best":139,"t":111},{"s":20271119,"best":101,"t":80},{"s":20271120,"best":74,"t":59},{"s":20271121,"best":101,"t":80},{"s":20271122,"best":88,"t":70},{"s":2027112302,"best":67,"t":53},{"s":2027112402,"best":92,"t":73},{"s":20271125,"best":84,"t":67},{"s":20271126,"best":84,"t":67},{"s":20271127,"best":83,"t":66},{"s":20271128,"best":88,"t":70},{"s":2027112904,"best":66,"t":52},{"s":20271130,"best":84,"t":67},{"s":20271201,"best":78,"t":62},{"s":2027120201,"best":135,"t":108},{"s":2027120301,"best":68,"t":54},{"s":2027120401,"best":105,"t":84},{"s":20271205,"best":86,"t":68},{"s":2027120605,"best":90,"t":72},{"s":20271207,"best":82,"t":65},{"s":2027120801,"best":73,"t":58},{"s":20271209,"best":106,"t":84},{"s":20271210,"best":66,"t":52},{"s":2027121101,"best":108,"t":86},{"s":2027121203,"best":75,"t":60},{"s":20271213,"best":101,"t":80},{"s":20271214,"best":67,"t":53},{"s":20271215,"best":99,"t":79},{"s":2027121601,"best":80,"t":64},{"s":2027121701,"best":140,"t":112},{"s":2027121802,"best":67,"t":53},{"s":20271219,"best":85,"t":68},{"s":20271220,"best":100,"t":80},{"s":2027122101,"best":64,"t":51},{"s":20271222,"best":76,"t":60},{"s":20271223,"best":136,"t":108},{"s":2027122403,"best":108,"t":86},{"s":2027122503,"best":132,"t":105},{"s":2027122601,"best":80,"t":64},{"s":2027122701,"best":75,"t":60},{"s":20271228,"best":148,"t":118},{"s":20271229,"best":69,"t":55},{"s":2027123002,"best":99,"t":79},{"s":2027123103,"best":121,"t":96},{"s":20280101,"best":101,"t":80},{"s":2028010201,"best":77,"t":61},{"s":20280103,"best":142,"t":113},{"s":20280104,"best":94,"t":75},{"s":20280105,"best":94,"t":75},{"s":20280106,"best":94,"t":75},{"s":20280107,"best":139,"t":111},{"s":2028010802,"best":91,"t":72},{"s":20280109,"best":68,"t":54},{"s":2028011003,"best":79,"t":63},{"s":2028011101,"best":103,"t":82},{"s":2028011201,"best":117,"t":93},{"s":20280113,"best":99,"t":79},{"s":2028011401,"best":79,"t":63},{"s":20280115,"best":99,"t":79}],"medium":[{"s":20261206,"best":120,"t":102},{"s":20261207,"best":104,"t":88},{"s":20261208,"best":128,"t":108},{"s":20261209,"best":92,"t":78},{"s":20261210,"best":104,"t":88},{"s":20261211,"best":125,"t":106},{"s":20261212,"best":144,"t":122},{"s":2026121301,"best":116,"t":98},{"s":20261214,"best":116,"t":98},{"s":20261215,"best":127,"t":107},{"s":2026121602,"best":138,"t":117},{"s":20261217,"best":162,"t":137},{"s":20261218,"best":109,"t":92},{"s":20261219,"best":79,"t":67},{"s":20261220,"best":73,"t":62},{"s":2026122102,"best":126,"t":107},{"s":20261222,"best":98,"t":83},{"s":2026122301,"best":153,"t":130},{"s":20261224,"best":166,"t":141},{"s":20261225,"best":109,"t":92},{"s":20261226,"best":138,"t":117},{"s":2026122701,"best":121,"t":102},{"s":20261228,"best":96,"t":81},{"s":20261229,"best":106,"t":90},{"s":20261230,"best":121,"t":102},{"s":20261231,"best":96,"t":81},{"s":20270101,"best":151,"t":128},{"s":20270102,"best":131,"t":111},{"s":20270103,"best":123,"t":104},{"s":20270104,"best":141,"t":119},{"s":20270105,"best":131,"t":111},{"s":20270106,"best":108,"t":91},{"s":20270107,"best":140,"t":119},{"s":2027010801,"best":147,"t":124},{"s":2027010901,"best":113,"t":96},{"s":20270110,"best":154,"t":130},{"s":20270111,"best":138,"t":117},{"s":20270112,"best":144,"t":122},{"s":20270113,"best":107,"t":90},{"s":20270114,"best":122,"t":103},{"s":20270115,"best":110,"t":93},{"s":20270116,"best":125,"t":106},{"s":20270117,"best":116,"t":98},{"s":20270118,"best":98,"t":83},{"s":20270119,"best":146,"t":124},{"s":20270120,"best":128,"t":108},{"s":2027012101,"best":123,"t":104},{"s":20270122,"best":125,"t":106},{"s":20270123,"best":106,"t":90},{"s":2027012401,"best":113,"t":96},{"s":20270125,"best":105,"t":89},{"s":20270126,"best":161,"t":136},{"s":20270127,"best":84,"t":71},{"s":20270128,"best":134,"t":113},{"s":20270129,"best":125,"t":106},{"s":20270130,"best":154,"t":130},{"s":20270131,"best":139,"t":118},{"s":20270201,"best":130,"t":110},{"s":20270202,"best":106,"t":90},{"s":2027020301,"best":138,"t":117},{"s":20270204,"best":119,"t":101},{"s":2027020502,"best":120,"t":102},{"s":20270206,"best":114,"t":96},{"s":20270207,"best":139,"t":118},{"s":2027020801,"best":144,"t":122},{"s":20270209,"best":91,"t":77},{"s":20270210,"best":129,"t":109},{"s":20270211,"best":121,"t":102},{"s":20270212,"best":94,"t":79},{"s":20270213,"best":136,"t":115},{"s":20270214,"best":119,"t":101},{"s":2027021501,"best":154,"t":130},{"s":20270216,"best":80,"t":68},{"s":20270217,"best":170,"t":144},{"s":20270218,"best":180,"t":153},{"s":20270219,"best":114,"t":96},{"s":20270220,"best":150,"t":127},{"s":20270221,"best":128,"t":108},{"s":20270222,"best":119,"t":101},{"s":20270223,"best":143,"t":121},{"s":2027022404,"best":149,"t":126},{"s":2027022502,"best":149,"t":126},{"s":2027022601,"best":88,"t":74},{"s":20270227,"best":118,"t":100},{"s":2027022801,"best":126,"t":107},{"s":20270301,"best":100,"t":85},{"s":20270302,"best":83,"t":70},{"s":20270303,"best":80,"t":68},{"s":20270304,"best":121,"t":102},{"s":20270305,"best":126,"t":107},{"s":20270306,"best":133,"t":113},{"s":2027030701,"best":131,"t":111},{"s":2027030801,"best":111,"t":94},{"s":2027030901,"best":119,"t":101},{"s":20270310,"best":84,"t":71},{"s":20270311,"best":82,"t":69},{"s":20270312,"best":119,"t":101},{"s":20270313,"best":111,"t":94},{"s":20270314,"best":133,"t":113},{"s":20270315,"best":123,"t":104},{"s":20270316,"best":118,"t":100},{"s":20270317,"best":113,"t":96},{"s":20270318,"best":140,"t":119},{"s":2027031901,"best":84,"t":71},{"s":2027032001,"best":156,"t":132},{"s":20270321,"best":107,"t":90},{"s":20270322,"best":69,"t":58},{"s":20270323,"best":76,"t":64},{"s":20270324,"best":143,"t":121},{"s":20270325,"best":124,"t":105},{"s":20270326,"best":138,"t":117},{"s":2027032702,"best":152,"t":129},{"s":20270328,"best":86,"t":73},{"s":20270329,"best":144,"t":122},{"s":20270330,"best":161,"t":136},{"s":20270331,"best":140,"t":119},{"s":20270401,"best":152,"t":129},{"s":2027040201,"best":107,"t":90},{"s":20270403,"best":100,"t":85},{"s":20270404,"best":130,"t":110},{"s":20270405,"best":157,"t":133},{"s":20270406,"best":100,"t":85},{"s":20270407,"best":119,"t":101},{"s":20270408,"best":90,"t":76},{"s":20270409,"best":125,"t":106},{"s":20270410,"best":124,"t":105},{"s":20270411,"best":101,"t":85},{"s":20270412,"best":102,"t":86},{"s":20270413,"best":109,"t":92},{"s":20270414,"best":148,"t":125},{"s":20270415,"best":116,"t":98},{"s":20270416,"best":157,"t":133},{"s":20270417,"best":123,"t":104},{"s":20270418,"best":106,"t":90},{"s":2027041901,"best":115,"t":97},{"s":20270420,"best":137,"t":116},{"s":20270421,"best":140,"t":119},{"s":2027042201,"best":87,"t":73},{"s":20270423,"best":117,"t":99},{"s":2027042401,"best":102,"t":86},{"s":20270425,"best":81,"t":68},{"s":20270426,"best":119,"t":101},{"s":2027042701,"best":121,"t":102},{"s":20270428,"best":126,"t":107},{"s":20270429,"best":105,"t":89},{"s":20270430,"best":131,"t":111},{"s":20270501,"best":96,"t":81},{"s":20270502,"best":134,"t":113},{"s":20270503,"best":121,"t":102},{"s":2027050403,"best":111,"t":94},{"s":20270505,"best":122,"t":103},{"s":20270506,"best":137,"t":116},{"s":20270507,"best":94,"t":79},{"s":20270508,"best":132,"t":112},{"s":20270509,"best":149,"t":126},{"s":20270510,"best":129,"t":109},{"s":2027051102,"best":114,"t":96},{"s":20270512,"best":82,"t":69},{"s":2027051301,"best":145,"t":123},{"s":2027051401,"best":153,"t":130},{"s":20270515,"best":104,"t":88},{"s":20270516,"best":83,"t":70},{"s":20270517,"best":134,"t":113},{"s":20270518,"best":138,"t":117},{"s":20270519,"best":105,"t":89},{"s":20270520,"best":88,"t":74},{"s":2027052101,"best":119,"t":101},{"s":20270522,"best":104,"t":88},{"s":20270523,"best":113,"t":96},{"s":20270524,"best":91,"t":77},{"s":20270525,"best":123,"t":104},{"s":20270526,"best":95,"t":80},{"s":20270527,"best":157,"t":133},{"s":20270528,"best":133,"t":113},{"s":20270529,"best":121,"t":102},{"s":20270530,"best":156,"t":132},{"s":20270531,"best":127,"t":107},{"s":20270601,"best":73,"t":62},{"s":20270602,"best":122,"t":103},{"s":20270603,"best":151,"t":128},{"s":20270604,"best":80,"t":68},{"s":20270605,"best":142,"t":120},{"s":2027060601,"best":139,"t":118},{"s":20270607,"best":122,"t":103},{"s":20270608,"best":131,"t":111},{"s":20270609,"best":139,"t":118},{"s":2027061001,"best":165,"t":140},{"s":2027061102,"best":120,"t":102},{"s":20270612,"best":89,"t":75},{"s":20270613,"best":94,"t":79},{"s":20270614,"best":89,"t":75},{"s":20270615,"best":82,"t":69},{"s":20270616,"best":134,"t":113},{"s":2027061701,"best":94,"t":79},{"s":20270618,"best":125,"t":106},{"s":20270619,"best":132,"t":112},{"s":20270620,"best":171,"t":145},{"s":20270621,"best":147,"t":124},{"s":2027062203,"best":143,"t":121},{"s":20270623,"best":101,"t":85},{"s":2027062401,"best":126,"t":107},{"s":20270625,"best":106,"t":90},{"s":20270626,"best":101,"t":85},{"s":20270627,"best":114,"t":96},{"s":20270628,"best":114,"t":96},{"s":20270629,"best":147,"t":124},{"s":20270630,"best":144,"t":122},{"s":20270701,"best":137,"t":116},{"s":20270702,"best":113,"t":96},{"s":20270703,"best":88,"t":74},{"s":20270704,"best":158,"t":134},{"s":20270705,"best":106,"t":90},{"s":20270706,"best":69,"t":58},{"s":20270707,"best":87,"t":73},{"s":20270708,"best":125,"t":106},{"s":20270709,"best":148,"t":125},{"s":20270710,"best":136,"t":115},{"s":20270711,"best":126,"t":107},{"s":20270712,"best":104,"t":88},{"s":20270713,"best":90,"t":76},{"s":20270714,"best":174,"t":147},{"s":20270715,"best":143,"t":121},{"s":20270716,"best":101,"t":85},{"s":20270717,"best":147,"t":124},{"s":20270718,"best":161,"t":136},{"s":2027071902,"best":106,"t":90},{"s":2027072001,"best":148,"t":125},{"s":20270721,"best":88,"t":74},{"s":2027072201,"best":176,"t":149},{"s":20270723,"best":111,"t":94},{"s":20270724,"best":142,"t":120},{"s":2027072501,"best":105,"t":89},{"s":20270726,"best":117,"t":99},{"s":20270727,"best":143,"t":121},{"s":20270728,"best":121,"t":102},{"s":20270729,"best":131,"t":111},{"s":20270730,"best":144,"t":122},{"s":20270731,"best":153,"t":130},{"s":20270801,"best":119,"t":101},{"s":20270802,"best":137,"t":116},{"s":20270803,"best":67,"t":56},{"s":2027080401,"best":78,"t":66},{"s":20270805,"best":95,"t":80},{"s":20270806,"best":116,"t":98},{"s":20270807,"best":70,"t":59},{"s":20270808,"best":110,"t":93},{"s":2027080901,"best":135,"t":114},{"s":2027081001,"best":129,"t":109},{"s":2027081101,"best":134,"t":113},{"s":20270812,"best":109,"t":92},{"s":20270813,"best":134,"t":113},{"s":20270814,"best":88,"t":74},{"s":20270815,"best":122,"t":103},{"s":20270816,"best":120,"t":102},{"s":2027081701,"best":71,"t":60},{"s":20270818,"best":102,"t":86},{"s":20270819,"best":96,"t":81},{"s":20270820,"best":154,"t":130},{"s":20270821,"best":96,"t":81},{"s":20270822,"best":117,"t":99},{"s":20270823,"best":123,"t":104},{"s":20270824,"best":161,"t":136},{"s":20270825,"best":123,"t":104},{"s":20270826,"best":161,"t":136},{"s":20270827,"best":153,"t":130},{"s":20270828,"best":88,"t":74},{"s":20270829,"best":128,"t":108},{"s":2027083001,"best":141,"t":119},{"s":2027083101,"best":147,"t":124},{"s":20270901,"best":106,"t":90},{"s":20270902,"best":116,"t":98},{"s":20270903,"best":92,"t":78},{"s":20270904,"best":171,"t":145},{"s":20270905,"best":157,"t":133},{"s":2027090602,"best":138,"t":117},{"s":2027090702,"best":121,"t":102},{"s":20270908,"best":133,"t":113},{"s":20270909,"best":109,"t":92},{"s":20270910,"best":103,"t":87},{"s":2027091101,"best":147,"t":124},{"s":20270912,"best":106,"t":90},{"s":20270913,"best":153,"t":130},{"s":20270914,"best":138,"t":117},{"s":2027091501,"best":138,"t":117},{"s":20270916,"best":110,"t":93},{"s":20270917,"best":123,"t":104},{"s":2027091802,"best":91,"t":77},{"s":20270919,"best":138,"t":117},{"s":20270920,"best":172,"t":146},{"s":20270921,"best":116,"t":98},{"s":20270922,"best":135,"t":114},{"s":20270923,"best":87,"t":73},{"s":2027092401,"best":87,"t":73},{"s":20270925,"best":140,"t":119},{"s":20270926,"best":139,"t":118},{"s":20270927,"best":95,"t":80},{"s":20270928,"best":94,"t":79},{"s":20270929,"best":76,"t":64},{"s":20270930,"best":128,"t":108},{"s":20271001,"best":165,"t":140},{"s":2027100201,"best":125,"t":106},{"s":2027100301,"best":137,"t":116},{"s":2027100401,"best":130,"t":110},{"s":20271005,"best":116,"t":98},{"s":2027100602,"best":90,"t":76},{"s":20271007,"best":138,"t":117},{"s":20271008,"best":83,"t":70},{"s":20271009,"best":160,"t":136},{"s":20271010,"best":126,"t":107},{"s":20271011,"best":102,"t":86},{"s":20271012,"best":146,"t":124},{"s":2027101301,"best":125,"t":106},{"s":20271014,"best":146,"t":124},{"s":20271015,"best":105,"t":89},{"s":20271016,"best":116,"t":98},{"s":20271017,"best":96,"t":81},{"s":20271018,"best":127,"t":107},{"s":20271019,"best":163,"t":138},{"s":20271020,"best":143,"t":121},{"s":20271021,"best":124,"t":105},{"s":20271022,"best":104,"t":88},{"s":20271023,"best":143,"t":121},{"s":20271024,"best":124,"t":105},{"s":20271025,"best":124,"t":105},{"s":2027102601,"best":170,"t":144},{"s":20271027,"best":110,"t":93},{"s":20271028,"best":96,"t":81},{"s":20271029,"best":72,"t":61},{"s":20271030,"best":123,"t":104},{"s":20271031,"best":189,"t":160},{"s":20271101,"best":100,"t":85},{"s":20271102,"best":99,"t":84},{"s":20271103,"best":110,"t":93},{"s":20271104,"best":96,"t":81},{"s":2027110501,"best":174,"t":147},{"s":20271106,"best":130,"t":110},{"s":20271107,"best":115,"t":97},{"s":20271108,"best":82,"t":69},{"s":20271109,"best":143,"t":121},{"s":20271110,"best":150,"t":127},{"s":20271111,"best":106,"t":90},{"s":20271112,"best":117,"t":99},{"s":20271113,"best":148,"t":125},{"s":20271114,"best":152,"t":129},{"s":20271115,"best":160,"t":136},{"s":20271116,"best":83,"t":70},{"s":2027111701,"best":143,"t":121},{"s":20271118,"best":139,"t":118},{"s":2027111901,"best":114,"t":96},{"s":20271120,"best":111,"t":94},{"s":20271121,"best":92,"t":78},{"s":20271122,"best":139,"t":118},{"s":2027112303,"best":115,"t":97},{"s":20271124,"best":134,"t":113},{"s":20271125,"best":110,"t":93},{"s":20271126,"best":110,"t":93},{"s":20271127,"best":142,"t":120},{"s":20271128,"best":115,"t":97},{"s":20271129,"best":118,"t":100},{"s":20271130,"best":134,"t":113},{"s":20271201,"best":128,"t":108},{"s":20271202,"best":136,"t":115},{"s":20271203,"best":111,"t":94},{"s":20271204,"best":107,"t":90},{"s":20271205,"best":137,"t":116},{"s":20271206,"best":106,"t":90},{"s":20271207,"best":119,"t":101},{"s":2027120801,"best":115,"t":97},{"s":20271209,"best":117,"t":99},{"s":2027121003,"best":142,"t":120},{"s":2027121101,"best":111,"t":94},{"s":20271212,"best":122,"t":103},{"s":20271213,"best":121,"t":102},{"s":20271214,"best":92,"t":78},{"s":20271215,"best":153,"t":130},{"s":2027121601,"best":105,"t":89},{"s":20271217,"best":104,"t":88},{"s":20271218,"best":95,"t":80},{"s":20271219,"best":139,"t":118},{"s":20271220,"best":118,"t":100},{"s":20271221,"best":143,"t":121},{"s":20271222,"best":119,"t":101},{"s":2027122303,"best":179,"t":152},{"s":20271224,"best":112,"t":95},{"s":20271225,"best":117,"t":99},{"s":2027122601,"best":73,"t":62},{"s":2027122701,"best":101,"t":85},{"s":20271228,"best":184,"t":156},{"s":20271229,"best":107,"t":90},{"s":20271230,"best":120,"t":102},{"s":20271231,"best":167,"t":141},{"s":2028010102,"best":127,"t":107},{"s":20280102,"best":99,"t":84},{"s":20280103,"best":154,"t":130},{"s":20280104,"best":146,"t":124},{"s":20280105,"best":117,"t":99},{"s":20280106,"best":129,"t":109},{"s":2028010701,"best":98,"t":83},{"s":2028010802,"best":129,"t":109},{"s":20280109,"best":121,"t":102},{"s":2028011001,"best":102,"t":86},{"s":20280111,"best":151,"t":128},{"s":20280112,"best":145,"t":123},{"s":20280113,"best":112,"t":95},{"s":20280114,"best":133,"t":113},{"s":20280115,"best":105,"t":89}],"hard":[{"s":2026120601,"best":130,"t":114},{"s":20261207,"best":153,"t":134},{"s":2026120801,"best":156,"t":137},{"s":20261209,"best":129,"t":113},{"s":20261210,"best":142,"t":124},{"s":20261211,"best":157,"t":138},{"s":20261212,"best":166,"t":146},{"s":20261213,"best":121,"t":106},{"s":20261214,"best":129,"t":113},{"s":20261215,"best":134,"t":117},{"s":20261216,"best":181,"t":159},{"s":20261217,"best":193,"t":169},{"s":20261218,"best":127,"t":111},{"s":20261219,"best":100,"t":88},{"s":20261220,"best":113,"t":99},{"s":20261221,"best":146,"t":128},{"s":20261222,"best":117,"t":102},{"s":20261223,"best":151,"t":132},{"s":20261224,"best":193,"t":169},{"s":20261225,"best":142,"t":124},{"s":20261226,"best":152,"t":133},{"s":20261227,"best":144,"t":126},{"s":2026122801,"best":91,"t":80},{"s":20261229,"best":119,"t":104},{"s":20261230,"best":112,"t":98},{"s":20261231,"best":121,"t":106},{"s":20270101,"best":173,"t":152},{"s":20270102,"best":134,"t":117},{"s":20270103,"best":181,"t":159},{"s":20270104,"best":161,"t":141},{"s":20270105,"best":177,"t":155},{"s":20270106,"best":131,"t":115},{"s":20270107,"best":162,"t":142},{"s":2027010801,"best":183,"t":161},{"s":20270109,"best":151,"t":132},{"s":20270110,"best":173,"t":152},{"s":20270111,"best":131,"t":115},{"s":20270112,"best":152,"t":133},{"s":20270113,"best":139,"t":122},{"s":2027011403,"best":140,"t":123},{"s":20270115,"best":146,"t":128},{"s":20270116,"best":178,"t":156},{"s":20270117,"best":128,"t":112},{"s":20270118,"best":127,"t":111},{"s":20270119,"best":151,"t":132},{"s":2027012001,"best":131,"t":115},{"s":20270121,"best":192,"t":168},{"s":20270122,"best":161,"t":141},{"s":20270123,"best":124,"t":109},{"s":20270124,"best":176,"t":154},{"s":20270125,"best":114,"t":100},{"s":20270126,"best":191,"t":168},{"s":20270127,"best":102,"t":89},{"s":20270128,"best":158,"t":139},{"s":20270129,"best":168,"t":147},{"s":20270130,"best":150,"t":132},{"s":20270131,"best":147,"t":129},{"s":20270201,"best":121,"t":106},{"s":20270202,"best":147,"t":129},{"s":20270203,"best":176,"t":154},{"s":20270204,"best":130,"t":114},{"s":2027020501,"best":139,"t":122},{"s":20270206,"best":128,"t":112},{"s":20270207,"best":163,"t":143},{"s":20270208,"best":95,"t":83},{"s":20270209,"best":97,"t":85},{"s":20270210,"best":138,"t":121},{"s":20270211,"best":153,"t":134},{"s":20270212,"best":97,"t":85},{"s":20270213,"best":133,"t":117},{"s":20270214,"best":150,"t":132},{"s":20270215,"best":187,"t":164},{"s":2027021601,"best":149,"t":131},{"s":20270217,"best":191,"t":168},{"s":20270218,"best":185,"t":162},{"s":20270219,"best":151,"t":132},{"s":20270220,"best":165,"t":145},{"s":20270221,"best":172,"t":151},{"s":20270222,"best":116,"t":102},{"s":20270223,"best":139,"t":122},{"s":2027022402,"best":166,"t":146},{"s":20270225,"best":154,"t":135},{"s":20270226,"best":137,"t":120},{"s":20270227,"best":149,"t":131},{"s":20270228,"best":157,"t":138},{"s":20270301,"best":136,"t":119},{"s":20270302,"best":113,"t":99},{"s":20270303,"best":134,"t":117},{"s":20270304,"best":126,"t":110},{"s":20270305,"best":156,"t":137},{"s":20270306,"best":164,"t":144},{"s":20270307,"best":167,"t":146},{"s":2027030801,"best":119,"t":104},{"s":20270309,"best":168,"t":147},{"s":20270310,"best":67,"t":58},{"s":2027031101,"best":122,"t":107},{"s":20270312,"best":149,"t":131},{"s":20270313,"best":136,"t":119},{"s":20270314,"best":148,"t":130},{"s":20270315,"best":133,"t":117},{"s":20270316,"best":147,"t":129},{"s":20270317,"best":141,"t":124},{"s":20270318,"best":180,"t":158},{"s":2027031901,"best":136,"t":119},{"s":20270320,"best":106,"t":93},{"s":20270321,"best":167,"t":146},{"s":20270322,"best":63,"t":55},{"s":20270323,"best":103,"t":90},{"s":20270324,"best":159,"t":139},{"s":2027032501,"best":106,"t":93},{"s":2027032601,"best":159,"t":139},{"s":2027032701,"best":169,"t":148},{"s":20270328,"best":125,"t":110},{"s":20270329,"best":204,"t":179},{"s":2027033002,"best":121,"t":106},{"s":20270331,"best":139,"t":122},{"s":20270401,"best":148,"t":130},{"s":2027040201,"best":166,"t":146},{"s":20270403,"best":135,"t":118},{"s":20270404,"best":139,"t":122},{"s":20270405,"best":156,"t":137},{"s":20270406,"best":124,"t":109},{"s":20270407,"best":131,"t":115},{"s":20270408,"best":134,"t":117},{"s":20270409,"best":144,"t":126},{"s":20270410,"best":148,"t":130},{"s":20270411,"best":102,"t":89},{"s":20270412,"best":112,"t":98},{"s":20270413,"best":144,"t":126},{"s":20270414,"best":166,"t":146},{"s":20270415,"best":132,"t":116},{"s":2027041601,"best":113,"t":99},{"s":20270417,"best":103,"t":90},{"s":20270418,"best":117,"t":102},{"s":20270419,"best":128,"t":112},{"s":20270420,"best":143,"t":125},{"s":20270421,"best":194,"t":170},{"s":20270422,"best":122,"t":107},{"s":20270423,"best":122,"t":107},{"s":20270424,"best":74,"t":65},{"s":20270425,"best":101,"t":88},{"s":20270426,"best":139,"t":122},{"s":20270427,"best":142,"t":124},{"s":20270428,"best":166,"t":146},{"s":20270429,"best":111,"t":97},{"s":2027043001,"best":192,"t":168},{"s":20270501,"best":133,"t":117},{"s":20270502,"best":154,"t":135},{"s":20270503,"best":142,"t":124},{"s":2027050401,"best":186,"t":163},{"s":20270505,"best":121,"t":106},{"s":20270506,"best":158,"t":139},{"s":20270507,"best":94,"t":82},{"s":20270508,"best":138,"t":121},{"s":20270509,"best":186,"t":163},{"s":20270510,"best":176,"t":154},{"s":20270511,"best":177,"t":155},{"s":20270512,"best":134,"t":117},{"s":20270513,"best":186,"t":163},{"s":20270514,"best":141,"t":124},{"s":20270515,"best":162,"t":142},{"s":2027051601,"best":128,"t":112},{"s":2027051701,"best":77,"t":67},{"s":20270518,"best":180,"t":158},{"s":20270519,"best":120,"t":105},{"s":20270520,"best":105,"t":92},{"s":20270521,"best":212,"t":186},{"s":20270522,"best":145,"t":127},{"s":20270523,"best":127,"t":111},{"s":20270524,"best":97,"t":85},{"s":20270525,"best":127,"t":111},{"s":2027052601,"best":140,"t":123},{"s":20270527,"best":170,"t":149},{"s":20270528,"best":155,"t":136},{"s":20270529,"best":150,"t":132},{"s":2027053001,"best":161,"t":141},{"s":20270531,"best":125,"t":110},{"s":20270601,"best":131,"t":115},{"s":20270602,"best":151,"t":132},{"s":2027060301,"best":113,"t":99},{"s":20270604,"best":84,"t":73},{"s":20270605,"best":185,"t":162},{"s":20270606,"best":169,"t":148},{"s":20270607,"best":140,"t":123},{"s":20270608,"best":174,"t":153},{"s":20270609,"best":180,"t":158},{"s":20270610,"best":150,"t":132},{"s":20270611,"best":164,"t":144},{"s":20270612,"best":122,"t":107},{"s":20270613,"best":111,"t":97},{"s":20270614,"best":108,"t":95},{"s":20270615,"best":127,"t":111},{"s":20270616,"best":124,"t":109},{"s":20270617,"best":170,"t":149},{"s":20270618,"best":125,"t":110},{"s":20270619,"best":127,"t":111},{"s":2027062001,"best":140,"t":123},{"s":20270621,"best":168,"t":147},{"s":2027062201,"best":155,"t":136},{"s":20270623,"best":152,"t":133},{"s":20270624,"best":189,"t":166},{"s":20270625,"best":113,"t":99},{"s":20270626,"best":86,"t":75},{"s":20270627,"best":144,"t":126},{"s":20270628,"best":172,"t":151},{"s":20270629,"best":180,"t":158},{"s":20270630,"best":165,"t":145},{"s":20270701,"best":144,"t":126},{"s":20270702,"best":134,"t":117},{"s":20270703,"best":99,"t":87},{"s":20270704,"best":124,"t":109},{"s":20270705,"best":164,"t":144},{"s":20270706,"best":69,"t":60},{"s":20270707,"best":108,"t":95},{"s":20270708,"best":104,"t":91},{"s":2027070901,"best":155,"t":136},{"s":20270710,"best":172,"t":151},{"s":2027071101,"best":160,"t":140},{"s":20270712,"best":104,"t":91},{"s":20270713,"best":138,"t":121},{"s":20270714,"best":199,"t":175},{"s":20270715,"best":181,"t":159},{"s":20270716,"best":110,"t":96},{"s":20270717,"best":169,"t":148},{"s":20270718,"best":182,"t":160},{"s":20270719,"best":151,"t":132},{"s":20270720,"best":134,"t":117},{"s":20270721,"best":108,"t":95},{"s":20270722,"best":166,"t":146},{"s":20270723,"best":158,"t":139},{"s":20270724,"best":149,"t":131},{"s":20270725,"best":164,"t":144},{"s":20270726,"best":155,"t":136},{"s":20270727,"best":156,"t":137},{"s":20270728,"best":155,"t":136},{"s":20270729,"best":139,"t":122},{"s":20270730,"best":162,"t":142},{"s":2027073101,"best":120,"t":105},{"s":20270801,"best":159,"t":139},{"s":2027080201,"best":139,"t":122},{"s":2027080301,"best":181,"t":159},{"s":20270804,"best":160,"t":140},{"s":20270805,"best":112,"t":98},{"s":20270806,"best":119,"t":104},{"s":20270807,"best":143,"t":125},{"s":20270808,"best":130,"t":114},{"s":20270809,"best":107,"t":94},{"s":2027081001,"best":177,"t":155},{"s":20270811,"best":109,"t":95},{"s":20270812,"best":148,"t":130},{"s":20270813,"best":145,"t":127},{"s":20270814,"best":95,"t":83},{"s":20270815,"best":132,"t":116},{"s":20270816,"best":121,"t":106},{"s":20270817,"best":207,"t":182},{"s":20270818,"best":120,"t":105},{"s":20270819,"best":133,"t":117},{"s":20270820,"best":155,"t":136},{"s":20270821,"best":130,"t":114},{"s":20270822,"best":136,"t":119},{"s":20270823,"best":140,"t":123},{"s":20270824,"best":203,"t":178},{"s":20270825,"best":118,"t":103},{"s":20270826,"best":177,"t":155},{"s":20270827,"best":158,"t":139},{"s":20270828,"best":118,"t":103},{"s":20270829,"best":159,"t":139},{"s":20270830,"best":125,"t":110},{"s":2027083102,"best":132,"t":116},{"s":20270901,"best":123,"t":108},{"s":20270902,"best":160,"t":140},{"s":20270903,"best":98,"t":86},{"s":20270904,"best":201,"t":176},{"s":20270905,"best":167,"t":146},{"s":20270906,"best":143,"t":125},{"s":2027090701,"best":142,"t":124},{"s":2027090801,"best":112,"t":98},{"s":20270909,"best":139,"t":122},{"s":20270910,"best":127,"t":111},{"s":20270911,"best":182,"t":160},{"s":2027091201,"best":163,"t":143},{"s":20270913,"best":148,"t":130},{"s":20270914,"best":145,"t":127},{"s":20270915,"best":122,"t":107},{"s":2027091601,"best":115,"t":101},{"s":20270917,"best":176,"t":154},{"s":20270918,"best":179,"t":157},{"s":20270919,"best":129,"t":113},{"s":20270920,"best":185,"t":162},{"s":20270921,"best":151,"t":132},{"s":20270922,"best":182,"t":160},{"s":20270923,"best":155,"t":136},{"s":20270924,"best":126,"t":110},{"s":20270925,"best":168,"t":147},{"s":20270926,"best":167,"t":146},{"s":20270927,"best":107,"t":94},{"s":20270928,"best":168,"t":147},{"s":20270929,"best":144,"t":126},{"s":2027093001,"best":182,"t":160},{"s":2027100102,"best":129,"t":113},{"s":20271002,"best":157,"t":138},{"s":20271003,"best":101,"t":88},{"s":20271004,"best":172,"t":151},{"s":20271005,"best":151,"t":132},{"s":20271006,"best":65,"t":57},{"s":20271007,"best":152,"t":133},{"s":20271008,"best":86,"t":75},{"s":2027100901,"best":105,"t":92},{"s":20271010,"best":164,"t":144},{"s":20271011,"best":74,"t":65},{"s":20271012,"best":174,"t":153},{"s":20271013,"best":172,"t":151},{"s":20271014,"best":192,"t":168},{"s":20271015,"best":104,"t":91},{"s":20271016,"best":146,"t":128},{"s":20271017,"best":116,"t":102},{"s":20271018,"best":173,"t":152},{"s":20271019,"best":136,"t":119},{"s":2027102001,"best":100,"t":88},{"s":20271021,"best":163,"t":143},{"s":20271022,"best":146,"t":128},{"s":20271023,"best":151,"t":132},{"s":20271024,"best":150,"t":132},{"s":20271025,"best":164,"t":144},{"s":2027102601,"best":190,"t":167},{"s":20271027,"best":149,"t":131},{"s":20271028,"best":153,"t":134},{"s":20271029,"best":71,"t":62},{"s":20271030,"best":159,"t":139},{"s":20271031,"best":200,"t":176},{"s":20271101,"best":117,"t":102},{"s":20271102,"best":110,"t":96},{"s":2027110301,"best":126,"t":110},{"s":2027110402,"best":133,"t":117},{"s":2027110501,"best":185,"t":162},{"s":20271106,"best":121,"t":106},{"s":20271107,"best":137,"t":120},{"s":20271108,"best":116,"t":102},{"s":2027110901,"best":109,"t":95},{"s":20271110,"best":203,"t":178},{"s":20271111,"best":118,"t":103},{"s":2027111201,"best":115,"t":101},{"s":20271113,"best":146,"t":128},{"s":20271114,"best":167,"t":146},{"s":20271115,"best":173,"t":152},{"s":20271116,"best":102,"t":89},{"s":20271117,"best":151,"t":132},{"s":20271118,"best":152,"t":133},{"s":2027111901,"best":138,"t":121},{"s":20271120,"best":135,"t":118},{"s":20271121,"best":146,"t":128},{"s":20271122,"best":193,"t":169},{"s":20271123,"best":183,"t":161},{"s":20271124,"best":140,"t":123},{"s":20271125,"best":146,"t":128},{"s":20271126,"best":102,"t":89},{"s":20271127,"best":172,"t":151},{"s":20271128,"best":145,"t":127},{"s":20271129,"best":99,"t":87},{"s":20271130,"best":168,"t":147},{"s":20271201,"best":135,"t":118},{"s":20271202,"best":170,"t":149},{"s":20271203,"best":108,"t":95},{"s":20271204,"best":117,"t":102},{"s":20271205,"best":152,"t":133},{"s":20271206,"best":121,"t":106},{"s":20271207,"best":126,"t":110},{"s":2027120801,"best":129,"t":113},{"s":20271209,"best":107,"t":94},{"s":20271210,"best":122,"t":107},{"s":20271211,"best":171,"t":150},{"s":2027121201,"best":170,"t":149},{"s":20271213,"best":135,"t":118},{"s":20271214,"best":150,"t":132},{"s":20271215,"best":187,"t":164},{"s":20271216,"best":86,"t":75},{"s":20271217,"best":126,"t":110},{"s":20271218,"best":112,"t":98},{"s":20271219,"best":195,"t":171},{"s":20271220,"best":119,"t":104},{"s":2027122101,"best":117,"t":102},{"s":20271222,"best":187,"t":164},{"s":20271223,"best":187,"t":164},{"s":20271224,"best":129,"t":113},{"s":20271225,"best":149,"t":131},{"s":20271226,"best":143,"t":125},{"s":2027122701,"best":116,"t":102},{"s":20271228,"best":209,"t":183},{"s":20271229,"best":164,"t":144},{"s":20271230,"best":130,"t":114},{"s":20271231,"best":177,"t":155},{"s":20280101,"best":199,"t":175},{"s":20280102,"best":152,"t":133},{"s":20280103,"best":198,"t":174},{"s":20280104,"best":183,"t":161},{"s":20280105,"best":146,"t":128},{"s":20280106,"best":143,"t":125},{"s":20280107,"best":180,"t":158},{"s":20280108,"best":102,"t":89},{"s":20280109,"best":144,"t":126},{"s":20280110,"best":134,"t":117},{"s":20280111,"best":176,"t":154},{"s":20280112,"best":172,"t":151},{"s":20280113,"best":154,"t":135},{"s":20280114,"best":171,"t":150},{"s":20280115,"best":146,"t":128}],"insane":[{"s":20261206,"best":114,"t":102},{"s":20261207,"best":154,"t":138},{"s":2026120801,"best":164,"t":147},{"s":20261209,"best":135,"t":121},{"s":20261210,"best":157,"t":141},{"s":20261211,"best":160,"t":144},{"s":20261212,"best":178,"t":160},{"s":20261213,"best":136,"t":122},{"s":20261214,"best":141,"t":126},{"s":20261215,"best":141,"t":126},{"s":2026121601,"best":146,"t":131},{"s":20261217,"best":200,"t":180},{"s":20261218,"best":131,"t":117},{"s":2026121901,"best":172,"t":154},{"s":20261220,"best":125,"t":112},{"s":20261221,"best":157,"t":141},{"s":20261222,"best":123,"t":110},{"s":20261223,"best":162,"t":145},{"s":20261224,"best":209,"t":188},{"s":20261225,"best":154,"t":138},{"s":20261226,"best":154,"t":138},{"s":20261227,"best":151,"t":135},{"s":20261228,"best":146,"t":131},{"s":20261229,"best":135,"t":121},{"s":20261230,"best":122,"t":109},{"s":20261231,"best":121,"t":108},{"s":20270101,"best":173,"t":155},{"s":20270102,"best":145,"t":130},{"s":20270103,"best":192,"t":172},{"s":2027010401,"best":135,"t":121},{"s":20270105,"best":184,"t":165},{"s":20270106,"best":132,"t":118},{"s":20270107,"best":167,"t":150},{"s":20270108,"best":224,"t":201},{"s":20270109,"best":153,"t":137},{"s":20270110,"best":191,"t":171},{"s":20270111,"best":138,"t":124},{"s":20270112,"best":166,"t":149},{"s":20270113,"best":144,"t":129},{"s":2027011401,"best":193,"t":173},{"s":20270115,"best":159,"t":143},{"s":20270116,"best":178,"t":160},{"s":20270117,"best":142,"t":127},{"s":20270118,"best":129,"t":116},{"s":20270119,"best":152,"t":136},{"s":20270120,"best":180,"t":162},{"s":20270121,"best":195,"t":175},{"s":20270122,"best":161,"t":144},{"s":20270123,"best":129,"t":116},{"s":20270124,"best":183,"t":164},{"s":20270125,"best":124,"t":111},{"s":20270126,"best":191,"t":171},{"s":20270127,"best":102,"t":91},{"s":20270128,"best":161,"t":144},{"s":20270129,"best":177,"t":159},{"s":20270130,"best":167,"t":150},{"s":20270131,"best":160,"t":144},{"s":20270201,"best":134,"t":120},{"s":20270202,"best":156,"t":140},{"s":20270203,"best":193,"t":173},{"s":20270204,"best":140,"t":126},{"s":20270205,"best":161,"t":144},{"s":20270206,"best":142,"t":127},{"s":20270207,"best":163,"t":146},{"s":20270208,"best":96,"t":86},{"s":20270209,"best":110,"t":99},{"s":20270210,"best":142,"t":127},{"s":20270211,"best":159,"t":143},{"s":20270212,"best":112,"t":100},{"s":20270213,"best":144,"t":129},{"s":20270214,"best":160,"t":144},{"s":20270215,"best":188,"t":169},{"s":20270216,"best":99,"t":89},{"s":20270217,"best":201,"t":180},{"s":20270218,"best":192,"t":172},{"s":20270219,"best":156,"t":140},{"s":20270220,"best":167,"t":150},{"s":20270221,"best":179,"t":161},{"s":20270222,"best":134,"t":120},{"s":20270223,"best":145,"t":130},{"s":2027022401,"best":173,"t":155},{"s":20270225,"best":167,"t":150},{"s":20270226,"best":141,"t":126},{"s":20270227,"best":164,"t":147},{"s":20270228,"best":170,"t":153},{"s":20270301,"best":146,"t":131},{"s":20270302,"best":113,"t":101},{"s":20270303,"best":138,"t":124},{"s":20270304,"best":128,"t":115},{"s":20270305,"best":158,"t":142},{"s":20270306,"best":172,"t":154},{"s":20270307,"best":169,"t":152},{"s":20270308,"best":118,"t":106},{"s":20270309,"best":168,"t":151},{"s":20270310,"best":67,"t":60},{"s":2027031101,"best":126,"t":113},{"s":20270312,"best":156,"t":140},{"s":20270313,"best":140,"t":126},{"s":20270314,"best":158,"t":142},{"s":20270315,"best":138,"t":124},{"s":20270316,"best":161,"t":144},{"s":20270317,"best":156,"t":140},{"s":20270318,"best":190,"t":171},{"s":20270319,"best":170,"t":153},{"s":20270320,"best":106,"t":95},{"s":20270321,"best":170,"t":153},{"s":20270322,"best":63,"t":56},{"s":20270323,"best":111,"t":99},{"s":20270324,"best":164,"t":147},{"s":2027032501,"best":118,"t":106},{"s":20270326,"best":190,"t":171},{"s":2027032701,"best":169,"t":152},{"s":20270328,"best":139,"t":125},{"s":20270329,"best":204,"t":183},{"s":2027033002,"best":123,"t":110},{"s":20270331,"best":140,"t":126},{"s":20270401,"best":164,"t":147},{"s":2027040201,"best":166,"t":149},{"s":20270403,"best":147,"t":132},{"s":20270404,"best":152,"t":136},{"s":20270405,"best":171,"t":153},{"s":20270406,"best":130,"t":117},{"s":20270407,"best":140,"t":126},{"s":20270408,"best":140,"t":126},{"s":20270409,"best":144,"t":129},{"s":20270410,"best":157,"t":141},{"s":20270411,"best":106,"t":95},{"s":20270412,"best":113,"t":101},{"s":20270413,"best":159,"t":143},{"s":20270414,"best":177,"t":159},{"s":20270415,"best":143,"t":128},{"s":20270416,"best":192,"t":172},{"s":20270417,"best":112,"t":100},{"s":20270418,"best":132,"t":118},{"s":2027041901,"best":134,"t":120},{"s":20270420,"best":158,"t":142},{"s":20270421,"best":205,"t":184},{"s":20270422,"best":123,"t":110},{"s":20270423,"best":134,"t":120},{"s":20270424,"best":75,"t":67},{"s":20270425,"best":118,"t":106},{"s":20270426,"best":147,"t":132},{"s":20270427,"best":148,"t":133},{"s":20270428,"best":181,"t":162},{"s":20270429,"best":128,"t":115},{"s":2027043001,"best":192,"t":172},{"s":20270501,"best":141,"t":126},{"s":20270502,"best":163,"t":146},{"s":20270503,"best":151,"t":135},{"s":2027050401,"best":186,"t":167},{"s":20270505,"best":136,"t":122},{"s":20270506,"best":158,"t":142},{"s":20270507,"best":102,"t":91},{"s":20270508,"best":138,"t":124},{"s":20270509,"best":186,"t":167},{"s":20270510,"best":184,"t":165},{"s":20270511,"best":178,"t":160},{"s":20270512,"best":147,"t":132},{"s":20270513,"best":203,"t":182},{"s":20270514,"best":142,"t":127},{"s":20270515,"best":164,"t":147},{"s":2027051601,"best":136,"t":122},{"s":20270517,"best":152,"t":136},{"s":20270518,"best":187,"t":168},{"s":20270519,"best":131,"t":117},{"s":20270520,"best":120,"t":108},{"s":20270521,"best":212,"t":190},{"s":20270522,"best":146,"t":131},{"s":20270523,"best":132,"t":118},{"s":20270524,"best":114,"t":102},{"s":20270525,"best":128,"t":115},{"s":20270526,"best":137,"t":123},{"s":20270527,"best":181,"t":162},{"s":20270528,"best":155,"t":139},{"s":20270529,"best":163,"t":146},{"s":2027053001,"best":164,"t":147},{"s":20270531,"best":134,"t":120},{"s":20270601,"best":137,"t":123},{"s":20270602,"best":166,"t":149},{"s":20270603,"best":169,"t":152},{"s":20270604,"best":84,"t":75},{"s":20270605,"best":189,"t":170},{"s":20270606,"best":173,"t":155},{"s":20270607,"best":159,"t":143},{"s":20270608,"best":175,"t":157},{"s":20270609,"best":182,"t":163},{"s":20270610,"best":151,"t":135},{"s":20270611,"best":175,"t":157},{"s":20270612,"best":122,"t":109},{"s":20270613,"best":122,"t":109},{"s":20270614,"best":111,"t":99},{"s":20270615,"best":131,"t":117},{"s":20270616,"best":143,"t":128},{"s":20270617,"best":172,"t":154},{"s":20270618,"best":126,"t":113},{"s":20270619,"best":141,"t":126},{"s":2027062001,"best":153,"t":137},{"s":20270621,"best":175,"t":157},{"s":2027062201,"best":156,"t":140},{"s":20270623,"best":154,"t":138},{"s":2027062401,"best":119,"t":107},{"s":20270625,"best":122,"t":109},{"s":20270626,"best":87,"t":78},{"s":20270627,"best":154,"t":138},{"s":20270628,"best":178,"t":160},{"s":20270629,"best":181,"t":162},{"s":20270630,"best":177,"t":159},{"s":20270701,"best":159,"t":143},{"s":20270702,"best":145,"t":130},{"s":20270703,"best":99,"t":89},{"s":20270704,"best":139,"t":125},{"s":20270705,"best":168,"t":151},{"s":20270706,"best":84,"t":75},{"s":20270707,"best":108,"t":97},{"s":20270708,"best":118,"t":106},{"s":2027070901,"best":160,"t":144},{"s":20270710,"best":174,"t":156},{"s":20270711,"best":177,"t":159},{"s":20270712,"best":108,"t":97},{"s":20270713,"best":140,"t":126},{"s":20270714,"best":205,"t":184},{"s":20270715,"best":193,"t":173},{"s":20270716,"best":125,"t":112},{"s":20270717,"best":173,"t":155},{"s":20270718,"best":191,"t":171},{"s":20270719,"best":163,"t":146},{"s":20270720,"best":150,"t":135},{"s":20270721,"best":111,"t":99},{"s":20270722,"best":166,"t":149},{"s":20270723,"best":174,"t":156},{"s":20270724,"best":163,"t":146},{"s":20270725,"best":171,"t":153},{"s":20270726,"best":157,"t":141},{"s":20270727,"best":166,"t":149},{"s":20270728,"best":158,"t":142},{"s":20270729,"best":143,"t":128},{"s":20270730,"best":169,"t":152},{"s":2027073101,"best":127,"t":114},{"s":20270801,"best":159,"t":143},{"s":2027080201,"best":156,"t":140},{"s":2027080301,"best":184,"t":165},{"s":20270804,"best":160,"t":144},{"s":20270805,"best":123,"t":110},{"s":20270806,"best":130,"t":117},{"s":20270807,"best":159,"t":143},{"s":20270808,"best":141,"t":126},{"s":20270809,"best":109,"t":98},{"s":2027081002,"best":196,"t":176},{"s":20270811,"best":119,"t":107},{"s":20270812,"best":163,"t":146},{"s":20270813,"best":157,"t":141},{"s":20270814,"best":108,"t":97},{"s":20270815,"best":144,"t":129},{"s":20270816,"best":121,"t":108},{"s":20270817,"best":207,"t":186},{"s":20270818,"best":135,"t":121},{"s":20270819,"best":138,"t":124},{"s":20270820,"best":161,"t":144},{"s":20270821,"best":145,"t":130},{"s":20270822,"best":141,"t":126},{"s":20270823,"best":154,"t":138},{"s":2027082401,"best":161,"t":144},{"s":20270825,"best":122,"t":109},{"s":20270826,"best":190,"t":171},{"s":20270827,"best":161,"t":144},{"s":20270828,"best":135,"t":121},{"s":20270829,"best":172,"t":154},{"s":20270830,"best":136,"t":122},{"s":20270831,"best":109,"t":98},{"s":20270901,"best":125,"t":112},{"s":20270902,"best":162,"t":145},{"s":20270903,"best":106,"t":95},{"s":20270904,"best":201,"t":180},{"s":20270905,"best":179,"t":161},{"s":20270906,"best":154,"t":138},{"s":2027090701,"best":163,"t":146},{"s":20270908,"best":173,"t":155},{"s":20270909,"best":150,"t":135},{"s":20270910,"best":127,"t":114},{"s":20270911,"best":196,"t":176},{"s":2027091201,"best":176,"t":158},{"s":20270913,"best":158,"t":142},{"s":20270914,"best":161,"t":144},{"s":2027091502,"best":153,"t":137},{"s":20270916,"best":135,"t":121},{"s":20270917,"best":180,"t":162},{"s":20270918,"best":181,"t":162},{"s":20270919,"best":141,"t":126},{"s":20270920,"best":194,"t":174},{"s":20270921,"best":151,"t":135},{"s":20270922,"best":182,"t":163},{"s":20270923,"best":155,"t":139},{"s":20270924,"best":137,"t":123},{"s":20270925,"best":168,"t":151},{"s":20270926,"best":174,"t":156},{"s":20270927,"best":118,"t":106},{"s":20270928,"best":181,"t":162},{"s":20270929,"best":154,"t":138},{"s":20270930,"best":184,"t":165},{"s":20271001,"best":187,"t":168},{"s":20271002,"best":157,"t":141},{"s":20271003,"best":104,"t":93},{"s":20271004,"best":177,"t":159},{"s":20271005,"best":151,"t":135},{"s":20271006,"best":67,"t":60},{"s":20271007,"best":162,"t":145},{"s":20271008,"best":100,"t":90},{"s":2027100901,"best":114,"t":102},{"s":20271010,"best":169,"t":152},{"s":20271011,"best":74,"t":66},{"s":20271012,"best":174,"t":156},{"s":20271013,"best":182,"t":163},{"s":20271014,"best":193,"t":173},{"s":20271015,"best":107,"t":96},{"s":20271016,"best":146,"t":131},{"s":20271017,"best":119,"t":107},{"s":20271018,"best":182,"t":163},{"s":20271019,"best":153,"t":137},{"s":20271020,"best":191,"t":171},{"s":20271021,"best":175,"t":157},{"s":20271022,"best":150,"t":135},{"s":20271023,"best":160,"t":144},{"s":20271024,"best":160,"t":144},{"s":20271025,"best":180,"t":162},{"s":2027102601,"best":206,"t":185},{"s":20271027,"best":161,"t":144},{"s":20271028,"best":155,"t":139},{"s":20271029,"best":71,"t":63},{"s":20271030,"best":167,"t":150},{"s":20271031,"best":211,"t":189},{"s":20271101,"best":125,"t":112},{"s":20271102,"best":127,"t":114},{"s":2027110301,"best":130,"t":117},{"s":20271104,"best":162,"t":145},{"s":2027110501,"best":204,"t":183},{"s":20271106,"best":136,"t":122},{"s":20271107,"best":137,"t":123},{"s":20271108,"best":119,"t":107},{"s":2027110901,"best":122,"t":109},{"s":20271110,"best":203,"t":182},{"s":20271111,"best":121,"t":108},{"s":2027111201,"best":124,"t":111},{"s":20271113,"best":161,"t":144},{"s":20271114,"best":167,"t":150},{"s":20271115,"best":174,"t":156},{"s":20271116,"best":111,"t":99},{"s":20271117,"best":151,"t":135},{"s":20271118,"best":166,"t":149},{"s":2027111901,"best":152,"t":136},{"s":20271120,"best":136,"t":122},{"s":20271121,"best":148,"t":133},{"s":20271122,"best":193,"t":173},{"s":2027112302,"best":161,"t":144},{"s":20271124,"best":149,"t":134},{"s":20271125,"best":154,"t":138},{"s":20271126,"best":115,"t":103},{"s":20271127,"best":184,"t":165},{"s":20271128,"best":157,"t":141},{"s":20271129,"best":102,"t":91},{"s":20271130,"best":170,"t":153},{"s":20271201,"best":148,"t":133},{"s":20271202,"best":171,"t":153},{"s":20271203,"best":108,"t":97},{"s":20271204,"best":124,"t":111},{"s":20271205,"best":152,"t":136},{"s":20271206,"best":134,"t":120},{"s":20271207,"best":137,"t":123},{"s":2027120801,"best":144,"t":129},{"s":20271209,"best":119,"t":107},{"s":20271210,"best":125,"t":112},{"s":20271211,"best":174,"t":156},{"s":20271212,"best":167,"t":150},{"s":2027121301,"best":140,"t":126},{"s":20271214,"best":155,"t":139},{"s":20271215,"best":188,"t":169},{"s":2027121601,"best":150,"t":135},{"s":20271217,"best":127,"t":114},{"s":20271218,"best":115,"t":103},{"s":20271219,"best":197,"t":177},{"s":20271220,"best":130,"t":117},{"s":20271221,"best":193,"t":173},{"s":20271222,"best":189,"t":170},{"s":20271223,"best":187,"t":168},{"s":20271224,"best":131,"t":117},{"s":20271225,"best":154,"t":138},{"s":20271226,"best":147,"t":132},{"s":2027122701,"best":116,"t":104},{"s":20271228,"best":222,"t":199},{"s":20271229,"best":170,"t":153},{"s":20271230,"best":142,"t":127},{"s":20271231,"best":186,"t":167},{"s":20280101,"best":199,"t":179},{"s":20280102,"best":167,"t":150},{"s":2028010301,"best":173,"t":155},{"s":20280104,"best":191,"t":171},{"s":20280105,"best":159,"t":143},{"s":20280106,"best":145,"t":130},{"s":20280107,"best":192,"t":172},{"s":20280108,"best":113,"t":101},{"s":20280109,"best":149,"t":134},{"s":20280110,"best":149,"t":134},{"s":20280111,"best":182,"t":163},{"s":20280112,"best":175,"t":157},{"s":20280113,"best":154,"t":138},{"s":20280114,"best":180,"t":162},{"s":20280115,"best":152,"t":136}]};</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const CFG=window.STACK_CONFIG||{};
+const TC=window.TALLY_CONFIG||{};
+const SB_URL=(CFG.url||TC.url||TC.supabaseUrl||(TC.supabase&&TC.supabase.url)||'').replace(/\/$/,'');
+const SB_KEY=CFG.key||TC.key||TC.supabaseKey||TC.anonKey||(TC.supabase&&(TC.supabase.key||TC.supabase.anonKey))||'';
+const TABLE=CFG.lbTable||'stack_scores';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const P0='kst1-';
+const PENALTY=5;
+const LV=[
+ {n:'easy',  t:'Gentle',h:1,min:4,col:'var(--easy)',  d:'8 battles · 2 swaps'},
+ {n:'medium',t:'Steady',h:1,min:6,col:'var(--med)',   d:'10 battles · 3 swaps'},
+ {n:'hard',  t:'Tricky',h:1,min:8,col:'var(--hard)',  d:'12 battles · 3 swaps'},
+ {n:'insane',t:'Wild',  h:1,min:9,col:'var(--insane)',d:'12 battles · 4 swaps'}];
+const DAY0=Date.UTC(2026,11,6);
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function pid(){let p=ls.get('hd-pid',null);if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function puzzle(lv){const b=window.STACK_BANK[lv.n];return b[((DAY%b.length)+b.length)%b.length];}
+const key=lv=>P0+DAY+'-'+lv.n;
+
+/* ads + analytics (kiwisart.com only) */
+(function(){
+  const adtest=/[?&]adtest=1/.test(location.search);
+  if(ONSITE&&CFG.ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',CFG.ga);}
+  if(ONSITE&&(CFG.ads||adtest)){
+    const s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.client;
+    s.onerror=()=>document.querySelectorAll('.ad').forEach(a=>a.innerHTML='');
+    document.head.appendChild(s);
+    window.fillAd=function(id){const box=$(id);if(!box||box.dataset.f)return;box.dataset.f=1;
+      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
+      ins.dataset.adClient=CFG.client;ins.dataset.adSlot=CFG.slot;ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+      if(CFG.adsTest||adtest)ins.dataset.adtest='on';
+      box.appendChild(ins);try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};
+  } else window.fillAd=function(){};
+})();
+
+/* ---------- state ---------- */
+let S=null,timerT=null,last=0,busy=false;
+const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
+function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
+function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('dateline').textContent='Puzzle #'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const stk=ls.get(P0+'streak',{last:-9,count:0});const sn=(stk.last>=DAY-1)?stk.count:0;$('streak').textContent=sn;$('tStreak').hidden=!(sn>0);
+  const box=$('levels');box.innerHTML='';
+  LV.forEach(lv=>{
+    const s=status(lv);const sv=saved(lv);const best=ls.get(P0+'best-'+lv.n,null);
+    const b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=lv.n;
+    const sub=s==='done'?('Finished in '+fmt(sv.tot)+(sv.hints?' · '+sv.hints+' hint'+(sv.hints>1?'s':''):'')):s==='rev'?'Revealed':(s==='play'&&sv&&sv.secs)?'In progress · '+fmt(sv.secs):lv.d+(best!=null?' · best '+fmt(best):'');
+    b.innerHTML='<span><b></b><small></small></span>'+(s==='done'||s==='rev'?'<span class="tick">✓</span>':'<span class="go">›</span>');
+    b.querySelector('b').textContent=lv.t;b.querySelector('small').textContent=sub;b.onclick=()=>openLevel(lv);box.appendChild(b);
+  });
+  window.fillAd('ad1');
+}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+function goHome(){pause();save();S=null;renderHome();showHome();document.body.classList.remove('win');}
+function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');clearTimeout(say.t);say.t=setTimeout(()=>{updateUI.hold=false;if(S)updateUI();},ms||2000);}
+function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
+function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
+$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
+var armed=0;
+$('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
+  if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
+  this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
+};
+$('bBack').onclick=()=>{goHome();};
+$('bHelp').onclick=()=>{pause();openM('mHow');};
+$('bHow').onclick=()=>openM('mHow');
+$('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
+document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
+
+/* ---------- Stack engine ---------- */
+// Two face-up rows of cards. Battle i = your card i vs their card i. Higher card takes the middle.
+// A tie is a War: both cards stay in the middle and the next winner takes everything.
+// Points = face value of every card you take (2-10, J 11, Q 12, K 13, A 14).
+// Before the fight you may swap pairs of your own cards, a limited number of times.
+const SCFG={easy:{n:8,k:2},medium:{n:10,k:3},hard:{n:12,k:3},insane:{n:12,k:4}};
+function srng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+// a card is [value 2..14, suit 0..3]
+function makeGame(seed,lvn){const c=SCFG[lvn],r=srng(seed),d=[];for(let s=0;s<4;s++)for(let v=2;v<=14;v++)d.push([v,s]);
+  for(let i=d.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[d[i],d[j]]=[d[j],d[i]];}
+  return{n:c.n,k:c.k,mine:d.slice(0,c.n),theirs:d.slice(c.n,2*c.n)};}
+// run the fight; returns per-battle results and points
+function fight(G,mine){const t=G.theirs;let pot=0,potN=0,me=0,them=0;const rows=[];
+  for(let i=0;i<t.length;i++){const a=mine[i][0],b=t[i][0];pot+=a+b;potN+=2;let res,take=0;
+    if(a>b){res='w';take=pot;me+=pot;pot=0;potN=0;}else if(a<b){res='l';take=pot;them+=pot;pot=0;potN=0;}else res='t';
+    rows.push({res,take,pot,potN});}
+  return{rows,me,them,left:pot};}
+const score=(G,mine)=>fight(G,mine).me;
+function swapped(m,i,j){const b=m.slice();const x=b[i];b[i]=b[j];b[j]=x;return b;}
+// best score reachable with up to k swaps (breadth-first over distinct orders)
+function solve(G,k){k=k==null?G.k:k;const key=m=>m.map(c=>c[0]).join(',');let front=[{m:G.mine,sw:[]}],seen=new Set([key(G.mine)]);
+  let best={v:score(G,G.mine),sw:[]};
+  for(let d=0;d<k;d++){const nx=[];for(const st of front)for(let i=0;i<G.n;i++)for(let j=i+1;j<G.n;j++){if(st.m[i][0]===st.m[j][0])continue;const m=swapped(st.m,i,j),kk=key(m);if(seen.has(kk))continue;seen.add(kk);const e={m,sw:st.sw.concat([[i,j]])};nx.push(e);const v=score(G,m);if(v>best.v)best={v,sw:e.sw};}
+    front=nx;}
+  return best;}
+// a human-style habit used to set targets: each swap, win their biggest card you are losing with your cheapest winner
+function habit(G,k){let m=G.mine.slice();const t=G.theirs;for(let s=0;s<k;s++){const lose=[...t.keys()].filter(i=>m[i][0]<=t[i][0]).sort((a,b)=>t[b][0]-t[a][0]);let ok=false;
+  for(const i of lose){let bj=-1;for(let j=0;j<G.n;j++)if(j!==i&&m[j][0]>t[i][0]&&(bj<0||m[j][0]<m[bj][0]))bj=j;if(bj>=0){m=swapped(m,i,bj);ok=true;break;}}if(!ok)break;}return score(G,m);}
+const RANK=v=>v<=10?String(v):'JQKA'[v-11],SUIT=['♠','♥','♦','♣'];
+/* ---------- Stack UI ---------- */
+let showBest=false,sel=null,anim=-1,animT=0;
+function load(lv){const [st,sv]=baseState(lv);st.G=makeGame(st.p.s,lv.n);st.acts=sv&&sv.acts||[];st.hintTxt=sv&&sv.hintTxt||'';recalc(st);showBest=false;sel=null;anim=-1;return st;}
+function recalc(st){const G=st.G;let m=G.mine.slice(),used=0,fought=false;const ok=[];
+  for(const a of st.acts){if(a==='f'){fought=true;ok.push(a);break;}if(used>=G.k)continue;m=swapped(m,a[0],a[1]);used++;ok.push(a);}
+  st.acts=ok;st.m=m;st.used=used;st.fought=fought;st.F=fight(G,m);st.sc={total:st.F.me};}
+function saveExtra(){return {acts:S.acts,pts:S.sc.total,hintTxt:S.hintTxt};}
+function snapMine(){return null;}function viewBoard(){}
+function doReveal(){showBest=true;}
+function build(){render();}
+const target=()=>S.p.t;
+const red=c=>c[1]===1||c[1]===2;
+function card(c,cls){return `<span class="pc${red(c)?' r':''}${cls?' '+cls:''}"><b>${RANK(c[0])}</b><i>${SUIT[c[1]]}</i></span>`;}
+function chip(r,i){if(!r)return '';if(r.res==='w')return `<span class="skc w">+${r.take}</span>`;if(r.res==='l')return `<span class="skc l">−${r.take}</span>`;return `<span class="skc t">War</span>`;}
+function render(){const G=S.G,F=S.F,left=G.k-S.used,live=S.st==='play'&&!S.fought;
+  $('stats').innerHTML=`<span class="swp">Swaps <em>${Array.from({length:G.k},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}</em><b>${left}</b></span><span>Points <b>${S.sc.total}</b></span><span>Target <b>${target()}</b></span>`;
+  let h='';for(let i=0;i<G.n;i++){const r=F.rows[i],shown=anim<0||i<=anim,cur=i===anim,fade=(anim>=0&&i<=anim)||S.fought;
+    h+=`<div class="skp${cur?' cur':''}${fade&&r.res==='w'?' won':''}${fade&&r.res==='l'?' lost':''}"><small class="no">${i+1}</small>${card(G.theirs[i],'them')}<span class="vs">vs</span><button type="button" class="skme${sel===i?' sel':''}" data-i="${i}" ${live?'':'disabled'} aria-label="Your card ${i+1}">${card(S.m[i])}</button>${shown?chip(r,i):'<span class="skc"></span>'}</div>`;}
+  $('board').innerHTML=h;
+  $('board').querySelectorAll('.skme').forEach(b=>b.onclick=()=>tapCard(+b.dataset.i));
+  $('bFight').hidden=!live||anim>=0;$('bFight').textContent=left?`Fight! (${left} swap${left===1?'':'s'} unused)`:'Fight!';
+  endPanel();}
+function tapCard(i){if(!S||S.st!=='play'||S.fought||busy||anim>=0)return;const G=S.G;
+  if(S.used>=G.k){say('No swaps left. Tap Fight!',2000);return;}
+  if(sel==null){sel=i;render();updateUI();return;}
+  if(sel===i){sel=null;render();updateUI();return;}
+  startPlay();const a=[sel,i];sel=null;S.acts=S.acts.concat([a]);S.hintTxt='';recalc(S);save();render();updateUI();
+  const p=$('board').querySelectorAll('.skme');[a[0],a[1]].forEach(k=>{const e=p[k];if(e){e.classList.add('swapped');}});}
+$('bFight').onclick=()=>{if(!S||S.st!=='play'||S.fought||busy)return;startPlay();sel=null;busy=true;anim=0;render();updateUI();
+  const step=()=>{if(!S)return;anim++;if(anim>=S.G.n){anim=-1;busy=false;S.acts=S.acts.concat(['f']);recalc(S);save();render();updateUI();finish();return;}render();updateUI();const cur=$('board').querySelector('.skp.cur');if(cur)cur.scrollIntoView({block:'nearest',behavior:'smooth'});animT=setTimeout(step,420);};
+  animT=setTimeout(step,420);};
+function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}pause();S.st='rev';showBest=true;save();build();updateUI();setTimeout(showMissed,900);},500);}
+/* ---------- results ---------- */
+function rating(){const t=S.sc.total,b=S.p.best;if(t<target())return 'Missed';if(t>=b)return 'Gold';if(t>=Math.round((target()+b)/2))return 'Silver';return 'Bronze';}
+const MEDAL={Gold:'🥇',Silver:'🥈',Bronze:'🥉',Missed:''};
+const nm=c=>RANK(c[0])+SUIT[c[1]];
+function endPanel(){const box=$('end');if(S.st==='play'){box.innerHTML='';return;}const G=S.G;
+  let h=`<h3>Your fight</h3><div class="shsum"><span><b>${S.sc.total}</b>You</span><span><b>${target()}</b>Target</span><span><b>${S.p.best}</b>Best</span></div>`;
+  if(showBest){const b=solve(G);let m=G.mine.slice();const steps=b.sw.map(([i,j])=>{const t=`Swap ${nm(m[i])} and ${nm(m[j])}`;m=swapped(m,i,j);return t;});
+    h+=`<p class="shnote">The best fight scores ${b.v}:</p><ol class="shplan">${steps.map(t=>`<li>${t}</li>`).join('')||'<li>No swaps needed</li>'}</ol>`;}
+  else h+=`<button class="btn" id="bBest" type="button">Show the best swaps</button>`;
+  box.innerHTML=h;endButtons(box);const b=$('bBest');if(b)b.onclick=()=>{showBest=true;render();};}
+function doHint(){if(S.hintTxt&&S.hints)return false;const G=S.G;const left=G.k-S.used;let txt;
+  const g={n:G.n,k:left,mine:S.m,theirs:G.theirs},b=solve(g,left);
+  if(!b.sw.length)txt='Your order is already as good as it gets. Tap Fight!';else{const [i,j]=b.sw[0];txt=`Swap your ${nm(S.m[i])} (battle ${i+1}) with your ${nm(S.m[j])} (battle ${j+1}).`;}
+  S.hintTxt=txt;save();render();say(txt+' Hinted games don’t go on the leaderboard.',4200);return true;}
+function updateUI(){hintMeter();const G=S.G,left=G.k-S.used;
+  if(S.st==='rev'){setMsg(S.fought?`${S.sc.total} points, ${target()} needed.`:'Revealed: see the best swaps below.');return;}
+  if(S.st==='done'){setMsg(`${S.sc.total} points! ${MEDAL[rating()]} ${rating()}`);return;}
+  if(anim>=0){const r=S.F.rows[Math.min(anim,G.n-1)];setMsg(`Battle ${anim+1}: ${r.res==='w'?`you take ${r.take}`:r.res==='l'?`they take ${r.take}`:'War! The cards stay in the middle'}.`);return;}
+  if(S.hintTxt){setMsg('Hint: '+S.hintTxt);return;}
+  if(sel!=null){setMsg(`Now tap another of your cards to swap it with the ${nm(S.m[sel])}.`);return;}
+  if(!left){setMsg('No swaps left. Tap Fight! to play the battles.');return;}
+  setMsg(S.used?`${left} swap${left===1?'':'s'} left. Tap two of your cards to swap them.`:`Tap two of your cards to swap them (${left} swaps). The chips show what each battle gives you now.`);}
+function winMist(){return S.sc.total;}
+function winSent(){const rt=rating(),w=S.F.rows.filter(r=>r.res==='w').length;return `${S.sc.total} points (target ${target()}) ${MEDAL[rt]} ${rt}. Won ${w} of ${S.G.n} battles. Best: ${S.p.best}.`;}
+function shareText(){const rt=rating();const row=S.F.rows.map(r=>({w:'🟩',l:'⬛',t:'🟨'}[r.res])).join('');
+  return `Stack #${DAY+1} ${S.lv.t}\n${row}\n${MEDAL[rt]} ${rt} · ${S.sc.total} pts (target ${target()})\nhttps://kiwisart.com/stack/`;}
+const _renderHome=renderHome;renderHome=function(){_renderHome();
+  document.querySelectorAll('#levels .wl[data-lv]').forEach(b=>{const lv=LV.find(l=>l.n===b.dataset.lv),st=status(lv),sv=saved(lv),sm=b.querySelector('small');if(!sm)return;
+    if(st==='done')sm.textContent=`Scored ${sv.pts||0} points`;else if(st==='rev')sm.textContent=`${sv.pts||0} points · missed the target`;else if(st==='play'&&sv&&sv.acts&&sv.acts.length)sm.textContent='In progress';else sm.textContent=lv.d;});};
+window.addEventListener('load',()=>{const o=$('bPost').onclick;$('bPost').onclick=function(){if(S&&S.hints){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Hinted games don’t go on the leaderboard.';return;}return o.call(this);};});
+/* ---------- end of a match: results sheet for misses too, and next-level buttons ---------- */
+const WIN_TITLE=$('wTitle').textContent,WIN_EYE=$('wEyebrow').textContent;
+const _swEnd=showWin;showWin=function(){$('wTitle').textContent=WIN_TITLE;$('wEyebrow').textContent=WIN_EYE;$('postedNote').classList.remove('miss');return _swEnd.apply(this,arguments);};
+function nextLevel(){if(!S)return null;const idx=LV.indexOf(S.lv);for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play')return c;}return null;}
+function showMissed(){if(!S||S.st!=='rev')return;S.tot=Math.round(S.secs||0);showWin();$('wTitle').textContent='Missed the target';$('wEyebrow').textContent='Match over';
+  const bd=$('wBadge');bd.className='badge';bd.textContent=`${S.sc.total} of ${target()} points`;$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.classList.add('miss');pn.textContent='Reach the target to get on the leaderboard. Try the next level, or come back tomorrow.';}
+function endButtons(box){if(!S||S.st==='play'||S.prac)return;const nx=nextLevel();const w=document.createElement('div');w.className='endbtns';
+  if(nx){const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=`Next level: ${nx.t} ▶`;b.onclick=()=>{pause();save();openLevel(nx);};w.appendChild(b);}
+  const r=document.createElement('button');r.type='button';r.className='btn';r.textContent='See results';r.onclick=()=>{if(S.st==='done')showWin();else showMissed();};w.appendChild(r);box.appendChild(w);}
+
+
+/* ---------- timer ---------- */
+function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
+function resume(){if(!S||S.st!=='play'||timerT)return;last=performance.now();timerT=setInterval(()=>{tick();if(Math.floor(S.secs)%5===0)save();},250);}
+function pause(){if(timerT){tick();clearInterval(timerT);timerT=null;save();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(S&&S.st==='play'&&S.started&&!document.body.classList.contains('welcoming')&&!document.querySelector('.modal.on'))resume();});
+
+/* ---------- open / solve ---------- */
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6cc36c','#f6c344','#ef6a6a','#b57bee','#5aa9ee','#ee7aa9'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+function openLevel(lv){
+  S=load(lv);busy=false;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+lv.col+'">'+lv.t+'</span>#'+(DAY+1);
+  $('gTime').textContent=fmt(S.st==='done'?S.tot:S.secs+S.bruises*PENALTY);
+  showGame();document.body.classList.remove('win');updateUI.hold=false;build();updateUI();window.fillAd('ad2');if(S.st==='play')startPlay();
+  if(S.st==='done')setTimeout(()=>showWin(true),150);
+  track('select_level',{level:lv.n});
+}
+function solved(){
+  pause();S.st='done';S.tot=Math.round((S.secs+S.bruises*PENALTY)*10)/10;S.typed='';save();build();updateUI();
+  const best=ls.get(P0+'best-'+S.lv.n,null);S.newBest=(best==null||S.tot<best);if(S.newBest)ls.set(P0+'best-'+S.lv.n,Math.floor(S.tot));
+  const stk=ls.get(P0+'streak',{last:-9,count:0});
+  if(stk.last!==DAY){stk.count=(stk.last===DAY-1)?stk.count+1:1;stk.last=DAY;ls.set(P0+'streak',stk);}
+  track('puzzle_complete',{level:S.lv.n,secs:Math.floor(S.tot),hints:S.hints,mistakes:S.bruises});
+  document.body.classList.add('win');$('gTime').textContent=fmt(S.tot);confetti();
+  setTimeout(()=>showWin(false),900);
+}
+function showWin(){
+  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();
+  const b=ls.get(P0+'best-'+S.lv.n,null);$('wBest').textContent=b==null?'–':fmt(b);
+  const bd=$('wBadge');bd.className='badge'+(S.newBest?' nb':'');bd.textContent=S.newBest?'New best':'Solved';
+  const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
+  const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
+  const lbOn=!!(SB_URL&&SB_KEY);
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
+  const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
+  $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
+  window.fillAd('ad3');openM('mWin');
+  /* once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
+}
+$('bWHome').onclick=()=>{closeM('mWin');goHome();};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
+$('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
+$('bShare').onclick=async()=>{
+  const txt=shareText();
+  track('share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard');}catch(e){toast('Could not copy');}
+};
+
+/* ---------- leaderboard ---------- */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+/* ---------- shared leaderboard name (same plain-text 'hd-name' as Tally, Split, Balance, Peel) ---------- */
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints,pts&level=eq.${lvn}&day=eq.${DAY}&order=pts.desc,secs.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
+$('bPost').onclick=async function(){
+  const name=cleanName($('nm').value);
+  if(!name){toast('Type a name first');return;}
+  if(S.st!=='done')return;setName(name);this.disabled=true;
+  try{
+    const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pts:S.sc.total,pid:pid()})});
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
+    else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
+  }catch(e){toast('Offline – try again later');this.disabled=false;}
+};
+let lbLv='easy',lbR=1;
+function openLb(lvn,range){
+  lbLv=lvn||lbLv;lbR=range||lbR;$('lbLv').innerHTML='';
+  LV.forEach(l=>{const t=document.createElement('button');t.type='button';t.className='lbt';t.setAttribute('aria-pressed',l.n===lbLv?'true':'false');t.textContent=l.t;t.onclick=()=>openLb(l.n,lbR);$('lbLv').appendChild(t);});
+  document.querySelectorAll('#lbRange .lbt').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.r===lbR?'true':'false'));
+  openM('mLb');loadLb();
+}
+document.querySelectorAll('#lbRange .lbt').forEach(t=>t.onclick=()=>openLb(lbLv,+t.dataset.r));
+async function loadLb(){
+  const body=$('lbBody');
+  const note=t=>{body.innerHTML='';const p=document.createElement('p');p.className='lbn';p.style.textAlign='center';p.textContent=t;body.appendChild(p);};
+  if(!(SB_URL&&SB_KEY)){note('The leaderboard goes live on kiwisart.com once the scores table is set up. Finish a puzzle there to post your time.');return;}
+  note('Loading…');
+  try{
+    const q=`${TABLE}?select=name,secs,hints,pts,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=pts.desc,secs.asc&limit=20`;
+    const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
+    if(!rows.length){note('No scores yet – be the first!');return;}
+    const ul=document.createElement('ul');ul.className='lbl';const my=getName();
+    rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
+      const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=row.pts+' pts';sc.appendChild(b);const tm=document.createElement('small');tm.textContent=fmt(row.secs);sc.appendChild(tm);
+      if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
+      li.append(rk,nm,sc);ul.appendChild(li);});
+    body.innerHTML='';body.appendChild(ul);
+  }catch(e){note('Could not load the leaderboard.');}
+}
+$('bLb').onclick=()=>openLb('easy',1);
+$('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
+
+window.addEventListener('beforeunload',()=>{pause();});
+/* duel:start — shared time-race duels & ghosts (kiwisart games) */
+const DU_GHOST=false;/* ghosts off until more players */
+const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
+const duOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
+const duPen=(()=>{try{return /PENALTY/.test(String(solved));}catch(e){return false;}})();
+const duEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const duKey=(lv,k)=>P0+k+'-'+DAY+'-'+lv.n;
+const duMine=()=>ls.get('du-mycodes',[]);
+const duGet=lv=>ls.get(duKey(lv,'duel'),null);
+function duCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
+function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(duPen?(S.bruises||0)*PENALTY:0);}
+const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
+const duH=n=>n+' hint'+(n===1?'':'s');
+(function(){const st=document.createElement('style');st.textContent=`
+.durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}
+.durace .who{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.durace .who small{font-weight:600;color:var(--mute,#777)}
+.durace .dutk{position:relative;height:12px;border-radius:8px;background:var(--line,#e6e6e6);margin:8px 0 4px;overflow:visible}
+.durace .dufill,.durace .dumark{display:block;padding:0;margin:0;border:0;box-shadow:none;background-image:none;min-width:0;font-style:normal}
+.durace .dutk .dufill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--ok,#6cc36c);transition:width .25s linear}
+.durace .dutk .dufill.over{background:var(--bad,#ef6a6a)}
+.durace .dutk .dumark{position:absolute;top:-5px;width:3px;height:22px;border-radius:2px;background:var(--ink,#222)}
+.durace .dutk .dumark:after{content:'👻';position:absolute;top:-17px;left:-7px;font-size:13px}
+.durace .dutk.du-f .dumark:after{content:'⚔️'}
+.durace p{margin:2px 0 0;color:var(--mute,#666);font-weight:600}
+#bDuelHome{background:#62c9f0!important;color:#141414!important;border-color:#141414!important}#bDuelHome small,#bDuelHome .go{color:#141414!important;opacity:.8}
+.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}
+.dusheet{width:min(100%,420px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}
+.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}
+.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}
+.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}
+.dusheet>.btn{margin-top:12px}
+.dughost{display:block;margin:6px auto 0;padding:7px 14px;font-size:13px}
+.ducard{margin:10px 0 4px;text-align:center}
+.ducard .res{font-weight:800;margin:0 0 8px}
+.ducard .rep{margin:4px 0 0;font-size:13px;color:var(--mute,#666)}
+.duban{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:#fff6d8;border:1.5px solid #f2c94c;color:#3a2f00;text-align:left}
+.duban b{flex:1 1 60%}.duban small{flex:1 1 100%;font-weight:600}.duban .btn{padding:6px 14px}
+`;document.head.appendChild(st);})();
+async function duFetch(code){const r=await sb(`${DU_T}?select=code,day,level,name,secs,hints,pts&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
+async function duUpload(name){if(!S||S.st!=='done'||!duOn())return null;const lv=S.lv,have=ls.get(duKey(lv,'run'),null);if(have)return have;
+  const d=duGet(lv),code=duCode(),body={game:DU_G,code,day:DAY,level:lv.n,name,secs:duSecs(),hints:S.hints||0,pts:S.sc.total,vs:d&&d.code||null,pid:pid()};
+  try{const r=await sb(DU_T,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
+  ls.set(duKey(lv,'run'),code);const m=duMine();m.push(code);ls.set('du-mycodes',m.slice(-80));return code;}
+function duAuto(){const n=getName();if(n&&S&&S.st==='done')duUpload(n).then(()=>duCard());}
+function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name);
+  if(S.st==='rev')return `${nm} wins: ${d.pts} points. You missed the target.`;
+  if(S.st!=='done')return '';const me=S.sc.total,ms=duSecs();
+  if(me>d.pts)return `🏆 You win: ${me} points vs ${d.pts}.`;
+  if(me<d.pts)return `${nm} wins: ${d.pts} points vs your ${me}.`;
+  if(ms!==d.secs)return ms<d.secs?`🏆 Both ${me} points; you were faster (${fmt(ms)} vs ${fmt(d.secs)}).`:`Both ${me} points; ${nm} was faster (${fmt(d.secs)} vs ${fmt(ms)}).`;
+  return `Dead heat: ${me} points each!`;}
+function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
+function duRace(){const box=duBox();if(!box)return;if(!S||document.body.classList.contains('welcoming')||false){if(box.innerHTML)box.innerHTML='';return;}
+  const d=duGet(S.lv);if(!d){if(box.innerHTML)box.innerHTML='';return;}
+  const me=S.sc.total,g=d.pts||0,max=Math.max(g,me,1),done=S.st!=='play',left=S.G.n;
+  let line;if(done)line=duResult();else if(me<=g)line=`${g-me+1} more point${g-me+1===1?'':'s'} to beat ${duEsc(d.name)}`;else line=`You’re ahead of ${duEsc(d.name)}. Keep going!`;
+  const html=`<div class="durace"><div class="who"><span>⚔️ Duel vs ${duEsc(d.name)}</span><small>${me} / ${g} pts</small></div>
+<div class="dutk du-f"><span class="dufill" style="width:${Math.min(100,me/max*100).toFixed(1)}%"></span><span class="dumark" style="left:calc(${(g/max*100).toFixed(1)}% - 1px)"></span></div><p>${line}</p></div>`;if(box.innerHTML!==html)box.innerHTML=html;}
+setInterval(duRace,500);
+async function duPick(lv){if(!duOn())return false;
+  try{const r=await sb(`${DU_T}?select=code,name,secs,hints&game=eq.${DU_G}&day=eq.${DAY}&level=eq.${lv.n}&order=created_at.desc&limit=300`);if(!r.ok)throw 0;
+    const mine=duMine(),rows=(await r.json()).filter(x=>!mine.includes(x.code));
+    if(!rows.length){toast('No ghosts yet for '+lv.t+'. Finish and you’ll be one!');return false;}
+    rows.sort((a,b)=>a.secs-b.secs||a.hints-b.hints);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3));
+    const g=rows[lo+Math.floor(Math.random()*(hi-lo))]||rows[0];
+    ls.set(duKey(lv,'duel'),{code:g.code,name:g.name,secs:+g.secs,hints:+g.hints||0,ghost:1});
+    if(S&&S.lv===lv)say(`Racing ${g.name}'s ghost: ${fmt(g.secs)}.`,2400);duRace();return true;}
+  catch(e){toast('Could not find a ghost right now');return false;}}
+function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)return;let c=$('duCard');
+  if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
+  const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">⚔️ Duel a friend</button><div id="duReplies"></div>':'');
+  const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
+async function duShare(){const name=getName()||cleanName(($('nm')||{}).value||'');if(!name){toast('Type your name in the leaderboard box first');const n=$('nm');if(n)n.focus();return;}
+  if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the duel right now');return;}
+  const url=location.origin+location.pathname+'?duel='+code,txt=`⚔️ I scored ${S.sc.total} points on ${DU_NAME} ${S.lv.t} #${DAY+1}. Can you beat me?\n${url}`;
+  track('duel_share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Duel link copied');}catch(e){toast(url);}}
+async function duReplies(){const box=$('duReplies'),code=S&&ls.get(duKey(S.lv,'run'),null);if(!box||!code)return;
+  try{const r=await sb(`${DU_T}?select=name,secs,hints,pts&game=eq.${DU_G}&vs=eq.${code}&order=pts.desc,secs.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
+    const me=S.sc.total,ms=duSecs(),cmp=x=>x.pts>me||(x.pts===me&&x.secs<ms)?'(beat you)':x.pts<me||x.secs>ms?'(you won)':'(tie)';
+    box.innerHTML='<p class="rep">Took your duel:</p>'+rows.map(x=>`<p class="rep">${duEsc(x.name)}: ${x.pts} pts · ${fmt(x.secs)} ${cmp(x)}</p>`).join('');}catch(e){}}
+const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAuto();};
+{const bp=$('bPost');if(bp)bp.addEventListener('click',()=>setTimeout(duAuto,1500));}
+// incoming duel link
+let duIn=null;
+async function duLink(){const code=new URLSearchParams(location.search).get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
+  try{duIn=await duFetch(code);}catch(e){duIn=null;}if(duIn)renderHome();}
+function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  ls.set(duKey(lv,'duel'),{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0,pts:+duIn.pts||0});duIn=null;openLevel(lv);}
+function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
+  const rows=LV.map(lv=>{const st=status(lv),sv=saved(lv),sub=st==='done'?'You: '+(sv&&sv.pts||0)+' points':st==='rev'?'Revealed today':st==='play'?'In progress':'Not played yet';
+    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${lv.n}">⚔️ Send duel</button>`:st==='rev'?'<button class="btn" type="button" disabled>No duel</button>':`<button class="btn" type="button" data-dplay="${lv.n}">${st==='play'?'Continue':'Play'}</button>`;
+    return `<div class="durow"><span><b>${lv.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Duel a friend"><h2>⚔️ Duel a friend</h2><p>Finish a level, then send your link. Your friend plays the same puzzle and you both see who scored more.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  document.body.appendChild(m);track('duel_menu',{});
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;
+    const lv=LV.find(l=>l.n===(t.dataset.dsend||t.dataset.dplay));if(!lv)return;m.remove();openLevel(lv);if(t.dataset.dsend&&S&&S.st==='done')duShare();};}
+async function duFromHome(){if(!DU_GHOST){duMenu();return;}const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
+  if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap ⚔️ Duel a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
+  if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap ⚔️ Duel a friend');}
+const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
+  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
+    const any=LV.some(l=>status(l)==='new'||status(l)==='play');
+    c.innerHTML='<span><b>⚔️ Duel</b><small>'+(DU_GHOST&&any?'Race a ghost or challenge a friend':any?'Finish a level, then challenge a friend':'Challenge a friend to beat your score')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
+  let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t}: ${duIn.pts||0} points`;
+  if(duIn.day!==DAY)bn.innerHTML=`<b>⚔️ This duel was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
+  else if(duMine().includes(duIn.code))bn.innerHTML=`<b>⚔️ That’s your own duel link.</b><small>Send it to a friend.</small>`;
+  else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>⚔️ ${nm}: ${sc}</b><small>You already ${st==='done'?'scored '+(sv&&sv.pts||0)+' points on '+lv.t:'played '+lv.t} today.</small>`;}
+  else{bn.innerHTML=`<b>⚔️ ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
+  box.before(bn);};
+window.addEventListener('load',duLink);
+/* duel:end */
+/* howfirst:start — show How to play automatically the first time someone plays this game */
+{const _hfOL=openLevel;openLevel=function(){_hfOL.apply(this,arguments);try{if(S&&S.st==='play'&&!ls.get(P0+'seenHow',false)){ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
+renderHome();
+if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
+window.__game={get S(){return S;},LV,DAY,openLevel};
+})();
+</script>
+<script src="/games/app.js"></script>
+</body></html>
