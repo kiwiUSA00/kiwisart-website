@@ -181,6 +181,17 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
 .endbtns .btn.primary{font-weight:900}
 #postedNote.miss{color:var(--mute)}
 .tbscore.alt{margin-top:6px;padding:8px;font-size:.86rem;box-shadow:none}
+
+.tbveil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;border:0;background:rgba(20,20,20,.42);color:#fff;font:700 .85rem var(--body);text-align:center;cursor:pointer}
+.tbveil[hidden]{display:none}.tbveil small{font:800 .72rem var(--body);opacity:.9}.tbveil b{font:900 1.2rem var(--body)}
+.tbveil .go{margin-top:6px;padding:9px 18px;background:#ffd23f;color:#141414;border:2px solid #141414;border-radius:12px;box-shadow:0 3px 0 #141414;font:900 .95rem var(--body)}
+.tbveil em{max-width:90%;margin-top:6px;font:700 .78rem var(--body);font-style:normal;background:#2f8f46;padding:4px 10px;border-radius:10px}
+.tbpick{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5)}.tbpick[hidden]{display:none}
+.tbpickbox{position:relative;width:min(100%,460px);max-height:86vh;overflow:auto;padding:18px 16px 22px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;animation:tbpop .25s ease-out}
+.tbpickbox h3{margin:2px 0 6px;font:900 1.3rem var(--body)}.tbpicke{margin:0;font:800 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.tbpickp{margin:0 0 12px;font:600 .88rem var(--body)}
+.tbpickx{position:absolute;right:10px;top:10px;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);font:900 .9rem var(--body)}
+#pickL{display:grid;gap:8px}#pickL .tbhand{width:100%}
+.tbveil small,.tbveil b{text-shadow:0 1px 3px rgba(0,0,0,.7)}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -290,7 +301,7 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
   <div class="tbstats" id="stats"></div>
-  <div class="tbwrap"><div class="tbres" id="turnRes" hidden></div><svg class="tbboard" id="board" viewBox="0 0 200 152" role="img" aria-label="Five dice on a tilted board"></svg></div>
+  <div class="tbwrap"><div class="tbres" id="turnRes" hidden></div><svg class="tbboard" id="board" viewBox="0 0 200 152" role="img" aria-label="Five dice on a tilted board"></svg><button type="button" class="tbveil" id="veil" hidden></button></div>
   <div class="tbpad" id="pad" hidden><span id="padLbl">Tip:</span><button type="button" class="btn" data-d="3" aria-label="Tip left">←</button><button type="button" class="btn" data-d="0" aria-label="Tip away">↑</button><button type="button" class="btn" data-d="2" aria-label="Tip towards you">↓</button><button type="button" class="btn" data-d="1" aria-label="Tip right">→</button></div>
   <div class="tbshow" id="show"></div>
   <button type="button" class="btn tbscore" id="bScore" hidden>Score</button>
@@ -298,6 +309,8 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
   <p class="status tbmsg" id="msg" aria-live="polite"></p>
   <div class="tbhands" id="hands"></div>
   <div class="tbend" id="end"></div>
+
+<div class="tbpick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickT"><div class="tbpickbox"><button type="button" class="tbpickx" id="pickX" aria-label="Close">✕</button><p class="tbpicke" id="pickE">Step 1</p><h3 id="pickT">Choose a hand first</h3><p class="tbpickp">Pick the hand you want to make this turn. The dice it needs get a → number, then you tip them.</p><div id="pickL"></div></div></div>
 
   <div class="ad" id="ad2"></div>
   </main>
@@ -514,7 +527,7 @@ function doReveal(){showBest=true;}
 function build(){render();}
 const target=()=>S.p.t;
 const bestLine=()=>{if(!S._best)S._best=solve(S.G,30);return S._best;};
-function render(){if(S.aim!=null&&S.s.scored.some(x=>x.h===S.aim))S.aim=null;stats();drawBoard();show();hands();scoreBar();endPanel();}
+function render(){veil();if(S.aim!=null&&S.s.scored.some(x=>x.h===S.aim))S.aim=null;stats();drawBoard();show();hands();scoreBar();endPanel();}
 /* ---------- plan: which faces each die needs for the chosen hand (ignores blocking, so tips are "about") ---------- */
 const MSETS=(()=>{const out=[],a=[];const rec=st=>{if(a.length===5){out.push(a.slice());return;}for(let v=st;v<=6;v++){a.push(v);rec(v);a.pop();}};rec(1);return out;})();
 const PERMS=(()=>{const out=[];const rec=(a,rest)=>{if(!rest.length){out.push(a);return;}rest.forEach((x,k)=>rec(a.concat(x),rest.filter((_,j)=>j!==k)));};rec([],[0,1,2,3,4]);return out;})();
@@ -582,7 +595,7 @@ function dirAt(cx,cy){if(S.sel==null)return -1;const p=svgPt(cx,cy);if(!p)return
 function tapAt(cx,cy){if(!S||S.st!=='play'||anim||busy)return;const i=dieAt(cx,cy);
   if(i>=0&&i!==S.sel){selectDie(i);return;}if(i>=0&&i===S.sel&&dirAt(cx,cy)<0){selectDie(null);return;}
   const dir=dirAt(cx,cy);if(dir>=0){doTip(S.sel,dir);return;}}
-function selectDie(i){S.sel=i;render();updateUI();}
+function selectDie(i){if(i!=null&&S.aim==null){openPick();return;}S.sel=i;render();updateUI();}
 let drag=null,swiped=false;
 function dragStart(cx,cy){drag=S&&S.st==='play'&&!anim&&!busy?{i:dieAt(cx,cy),x:cx,y:cy}:null;}
 function dragEnd(cx,cy){const d=drag;drag=null;if(!d||d.i<0)return false;const dx=cx-d.x,dy=cy-d.y;if(Math.hypot(dx,dy)<24)return false;
@@ -595,9 +608,9 @@ bd.addEventListener('click',ev=>{if(swiped){swiped=false;return;}tapAt(ev.client
 /* arrow pad: always on screen; only the moves the selected die can make light up */
 function pad(){const p=$('pad');if(!p)return;const play=S.st==='play';p.hidden=!play;if(!play)return;
   p.querySelectorAll('[data-d]').forEach(b=>{const d=+b.dataset.d,ok=S.sel!=null&&!anim&&canTip(S.G,S.s,S.sel,d);b.disabled=!ok;b.classList.toggle('lit',ok);});
-  const s=S.s;$('padLbl').textContent=S.sel==null?'Pick a die':s.left<=0?'No tips left':`Tip the ${s.dice[S.sel][2]}`;}
+  const s=S.s;$('padLbl').textContent=S.aim==null?'Choose a hand first':S.sel==null?'Pick a die':s.left<=0?'No tips left':`Tip the ${s.dice[S.sel][2]}`;}
 document.querySelectorAll('#pad [data-d]').forEach(b=>b.addEventListener('click',()=>{if(S&&S.sel!=null)doTip(S.sel,+b.dataset.d);}));
-function doTip(i,dir){if(!S||S.st!=='play'||anim||busy)return;const G=S.G,s=S.s;
+function doTip(i,dir){if(!S||S.st!=='play'||anim||busy)return;if(S.aim==null){openPick();return;}const G=S.G,s=S.s;
   if(!canTip(G,s,i,dir)){say(s.left<=0?`No tips left. Score a hand: you get ${G.gain} more next turn.`:'Blocked: the edge or another die is in the way.',1800);render();return;}
   startPlay();const from=s.dice[i].slice();act(G,s,'t'+i+dir);S.acts=s.log.slice();S.sc={total:total(s)};
   save();const to=s.dice[i],t0=performance.now(),me={i,from,to,dir,f:0,e:0};anim=me;
@@ -671,6 +684,18 @@ function showMissed(){if(!S||S.st!=='rev')return;S.tot=Math.round(S.secs||0);sho
 function endButtons(box){if(!S||S.st==='play'||S.prac)return;const nx=nextLevel();const w=document.createElement('div');w.className='endbtns';
   if(nx){const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=`Next level: ${nx.t} ▶`;b.onclick=()=>{pause();save();openLevel(nx);};w.appendChild(b);}
   const r=document.createElement('button');r.type='button';r.className='btn';r.textContent='See results';r.onclick=()=>{if(S.st==='done')showWin();else showMissed();};w.appendChild(r);box.appendChild(w);}
+
+/* ---------- step 1 gate: no tipping until a hand is chosen ---------- */
+function veil(){const v=$('veil');if(!v||!S)return;const on=S.st==='play'&&S.aim==null;v.hidden=!on;if(!on)return;const bf=bestFit(),n=S.s.scored.length+1;
+  v.innerHTML=`<small>Turn ${n} · Step 1</small><b>Choose a hand to go for</b><span class="go">Choose a hand</span>${bf!=null?`<em>Your dice already fit “${S.G.hands[bf].t}”: you can score it below.</em>`:''}`;}
+$('veil').onclick=()=>openPick();
+function openPick(){if(!S||S.st!=='play')return;const G=S.G,s=S.s,f=tops(s);$('pickE').textContent=`Turn ${s.scored.length+1} of ${G.hands.length} · Step 1`;
+  const ids=G.hands.map((h,i)=>i).filter(i=>!s.scored.some(x=>x.h===i)).sort((a,b)=>(hits(G.hands[b],f)-hits(G.hands[a],f))||a-b);
+  $('pickL').innerHTML=ids.map(i=>{const h=G.hands[i],fit=hits(h,f),p=fit?null:planFor(i);return `<button type="button" class="tbhand${fit?' fit':''}" data-ph="${i}"><span>${h.t}</span><b>${h.p}</b><small>${fit?'Fits now':p?`about ${p.c} tip${p.c===1?'':'s'}`:''}</small></button>`;}).join('');
+  $('pickL').querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{S.aim=+b.dataset.ph;S.sel=null;closePick();save();render();updateUI();});
+  $('pick').hidden=false;}
+function closePick(){$('pick').hidden=true;}
+$('pickX').onclick=closePick;$('pick').addEventListener('click',e=>{if(e.target.id==='pick')closePick();});
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
