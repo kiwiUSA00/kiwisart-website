@@ -1162,8 +1162,9 @@ if(!row.children.length)row.closest('section').hidden=true;})();</script>
 .hero .hlogo{grid-area:logo;width:86px!important}
 .hero h1{grid-area:h1;align-self:end;font-size:1.9rem!important;margin:0!important}
 .hero p.htag{display:none}
-.hero .today{grid-area:day;align-self:start;margin:2px 0 0!important;letter-spacing:.06em}
+.hero .today{grid-area:day;align-self:start;margin:2px 0 0!important;letter-spacing:.06em;white-space:nowrap}
 .hero .inst{grid-area:inst;margin:0!important;min-height:36px;padding:4px 12px;font-size:.8rem}
+@media (max-width:370px){.hero{grid-template-columns:62px minmax(0,1fr) auto;column-gap:8px}.hero .hlogo{width:62px!important}.hero h1{font-size:1.5rem!important}.hero .inst{min-height:34px;padding:3px 9px;font-size:.72rem}}
 .hub2{max-width:860px;margin:6px auto 0;display:flex;flex-direction:column;gap:10px}
 .tcardx{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:2px solid #141414;border-radius:16px;box-shadow:var(--shadow)}
 .tcardx .ring{--p:0;flex:none;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--tile) 0);display:grid;place-items:center}
@@ -1232,6 +1233,8 @@ function today(){const n=cards.filter(played).length,tot=cards.length;let stk=0;
   const next=cards.find(a=>!played(a));const box=$('todayCard');const pct=Math.round(n/tot*100);
   box.innerHTML=`<div class="ring" style="--p:${pct}" role="img" aria-label="${n} of ${tot} games played today"><b>${n}<small>/${tot}</small></b></div><div class="tx"><b>${n?(n===tot?'Every game played today!':'Today: '+n+' of '+tot+' played'):'Today’s puzzles are ready'}</b>${stk>1?`<span class="st">🔥 ${stk}-day streak</span>`:''}<span>${next?'Up next: '+next.querySelector('h2').textContent:'Come back tomorrow for new puzzles.'}</span></div>${next?`<a class="btn" href="${next.getAttribute('href')}">Play</a>`:''}`;}
 today();apply();
+// short date so it fits beside the app button
+try{$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}catch(e){}
 })();</script>
 <script src="/games/app.js"></script>
 </body></html>
