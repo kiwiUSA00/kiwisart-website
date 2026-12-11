@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:45:27.466Z",
+ "updated": "2026-12-11T05:56:25.054Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,57 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10019490-1796896800-1796914800@www.prospectpark.org",
-   "title": "Sexual Health Mobile Medical Unit",
-   "start": "2026-12-10T10:00:00",
-   "end": "2026-12-10T15:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
-   "tags": [
-    "Free",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
-   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit/2026-12-10/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025536-1796896800-1796907600@www.prospectpark.org",
-   "title": "Winter Corps",
-   "start": "2026-12-10T10:00:00",
-   "end": "2026-12-10T13:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Join Prospect Park Alliance every Thursday from early December through the end of March for Winter Corps, a special seasonal volunteer program! Volunteers will assist with raking, light shoveling, litter pickup and other…",
-   "tags": [
-    "Environment",
-    "Volunteer"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
-   "url": "https://www.prospectpark.org/event/winter-corps-5/2026-12-10/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025493-1796925600-1796931000@www.prospectpark.org",
-   "title": "Grand Army Plaza Menorah Lighting",
-   "start": "2026-12-10T18:00:00",
-   "end": "2026-12-10T19:30:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "The Largest Menorah in Brooklyn has been towering over New York since 1985 and is a must on everyone’s calendar, Jews and non-Jews alike. Every night of Chanukah, thousands celebrate with the accompaniment of live music…",
-   "tags": [
-    "Free",
-    "Holiday"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/Screen-Shot-2022-11-11-at-3.37.40-PM.png",
-   "url": "https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-10/",
-   "source": "ppa",
-   "canceled": false
-  },
   {
    "id": "ppa:10025494-1797003000-1797008400@www.prospectpark.org",
    "title": "Grand Army Plaza Menorah Lighting",
