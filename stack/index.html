@@ -129,6 +129,17 @@ body:not(.welcoming) .welcome{display:none}
 .shnote{margin:4px 0 10px;font:700 .9rem var(--body)}
 .tbend{max-width:440px;margin:0 auto;text-align:center}.tbend h3{margin:8px 0 4px}
 .endbtns{display:flex;flex-direction:column;gap:8px;margin:10px auto;max-width:320px}#postedNote.miss{color:var(--mute)}
+
+.skthem .row{min-height:56px}.skthem .lbl2{font:700 .62rem var(--body);color:#cfe9d7;text-transform:uppercase;align-self:center;margin-right:2px}
+.skarena{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:10px 0 0;padding:10px 6px;border-radius:14px;background:rgba(0,0,0,.18)}
+.skarena .side{display:flex;flex-direction:column;align-items:center;gap:4px}.skarena .side small{font:800 .62rem var(--body);color:#eaf7ee;text-transform:uppercase;letter-spacing:.05em}
+.skarena .vs{font:900 1rem var(--body);color:#ffd23f}
+.skslot{display:grid;place-items:center;width:62px;height:86px;border:3px dashed rgba(255,255,255,.6);border-radius:10px;color:#eaf7ee;font:800 .62rem/1.2 var(--body);text-align:center;padding:4px}
+.skarena .pc.big{box-shadow:none}.skarena .mine .pc.big{box-shadow:0 0 0 4px #6cc36c}
+.skprev{grid-column:1/-1;text-align:center;font:800 .9rem var(--body);color:#fff;min-height:1.3em}.skprev.w{color:#b8f5b8}.skprev.l{color:#ffb3ad}.skprev.t{color:#ffe17a}
+.skarena.done{animation:skin .3s ease-out}
+.skplay{display:block;width:100%;max-width:440px;min-height:52px;margin:10px auto 2px;font-size:1.1rem}.skplay[hidden]{display:none}
+.skhand button.sel .pc{transform:translateY(-10px);box-shadow:0 10px 0 #141414,0 0 0 3px #ffd23f}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -238,13 +249,14 @@ body:not(.welcoming) .welcome{display:none}
   <div class="shstats" id="stats"></div>
   <div class="sktable">
     <div class="skthem" id="them"></div>
+    <div class="skarena" id="arena"></div>
     <div class="skmid" id="mid"></div>
-    <div class="skres none" id="res"></div>
   </div>
   <div class="skpow" id="pow">
     <button type="button" class="btn skp1" id="bFlip">🔁 Flip</button>
     <button type="button" class="btn skp1" id="bSpy">👁 Spy</button>
   </div>
+  <button type="button" class="btn primary skplay" id="bPlay" hidden>Play</button>
   <div class="skhand" id="hand"></div>
   <p class="status shmsg" id="msg" aria-live="polite"></p>
   <div class="shhist" id="hist" aria-label="Battle results"></div>
@@ -260,7 +272,7 @@ body:not(.welcoming) .welcome{display:none}
   <p class="hwhi">It’s the card game War, but <b>you choose which card to play</b>. Time your best cards, ride your streaks and save your tricks for the big moments.</p>
   <style>.hwhi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .9rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}
   .hw{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;text-align:left;margin:6px 0 12px;font:600 .85rem/1.35 var(--body);color:var(--ink)}.hw b.c{display:grid;place-items:center;width:34px;height:46px;border:2px solid #141414;border-radius:7px;background:linear-gradient(160deg,#fff3b0,#ffd23f);color:#141414;font:900 1.1rem var(--body)}.hw b.e{display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--ink);border-radius:10px;font-size:1.1rem}</style>
-  <ol class="hs"><li><span class="n">1</span><span>Their card is face up. <b>Tap a card from your hand</b> to play it. Higher card wins both. Green cards would win.</span></li><li><span class="n">2</span><span><b>Win in a row</b> for ×2, then ×3, then ×4. A loss resets the streak.</span></li><li><span class="n">3</span><span>A <b>tie is War</b>: the cards stay in the middle and the next winner takes them all. Your streak survives.</span></li><li><span class="n">4</span><span>You draw a new card each battle. Your deck order is a surprise, so plan with what you hold.</span></li></ol>
+  <ol class="hs"><li><span class="n">1</span><span>Their card is face up. <b>Tap a card in your hand</b> to see what it would do, then tap <b>Play</b>. Higher card wins both. Green cards beat theirs.</span></li><li><span class="n">2</span><span><b>Win in a row</b> for ×2, then ×3, then ×4. A loss resets the streak.</span></li><li><span class="n">3</span><span>A <b>tie is War</b>: the cards stay in the middle and the next winner takes them all. Your streak survives.</span></li><li><span class="n">4</span><span>You draw a new card each battle. Your deck order is a surprise, so plan with what you hold.</span></li></ol>
   <div class="hw"><b class="c">★</b><span><b>Joker</b> beats anything except a 2.</span><b class="c">⇄</b><span><b>Mirror</b> copies their card: always a War.</span><b class="e">🔁</b><span><b>Flip</b> (once): this battle the <b>lower</b> card wins.</span><b class="e">👁</b><span><b>Spy</b> (once): see more of their deck.</span></div>
   <div class="hk"><span>2–10 face value · J 11 · Q 12 · K 13 · A 14</span><span>Throw small cards at battles you can’t win</span><span>Beat par for 🥇 Gold</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
@@ -456,7 +468,7 @@ function parOf(G,seed){return expert(G,40,seed);}
 function habitOf(G){return Math.max(run(G,(G,s)=>cheapest(G,s,false)),run(G,(G,s)=>cheapest(G,s,true)),run(G,highest));}
 /* ---------- Stack UI (v2) ---------- */
 let showBest=false,flipOn=false,lastN=0,resT=0;
-function load(lv){const [st,sv]=baseState(lv);st.G=makeGame(st.p.s,lv.n);st.acts=sv&&sv.acts||[];st.hintTxt=sv&&sv.hintTxt||'';recalc(st);showBest=false;flipOn=false;lastN=st.s.rows.length;return st;}
+function load(lv){const [st,sv]=baseState(lv);st.G=makeGame(st.p.s,lv.n);st.acts=sv&&sv.acts||[];st.hintTxt=sv&&sv.hintTxt||'';recalc(st);showBest=false;flipOn=false;sel=null;showLast=0;lastN=st.s.rows.length;return st;}
 function recalc(st){st.s=replay(st.G,st.acts);st.acts=st.s.log.slice();st.sc={total:st.s.me};}
 function saveExtra(){return {acts:S.acts,pts:S.sc.total,hintTxt:S.hintTxt};}
 function snapMine(){return null;}function viewBoard(){}
@@ -467,35 +479,45 @@ const red=c=>c[0]<JOKER&&(c[1]===1||c[1]===2);
 const nm=c=>c[0]===JOKER?'Joker':c[0]===MIRROR?'Mirror':RANK(c[0])+SUIT[c[1]];
 function card(c,cls){if(c[0]>=JOKER)return `<span class="pc wild${cls?' '+cls:''}"><b>${RANK(c[0])}</b><i>${c[0]===JOKER?'Joker':'Mirror'}</i></span>`;
   return `<span class="pc${red(c)?' r':''}${cls?' '+cls:''}"><b>${RANK(c[0])}</b><i>${SUIT[c[1]]}</i></span>`;}
+let sel=null,showLast=0;
+function outcomeText(o,take,mult,pot){if(o>0)return mult>1?`You win: ${take/mult} ×${mult} = ${take}`:`You win ${take}`;if(o<0)return `You lose: they take ${take}`;return `War! ${pot} stays in the middle`;}
+// preview of playing hand card k now
+function preview(k){const G=S.G,s=S.s,c=s.hand[k],b=G.theirs[s.i],fl=flipOn&&c[0]<JOKER&&!!s.flip,o=duel(c,b,fl),pot=s.pot+cval(c)+cval(b);const mult=o>0?Math.min(s.streak+1,MCAP):1;return{o,take:o>0?pot*mult:o<0?pot:0,mult,pot};}
 function render(){const G=S.G,s=S.s,over=s.i>=G.n,live=S.st==='play'&&!over;
   $('stats').innerHTML=`<span>Battle <b>${Math.min(s.i+1,G.n)}</b>/${G.n}</span><span>Points <b>${S.sc.total}</b></span><span>Target <b>${target()}</b></span>`;
-  // their deck: current card big, the next ones you can see, the rest face down
+  const last=s.rows[s.rows.length-1],showing=last&&Date.now()<showLast;
+  // their deck: what comes after the current card
   const vt=visibleTo(G,s);let h='';
-  if(!over){h+=`<span>${card(G.theirs[s.i],'big')}<small class="now">Now</small></span>`;for(let k=s.i+1;k<vt;k++)h+=card(G.theirs[k],'sm');const rest=G.n-Math.max(vt,s.i+1);if(rest>0)h+=`<span class="pc bk">+${rest}</span>`;}
-  else h='<span class="pc bk">done</span>';
+  if(!over){h+='<span class="lbl2">Next</span>';for(let k=s.i+1;k<vt;k++)h+=card(G.theirs[k],'sm');const rest=G.n-Math.max(vt,s.i+1);if(rest>0)h+=`<span class="pc bk">+${rest}</span>`;if(vt<=s.i+1&&rest<=0)h+='<span class="lbl2">last card</span>';}
+  else h='<span class="lbl2">All battles played</span>';
   $('them').innerHTML=`<div class="sklab">Their deck</div><div class="row">${h}</div>`;
+  // the arena: their card vs your card
+  let ar='';
+  if(showing){const o=last.o;ar=`<div class="side"><small>They played</small>${card(last.b,'big')}</div><span class="vs">VS</span><div class="side mine"><small>You played${last.flip?' (Flip)':''}</small>${card(last.a,'big')}</div><div class="skprev ${o>0?'w':o<0?'l':'t'}">${outcomeText(o,last.take,last.mult,s.pot)}</div>`;}
+  else if(!over){const b=G.theirs[s.i];let mine=`<span class="skslot">Tap a card from your hand</span>`,pv='';
+    if(sel!=null&&s.hand[sel]){const p=preview(sel);mine=card(s.hand[sel],'big');pv=`<div class="skprev ${p.o>0?'w':p.o<0?'l':'t'}">${outcomeText(p.o,p.take,p.mult,p.pot)}</div>`;}else pv='<div class="skprev">&nbsp;</div>';
+    ar=`<div class="side"><small>Their card</small>${card(b,'big')}</div><span class="vs">VS</span><div class="side mine"><small>Your card</small>${mine}</div>${pv}`;}
+  $('arena').innerHTML=ar;$('arena').className='skarena'+(showing?' done':'');
   const nx=Math.min(s.streak+1,MCAP);
   $('mid').innerHTML=`<span class="pot">Middle <b>${s.pot}</b></span><span class="stk">Next win ${[1,2,3,4].map(k=>`<i class="${k===nx&&live?'on':''}">×${k}</i>`).join('')}</span>`;
-  // last battle result
-  const rb=$('res'),last=s.rows[s.rows.length-1];
-  if(last&&s.rows.length===lastN&&Date.now()-(render.t||0)<2600){rb.className='skres '+(last.o>0?'w':last.o<0?'l':'t');
-    rb.innerHTML=`${nm(last.a)}${last.flip?' (flip)':''} vs ${nm(last.b)}: <span>${last.o>0?`+${last.take/last.mult}${last.mult>1?` ×${last.mult} = ${last.take}`:''}`:last.o<0?`they take ${last.take}`:'War!'}</span>`;}
-  else{rb.className='skres none';rb.innerHTML='&nbsp;';}
   // powers
   $('bFlip').disabled=!live||!s.flip;$('bFlip').classList.toggle('on',flipOn&&live&&!!s.flip);$('bFlip').innerHTML=s.flip?(flipOn?'🔁 Flip ON: low wins':'🔁 Flip'):'🔁 Flip used';
   $('bSpy').disabled=!live||!s.spy;$('bSpy').innerHTML=s.spy?`👁 Spy (+${G.spyN})`:'👁 Spy used';
+  // play button
+  const pb=$('bPlay');pb.hidden=!(live&&sel!=null&&s.hand[sel]&&!showing);if(!pb.hidden)pb.textContent=`Play ${nm(s.hand[sel])}${flipOn&&s.hand[sel][0]<JOKER?' with Flip':''}`;
   // your hand
   const b=over?null:G.theirs[s.i];
-  $('hand').innerHTML=s.hand.map((c,k)=>{const wins=b&&duel(c,b,flipOn&&c[0]<JOKER)>0;return `<button type="button" data-k="${k}" class="${wins&&live?'win':''}" ${live?'':'disabled'} aria-label="Play ${nm(c)}">${card(c)}</button>`;}).join('')+`<div class="skhint">Your hand · ${G.mine.length-s.dp} card${G.mine.length-s.dp===1?'':'s'} left in your deck</div>`;
-  $('hand').querySelectorAll('button[data-k]').forEach(bt=>bt.onclick=()=>playCard(+bt.dataset.k));
+  $('hand').innerHTML=s.hand.map((c,k)=>{const wins=b&&duel(c,b,flipOn&&c[0]<JOKER)>0;return `<button type="button" data-k="${k}" class="${wins&&live?'win':''}${sel===k?' sel':''}" ${live&&!showing?'':'disabled'} aria-label="Choose ${nm(c)}">${card(c)}</button>`;}).join('')+`<div class="skhint">Your hand · green cards beat their card · ${G.mine.length-s.dp} left in your deck</div>`;
+  $('hand').querySelectorAll('button[data-k]').forEach(bt=>bt.onclick=()=>{if(busy)return;const k=+bt.dataset.k;sel=sel===k?null:k;render();updateUI();});
   $('hist').innerHTML=Array.from({length:G.n},(_,k)=>{const r=s.rows[k];return r?`<span class="shh ${r.o>0?'w':r.o<0?'l':'t'}">${r.o>0?(r.mult>1?'×'+r.mult:'W'):r.o<0?'L':'='}</span>`:`<span class="shh">${k+1}</span>`;}).join('');
   endPanel();}
+$('bPlay').onclick=()=>{if(sel!=null)playCard(sel);};
 function playCard(k){if(!S||S.st!=='play'||busy)return;const G=S.G,s=S.s;const c=s.hand[k];if(!c)return;
   const m='p'+k+(flipOn&&c[0]<JOKER&&s.flip?'f':'');if(!act(G,s,m))return;startPlay();
-  if(flipOn&&c[0]<JOKER)flipOn=false;S.acts=s.log.slice();S.sc={total:s.me};S.hintTxt='';lastN=s.rows.length;render.t=Date.now();save();render();updateUI();
-  clearTimeout(resT);resT=setTimeout(()=>{if(S)render();},2700);if(s.i>=G.n)finish();}
-$('bFlip').onclick=()=>{if(!S||S.st!=='play'||!S.s.flip)return;flipOn=!flipOn;render();updateUI();};
-$('bSpy').onclick=()=>{if(!S||S.st!=='play'||!S.s.spy)return;startPlay();act(S.G,S.s,'s');S.acts=S.s.log.slice();S.hintTxt='';save();render();updateUI();};
+  if(flipOn&&c[0]<JOKER)flipOn=false;sel=null;S.acts=s.log.slice();S.sc={total:s.me};S.hintTxt='';showLast=Date.now()+1500;busy=true;save();render();updateUI();
+  clearTimeout(resT);resT=setTimeout(()=>{busy=false;if(!S)return;render();updateUI();if(s.i>=G.n)finish();},1500);}
+$('bFlip').onclick=()=>{if(!S||S.st!=='play'||!S.s.flip||busy)return;flipOn=!flipOn;render();updateUI();};
+$('bSpy').onclick=()=>{if(!S||S.st!=='play'||!S.s.spy||busy)return;startPlay();act(S.G,S.s,'s');S.acts=S.s.log.slice();S.hintTxt='';save();render();updateUI();};
 function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}pause();S.st='rev';showBest=true;save();build();updateUI();setTimeout(showMissed,900);},1200);}
 /* ---------- results ---------- */
 function rating(){const t=S.sc.total;if(t<target())return 'Missed';if(t>=par())return 'Gold';if(t>=Math.round((target()+par())/2))return 'Silver';return 'Bronze';}
@@ -505,7 +527,7 @@ function endPanel(){const box=$('end');if(S.st==='play'){box.innerHTML='';return
   h+=`<p class="shnote">Par is what a careful player scored on today’s cards, seeing only what you see. Beat it for 🥇 Gold.</p>`;
   box.innerHTML=h;endButtons(box);}
 function doHint(){if(S.hintTxt&&S.hints)return false;const G=S.G,s=S.s;const m=expertMove(G,s,60,srng(S.p.s+s.i*31+s.log.length));let txt;
-  if(m==='s')txt=`Use Spy to see more of their deck.`;else{const k=parseInt(m.slice(1)),c=s.hand[k];txt=m.endsWith('f')?`Turn on Flip and play your ${nm(c)}.`:`Play your ${nm(c)}.`;}
+  if(m==='s')txt=`Use Spy to see more of their deck.`;else{const k=parseInt(m.slice(1)),c=s.hand[k];sel=k;if(m.endsWith('f'))flipOn=true;txt=m.endsWith('f')?`Use Flip and play your ${nm(c)}.`:`Play your ${nm(c)}.`;}
   S.hintTxt=txt;save();render();say(txt+' Hinted games don’t go on the leaderboard.',4200);return true;}
 function updateUI(){hintMeter();const G=S.G,s=S.s;
   if(S.st==='rev'){setMsg(s.i>=G.n?`${S.sc.total} points, ${target()} needed.`:'Revealed. Come back tomorrow for a new deal.');return;}
@@ -513,8 +535,10 @@ function updateUI(){hintMeter();const G=S.G,s=S.s;
   if(s.i>=G.n){setMsg('Counting up…');return;}
   if(S.hintTxt){setMsg('Hint: '+S.hintTxt);return;}
   const b=G.theirs[s.i];
-  if(flipOn){setMsg(`Flip is on: your LOWER card beats their ${nm(b)}. Tap a card to play it.`);return;}
-  if(!s.rows.length){setMsg(`Tap a card to play it against their ${nm(b)}. Green cards win. Win in a row to score ×2, ×3, ×4.`);return;}
+  if(Date.now()<showLast){setMsg('');return;}
+  if(flipOn){setMsg(`Flip is on: your LOWER card beats their ${nm(b)}. Choose a card, then Play.`);return;}
+  if(sel!=null){setMsg('Tap Play, or tap another card to change your mind.');return;}
+  if(!s.rows.length){setMsg(`Step 1: tap a card in your hand to see what it would do against their ${nm(b)}. Step 2: tap Play.`);return;}
   const n=Math.min(s.streak+1,MCAP);setMsg(`Their ${nm(b)} is up.${s.pot?` ${s.pot} in the middle.`:''} ${s.streak?`A win now scores ×${n}.`:'Win to start a streak.'}`);}
 function winMist(){return S.sc.total;}
 function winSent(){const rt=rating(),w=S.s.rows.filter(r=>r.o>0).length;let bs=0,c=0;S.s.rows.forEach(r=>{c=r.o>0?c+1:r.o<0?0:c;bs=Math.max(bs,c);});return `${S.sc.total} points (target ${target()}, par ${par()}) ${MEDAL[rt]} ${rt}. Won ${w} of ${S.G.n} battles, best streak ${bs}.`;}
