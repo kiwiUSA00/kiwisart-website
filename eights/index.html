@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Eights"><meta name="description" content="A new card puzzle every day. Play your whole hand onto the pile, matching suit or number each time. 8s are wild. Plan the order or get stuck. Free, no sign-up."><meta property="og:title" content="Eights – Free Daily Card Puzzle"><meta property="og:description" content="Plan the run. Play every card. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Eights, part of Games on kiwisart.com. Copyright (c) 2026 Troy Evans, kiwisart.com. All rights reserved. -->
+<title>Eights · Free Daily Card Puzzle | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+.etable{perspective:700px;perspective-origin:50% 0%;width:min(100% - 8px,440px);margin:4px auto 0;height:176px}
+.efelt{position:relative;margin:0 auto;width:92%;height:210px;border-radius:26px;transform:rotateX(46deg);transform-origin:50% 0;transform-style:preserve-3d;
+  background:radial-gradient(ellipse at 50% 40%,#2f9a63,#1d6d44);border:6px solid #6b4a2a;box-shadow:inset 0 0 30px rgba(0,0,0,.35),0 18px 30px rgba(0,0,0,.25)}
+.epile{position:absolute;left:58%;top:42%;transform-style:preserve-3d}
+.epile .ecard{position:absolute;left:-30px;top:-42px}
+.ecard{width:60px;height:84px;position:relative;transform-style:preserve-3d;flex:none;-webkit-tap-highlight-color:transparent}
+.ecard .ef,.ecard .eb{position:absolute;inset:0;border-radius:8px;border:2px solid #141414;backface-visibility:hidden;box-sizing:border-box}
+.ecard .ef{background:#fffdf7;color:#141414;display:flex;align-items:center;justify-content:center}
+.ecard .eb{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#3a6ed8 0 6px,#2a57b5 6px 12px);border-color:#141414}
+.ecard.red .ef{color:#d0302a}
+.ecard .ef span{font-size:30px;line-height:1}
+.ecard .ef b{position:absolute;left:5px;top:3px;font:900 15px/1 var(--body);display:flex;flex-direction:column;align-items:center}
+.ecard .ef b i{font-style:normal;font-size:12px}
+.ecard .ef b.bt{left:auto;top:auto;right:5px;bottom:3px;transform:rotate(180deg)}
+.ecard.wild .ef{background:linear-gradient(160deg,#fff7d1,#ffe48a)}
+.ecard .ename{position:absolute;right:-10px;top:-10px;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #141414;display:grid;place-items:center;font:900 15px/1 var(--body);font-style:normal;color:#141414;transform:translateZ(2px)}
+.ecard .ename.red{color:#d0302a}
+.ecard.fly{position:fixed;z-index:60;margin:0;pointer-events:none}
+.ewant{text-align:center;margin:2px 0 0;font:700 .95rem var(--body);color:var(--ink);min-height:1.3em}
+.ewant b{font-size:1.15rem}.ewant b.red{color:#d0302a}
+.ecount{text-align:center;margin:0;font:700 .75rem var(--body);color:var(--mute)}
+.esuits{display:none;gap:10px;justify-content:center;margin:8px auto 0}
+.esuits.on{display:flex}
+.esuits button{width:56px;height:56px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:30px;cursor:pointer}
+.esuits button.red{color:#d0302a}
+.ehand{perspective:600px;margin:12px auto 0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.erow{display:flex;justify-content:center;transform-style:preserve-3d;transform:rotateX(14deg);pointer-events:none}
+.erow .ecard{pointer-events:auto}
+.erow .ecard{margin:0 -7px;cursor:pointer;transform:translateY(var(--ty)) rotateZ(var(--rz));transition:transform .18s ease;box-shadow:0 6px 10px rgba(0,0,0,.18);border-radius:8px}
+.erow .ecard:hover{transform:translateY(calc(var(--ty) - 10px)) rotateZ(var(--rz)) translateZ(20px)}
+.erow .ecard.pick{transform:translateY(calc(var(--ty) - 18px)) rotateZ(var(--rz)) translateZ(30px);outline:3px solid #f6c344;outline-offset:2px}
+.erow .ecard.no{animation:eno .32s}
+@keyframes eno{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+.ectl{display:flex;justify-content:center;margin:12px auto 0}
+.ectl .btn:disabled{opacity:.45}
+@media (max-width:360px){.ecard{width:52px;height:74px}.ecard .ef span{font-size:26px}}
+.wsent{margin:2px 0 10px;font:800 1.02rem/1.35 var(--body);text-align:center}
+.wlogo .ec1{transform-box:fill-box;transform-origin:50% 100%;animation:ec 2.8s ease-in-out infinite}
+@keyframes ec{0%,55%,100%{transform:none}70%{transform:translateY(-12px) rotate(8deg)}}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
+
+</style><style>/* level buttons: two per row, to leave room for ads */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+</style>
+
+<link rel="canonical" href="https://kiwisart.com/eights/"><meta property="og:url" content="https://kiwisart.com/eights/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/eights.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Eights: Plan the run. Play every card."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Eights – Free Daily Card Puzzle"><meta name="twitter:description" content="A new card puzzle every day. Play your whole hand onto the pile, matching suit or number each time. 8s are wild. Plan the order or get stuck. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/eights.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Eights", "url": "https://kiwisart.com/eights/", "description": "A new card puzzle every day. Play your whole hand onto the pile, matching suit or number each time. 8s are wild. Plan the order or get stuck. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/eights.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Troy Evans"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Eights", "item": "https://kiwisart.com/eights/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Eights logo: two playing cards, a wild 8 hopping onto a 7 of hearts">
+<svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="92" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g transform="rotate(-12 92 110)"><rect x="50" y="46" width="84" height="122" rx="12" fill="#fffdf7" stroke="#141414" stroke-width="5"/>
+    <text x="64" y="76" font-family="Arial Black,Arial" font-weight="900" font-size="24" fill="#d0302a">7</text><text x="92" y="126" font-family="Arial" font-size="46" text-anchor="middle" fill="#d0302a">♥</text></g>
+  <g class="ec1"><g transform="rotate(10 168 104)"><rect x="126" y="40" width="84" height="122" rx="12" fill="#ffe48a" stroke="#141414" stroke-width="5"/>
+    <text x="168" y="124" font-family="Arial Black,Arial" font-weight="900" font-size="64" text-anchor="middle" fill="#141414">8</text>
+    <text x="140" y="70" font-family="Arial" font-size="22" fill="#141414">♣</text></g></g>
+</svg>
+  </div>
+  <p class="umb">Games</p><h1>Eights</h1>
+  <p class="tag">Plan the run. Play every card.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+</section>
+
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand">
+      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="12" y="22" width="44" height="62" rx="7" fill="#fffdf7" transform="rotate(-10 34 53)"/><rect x="44" y="18" width="44" height="62" rx="7" fill="#ffe48a" transform="rotate(8 66 49)"/></g><text x="67" y="60" font-family="Arial Black,Arial" font-weight="900" font-size="30" text-anchor="middle" fill="currentColor" transform="rotate(8 66 49)">8</text></svg>
+      <div><p class="umb">Games</p><h1>Eights</h1><p class="day" id="dayChip"></p></div>
+    </div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar" id="bar">
+    <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
+    <button class="btn" id="bHint" type="button">Hint</button>
+    <button class="btn reveal" id="bReveal" type="button">Reveal</button>
+  </div>
+  <p class="status" id="msg" aria-live="polite"></p>
+  <div class="etable"><div class="efelt"><div class="epile" id="epile"></div></div></div>
+  <p class="ewant" id="ewant"></p>
+  <p class="ecount" id="ecount"></p>
+  <div class="esuits" id="esuits" aria-label="Pick the next suit"><button type="button" data-s="0">♠</button><button type="button" data-s="1" class="red">♥</button><button type="button" data-s="2" class="red">♦</button><button type="button" data-s="3">♣</button></div>
+  <div class="ehand" id="ehand" aria-label="Your hand"></div>
+  <div class="ectl"><button class="btn" id="bBack" type="button">↩ Take back</button></div>
+
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div>
+  <h2 id="howTitle">Play every card</h2>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}</style>
+  <p class="hi"><b>Goal:</b> play your <b>whole hand</b> onto the pile, one card at a time.</p>
+  <ol class="hs"><li><span class="n">1</span><span>Each card must match the top card&rsquo;s <b>suit</b> or <b>number</b>. On 7♥ you can play any ♥ or any 7</span></li><li><span class="n">2</span><span><b>8s are wild:</b> play one on anything, then pick the suit that comes next</span></li><li><span class="n">3</span><span>Get stuck? Tap <b>Take back</b> and try a different order</span></li></ol>
+  <div class="hk"><span>There is always a way through</span><span>Play the wrong card early and you get stuck later</span><span>Fewer take-backs is better</span></div>
+<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+</div></div>
+
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow">Puzzle complete</div>
+  <h2 id="wTitle">Hand cleared!</h2>
+  <p class="wsent" id="wSent"></p>
+  <div class="big" id="wTime">0:00</div>
+  <span class="badge" id="wBadge">Solved</span>
+  <div class="cstats"><div class="cstat"><b id="wHints">0</b><span>Hints</span></div><div class="cstat"><b id="wMist">0</b><span>Take-backs</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div><div class="cstat"><b id="wStreak">0</b><span>Streak</span></div></div>
+  <div class="lbask" id="gp">
+    <h3>🏆 Get on today's leaderboard</h3>
+    <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
+    <p class="lbn" id="postNote"></p>
+  </div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts">
+    <button class="btn primary" id="bShare" type="button">Share</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
+    <button class="btn" id="bNext" type="button">Next level</button>
+    <button class="btn" id="bWHome" type="button">Home</button>
+  </div>
+  <div class="ad" id="ad3"></div>
+</div></div>
+
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Leaderboard</div>
+  <div class="lbtabs" id="lbLv"></div>
+  <div class="lbtabs" id="lbRange"><button class="lbt" data-r="1" aria-pressed="true">Today</button><button class="lbt" data-r="7" aria-pressed="false">Last 7 days</button></div>
+  <div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../tally/config.js" onerror="void 0"></script>
+<script src="config.js" onerror="void 0"></script>
+<script>window.EIGHTS_BANK={"easy":[{"u":41,"h":[40,38,46,4,23,12,14]},{"u":3,"h":[9,51,1,12,46,14,15]},{"u":22,"h":[25,29,34,0,30,8,46]},{"u":42,"h":[24,14,49,44,29,50,46]},{"u":21,"h":[42,46,9,0,8,11,29]},{"u":49,"h":[33,14,3,13,11,0,51]},{"u":0,"h":[15,46,39,12,49,5,25]},{"u":1,"h":[11,41,42,24,21,3,46]},{"u":32,"h":[26,21,8,1,0,7,45]},{"u":45,"h":[23,24,25,39,18,40,46]},{"u":5,"h":[7,45,14,17,43,30,8]},{"u":25,"h":[11,15,6,40,51,19,46]},{"u":1,"h":[37,46,40,34,9,36,35]},{"u":30,"h":[46,0,1,27,21,14,3]},{"u":17,"h":[32,7,28,18,30,22,16]},{"u":25,"h":[22,45,14,41,13,44,7]},{"u":34,"h":[10,6,41,8,16,15,33]},{"u":32,"h":[31,39,17,27,13,46,37]},{"u":15,"h":[43,41,7,4,44,51,14]},{"u":3,"h":[1,38,27,15,11,14,20]},{"u":2,"h":[16,15,19,10,25,18,7]},{"u":0,"h":[19,5,25,23,11,9,7]},{"u":44,"h":[27,0,26,33,45,39,19]},{"u":14,"h":[46,6,45,25,39,3,17]},{"u":45,"h":[49,10,19,7,2,0,25]},{"u":31,"h":[47,3,35,8,7,21,24]},{"u":11,"h":[24,37,35,46,23,0,34]},{"u":31,"h":[30,6,27,19,12,9,46]},{"u":2,"h":[33,0,8,23,9,5,3]},{"u":26,"h":[21,20,2,30,13,15,32]},{"u":30,"h":[1,37,0,8,14,46,22]},{"u":14,"h":[21,6,23,32,7,22,13]},{"u":3,"h":[11,47,10,8,16,19,46]},{"u":13,"h":[17,1,30,0,22,35,20]},{"u":23,"h":[46,49,10,11,3,36,26]},{"u":16,"h":[45,3,6,21,17,48,46]},{"u":0,"h":[32,29,47,46,48,8,3]},{"u":32,"h":[34,28,5,39,38,44,7]},{"u":44,"h":[15,29,23,25,7,38,40]},{"u":27,"h":[14,36,6,34,25,8,46]},{"u":36,"h":[5,11,12,23,31,28,46]},{"u":28,"h":[6,29,8,40,11,50,46]},{"u":16,"h":[3,12,19,11,17,0,20]},{"u":41,"h":[50,12,48,0,20,26,40]},{"u":50,"h":[15,43,46,21,18,30,4]},{"u":13,"h":[2,9,48,51,10,16,33]},{"u":14,"h":[33,32,29,3,42,50,31]},{"u":29,"h":[3,7,26,14,13,17,31]},{"u":37,"h":[6,19,26,29,20,24,39]},{"u":6,"h":[7,9,22,25,32,0,17]},{"u":15,"h":[38,51,2,29,40,37,33]},{"u":0,"h":[47,42,30,41,1,7,34]},{"u":17,"h":[11,13,31,38,5,21,20]},{"u":15,"h":[5,14,7,42,16,1,24]},{"u":11,"h":[14,19,18,1,38,37,7]},{"u":15,"h":[18,33,16,41,51,23,28]},{"u":44,"h":[31,28,20,2,23,3,15]},{"u":3,"h":[2,24,19,5,8,46,10]},{"u":8,"h":[23,49,6,24,33,32,42]},{"u":13,"h":[4,49,0,43,16,21,33]},{"u":0,"h":[36,46,1,15,26,12,14]},{"u":3,"h":[2,41,13,47,7,18,15]},{"u":14,"h":[34,21,19,35,2,6,46]},{"u":43,"h":[11,50,17,46,3,2,48]},{"u":30,"h":[34,9,17,50,37,35,46]},{"u":34,"h":[32,15,16,3,7,17,21]},{"u":19,"h":[7,10,9,32,35,17,6]},{"u":32,"h":[37,15,31,18,8,46,6]},{"u":22,"h":[35,31,13,50,46,39,40]},{"u":16,"h":[19,4,12,5,46,14,8]},{"u":27,"h":[50,49,26,7,24,15,16]},{"u":8,"h":[14,47,22,7,11,0,1]},{"u":1,"h":[27,16,44,46,39,41,15]},{"u":24,"h":[44,42,13,49,21,7,5]},{"u":0,"h":[36,49,34,7,45,23,11]},{"u":30,"h":[7,4,40,51,49,8,14]},{"u":9,"h":[41,15,14,51,13,2,7]},{"u":39,"h":[49,1,20,3,37,28,29]},{"u":14,"h":[9,19,0,12,24,3,20]},{"u":39,"h":[17,48,33,44,40,9,14]},{"u":25,"h":[20,51,12,15,49,24,16]},{"u":2,"h":[50,19,23,32,45,3,46]},{"u":6,"h":[0,33,13,8,17,49,10]},{"u":14,"h":[6,0,45,16,50,46,18]},{"u":28,"h":[22,7,1,0,44,39,15]},{"u":34,"h":[11,43,3,31,27,4,20]},{"u":23,"h":[46,51,45,18,50,16,6]},{"u":51,"h":[20,10,17,38,0,23,32]},{"u":23,"h":[7,50,29,8,34,24,38]},{"u":4,"h":[33,15,12,0,6,17,32]},{"u":31,"h":[46,13,8,1,14,2,36]},{"u":5,"h":[13,15,7,38,25,32,8]},{"u":19,"h":[43,26,7,9,0,45,31]},{"u":3,"h":[13,46,39,41,23,9,42]},{"u":32,"h":[24,6,7,37,14,38,21]},{"u":4,"h":[29,42,8,46,11,48,44]},{"u":42,"h":[2,49,41,11,8,7,29]},{"u":36,"h":[29,20,17,13,22,21,3]},{"u":27,"h":[1,31,0,36,38,37,46]},{"u":36,"h":[7,39,49,24,23,51,14]},{"u":23,"h":[14,42,50,44,47,19,7]},{"u":30,"h":[2,7,1,12,9,37,26]},{"u":27,"h":[30,33,12,34,2,6,35]},{"u":16,"h":[23,31,36,9,1,3,7]},{"u":27,"h":[44,29,45,41,39,16,33]},{"u":16,"h":[4,12,9,38,24,46,18]},{"u":26,"h":[34,40,46,25,14,31,37]},{"u":45,"h":[49,7,35,0,9,30,29]},{"u":16,"h":[23,5,2,7,36,11,3]},{"u":8,"h":[23,33,22,6,47,9,12]},{"u":37,"h":[50,30,7,2,47,3,29]},{"u":24,"h":[17,29,10,15,3,7,5]},{"u":37,"h":[9,38,46,34,8,24,1]},{"u":40,"h":[6,41,51,19,48,23,7]},{"u":37,"h":[9,33,25,38,1,0,48]},{"u":2,"h":[46,5,3,14,21,11,19]},{"u":13,"h":[39,44,7,24,51,14,42]},{"u":8,"h":[46,45,40,5,25,14,17]},{"u":31,"h":[43,3,28,0,37,33,42]},{"u":8,"h":[16,29,22,14,3,37,20]},{"u":3,"h":[42,48,0,46,6,47,19]},{"u":15,"h":[38,19,24,32,46,2,35]},{"u":29,"h":[32,17,7,50,36,24,31]},{"u":12,"h":[25,37,42,30,29,18,33]},{"u":47,"h":[49,15,16,32,37,24,33]},{"u":1,"h":[33,48,39,6,50,47,4]},{"u":34,"h":[40,41,33,19,15,30,13]},{"u":11,"h":[15,21,33,24,9,23,1]},{"u":2,"h":[15,10,42,33,41,50,5]},{"u":49,"h":[5,2,48,42,37,28,33]},{"u":0,"h":[7,36,37,10,39,30,4]},{"u":1,"h":[2,16,15,41,12,46,47]},{"u":13,"h":[23,35,38,47,22,21,7]},{"u":4,"h":[49,13,37,11,22,39,7]},{"u":39,"h":[33,14,8,1,19,9,40]},{"u":15,"h":[5,50,37,11,24,46,32]},{"u":6,"h":[38,0,27,15,14,32,46]},{"u":27,"h":[31,22,25,51,46,3,16]},{"u":23,"h":[1,20,32,29,5,3,25]},{"u":5,"h":[28,8,10,13,12,46,26]},{"u":1,"h":[46,16,48,40,42,35,0]},{"u":13,"h":[1,46,39,38,44,12,6]},{"u":19,"h":[33,24,26,14,45,31,27]},{"u":13,"h":[44,46,2,39,1,22,40]},{"u":25,"h":[0,1,10,27,14,7,37]},{"u":28,"h":[11,50,49,30,34,12,20]},{"u":2,"h":[8,1,42,20,16,39,41]},{"u":34,"h":[18,37,50,4,41,5,7]},{"u":3,"h":[43,41,7,2,14,15,8]},{"u":31,"h":[42,11,45,5,0,19,7]},{"u":12,"h":[5,8,3,38,33,4,42]},{"u":48,"h":[50,51,8,45,5,46,34]},{"u":26,"h":[31,27,47,21,51,7,24]},{"u":11,"h":[46,2,39,38,6,3,51]},{"u":32,"h":[19,17,0,2,46,40,39]},{"u":5,"h":[9,12,48,27,20,34,1]},{"u":31,"h":[25,46,29,24,28,50,14]},{"u":0,"h":[12,18,21,35,46,22,1]},{"u":3,"h":[2,51,7,39,9,43,25]},{"u":29,"h":[18,24,6,14,3,7,8]},{"u":28,"h":[29,3,4,44,41,34,20]},{"u":37,"h":[42,46,2,1,28,50,16]},{"u":45,"h":[15,46,40,24,12,19,2]},{"u":27,"h":[8,14,28,0,7,17,4]},{"u":23,"h":[33,21,9,24,2,41,43]},{"u":16,"h":[7,34,22,31,36,9,26]},{"u":18,"h":[0,20,45,5,44,8,34]},{"u":5,"h":[46,8,3,12,50,40,39]},{"u":34,"h":[48,28,33,51,6,3,45]},{"u":28,"h":[19,38,40,46,48,12,14]},{"u":2,"h":[1,18,17,46,23,47,44]},{"u":34,"h":[3,21,24,15,2,32,7]},{"u":37,"h":[24,7,6,45,5,22,13]},{"u":32,"h":[20,24,36,10,16,25,21]},{"u":42,"h":[6,40,12,50,25,15,46]},{"u":29,"h":[7,24,0,11,28,25,35]},{"u":26,"h":[37,4,36,9,19,17,33]},{"u":6,"h":[5,42,44,19,4,7,3]},{"u":47,"h":[36,38,32,34,17,46,21]},{"u":15,"h":[33,22,24,39,2,48,8]},{"u":2,"h":[30,11,27,17,36,12,46]},{"u":16,"h":[9,39,2,25,12,51,46]},{"u":43,"h":[46,0,23,10,12,22,50]},{"u":12,"h":[6,19,13,2,51,11,7]},{"u":0,"h":[45,1,40,18,14,11,46]},{"u":21,"h":[0,47,11,43,12,1,46]},{"u":9,"h":[34,0,18,17,8,22,7]},{"u":24,"h":[1,0,46,30,27,14,22]},{"u":4,"h":[21,34,46,1,25,6,17]},{"u":29,"h":[40,0,7,45,38,2,39]},{"u":13,"h":[33,3,0,15,41,11,9]},{"u":22,"h":[9,8,33,15,44,50,47]},{"u":49,"h":[4,28,38,0,7,10,35]},{"u":4,"h":[12,32,7,45,35,29,5]},{"u":44,"h":[31,10,1,23,29,46,49]},{"u":3,"h":[42,47,34,32,2,30,20]},{"u":0,"h":[1,24,39,20,37,51,14]},{"u":0,"h":[1,2,51,25,7,13,39]},{"u":16,"h":[20,30,3,4,22,43,37]},{"u":0,"h":[19,13,28,8,26,7,27]},{"u":5,"h":[7,25,44,21,13,48,41]},{"u":40,"h":[27,7,16,24,39,42,48]},{"u":2,"h":[17,0,16,18,8,33,11]},{"u":34,"h":[30,20,44,12,51,28,3]},{"u":13,"h":[36,7,2,40,3,26,41]},{"u":43,"h":[7,0,49,8,21,48,6]},{"u":29,"h":[22,15,32,38,2,21,33]},{"u":3,"h":[17,32,46,39,45,47,16]},{"u":0,"h":[1,15,11,18,7,2,50]},{"u":44,"h":[16,5,36,1,23,46,17]},{"u":30,"h":[47,43,11,24,7,26,0]},{"u":40,"h":[3,16,30,34,43,10,33]},{"u":29,"h":[40,8,3,47,21,19,7]},{"u":24,"h":[18,11,7,27,25,37,1]},{"u":6,"h":[36,35,4,45,27,40,7]},{"u":50,"h":[3,2,34,45,11,47,7]},{"u":6,"h":[51,43,7,38,26,9,5]},{"u":29,"h":[33,2,32,38,51,0,26]},{"u":48,"h":[51,14,50,23,1,22,7]},{"u":49,"h":[1,5,26,10,27,47,20]},{"u":36,"h":[6,5,3,17,33,22,23]},{"u":28,"h":[4,29,43,16,45,46,6]},{"u":15,"h":[45,46,49,6,36,43,16]},{"u":0,"h":[16,4,15,33,42,48,21]},{"u":21,"h":[16,46,41,39,4,8,0]},{"u":44,"h":[42,34,8,46,18,3,10]},{"u":14,"h":[27,12,25,7,4,13,36]},{"u":45,"h":[15,20,37,40,47,23,24]},{"u":36,"h":[21,10,46,37,5,34,24]},{"u":27,"h":[28,3,14,20,2,36,4]},{"u":9,"h":[21,7,45,32,44,47,11]},{"u":18,"h":[50,27,37,23,16,20,22]},{"u":30,"h":[46,3,1,16,42,47,38]},{"u":12,"h":[46,17,50,1,41,48,24]},{"u":32,"h":[19,11,33,2,39,28,45]},{"u":45,"h":[6,18,23,27,31,17,7]},{"u":26,"h":[43,33,28,29,9,0,39]},{"u":27,"h":[1,14,17,35,2,32,7]},{"u":13,"h":[21,7,24,0,1,5,26]},{"u":15,"h":[16,39,48,43,50,23,46]},{"u":22,"h":[12,46,43,15,16,9,41]},{"u":18,"h":[31,5,27,26,2,34,46]},{"u":5,"h":[51,29,8,3,12,7,21]},{"u":5,"h":[20,31,47,28,32,40,49]},{"u":51,"h":[3,13,7,10,40,23,17]},{"u":2,"h":[49,46,39,38,51,1,4]},{"u":40,"h":[46,31,1,15,34,19,21]},{"u":31,"h":[33,30,26,48,37,34,9]},{"u":29,"h":[22,16,12,7,3,24,19]},{"u":13,"h":[33,12,3,39,18,16,49]},{"u":11,"h":[8,50,19,9,39,45,7]},{"u":32,"h":[22,3,7,9,13,24,45]},{"u":31,"h":[43,46,3,30,35,0,29]},{"u":34,"h":[22,49,33,25,36,47,13]},{"u":30,"h":[5,4,31,24,33,51,50]},{"u":17,"h":[50,42,51,36,48,30,7]},{"u":23,"h":[5,28,13,20,44,3,31]},{"u":28,"h":[41,45,2,40,51,35,46]},{"u":40,"h":[30,11,39,5,47,7,37]},{"u":23,"h":[26,1,7,45,32,10,48]},{"u":43,"h":[45,12,2,37,38,0,7]},{"u":50,"h":[33,0,24,16,40,1,21]},{"u":3,"h":[34,22,38,28,14,16,46]},{"u":6,"h":[19,29,32,25,0,7,5]},{"u":34,"h":[32,1,46,27,47,11,28]},{"u":41,"h":[28,36,8,45,0,39,46]},{"u":5,"h":[9,16,37,34,29,4,33]},{"u":17,"h":[43,6,46,40,3,31,5]},{"u":6,"h":[20,4,19,23,30,9,0]},{"u":0,"h":[3,18,11,36,5,29,46]},{"u":21,"h":[47,41,10,3,50,0,7]},{"u":31,"h":[42,0,16,46,5,35,3]},{"u":41,"h":[13,4,27,14,45,1,33]},{"u":16,"h":[30,18,37,24,7,9,5]},{"u":8,"h":[37,21,9,3,46,24,4]},{"u":16,"h":[32,42,38,46,12,19,43]},{"u":15,"h":[2,16,7,25,17,18,9]},{"u":6,"h":[49,32,5,7,10,34,42]},{"u":11,"h":[1,26,31,39,37,28,46]},{"u":38,"h":[12,42,43,11,33,30,34]},{"u":38,"h":[18,7,41,37,51,12,5]},{"u":12,"h":[5,28,47,7,0,34,30]},{"u":9,"h":[17,0,48,8,43,30,7]},{"u":13,"h":[15,20,34,21,38,41,16]},{"u":2,"h":[47,8,7,38,44,28,36]},{"u":8,"h":[25,11,21,2,28,37,33]},{"u":29,"h":[0,16,4,7,13,32,35]},{"u":22,"h":[10,49,18,8,48,47,46]},{"u":8,"h":[14,20,38,31,2,10,25]},{"u":32,"h":[9,48,0,7,44,36,6]},{"u":11,"h":[34,33,37,8,6,15,21]},{"u":4,"h":[7,5,42,21,50,18,3]},{"u":25,"h":[7,1,39,24,0,43,2]},{"u":24,"h":[12,34,38,28,46,51,10]},{"u":34,"h":[0,1,18,35,21,46,13]},{"u":28,"h":[11,7,29,8,1,36,30]},{"u":11,"h":[41,16,7,14,27,35,2]},{"u":9,"h":[51,12,18,3,46,5,39]},{"u":13,"h":[20,49,0,1,47,12,42]},{"u":0,"h":[1,11,18,21,16,19,33]},{"u":10,"h":[36,32,35,42,44,18,46]},{"u":23,"h":[30,8,24,45,4,50,46]},{"u":16,"h":[34,12,14,26,21,33,8]},{"u":32,"h":[7,39,0,43,3,2,37]},{"u":32,"h":[13,38,51,24,19,43,33]},{"u":27,"h":[42,10,36,29,46,50,0]},{"u":1,"h":[14,46,29,18,44,15,3]},{"u":0,"h":[23,39,26,5,47,21,7]},{"u":37,"h":[36,44,49,39,24,10,7]},{"u":49,"h":[51,0,46,1,30,4,50]},{"u":13,"h":[6,26,16,32,7,24,31]},{"u":6,"h":[46,10,4,28,31,37,9]},{"u":10,"h":[18,2,44,31,20,16,9]},{"u":4,"h":[8,7,37,3,28,22,15]},{"u":25,"h":[51,20,4,44,50,10,12]},{"u":1,"h":[29,33,27,14,35,21,0]},{"u":32,"h":[50,48,6,49,2,20,3]},{"u":42,"h":[33,15,43,28,22,23,26]},{"u":31,"h":[8,47,27,12,4,32,33]},{"u":10,"h":[30,23,16,35,38,26,33]},{"u":34,"h":[4,39,33,12,41,8,44]},{"u":3,"h":[2,7,18,21,31,24,12]},{"u":15,"h":[44,25,21,42,40,1,7]},{"u":24,"h":[14,0,51,26,40,4,7]},{"u":15,"h":[41,6,46,26,34,0,44]},{"u":15,"h":[24,37,46,39,27,48,9]},{"u":1,"h":[28,0,20,27,8,3,16]},{"u":44,"h":[50,43,7,48,3,37,9]},{"u":28,"h":[18,7,8,32,13,37,0]},{"u":34,"h":[0,36,47,39,38,29,46]},{"u":10,"h":[41,8,44,7,31,45,11]},{"u":0,"h":[27,46,35,12,28,30,26]},{"u":2,"h":[33,41,37,48,28,34,1]},{"u":26,"h":[46,16,0,1,44,18,49]},{"u":8,"h":[40,37,45,48,20,11,41]},{"u":10,"h":[46,32,34,4,36,35,22]},{"u":45,"h":[46,21,5,18,48,34,24]},{"u":8,"h":[3,2,15,36,33,35,9]},{"u":27,"h":[33,45,9,1,32,5,3]},{"u":31,"h":[13,49,18,43,37,50,20]},{"u":44,"h":[14,3,42,7,10,41,16]},{"u":5,"h":[18,6,39,3,43,20,4]},{"u":0,"h":[1,25,38,23,20,11,9]},{"u":35,"h":[0,43,42,39,37,24,7]},{"u":39,"h":[46,34,24,23,29,26,11]},{"u":0,"h":[39,34,40,8,5,45,7]},{"u":51,"h":[5,2,33,48,35,3,1]},{"u":23,"h":[1,36,22,46,31,9,38]},{"u":8,"h":[40,39,29,46,28,42,3]},{"u":38,"h":[28,18,48,35,33,31,16]},{"u":3,"h":[40,46,50,2,29,37,39]},{"u":32,"h":[24,12,36,33,19,25,3]},{"u":25,"h":[44,27,46,15,47,34,45]},{"u":0,"h":[7,27,40,37,44,47,9]},{"u":37,"h":[16,39,36,20,38,42,48]},{"u":42,"h":[17,7,21,41,8,5,23]},{"u":3,"h":[22,46,8,23,11,26,13]},{"u":5,"h":[12,29,18,34,44,16,46]},{"u":48,"h":[50,33,14,35,51,36,22]},{"u":4,"h":[39,29,10,32,45,37,33]},{"u":8,"h":[7,32,34,29,25,15,17]},{"u":22,"h":[24,20,0,17,6,39,15]},{"u":4,"h":[25,20,15,23,2,0,30]},{"u":4,"h":[28,30,51,49,20,8,47]},{"u":48,"h":[41,18,5,27,33,10,28]},{"u":35,"h":[20,34,37,27,32,4,29]},{"u":28,"h":[2,15,8,38,46,27,51]},{"u":15,"h":[31,10,20,17,8,43,36]},{"u":32,"h":[5,22,14,2,7,38,18]},{"u":50,"h":[51,0,20,13,44,16,41]},{"u":3,"h":[46,17,2,30,6,34,1]},{"u":25,"h":[3,19,42,2,12,7,47]},{"u":31,"h":[3,37,4,36,33,38,17]},{"u":8,"h":[5,26,32,45,24,37,33]},{"u":34,"h":[20,12,30,27,45,8,40]},{"u":30,"h":[29,36,19,31,35,7,38]},{"u":16,"h":[9,2,7,3,49,51,45]},{"u":6,"h":[47,45,32,1,0,33,2]},{"u":50,"h":[17,21,8,34,33,0,16]},{"u":50,"h":[33,36,34,41,45,23,25]},{"u":34,"h":[16,17,15,33,32,43,38]},{"u":10,"h":[13,21,20,4,16,25,30]},{"u":5,"h":[29,18,27,40,22,46,24]},{"u":5,"h":[11,4,33,13,32,19,23]},{"u":3,"h":[8,16,17,18,43,7,12]},{"u":10,"h":[9,25,6,24,51,23,20]},{"u":13,"h":[29,5,7,37,0,1,34]},{"u":40,"h":[29,1,46,5,0,32,35]},{"u":3,"h":[9,7,10,12,6,2,40]},{"u":4,"h":[13,6,17,12,39,21,7]},{"u":5,"h":[6,19,3,50,4,7,43]},{"u":2,"h":[13,24,44,18,1,7,9]},{"u":51,"h":[48,28,2,0,29,33,30]},{"u":3,"h":[33,23,13,39,12,48,15]},{"u":30,"h":[22,43,44,6,9,3,7]},{"u":13,"h":[18,14,7,24,32,21,38]},{"u":0,"h":[33,39,26,32,27,12,43]},{"u":25,"h":[16,19,5,4,31,14,7]},{"u":5,"h":[22,45,16,3,32,37,7]},{"u":26,"h":[42,14,48,51,37,46,22]},{"u":10,"h":[46,38,48,24,37,3,35]},{"u":22,"h":[6,44,41,10,36,18,20]},{"u":0,"h":[38,49,8,50,1,46,37]},{"u":13,"h":[45,31,7,44,25,42,37]},{"u":0,"h":[15,29,28,7,14,10,25]},{"u":2,"h":[32,41,29,47,26,35,20]}],"medium":[{"u":43,"h":[6,51,1,50,46,14,0,18,37]},{"u":8,"h":[34,6,3,20,14,12,19,5,42]},{"u":23,"h":[48,16,45,33,37,36,41,3,29]},{"u":4,"h":[35,3,15,9,5,24,7,13,21]},{"u":27,"h":[24,50,23,46,19,37,0,31,1]},{"u":23,"h":[44,15,49,20,45,32,0,13,3]},{"u":0,"h":[31,10,14,23,7,6,50,44,35]},{"u":38,"h":[22,2,33,45,34,48,49,12,8]},{"u":19,"h":[49,44,12,30,38,51,6,9,7]},{"u":48,"h":[40,8,19,42,1,46,0,3,4]},{"u":32,"h":[36,34,51,46,38,21,6,0,24]},{"u":12,"h":[50,11,37,29,24,45,46,2,14]},{"u":18,"h":[9,45,48,8,5,26,38,13,7]},{"u":23,"h":[42,32,20,15,6,41,22,0,37]},{"u":37,"h":[3,9,46,0,36,30,17,32,12]},{"u":30,"h":[34,7,8,37,36,31,5,10,48]},{"u":3,"h":[13,47,46,44,16,6,25,5,9]},{"u":3,"h":[43,14,39,0,36,30,17,47,33]},{"u":19,"h":[9,1,46,0,34,11,30,6,38]},{"u":27,"h":[18,24,48,43,46,8,49,31,4]},{"u":29,"h":[7,0,45,22,48,37,11,30,36]},{"u":13,"h":[19,22,29,46,42,9,39,2,40]},{"u":16,"h":[14,12,34,51,38,9,3,46,36]},{"u":11,"h":[46,35,27,19,17,9,10,45,16]},{"u":37,"h":[36,1,45,7,35,28,44,6,15]},{"u":48,"h":[49,23,32,29,46,6,24,8,35]},{"u":3,"h":[1,31,19,14,17,40,38,20,35]},{"u":0,"h":[28,1,23,19,48,11,46,22,2]},{"u":12,"h":[6,0,16,7,32,21,42,5,1]},{"u":24,"h":[12,4,0,51,46,45,38,17,36]},{"u":21,"h":[18,34,2,24,41,20,25,3,38]},{"u":37,"h":[25,49,38,35,40,13,50,33,17]},{"u":14,"h":[17,19,27,16,6,43,13,11,7]},{"u":6,"h":[0,48,19,47,14,26,39,4,7]},{"u":25,"h":[9,37,42,51,30,1,7,6,29]},{"u":26,"h":[51,21,28,13,31,46,0,38,37]},{"u":44,"h":[26,48,6,0,11,25,7,51,3]},{"u":14,"h":[13,45,18,25,46,28,21,31,15]},{"u":51,"h":[1,28,21,0,46,42,17,40,34]},{"u":40,"h":[42,49,12,32,36,25,30,39,7]},{"u":32,"h":[49,39,36,45,44,2,51,1,46]},{"u":44,"h":[45,36,13,21,37,49,18,20,30]},{"u":47,"h":[37,30,41,24,42,51,33,2,13]},{"u":23,"h":[8,26,29,3,24,46,13,48,42]},{"u":4,"h":[36,46,3,15,38,2,51,47,11]},{"u":1,"h":[7,37,6,25,12,47,35,14,34]},{"u":24,"h":[32,46,21,36,41,22,42,34,35]},{"u":16,"h":[5,0,21,12,40,23,39,34,7]},{"u":3,"h":[5,30,51,46,42,22,19,9,29]},{"u":40,"h":[15,25,44,16,0,23,39,43,20]},{"u":25,"h":[24,32,16,21,33,43,37,0,39]},{"u":9,"h":[50,13,6,32,24,3,10,46,27]},{"u":12,"h":[22,0,46,42,37,24,3,34,14]},{"u":3,"h":[8,42,10,47,0,18,14,39,33]},{"u":6,"h":[16,29,20,50,11,30,28,5,39]},{"u":21,"h":[51,26,50,33,14,0,23,49,25]},{"u":24,"h":[0,10,33,39,21,34,41,27,3]},{"u":32,"h":[0,50,11,5,29,16,7,25,15]},{"u":15,"h":[50,20,38,4,23,47,25,11,32]},{"u":44,"h":[23,13,4,7,14,5,30,21,6]},{"u":5,"h":[2,42,33,44,6,48,4,39,30]},{"u":4,"h":[8,43,7,51,2,3,39,29,32]},{"u":12,"h":[25,16,7,1,49,45,0,40,24]},{"u":16,"h":[19,35,38,31,33,0,6,44,24]},{"u":27,"h":[0,30,12,33,6,14,28,26,36]},{"u":3,"h":[50,8,15,21,42,10,4,13,7]},{"u":9,"h":[27,37,11,41,29,3,44,46,32]},{"u":9,"h":[15,13,41,6,32,7,2,18,51]},{"u":16,"h":[4,39,9,33,10,2,29,3,11]},{"u":2,"h":[16,40,10,1,7,21,48,13,51]},{"u":27,"h":[24,32,1,51,2,7,48,37,9]},{"u":50,"h":[51,4,45,7,39,21,15,12,0]},{"u":41,"h":[30,19,8,16,34,46,45,12,39]},{"u":2,"h":[25,43,6,33,14,30,8,1,37]},{"u":50,"h":[37,11,0,7,45,8,19,30,25]},{"u":4,"h":[37,43,1,38,0,10,46,28,12]},{"u":21,"h":[49,46,23,34,30,11,24,35,16]},{"u":29,"h":[18,28,11,7,2,44,42,1,51]},{"u":9,"h":[25,37,8,39,47,21,7,49,34]},{"u":15,"h":[21,37,8,23,29,33,2,13,27]},{"u":12,"h":[46,48,50,44,1,15,27,51,25]},{"u":44,"h":[7,19,41,15,42,47,30,4,39]},{"u":36,"h":[7,43,44,4,26,23,39,24,35]},{"u":6,"h":[0,22,25,32,46,8,10,35,48]},{"u":41,"h":[45,32,16,10,15,21,33,50,8]},{"u":8,"h":[37,46,14,1,10,45,32,47,3]},{"u":13,"h":[29,0,6,2,22,46,16,1,21]},{"u":8,"h":[17,20,12,25,42,41,28,4,37]},{"u":9,"h":[18,42,43,13,29,23,46,5,27]},{"u":1,"h":[28,16,7,6,38,24,2,32,5]},{"u":9,"h":[25,17,6,44,0,32,51,8,20]},{"u":0,"h":[44,7,32,1,38,40,29,39,30]},{"u":31,"h":[42,29,51,8,49,1,33,0,37]},{"u":25,"h":[51,0,5,11,1,43,38,33,42]},{"u":41,"h":[48,51,11,49,38,7,31,2,23]},{"u":40,"h":[48,23,49,5,16,33,0,26,24]},{"u":0,"h":[7,51,37,16,28,44,5,29,4]},{"u":3,"h":[51,6,18,41,2,45,42,33,23]},{"u":5,"h":[21,30,7,38,0,13,31,11,6]},{"u":2,"h":[43,14,12,35,33,37,11,44,17]},{"u":9,"h":[49,39,16,46,26,48,3,21,2]},{"u":26,"h":[11,2,39,7,37,8,42,36,43]},{"u":13,"h":[18,4,7,6,12,47,24,50,10]},{"u":41,"h":[32,46,16,6,47,8,19,30,49]},{"u":28,"h":[38,49,17,50,51,0,16,20,13]},{"u":35,"h":[47,8,29,36,25,46,13,31,26]},{"u":45,"h":[29,16,25,7,21,4,47,38,1]},{"u":51,"h":[8,18,3,28,41,33,35,16,32]},{"u":17,"h":[35,2,7,49,28,41,11,22,31]},{"u":27,"h":[50,22,2,24,3,40,28,46,19]},{"u":14,"h":[51,41,32,2,20,42,37,1,35]},{"u":13,"h":[24,6,39,17,12,41,15,46,8]},{"u":1,"h":[19,43,41,8,11,6,51,3,7]},{"u":24,"h":[12,47,45,36,19,7,35,9,41]},{"u":10,"h":[1,49,13,12,37,14,21,7,36]},{"u":41,"h":[21,40,13,36,1,2,26,33,9]},{"u":21,"h":[37,13,48,3,7,42,26,6,12]},{"u":40,"h":[23,35,31,29,3,46,16,8,27]},{"u":13,"h":[33,40,8,24,48,10,31,27,23]},{"u":3,"h":[2,30,12,23,29,19,1,46,25]},{"u":39,"h":[11,48,7,8,12,45,49,32,2]},{"u":29,"h":[12,24,33,17,13,6,2,27,1]},{"u":12,"h":[33,23,19,15,31,10,1,21,14]},{"u":22,"h":[40,33,15,11,51,3,24,18,38]},{"u":1,"h":[17,16,3,6,22,5,27,11,33]},{"u":13,"h":[40,0,38,12,42,51,7,8,19]},{"u":26,"h":[48,39,7,22,3,43,35,30,12]},{"u":5,"h":[42,28,46,50,0,8,45,15,6]},{"u":10,"h":[33,11,26,27,16,8,51,47,29]},{"u":26,"h":[21,19,29,50,34,11,13,36,7]},{"u":1,"h":[51,13,4,36,44,38,0,21,20]},{"u":26,"h":[13,39,7,19,10,12,30,42,4]},{"u":37,"h":[38,25,4,5,28,50,43,9,33]},{"u":14,"h":[25,0,13,49,40,46,2,3,22]},{"u":37,"h":[34,30,4,26,38,16,12,7,19]},{"u":43,"h":[31,27,21,46,0,8,32,4,36]},{"u":8,"h":[7,45,26,12,5,41,44,37,24]},{"u":32,"h":[51,23,3,46,41,14,38,1,0]},{"u":45,"h":[0,2,25,14,40,16,33,44,8]},{"u":22,"h":[16,3,18,35,26,33,39,50,1]},{"u":50,"h":[41,22,0,31,33,18,34,6,45]},{"u":4,"h":[15,14,41,49,12,18,29,3,20]},{"u":0,"h":[27,41,34,7,15,36,42,35,2]},{"u":8,"h":[25,21,48,0,23,12,13,7,45]},{"u":8,"h":[0,29,10,37,7,24,49,2,19]},{"u":5,"h":[40,44,12,0,20,19,3,13,38]},{"u":34,"h":[46,13,31,16,50,44,41,0,22]},{"u":43,"h":[21,48,24,35,8,0,1,45,20]},{"u":2,"h":[23,51,1,49,4,28,36,33,35]},{"u":38,"h":[0,49,33,13,40,36,37,35,18]},{"u":23,"h":[46,36,16,34,43,48,39,15,42]},{"u":1,"h":[44,39,46,42,30,45,10,35,49]},{"u":8,"h":[26,47,13,50,0,7,42,5,15]},{"u":22,"h":[42,12,0,32,44,20,6,38,25]},{"u":29,"h":[25,31,23,15,14,3,46,34,8]},{"u":34,"h":[15,0,21,17,31,18,48,20,9]},{"u":44,"h":[13,33,12,51,18,37,8,48,11]},{"u":50,"h":[18,1,7,5,47,51,13,41,38]},{"u":47,"h":[37,28,34,3,16,36,49,20,38]},{"u":4,"h":[26,6,13,36,8,42,5,3,33]},{"u":29,"h":[41,0,45,4,14,17,47,32,7]},{"u":23,"h":[43,42,48,31,28,5,40,46,14]},{"u":3,"h":[19,31,23,46,34,45,8,38,27]},{"u":8,"h":[51,3,6,30,37,45,46,0,12]},{"u":22,"h":[12,19,36,51,11,7,8,44,23]},{"u":15,"h":[31,29,38,30,46,24,21,14,50]},{"u":3,"h":[25,28,7,22,37,9,47,30,50]},{"u":25,"h":[36,33,51,45,16,9,42,0,10]},{"u":51,"h":[15,41,32,13,47,31,46,35,5]},{"u":6,"h":[18,11,25,10,46,26,30,19,4]},{"u":11,"h":[46,38,8,45,49,30,23,4,28]},{"u":10,"h":[31,2,8,11,45,32,21,36,33]},{"u":5,"h":[49,28,23,26,45,0,33,3,25]},{"u":42,"h":[25,19,23,20,21,3,37,6,30]},{"u":11,"h":[0,31,37,33,6,8,21,45,30]},{"u":6,"h":[23,9,21,12,46,0,11,48,18]},{"u":19,"h":[32,45,10,4,3,34,37,7,35]},{"u":5,"h":[13,0,31,20,1,11,28,3,23]},{"u":26,"h":[11,16,36,50,17,30,46,18,15]},{"u":31,"h":[0,50,25,8,13,33,26,21,49]},{"u":10,"h":[45,24,34,27,6,17,46,31,50]},{"u":12,"h":[26,49,40,51,11,20,50,30,34]},{"u":41,"h":[11,0,51,49,14,9,16,7,25]},{"u":22,"h":[8,31,33,43,6,30,51,19,27]},{"u":25,"h":[8,33,50,5,11,44,26,51,35]},{"u":31,"h":[29,44,45,30,37,38,47,33,11]},{"u":23,"h":[46,25,26,51,27,8,43,22,0]},{"u":32,"h":[6,7,12,14,8,29,36,40,38]},{"u":16,"h":[11,27,8,21,22,12,42,40,46]},{"u":28,"h":[7,4,49,5,21,17,50,8,15]},{"u":3,"h":[5,12,10,37,25,46,28,41,40]},{"u":35,"h":[45,39,26,7,10,13,0,17,14]},{"u":12,"h":[40,38,2,8,10,15,39,33,51]},{"u":29,"h":[48,0,41,6,28,38,46,40,19]},{"u":11,"h":[34,26,23,46,48,41,10,22,29]},{"u":29,"h":[11,44,2,37,16,7,25,14,42]},{"u":3,"h":[37,51,48,43,7,41,2,24,23]},{"u":12,"h":[36,6,42,7,28,51,11,24,29]},{"u":29,"h":[8,3,47,25,21,46,6,50,43]},{"u":16,"h":[47,31,1,40,30,46,17,3,6]},{"u":41,"h":[7,32,17,21,6,22,10,49,37]},{"u":1,"h":[31,14,5,46,35,50,34,42,24]},{"u":47,"h":[48,49,44,10,29,16,7,19,0]},{"u":6,"h":[39,32,33,27,4,15,2,47,8]},{"u":31,"h":[38,25,48,42,39,11,7,28,0]},{"u":2,"h":[29,46,10,4,11,32,26,43,1]},{"u":24,"h":[19,21,36,38,50,49,33,0,8]},{"u":26,"h":[49,50,12,5,28,7,23,14,38]},{"u":45,"h":[7,44,3,36,10,47,29,48,21]},{"u":2,"h":[37,10,29,42,1,8,46,21,26]},{"u":51,"h":[4,17,44,0,16,30,7,21,12]},{"u":32,"h":[5,26,3,18,46,40,9,24,27]},{"u":32,"h":[19,25,37,0,15,9,33,26,18]},{"u":28,"h":[34,48,25,6,3,35,46,19,24]},{"u":0,"h":[48,47,46,38,44,1,25,40,37]},{"u":6,"h":[22,25,26,9,40,27,4,46,3]},{"u":16,"h":[11,15,39,46,44,24,8,2,17]},{"u":14,"h":[10,27,46,2,15,50,41,30,3]},{"u":42,"h":[28,39,7,5,0,32,10,51,30]},{"u":26,"h":[0,37,1,15,25,29,11,22,20]},{"u":4,"h":[0,38,17,48,13,12,51,46,37]},{"u":0,"h":[28,23,41,45,8,46,9,27,10]},{"u":48,"h":[15,2,42,43,5,46,34,50,30]},{"u":27,"h":[36,14,16,7,38,26,11,5,12]},{"u":26,"h":[40,48,45,23,38,10,46,32,31]},{"u":27,"h":[16,2,7,34,32,29,41,38,18]},{"u":13,"h":[35,31,46,15,12,27,24,19,25]},{"u":2,"h":[3,25,24,1,29,27,4,34,7]},{"u":44,"h":[33,29,11,0,32,47,38,34,1]},{"u":18,"h":[29,14,35,1,50,46,16,26,42]},{"u":18,"h":[47,23,13,5,4,10,42,46,51]},{"u":30,"h":[17,21,42,34,5,44,26,13,20]},{"u":39,"h":[2,32,51,16,20,38,17,15,27]},{"u":4,"h":[3,2,45,38,42,33,16,14,29]},{"u":37,"h":[28,34,41,27,43,31,46,11,35]},{"u":8,"h":[31,27,23,22,1,41,20,40,14]},{"u":23,"h":[31,13,47,18,48,20,12,3,8]},{"u":8,"h":[6,22,32,15,26,48,18,12,46]},{"u":0,"h":[50,49,1,34,35,44,22,10,7]},{"u":31,"h":[5,26,42,8,49,6,46,16,34]},{"u":4,"h":[7,3,15,13,18,6,32,14,39]},{"u":0,"h":[26,7,37,8,18,5,38,10,50]},{"u":5,"h":[3,19,31,37,7,29,13,30,36]},{"u":42,"h":[33,8,24,32,50,11,27,23,37]},{"u":1,"h":[48,18,34,12,9,27,10,23,7]},{"u":45,"h":[46,5,51,1,47,34,0,23,14]},{"u":2,"h":[19,40,7,24,27,5,21,3,18]},{"u":25,"h":[48,6,3,8,43,17,11,33,22]},{"u":12,"h":[6,35,42,49,13,43,36,0,33]},{"u":0,"h":[47,40,39,11,6,32,48,7,12]},{"u":5,"h":[48,15,37,35,16,31,23,10,7]},{"u":36,"h":[24,40,26,48,3,39,8,16,7]},{"u":23,"h":[42,32,19,3,46,44,0,14,4]},{"u":16,"h":[25,41,21,26,0,46,51,31,45]},{"u":11,"h":[25,7,24,3,15,37,50,5,40]},{"u":16,"h":[9,4,31,21,17,15,39,7,44]},{"u":3,"h":[50,25,1,4,47,10,38,33,8]},{"u":40,"h":[49,32,8,29,46,45,35,15,2]},{"u":5,"h":[4,45,46,31,10,17,25,32,44]},{"u":5,"h":[31,32,33,48,9,28,40,3,4]},{"u":19,"h":[50,31,25,1,32,40,39,27,46]},{"u":37,"h":[14,35,22,42,31,46,27,45,49]},{"u":44,"h":[6,38,50,9,32,24,40,20,29]},{"u":3,"h":[12,36,46,32,37,38,26,30,47]},{"u":11,"h":[4,18,51,27,21,7,50,17,14]},{"u":32,"h":[16,29,1,28,39,0,17,40,7]},{"u":50,"h":[30,15,41,27,4,3,38,7,48]},{"u":4,"h":[19,23,51,29,33,21,11,38,24]},{"u":30,"h":[8,31,44,47,14,9,15,13,33]},{"u":31,"h":[49,35,46,15,34,41,3,8,13]},{"u":22,"h":[41,47,35,4,15,29,46,30,13]},{"u":24,"h":[23,50,49,27,1,17,7,2,42]},{"u":26,"h":[0,49,12,36,44,32,37,1,20]},{"u":3,"h":[38,29,14,7,21,39,41,16,0]},{"u":51,"h":[12,0,43,34,7,23,38,49,24]},{"u":42,"h":[3,49,12,46,17,30,10,2,51]},{"u":4,"h":[24,19,3,38,11,10,46,14,30]},{"u":45,"h":[19,11,37,49,29,26,7,42,22]},{"u":0,"h":[31,14,30,6,47,44,36,46,1]},{"u":43,"h":[13,1,49,4,7,5,15,40,24]},{"u":3,"h":[21,1,12,36,8,51,46,35,29]},{"u":48,"h":[27,15,17,2,40,44,47,36,7]},{"u":8,"h":[4,21,37,19,35,7,11,45,40]},{"u":21,"h":[24,6,44,41,26,7,19,48,35]},{"u":48,"h":[34,23,21,46,8,17,0,50,9]},{"u":17,"h":[36,42,16,6,4,29,7,25,37]},{"u":6,"h":[24,37,2,7,23,43,40,0,41]},{"u":40,"h":[47,1,50,20,25,19,45,42,34]},{"u":2,"h":[1,4,49,10,32,33,37,43,42]},{"u":29,"h":[15,47,35,36,4,33,8,45,28]},{"u":2,"h":[3,35,47,7,1,27,50,21,29]},{"u":8,"h":[35,28,47,43,20,15,38,3,12]},{"u":41,"h":[50,0,39,34,15,46,6,37,40]},{"u":31,"h":[49,28,21,33,1,3,16,36,0]},{"u":12,"h":[9,21,25,46,17,35,41,43,10]},{"u":2,"h":[29,10,26,1,46,24,17,36,21]},{"u":47,"h":[30,39,49,13,23,27,4,3,7]},{"u":8,"h":[47,2,41,40,7,50,22,35,3]},{"u":29,"h":[2,19,30,4,44,42,7,16,14]},{"u":2,"h":[36,32,46,16,31,42,37,6,40]},{"u":3,"h":[7,34,29,48,16,50,49,13,10]},{"u":0,"h":[29,38,42,13,1,34,27,33,18]},{"u":13,"h":[1,40,0,7,18,17,21,37,31]},{"u":12,"h":[39,23,46,10,4,2,42,50,8]},{"u":6,"h":[1,24,49,7,10,35,37,43,41]},{"u":17,"h":[21,1,26,51,13,25,33,32,4]},{"u":3,"h":[34,27,1,15,36,37,44,33,18]},{"u":3,"h":[2,11,25,20,5,31,22,19,14]},{"u":47,"h":[7,50,5,41,9,27,17,31,24]},{"u":15,"h":[45,40,44,17,46,10,19,0,9]},{"u":27,"h":[31,46,21,36,8,26,50,48,49]},{"u":26,"h":[18,5,45,46,49,8,13,21,16]},{"u":15,"h":[0,49,25,34,26,51,20,18,30]},{"u":3,"h":[48,6,43,37,25,4,38,33,1]},{"u":26,"h":[29,42,15,37,19,18,5,7,17]},{"u":24,"h":[27,39,26,3,50,23,10,21,20]},{"u":9,"h":[18,43,11,27,39,12,25,40,7]},{"u":30,"h":[46,43,25,8,39,12,5,10,31]},{"u":50,"h":[19,31,16,7,34,37,13,5,8]},{"u":25,"h":[13,40,6,36,0,12,34,33,27]},{"u":3,"h":[29,31,4,5,19,27,30,26,46]},{"u":12,"h":[27,6,4,43,9,44,5,46,10]},{"u":27,"h":[0,19,7,13,36,40,49,25,34]},{"u":26,"h":[31,6,7,11,3,44,51,8,28]},{"u":35,"h":[18,6,46,43,14,0,40,36,26]},{"u":49,"h":[51,6,28,43,36,26,12,46,3]},{"u":43,"h":[11,50,20,6,14,22,35,13,51]},{"u":0,"h":[35,1,16,6,22,11,7,31,40]},{"u":24,"h":[36,33,25,13,9,23,38,15,5]},{"u":28,"h":[26,15,0,46,11,6,38,17,9]},{"u":34,"h":[48,28,31,35,44,24,26,14,20]},{"u":14,"h":[6,37,48,12,15,5,41,32,20]},{"u":5,"h":[20,49,13,37,44,9,42,22,31]},{"u":16,"h":[5,0,32,30,25,35,46,13,1]},{"u":21,"h":[45,16,42,46,30,27,25,39,31]},{"u":18,"h":[37,10,19,0,45,7,29,3,40]},{"u":8,"h":[35,28,23,2,33,1,19,9,0]},{"u":27,"h":[50,8,25,23,34,2,29,33,51]},{"u":18,"h":[5,12,3,0,1,47,43,7,16]},{"u":11,"h":[39,12,33,41,21,23,10,25,19]},{"u":2,"h":[11,29,20,21,37,23,15,50,12]},{"u":28,"h":[46,30,12,4,32,3,10,47,41]},{"u":21,"h":[31,6,18,8,17,44,7,0,42]},{"u":14,"h":[50,22,13,7,45,27,3,39,1]},{"u":24,"h":[8,18,33,13,36,2,28,44,51]},{"u":44,"h":[37,25,23,51,41,7,9,35,39]},{"u":12,"h":[0,23,10,6,51,46,26,39,29]},{"u":32,"h":[25,19,33,43,15,4,35,38,10]},{"u":38,"h":[39,31,21,27,41,0,33,50,14]},{"u":22,"h":[51,9,0,26,23,32,30,20,25]},{"u":8,"h":[26,15,7,1,18,31,35,12,40]},{"u":1,"h":[15,37,35,6,7,41,34,32,23]},{"u":27,"h":[26,28,3,37,17,39,7,19,4]},{"u":5,"h":[31,46,6,42,35,48,34,11,19]},{"u":30,"h":[46,31,0,26,38,36,40,47,10]},{"u":35,"h":[37,29,8,16,6,45,30,38,7]},{"u":24,"h":[1,2,46,40,13,36,21,25,26]},{"u":15,"h":[37,31,33,45,8,9,23,22,32]},{"u":43,"h":[34,0,27,28,36,49,46,16,3]},{"u":47,"h":[39,9,21,24,35,0,44,3,7]},{"u":0,"h":[36,28,40,9,12,7,1,8,51]},{"u":30,"h":[15,1,43,28,12,22,19,7,51]},{"u":45,"h":[37,36,16,7,27,15,41,31,3]},{"u":9,"h":[45,43,25,7,12,50,5,8,42]},{"u":4,"h":[5,31,35,7,39,38,15,22,48]},{"u":12,"h":[10,0,26,14,25,28,35,7,11]},{"u":22,"h":[50,2,7,15,44,14,29,32,42]},{"u":28,"h":[5,40,31,34,51,7,3,29,45]},{"u":0,"h":[18,28,16,26,21,44,8,25,7]},{"u":39,"h":[46,27,40,5,32,15,8,18,29]},{"u":26,"h":[31,23,32,50,24,44,33,4,11]},{"u":12,"h":[45,18,8,6,38,16,31,22,7]},{"u":45,"h":[16,42,50,4,30,0,20,18,9]},{"u":21,"h":[29,20,41,47,3,15,4,32,40]},{"u":16,"h":[25,5,46,40,10,43,51,31,8]},{"u":11,"h":[6,1,33,36,24,12,31,5,8]},{"u":16,"h":[47,22,0,33,45,13,24,12,11]},{"u":42,"h":[28,1,50,7,19,34,16,2,24]},{"u":49,"h":[22,19,6,20,0,43,30,34,15]},{"u":39,"h":[34,21,45,5,42,44,20,3,2]},{"u":3,"h":[36,31,13,44,10,50,21,19,20]},{"u":29,"h":[32,20,15,3,37,36,8,9,24]},{"u":16,"h":[8,0,21,29,14,44,33,23,42]},{"u":23,"h":[46,15,21,12,24,22,48,10,1]},{"u":4,"h":[1,14,2,39,18,49,6,43,7]},{"u":27,"h":[30,5,12,25,48,7,45,43,14]},{"u":27,"h":[43,35,34,28,22,44,39,0,7]},{"u":30,"h":[32,40,20,49,39,6,14,5,25]},{"u":17,"h":[30,42,3,7,29,25,13,14,45]},{"u":34,"h":[18,35,26,0,40,46,47,14,24]},{"u":34,"h":[7,13,48,1,31,37,23,35,0]},{"u":0,"h":[28,6,47,48,32,1,39,29,7]},{"u":8,"h":[1,35,46,40,4,0,3,31,42]},{"u":17,"h":[10,36,3,19,14,12,9,45,46]},{"u":34,"h":[28,15,14,7,38,25,3,37,42]},{"u":1,"h":[4,2,21,18,7,31,3,42,35]},{"u":18,"h":[31,1,10,47,44,13,23,22,20]},{"u":50,"h":[23,13,37,3,28,46,11,19,45]},{"u":49,"h":[39,19,16,46,47,5,11,8,17]},{"u":16,"h":[13,34,24,20,50,41,23,39,49]},{"u":10,"h":[6,32,14,40,23,13,20,34,3]},{"u":35,"h":[8,18,13,0,45,42,32,26,46]},{"u":3,"h":[22,24,10,12,37,16,46,40,50]},{"u":27,"h":[16,13,49,4,23,39,29,46,2]},{"u":27,"h":[17,45,46,8,16,10,47,13,36]},{"u":50,"h":[17,6,21,10,5,46,25,11,9]}],"hard":[{"u":30,"h":[17,23,47,14,27,46,26,19,1,44,0]},{"u":9,"h":[0,50,33,8,47,21,38,1,10,15,27]},{"u":0,"h":[13,23,47,1,16,8,51,35,34,21,46]},{"u":19,"h":[42,12,50,27,48,33,11,43,25,3,4]},{"u":44,"h":[25,46,49,34,10,3,40,30,21,48,2]},{"u":30,"h":[28,1,9,29,32,35,44,18,51,0,7]},{"u":3,"h":[32,15,50,22,7,45,21,30,8,0,27]},{"u":4,"h":[19,8,46,18,51,5,10,2,26,39,3]},{"u":29,"h":[41,44,16,49,18,19,0,11,8,17,20]},{"u":35,"h":[20,22,48,6,47,4,21,27,14,3,26]},{"u":15,"h":[51,13,18,12,32,7,5,35,0,37,16]},{"u":43,"h":[45,27,21,28,47,16,2,33,23,35,0]},{"u":44,"h":[7,42,34,3,15,31,29,50,14,17,38]},{"u":41,"h":[24,27,20,36,32,0,16,39,10,44,30]},{"u":15,"h":[6,18,20,45,36,25,37,44,4,34,13]},{"u":23,"h":[26,25,41,47,18,46,45,40,0,16,12]},{"u":34,"h":[45,9,44,42,10,46,25,24,11,26,31]},{"u":3,"h":[15,19,2,4,21,44,14,12,7,23,9]},{"u":29,"h":[47,40,2,27,36,14,42,50,51,46,5]},{"u":51,"h":[9,49,5,8,46,38,14,26,19,32,23]},{"u":30,"h":[38,36,19,8,11,32,7,18,28,0,50]},{"u":23,"h":[1,2,44,8,27,20,3,36,43,32,28]},{"u":27,"h":[32,28,37,26,12,21,2,0,36,22,7]},{"u":10,"h":[25,37,1,47,2,51,4,3,46,28,22]},{"u":13,"h":[18,10,0,8,35,14,2,3,37,5,46]},{"u":11,"h":[44,3,10,20,0,6,12,25,9,8,41]},{"u":10,"h":[41,35,37,25,8,45,0,33,9,51,18]},{"u":0,"h":[27,38,46,43,1,18,12,5,10,29,16]},{"u":22,"h":[38,10,33,43,18,3,44,51,41,8,0]},{"u":3,"h":[49,17,35,44,30,29,13,22,34,7,25]},{"u":24,"h":[30,13,26,36,6,33,3,45,25,32,44]},{"u":15,"h":[29,13,7,16,8,44,40,9,23,25,48]},{"u":37,"h":[29,0,10,12,44,3,35,11,43,46,32]},{"u":32,"h":[35,47,1,16,26,31,49,34,14,45,46]},{"u":38,"h":[26,36,20,48,14,0,29,45,1,41,50]},{"u":5,"h":[34,15,40,17,44,48,7,49,31,2,3]},{"u":47,"h":[39,35,43,49,25,44,32,12,4,21,7]},{"u":0,"h":[25,6,38,8,1,2,39,45,33,42,44]},{"u":34,"h":[18,0,41,19,1,32,39,9,38,7,30]},{"u":2,"h":[33,38,16,29,43,32,12,19,50,21,35]},{"u":9,"h":[43,24,19,3,16,45,1,32,33,25,34]},{"u":5,"h":[19,51,30,40,11,4,32,8,34,21,46]},{"u":11,"h":[0,44,9,17,30,48,15,34,19,7,1]},{"u":22,"h":[48,35,13,31,49,18,25,2,38,7,23]},{"u":42,"h":[34,5,46,25,0,24,40,44,41,19,38]},{"u":19,"h":[35,23,1,7,8,37,0,38,21,50,44]},{"u":13,"h":[0,47,37,36,10,48,11,15,33,28,12]},{"u":15,"h":[29,9,0,17,34,30,33,47,25,51,10]},{"u":1,"h":[19,25,7,5,49,21,31,3,16,38,12]},{"u":32,"h":[8,39,25,16,37,6,48,38,49,21,33]},{"u":25,"h":[9,19,6,36,48,31,33,30,22,0,1]},{"u":29,"h":[31,4,14,15,7,5,34,36,6,10,38]},{"u":3,"h":[19,29,0,5,1,8,24,34,7,30,12]},{"u":10,"h":[31,49,24,36,4,11,25,21,41,7,16]},{"u":48,"h":[2,45,11,44,3,26,38,30,5,18,7]},{"u":30,"h":[23,2,3,9,8,33,31,26,29,4,24]},{"u":1,"h":[19,8,5,28,11,51,18,3,38,46,48]},{"u":12,"h":[0,11,49,50,17,7,8,3,39,10,14]},{"u":34,"h":[48,9,14,20,2,6,10,3,50,8,49]},{"u":39,"h":[4,35,43,1,22,16,50,10,46,38,5]},{"u":10,"h":[21,41,18,11,14,1,51,28,7,32,48]},{"u":0,"h":[45,46,8,27,30,9,48,19,47,42,16]},{"u":18,"h":[3,0,11,49,4,17,35,29,16,46,9]},{"u":35,"h":[38,42,44,37,15,39,2,31,32,36,7]},{"u":15,"h":[9,45,24,18,43,10,29,7,47,11,30]},{"u":3,"h":[19,35,20,13,31,10,16,49,0,45,41]},{"u":2,"h":[6,48,47,39,50,11,0,18,51,7,1]},{"u":37,"h":[46,13,1,16,18,48,29,23,47,0,51]},{"u":6,"h":[0,35,40,32,16,20,50,34,5,19,1]},{"u":26,"h":[37,27,25,23,0,4,11,18,46,28,30]},{"u":2,"h":[49,14,46,34,25,32,39,8,41,0,36]},{"u":10,"h":[12,7,26,40,48,2,3,17,38,22,23]},{"u":5,"h":[28,6,7,25,47,8,32,21,39,1,43]},{"u":43,"h":[36,7,24,44,13,21,42,32,48,39,17]},{"u":41,"h":[8,25,50,12,40,14,26,21,35,46,47]},{"u":13,"h":[11,45,47,32,40,3,31,41,20,25,38]},{"u":11,"h":[36,47,1,24,46,50,40,32,3,21,14]},{"u":9,"h":[38,40,45,41,24,14,7,22,47,39,36]},{"u":24,"h":[40,32,13,11,8,0,21,1,47,25,33]},{"u":50,"h":[49,12,1,16,39,5,15,31,17,7,41]},{"u":25,"h":[31,6,50,42,10,26,3,34,19,7,9]},{"u":3,"h":[38,27,11,20,14,42,47,44,8,15,4]},{"u":31,"h":[0,23,37,4,46,50,30,32,15,39,26]},{"u":10,"h":[18,45,33,42,4,9,39,47,15,30,34]},{"u":17,"h":[37,21,39,40,8,47,16,35,28,14,33]},{"u":11,"h":[16,49,17,15,31,1,46,3,34,29,42]},{"u":45,"h":[16,38,36,1,7,43,13,22,0,44,30]},{"u":0,"h":[23,46,24,19,18,32,30,31,41,42,26]},{"u":9,"h":[2,37,46,21,32,30,45,39,14,28,18]},{"u":19,"h":[28,25,9,50,10,3,24,38,1,7,45]},{"u":24,"h":[27,28,1,45,51,33,22,21,8,42,2]},{"u":24,"h":[0,45,51,43,22,33,3,8,26,36,19]},{"u":4,"h":[44,12,45,51,33,16,48,0,29,1,36]},{"u":22,"h":[19,20,27,38,14,23,47,5,6,45,39]},{"u":43,"h":[37,5,49,1,28,23,38,10,0,17,46]},{"u":15,"h":[18,9,0,10,22,39,29,48,7,34,32]},{"u":16,"h":[40,6,44,30,3,7,11,45,39,50,35]},{"u":24,"h":[26,30,49,23,39,9,37,2,7,38,19]},{"u":42,"h":[33,30,40,15,19,29,11,37,3,27,4]},{"u":15,"h":[16,47,12,14,13,45,19,46,10,36,11]},{"u":35,"h":[14,17,19,46,9,48,29,37,44,28,31]},{"u":34,"h":[12,22,8,49,46,21,39,15,38,50,18]},{"u":16,"h":[45,46,24,0,14,48,51,38,11,18,36]},{"u":16,"h":[47,36,50,43,37,7,49,9,19,0,45]},{"u":12,"h":[17,13,27,26,11,50,38,45,10,8,7]},{"u":2,"h":[37,11,36,8,48,0,30,4,7,32,3]},{"u":48,"h":[34,51,7,29,17,28,36,13,49,14,32]},{"u":0,"h":[47,6,23,37,7,48,24,45,28,12,16]},{"u":36,"h":[45,44,3,18,9,4,28,38,30,40,33]},{"u":27,"h":[48,25,38,8,50,33,40,28,36,29,1]},{"u":48,"h":[21,31,10,36,1,11,12,17,9,13,46]},{"u":13,"h":[2,34,45,5,15,18,8,0,46,21,50]},{"u":42,"h":[43,14,26,2,19,0,33,48,47,21,44]},{"u":3,"h":[6,46,2,1,38,28,15,40,17,11,18]},{"u":17,"h":[28,47,45,36,21,39,27,6,48,33,0]},{"u":5,"h":[47,4,17,13,36,7,26,41,29,10,35]},{"u":43,"h":[14,31,7,18,6,22,2,44,13,48,10]},{"u":25,"h":[49,31,2,24,19,30,13,27,6,33,44]},{"u":13,"h":[49,35,0,45,20,31,6,43,23,50,38]},{"u":0,"h":[33,9,36,11,3,5,49,34,45,24,25]},{"u":48,"h":[8,32,26,4,31,21,49,9,38,47,7]},{"u":22,"h":[37,13,8,1,45,46,29,47,14,0,39]},{"u":29,"h":[48,46,27,0,15,38,13,26,17,25,45]},{"u":28,"h":[5,46,2,25,16,38,6,39,40,36,3]},{"u":42,"h":[2,48,46,11,26,39,38,32,13,27,36]},{"u":8,"h":[0,24,38,14,28,45,11,42,20,2,50]},{"u":26,"h":[15,14,7,43,31,34,38,48,49,51,35]},{"u":6,"h":[14,46,28,12,18,48,8,3,35,13,0]},{"u":39,"h":[7,1,38,2,25,11,42,47,34,49,21]},{"u":17,"h":[7,14,10,5,24,11,1,2,50,41,35]},{"u":13,"h":[44,43,25,38,26,48,33,0,40,15,34]},{"u":12,"h":[49,16,18,4,33,1,10,27,40,6,8]},{"u":0,"h":[45,18,5,27,8,20,2,50,41,47,24]},{"u":0,"h":[25,48,37,29,4,46,21,10,30,31,51]},{"u":29,"h":[39,40,36,15,28,7,45,19,49,41,9]},{"u":5,"h":[6,45,7,27,10,17,4,41,50,8,32]},{"u":29,"h":[5,19,6,47,22,10,50,32,9,7,38]},{"u":0,"h":[35,2,42,19,51,25,46,6,3,1,11]},{"u":37,"h":[0,21,49,16,1,46,40,11,48,9,18]},{"u":18,"h":[3,29,30,4,2,46,45,31,39,1,12]},{"u":29,"h":[21,32,22,0,34,27,7,10,48,12,40]},{"u":43,"h":[16,23,15,45,5,8,34,49,22,7,37]},{"u":2,"h":[11,12,34,22,4,43,9,23,35,7,19]},{"u":21,"h":[30,45,36,17,25,4,39,42,20,34,50]},{"u":35,"h":[44,22,33,10,6,1,25,9,2,50,23]},{"u":28,"h":[22,15,40,30,14,20,27,3,10,18,13]},{"u":42,"h":[19,28,1,36,2,24,0,49,22,20,51]},{"u":0,"h":[41,27,43,15,18,36,37,46,17,6,45]},{"u":36,"h":[50,13,7,43,21,6,37,27,31,16,8]},{"u":29,"h":[42,32,21,28,3,33,0,19,44,22,10]},{"u":2,"h":[49,24,19,34,7,43,29,9,8,45,1]},{"u":8,"h":[0,25,37,11,19,14,34,29,22,20,5]},{"u":31,"h":[48,24,8,28,3,20,39,6,41,9,17]},{"u":41,"h":[33,36,16,1,0,28,9,26,2,34,31]},{"u":0,"h":[25,1,51,30,48,32,5,26,27,20,11]},{"u":0,"h":[6,24,40,1,21,7,4,27,23,45,25]},{"u":30,"h":[8,14,47,26,29,51,34,5,7,16,22]},{"u":41,"h":[0,3,1,5,29,34,23,38,46,8,2]},{"u":0,"h":[27,8,3,25,42,40,30,7,23,32,24]},{"u":0,"h":[8,41,32,37,14,7,3,13,39,38,6]},{"u":19,"h":[31,3,36,32,8,20,18,22,13,1,11]},{"u":30,"h":[38,4,43,18,7,47,22,14,15,11,35]},{"u":30,"h":[17,35,33,9,50,0,22,41,32,40,6]},{"u":38,"h":[32,1,7,39,16,35,48,49,23,42,2]},{"u":25,"h":[18,9,12,11,39,7,27,17,32,0,44]},{"u":4,"h":[8,9,23,48,3,39,19,41,34,28,46]},{"u":6,"h":[45,19,13,16,23,27,24,20,35,3,49]},{"u":19,"h":[12,46,22,8,25,13,28,18,21,0,36]},{"u":10,"h":[0,11,12,27,41,30,37,3,29,20,35]},{"u":3,"h":[22,17,32,51,26,42,6,33,39,40,23]},{"u":30,"h":[24,33,2,14,10,18,34,19,29,41,47]},{"u":44,"h":[20,0,28,32,11,43,48,49,2,40,14]},{"u":27,"h":[34,11,12,0,35,33,14,48,22,31,3]},{"u":26,"h":[14,2,37,46,35,23,11,1,10,43,9]},{"u":3,"h":[32,34,13,47,49,45,8,24,46,5,6]},{"u":5,"h":[37,38,17,27,46,0,9,26,8,36,15]},{"u":44,"h":[39,1,0,33,27,26,19,5,43,40,50]},{"u":48,"h":[44,40,37,4,0,50,23,35,49,22,33]},{"u":50,"h":[15,46,37,29,9,3,34,10,47,36,11]},{"u":40,"h":[10,13,25,24,27,7,32,22,30,35,38]},{"u":23,"h":[32,8,12,35,5,49,28,47,7,11,42]},{"u":41,"h":[24,45,43,42,9,12,0,16,40,14,7]},{"u":36,"h":[24,25,45,18,3,16,47,29,22,46,23]},{"u":6,"h":[49,30,27,22,2,0,40,9,1,33,44]},{"u":15,"h":[25,50,51,22,24,20,19,45,12,34,30]},{"u":16,"h":[22,25,5,24,3,18,4,34,13,20,32]},{"u":26,"h":[50,7,2,27,30,9,23,31,17,48,16]},{"u":10,"h":[8,4,1,40,39,22,7,15,42,35,11]},{"u":42,"h":[11,41,16,23,21,36,35,48,15,46,34]},{"u":32,"h":[28,13,15,5,51,23,18,7,47,14,10]},{"u":50,"h":[25,36,29,15,13,28,38,14,6,49,46]},{"u":35,"h":[47,1,27,46,4,24,32,37,12,25,49]},{"u":0,"h":[38,48,41,21,16,30,46,23,18,39,44]},{"u":18,"h":[0,36,28,44,39,4,7,42,3,45,37]},{"u":5,"h":[48,4,7,43,10,8,2,26,37,9,3]},{"u":31,"h":[16,15,0,47,24,49,26,10,7,6,45]},{"u":23,"h":[2,3,25,47,9,46,12,48,41,31,37]},{"u":19,"h":[51,2,6,37,27,41,9,39,20,49,3]},{"u":51,"h":[3,19,21,24,50,32,27,9,34,7,0]},{"u":2,"h":[3,46,11,12,35,1,21,31,26,24,36]},{"u":4,"h":[38,3,12,23,35,26,18,51,28,19,7]},{"u":3,"h":[35,43,34,15,47,46,51,26,39,12,32]},{"u":43,"h":[25,32,27,47,16,23,31,15,7,22,42]},{"u":27,"h":[37,11,5,0,26,4,51,1,7,28,42]},{"u":28,"h":[33,22,31,38,14,47,19,3,51,32,12]},{"u":2,"h":[1,25,11,10,22,18,14,29,20,8,26]},{"u":3,"h":[24,35,21,12,47,51,6,34,44,7,42]},{"u":30,"h":[26,39,42,43,41,28,18,35,49,7,36]},{"u":5,"h":[4,12,41,50,6,39,29,48,16,46,3]},{"u":41,"h":[25,51,30,9,27,7,37,36,32,3,17]},{"u":29,"h":[15,45,0,47,51,39,26,23,17,7,18]},{"u":35,"h":[39,0,20,1,23,19,51,12,31,4,38]},{"u":13,"h":[41,22,21,26,48,1,0,29,7,23,12]},{"u":44,"h":[35,43,7,22,30,29,2,0,23,49,34]},{"u":28,"h":[41,0,46,4,24,19,12,49,15,18,36]},{"u":38,"h":[6,21,22,39,1,7,0,44,23,32,42]},{"u":50,"h":[13,47,0,45,39,33,38,44,15,18,27]},{"u":2,"h":[8,38,46,11,51,34,14,23,43,4,39]},{"u":12,"h":[36,26,45,49,20,18,43,15,6,0,32]},{"u":18,"h":[7,1,37,27,45,28,25,42,24,14,17]},{"u":0,"h":[6,10,9,34,18,15,1,3,7,22,23]},{"u":30,"h":[10,49,31,1,29,16,24,34,46,25,39]},{"u":26,"h":[0,5,2,21,39,30,10,33,44,41,4]},{"u":8,"h":[39,34,16,27,19,32,24,29,22,23,46]},{"u":35,"h":[3,40,15,0,41,28,10,8,50,20,43]},{"u":8,"h":[27,11,28,29,32,38,2,35,17,5,20]},{"u":14,"h":[32,16,43,44,41,7,9,6,25,10,15]},{"u":39,"h":[51,12,7,31,1,0,26,27,29,19,5]},{"u":17,"h":[29,33,4,11,21,32,23,2,42,5,18]},{"u":0,"h":[11,16,45,33,9,51,3,1,5,14,4]},{"u":3,"h":[24,18,23,16,10,20,40,36,48,2,25]},{"u":11,"h":[3,0,51,1,25,32,34,22,42,7,28]},{"u":8,"h":[44,49,13,47,32,45,33,29,34,17,28]},{"u":15,"h":[4,22,49,51,20,14,26,1,43,48,25]},{"u":3,"h":[42,49,40,29,26,5,21,17,4,22,46]},{"u":0,"h":[6,39,36,8,45,7,51,15,23,22,11]},{"u":2,"h":[31,21,14,34,29,3,43,11,48,27,46]},{"u":32,"h":[23,18,46,38,30,34,17,14,3,19,31]},{"u":30,"h":[46,38,13,2,22,35,8,32,31,18,1]},{"u":39,"h":[23,35,21,11,8,41,44,34,4,2,46]},{"u":27,"h":[35,4,48,5,11,13,21,2,1,9,20]},{"u":18,"h":[44,5,4,17,3,20,23,43,14,16,37]},{"u":31,"h":[0,15,30,49,26,41,21,3,51,27,20]},{"u":34,"h":[9,2,31,11,47,20,43,40,32,18,44]},{"u":13,"h":[40,3,25,46,42,11,14,12,34,6,0]},{"u":17,"h":[33,42,45,1,43,8,25,19,49,2,0]},{"u":50,"h":[32,37,39,1,21,10,9,24,7,47,4]},{"u":5,"h":[21,15,33,10,32,6,48,19,51,45,29]},{"u":9,"h":[0,37,41,6,44,16,46,51,21,28,8]},{"u":48,"h":[38,2,37,13,46,32,25,34,22,3,19]},{"u":40,"h":[36,7,5,15,8,27,11,9,26,35,17]},{"u":10,"h":[16,50,8,5,6,43,14,48,33,9,27]},{"u":11,"h":[18,47,2,12,51,46,0,35,49,22,17]},{"u":0,"h":[3,34,17,11,2,7,19,1,8,9,18]},{"u":48,"h":[0,32,31,1,34,18,35,22,21,20,19]},{"u":10,"h":[2,1,42,3,28,22,25,6,29,46,30]},{"u":8,"h":[4,16,21,45,2,23,24,5,3,33,14]},{"u":35,"h":[47,30,43,14,28,31,26,49,36,7,45]},{"u":9,"h":[32,3,29,14,39,51,27,4,17,33,19]},{"u":5,"h":[14,41,4,21,20,2,45,9,43,35,48]},{"u":5,"h":[50,35,21,7,23,19,30,11,10,45,8]},{"u":15,"h":[10,22,2,3,21,14,46,28,25,37,40]},{"u":11,"h":[3,33,41,22,5,34,21,40,45,2,23]},{"u":30,"h":[40,27,28,42,29,36,41,23,15,5,7]},{"u":0,"h":[24,17,8,29,31,15,32,35,20,21,50]},{"u":8,"h":[38,27,14,6,45,39,11,33,4,5,22]},{"u":2,"h":[34,44,14,0,40,5,15,38,3,37,7]},{"u":31,"h":[10,29,34,3,35,36,26,12,46,9,43]},{"u":35,"h":[41,7,36,31,47,34,29,49,0,44,18]},{"u":51,"h":[8,42,37,48,40,0,45,14,31,5,7]},{"u":1,"h":[0,31,18,46,38,41,30,42,4,17,13]},{"u":2,"h":[19,10,7,35,34,50,1,31,48,23,25]},{"u":17,"h":[21,44,34,24,48,49,29,3,46,38,40]},{"u":32,"h":[47,20,39,12,35,11,5,22,23,1,25]},{"u":1,"h":[26,30,43,40,51,45,7,21,42,29,27]},{"u":10,"h":[5,44,31,7,37,29,13,25,35,4,9]},{"u":30,"h":[32,35,43,20,47,49,48,22,41,11,1]},{"u":12,"h":[0,17,21,18,11,4,48,14,8,46,3]},{"u":6,"h":[23,41,24,5,10,33,15,18,50,29,38]},{"u":2,"h":[3,47,1,33,51,27,36,39,23,17,9]},{"u":31,"h":[47,13,38,34,10,30,49,41,33,51,36]},{"u":8,"h":[34,15,47,9,32,14,0,50,31,22,7]},{"u":45,"h":[28,46,48,8,17,38,42,16,43,21,37]},{"u":49,"h":[30,15,18,36,34,39,3,48,33,10,41]},{"u":48,"h":[17,2,41,3,12,6,5,46,28,9,10]},{"u":47,"h":[4,3,14,7,26,28,32,16,40,21,42]},{"u":10,"h":[6,9,15,47,5,20,8,45,17,12,50]},{"u":17,"h":[3,2,41,15,18,27,16,42,8,4,7]},{"u":24,"h":[21,8,18,2,41,46,38,10,23,27,47]},{"u":3,"h":[28,30,44,39,22,16,37,23,38,46,13]},{"u":8,"h":[51,14,45,10,1,35,38,3,25,20,0]},{"u":35,"h":[27,8,31,2,20,49,48,30,32,51,43]},{"u":0,"h":[1,34,37,42,9,7,45,2,26,38,28]},{"u":42,"h":[32,9,49,26,43,12,51,10,2,7,44]},{"u":29,"h":[17,30,8,39,35,4,7,19,41,43,12]},{"u":5,"h":[22,11,8,15,40,32,21,45,10,7,29]},{"u":37,"h":[35,29,41,48,46,25,12,51,13,8,32]},{"u":4,"h":[49,1,24,32,29,11,45,6,31,33,8]},{"u":30,"h":[8,3,40,25,16,11,37,4,24,34,33]},{"u":3,"h":[18,32,29,15,6,45,0,34,26,7,25]},{"u":5,"h":[35,51,49,18,10,30,41,15,42,7,23]},{"u":44,"h":[16,25,26,22,47,41,0,14,46,23,49]},{"u":16,"h":[2,49,34,30,5,33,38,48,6,29,35]},{"u":8,"h":[3,17,23,19,29,14,36,32,44,35,7]},{"u":14,"h":[20,28,13,17,25,38,15,18,8,6,35]},{"u":0,"h":[36,33,39,13,48,38,22,30,37,44,5]},{"u":14,"h":[49,0,27,16,40,6,35,18,13,3,33]},{"u":13,"h":[14,0,28,7,47,41,6,31,1,12,23]},{"u":0,"h":[8,12,1,38,27,50,25,21,49,46,35]},{"u":35,"h":[37,51,44,26,6,9,11,46,47,3,40]},{"u":49,"h":[39,35,20,44,36,10,12,18,42,21,37]},{"u":0,"h":[27,13,28,1,7,3,45,24,5,48,19]},{"u":21,"h":[18,1,16,39,20,29,15,25,12,50,51]},{"u":35,"h":[27,16,13,19,41,7,51,24,1,0,17]},{"u":8,"h":[51,28,15,19,24,7,13,11,29,16,22]},{"u":12,"h":[32,8,46,18,25,22,0,2,37,1,15]},{"u":32,"h":[11,15,7,17,37,1,16,0,8,27,31]},{"u":21,"h":[5,9,27,25,51,31,24,20,17,10,42]},{"u":15,"h":[1,24,22,10,0,33,38,14,34,18,5]},{"u":37,"h":[15,47,14,40,45,7,32,13,21,23,9]},{"u":38,"h":[28,6,30,0,20,35,5,27,21,22,29]},{"u":26,"h":[6,18,20,38,14,16,36,11,2,49,40]},{"u":16,"h":[5,28,50,51,24,4,22,33,35,41,13]},{"u":3,"h":[2,38,49,48,28,16,30,18,15,20,31]},{"u":27,"h":[16,32,4,8,30,50,15,6,3,2,46]},{"u":42,"h":[25,21,34,30,31,1,51,41,46,43,0]},{"u":35,"h":[11,12,7,21,38,51,41,34,19,36,0]},{"u":31,"h":[23,19,30,35,16,27,12,1,7,0,21]},{"u":9,"h":[42,44,27,40,46,10,25,35,1,14,26]},{"u":21,"h":[49,15,19,7,26,11,6,4,36,44,42]},{"u":12,"h":[22,43,2,11,14,50,45,10,20,51,3]},{"u":40,"h":[41,3,16,30,35,51,50,25,33,11,12]},{"u":12,"h":[48,39,5,43,31,25,15,29,51,20,6]},{"u":42,"h":[43,7,35,14,31,6,8,11,21,4,38]},{"u":1,"h":[9,7,38,29,2,39,23,42,15,37,19]},{"u":43,"h":[24,17,46,2,47,48,25,45,16,21,44]},{"u":11,"h":[2,30,43,49,14,29,13,7,6,36,28]},{"u":23,"h":[13,46,49,8,38,30,18,42,21,24,3]},{"u":12,"h":[14,13,0,1,34,11,10,31,22,4,20]},{"u":43,"h":[8,7,27,17,39,5,21,0,38,18,16]},{"u":27,"h":[26,18,12,29,0,11,1,19,33,44,48]},{"u":31,"h":[19,22,42,27,7,0,39,8,40,25,49]},{"u":47,"h":[12,17,26,9,43,8,7,4,2,25,21]},{"u":23,"h":[40,50,16,38,19,33,39,12,13,31,47]},{"u":28,"h":[16,9,23,39,12,45,21,43,38,7,22]},{"u":29,"h":[1,38,46,50,32,41,12,22,9,35,3]},{"u":0,"h":[28,6,19,45,25,51,39,1,11,12,46]},{"u":30,"h":[36,32,0,40,7,12,35,43,13,45,31]},{"u":42,"h":[6,13,0,40,50,20,49,30,22,37,25]},{"u":24,"h":[0,10,9,41,15,51,43,42,14,7,6]},{"u":10,"h":[41,44,2,43,51,19,7,6,12,37,45]},{"u":25,"h":[24,16,20,0,12,1,31,14,22,44,28]},{"u":49,"h":[30,25,0,42,45,6,7,26,47,13,22]},{"u":3,"h":[19,21,47,23,43,48,34,2,37,7,6]},{"u":42,"h":[14,19,2,51,43,36,5,7,49,47,1]},{"u":9,"h":[8,40,29,1,19,36,7,50,30,0,17]},{"u":6,"h":[45,7,44,27,8,30,48,29,10,21,47]},{"u":47,"h":[50,38,0,3,18,42,26,7,12,8,39]},{"u":5,"h":[1,37,3,36,47,42,46,48,4,39,8]},{"u":51,"h":[20,50,15,13,23,30,38,10,32,45,44]},{"u":3,"h":[4,1,21,43,12,28,10,0,34,35,7]},{"u":32,"h":[48,30,41,15,22,17,3,18,40,39,7]},{"u":14,"h":[21,31,38,23,44,19,2,17,49,25,46]},{"u":3,"h":[2,19,32,31,5,1,27,43,6,33,9]},{"u":13,"h":[11,27,30,40,17,20,43,2,36,19,49]},{"u":35,"h":[12,9,15,13,40,51,32,6,7,24,16]},{"u":5,"h":[36,20,6,0,32,17,9,29,1,28,35]},{"u":32,"h":[28,23,25,1,21,30,46,49,15,0,36]},{"u":13,"h":[28,31,19,50,35,49,11,18,7,30,25]},{"u":6,"h":[39,40,16,32,19,10,11,51,46,12,28]},{"u":9,"h":[1,3,46,6,35,37,43,10,22,13,4]},{"u":31,"h":[47,3,9,12,33,28,38,0,11,15,22]},{"u":48,"h":[29,12,5,41,51,33,18,13,14,36,40]},{"u":42,"h":[8,30,32,12,40,33,45,41,10,27,50]},{"u":44,"h":[40,17,45,41,38,1,28,29,6,27,46]},{"u":38,"h":[48,46,28,34,11,24,37,21,42,2,27]},{"u":28,"h":[0,7,27,26,12,6,48,10,45,24,19]},{"u":10,"h":[15,24,47,37,2,4,11,19,17,48,33]},{"u":44,"h":[8,45,15,40,11,35,24,50,0,7,32]},{"u":0,"h":[27,6,30,50,46,5,32,24,47,25,37]},{"u":26,"h":[10,17,1,4,8,45,7,23,41,0,14]},{"u":3,"h":[14,36,49,15,30,20,4,38,50,45,22]},{"u":16,"h":[23,2,33,43,37,8,25,15,40,26,27]},{"u":10,"h":[50,13,48,0,5,43,7,12,6,30,8]},{"u":38,"h":[6,10,18,34,40,32,41,36,7,31,21]},{"u":11,"h":[15,24,7,3,14,5,47,51,16,34,26]},{"u":29,"h":[41,46,13,47,6,1,24,40,45,18,32]},{"u":36,"h":[40,0,32,10,19,48,44,3,33,25,12]},{"u":16,"h":[44,18,50,21,34,37,4,45,41,15,7]},{"u":30,"h":[18,24,8,43,46,39,9,42,12,13,10]},{"u":8,"h":[11,50,31,7,16,38,37,12,32,14,34]},{"u":14,"h":[38,1,15,18,41,39,24,21,0,33,29]},{"u":6,"h":[7,13,47,12,24,49,48,36,3,18,38]},{"u":30,"h":[21,12,7,50,23,35,0,42,5,36,8]},{"u":3,"h":[15,12,34,35,30,31,51,5,48,24,33]},{"u":16,"h":[29,28,46,3,21,27,34,1,44,6,2]},{"u":16,"h":[47,0,21,39,35,33,8,24,38,30,50]},{"u":4,"h":[6,40,50,35,8,28,7,41,18,25,12]},{"u":21,"h":[22,23,36,11,50,46,29,6,17,44,51]},{"u":14,"h":[38,16,6,39,26,7,41,23,3,8,0]},{"u":26,"h":[27,28,41,8,40,13,4,36,23,15,46]},{"u":32,"h":[3,39,50,37,42,2,23,18,1,20,17]},{"u":15,"h":[26,48,8,42,45,49,44,7,2,10,5]},{"u":34,"h":[6,24,36,49,0,45,16,17,9,46,27]},{"u":32,"h":[15,7,4,36,24,42,26,50,31,5,19]},{"u":15,"h":[13,22,9,21,49,3,6,46,2,40,11]}],"insane":[{"u":2,"h":[1,11,12,42,28,32,38,6,19,26,23,7]},{"u":16,"h":[43,0,7,24,45,4,21,31,47,48,25,8]},{"u":28,"h":[27,31,0,9,35,40,36,17,49,34,26,33]},{"u":15,"h":[6,30,11,12,16,21,24,40,33,5,23,32]},{"u":32,"h":[15,7,4,0,47,26,6,30,50,51,34,22]},{"u":16,"h":[19,15,30,39,14,20,22,38,24,48,9,6]},{"u":11,"h":[30,0,51,7,40,1,31,47,25,16,36,32]},{"u":12,"h":[19,0,45,35,11,18,36,13,24,51,47,7]},{"u":13,"h":[17,6,51,28,38,50,15,22,20,5,21,34]},{"u":14,"h":[32,7,2,29,21,34,4,47,18,38,42,51]},{"u":21,"h":[22,24,29,31,11,0,33,13,41,12,16,19]},{"u":16,"h":[47,4,5,23,24,32,9,21,20,10,8,51]},{"u":19,"h":[41,6,51,3,49,20,37,16,44,5,47,48]},{"u":2,"h":[3,4,47,1,38,31,42,41,48,22,46,50]},{"u":37,"h":[29,49,46,3,36,38,41,43,39,30,5,22]},{"u":32,"h":[5,36,37,47,3,19,2,23,28,7,40,22]},{"u":27,"h":[20,35,3,5,15,2,51,8,14,34,4,21]},{"u":4,"h":[26,46,27,35,50,17,19,0,51,44,21,13]},{"u":3,"h":[45,9,8,26,18,35,11,47,0,7,36,6]},{"u":6,"h":[28,29,32,9,44,12,17,5,7,45,31,41]},{"u":6,"h":[27,21,1,0,7,16,24,15,14,9,49,3]},{"u":6,"h":[38,16,35,50,31,39,30,3,2,7,28,19]},{"u":13,"h":[27,8,9,7,2,14,25,42,30,36,21,28]},{"u":1,"h":[46,39,0,37,5,23,4,16,40,42,32,3]},{"u":37,"h":[36,4,27,22,51,45,8,32,20,0,14,49]},{"u":23,"h":[0,10,7,5,24,40,26,13,25,17,45,16]},{"u":9,"h":[0,15,38,40,16,21,17,49,33,51,10,5]},{"u":10,"h":[8,37,44,42,32,15,35,23,7,18,21,27]},{"u":15,"h":[20,28,3,25,19,13,37,48,24,38,2,26]},{"u":34,"h":[25,47,3,27,41,45,32,44,20,43,35,9]},{"u":23,"h":[7,49,40,32,17,14,15,44,25,29,10,50]},{"u":8,"h":[26,5,44,22,24,46,9,15,4,38,48,29]},{"u":0,"h":[46,21,24,22,30,39,12,25,9,10,23,50]},{"u":4,"h":[32,31,10,47,42,5,15,12,38,20,29,0]},{"u":8,"h":[25,10,44,22,4,2,12,36,16,3,50,7]},{"u":1,"h":[3,2,0,45,20,23,42,38,39,11,30,10]},{"u":13,"h":[40,42,38,45,5,50,20,47,16,10,44,15]},{"u":42,"h":[49,2,46,41,18,22,5,21,30,19,50,27]},{"u":16,"h":[15,28,40,46,5,32,38,9,6,25,49,18]},{"u":14,"h":[39,19,28,25,47,1,13,0,29,6,7,51]},{"u":9,"h":[24,1,3,20,16,4,15,29,47,27,51,14]},{"u":10,"h":[14,39,42,27,45,37,34,7,5,31,36,2]},{"u":11,"h":[40,41,19,38,37,2,22,5,31,34,46,30]},{"u":14,"h":[25,34,44,42,37,21,27,12,23,2,24,33]},{"u":31,"h":[30,14,10,11,3,28,5,2,46,27,8,51]},{"u":25,"h":[2,23,30,26,33,50,6,51,14,42,11,1]},{"u":3,"h":[1,12,22,5,4,7,49,15,45,50,28,9]},{"u":1,"h":[9,26,12,5,18,49,46,2,15,0,47,42]},{"u":37,"h":[44,51,15,50,23,1,19,3,48,36,7,22]},{"u":0,"h":[26,21,37,39,36,29,28,1,7,5,22,2]},{"u":28,"h":[17,16,34,12,13,46,11,14,4,48,23,27]},{"u":42,"h":[3,41,46,49,8,45,23,10,37,2,43,5]},{"u":14,"h":[6,43,20,42,48,4,3,34,39,24,22,36]},{"u":0,"h":[39,34,43,24,4,19,5,48,3,16,22,33]},{"u":29,"h":[8,12,30,31,11,45,5,0,7,38,15,24]},{"u":18,"h":[37,28,48,50,46,22,4,32,41,25,38,23]},{"u":25,"h":[39,49,40,32,29,13,19,31,7,44,24,2]},{"u":11,"h":[50,48,2,42,36,5,21,31,45,35,37,7]},{"u":9,"h":[40,3,30,49,10,4,25,0,7,50,48,35]},{"u":1,"h":[0,40,7,38,49,47,13,19,14,10,16,37]},{"u":9,"h":[24,17,19,42,25,38,7,2,31,10,12,37]},{"u":23,"h":[18,50,0,12,25,5,11,30,6,47,2,7]},{"u":1,"h":[9,5,11,49,2,33,17,37,8,36,27,47]},{"u":0,"h":[1,12,38,15,11,5,45,31,7,9,25,17]},{"u":8,"h":[36,12,31,0,45,50,6,43,38,44,14,46]},{"u":0,"h":[7,13,6,47,40,41,22,19,12,39,30,14]},{"u":41,"h":[6,46,34,39,15,11,45,49,3,12,18,23]},{"u":45,"h":[17,2,30,11,13,40,14,8,33,19,16,35]},{"u":16,"h":[32,22,47,21,14,34,30,5,23,33,49,43]},{"u":31,"h":[3,40,1,33,47,23,12,42,28,37,35,2]},{"u":49,"h":[7,27,51,4,38,25,40,3,0,34,50,22]},{"u":37,"h":[9,34,3,45,6,20,11,41,30,38,23,8]},{"u":45,"h":[10,26,40,37,5,4,51,30,22,12,39,7]},{"u":8,"h":[10,2,33,44,24,40,0,14,29,15,48,43]},{"u":10,"h":[19,0,7,21,15,2,3,34,5,38,1,50]},{"u":48,"h":[45,24,3,4,51,28,38,21,49,10,7,6]},{"u":5,"h":[3,39,4,31,14,18,27,19,33,17,2,9]},{"u":21,"h":[44,41,24,31,9,43,42,15,49,16,26,20]},{"u":16,"h":[19,20,39,10,34,5,41,14,45,43,44,12]},{"u":27,"h":[26,32,2,30,45,7,42,12,35,1,28,23]},{"u":11,"h":[35,3,16,37,4,7,36,51,24,13,21,18]},{"u":0,"h":[7,9,45,51,28,25,16,40,6,42,1,50]},{"u":18,"h":[45,21,38,26,4,28,40,14,20,27,34,16]},{"u":11,"h":[5,42,48,4,3,46,13,21,29,51,41,43]},{"u":14,"h":[22,2,21,6,48,33,51,39,27,30,34,31]},{"u":30,"h":[18,47,7,45,36,38,48,1,51,37,6,50]},{"u":12,"h":[36,6,24,5,50,7,41,35,3,51,42,19]},{"u":8,"h":[51,0,48,30,40,10,15,26,27,19,49,20]},{"u":2,"h":[34,8,10,1,25,46,29,11,40,45,27,28]},{"u":4,"h":[31,30,39,28,22,41,3,7,38,42,45,40]},{"u":6,"h":[44,28,13,45,5,31,23,27,34,38,46,35]},{"u":29,"h":[46,45,26,3,27,9,49,51,1,38,17,8]},{"u":39,"h":[18,44,7,29,25,40,22,11,14,43,10,30]},{"u":13,"h":[19,23,10,11,42,28,15,46,35,8,34,9]},{"u":47,"h":[13,10,41,21,40,44,15,17,46,27,39,31]},{"u":1,"h":[51,23,11,50,40,7,3,25,14,22,28,31]},{"u":51,"h":[40,27,48,25,14,13,20,2,26,36,3,44]},{"u":5,"h":[18,41,23,51,37,44,4,48,46,3,2,12]},{"u":10,"h":[27,29,3,18,1,41,7,25,49,9,32,45]},{"u":31,"h":[37,41,9,11,46,6,13,24,18,49,43,47]},{"u":6,"h":[40,21,36,1,10,28,42,37,18,7,32,0]},{"u":24,"h":[30,13,33,44,22,36,35,23,6,21,43,38]},{"u":0,"h":[4,15,14,8,19,32,7,42,5,6,13,12]},{"u":48,"h":[41,50,6,32,47,27,16,38,8,37,28,33]},{"u":49,"h":[16,7,8,17,3,4,28,47,45,10,51,27]},{"u":10,"h":[11,21,49,23,6,7,30,18,5,14,16,15]},{"u":3,"h":[48,5,46,34,2,21,4,50,19,29,28,15]},{"u":6,"h":[37,2,20,51,9,21,49,48,29,14,32,50]},{"u":50,"h":[3,41,2,22,21,0,38,7,40,5,27,29]},{"u":25,"h":[16,49,7,19,24,18,39,11,0,2,15,30]},{"u":17,"h":[21,49,31,39,0,32,13,46,25,9,3,16]},{"u":15,"h":[42,41,11,36,25,38,35,7,47,51,5,27]},{"u":14,"h":[15,23,34,18,38,10,37,12,4,17,39,46]},{"u":28,"h":[19,34,46,51,50,0,22,8,4,16,9,44]},{"u":41,"h":[9,47,15,19,18,46,38,8,44,49,39,5]},{"u":0,"h":[49,7,30,34,38,5,1,13,35,50,18,24]},{"u":16,"h":[13,18,27,26,2,47,0,9,7,43,31,12]},{"u":9,"h":[51,0,50,49,42,44,39,21,32,37,28,46]},{"u":6,"h":[20,42,24,41,2,12,48,26,49,1,21,23]},{"u":3,"h":[25,11,2,30,42,26,8,41,35,46,43,50]},{"u":0,"h":[4,26,7,25,43,1,5,41,22,50,37,3]},{"u":12,"h":[41,7,44,49,14,2,42,37,36,50,3,48]},{"u":29,"h":[36,47,32,22,34,39,18,38,30,20,43,8]},{"u":37,"h":[41,32,33,49,38,51,44,47,13,31,48,6]},{"u":1,"h":[3,27,0,42,41,51,44,19,31,38,10,7]},{"u":32,"h":[37,39,25,2,34,46,27,40,23,8,3,28]},{"u":3,"h":[48,17,10,14,1,33,29,16,51,21,13,32]},{"u":37,"h":[19,5,34,35,10,23,43,22,33,36,8,39]},{"u":3,"h":[18,17,6,47,21,37,45,13,16,8,7,4]},{"u":8,"h":[1,44,28,23,21,13,37,10,3,14,2,33]},{"u":34,"h":[50,37,27,49,16,0,39,9,47,31,20,15]},{"u":47,"h":[23,6,27,0,37,25,42,51,36,31,33,28]},{"u":8,"h":[50,40,42,27,13,3,48,4,47,2,37,46]},{"u":15,"h":[38,13,21,36,41,22,3,16,7,4,47,39]},{"u":21,"h":[43,51,17,45,0,4,48,24,40,22,46,29]},{"u":13,"h":[2,0,35,38,25,47,6,43,32,27,46,9]},{"u":19,"h":[1,21,47,20,30,48,25,15,31,37,50,0]},{"u":10,"h":[6,29,41,27,45,4,21,11,50,7,42,3]},{"u":21,"h":[3,37,7,23,29,6,48,5,8,17,19,40]},{"u":43,"h":[10,33,49,11,15,38,39,19,6,31,23,48]},{"u":0,"h":[24,30,46,27,4,38,25,28,48,23,12,17]},{"u":12,"h":[28,19,44,4,15,47,6,7,50,35,0,38]},{"u":39,"h":[30,7,45,42,21,27,6,18,48,8,50,3]},{"u":37,"h":[16,31,26,29,10,3,51,24,4,33,17,18]},{"u":39,"h":[40,2,12,21,7,42,1,17,25,51,35,44]},{"u":39,"h":[4,43,16,11,47,51,9,46,50,38,12,44]},{"u":21,"h":[7,8,32,9,34,44,0,1,27,17,16,19]},{"u":0,"h":[25,27,22,44,7,3,1,47,37,26,2,35]},{"u":42,"h":[12,0,35,17,8,9,15,10,1,39,44,33]},{"u":42,"h":[18,14,41,28,19,0,20,36,23,29,50,25]},{"u":26,"h":[2,1,21,12,33,50,30,13,6,0,34,23]},{"u":50,"h":[21,42,46,4,24,3,40,17,35,5,13,41]},{"u":47,"h":[18,3,11,30,46,12,44,8,51,2,39,32]},{"u":43,"h":[35,39,25,24,0,5,33,28,44,21,1,13]},{"u":0,"h":[12,31,10,19,33,29,51,34,43,5,36,50]},{"u":48,"h":[42,27,16,19,26,39,36,15,4,51,13,46]},{"u":4,"h":[24,2,12,1,10,51,7,27,0,30,3,9]},{"u":1,"h":[32,22,50,26,5,29,38,30,10,51,46,0]},{"u":10,"h":[28,17,7,36,40,0,3,1,24,2,48,31]},{"u":30,"h":[5,51,41,22,35,37,32,43,0,25,3,46]},{"u":18,"h":[3,14,47,4,13,15,2,9,28,6,51,20]},{"u":36,"h":[2,32,44,6,51,41,42,24,47,34,46,31]},{"u":10,"h":[12,14,27,2,5,7,39,30,29,24,48,4]},{"u":24,"h":[46,15,12,30,1,29,34,22,49,3,28,38]},{"u":15,"h":[28,2,4,35,13,33,11,25,12,16,44,23]},{"u":8,"h":[26,45,2,29,6,24,21,5,7,15,12,11]},{"u":4,"h":[36,24,43,8,29,5,45,40,51,3,6,7]},{"u":9,"h":[50,6,23,15,3,46,16,27,41,31,42,4]},{"u":50,"h":[37,42,7,22,39,2,31,4,27,26,3,40]},{"u":0,"h":[35,44,27,25,9,24,29,21,12,20,3,36]},{"u":23,"h":[26,48,11,5,40,0,4,51,24,46,3,16]},{"u":6,"h":[49,50,9,10,22,8,5,47,46,45,41,29]},{"u":2,"h":[13,14,20,17,38,0,45,23,15,26,36,3]},{"u":15,"h":[19,39,41,10,3,48,30,37,20,34,0,22]},{"u":18,"h":[23,14,19,4,43,37,12,7,0,17,15,10]},{"u":47,"h":[40,26,44,34,0,17,6,49,20,45,16,48]},{"u":49,"h":[9,10,38,46,6,17,44,31,45,16,37,12]},{"u":48,"h":[16,31,19,7,45,25,8,50,27,12,36,26]},{"u":16,"h":[50,47,30,42,24,23,8,20,0,40,5,11]},{"u":47,"h":[11,0,46,19,50,34,49,10,1,5,38,8]},{"u":4,"h":[2,20,51,34,30,28,15,5,3,26,48,8]},{"u":34,"h":[41,8,46,5,29,4,3,49,38,35,36,19]},{"u":0,"h":[3,26,50,13,25,34,35,38,19,29,40,33]},{"u":15,"h":[42,0,32,2,22,7,28,36,19,50,26,40]},{"u":23,"h":[18,37,48,30,40,46,1,5,29,41,9,21]},{"u":34,"h":[39,8,48,25,21,14,32,28,42,20,2,50]},{"u":6,"h":[17,27,31,3,33,47,16,18,39,51,22,11]},{"u":41,"h":[1,19,17,35,15,47,44,26,33,50,4,45]},{"u":14,"h":[10,44,43,25,21,42,19,49,40,35,46,17]},{"u":30,"h":[26,46,38,18,4,23,12,31,41,5,3,1]},{"u":2,"h":[15,35,14,18,23,8,10,17,16,45,22,46]},{"u":38,"h":[40,50,16,22,47,7,2,26,37,42,27,48]},{"u":49,"h":[48,40,47,38,22,7,43,11,13,9,21,19]},{"u":10,"h":[12,46,44,14,13,40,0,25,19,49,18,29]},{"u":42,"h":[38,19,40,2,8,27,50,16,24,31,35,20]},{"u":50,"h":[34,36,42,6,14,10,9,37,2,35,3,46]},{"u":32,"h":[48,35,41,8,2,45,26,18,24,49,38,46]},{"u":14,"h":[21,2,28,36,1,44,22,35,13,7,16,8]},{"u":14,"h":[16,24,46,23,13,34,6,48,49,5,9,45]},{"u":44,"h":[33,14,18,12,37,9,42,16,0,28,13,49]},{"u":48,"h":[24,1,39,49,42,33,44,32,18,0,16,47]},{"u":10,"h":[8,39,6,32,29,20,15,43,1,42,34,51]},{"u":5,"h":[16,19,7,51,39,11,35,44,34,47,23,12]},{"u":1,"h":[28,32,3,29,27,17,5,24,41,10,44,46]},{"u":22,"h":[47,2,3,18,38,7,15,41,4,9,17,16]},{"u":8,"h":[32,29,24,23,10,40,18,31,5,22,0,7]},{"u":10,"h":[31,34,51,36,7,5,26,8,50,41,21,17]},{"u":23,"h":[10,31,34,18,20,0,42,9,22,24,30,40]},{"u":50,"h":[6,18,20,21,34,24,9,30,41,15,43,36]},{"u":44,"h":[45,24,21,35,28,46,0,31,23,32,25,15]},{"u":48,"h":[12,4,45,19,47,22,15,29,7,43,49,5]},{"u":3,"h":[2,19,14,49,37,7,16,11,1,5,6,27]},{"u":27,"h":[21,24,6,7,36,17,39,14,16,41,40,34]},{"u":3,"h":[5,38,6,8,7,29,51,48,9,47,15,10]},{"u":13,"h":[28,0,43,40,19,1,46,31,49,8,47,6]},{"u":16,"h":[38,22,5,2,27,13,41,17,3,43,49,7]},{"u":26,"h":[28,39,4,19,27,10,22,33,29,11,37,43]},{"u":11,"h":[50,14,7,32,15,8,17,36,24,47,51,22]},{"u":6,"h":[2,25,32,49,1,29,37,48,7,10,45,9]},{"u":44,"h":[12,36,48,40,13,50,8,34,33,9,29,41]},{"u":13,"h":[49,43,38,4,46,18,28,0,23,1,47,32]},{"u":13,"h":[29,24,7,47,0,18,39,11,23,19,50,27]},{"u":27,"h":[17,38,47,34,41,32,28,21,40,45,20,10]},{"u":3,"h":[29,21,13,30,23,51,0,31,9,28,46,35]},{"u":39,"h":[22,13,4,38,16,11,43,2,7,3,8,9]},{"u":5,"h":[25,27,1,37,46,17,3,39,31,2,12,11]},{"u":48,"h":[14,12,34,16,46,51,37,4,5,47,36,44]},{"u":2,"h":[18,21,30,7,17,10,36,37,48,26,40,6]},{"u":31,"h":[32,30,13,7,22,16,11,47,45,21,49,39]},{"u":14,"h":[26,8,49,46,15,17,1,4,29,3,11,38]},{"u":45,"h":[7,34,13,48,9,44,2,37,3,41,18,1]},{"u":6,"h":[42,21,35,10,45,40,31,9,3,25,2,7]},{"u":2,"h":[37,49,16,17,20,40,26,6,41,35,9,39]},{"u":5,"h":[32,9,16,50,43,17,11,15,46,2,24,10]},{"u":14,"h":[0,43,15,29,19,13,4,8,46,1,24,2]},{"u":21,"h":[51,22,33,12,11,27,29,41,43,0,24,8]},{"u":10,"h":[37,1,21,8,0,3,48,28,40,7,14,23]},{"u":51,"h":[36,12,43,45,47,33,24,15,39,11,35,19]},{"u":14,"h":[42,8,20,38,9,28,44,36,10,43,15,1]},{"u":9,"h":[10,14,6,1,16,2,43,33,3,28,38,12]},{"u":48,"h":[37,3,33,18,9,38,27,39,42,0,1,28]},{"u":16,"h":[51,0,45,23,35,3,18,46,44,1,39,30]},{"u":3,"h":[4,21,2,9,15,7,39,23,16,25,27,29]},{"u":8,"h":[37,11,16,20,45,28,9,3,2,4,39,17]},{"u":16,"h":[32,29,49,50,40,33,42,39,2,19,22,18]},{"u":23,"h":[9,33,43,13,38,24,39,47,21,26,15,32]},{"u":12,"h":[41,29,32,26,25,20,1,22,11,3,44,19]},{"u":45,"h":[8,12,3,34,22,50,51,27,7,44,26,43]},{"u":47,"h":[11,23,46,12,44,51,8,26,29,9,22,4]},{"u":0,"h":[33,47,30,26,32,35,11,15,37,25,38,42]},{"u":18,"h":[44,8,7,36,47,15,41,4,40,3,9,38]},{"u":21,"h":[14,2,24,50,32,27,30,18,43,46,38,51]},{"u":1,"h":[9,4,3,38,44,45,0,47,20,37,42,19]},{"u":39,"h":[4,25,11,40,29,36,45,49,43,3,47,7]},{"u":8,"h":[27,33,28,24,36,48,11,3,19,23,38,15]},{"u":49,"h":[0,13,5,25,3,40,30,50,20,34,23,14]},{"u":18,"h":[5,43,49,39,20,19,45,22,29,17,14,6]},{"u":31,"h":[1,9,19,42,49,0,38,29,7,44,34,18]},{"u":23,"h":[5,40,47,0,32,10,18,43,22,51,46,26]},{"u":21,"h":[15,8,41,4,25,48,42,32,20,50,24,9]},{"u":3,"h":[23,0,47,17,24,2,1,4,30,46,22,15]},{"u":17,"h":[7,41,32,42,37,47,19,29,15,39,1,28]},{"u":42,"h":[39,1,30,46,2,35,23,45,13,26,17,48]},{"u":11,"h":[28,29,34,20,3,45,21,8,22,38,15,17]},{"u":12,"h":[40,14,17,46,18,4,23,9,2,29,26,37]},{"u":0,"h":[3,22,8,14,47,39,31,40,43,33,1,41]},{"u":8,"h":[9,15,6,13,35,46,50,25,0,22,4,32]},{"u":27,"h":[16,23,50,18,31,28,14,21,35,5,8,33]},{"u":9,"h":[31,11,32,30,33,21,5,28,15,6,39,42]},{"u":2,"h":[27,44,5,46,40,36,12,6,22,21,1,37]},{"u":3,"h":[24,5,32,9,44,10,33,0,38,34,18,16]},{"u":29,"h":[0,35,43,47,7,31,25,19,50,12,36,23]},{"u":0,"h":[21,8,23,33,1,13,27,31,9,30,4,50]},{"u":0,"h":[1,27,6,40,51,21,3,26,7,43,11,39]},{"u":40,"h":[0,44,16,21,3,18,50,51,25,20,36,45]},{"u":2,"h":[21,20,32,1,26,28,12,49,3,24,16,15]},{"u":11,"h":[3,41,46,28,50,36,42,37,39,19,21,2]},{"u":41,"h":[14,32,48,30,10,38,34,21,3,47,43,7]},{"u":26,"h":[39,44,25,21,19,34,7,13,51,3,37,41]},{"u":43,"h":[50,31,49,36,9,46,38,1,18,15,16,0]},{"u":2,"h":[50,12,28,44,26,38,33,23,22,37,1,31]},{"u":0,"h":[34,33,50,47,5,41,31,37,25,1,16,19]},{"u":0,"h":[9,49,29,15,20,17,1,31,51,14,22,23]},{"u":2,"h":[36,22,46,8,26,49,1,43,10,47,29,19]},{"u":9,"h":[46,35,4,25,34,3,29,27,38,8,44,1]},{"u":32,"h":[26,19,6,0,21,12,22,28,7,31,43,37]},{"u":26,"h":[23,6,44,3,7,51,27,29,31,4,12,0]},{"u":8,"h":[10,39,46,34,30,2,1,17,25,21,36,35]},{"u":27,"h":[29,21,33,44,3,31,13,40,37,50,15,48]},{"u":29,"h":[36,47,4,15,31,11,6,28,5,46,13,0]},{"u":18,"h":[47,21,29,16,51,33,0,30,27,11,25,36]},{"u":1,"h":[36,3,21,0,25,12,23,29,46,35,5,43]},{"u":16,"h":[49,36,27,44,30,33,14,8,12,0,24,6]},{"u":3,"h":[6,36,46,24,39,29,21,23,14,19,51,27]},{"u":22,"h":[21,48,7,18,0,30,41,32,27,29,34,15]},{"u":8,"h":[15,45,46,38,1,21,24,17,11,34,2,23]},{"u":26,"h":[32,28,5,48,29,19,11,4,18,40,17,33]},{"u":0,"h":[29,42,25,45,36,6,28,7,24,44,39,1]},{"u":26,"h":[34,47,16,14,48,0,50,7,49,5,39,28]},{"u":45,"h":[50,7,27,29,0,1,43,40,2,11,41,18]},{"u":17,"h":[40,16,25,6,43,42,31,8,7,22,4,26]},{"u":5,"h":[46,10,13,19,26,3,27,37,9,35,41,4]},{"u":48,"h":[51,12,0,41,3,30,29,18,46,43,10,36]},{"u":14,"h":[24,51,42,32,30,5,2,33,50,47,38,19]},{"u":21,"h":[35,15,36,24,4,7,51,9,37,23,3,16]},{"u":0,"h":[21,1,11,35,31,7,27,49,10,42,37,19]},{"u":10,"h":[2,19,27,44,20,36,5,35,41,39,26,12]},{"u":1,"h":[51,9,0,29,21,46,11,18,30,14,13,25]},{"u":30,"h":[12,7,38,9,26,2,0,16,44,39,32,1]},{"u":6,"h":[40,51,46,36,24,1,38,30,41,9,39,43]},{"u":22,"h":[31,28,21,6,43,47,8,9,46,51,10,29]},{"u":15,"h":[4,51,0,1,47,19,6,37,39,49,10,46]},{"u":5,"h":[40,12,19,47,43,1,10,44,7,8,51,36]},{"u":16,"h":[42,17,12,13,32,27,5,50,43,51,7,8]},{"u":6,"h":[12,21,18,1,0,45,41,51,33,50,9,27]},{"u":6,"h":[17,48,36,41,23,40,19,0,46,12,30,38]},{"u":28,"h":[19,17,10,31,33,5,1,36,4,21,8,48]},{"u":12,"h":[25,1,5,18,19,33,26,49,8,47,6,22]},{"u":35,"h":[37,23,36,3,2,21,48,40,17,46,24,43]},{"u":35,"h":[10,16,46,2,38,13,37,47,45,19,25,43]},{"u":51,"h":[45,11,48,43,18,23,3,8,33,30,12,50]},{"u":0,"h":[11,27,16,25,34,3,22,32,46,43,37,13]},{"u":31,"h":[1,27,22,7,0,47,44,32,6,29,45,40]},{"u":3,"h":[9,14,46,2,38,36,34,25,26,10,22,50]},{"u":8,"h":[49,41,37,40,19,16,38,3,34,7,26,21]},{"u":10,"h":[11,43,39,27,40,46,18,12,4,29,28,8]},{"u":3,"h":[5,44,42,8,23,9,16,33,2,37,47,32]},{"u":27,"h":[28,39,20,22,51,37,35,1,5,9,3,29]},{"u":14,"h":[15,28,51,48,3,10,1,37,18,36,11,7]},{"u":50,"h":[25,16,5,8,29,46,45,24,17,13,10,39]},{"u":45,"h":[49,7,41,3,5,15,26,4,40,39,27,19]},{"u":4,"h":[41,6,36,0,49,1,33,40,51,18,32,12]},{"u":3,"h":[19,5,48,4,51,22,49,34,7,9,28,10]},{"u":31,"h":[40,8,0,21,5,6,7,18,29,12,26,3]},{"u":9,"h":[27,29,30,49,4,18,22,16,28,15,12,7]},{"u":19,"h":[11,2,13,3,4,42,46,50,17,38,31,41]},{"u":14,"h":[39,21,23,7,2,4,19,37,15,31,11,51]},{"u":2,"h":[26,18,30,45,48,32,1,40,24,39,7,8]},{"u":11,"h":[9,24,46,21,18,12,29,0,48,32,1,22]},{"u":4,"h":[24,3,20,37,9,23,28,34,45,16,12,27]},{"u":0,"h":[21,30,13,16,29,41,33,38,26,24,37,12]},{"u":2,"h":[3,42,43,13,25,5,44,18,14,1,33,32]},{"u":32,"h":[36,44,19,18,45,22,3,27,2,40,7,51]},{"u":34,"h":[8,51,6,12,7,50,15,14,26,32,0,23]},{"u":6,"h":[16,13,17,10,0,23,7,38,36,47,27,29]},{"u":39,"h":[30,11,1,48,50,33,44,4,8,2,16,26]},{"u":29,"h":[30,17,38,39,44,2,33,24,6,32,3,40]},{"u":36,"h":[21,43,3,5,9,1,25,22,50,29,33,34]},{"u":22,"h":[41,34,42,19,46,24,30,18,14,9,5,32]},{"u":45,"h":[46,1,32,25,30,8,16,43,0,41,27,10]},{"u":3,"h":[15,47,46,5,8,43,38,48,4,16,18,36]},{"u":15,"h":[13,14,1,48,31,33,10,25,23,4,3,18]},{"u":47,"h":[19,41,29,33,11,24,8,45,14,39,4,44]},{"u":37,"h":[35,8,1,5,41,9,42,27,21,36,31,46]},{"u":8,"h":[14,11,0,45,22,28,34,1,7,9,2,42]},{"u":1,"h":[30,8,41,31,33,13,37,17,0,16,32,14]},{"u":15,"h":[48,47,26,13,18,46,12,0,23,36,31,40]},{"u":13,"h":[28,4,41,40,16,7,37,15,36,45,22,48]},{"u":11,"h":[41,51,19,17,1,48,14,29,10,40,23,20]},{"u":38,"h":[48,4,29,16,41,26,28,25,35,24,22,33]},{"u":5,"h":[42,17,46,39,4,36,19,43,21,15,13,24]},{"u":3,"h":[14,36,50,47,17,33,4,43,38,26,11,6]},{"u":14,"h":[19,24,17,18,36,7,0,1,13,51,32,5]},{"u":9,"h":[3,47,43,33,15,18,26,41,23,17,16,2]},{"u":44,"h":[0,27,36,34,22,39,26,37,1,51,2,33]},{"u":10,"h":[13,49,6,14,39,7,12,37,47,51,42,43]},{"u":44,"h":[5,7,22,16,51,25,3,2,12,19,30,18]},{"u":6,"h":[29,36,1,22,32,47,7,35,3,11,2,31]},{"u":34,"h":[5,37,19,51,31,48,10,1,35,27,46,42]},{"u":12,"h":[4,25,16,7,50,1,35,36,9,14,2,32]},{"u":0,"h":[25,41,35,7,27,17,13,49,15,39,10,44]},{"u":0,"h":[21,45,9,5,28,25,11,2,44,1,7,40]},{"u":3,"h":[47,36,33,28,2,39,23,24,38,4,19,29]},{"u":14,"h":[33,5,49,37,3,0,9,27,24,32,40,34]},{"u":10,"h":[19,12,25,14,9,17,28,15,50,39,20,31]},{"u":50,"h":[16,3,8,49,5,38,19,2,46,24,23,10]},{"u":27,"h":[26,19,16,37,35,7,0,49,24,43,12,1]},{"u":29,"h":[32,23,31,1,9,16,0,30,45,18,44,33]},{"u":19,"h":[4,36,12,31,44,14,27,46,45,23,29,16]},{"u":2,"h":[37,26,33,38,1,28,6,0,49,13,30,19]},{"u":49,"h":[0,9,33,14,5,41,8,28,11,10,47,32]},{"u":42,"h":[30,1,12,29,40,46,50,18,49,43,48,39]},{"u":6,"h":[1,31,32,29,47,7,28,14,2,12,3,10]},{"u":13,"h":[24,36,10,48,27,1,11,4,20,15,28,17]},{"u":19,"h":[15,36,6,33,48,10,5,29,43,28,39,16]},{"u":22,"h":[2,47,43,44,18,13,27,3,50,39,40,46]},{"u":27,"h":[32,46,15,31,0,23,25,19,49,35,36,34]},{"u":41,"h":[49,5,34,14,13,7,21,30,47,42,51,26]},{"u":16,"h":[38,24,30,23,43,0,37,18,1,32,34,20]},{"u":34,"h":[38,16,32,14,20,1,50,10,39,22,28,19]},{"u":43,"h":[41,3,25,49,7,21,5,10,50,16,32,23]},{"u":14,"h":[1,36,33,47,29,41,0,43,37,17,13,15]},{"u":10,"h":[0,34,33,1,35,27,41,14,22,30,31,3]},{"u":14,"h":[1,18,26,7,27,12,3,19,34,16,50,23]},{"u":1,"h":[20,40,8,18,44,48,45,41,0,24,38,21]},{"u":48,"h":[2,40,46,23,27,26,51,38,43,24,0,5]},{"u":50,"h":[12,41,21,1,3,14,51,0,6,31,46,2]},{"u":50,"h":[25,23,49,12,6,18,21,44,35,41,24,46]},{"u":2,"h":[28,34,47,38,46,11,30,50,13,19,3,27]},{"u":16,"h":[22,17,38,11,6,25,40,51,33,43,14,31]},{"u":40,"h":[47,7,19,45,0,30,12,50,35,51,2,15]},{"u":10,"h":[9,29,1,5,34,51,8,31,46,48,26,17]},{"u":43,"h":[27,25,5,39,0,8,26,42,34,44,11,33]},{"u":34,"h":[28,46,27,25,23,43,50,40,14,0,30,47]},{"u":31,"h":[0,22,30,27,6,7,50,9,4,28,18,36]},{"u":1,"h":[13,5,10,46,47,50,30,32,28,18,39,23]}]};</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const CFG=window.EIGHTS_CONFIG||{};
+const TC=window.TALLY_CONFIG||{};
+const SB_URL=(CFG.url||TC.url||TC.supabaseUrl||(TC.supabase&&TC.supabase.url)||'').replace(/\/$/,'');
+const SB_KEY=CFG.key||TC.key||TC.supabaseKey||TC.anonKey||(TC.supabase&&(TC.supabase.key||TC.supabase.anonKey))||'';
+const TABLE=CFG.lbTable||'eights_scores';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const P0='kei1-';
+const PENALTY=5;
+const LV=[
+ {n:'easy',  t:'Easy',  h:2,min:5, col:'var(--easy)',  d:'7 cards'},
+ {n:'medium',t:'Medium',h:2,min:10,col:'var(--med)',   d:'9 cards'},
+ {n:'hard',  t:'Hard',  h:3,min:15,col:'var(--hard)',  d:'11 cards'},
+ {n:'insane',t:'Insane',h:3,min:20,col:'var(--insane)',d:'12 cards'}];
+const DAY0=Date.UTC(2026,11,6);
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function pid(){let p=ls.get('hd-pid',null);if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function puzzle(lv){const b=window.EIGHTS_BANK[lv.n];return b[((DAY%b.length)+b.length)%b.length];}
+const key=lv=>P0+DAY+'-'+lv.n;
+
+/* ads + analytics (kiwisart.com only) */
+(function(){
+  const adtest=/[?&]adtest=1/.test(location.search);
+  if(ONSITE&&CFG.ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',CFG.ga);}
+  if(ONSITE&&(CFG.ads||adtest)){
+    const s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.client;
+    s.onerror=()=>document.querySelectorAll('.ad').forEach(a=>a.innerHTML='');
+    document.head.appendChild(s);
+    window.fillAd=function(id){const box=$(id);if(!box||box.dataset.f)return;box.dataset.f=1;
+      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
+      ins.dataset.adClient=CFG.client;ins.dataset.adSlot=CFG.slot;ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+      if(CFG.adsTest||adtest)ins.dataset.adtest='on';
+      box.appendChild(ins);try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};
+  } else window.fillAd=function(){};
+})();
+
+/* ---------- state ---------- */
+let S=null,timerT=null,last=0,busy=false;
+const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
+function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
+function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('dateline').textContent='Puzzle #'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const stk=ls.get(P0+'streak',{last:-9,count:0});const sn=(stk.last>=DAY-1)?stk.count:0;$('streak').textContent=sn;$('tStreak').hidden=!(sn>0);
+  const box=$('levels');box.innerHTML='';
+  LV.forEach(lv=>{
+    const s=status(lv);const sv=saved(lv);const best=ls.get(P0+'best-'+lv.n,null);
+    const b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=lv.n;
+    const sub=s==='done'?('Finished in '+fmt(sv.tot)+(sv.hints?' · '+sv.hints+' hint'+(sv.hints>1?'s':''):'')):s==='rev'?'Revealed':(s==='play'&&sv&&sv.secs)?'In progress · '+fmt(sv.secs):lv.d+(best!=null?' · best '+fmt(best):'');
+    b.innerHTML='<span><b></b><small></small></span>'+(s==='done'||s==='rev'?'<span class="tick">✓</span>':'<span class="go">›</span>');
+    b.querySelector('b').textContent=lv.t;b.querySelector('small').textContent=sub;b.onclick=()=>openLevel(lv);box.appendChild(b);
+  });
+  window.fillAd('ad1');
+}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+function goHome(){pause();save();S=null;renderHome();showHome();document.body.classList.remove('win');}
+function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');clearTimeout(say.t);say.t=setTimeout(()=>{updateUI.hold=false;if(S)updateUI();},ms||2000);}
+function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
+function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
+$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
+var armed=0;
+$('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
+  if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
+  this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
+};
+$('bBack').onclick=()=>{goHome();};
+$('bHelp').onclick=()=>{pause();openM('mHow');};
+$('bHow').onclick=()=>openM('mHow');
+$('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
+document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
+
+// Eights rules, shared by the puzzle maker and the page.
+// A card is a number 0..51: rank = c%13+1 (1=A .. 13=K), suit = floor(c/13) (0♠ 1♥ 2♦ 3♣).
+const rk=c=>c%13+1,su=c=>Math.floor(c/13),EIGHT=8;
+// may card c go on a pile whose top asks for suit s and rank r?
+function fits(c,s,r){return rk(c)===EIGHT||su(c)===s||rk(c)===r;}
+// ways to finish from here, and the chance that random legal play finishes (counted exactly)
+function analyse(hand,s0,r0){const n=hand.length,full=(1<<n)-1,memo=new Map();
+  function go(mask,s,r){if(mask===full)return [1,1];const k=mask*64+s*16+r;if(memo.has(k))return memo.get(k);
+    let ways=0,opts=[];for(let i=0;i<n;i++){if(mask&(1<<i))continue;const c=hand[i];if(!fits(c,s,r))continue;
+      if(rk(c)===EIGHT){let w=0,p=0;for(let t=0;t<4;t++){const [a,b]=go(mask|(1<<i),t,EIGHT);w+=a;p+=b/4;}ways+=w;opts.push(p);}
+      else{const [a,b]=go(mask|(1<<i),su(c),rk(c));ways+=a;opts.push(b);}}
+    const res=[Math.min(ways,1e9),opts.length?opts.reduce((x,y)=>x+y,0)/opts.length:0];memo.set(k,res);return res;}
+  return go(0,s0,r0);}
+// one full answer from a given state, or null
+function solve(hand,used,s0,r0){const n=hand.length,full=(1<<n)-1,dead=new Set();let mask0=0;used.forEach(i=>mask0|=1<<i);
+  function go(mask,s,r){if(mask===full)return [];const k=mask*64+s*16+r;if(dead.has(k))return null;
+    for(let i=0;i<n;i++){if(mask&(1<<i))continue;const c=hand[i];if(!fits(c,s,r))continue;
+      if(rk(c)===EIGHT){for(let t=0;t<4;t++){const q=go(mask|(1<<i),t,EIGHT);if(q)return [[i,t]].concat(q);}}
+      else{const q=go(mask|(1<<i),su(c),rk(c));if(q)return [[i,-1]].concat(q);}}
+    dead.add(k);return null;}
+  return go(mask0,s0,r0);}
+/* ---------- Eights ---------- */
+// Play every card from your hand onto the pile, one at a time. Each card must match the top card's
+// suit or number. An 8 goes on anything, and then you choose the suit that comes next.
+const SUIT=['♠','♥','♦','♣'],RED=[0,1,1,0],RN=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let pend=null,anim=false;
+function load(lv){const [st,sv]=baseState(lv);st.pl=sv&&sv.pl?sv.pl.map(x=>x.slice()):[];st.tb=sv&&sv.tb||0;
+  if(st.st!=='play')st.pl=solveAll(st.p);pend=null;return st;}
+function solveAll(p){return solve(p.h,[],su(p.u),rk(p.u))||[];}
+function saveExtra(){return {pl:S.pl,tb:S.tb};}
+function snapMine(){return S.pl.length?S.pl.map(x=>x.slice()):null;}
+function viewBoard(){S.pl=S.viewMine?S.mine.map(x=>x.slice()):solveAll(S.p);}
+function doReveal(){S.pl=solveAll(S.p);}
+// what the pile asks for now
+function want(pl){pl=pl||S.pl;if(!pl.length)return [su(S.p.u),rk(S.p.u)];const [i,t]=pl[pl.length-1],c=S.p.h[i];return rk(c)===EIGHT?[t,EIGHT]:[su(c),rk(c)];}
+function cardEl(c,extra){const d=document.createElement('div');d.className='ecard'+(RED[su(c)]?' red':'')+(rk(c)===EIGHT?' wild':'')+(extra?' '+extra:'');
+  d.innerHTML=`<div class="ef"><b>${RN[rk(c)]}<i>${SUIT[su(c)]}</i></b><span>${SUIT[su(c)]}</span><b class="bt">${RN[rk(c)]}<i>${SUIT[su(c)]}</i></b></div><div class="eb"></div>`;
+  d.setAttribute('aria-label',(rk(c)===EIGHT?'8 (wild)':RN[rk(c)])+' of '+['spades','hearts','diamonds','clubs'][su(c)]);return d;}
+function build(){render();}
+function render(){const play=S.st==='play',used=new Set(S.pl.map(x=>x[0]));
+  // the pile: the start card, then everything played; the last few fan out so you can see the run
+  const pile=$('epile');pile.innerHTML='';const seq=[[S.p.u,-1,-1]].concat(S.pl.map(([i,t])=>[S.p.h[i],t,i]));const show=seq.slice(-5);
+  show.forEach(([c,t],k)=>{const el=cardEl(c,k===show.length-1?'top':'');const off=k-(show.length-1);
+    el.style.transform=`translate3d(${off*30}px,${off*-4}px,${k*1.5}px) rotateZ(${off*4+((c*37)%7-3)}deg)`;el.style.opacity=k===show.length-1?1:.55+.09*k;
+    if(t>=0&&rk(c)===EIGHT){const tag=document.createElement('em');tag.className='ename'+(RED[t]?' red':'');tag.textContent=SUIT[t];el.appendChild(tag);}pile.appendChild(el);});
+  $('ecount').textContent=`${seq.length-1} played · ${S.p.h.length-S.pl.length} left`;
+  const [ws,wr]=want();$('ewant').innerHTML=play&&S.pl.length<S.p.h.length?`Next: <b class="${RED[ws]?'red':''}">${SUIT[ws]}</b> or <b>${wr===EIGHT?'an 8':RN[wr]}</b>${wr===EIGHT?'':' · 8s go anywhere'}`:'';
+  // the hand, in up to two fanned rows
+  const hand=$('ehand');hand.innerHTML='';const left=S.p.h.map((c,i)=>i).filter(i=>!used.has(i));
+  const rows=left.length>7?[left.slice(0,Math.ceil(left.length/2)),left.slice(Math.ceil(left.length/2))]:[left];
+  rows.forEach((row,ri)=>{const r=document.createElement('div');r.className='erow';row.forEach((i,k)=>{const el=cardEl(S.p.h[i]);el.dataset.i=i;const m=(row.length-1)/2;
+      el.style.setProperty('--rz',((k-m)*3.2)+'deg');el.style.setProperty('--ty',(Math.abs(k-m)**1.6*1.6)+'px');
+      if(pend===i)el.classList.add('pick');if(play)el.addEventListener('click',()=>tap(i,el));r.appendChild(el);});hand.appendChild(r);});
+  $('esuits').classList.toggle('on',pend!=null);
+  $('bBack').disabled=!play||!S.pl.length||anim;}
+function tap(i,el){if(!S||S.st!=='play'||anim||busy)return;startPlay();const c=S.p.h[i],[s,r]=want();
+  if(!fits(c,s,r)){el.classList.remove('no');void el.offsetWidth;el.classList.add('no');say(`That doesn't fit. Next card must be ${SUIT[s]} or ${r===EIGHT?'an 8':RN[r]}.`,1800,'warn');return;}
+  if(rk(c)===EIGHT){pend=pend===i?null:i;render();updateUI();return;}
+  play(i,-1,el);}
+document.querySelectorAll('#esuits button').forEach(b=>b.onclick=()=>{if(pend==null)return;const i=pend;pend=null;play(i,+b.dataset.s,document.querySelector(`.ecard[data-i="${i}"]`));});
+// fly the card from the hand onto the pile, turning over and settling flat on the table
+function play(i,t,el){S.pl.push([i,t]);save();const top=$('epile').querySelector('.ecard.top');
+  if(el&&top&&el.animate){anim=true;const a=el.getBoundingClientRect(),b=top.getBoundingClientRect(),fly=cardEl(S.p.h[i],'fly');document.body.appendChild(fly);
+    Object.assign(fly.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});el.style.visibility='hidden';
+    const dx=b.left+b.width/2-(a.left+a.width/2)+30,dy=b.top+b.height/2-(a.top+a.height/2);
+    fly.animate([{transform:'translate3d(0,0,0) rotateX(0) rotateY(0)'},{transform:`translate3d(${dx*.5}px,${dy*.5-70}px,120px) rotateX(20deg) rotateY(180deg) scale(1.15)`,offset:.5},{transform:`translate3d(${dx}px,${dy}px,0) rotateX(46deg) rotateY(360deg) scale(${b.width/a.width})`}],{duration:460,easing:'cubic-bezier(.3,.6,.3,1)'}).onfinish=()=>{fly.remove();anim=false;after();};}
+  else after();}
+function after(){render();updateUI();if(S.pl.length===S.p.h.length){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},500);}}
+$('bBack').onclick=()=>{if(!S||S.st!=='play'||!S.pl.length||anim)return;startPlay();S.pl.pop();S.tb++;pend=null;save();render();updateUI();};
+function doHint(){let n=0;// step back until a full answer is still possible, then play the next card of it
+  while(true){const [s,r]=want();const q=solve(S.p.h,S.pl.map(x=>x[0]),s,r);if(q){if(!q.length)return false;pend=null;
+      if(n)say(`Took back ${n} card${n>1?'s':''} (no way through from there). Next card played for you.`,2600);else say('Next card played for you.',1600);
+      const [i,t]=q[0];play(i,t,document.querySelector(`.ecard[data-i="${i}"]`));return true;}
+    S.pl.pop();n++;}}
+function updateUI(){hintMeter();
+  if(S.st==='rev'&&S.viewMine){setMsg('Your pile when you revealed.');return;}
+  if(S.st==='rev'){setMsg('Revealed: one way to play every card.'+(S.mine?' Tap My board to compare.':''));return;}
+  if(S.st!=='play'){setMsg('');return;}
+  if(pend!=null){setMsg('Wild 8! Pick the suit that comes next.');return;}
+  const [s,r]=want(),used=new Set(S.pl.map(x=>x[0]));const can=S.p.h.some((c,i)=>!used.has(i)&&fits(c,s,r));
+  if(!can){setMsg('Stuck: no card fits. Tap Take back and try another order.','warn');return;}
+  setMsg(S.pl.length?'Keep going. Every card must be played.':'Tap a card to play it. Plan ahead: you must play every card.');}
+function winMist(){return S.tb;}
+function winSent(){return S.tb?`Cleared with ${S.tb} take-back${S.tb>1?'s':''}.`:'Cleared without a take-back!';}
+function shareText(){return `Eights 🃏 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ↩️ ${S.tb}\nThink you can beat me at Eights? https://kiwisart.com/eights/`;}
+
+/* ---------- timer ---------- */
+function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
+function resume(){if(!S||S.st!=='play'||timerT)return;last=performance.now();timerT=setInterval(()=>{tick();if(Math.floor(S.secs)%5===0)save();},250);}
+function pause(){if(timerT){tick();clearInterval(timerT);timerT=null;save();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(S&&S.st==='play'&&S.started&&!document.body.classList.contains('welcoming')&&!document.querySelector('.modal.on'))resume();});
+
+/* ---------- open / solve ---------- */
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6cc36c','#f6c344','#ef6a6a','#b57bee','#5aa9ee','#ee7aa9'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+function openLevel(lv){
+  S=load(lv);busy=false;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+lv.col+'">'+lv.t+'</span>#'+(DAY+1);
+  $('gTime').textContent=fmt(S.st==='done'?S.tot:S.secs+S.bruises*PENALTY);
+  showGame();document.body.classList.remove('win');updateUI.hold=false;build();updateUI();window.fillAd('ad2');if(S.st==='play')startPlay();
+  if(S.st==='done')setTimeout(()=>showWin(true),150);
+  track('select_level',{level:lv.n});
+}
+function solved(){
+  pause();S.st='done';S.tot=Math.round((S.secs+S.bruises*PENALTY)*10)/10;S.typed='';save();build();updateUI();
+  const best=ls.get(P0+'best-'+S.lv.n,null);S.newBest=(best==null||S.tot<best);if(S.newBest)ls.set(P0+'best-'+S.lv.n,Math.floor(S.tot));
+  const stk=ls.get(P0+'streak',{last:-9,count:0});
+  if(stk.last!==DAY){stk.count=(stk.last===DAY-1)?stk.count+1:1;stk.last=DAY;ls.set(P0+'streak',stk);}
+  track('puzzle_complete',{level:S.lv.n,secs:Math.floor(S.tot),hints:S.hints,mistakes:S.bruises});
+  document.body.classList.add('win');$('gTime').textContent=fmt(S.tot);confetti();
+  setTimeout(()=>showWin(false),900);
+}
+function showWin(){
+  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();
+  const b=ls.get(P0+'best-'+S.lv.n,null);$('wBest').textContent=b==null?'–':fmt(b);
+  const bd=$('wBadge');bd.className='badge'+(S.newBest?' nb':'');bd.textContent=S.newBest?'New best':'Solved';
+  const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
+  const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
+  const lbOn=!!(SB_URL&&SB_KEY);
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
+  const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
+  $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
+  window.fillAd('ad3');openM('mWin');
+  /* once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
+}
+$('bWHome').onclick=()=>{closeM('mWin');goHome();};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
+$('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
+$('bShare').onclick=async()=>{
+  const txt=shareText();
+  track('share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard');}catch(e){toast('Could not copy');}
+};
+
+/* ---------- leaderboard ---------- */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+/* ---------- shared leaderboard name (same plain-text 'hd-name' as Tally, Split, Balance, Peel) ---------- */
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints&level=eq.${lvn}&day=eq.${DAY}&order=secs.asc,hints.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
+$('bPost').onclick=async function(){
+  const name=cleanName($('nm').value);
+  if(!name){toast('Type a name first');return;}
+  if(S.st!=='done')return;setName(name);this.disabled=true;
+  try{
+    const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pid:pid()})});
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
+    else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
+  }catch(e){toast('Offline – try again later');this.disabled=false;}
+};
+let lbLv='easy',lbR=1;
+function openLb(lvn,range){
+  lbLv=lvn||lbLv;lbR=range||lbR;$('lbLv').innerHTML='';
+  LV.forEach(l=>{const t=document.createElement('button');t.type='button';t.className='lbt';t.setAttribute('aria-pressed',l.n===lbLv?'true':'false');t.textContent=l.t;t.onclick=()=>openLb(l.n,lbR);$('lbLv').appendChild(t);});
+  document.querySelectorAll('#lbRange .lbt').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.r===lbR?'true':'false'));
+  openM('mLb');loadLb();
+}
+document.querySelectorAll('#lbRange .lbt').forEach(t=>t.onclick=()=>openLb(lbLv,+t.dataset.r));
+async function loadLb(){
+  const body=$('lbBody');
+  const note=t=>{body.innerHTML='';const p=document.createElement('p');p.className='lbn';p.style.textAlign='center';p.textContent=t;body.appendChild(p);};
+  if(!(SB_URL&&SB_KEY)){note('The leaderboard goes live on kiwisart.com once the scores table is set up. Finish a puzzle there to post your time.');return;}
+  note('Loading…');
+  try{
+    const q=`${TABLE}?select=name,secs,hints,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=secs.asc,hints.asc&limit=20`;
+    const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
+    if(!rows.length){note('No scores yet – be the first!');return;}
+    const ul=document.createElement('ul');ul.className='lbl';const my=getName();
+    rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
+      const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=fmt(row.secs);sc.appendChild(b);
+      if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
+      li.append(rk,nm,sc);ul.appendChild(li);});
+    body.innerHTML='';body.appendChild(ul);
+  }catch(e){note('Could not load the leaderboard.');}
+}
+$('bLb').onclick=()=>openLb('easy',1);
+$('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
+
+window.addEventListener('beforeunload',()=>{pause();});
+/* duel:start — shared time-race duels & ghosts (kiwisart games) */
+const DU_GHOST=false;/* ghosts off until more players */
+const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
+const duOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
+const duPen=(()=>{try{return /PENALTY/.test(String(solved));}catch(e){return false;}})();
+const duEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const duKey=(lv,k)=>P0+k+'-'+DAY+'-'+lv.n;
+const duMine=()=>ls.get('du-mycodes',[]);
+const duGet=lv=>ls.get(duKey(lv,'duel'),null);
+function duCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
+function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(duPen?(S.bruises||0)*PENALTY:0);}
+const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
+const duH=n=>n+' hint'+(n===1?'':'s');
+(function(){const st=document.createElement('style');st.textContent=`
+.durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}
+.durace .who{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.durace .who small{font-weight:600;color:var(--mute,#777)}
+.durace .dutk{position:relative;height:12px;border-radius:8px;background:var(--line,#e6e6e6);margin:8px 0 4px;overflow:visible}
+.durace .dufill,.durace .dumark{display:block;padding:0;margin:0;border:0;box-shadow:none;background-image:none;min-width:0;font-style:normal}
+.durace .dutk .dufill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--ok,#6cc36c);transition:width .25s linear}
+.durace .dutk .dufill.over{background:var(--bad,#ef6a6a)}
+.durace .dutk .dumark{position:absolute;top:-5px;width:3px;height:22px;border-radius:2px;background:var(--ink,#222)}
+.durace .dutk .dumark:after{content:'👻';position:absolute;top:-17px;left:-7px;font-size:13px}
+.durace .dutk.du-f .dumark:after{content:'⚔️'}
+.durace p{margin:2px 0 0;color:var(--mute,#666);font-weight:600}
+#bDuelHome{background:#62c9f0!important;color:#141414!important;border-color:#141414!important}#bDuelHome small,#bDuelHome .go{color:#141414!important;opacity:.8}
+.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}
+.dusheet{width:min(100%,420px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}
+.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}
+.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}
+.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}
+.dusheet>.btn{margin-top:12px}
+.dughost{display:block;margin:6px auto 0;padding:7px 14px;font-size:13px}
+.ducard{margin:10px 0 4px;text-align:center}
+.ducard .res{font-weight:800;margin:0 0 8px}
+.ducard .rep{margin:4px 0 0;font-size:13px;color:var(--mute,#666)}
+.duban{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:#fff6d8;border:1.5px solid #f2c94c;color:#3a2f00;text-align:left}
+.duban b{flex:1 1 60%}.duban small{flex:1 1 100%;font-weight:600}.duban .btn{padding:6px 14px}
+`;document.head.appendChild(st);})();
+async function duFetch(code){const r=await sb(`${DU_T}?select=code,day,level,name,secs,hints&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
+async function duUpload(name){if(!S||S.st!=='done'||!duOn())return null;const lv=S.lv,have=ls.get(duKey(lv,'run'),null);if(have)return have;
+  const d=duGet(lv),code=duCode(),body={game:DU_G,code,day:DAY,level:lv.n,name,secs:duSecs(),hints:S.hints||0,vs:d&&d.code||null,pid:pid()};
+  try{const r=await sb(DU_T,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
+  ls.set(duKey(lv,'run'),code);const m=duMine();m.push(code);ls.set('du-mycodes',m.slice(-80));return code;}
+function duAuto(){const n=getName();if(n&&S&&S.st==='done')duUpload(n).then(()=>duCard());}
+function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name);
+  if(S.st==='rev')return `${nm} wins: ${fmt(d.secs)}. You revealed this one.`;
+  if(S.st!=='done')return '';const me=duSecs(),h=S.hints||0;
+  if(me<d.secs)return `🏆 You win: ${fmt(me)} vs ${fmt(d.secs)}.`;
+  if(me>d.secs)return `${nm} wins: ${fmt(d.secs)} vs your ${fmt(me)}.`;
+  if(h!==d.hints)return h<d.hints?`🏆 Same time; you used fewer hints (${h} vs ${d.hints}).`:`Same time; ${nm} used fewer hints (${d.hints} vs ${h}).`;
+  return `Dead heat: ${fmt(me)}, ${duH(h)} each!`;}
+function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
+function duRace(){const box=duBox();if(!box)return;if(!S||document.body.classList.contains('welcoming')){if(box.innerHTML)box.innerHTML='';return;}
+  const d=duGet(S.lv);
+  if(!d){const want=DU_GHOST&&S.st==='play'&&duOn()&&S.secs<30;if(want&&!$('duGhostB'))box.innerHTML='<button class="btn dughost" id="duGhostB" type="button">👻 Race a ghost</button>',$('duGhostB').onclick=()=>duPick(S.lv);else if(!want&&box.innerHTML)box.innerHTML='';return;}
+  const me=duClock(),g=d.secs,max=Math.max(g*1.25,me+4),pct=Math.min(100,me/max*100),gp=g/max*100,done=S.st!=='play';
+  let line;if(done)line=duResult();else if(me<g)line=`${fmt(g-me)} left to beat ${duEsc(d.name)}${d.hints?' ('+duH(d.hints)+')':''}`;else line=`${duEsc(d.name)} finished at ${fmt(g)}. Keep going!`;
+  box.innerHTML=`<div class="durace"><div class="who"><span>${d.ghost?'👻 Ghost race':'⚔️ Duel'} vs ${duEsc(d.name)}</span><small>${fmt(me)} / ${fmt(g)}</small></div>
+<div class="dutk${d.ghost?'':' du-f'}"><span class="dufill${me>g?' over':''}" style="width:${pct.toFixed(1)}%"></span><span class="dumark" style="left:calc(${gp.toFixed(1)}% - 1px)"></span></div><p>${line}</p></div>`;}
+setInterval(duRace,500);
+async function duPick(lv){if(!duOn())return false;
+  try{const r=await sb(`${DU_T}?select=code,name,secs,hints&game=eq.${DU_G}&day=eq.${DAY}&level=eq.${lv.n}&order=created_at.desc&limit=300`);if(!r.ok)throw 0;
+    const mine=duMine(),rows=(await r.json()).filter(x=>!mine.includes(x.code));
+    if(!rows.length){toast('No ghosts yet for '+lv.t+'. Finish and you’ll be one!');return false;}
+    rows.sort((a,b)=>a.secs-b.secs||a.hints-b.hints);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3));
+    const g=rows[lo+Math.floor(Math.random()*(hi-lo))]||rows[0];
+    ls.set(duKey(lv,'duel'),{code:g.code,name:g.name,secs:+g.secs,hints:+g.hints||0,ghost:1});
+    if(S&&S.lv===lv)say(`Racing ${g.name}'s ghost: ${fmt(g.secs)}.`,2400);duRace();return true;}
+  catch(e){toast('Could not find a ghost right now');return false;}}
+function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)return;let c=$('duCard');
+  if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
+  const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">⚔️ Duel a friend</button><div id="duReplies"></div>':'');
+  const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
+async function duShare(){const name=getName()||cleanName(($('nm')||{}).value||'');if(!name){toast('Type your name in the leaderboard box first');const n=$('nm');if(n)n.focus();return;}
+  if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the duel right now');return;}
+  const url=location.origin+location.pathname+'?duel='+code,txt=`⚔️ I solved ${DU_NAME} ${S.lv.t} #${DAY+1} in ${fmt(duSecs())}${S.hints?' with '+duH(S.hints):''}. Can you beat me?\n${url}`;
+  track('duel_share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Duel link copied');}catch(e){toast(url);}}
+async function duReplies(){const box=$('duReplies'),code=S&&ls.get(duKey(S.lv,'run'),null);if(!box||!code)return;
+  try{const r=await sb(`${DU_T}?select=name,secs,hints&game=eq.${DU_G}&vs=eq.${code}&order=secs.asc,hints.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
+    const me=duSecs(),h=S.hints||0,cmp=x=>x.secs<me||(x.secs===me&&x.hints<h)?'(beat you)':x.secs>me||x.hints>h?'(you won)':'(tie)';
+    box.innerHTML='<p class="rep">Took your duel:</p>'+rows.map(x=>`<p class="rep">${duEsc(x.name)}: ${fmt(x.secs)}${x.hints?' · '+duH(x.hints):''} ${cmp(x)}</p>`).join('');}catch(e){}}
+const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAuto();};
+{const bp=$('bPost');if(bp)bp.addEventListener('click',()=>setTimeout(duAuto,1500));}
+// incoming duel link
+let duIn=null;
+async function duLink(){const code=new URLSearchParams(location.search).get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
+  try{duIn=await duFetch(code);}catch(e){duIn=null;}if(duIn)renderHome();}
+function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  ls.set(duKey(lv,'duel'),{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0});duIn=null;openLevel(lv);}
+function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
+  const rows=LV.map(lv=>{const st=status(lv),sv=saved(lv),sub=st==='done'?'You: '+fmt(sv&&sv.tot||0):st==='rev'?'Revealed today':st==='play'?'In progress':'Not played yet';
+    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${lv.n}">⚔️ Send duel</button>`:st==='rev'?'<button class="btn" type="button" disabled>No duel</button>':`<button class="btn" type="button" data-dplay="${lv.n}">${st==='play'?'Continue':'Play'}</button>`;
+    return `<div class="durow"><span><b>${lv.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Duel a friend"><h2>⚔️ Duel a friend</h2><p>Finish a level, then send your link. Your friend plays the same puzzle and you both see who was faster.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  document.body.appendChild(m);track('duel_menu',{});
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;
+    const lv=LV.find(l=>l.n===(t.dataset.dsend||t.dataset.dplay));if(!lv)return;m.remove();openLevel(lv);if(t.dataset.dsend&&S&&S.st==='done')duShare();};}
+async function duFromHome(){if(!DU_GHOST){duMenu();return;}const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
+  if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap ⚔️ Duel a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
+  if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap ⚔️ Duel a friend');}
+const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
+  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
+    const any=LV.some(l=>status(l)==='new'||status(l)==='play');
+    c.innerHTML='<span><b>⚔️ Duel</b><small>'+(DU_GHOST&&any?'Race a ghost or challenge a friend':any?'Finish a level, then challenge a friend':'Challenge a friend to beat your time')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
+  let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t} in ${fmt(duIn.secs)}${duIn.hints?' · '+duH(duIn.hints):''}`;
+  if(duIn.day!==DAY)bn.innerHTML=`<b>⚔️ This duel was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
+  else if(duMine().includes(duIn.code))bn.innerHTML=`<b>⚔️ That’s your own duel link.</b><small>Send it to a friend.</small>`;
+  else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>⚔️ ${nm}: ${sc}</b><small>You already ${st==='done'?'finished '+lv.t+' in '+fmt(sv&&sv.tot||0):'revealed '+lv.t} today.</small>`;}
+  else{bn.innerHTML=`<b>⚔️ ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
+  box.before(bn);};
+window.addEventListener('load',duLink);
+/* duel:end */
+/* howfirst:start — show How to play automatically the first time someone plays this game */
+{const _hfOL=openLevel;openLevel=function(){_hfOL.apply(this,arguments);try{if(S&&S.st==='play'&&!ls.get(P0+'seenHow',false)){ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
+renderHome();
+if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
+window.__game={get S(){return S;},LV,DAY,openLevel};
+})();
+</script>
+<script src="/games/app.js"></script>
+</body></html>
