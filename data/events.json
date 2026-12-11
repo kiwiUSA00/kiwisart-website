@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:56:25.054Z",
+ "updated": "2026-12-11T23:39:45.872Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -34,6 +34,20 @@
    "canceled": false
   },
   {
+   "id": "bp:85703-1797008400-1797017400@www.brooklynbp.nyc.gov",
+   "title": "Christmas Tree Lighting with Council Member Sandy Nurse",
+   "start": "2026-12-11T17:00:00",
+   "end": "2026-12-11T19:30:00",
+   "allDay": false,
+   "location": "",
+   "summary": "Join us at Lower Highland Park Playground for live music, giveaways, hot chocolate, free ice. skating, and pictures with Santa! 📅 Friday, December 11 ⏰ 5:00 PM – 7:30 PM 📍Lower Highland Park Playground, Elton & Jamaica…",
+   "tags": [],
+   "image": null,
+   "url": "https://www.brooklynbp.nyc.gov/event/christmas-tree-lighting-with-council-member-sandy-nurse/",
+   "source": "bp",
+   "canceled": false
+  },
+  {
    "id": "permits:992730",
    "title": "Our Lady of Guadalupe",
    "start": "2026-12-11T20:15:00",
@@ -65,6 +79,20 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
    "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2026-12-12/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "bp:85699-1797069600-1797087600@www.brooklynbp.nyc.gov",
+   "title": "D75 Stress Free Saturday",
+   "start": "2026-12-12T10:00:00",
+   "end": "2026-12-12T15:00:00",
+   "allDay": false,
+   "location": "",
+   "summary": "D75 families, Stress Free Saturday is back! Join us for a self-care day featuring yoga and guided breathing, mini massages, crafts, healthy food and drinks, and more. 📅 Saturday, December 12 ⏰ 10:00 AM – 3:00 PM 📍2525…",
+   "tags": [],
+   "image": null,
+   "url": "https://www.brooklynbp.nyc.gov/event/d75-stress-free-saturday/",
+   "source": "bp",
    "canceled": false
   },
   {
@@ -193,6 +221,23 @@
    "canceled": false
   },
   {
+   "id": "permits:992166",
+   "title": "Our Lady of Guadalue Procession",
+   "start": "2026-12-12T17:30:00",
+   "end": "2026-12-12T19:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "260 Parkside Avenue",
+   "summary": "",
+   "tags": [
+    "Parade"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
    "id": "permits:898942",
    "title": "Carroll Gardens Greenmarket Sunday",
    "start": "2026-12-13T06:00:00",
@@ -311,6 +356,34 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
    "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit-2/2026-12-14/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "bp:85713-1797346800-1797363000@www.brooklynbp.nyc.gov",
+   "title": "Community Board 101 Tabling",
+   "start": "2026-12-15T15:00:00",
+   "end": "2026-12-15T19:30:00",
+   "allDay": false,
+   "location": "",
+   "summary": "📅 Tuesday, December 15 ⏰ 3:00 PM – 7:30 PM 📍Stone Avenue Branch, 581 Mother Gaston Blvd, Brooklyn, NY 11212",
+   "tags": [],
+   "image": null,
+   "url": "https://www.brooklynbp.nyc.gov/event/community-board-101-tabling/",
+   "source": "bp",
+   "canceled": false
+  },
+  {
+   "id": "bp:85711-1797357600-1797361200@www.brooklynbp.nyc.gov",
+   "title": "Community Board Application Workshop",
+   "start": "2026-12-15T18:00:00",
+   "end": "2026-12-15T19:00:00",
+   "allDay": false,
+   "location": "",
+   "summary": "Join us to learn about community boards and how to apply! Application Workshop 📅 Tuesday, December 15 ⏰ 6:00 PM – 7:00 PM 📍BPL Central Library, 10 Grand Army Plaza, 1st Floor, Brooklyn, NY 11238",
+   "tags": [],
+   "image": null,
+   "url": "https://www.brooklynbp.nyc.gov/event/community-board-application-workshop-tabling/",
+   "source": "bp",
    "canceled": false
   },
   {
@@ -1119,6 +1192,24 @@
    ],
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS6481_Pop-Up-Audubon_2016_Seck11.jpg",
    "url": "https://www.prospectpark.org/event/winter-recess-in-prospect-park-4/2027-01-03/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025557-1798984800-1798995600@www.prospectpark.org",
+   "title": "Winter Tea in Prospect Park",
+   "start": "2027-01-03T14:00:00",
+   "end": "2027-01-03T17:00:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Join Tea Arts & Culture and Prospect Park Alliance to welcome 2027 at the Boathouse in Brooklyn’s Backyard! In the quiet of winter, we find space to reflect and rest, the ground from which new growth begins. As the new…",
+   "tags": [
+    "Community Engagement",
+    "Food",
+    "Free"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2025/12/winter-tea-2025-067.jpg",
+   "url": "https://www.prospectpark.org/event/winter-tea-in-prospect-park-4/",
    "source": "ppa",
    "canceled": false
   },
