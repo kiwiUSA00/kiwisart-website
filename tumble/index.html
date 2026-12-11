@@ -180,6 +180,7 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
 .endbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 8px}
 .endbtns .btn.primary{font-weight:900}
 #postedNote.miss{color:var(--mute)}
+.tbscore.alt{margin-top:6px;padding:8px;font-size:.86rem;box-shadow:none}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -293,6 +294,7 @@ button.tbface i{position:absolute;left:50%;top:100%;transform:translate(-50%,3px
   <div class="tbpad" id="pad" hidden><span id="padLbl">Tip:</span><button type="button" class="btn" data-d="3" aria-label="Tip left">←</button><button type="button" class="btn" data-d="0" aria-label="Tip away">↑</button><button type="button" class="btn" data-d="2" aria-label="Tip towards you">↓</button><button type="button" class="btn" data-d="1" aria-label="Tip right">→</button></div>
   <div class="tbshow" id="show"></div>
   <button type="button" class="btn tbscore" id="bScore" hidden>Score</button>
+  <button type="button" class="btn tbscore zero alt" id="bScore2" hidden>Score</button>
   <p class="status tbmsg" id="msg" aria-live="polite"></p>
   <div class="tbhands" id="hands"></div>
   <div class="tbend" id="end"></div>
@@ -521,13 +523,13 @@ const planCache=new Map();
 function planFor(h){const s=S.s,key=h+'|'+s.dice.map(d=>d[2]).join('');if(planCache.has(key))return planCache.get(key);const T=s.dice.map(d=>d[2]),hand=S.G.hands[h];let best=null;
   for(const m of MSETS){if(!hits(hand,m))continue;for(const p of PERMS){let c=0;for(let i=0;i<5;i++)c+=faceCost(T[i],m[p[i]]);if(!best||c<best.c)best={c,want:p.map(j=>m[j])};}}
   if(planCache.size>400)planCache.clear();planCache.set(key,best);return best;}
-function step(){const G=S.G,s=S.s;if(S.st!=='play')return 0;if(S.aim==null)return 1;const fits=hits(G.hands[S.aim],tops(s));if(fits)return 3;return s.left>0?2:4;}
+function step(){const G=S.G,s=S.s;if(S.st!=='play')return 0;if(S.aim==null)return bestFit()!=null?5:1;const fits=hits(G.hands[S.aim],tops(s));if(fits)return 3;return s.left>0?2:4;}
 function stats(){const G=S.G,s=S.s,turn=Math.min(s.scored.length+1,G.hands.length);
   const prog=G.hands.map((_,k)=>{const sc=s.scored[k];return `<i class="${sc?(sc.p?'w':'l'):k===s.scored.length&&S.st==='play'?'now':''}">${sc?(sc.p?'✓':'✗'):''}</i>`;}).join('');
   const dots=[...Array(G.cap)].map((_,i)=>`<i class="${i<s.left?'on':''}"></i>`).join('');
-  const st=step(),lab=['','Choose a hand','Tip the marked dice','Score it','Score it'][st];
+  const st=step(),lab=['','Choose a hand','Tip the marked dice','Score it','Score it','Score it'][st];
   $('stats').innerHTML=`<div class="tbt1"><b>${S.st==='play'?`Turn ${turn} of ${G.hands.length}`:'Final'}</b><span class="prog">${prog}</span><span class="sc">Score <b>${S.sc.total}</b> / ${target()}</span></div>`
-   +(S.st==='play'?`<div class="tbsteps">${['Choose','Tip','Score'].map((t,k)=>`<span class="${st===k+1||(st===4&&k===2)?'on':st>k+1?'done':''}">${k+1} ${t}</span>`).join('')}</div>`:'')
+   +(S.st==='play'?`<div class="tbsteps">${['Choose','Tip','Score'].map((t,k)=>`<span class="${st===k+1||((st===4||st===5)&&k===2)?'on':st>k+1?'done':''}">${k+1} ${t}</span>`).join('')}</div>`:'')
    +`<div class="tbt2"><span class="tips"><em>Tips</em>${dots}<b>${s.left}</b></span>${S.st==='play'?`<span class="next">+${G.gain} next turn</span>`:''}</div>`;}
 /* ---------- 3D board ---------- */
 const PJ=(wx,wy,h)=>{const t=clamp(wy/4,-.1,1.1),k=.7+.3*t;return {x:100+(wx-2)*41*k,y:32+102*t*(.8+.2*t)-(h||0)*31*k,k};};
@@ -612,9 +614,18 @@ function hands(){const G=S.G,s=S.s,f=tops(s),play=S.st==='play';
     return `<button type="button" class="tbhand${sc?(sc.p?' won':' lost'):''}${fit?' fit':''}${aim?' aim':''}" data-h="${i}" ${sc||!play?'disabled':''}><span>${h.t}</span><b>${sc?(sc.p?'✓ '+sc.p:'✗ 0'):h.p}</b><small>${sc?`Turn ${s.scored.findIndex(x=>x.h===i)+1} · ${sc.f.join(' ')}`:aim?'◎ Going for this · '+est:est}</small></button>`;})();}).join('');
   $('hands').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;const h=+b.dataset.h;S.aim=S.aim===h?null:h;S.sel=null;save();render();updateUI();
     if(S.aim!=null)$('board').scrollIntoView({behavior:'smooth',block:'center'});});}
-function scoreBar(){const b=$('bScore');if(!b)return;const G=S.G,s=S.s;if(S.st!=='play'||S.aim==null){b.hidden=true;return;}b.hidden=false;
-  const h=G.hands[S.aim],fit=hits(h,tops(s));b.className='btn tbscore'+(fit?' ok':' zero');b.innerHTML=fit?`Score “${h.t}” <b>+${h.p}</b>`:`Score “${h.t}” for <b>0</b>`;}
-$('bScore').onclick=()=>{if(S&&S.aim!=null)scoreHand(S.aim);};
+// best unscored hand that the dice fit right now (highest points), or null
+function bestFit(){const G=S.G,s=S.s,f=tops(s);let b=null;G.hands.forEach((h,i)=>{if(s.scored.some(x=>x.h===i)||!hits(h,f))return;if(b==null||h.p>G.hands[b].p)b=i;});return b;}
+let scoreA=null,scoreB=null;
+function scoreBar(){const b=$('bScore'),b2=$('bScore2');if(!b)return;const G=S.G,s=S.s;b.hidden=true;b2.hidden=true;scoreA=scoreB=null;if(S.st!=='play')return;
+  const f=tops(s),aimFit=S.aim!=null&&hits(G.hands[S.aim],f),bf=bestFit();
+  // main button: the chosen hand if it fits, else the best hand that fits now, else the chosen hand for 0
+  scoreA=aimFit?S.aim:bf!=null?bf:S.aim;if(scoreA==null)return;
+  const h=G.hands[scoreA],fit=hits(h,f);b.hidden=false;b.className='btn tbscore'+(fit?' ok':' zero');b.innerHTML=fit?`Score “${h.t}” <b>+${h.p}</b>`:`Score “${h.t}” for <b>0</b>`;
+  // the chosen hand doesn't fit but another does: still let them take the 0 on purpose
+  if(S.aim!=null&&scoreA!==S.aim){scoreB=S.aim;b2.hidden=false;b2.innerHTML=`Score “${G.hands[S.aim].t}” for <b>0</b>`;}}
+$('bScore').onclick=()=>{if(S&&scoreA!=null)scoreHand(scoreA);};
+$('bScore2').onclick=()=>{if(S&&scoreB!=null)scoreHand(scoreB);};
 function scoreHand(h){if(!S||S.st!=='play'||anim||busy)return;const G=S.G,s=S.s;
   startPlay();act(G,s,'s'+h);S.acts=s.log.slice();S.sel=null;S.aim=null;S.sc={total:total(s)};save();render();updateUI();
   const last=s.scored[s.scored.length-1];turnResult(s.scored.length,G.hands[h].t,last.p);if(s.scored.length>=G.hands.length)finish();else window.scrollTo({top:0,behavior:'smooth'});}
@@ -637,6 +648,7 @@ function updateUI(){hintMeter();const G=S.G,s=S.s;
   if(S.st==='rev'){setMsg(s.scored.length>=G.hands.length?`${S.sc.total} points, ${target()} needed.`:'Revealed: see the best line below.');return;}
   if(S.st==='done'){setMsg(`${S.sc.total} points! ${MEDAL[rating()]} ${rating()}`);return;}
   const st=step(),h=S.aim!=null?G.hands[S.aim]:null,p=h?planFor(S.aim):null,tl=s.left;
+  if(st===5){const b=G.hands[bestFit()];setMsg(`Your dice fit “${b.t}” (+${b.p}). Tap Score, or choose a hand to go for.`);return;}
   if(st===1){setMsg(s.scored.length?'Choose the next hand to go for. Green ones already fit.':'Step 1: choose a hand below to go for. Green ones already fit.');return;}
   if(st===3){setMsg(`It fits! Tap Score, or tip more first.`);return;}
   if(st===2){setMsg(S.sel==null?`Step 2: tip the dice marked → to the number shown (about ${p?p.c:'?'} tip${p&&p.c===1?'':'s'}; you have ${tl}). Tap a die to pick it.`:`Tip it with a lit arrow, a highlighted square or a swipe. ${tl} tip${tl===1?'':'s'} left.`);return;}
