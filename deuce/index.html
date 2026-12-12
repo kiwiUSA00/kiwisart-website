@@ -100,7 +100,17 @@ body:not(.welcoming) .welcome{display:none}
 .hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
 .hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
 /* game */
-.dstage{position:relative;width:min(100% - 8px,440px);margin:4px auto 0;height:250px;perspective:800px;perspective-origin:50% 10%}
+/* step guide, shared look */
+.steps{width:min(100% - 12px,440px);margin:2px auto 0}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;gap:4px;counter-reset:st}
+.steps li{flex:1;counter-increment:st;display:flex;align-items:center;gap:5px;padding:5px 6px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--mute);font:800 .68rem/1.15 var(--body)}
+.steps li::before{content:counter(st);flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:900 .7rem var(--body)}
+.steps li.on{border-color:var(--ink);background:#ffd23f;color:#141414}.steps li.on::before{background:#141414;color:#ffd23f}
+.steps li.done{color:var(--ink)}.steps li.done::before{content:'✓';background:#3ec46d;color:#fff}
+.steps p{margin:6px 0 0;text-align:center;font:800 .98rem/1.3 var(--body);color:var(--ink);min-height:2.6em}
+.pulse{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,.0)}50%{box-shadow:0 0 0 6px rgba(255,196,0,.55)}}
+.dstage{position:relative;width:min(100% - 8px,440px);margin:4px auto 0;height:270px;perspective:800px;perspective-origin:50% 10%}
 .dcourt{pointer-events:none;position:absolute;left:8%;right:8%;bottom:0;height:300px;transform:rotateX(62deg);transform-origin:50% 100%;transform-style:preserve-3d;border-radius:8px;
   background:#3a7bd5;box-shadow:0 0 0 10px #5aa04a,0 30px 40px rgba(0,0,0,.25)}
 .dlines{position:absolute;inset:10px 26px;border:3px solid #fff;border-radius:2px}
@@ -113,7 +123,8 @@ body:not(.welcoming) .welcome{display:none}
 .dres{text-align:center;margin:0 0 6px;font:800 1rem var(--body);color:var(--ink)}
 .p0{--pc:#2f6fd6}.p1{--pc:#d64a3a}
 .dres b.p0,.dres b.p1{color:var(--pc)}
-.dboard{margin:0 auto;width:max-content;padding:8px 10px;border-radius:12px;background:#17202e;border:3px solid #0b0f16;box-shadow:0 10px 0 #0b0f16,0 16px 24px rgba(0,0,0,.3)}
+.dboard{margin:0 auto;width:max-content;padding:8px 10px;border-radius:12px;background:linear-gradient(#1d2738,#121a27);border:3px solid #0b0f16;transform:perspective(700px) rotateX(14deg);transform-origin:50% 100%;
+  box-shadow:0 3px 0 #0b0f16,0 6px 0 #0b0f16,0 9px 0 #0b0f16,0 12px 0 #0b0f16,0 30px 30px rgba(0,0,0,.35)}
 .drow{display:grid;grid-template-columns:56px repeat(var(--n),46px);gap:5px;align-items:center;margin:3px 0}
 .dhead span{font:800 .66rem var(--body);color:#9fb0c8;text-align:center}
 .dname{font:900 .9rem var(--body);color:var(--pc,#fff);text-align:left}
@@ -123,9 +134,12 @@ body:not(.welcoming) .welcome{display:none}
 @keyframes dflip{0%{transform:rotateX(90deg);opacity:.2}60%{transform:rotateX(-15deg);opacity:1}100%{transform:none}}
 .dcell.won{color:#ffd23f}
 .dcell.sel{outline:3px solid #ffd23f;outline-offset:1px}
+.dcell.pulse{animation:dpul 1.2s ease-in-out infinite}
+@keyframes dpul{50%{background:#5a4a12;box-shadow:0 0 0 3px #ffd23f}}
 .dcell.lk{box-shadow:inset 0 0 0 2px #c99a1e}
 .dcell.bad{background:#7a2620}
 .dcell:disabled{cursor:default}
+.dph{margin:0 0 6px;font:900 .95rem var(--body);color:var(--ink);text-align:center}
 .dpickw{display:none;width:min(100% - 12px,440px);margin:10px auto 0;padding:8px;border:2px solid var(--ink);border-radius:14px;background:var(--card)}
 .dpickw:has(.dpick.on){display:block}
 .dprow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:3px 0}
@@ -252,12 +266,13 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn" id="bHint" type="button">Hint</button>
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
+  <div class="steps" id="steps"><ol><li data-s="1">Tap a set</li><li data-s="2">Pick its score</li><li data-s="3">Tap Check</li></ol><p id="stepTxt" aria-live="polite"></p></div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="dstage">
     <div class="dcourt" aria-hidden="true"><div class="dlines"></div><div class="dnet"></div><div class="dball" id="dball"></div></div>
     <div class="dboardwrap"><p class="dres" id="dres"></p><div class="dboard" id="dboard" role="group" aria-label="Scoreboard"></div></div>
   </div>
-  <div class="dpickw"><div class="dpick" id="dpick"></div><button class="dclear" id="dclear" type="button">Clear set</button></div>
+  <div class="dpickw"><p class="dph" id="dph"></p><div class="dpick" id="dpick"></div><button class="dclear" id="dclear" type="button">Clear set</button></div>
   <ol class="dclues" id="dclues"></ol>
   <div class="dctl"><button class="btn go" id="bCheck" type="button">Check</button></div>
 
@@ -451,7 +466,10 @@ function render(){const n=L(),play=S.st==='play';
     if(f.textContent!==v){f.textContent=v;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');}
     c.classList.toggle('won',!!s&&win(s)===p);c.classList.toggle('sel',cur===k);c.classList.toggle('lk',S.lk.includes(k));
     c.classList.toggle('bad',!!S.viewMine&&!!s&&s.join()!==S.p.m[k].join());c.disabled=!play;});
-  $('dpick').classList.toggle('on',play&&cur!=null);
+  $('dpick').classList.toggle('on',play&&cur!=null);$('dph').textContent=cur!=null?`Set ${cur+1}: who won it, and what was the score?`:'';
+  // pulse the next empty set when nothing is picked
+  const nx=play&&cur==null?S.m.findIndex(x=>!x):-1;document.querySelectorAll('.dcell').forEach(c=>c.classList.toggle('pulse',+c.dataset.k===nx));
+  document.querySelector('.dpickw').classList.toggle('pulse',play&&cur!=null);$('bCheck').classList.toggle('pulse',play&&!S.m.some(x=>!x)&&!(S.ck&&S.ck.every(x=>x)));
   document.querySelectorAll('#dclues li').forEach((li,i)=>{const v=S.ck&&S.ck[i];li.className=v==null?'':v?'ok':'no';li.querySelector('.dv').textContent=v==null?'':v?'✓':'✗';});
   $('bCheck').disabled=!play||S.m.some(x=>!x);}
 function pickSet(k){if(!S||S.st!=='play'||busy)return;startPlay();if(S.lk.includes(k)){say('That set is locked by a hint.',1400);return;}cur=cur===k?null:k;render();updateUI();}
@@ -464,19 +482,23 @@ function setScore(s){if(cur==null)return;const t=S.m.slice();t[cur]=s;const why=
 $('dclear').onclick=()=>{if(cur==null||S.lk.includes(cur))return;S.m[cur]=null;S.ck=null;save();render();updateUI();};
 $('bCheck').onclick=()=>{if(!S||S.st!=='play'||S.m.some(x=>!x)||busy)return;startPlay();S.ck=S.p.c.map(c=>ctest(S.m,c));
   if(S.ck.every(x=>x)){save();render();busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},700);return;}
-  S.wc++;save();render();const bad=S.ck.filter(x=>!x).length;say(`${bad} clue${bad>1?'s are':' is'} not true yet (red).`,2400,'warn');};
+  S.wc++;save();render();updateUI();const bad=S.ck.filter(x=>!x).length;say(`${bad} clue${bad>1?'s are':' is'} not true yet (red).`,2400,'warn');};
 // the ball crosses the court whenever a set is filled in
 function bounce(){const b=$('dball');if(!b||!b.animate)return;const L=Math.random()<.5;b.animate([{transform:`translate3d(${L?-110:110}px,70px,0)`},{transform:`translate3d(0,-10px,60px)`,offset:.5},{transform:`translate3d(${L?110:-110}px,-70px,0)`}],{duration:700,easing:'ease-out'});}
 function doHint(){const w=[...Array(L()).keys()].filter(k=>!S.lk.includes(k)&&(!S.m[k]||S.m[k].join()!==S.p.m[k].join()));if(!w.length)return false;
   const k=w[Math.floor(Math.random()*w.length)];S.m[k]=S.p.m[k].slice();S.lk.push(k);S.ck=null;if(cur===k)cur=null;
   // clear anything that now breaks how the match ended
   if(canEnd(S.m))S.m=S.m.map((s,j)=>S.lk.includes(j)?s:null);save();bounce();render();updateUI();say(`Set ${k+1} filled in and locked.`,1800);return true;}
+function step(n,t){document.querySelectorAll('#steps li').forEach(li=>{li.className=+li.dataset.s===n?'on':'';});$('stepTxt').textContent=t;}
 function updateUI(){hintMeter();
-  if(S.st==='rev'&&S.viewMine){setMsg('Your scores when you revealed. Red ones were wrong.');return;}
-  if(S.st==='rev'){setMsg('Revealed.'+(S.mine?' Tap My board to compare.':''));return;}
-  if(S.st!=='play'){setMsg('');return;}
-  if(cur!=null){setMsg(`Pick the score of set ${cur+1}.`);return;}
-  setMsg(S.m.some(x=>!x)?'Tap a set on the scoreboard to fill in its score.':'All sets filled. Tap Check.');}
+  if(S.st==='rev'&&S.viewMine){step(0,'Your scores when you revealed. Red ones were wrong.');setMsg('');return;}
+  if(S.st==='rev'){step(0,'Revealed.');setMsg(S.mine?'Tap My board to compare.':'');return;}
+  if(S.st!=='play'){step(0,'');setMsg('');return;}
+  setMsg('');
+  if(cur!=null){step(2,`Pick the score of set ${cur+1} below the scoreboard.`);return;}
+  const nx=S.m.findIndex(x=>!x);
+  if(nx>=0){step(1,`Tap set ${nx+1} on the scoreboard (the flashing one). Use the clues below.`);return;}
+  step(3,S.ck&&S.ck.some(x=>!x)?'Fix the sets so the red clues come true, then tap Check again.':'Every set has a score. Tap Check.');}
 function winMist(){return S.wc;}
 function winSent(){return S.wc?`Called it after ${S.wc} wrong check${S.wc>1?'s':''}.`:'Called it first time!';}
 function shareText(){return `Deuce 🎾 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ❌ ${S.wc}\nThink you can beat me at Deuce? https://kiwisart.com/deuce/`;}

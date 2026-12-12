@@ -100,6 +100,16 @@ body:not(.welcoming) .welcome{display:none}
 .hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
 .hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
 /* game */
+/* step guide, shared look */
+.steps{width:min(100% - 12px,440px);margin:2px auto 0}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;gap:4px;counter-reset:st}
+.steps li{flex:1;counter-increment:st;display:flex;align-items:center;gap:5px;padding:5px 6px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--mute);font:800 .68rem/1.15 var(--body)}
+.steps li::before{content:counter(st);flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:900 .7rem var(--body)}
+.steps li.on{border-color:var(--ink);background:#ffd23f;color:#141414}.steps li.on::before{background:#141414;color:#ffd23f}
+.steps li.done{color:var(--ink)}.steps li.done::before{content:'✓';background:#3ec46d;color:#fff}
+.steps p{margin:6px 0 0;text-align:center;font:800 .98rem/1.3 var(--body);color:var(--ink);min-height:2.6em}
+.pulse{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,.0)}50%{box-shadow:0 0 0 6px rgba(255,196,0,.55)}}
 .sstage{position:relative;width:min(100% - 8px,440px);height:220px;margin:4px auto 0;perspective:620px;perspective-origin:50% 18%;overflow:hidden;border-radius:16px;
   background:linear-gradient(#9fd3ff,#d8efff 55%,transparent 55%)}
 .sgrass{position:absolute;left:-40%;right:-40%;top:52%;height:340px;transform:rotateX(76deg);transform-origin:50% 0;
@@ -157,6 +167,8 @@ body:not(.welcoming) .welcome{display:none}
 .wsent{margin:2px 0 10px;font:800 1.02rem/1.35 var(--body);text-align:center}
 .wlogo .sb1{animation:sb 2.4s cubic-bezier(.2,.7,.3,1) infinite}
 @keyframes sb{0%{transform:translate(0,60px) scale(1.4)}60%,100%{transform:none}}
+.sdive.pulse{border-radius:12px}
+.skick.pulse{animation:pulse 1.3s ease-in-out infinite}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -263,6 +275,7 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn" id="bHint" type="button">Hint</button>
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
+  <div class="steps" id="steps"><ol><li data-s="1">Pick a kick</li><li data-s="2">Tap the spot</li><li data-s="3">Keeper move</li><li data-s="4">Check</li></ol><p id="stepTxt" aria-live="polite"></p></div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="sstage">
     <div class="sgrass" aria-hidden="true"></div>
@@ -482,7 +495,10 @@ function render(fly){const play=S.st==='play',n=S.p.r.length;
   $('sdivenote').textContent=save?'A save: the keeper went where the kick went.':'A goal: the keeper went somewhere else.';
   pose(q,fly);
   document.querySelectorAll('#sclues li').forEach((li,i)=>{const v=S.ck&&S.ck[i];li.className=v==null?'':v?'ok':'no';li.querySelector('.dv').textContent=v==null?'':v?'✓':'✗';});
-  $('bCheck').disabled=!play||!S.k.every(done);}
+  $('bCheck').disabled=!play||!S.k.every(done);
+  // pulse whatever comes next
+  const all=S.k.every(done);$('sdive').classList.toggle('pulse',play&&q[0]!=null&&q[2]==null);$('bCheck').classList.toggle('pulse',play&&all&&!(S.ck&&S.ck.every(x=>x)));
+  const nk=play&&done(q)&&!all?S.k.findIndex(x=>!done(x)):-1;document.querySelectorAll('.skick').forEach(b=>b.classList.toggle('pulse',+b.dataset.i===nk));}
 function pickZone(c,r){if(!S||S.st!=='play'||busy)return;startPlay();if(S.lk.includes(cur)){say('That kick is locked by a hint.',1400);return;}
   const q=S.k[cur],save=S.p.r[cur]===1;q[0]=c;q[1]=r;if(save)q[2]=c;else if(q[2]===c)q[2]=null;S.ck=null;save_();render(true);updateUI();}
 document.querySelectorAll('#sdive button').forEach(b=>b.onclick=()=>{if(!S||S.st!=='play'||busy||S.lk.includes(cur))return;startPlay();const q=S.k[cur],d=+b.dataset.d;
@@ -494,16 +510,19 @@ function save_(){save();const q=S.k[cur];if(S.p.r[cur]===1&&done(q)){const nx=S.
 function advance(nx){clearTimeout(adv);const from=cur;adv=setTimeout(()=>{if(S&&cur===from){cur=nx;render(true);updateUI();}},650);}
 $('bCheck').onclick=()=>{if(!S||S.st!=='play'||!S.k.every(done)||busy)return;startPlay();S.ck=S.p.c.map(c=>ctest(S.k,c));
   if(S.ck.every(x=>x)){save();render();busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},700);return;}
-  S.wc++;save();render();const bad=S.ck.filter(x=>!x).length;say(`${bad} clue${bad>1?'s are':' is'} not true yet (red).`,2400,'warn');};
+  S.wc++;save();render();updateUI();const bad=S.ck.filter(x=>!x).length;say(`${bad} clue${bad>1?'s are':' is'} not true yet (red).`,2400,'warn');};
 function doHint(){const w=S.k.map((_,i)=>i).filter(i=>!S.lk.includes(i)&&S.k[i].join()!==S.p.k[i].join());if(!w.length)return false;
   const i=w[Math.floor(Math.random()*w.length)];S.k[i]=S.p.k[i].slice();S.lk.push(i);S.ck=null;cur=i;save();render(true);updateUI();say(`Kick ${i+1} filled in and locked.`,1800);return true;}
+function step(n,t){document.querySelectorAll('#steps li').forEach(li=>{li.className=+li.dataset.s===n?'on':'';});$('stepTxt').textContent=t;}
 function updateUI(){hintMeter();
-  if(S.st==='rev'&&S.viewMine){setMsg('Your kicks when you revealed. Red ones were wrong.');return;}
-  if(S.st==='rev'){setMsg('Revealed.'+(S.mine?' Tap My board to compare.':''));return;}
-  if(S.st!=='play'){setMsg('');return;}
-  const q=S.k[cur];if(q[0]==null){setMsg(`Kick ${cur+1}: tap where it went in the goal.`);return;}
-  if(q[2]==null){setMsg(`Kick ${cur+1}: what did the keeper do?`);return;}
-  setMsg(S.k.every(done)?'Every kick filled in. Tap Check.':'Tap another kick below to fill it in.');}
+  if(S.st==='rev'&&S.viewMine){step(0,'Your kicks when you revealed. Red ones were wrong.');setMsg('');return;}
+  if(S.st==='rev'){step(0,'Revealed.');setMsg(S.mine?'Tap My board to compare.':'');return;}
+  if(S.st!=='play'){step(0,'');setMsg('');return;}
+  setMsg('');const q=S.k[cur],save=S.p.r[cur]===1;
+  if(q[0]==null){step(2,`Kick ${cur+1} was ${save?'SAVED':'a GOAL'}. Tap the spot in the goal where it went.`);return;}
+  if(q[2]==null){step(3,`Kick ${cur+1} was a goal, so the keeper went the wrong way. Tap what the keeper did.`);return;}
+  if(S.k.every(done)){step(4,S.ck&&S.ck.some(x=>!x)?'Change kicks so the red clues come true, then tap Check again.':'Every kick is filled in. Tap Check.');return;}
+  const nx=S.k.findIndex(x=>!done(x));step(1,`Kick ${cur+1} done. Tap kick ${nx+1} below (flashing).`);}
 function winMist(){return S.wc;}
 function winSent(){return S.wc?`Solved after ${S.wc} wrong check${S.wc>1?'s':''}.`:'Spot on first time!';}
 function shareText(){return `Shootout ⚽ #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ❌ ${S.wc}\nThink you can beat me at Shootout? https://kiwisart.com/shootout/`;}
