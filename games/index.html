@@ -1363,10 +1363,9 @@ const cache={};
 async function fetchL(t){if(cache[t])return cache[t];if(!URL_||!KEY)throw new Error('off');
   const r=await fetch(URL_+'/rest/v1/rpc/leaders',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({d0:t==='week'?MON:DAY,d1:DAY,me:g('hd-pid')||null})});
   if(!r.ok)throw new Error('http '+r.status);return cache[t]=await r.json();}
-function rows(L){if(!L.length)return `<div class="lbmsg">No scores yet${tab==='week'?' this week':' today'}.<br>Solve a level and save a leaderboard name to get on the board.</div>`;
+function rows(L){L=L.filter(x=>x.rk<=25||x.is_me);if(!L.length)return `<div class="lbmsg">No scores yet${tab==='week'?' this week':' today'}.<br>Solve a level and save a leaderboard name to get on the board.</div>`;
   const top=L.filter(x=>x.rk<=3),pod=top.length===3?`<div class="lbpod"><div class="p2"><em>🥈</em>${esc(top[1].name)}<small>${top[1].pts} pts</small></div><div class="p1"><em>🥇</em>${esc(top[0].name)}<small>${top[0].pts} pts</small></div><div class="p3"><em>🥉</em>${esc(top[2].name)}<small>${top[2].pts} pts</small></div></div>`:'';
-  let prev=0;return pod+L.map(x=>{const gap=x.rk>prev+1?' gap':'';prev=x.rk;return `<div class="lbrow${x.is_me?' me':''}${gap}"><span class="r">${x.rk}</span><span>${esc(x.name)}${x.is_me?' (you)':''}<small>${x.lv} level${x.lv===1?'':'s'} · ${x.games} game${x.games===1?'':'s'} · ${fmt(x.secs)}</small></span><span class="pts">${x.pts}<small>pts</small></span></div>`;}).join('')+
-    `<div class="lbmsg" style="padding:8px">${L[0].players} player${L[0].players===1?'':'s'}${tab==='week'?' this week':' today'}</div>`;}
+  let prev=0;return pod+L.map(x=>{const gap=x.rk>prev+1?' gap':'';prev=x.rk;return `<div class="lbrow${x.is_me?' me':''}${gap}"><span class="r">${x.rk}</span><span>${esc(x.name)}${x.is_me?' (you)':''}<small>${x.lv} level${x.lv===1?'':'s'} · ${x.games} game${x.games===1?'':'s'} · ${fmt(x.secs)}</small></span><span class="pts">${x.pts}<small>pts</small></span></div>`;}).join('');}
 function mine(){const out=[];document.querySelectorAll('main a.game').forEach(a=>{if(a.closest('.trow'))return;const lv=a.querySelector('.lvls');if(!lv)return;const d=lv.querySelectorAll('i.done').length,t=lv.querySelectorAll('i').length;if(d)out.push([a.querySelector('h2').textContent,d,t,a.getAttribute('href')]);});
   const seen=new Set(),u=out.filter(x=>!seen.has(x[0])&&seen.add(x[0]));
   if(!u.length)return '<div class="lbmsg">You haven’t finished a level today yet.<br>Pick any game below and play.</div>';
