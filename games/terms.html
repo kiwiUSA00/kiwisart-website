@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Terms of Use | Kiwi&rsquo;s Art Games</title>
+<meta name="description" content="The simple terms for playing Kiwi's Art Games: free daily puzzles at kiwisart.com/games.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--bg:#e6f2fd;--card:#ffffff;--tile:#e1ebf7;--ink:#141414;--mute:#4a5b72;--line:#c3d7ee;--ivory:#fffdf6;
+  --c0:#f5a04c;--c1:#46bfae;--c2:#ee7aa9;--c3:#a78bea;
+  --shadow:0 2px 0 rgba(20,20,20,.28),0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1b2e;--card:#17263d;--tile:#223652;--ink:#eef3fa;--mute:#9db0c9;--line:#2e4668;
+  --shadow:0 2px 0 rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.45);color-scheme:dark}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:6px 0 22px}
+header a.home{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit}
+h1{margin:4px 0 0;font:900 1.5rem/1.15 var(--body);letter-spacing:-.02em}
+.kicker{margin:0;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.updated{margin:2px 0 0;color:var(--mute);font-size:.85rem}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px 20px;margin:0 0 14px}
+.intro{}
+h2{display:flex;align-items:flex-start;gap:10px;margin:0 0 6px;font-size:1rem;font-weight:900;letter-spacing:-.01em}
+h2 .pip{flex:none;width:12px;height:12px;margin-top:.42em;border-radius:50%;background:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 25%,transparent)}
+.card:nth-of-type(3n+1) h2 .pip{background:var(--c3);box-shadow:0 0 0 3px color-mix(in srgb,var(--c3) 25%,transparent)}
+.card:nth-of-type(3n+2) h2 .pip{background:var(--c2);box-shadow:0 0 0 3px color-mix(in srgb,var(--c2) 25%,transparent)}
+p,li{max-width:65ch}
+p{margin:0 0 10px} p:last-child{margin-bottom:0}
+ul{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.93rem} li{margin:0}
+a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:999px;border:3px solid var(--ink);font-weight:800;text-decoration:none;color:var(--ink);background:transparent}
+.btn.primary{background:var(--ink);color:var(--bg)}
+footer{text-align:center;color:var(--mute);font-size:.82rem;margin-top:14px}
+.hlogo{width:min(330px,82vw);aspect-ratio:330/200;position:relative}
+.hlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero h1{margin:6px 0 0;font:900 clamp(2.3rem,8vw,3.4rem)/1 var(--body);letter-spacing:-.03em}
+.hero p{margin:0;color:var(--mute);font-size:1.05rem;max-width:26em}
+.today{margin-top:6px;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* characters */
+.dom1{animation:bob 2.8s ease-in-out infinite;transform-origin:30% 70%}
+.kiw1{animation:bob 2.8s ease-in-out 1.4s infinite;transform-origin:70% 60%}
+.wdg1{animation:hop 2.8s cubic-bezier(.45,0,.3,1) 1.6s infinite}
+.shd{animation:shd 2.8s ease-in-out infinite;transform-origin:50% 92%}
+.eyes{animation:blink 4.4s infinite;transform-box:fill-box;transform-origin:center}
+.e2{animation-delay:1.3s}.e3{animation-delay:2.1s}
+.cheek{animation:blush 2.8s ease-in-out infinite;opacity:.7}
+.sp *{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sp :nth-child(2){animation-delay:.5s}.sp :nth-child(3){animation-delay:1s}.sp :nth-child(4){animation-delay:1.5s}.sp :nth-child(5){animation-delay:2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3.5%) rotate(-2deg)}}
+@keyframes hop{0%,100%{transform:translate(0,0) rotate(0)}40%{transform:translate(3%,-7%) rotate(8deg)}55%{transform:translate(3%,-7%) rotate(6deg)}85%{transform:translate(0,.5%) rotate(0)}}
+@keyframes shd{50%{transform:scaleX(.92);opacity:.75}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:.95}}
+@keyframes twinkle{50%{opacity:.3;transform:scale(.7) rotate(20deg)}}
+.hlogo{width:min(220px,60vw)}
+.games{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
+.games a{font:800 .78rem var(--body);padding:3px 10px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="home" href="/games/" aria-label="Back to Games">
+  <div class="hlogo" role="img" aria-label="Kiwi&#39;s Art Games: the Tally domino and the Split kiwi">
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="shd"><ellipse cx="165" cy="188" rx="128" ry="8" fill="rgba(20,20,20,.16)"/></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="kiw1"><g transform="translate(236 104) scale(.95) translate(-130 -118)"><g transform="rotate(-5 130 118)"><circle cx="130" cy="118" r="68" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="130" cy="118" r="57" fill="#b6dc74"/><path d="M130 118L130.0 61.0A57 57 0 0 1 187.0 118.0Z" fill="#f5a04c"/><path d="M130 118L130.0 175.0A57 57 0 0 1 73.0 118.0Z" fill="#46bfae"/><line x1="130.0" y1="88.0" x2="130.0" y2="61.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="160.0" y1="118.0" x2="187.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="130.0" y1="148.0" x2="130.0" y2="175.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="100.0" y1="118.0" x2="73.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="118" r="57" fill="none" stroke="#141414" stroke-width="4"/><circle cx="130" cy="118" r="29" fill="#fffdf6" stroke="#141414" stroke-width="5"/><g class="eyes"><circle cx="120" cy="113" r="5.6" fill="#141414"/><circle cx="140" cy="113" r="5.6" fill="#141414"/><circle cx="121.6" cy="111" r="1.8" fill="#fffdf6"/><circle cx="141.6" cy="111" r="1.8" fill="#fffdf6"/></g><circle class="cheek" cx="113" cy="123" r="4.5" fill="#f5a04c"/><circle class="cheek" cx="147" cy="123" r="4.5" fill="#f5a04c"/><path d="M122 125 Q130 134 138 125" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g></g></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="dom1"><g transform="translate(-28 22) rotate(-9 130 124)">
+      <rect x="50" y="86" width="160" height="80" rx="20" fill="#fffdf6" stroke="#141414" stroke-width="6"/>
+      <line x1="130" y1="94" x2="130" y2="158" stroke="#141414" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <g class="eyes e3"><circle cx="84" cy="116" r="8.5" fill="#141414"/><circle cx="110" cy="116" r="8.5" fill="#141414"/><circle cx="86.5" cy="113" r="2.6" fill="#fffdf6"/><circle cx="112.5" cy="113" r="2.6" fill="#fffdf6"/></g>
+      <circle class="cheek" cx="74" cy="138" r="7" fill="#f5a04c"/><circle class="cheek" cx="120" cy="138" r="7" fill="#f5a04c"/>
+      <path d="M146 124 Q170 152 194 124" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+    </g></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="sp"><circle cx="18" cy="40" r="6" fill="#46bfae"/><circle cx="318" cy="22" r="5" fill="#f5a04c"/><circle cx="150" cy="10" r="5" fill="#ee7aa9"/><path d="M306 172 l7 -12 l7 12 z" fill="#a78bea"/><path d="M8 158 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></svg>
+  </div>
+  </a>
+  <p class="kicker">Kiwi&rsquo;s Art Games</p>
+  <h1>Terms of Use</h1>
+  <p class="updated">Last updated December 12, 2026 &middot; Covers kiwisart.com/games and all 30 games</p>
+</header>
+
+<section class="card intro">
+  <p>Kiwi&rsquo;s Art Games are free daily puzzles by Troy Evans (<a href="https://kiwisart.com">kiwisart.com</a>). By playing, you agree to these short terms. How we handle data is in the <a href="/games/privacy.html">Privacy Policy</a>.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>Free to play</h2>
+  <p>The games are free, with no account needed. Please play for fun and for yourself: don&rsquo;t use bots, scripts or tricks to play or to post scores.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>Leaderboard names and duels</h2>
+  <p>If you post a score or send a duel, your name is public. Don&rsquo;t use a name that is rude, hateful, pretends to be someone else, or includes personal details. We can remove any name or score at any time, for any reason, and may block repeat abuse.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>As-is</h2>
+  <p>We work hard on the games, but they are provided &ldquo;as is&rdquo;. We can&rsquo;t promise they will always be available, error-free, or that saved progress, streaks or scores will never be lost. We may change, pause or remove any game.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>Our work</h2>
+  <p>The games, puzzles, artwork and names on this site belong to Troy Evans. You&rsquo;re welcome to share links and your results; please don&rsquo;t copy the games, puzzles or art to use elsewhere.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>Liability</h2>
+  <p>To the extent the law allows, we are not responsible for any loss or damage from using the games. Nothing here limits rights you have that the law says can&rsquo;t be limited.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>Changes, law and contact</h2>
+  <p>We may update these terms; the date at the top shows the latest version. These terms are governed by the laws of New York State, USA. Questions? Use the <a href="https://kiwisart.com/contact.html">kiwisart.com contact page</a>.</p>
+</section>
+
+<div class="btns">
+  <a class="btn primary" href="/games/">Play the games</a>
+  <a class="btn" href="/games/privacy.html">Privacy Policy</a>
+</div>
+<footer>&copy; 2026 Troy Evans &middot; <a href="https://kiwisart.com">kiwisart.com</a> &middot; <a href="/games/privacy.html">Privacy</a></footer>
+</main>
+<script src="/games/app.js"></script>
+</body>
+</html>
