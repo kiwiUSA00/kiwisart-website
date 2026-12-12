@@ -1,0 +1,53 @@
+/* Shared leaderboard names: one name per player, linked across devices with a player code. */
+(function(){
+  if (window.__kaNames) return; window.__kaNames = true;
+  function cfg(){ var C = window.TALLY_CONFIG || {}; return { url: (C.url || 'https://azdlmhgpjdasrcuoboia.supabase.co').replace(/\/$/, ''), key: C.key || 'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv' }; }
+  function pid(){ try { var v = localStorage.getItem('hd-pid') || ''; if (v.charAt(0) === '"') { try { v = JSON.parse(v); } catch(e){} } return String(v); } catch(e){ return ''; } }
+  var realFetch = window.fetch.bind(window);
+  function rpc(fn, body){ var c = cfg(); return realFetch(c.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error((j && j.message) || 'Something went wrong'); return j; }); }); }
+  window.kaPlayer = { me: function(){ return rpc('my_player', { p_pid: pid() }).then(function(a){ return a && a[0] || null; }); },
+    link: function(code){ return rpc('link_device', { p_pid: pid(), p_code: code }).then(function(a){ var n = a && a[0] && a[0].name; if (n) { try { localStorage.setItem('hd-name', n); } catch(e){} } return n; }); } };
+
+  var css = '.kaN{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,20,35,.6);padding:16px;font-family:system-ui,-apple-system,sans-serif}'+
+    '.kaN .b{width:min(100%,360px);background:#fff;color:#141414;border:2.5px solid #141414;border-radius:20px;padding:18px 16px;box-shadow:0 5px 0 #141414}'+
+    '.kaN h3{margin:0 0 6px;font-size:1.15rem;font-weight:900}.kaN p{margin:0 0 12px;font-size:.92rem;line-height:1.4;color:#333}'+
+    '.kaN input{width:100%;box-sizing:border-box;font:800 1.1rem system-ui;letter-spacing:.15em;text-transform:uppercase;padding:10px 12px;border:2px solid #141414;border-radius:12px;margin:0 0 8px;background:#fff;color:#141414}'+
+    '.kaN .r{display:flex;gap:8px}.kaN button{flex:1;min-height:44px;border-radius:999px;border:2px solid #141414;font:800 .92rem system-ui;cursor:pointer;background:#fff;color:#141414}'+
+    '.kaN button.y{background:#ffd23f}.kaN .e{min-height:1.2em;font-size:.85rem;color:#b3261e;font-weight:700;margin:0 0 6px}';
+  function show(name){
+    if (document.querySelector('.kaN')) return;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var d = document.createElement('div'); d.className = 'kaN'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = '<div class="b"><h3>That name is taken</h3><p>' + (name ? '“' + name.replace(/[&<>]/g, '') + '” ' : 'This name ') +
+      'belongs to another player. Pick a different name, or if it’s you on another device, enter your player code. Your code is under 🏆 Leaders › My games on a device you’ve played on.</p>' +
+      '<input id="kaNc" maxlength="8" placeholder="Player code" autocomplete="off" aria-label="Player code"><div class="e" id="kaNe"></div>' +
+      '<div class="r"><button type="button" id="kaNx">Pick another name</button><button type="button" class="y" id="kaNy">Use code</button></div></div>';
+    document.body.appendChild(d);
+    function close(){ d.remove(); var i = document.getElementById('nm') || document.getElementById('lbName'); if (i) { try { i.focus(); i.select(); } catch(e){} } }
+    d.querySelector('#kaNx').onclick = close;
+    d.addEventListener('click', function(e){ if (e.target === d) close(); });
+    d.querySelector('#kaNy').onclick = function(){
+      var c = d.querySelector('#kaNc').value.trim(), e = d.querySelector('#kaNe'); if (!c) { e.textContent = 'Type your player code'; return; }
+      this.disabled = true; var b = this;
+      window.kaPlayer.link(c).then(function(n){
+        document.querySelectorAll('#nm,#lbName').forEach(function(i){ i.value = n; });
+        d.querySelector('.b').innerHTML = '<h3>You’re ' + String(n).replace(/[&<>]/g, '') + ' on this device</h3><p>This device now shares your name and leaderboard points. Post your score again.</p><div class="r"><button type="button" class="y">OK</button></div>';
+        d.querySelector('button').onclick = function(){ d.remove(); };
+      }).catch(function(err){ e.textContent = err.message; b.disabled = false; });
+    };
+  }
+  window.kaNameTaken = show;
+  window.fetch = function(input, init){
+    var p = realFetch(input, init);
+    try {
+      var url = typeof input === 'string' ? input : (input && input.url) || '', m = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+      if (m === 'POST' && url.indexOf('/rest/v1/') > -1 && url.indexOf('/rpc/') < 0) {
+        p.then(function(r){ if (r.status >= 400 && r.status < 500 && r.status !== 409) r.clone().json().then(function(j){
+          var msg = j && j.message || ''; if (msg.indexOf('Name taken') === 0) { var mm = msg.match(/"([^"]+)"/); show(mm ? mm[1] : ''); }
+        }).catch(function(){}); }).catch(function(){});
+      }
+    } catch(e){}
+    return p;
+  };
+})();

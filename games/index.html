@@ -89,6 +89,12 @@ a{color:inherit}
 .lbhow{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:600 .78rem/1.5 var(--body,system-ui);color:var(--ink)}
 .lbhow b{display:block;margin-bottom:2px}
 .lbmine a{color:var(--ink)}
+.lbcode{margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:14px;font:600 .84rem/1.45 var(--body,system-ui);color:var(--ink)}
+.lbcode b{display:block;font-weight:900;font-size:.95rem}.lbcode span{display:block;color:var(--mute)}
+.lbbig{font:900 1.6rem/1.2 ui-monospace,monospace;letter-spacing:.18em;margin:4px 0;color:var(--ink)}
+.lbcf{display:flex;gap:6px;margin-top:8px}.lbcf input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 1rem system-ui;letter-spacing:.12em;text-transform:uppercase}
+.lbcf button{padding:8px 14px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:800 .88rem system-ui;cursor:pointer}
+.lbce{color:#e5534b;font-weight:700;min-height:1.1em;margin-top:4px}
 </style></head><body>
 
 <style>
@@ -1371,9 +1377,15 @@ function mine(){const out=[];document.querySelectorAll('main a.game').forEach(a=
   if(!u.length)return '<div class="lbmsg">You haven’t finished a level today yet.<br>Pick any game below and play.</div>';
   return '<div class="lbmine">'+u.map(x=>`<div class="lbrow"><span class="r">✓</span><span><a href="${x[3]}">${esc(x[0])}</a><small>${x[1]} of ${x[2]} level${x[2]===1?'':'s'} done today</small></span><span class="pts">${x[1]}/${x[2]}</span></div>`).join('')+'</div>'+(g('hd-name')?'':'<div class="lbmsg">Tip: save a leaderboard name in any game so your levels count here.</div>');}
 let tab='day';
+function meBox(){const box=$('lbMe');if(!box||!window.kaPlayer)return;
+  const form='<div class="lbcode"><b>Playing on another device?</b><span>Enter your player code there to keep the same name and combine points.</span><div class="lbcf"><input id="lbCode" maxlength="8" placeholder="Player code" autocomplete="off" aria-label="Player code"><button type="button" id="lbCodeGo">Use code</button></div><div class="lbce" id="lbCodeE"></div></div>';
+  kaPlayer.me().then(p=>{box.innerHTML=(p?`<div class="lbcode"><b>You’re ${esc(p.name)}</b><span>Your player code</span><div class="lbbig">${esc(p.code)}</div><span>Enter it on your other phones or tablets so they count as you${p.devices>1?` (${p.devices} devices linked)`:''}. Keep it to yourself.</span></div>`:'')+form;
+    $('lbCodeGo').onclick=function(){const c=$('lbCode').value.trim(),e=$('lbCodeE');if(!c){e.textContent='Type a player code';return;}this.disabled=true;
+      kaPlayer.link(c).then(n=>{Object.keys(cache).forEach(k=>delete cache[k]);e.textContent='';box.innerHTML=`<div class="lbcode"><b>This device is now ${esc(n)}</b><span>Your levels here count toward ${esc(n)}’s points.</span></div>`;}).catch(err=>{e.textContent=err.message;this.disabled=false;});};
+  }).catch(()=>{box.innerHTML='';});}
 async function show(t){tab=t;document.querySelectorAll('.lbtabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
   $('lbSub').textContent=t==='day'?'All games · today':t==='week'?'All games · Monday to today':'Levels you finished today on this device';
-  const B=$('lbBody');if(t==='mine'){B.innerHTML=mine();return;}
+  const B=$('lbBody');if(t==='mine'){B.innerHTML=mine()+'<div id="lbMe"></div>';meBox();return;}
   B.innerHTML='<div class="lbmsg">Loading…</div>';
   try{const L=await fetchL(t);if(tab===t)B.innerHTML=rows(L);}catch(e){if(tab===t)B.innerHTML='<div class="lbmsg">Leaders can’t load right now. Check your connection and try again.</div>';}}
 function open_(){$('lbSheet').classList.add('on');document.body.style.overflow='hidden';show(tab);}
@@ -1386,4 +1398,5 @@ fetchL('day').then(L=>{if(!L.length||L[0].players<3)return;const me=L.find(x=>x.
   $('lbWho').innerHTML=L.filter(x=>x.rk<=3).map(x=>`<span>${m[x.rk-1]} ${esc(x.name)} ${x.pts}</span>`).join('')+(me?`<span>You #${me.rk}</span>`:'');$('lbStrip').hidden=false;}).catch(()=>{});
 if(!URL_||!KEY)$('lbPill').hidden=true;
 })();</script>
+<script src="/names.js"></script>
 </body></html>
