@@ -1157,17 +1157,12 @@ const tTimes = get('hd-times') || {}, tRun = get('hd-run') || {};
 const tallyDone = l => { const k = `${ymd}:${l}-0`, t = tTimes[k], r = tRun[k]; return !!((t && t.best) || (r && (r.solved || r.peeked))); };
 const stFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && (s.st === 'done' || s.st === 'rev')); };
 const doneFor = pre => l => { const s = get(`${pre}-${DAY}-${l}`); return !!(s && s.done); };
-[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['postsLv', stFor('kpst2')], ['junctionLv', stFor('kjn1')], ['tumbleLv', stFor('ktb2')], ['stackLv', stFor('kst1')], ['shoeLv', stFor('ksh1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')], ['traceLv', stFor('kw1')], ['wordliteLv', stFor('kwl1')], ['spokesLv', stFor('kpk1')], ['linkupLv', stFor('klu1')], ['lineupLv', stFor('kln1')], ['strikeLv', stFor('kst2')], ['snapshotLv', stFor('ksn1')], ['unfoldLv', stFor('kuf1')], ['twistLv', stFor('ktw1')], ['exitwordsLv', stFor('kex1')], ['herdLv', stFor('khd1')], ['bounceLv', stFor('kbo1')], ['creaseLv', stFor('kcr1')], ['keypadLv', stFor('kkp1')], ['wordscalesLv', stFor('kws1')], ['sparkLv', stFor('ksp1')], ['rainLv', stFor('krn1')], ['huddleLv', stFor('khu1')], ['eightsLv', stFor('kei1')], ['dropLv', stFor('kdr1')], ['chompLv', stFor('kch1')]].forEach(([id, isDone]) => {
+[['tallyLv', tallyDone], ['splitLv', doneFor('ks1')], ['postsLv', stFor('kpst2')], ['junctionLv', stFor('kjn1')], ['tumbleLv', stFor('ktb2')], ['stackLv', stFor('kst1')], ['shoeLv', stFor('ksh1')], ['balanceLv', doneFor('kb1')], ['rippleLv', stFor('kr1')], ['tiltLv', stFor('kt1')], ['traceLv', stFor('kw1')], ['wordliteLv', stFor('kwl1')], ['spokesLv', stFor('kpk1')], ['linkupLv', stFor('klu1')], ['lineupLv', stFor('kln1')], ['strikeLv', stFor('kst2')], ['snapshotLv', stFor('ksn1')], ['unfoldLv', stFor('kuf1')], ['twistLv', stFor('ktw1')], ['exitwordsLv', stFor('kex1')], ['herdLv', stFor('khd1')], ['bounceLv', stFor('kbo1')], ['creaseLv', stFor('kcr1')], ['keypadLv', stFor('kkp1')], ['wordscalesLv', stFor('kws1')], ['sparkLv', stFor('ksp1')], ['rainLv', stFor('krn1')], ['huddleLv', stFor('khu1')], ['eightsLv', stFor('kei1')], ['dropLv', stFor('kdr1')], ['chompLv', stFor('kch1')], ['stickyLv', stFor('kstk3')]].forEach(([id, isDone]) => {
   const done = lv.map(l => { try { return isDone(l); } catch(e){ return false; } });
   const n = done.filter(Boolean).length, box = $(id); box.textContent = '';
   done.forEach((d, i) => { const e = document.createElement('i'); if (d) e.className = 'done'; e.title = names[i] + (d ? ': done' : ''); box.appendChild(e); });
   const t = document.createElement('span'); t.textContent = n === 4 ? 'All done' : n ? `${n}/4` : ''; t.title = '4 levels today'; box.appendChild(t);
 });
-
-// Sticky has one daily game: one dot
-(() => { const box = $('stickyLv'); if (!box) return; const s = get(`kstk3-${DAY}-easy`); const d = !!(s && (s.st === 'done' || s.st === 'rev'));
-  box.textContent = ''; const e = document.createElement('i'); if (d) e.className = 'done'; e.title = 'Daily' + (d ? ': done' : ''); box.appendChild(e);
-  const t = document.createElement('span'); t.textContent = d ? (s.st === 'done' ? 'Done' : 'Played') : ''; t.title = 'One batter a day'; box.appendChild(t); })();
 
 // Day streak per game, shown at the right of the level dots (hidden at 0)
 const ymdOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
