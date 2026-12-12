@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T23:39:45.872Z",
+ "updated": "2026-12-12T14:53:06.417Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,54 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10025494-1797003000-1797008400@www.prospectpark.org",
-   "title": "Grand Army Plaza Menorah Lighting",
-   "start": "2026-12-11T15:30:00",
-   "end": "2026-12-11T17:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "The Largest Menorah in Brooklyn has been towering over New York since 1985 and is a must on everyone’s calendar, Jews and non-Jews alike. Every night of Chanukah, thousands celebrate with the accompaniment of live music…",
-   "tags": [
-    "Free",
-    "Holiday"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2022/11/Screen-Shot-2022-11-11-at-3.37.40-PM.png",
-   "url": "https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-11/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "bp:85703-1797008400-1797017400@www.brooklynbp.nyc.gov",
-   "title": "Christmas Tree Lighting with Council Member Sandy Nurse",
-   "start": "2026-12-11T17:00:00",
-   "end": "2026-12-11T19:30:00",
-   "allDay": false,
-   "location": "",
-   "summary": "Join us at Lower Highland Park Playground for live music, giveaways, hot chocolate, free ice. skating, and pictures with Santa! 📅 Friday, December 11 ⏰ 5:00 PM – 7:30 PM 📍Lower Highland Park Playground, Elton & Jamaica…",
-   "tags": [],
-   "image": null,
-   "url": "https://www.brooklynbp.nyc.gov/event/christmas-tree-lighting-with-council-member-sandy-nurse/",
-   "source": "bp",
-   "canceled": false
-  },
-  {
-   "id": "permits:992730",
-   "title": "Our Lady of Guadalupe",
-   "start": "2026-12-11T20:15:00",
-   "end": "2026-12-11T21:15:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Bleecker Street between Wyckoff Avenue and Irving Avenue",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
   {
    "id": "ppa:10001092-1797062400-1797091200@www.prospectpark.org",
    "title": "Greenmarket at Grand Army Plaza",
