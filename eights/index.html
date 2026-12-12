@@ -125,12 +125,12 @@ body:not(.welcoming) .welcome{display:none}
 .esuits.on{display:flex}
 .esuits button{width:56px;height:56px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:30px;cursor:pointer}
 .esuits button.red{color:#d0302a}
-.ehand{perspective:600px;margin:12px auto 0;display:flex;flex-direction:column;gap:6px;align-items:center}
-.erow{display:flex;justify-content:center;transform-style:preserve-3d;transform:rotateX(14deg);pointer-events:none}
-.erow .ecard{pointer-events:auto}
-.erow .ecard{margin:0 -7px;cursor:pointer;transform:translateY(var(--ty)) rotateZ(var(--rz));transition:transform .18s ease;box-shadow:0 6px 10px rgba(0,0,0,.18);border-radius:8px}
-.erow .ecard:hover{transform:translateY(calc(var(--ty) - 10px)) rotateZ(var(--rz)) translateZ(20px)}
-.erow .ecard.pick{transform:translateY(calc(var(--ty) - 18px)) rotateZ(var(--rz)) translateZ(30px);outline:3px solid #f6c344;outline-offset:2px}
+.ehand{margin:12px auto 0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.erow{display:flex;justify-content:center}
+.erow .ecard{margin:0 -7px;cursor:pointer;transform:translateY(var(--ty)) rotate(var(--rz));transition:transform .18s ease;box-shadow:0 6px 10px rgba(0,0,0,.18);border-radius:8px;transform-style:flat}
+.erow .ecard .eb{display:none}
+@media (hover:hover){.erow .ecard:hover{transform:translateY(calc(var(--ty) - 10px)) rotate(var(--rz))}}
+.erow .ecard.pick{transform:translateY(calc(var(--ty) - 18px)) rotate(var(--rz));outline:3px solid #f6c344;outline-offset:2px}
 .erow .ecard.no{animation:eno .32s}
 @keyframes eno{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 .ectl{display:flex;justify-content:center;margin:12px auto 0}

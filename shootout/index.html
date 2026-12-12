@@ -114,8 +114,10 @@ body:not(.welcoming) .welcome{display:none}
 .snet.side.l{left:0;transform:rotateY(90deg)}
 .snet.side.r{right:-70px;transform-origin:0 50%;left:auto;transform:translateX(-70px) rotateY(90deg)}
 .snet.side.r{left:100%;right:auto}
-.szones{position:absolute;inset:0;display:grid;grid-template:repeat(2,1fr)/repeat(3,1fr);transform:translateZ(2px)}
-.szone{border:1.5px dashed rgba(20,40,60,.45);background:rgba(255,255,255,.18);cursor:pointer;margin:0;padding:0}
+.sgoal{pointer-events:none}
+.sflat{position:absolute;left:12%;right:12%;top:18%;height:42%;z-index:4}
+.szones{position:absolute;inset:0;display:grid;grid-template:repeat(2,1fr)/repeat(3,1fr)}
+.szone{touch-action:manipulation;border:1.5px dashed rgba(20,40,60,.45);background:rgba(255,255,255,.18);cursor:pointer;margin:0;padding:0}
 .szones.ask .szone{animation:szp 1.6s ease-in-out infinite}
 @keyframes szp{50%{background:rgba(255,210,63,.32)}}
 .szone.on{background:rgba(255,210,63,.35);border:2px solid #b8860b}
@@ -268,9 +270,8 @@ body:not(.welcoming) .welcome{display:none}
       <div class="snet back" aria-hidden="true"></div><div class="snet side l" aria-hidden="true"></div><div class="snet side r" aria-hidden="true"></div>
       <div class="spost l" aria-hidden="true"></div><div class="spost r" aria-hidden="true"></div><div class="sbar" aria-hidden="true"></div>
       <div class="skeeper dx" id="skeeper" aria-hidden="true"><svg viewBox="0 0 60 80"><circle cx="30" cy="12" r="9" fill="#f2c79a" stroke="#141414" stroke-width="2.5"/><path d="M14 30 Q30 20 46 30 L42 56 L18 56 Z" fill="#ffd23f" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 30 L2 14 M46 30 L58 14" stroke="#141414" stroke-width="7" stroke-linecap="round"/><circle cx="2" cy="13" r="5" fill="#3ec46d" stroke="#141414" stroke-width="2"/><circle cx="58" cy="13" r="5" fill="#3ec46d" stroke="#141414" stroke-width="2"/><path d="M22 56 L18 78 M38 56 L42 78" stroke="#141414" stroke-width="7" stroke-linecap="round"/></svg></div>
-      <div class="szones" id="szones"></div>
-      <div class="sball" id="sball" aria-hidden="true"></div>
     </div>
+    <div class="sflat"><div class="szones" id="szones"></div><div class="sball" id="sball" aria-hidden="true"></div></div>
     <div class="sres" id="sresult"></div>
   </div>
   <div class="sdive" id="sdive"><button class="btn" type="button" data-d="0">← Dived left</button><button class="btn" type="button" data-d="1">• Stayed</button><button class="btn" type="button" data-d="2">Dived right →</button></div>
