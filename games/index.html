@@ -1258,7 +1258,7 @@ b.onclick=async()=>{ev('app_install_tap');if(dp){dp.prompt();try{const r=await d
 document.getElementById('appClose').onclick=()=>{sh.hidden=true;};sh.onclick=e=>{if(e.target===sh)sh.hidden=true;};
 addEventListener('appinstalled',()=>{b.hidden=true;ev('app_installed');});})();</script>
 <script>(function(){/* Trending: hard-coded for now. Edit this list to change it. */
-const TREND=['drop','chomp','tally','eights','split','sticky','lineup','junction','stack'],NEW=['drop','chomp','eights','huddle'],row=document.getElementById('trendRow');if(!row)return;
+const TREND=['tally','eights','split','sticky','lineup','junction','stack'],NEW=['drop','chomp','eights','huddle'],row=document.getElementById('trendRow');if(!row)return;
 for(let i=TREND.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[TREND[i],TREND[j]]=[TREND[j],TREND[i]];}
 TREND.forEach((g,i)=>{const src=document.querySelector('a.game.'+g);if(!src)return;
   const a=document.createElement('a');a.className='tcard '+g;a.href=src.getAttribute('href');
@@ -1397,6 +1397,7 @@ document.querySelectorAll('.lbtabs button').forEach(b=>b.onclick=()=>show(b.data
 fetchL('day').then(L=>{if(!L.length||L[0].players<3)return;const me=L.find(x=>x.is_me),m=['🥇','🥈','🥉'];
   $('lbWho').innerHTML=L.filter(x=>x.rk<=3).map(x=>`<span>${m[x.rk-1]} ${esc(x.name)} ${x.pts}</span>`).join('')+(me?`<span>You #${me.rk}</span>`:'');$('lbStrip').hidden=false;}).catch(()=>{});
 if(!URL_||!KEY)$('lbPill').hidden=true;
+if(location.hash==='#leaders'){open_();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
 })();</script>
 <script src="/names.js"></script>
 </body></html>

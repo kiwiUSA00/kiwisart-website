@@ -50,4 +50,22 @@
     } catch(e){}
     return p;
   };
+
+  /* link every game's leaderboard to the all-games board on the hub */
+  function addAll(){
+    if (location.pathname.indexOf('/games') === 0) return;
+    var boxes = [], m = document.querySelector('#mLb .sheet'); if (m) boxes.push(m);
+    var ls = document.getElementById('lbSheet'); if (ls && ls.children.length) boxes.push(ls);
+    var t = document.getElementById('modal'); if (t && t.querySelector('[data-lbl]')) boxes.push(t.querySelector('.sheet,[role=dialog]') || t);
+    boxes.forEach(function(b){
+      if (b.querySelector('.kaAll')) return;
+      var a = document.createElement('a'); a.className = 'kaAll'; a.href = '/games/#leaders'; a.textContent = '🏆 All-games leaders ›';
+      a.style.cssText = 'display:block;text-align:center;margin:10px auto 6px;font-weight:800;font-size:.92rem;color:inherit;text-decoration:underline;text-underline-offset:3px';
+      var close = null; b.querySelectorAll('button').forEach(function(x){ if (/^close$/i.test((x.textContent || '').trim())) close = x; });
+      if (close && close.parentNode) close.parentNode.insertBefore(a, close); else b.appendChild(a);
+    });
+  }
+  var addT = 0;
+  function watch(){ addAll(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(addAll, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();
