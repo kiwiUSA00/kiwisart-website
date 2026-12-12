@@ -145,7 +145,8 @@ body:not(.welcoming) .welcome{display:none}
 .ltray.full{background:linear-gradient(#e0605f,#b83a3a)}
 .lslot{display:grid;place-items:center;min-width:calc(var(--hs)*2 + 6px);height:calc(var(--hs) + 8px);border-radius:7px;background:rgba(0,0,0,.2);box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
 .lslot .dm.pop{animation:lnew .45s ease-out}
-.tpick{display:flex;flex-direction:column;gap:6px;margin:8px auto 0;align-items:center}
+.tpick{display:flex;flex-direction:column;gap:6px;margin:0 auto 8px;align-items:center;padding:8px 10px;border-radius:14px;border:2px solid #ffd23f;background:color-mix(in srgb,#ffd23f 14%,var(--card));width:min(100% - 12px,440px);box-sizing:border-box}
+.tpick .pcancel{min-height:32px;padding:3px 12px;font-size:.82rem;border-width:1.5px}
 .tpick p{margin:0;font:800 .88rem var(--body);color:var(--ink)}
 .tpick div{display:flex;gap:8px}
 .tpick button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:900 .95rem var(--body);cursor:pointer}
@@ -266,8 +267,9 @@ body:not(.welcoming) .welcome{display:none}
   <div class="steps" id="steps"><ol><li data-s="1">Tap a free domino</li><li data-s="2">Match an end</li><li data-s="3">Lay them all</li></ol><p id="stepTxt" aria-live="polite"></p></div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="lline" id="lLine" aria-label="The line"></div>
+  <div class="tpick" id="lPick" hidden></div>
   <div class="lpiles" id="lPiles"></div>
-  <div class="ltraywrap"><div class="tlab"><span>Tray</span><span id="lCount"></span></div><div class="ltray" id="lTray"></div><div class="tpick" id="lPick" hidden></div></div>
+  <div class="ltraywrap"><div class="tlab"><span>Tray</span><span id="lCount"></span></div><div class="ltray" id="lTray"></div></div>
   <div class="ectl"><button class="btn" id="lUndo" type="button">↩ Take back</button></div>
 
   <div class="ad" id="ad2"></div>
@@ -472,33 +474,33 @@ function render(fx){const p=S.p,st=LN.sim(p,S.mv),play=S.st==='play';sizes();
   st.line.forEach((d,k)=>{const e=dmEl(d.a,d.b);if(k===0||k===st.line.length-1)e.classList.add('end');if(fx&&fx.t===d.t)e.classList.add('new');ln.appendChild(e);});
   ln.appendChild(lab(st.R+' ▶'));
   const om=S.order?orderMap():null;
-  const live=play&&!st.res&&!pend&&!anim;
+  const live=play&&!st.res&&!anim;
   const box=$('lPiles');box.innerHTML='';
   p.p.forEach((pl,i)=>{const col=document.createElement('div');col.className='lpile'+(st.h[i]?'':' empty');
     for(let j=0;j<st.h[i];j++){const t=pl[j],[a,b]=LN.T[t],free=j===st.h[i]-1,e=dmEl(a,b,free?'free':'cov');
       if(free&&live){e.setAttribute('role','button');e.tabIndex=0;e.onclick=()=>tapPile(i);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tapPile(i);}};}
       if(om&&om[t]){const o=document.createElement('b');o.className='ord'+(om[t].tr?' tr':'');o.textContent=om[t].n;e.appendChild(o);}
-      e.dataset.i=i;col.appendChild(e);}
+      if(free&&pend&&pend.kind===0&&pend.x===i)e.classList.add('hint');e.dataset.i=i;col.appendChild(e);}
     box.appendChild(col);});
   // piles are drawn front-last: put the free domino at the bottom of each column
   const tr=$('lTray');tr.innerHTML='';tr.classList.toggle('full',st.tray.length>=p.T);
   for(let k=0;k<p.T;k++){const sl=document.createElement('div');sl.className='lslot';const t=st.tray[k];
-    if(t!=null){const [a,b]=LN.T[t],e=dmEl(a,b);const ok=LN.ends(t,st.L,st.R).length>0;
+    if(t!=null){const [a,b]=LN.T[t],e=dmEl(a,b);const ok=LN.ends(t,st.L,st.R).length>0;if(pend&&pend.t===t)e.classList.add('hint');
       if(ok&&live){e.classList.add('play');e.setAttribute('role','button');e.tabIndex=0;e.onclick=()=>tapTray(t);}
       if(fx&&fx.tray===t)e.classList.add('pop');e.dataset.t=t;sl.appendChild(e);}
     tr.appendChild(sl);}
   const n=st.left+st.tray.length;$('lCount').textContent=st.tray.length+' / '+p.T+' slots · '+n+' to lay';
   $('lUndo').disabled=!play||(!S.mv.length&&!pend)||anim;
-  const pk=$('lPick');if(pend){pk.hidden=false;const [a,b]=LN.T[pend.t];pk.innerHTML=`<p>${a}–${b} fits both ends. Which end?</p><div></div>`;
-    [[0,'◀ Left end ('+st.L+')'],[1,'Right end ('+st.R+') ▶']].forEach(([e,txt])=>{const bt=document.createElement('button');bt.type='button';bt.dataset.e=e;bt.textContent=txt;bt.onclick=()=>commit(pend.kind,pend.x,e);pk.lastChild.appendChild(bt);});}
+  const pk=$('lPick');if(pend){pk.hidden=false;const [a,b]=LN.T[pend.t];pk.innerHTML=`<p>${a}–${b} fits both ends. Which end?</p><div></div><button type="button" class="pcancel">Cancel</button>`;pk.querySelector('.pcancel').onclick=()=>{pend=null;render();updateUI();};
+    [[0,'◀ Left end ('+st.L+')'],[1,'Right end ('+st.R+') ▶']].forEach(([e,txt])=>{const bt=document.createElement('button');bt.type='button';bt.dataset.e=e;bt.textContent=txt;bt.onclick=()=>commit(pend.kind,pend.x,e);pk.querySelector('div').appendChild(bt);});}
   else{pk.hidden=true;pk.innerHTML='';}
   return st;}
-function tapPile(i){if(!S||S.st!=='play'||anim||busy||pend)return;const st=LN.sim(S.p,S.mv);if(st.res||!st.h[i])return;
+function tapPile(i){if(!S||S.st!=='play'||anim||busy)return;if(pend){const same=pend.kind===0&&pend.x===i;pend=null;if(same){render();updateUI();return;}}const st=LN.sim(S.p,S.mv);if(st.res||!st.h[i])return;
   const t=S.p.p[i][st.h[i]-1];startPlay();
   if(LN.fits(t,st.L,st.R)){const o=LN.ends(t,st.L,st.R);if(o.length>1){pend={kind:0,x:i,t};render();updateUI();return;}commit(0,i,o[0]);return;}
   if(st.tray.length>=S.p.T){say("It doesn't match an end and the tray is full.",2200,'warn');return;}
   commit(0,i,-1);}
-function tapTray(t){if(!S||S.st!=='play'||anim||busy||pend)return;const st=LN.sim(S.p,S.mv);const o=LN.ends(t,st.L,st.R);if(!o.length)return;startPlay();
+function tapTray(t){if(!S||S.st!=='play'||anim||busy)return;if(pend){const same=pend.kind===1&&pend.x===t;pend=null;if(same){render();updateUI();return;}}const st=LN.sim(S.p,S.mv);const o=LN.ends(t,st.L,st.R);if(!o.length)return;startPlay();
   if(o.length>1){pend={kind:1,x:t,t};render();updateUI();return;}commit(1,t,o[0]);}
 function commit(kind,x,e){const before=LN.sim(S.p,S.mv);const t=kind===0?S.p.p[x][before.h[x]-1]:x;pend=null;S.mv.push([kind,x,e]);save();const st=LN.sim(S.p,S.mv);
   render(e<0?{tray:t}:{t});updateUI();if(st.res==='win'){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},650);}}
@@ -520,7 +522,7 @@ function updateUI(){hintMeter();const st=LN.sim(S.p,S.mv);
   if(S.st==='rev'){step(0,'Revealed: take the dominoes in number order. Orange ones wait in the tray first.');setMsg(S.mine?'Tap My board to compare.':'');return;}
   if(S.st!=='play'){step(3,'All laid!');setMsg('');return;}
   setMsg('');
-  if(pend){step(2,'It fits both ends. Pick one.');return;}
+  if(pend){step(2,'It fits both ends: pick Left or Right in the yellow box, or tap another domino.');return;}
   if(st.res==='stuck'){step(0,'Stuck: nothing can move. Tap Take back.');return;}
   if(st.res==='win'){step(3,'All laid!');return;}
   if(!S.mv.length){step(1,`Tap the bottom domino of any pile. The line's ends are ${st.L} and ${st.R}.`);return;}
