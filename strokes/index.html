@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Strokes"><meta name="description" content="A new card golf puzzle every day. Every column of your grid needs a matching pair; each swap with the face-up stock is a stroke. Read the cards coming, pick the right order and hole out at or under par. Free, no sign-up."><meta property="og:title" content="Strokes – Free Daily Card Golf Puzzle"><meta property="og:description" content="Pair every column. Beat par. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Strokes, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
+<title>Strokes · Free Daily Card Golf Puzzle | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+/* step guide, shared look */
+.steps{width:min(100% - 12px,440px);margin:2px auto 0}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;gap:4px;counter-reset:st}
+.steps li{flex:1;counter-increment:st;display:flex;align-items:center;gap:4px;padding:3px 5px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--mute);font:800 .68rem/1.15 var(--body)}
+.steps li::before{content:counter(st);flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:900 .7rem var(--body)}
+.steps li.on{border-color:var(--ink);background:#ffd23f;color:#141414}.steps li.on::before{background:#141414;color:#ffd23f}
+.steps li.done{color:var(--ink)}.steps li.done::before{content:'✓';background:#3ec46d;color:#fff}
+.steps p{margin:4px 0 0;text-align:center;font:800 .9rem/1.25 var(--body);color:var(--ink);min-height:2.5em}
+.pulse{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,.0)}50%{box-shadow:0 0 0 6px rgba(255,196,0,.55)}}
+.ecard{width:50px;height:70px;position:relative;flex:none;-webkit-tap-highlight-color:transparent}
+.ecard .ef,.ecard .eb{position:absolute;inset:0;border-radius:8px;border:2px solid #141414;box-sizing:border-box}
+.ecard .ef{background:#fffdf7;color:#141414;display:flex;align-items:center;justify-content:center}
+.ecard .eb{display:none;background:repeating-linear-gradient(45deg,#3a6ed8 0 6px,#2a57b5 6px 12px)}
+.ecard.red .ef{color:#d0302a}
+.ecard .ef span{font-size:24px;line-height:1}
+.ecard .ef b{position:absolute;left:4px;top:3px;font:900 13px/1 var(--body);display:flex;flex-direction:column;align-items:center}
+.ecard .ef b i{font-style:normal;font-size:10px}
+.ecard .ef b.bt{display:none}
+.etable{position:relative;perspective:760px;perspective-origin:50% -10%;width:min(100% - 4px,420px);margin:4px auto 0;height:var(--fh,262px)}
+.efelt{position:relative;margin:0 auto;width:96%;height:var(--fh,262px);box-sizing:border-box;border-radius:24px;transform:rotateX(20deg);transform-origin:50% 0;padding:8px 10px;
+  background:radial-gradient(ellipse at 50% 35%,#34a86c,#1d6d44 75%);border:7px solid #6b4a2a;box-shadow:inset 0 0 30px rgba(0,0,0,.35),0 14px 20px rgba(0,0,0,.25),0 7px 0 #4a3119}
+.sscore{display:flex;justify-content:center;gap:14px;margin:2px auto 2px;font:800 .82rem var(--body);color:var(--mute)}.sscore b{color:var(--ink);font-size:1rem}
+.sstock{position:relative;display:flex;align-items:center;gap:6px;height:72px}
+.slab{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font:900 .7rem var(--body);letter-spacing:.12em;opacity:.85}
+.srow{flex:1;display:flex;align-items:center;gap:0;min-width:0;overflow:hidden;padding:4px 2px}
+.srow .ecard.top{width:46px;height:64px;box-shadow:0 0 0 3px #ffd23f,0 6px 0 rgba(0,0,0,.25);border-radius:8px;margin-right:10px}
+.srow .ecard.q{width:32px;height:46px;margin-right:-8px;box-shadow:0 3px 0 rgba(0,0,0,.25);border-radius:7px}
+.srow .ecard.q .ef span{font-size:15px}.srow .ecard.q .ef b{font-size:10px;left:3px;top:2px}.srow .ecard.q .ef b i{font-size:8px}
+.ecard.hint{box-shadow:0 0 0 4px #ffd23f,0 0 14px 4px rgba(255,210,63,.8)!important;animation:pulse 1.1s infinite}
+.sgrid{display:grid;grid-template-columns:repeat(var(--sc,4),48px);grid-template-rows:66px 66px 16px;gap:6px 10px;justify-content:center;margin-top:8px}
+.gcard{width:48px;height:66px;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.28);border-radius:8px;transition:transform .15s}
+.gcard:active{transform:translateY(3px)}
+.gcard.paired .ef{background:linear-gradient(160deg,#fffdf7,#d9f5dd)}
+.gcard.pop{animation:spop .35s ease-out}
+@keyframes spop{from{transform:translateY(-14px) scale(1.08)}}
+.sflag{text-align:center;font-size:13px;line-height:16px;opacity:.18;filter:grayscale(1)}.sflag.on{opacity:1;filter:none}
+.ectl{position:relative;z-index:5;display:flex;justify-content:center;gap:8px;margin:34px auto 6px}
+#msg:empty{min-height:0;margin:0}
+.steps p{min-height:0}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
+
+</style><style>/* level buttons: two per row, to leave room for ads */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+</style>
+
+<link rel="canonical" href="https://kiwisart.com/strokes/"><meta property="og:url" content="https://kiwisart.com/strokes/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/strokes.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Strokes: Pair every column. Beat par."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Strokes – Free Daily Card Golf Puzzle"><meta name="twitter:description" content="A new card golf puzzle every day. Every column of your grid needs a matching pair; each swap with the face-up stock is a stroke. Read the cards coming, pick the right order and hole out at or under par. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/strokes.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Strokes", "url": "https://kiwisart.com/strokes/", "description": "A new card golf puzzle every day. Every column of your grid needs a matching pair; each swap with the face-up stock is a stroke. Read the cards coming, pick the right order and hole out at or under par. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/strokes.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Strokes", "item": "https://kiwisart.com/strokes/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Strokes logo: two columns of paired cards and a golf flag">
+<svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="105" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="4"><rect x="40" y="30" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="40" y="110" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="104" y="30" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="104" y="110" width="56" height="76" rx="9" fill="#fffdf7"/></g>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle"><text x="68" y="80" fill="#141414">7</text><text x="68" y="160" fill="#d0302a">7</text><text x="132" y="80" fill="#d0302a">K</text><text x="132" y="160" fill="#141414">K</text></g>
+  <g class="ec1"><path d="M196 186V40" stroke="#141414" stroke-width="5" stroke-linecap="round"/><path d="M198 42l40 16-40 16z" fill="#e5484a" stroke="#141414" stroke-width="4" stroke-linejoin="round"/></g>
+  <ellipse cx="196" cy="186" rx="20" ry="5" fill="#141414"/>
+</svg>
+  </div>
+  <p class="umb">Games</p><h1>Strokes</h1>
+  <p class="tag">Pair every column. Beat par.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
+</section>
+
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand">
+      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="4"><rect x="10" y="14" width="26" height="36" rx="5" fill="#fff"/><rect x="10" y="54" width="26" height="36" rx="5" fill="#fff"/><rect x="40" y="14" width="26" height="36" rx="5" fill="#fff"/><rect x="40" y="54" width="26" height="36" rx="5" fill="#fff"/></g><path d="M78 90V20l16 8-16 8" fill="#e5484a" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><g font-family="system-ui" font-weight="900" font-size="18" text-anchor="middle" fill="#141414"><text x="23" y="38">7</text><text x="23" y="78">7</text><text x="53" y="38">K</text><text x="53" y="78" fill="#d0302a">K</text></g></svg>
+      <div><p class="umb">Games</p><h1>Strokes</h1><p class="day" id="dayChip"></p></div>
+    </div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar" id="bar">
+    <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
+    <button class="btn" id="bHint" type="button">Hint</button>
+    <button class="btn reveal" id="bReveal" type="button">Reveal</button>
+  </div>
+  <div class="steps" id="steps"><ol><li data-s="1">Read the stock</li><li data-s="2">Tap a card to swap</li><li data-s="3">Pair every column</li></ol><p id="stepTxt" aria-live="polite"></p></div>
+  <p class="status" id="msg" aria-live="polite"></p>
+  <div class="sscore" id="sScore"></div>
+  <div class="etable"><div class="efelt" id="sFelt"><div class="sstock" id="sStock" aria-label="Stock, top card first"></div><div class="sgrid" id="sGrid" aria-label="Your grid"></div></div></div>
+  <div class="ectl"><button class="btn" id="sLay" type="button">Lay up ↓</button><button class="btn" id="sUndo" type="button">↩ Take back</button><button class="btn" id="sWatch" type="button" hidden>▶ Watch par</button></div>
+
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div>
+  <h2 id="howTitle">Pair every column</h2>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}</style>
+  <p class="hi"><b>Goal:</b> card golf. Make every column of your grid a matching pair (same rank, any suit) in as few strokes as you can.</p>
+  <ol class="hs"><li><span class="n">1</span><span>The stock is face up: you can see every card coming, top card first</span></li><li><span class="n">2</span><span>Tap a grid card to <b>swap</b> it with the top stock card. Your old card goes to the <b>bottom</b> of the stock, so it comes round again</span></li><li><span class="n">3</span><span><b>Lay up</b> sends the top card to the bottom. Every swap or lay-up is one stroke</span></li></ol>
+  <div class="hk"><span>Par = the fewest strokes possible</span><span>Finish within the stroke limit</span><span>No adding up, just pairs</span></div>
+<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+</div></div>
+
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow">Puzzle complete</div>
+  <h2 id="wTitle">Holed out!</h2>
+  <p class="wsent" id="wSent"></p>
+  <div class="big" id="wTime">0:00</div>
+  <span class="badge" id="wBadge">Solved</span>
+  <div class="cstats"><div class="cstat"><b id="wHints">0</b><span>Hints</span></div><div class="cstat"><b id="wMist">0</b><span>Take-backs</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div><div class="cstat"><b id="wStreak">0</b><span>Streak</span></div></div>
+  <div class="lbask" id="gp">
+    <h3>🏆 Get on today's leaderboard</h3>
+    <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
+    <p class="lbn" id="postNote"></p>
+  </div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts">
+    <button class="btn primary" id="bShare" type="button">Share</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
+    <button class="btn" id="bNext" type="button">Next level</button>
+    <button class="btn" id="bWHome" type="button">Home</button>
+  </div>
+  <div class="ad" id="ad3"></div>
+</div></div>
+
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Leaderboard</div>
+  <div class="lbtabs" id="lbLv"></div>
+  <div class="lbtabs" id="lbRange"><button class="lbt" data-r="1" aria-pressed="true">Today</button><button class="lbt" data-r="7" aria-pressed="false">Last 7 days</button></div>
+  <div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../tally/config.js" onerror="void 0"></script>
+<script src="config.js" onerror="void 0"></script>
+<script>window.STROKES_BANK={"easy":["yTFEBm|zAkxj|3|2|312","QOtoqC|vTNrZ|3|2|534","efLbwn|kldma|4|2|0243","xNnubZ|ykYcM|3|2|351","QqzDAT|woecy|4|2|5403","EnUuyx|SkvzX|4|2|0402","RTFaGX|VQASE|4|2|2344","ipvBND|PQsCS|4|2|1050","YsJQLE|aRFvt|4|2|0024","fYWUdh|ZgXVa|3|2|420","EPxAwM|HNyzD|3|2|321","kbsuKm|tnZEF|3|2|024","jFHxCi|XwBVG|4|2|2015","AZwODv|txYBs|4|2|2343","RNkwnd|mgxil|4|2|1205","QxcabP|zoNRM|4|2|4223","FSgDOK|RICQB|3|2|420","pyWXlM|rYazw|4|2|3254","uSMeZb|OPvQN|4|2|2534","cRdOoq|TNefQ|3|2|405","klqrhn|QjoRm|4|2|0153","SYUILN|KJPZR|3|2|012","WXGivt|Fuhqr|3|2|510","daXZsY|PcWub|4|2|1351","oIcLgG|piEhf|3|2|312","geSdit|CfDhT|4|2|2051","PNdEAM|ZaFcO|4|2|1405","Mzfcnm|APeyC|4|2|3354","AXQUdE|WHVRa|3|2|024","UJwQbL|SyIZV|3|2|054","CKJmyW|LnIwX|3|2|405","zduGic|wsehg|3|2|354","cVUrqN|foMFe|3|2|312","qlgjJe|KiocW|3|2|153","FXIjaC|bhWKU|4|2|0045","neSQak|mlYZT|3|2|231","KJPSwR|IMZxb|4|2|3511","xScXaR|ZVdbr|3|2|105","qipwnI|oChDr|4|2|3245","AaYEHv|DtLFB|4|2|3211","ehljHT|czkwF|4|2|3154","opKbuY|LZrRq|3|2|504","VlUNOZ|WMbXo|3|2|312","mHQjie|GFEcS|4|2|0342","sdzeLb|KvwcI|3|2|135","PjIKLm|gNYJi|4|2|4355","unMNvq|seckP|4|2|3254","tBJNce|CKsfD|3|2|453","qlLAWE|BUDpH|4|2|2153","GecUhF|EXWid|4|2|2001","jfweUd|zckmn|4|2|5014","ebjEDB|FhGZA|4|2|0504","efbFCr|EAqZp|3|2|012","GkblHj|EngBZ|3|2|102","ieGdvs|Fjtgc|3|2|531","bsZvFM|aYGPN|3|2|351","XidHOD|CUNMG|3|2|231","Sevdbx|ZEsFR|4|2|1053","DImGyJ|ExwKn|4|2|0112","kaMhjn|OYdef|4|2|5403","fEdVRl|SXTke|4|2|0012","thBCoz|IwjvK|4|2|2243","TyXefS|cdUWz|3|2|015","VdlfHE|KnWGk|4|2|1531","ZGUHaE|WsYuv|4|2|5013","MAwJWR|KyLCN|4|2|0504","AvCtZe|HdaFB|4|2|0213","biAhmy|xZDjl|4|2|2344","cJmjhG|dLgfn|4|2|2405","LnmSRV|GFIWl|4|2|1432","iKfetj|cgJQW|3|2|024","AGjpwx|EFhrD|4|2|0450","JYOzuS|tRayx|4|2|0240","ZMmklx|wBCaA|4|2|2143","lbGaUx|VXnzH|4|2|1132","hXVoTf|pUWng|3|2|045","mBDRfK|zAdkC|4|2|1513","jCONID|gMJfK|3|2|351","KGMrAp|JIqFC|4|2|0324","yFJpKT|ESrQL|3|2|420","fGEswh|cyxgv|4|2|3112","eMWXzJ|yKOwc|4|2|0243","maBOkc|CoMYA|4|2|5004","edonBf|cDmrT|3|2|210","ZlkBcd|nfYqD|3|2|423","QvHjSl|TEgnm|3|2|150","qCAyFI|pHRTB|4|2|3125","hDXbZn|mcjCe|4|2|2334","EAbUwy|BzKVL|4|2|4200","PlWmGO|UNknV|3|2|534","uCvDEh|SAQiR|4|2|0432","KdroQV|LSXUR|3|2|312","slbVFU|nEvaW|4|2|1135","HnAxpF|mrqwB|4|2|4250","hSBtgw|TCzyj|4|2|4503","Zwuosh|pitqY|3|2|021","kIsjzm|lyugh|3|2|315","baHIBe|cALEK|3|2|210","jGQToJ|SKLRF|4|2|0145","uLyFHX|jwIsz|4|2|3543","DyKvoq|BLAsr|4|2|1540","mYQRXF|VTrpl|4|2|1025","kuLSrY|KqtQa|4|2|5040","FOHKzt|JwLvW|4|2|0102","MFOfVp|RSdXr|4|2|2501","HhgsNq|MEvoj|4|2|1002","AsLuZt|KbBMD|3|2|513","KVBxjW|CyIgL|4|2|5011","bVHxhg|Enmzl|4|2|5140","caimRp|eTZhb|4|2|3155","OCosqt|PvbrM|4|2|3211","fviNwq|hdrsz|4|2|2324","ajdXuU|vCDYe|4|2|1253","ROdHFZ|fzQGc|4|2|5131","MEqpCs|oPBtH|3|2|531","Ljzqon|prhgx|4|2|0125","NhxbWd|VeYjg|3|2|120","kxnjBS|mPlOC|4|2|3154","TzxdFD|gSCjE|4|2|1324","OJSusP|RMtHp|3|2|531","anIzJl|KPOwx|4|2|1250","JUWOFh|KLVGH|4|2|0351","CMKxvo|uqLry|4|2|1053","VAGiXs|nhulW|4|2|1024","sgrfbc|jqeFv|3|2|450","whySYi|bIRjK|4|2|1002","QcJMOv|PRNLe|4|2|0115","YUHjbK|WFLIg|4|2|4503","ucGTvm|dQklF|3|2|402","rOCepx|Pyuvq|4|2|4203","wuzMxR|TtPKd|3|2|240","WczGEU|YdZVa|4|2|0432","hzgKLA|xDBIC|4|2|4020","GHKnQm|kFlsu|3|2|042","vRuTjW|UCgAs|4|2|2013","GQAexd|ocyrf|4|2|0213","QOoYnR|ZTNas|3|2|024","LgWivN|jbZuU|4|2|0251","UjWHby|xEZOi|3|2|201","wNfYzW|aoxpc|4|2|0215","XtWoYs|JuUIa|4|2|0453","IDBmKF|YJALH|4|2|1153","heDZan|pAgrb|4|2|1534","qfeJbz|xrcyH|3|2|234","itJvxy|wuIhm|3|2|105","gwhvox|jsqyI|3|2|501","XgZQwK|aWybR|3|2|531","fYLRei|TKbJa|3|2|054","WoUPlz|ZwMnX|4|2|0201","ioYOPF|qaNEg|3|2|450","WZBpqr|aCVYX|3|2|453","hIsrEH|FvpJg|3|2|150","PBCIuO|LtMAF|3|2|012","tzvIAw|BhxgK|4|2|1023","EvWuKs|RLFVX|4|2|1135","YZaqsE|xtFbo|4|2|1123","STFMdb|PYREN|3|2|024","qcamUk|WdZnr|4|2|0450","YGFobv|apHsl|3|2|105","umoRhv|rTgLS|3|2|501","EqylGu|xoHcz|3|2|543","ZlTOsP|anNbY|3|2|342","PxCkDX|WNBfe|3|2|231","EGSnBd|FfHmk|3|2|324","vdWVaA|eBbUC|4|2|0210","JDvQKN|iOCIg|4|2|2243","oZzaiL|qKYwQ|3|2|324","BSEJIv|TuHFt|4|2|4203","pOKiby|ZNYgz|4|2|2450","KqxUnu|oVvrl|3|2|402","zyxVGk|XECDB|4|2|0125","BxJjil|PIyDg|4|2|3543","ijhGtQ|sEvSB|4|2|0012","ntSAmV|UBlRX|3|2|201","zRADnX|wkQBS|4|2|3155","jbnkrB|XmgqA|4|2|1531","VUnBCS|wDzWR|4|2|2054","xkvuhn|eftmz|4|2|0354","yMCFHT|nQEmw|4|2|0213","HuLsVP|XcftN|4|2|1250","RTroXB|UFpEQ|4|2|1053","GVmhfE|niekU|3|2|501","OSzoDj|TQhNR|4|2|1423","IgxhPT|zJOiY|3|2|531","RmLhJS|TInjK|3|2|354","GpMnmR|NUFWk|4|2|5134","posXUO|Wvruq|3|2|054","qZJNdb|YoOMK|4|2|2314","EKAWTI|aQXCH|4|2|0105","dkQFLb|RHcnY|4|2|5044","ZNlcUb|YaOnv|3|2|234","dOGwBS|QxyAe|4|2|2001","KsIWTV|OXMRU|4|2|0231","EeqWVy|Gfcxd|4|2|3142","rTgAPO|jeNdq|4|2|5013","fdWyNR|GFeQM|4|2|0342","cLPStd|NKyxT|4|2|5403","VExlUv|numHk|4|2|0204","GvRbHs|FEWVQ|4|2|1325","jxABQP|CNzST|3|2|024","XANMgW|DUiBO|4|2|0213","XafIWG|VeYJM|3|2|354","JlkrRy|qnwzQ|3|2|042","FIdLrX|HKfcJ|3|2|345","AGjXYm|EFCan|4|2|2531","tLerwb|oYZax|4|2|0124","IvtOgY|jNZJL|3|2|102","xHnLOF|lJMQT|3|2|501","gjAlwy|ikhCd|4|2|0045","WoZzBl|XpkVn|3|2|342","nLMyix|wazKm|4|2|0224","znRiCl|SZkxm|4|2|5343","jPiDGU|AWVXO|4|2|0124","hpAadc|jqCQB|3|2|345","YsFINZ|vGtJO|4|2|0540","HieOzj|xabgF|4|2|1032","CRUYno|DrAlZ|4|2|0231","HpozFR|Syxqw|4|2|2004","McdaBl|YbAeN|4|2|0015","QOEnxP|Mlcey|4|2|2014","nKcEGC|eAlFJ|4|2|1231","GrQqxz|pFNPo|4|2|4325","xwecoZ|rYqya|4|2|0234","TbSxFz|aQRYP|3|2|435","WBRjlh|TDVCm|3|2|543","AtXGTE|pUuCR|4|2|3543","vXsFKL|tedJI|4|2|3142","HRnLkK|aTEYl|4|2|2435","EnjVSb|liUgR|3|2|450","JIrqsB|vCKtE|3|2|123","uFsHdG|cztvx|4|2|1335","wutLCF|IBghH|4|2|0125","FfAnze|wECla|3|2|135","NtKfpq|nJMom|4|2|1531","EvHZiy|zhqrG|4|2|2103","lWVNIJ|gUkLP|4|2|1531","GXsnOW|PkpVo|4|2|1022","eTiSbn|ZjRXm|3|2|150","yWfdhT|wQzeV|4|2|1240","JPYMxK|wIqob|4|2|1203","jLOdrf|JoPqi|4|2|4053","lIBuMr|LDqvo|4|2|4020","xEkHXw|TFVly|4|2|0015","LWJUHt|EauZs|4|2|1023","tglivd|usceo|3|2|132","ZunyVw|tYCBx|4|2|4325","KPJFTr|GqSQR|3|2|021","sPaSVM|ZrovX|4|2|5143","hUTSYZ|bOXQM|4|2|2040","hzLnfx|gdIjl|3|2|315","MjVdIN|OLUcK|3|2|315","ZefICA|BDYsw|3|2|123","WeUqbC|trDYp|4|2|0021","zwNWny|MmOVl|4|2|0150","XnplNS|oVrkT|4|2|2354","HVSLAI|ClERW|4|2|1335","cGkHMo|FNlrE|3|2|015","tKIOfn|uPLdk|4|2|0051","BKopkI|TARql|4|2|1345","MHpoOJ|NLGPS|3|2|324","VTSEJM|PRNHD|4|2|0420","oqQVvU|jrgRh|4|2|0435","prYMUq|ahgVP|4|2|5031","Reospb|aQfvt|3|2|234","cxImKr|pLnky|3|2|210","mBqUpD|AoJWI|4|2|2100","tYbyfi|GFZwx|4|2|1450","oLIJmp|hgkrQ|4|2|0312","KLZuEz|yYGJj|4|2|1513","HZAshP|NbaGu|4|2|2143","enmDqG|pAjgi|4|2|1025","xNcewI|dJutP|4|2|0214","AyPqMI|NzKop|4|2|0420","QHgIMd|FPiKc|4|2|0150","ukIBKe|mbCfl|4|2|4002","urOlvw|cpdky|4|2|2450","hIjvpy|Ntozg|4|2|0012","MlDUNL|VnABI|3|2|045","GOJjgl|iLZHa|4|2|1533","BWCrAG|XDvFs|4|2|4322","tEGQqu|rSHIv|3|2|105","reGcLY|Hxzfp|4|2|5034","aMAKdc|teCZP|4|2|1153","NHnhZq|rElMp|4|2|2433","FeQwsH|zrSty|4|2|0151","ZosphY|iqgaN|4|2|0012","fcTQnb|NdeYm|4|2|2342","zMLdxc|TyIfw|4|2|0150","dvUWIn|hltcf|4|2|2243","NiWUdc|XPVeh|4|2|0151","sgrFqj|pEiab|3|2|102","iLgnmt|jOlNv|4|2|3215","ygQkXi|TjhwD|4|2|2243","BDheSR|TPcQg|4|2|1002","pSPQtf|zOsqw|4|2|1513","TUHkMl|XwGxn|4|2|4053","EXhZcW|GeiHF|3|2|315","krEpcS|mqRhl|3|2|342","JaxtGZ|FYbIK|4|2|1223","ktuhIF|vnmsR|4|2|4035","gqvZhb|ojitT|4|2|1135","qhGeCD|ErpjH|4|2|5034","mtdKky|elnfc|3|2|513","yzhNUm|MOWnH|4|2|0012","vhYZFA|GDugj|3|2|123","RvlpYG|rtHbS|3|2|042","WBtdQD|uaYSV|4|2|5031","uGxFUD|WAvVs|3|2|123","XRbOWw|vZQNa|4|2|0540","TRFUKS|EVWXL|4|2|5014","nWTZQY|mSUXl|3|2|354","pJLnzH|kqymG|4|2|2315","vGcayY|ZFebh|3|2|045","WNIoVM|OnLmX|4|2|4053","NOjcSQ|MdhgT|3|2|405","hrxSjI|zypJQ|4|2|0342","iXRMdh|UQOje|3|2|450","SjnyxJ|ihIwr|4|2|0321","HxfSFO|dPyMT|4|2|5043","JNhgtr|upsKM|4|2|1213","HJPONX|WFIGK|3|2|234","yKLTSA|QRBJI|3|2|012","rnBDJF|GoplA|4|2|2034","UYJzIX|gWxZK|4|2|0204","fYpLJd|aIutr|4|2|4025","PiMHCY|tFhaB|4|2|0042","gDjEuc|GitfC|3|2|051","LljHiW|EXhFV|3|2|021","KESuNM|QFiLh|4|2|5433","ZMhPCB|bOgYx|3|2|345","aREdyS|HfnmG|4|2|5014","YroAZR|qTaec|3|2|423","MDPyig|CNhxz|3|2|432","XxBQNz|TWwDP|4|2|0445","PkrgwV|ixNXh|4|2|0122","uvrhKM|LipjO|3|2|105","BRFPoq|TOSrp|4|2|0042","YoUzZA|pRSwV|4|2|4250","hOTvYc|MjtQN|4|2|4005","XWjfas|bvodu|4|2|1200","dHQJPB|fKcMD|4|2|2051","GTekmn|wRzFf|4|2|2453","xEPNlH|UkGOy|4|2|0120","Bhkfqt|dosvj|3|2|012","RcQzqH|svToe|4|2|0351","KBtaHE|QARIG|4|2|2453","PNpdSE|TOrFq|3|2|135","qaCNhF|YpbAZ|4|2|1345","KIqiog|OMLpA|4|2|0345","sJnOvz|kPmLa|4|2|0054","gFBwOx|QhMyT|4|2|1312","MBdCem|aAOcY|4|2|3435","IUfOPz|MVLec|4|2|0455","scAIBR|DCdfv|4|2|1503","TjFaYQ|bgqSr|4|2|0422","vDcCJR|udKPA|3|2|351","fekALJ|KXlCI|4|2|1050","nokqec|mUlVd|4|2|3154","Vkabql|YZUWo|4|2|0514","nrIWPZ|JomkU|3|2|543","dIbJXB|xDUfc|4|2|1213","ErgKjP|NGiHm|3|2|231","RKUPaM|WYXOr|4|2|0132","uEHFPh|tIiJK|4|2|3124","zVwDAt|yXCvp|3|2|540","XQeLGE|FScdV|4|2|2403","WnJIzb|eUcmK|4|2|2354","UBnRWM|ASlOQ|3|2|405","bfnkSY|QZmRT|3|2|120","ieSXwa|fZVTj|3|2|420","FxpZin|jlYro|3|2|120","UpyfwV|zidXh|4|2|1002","dYrgxX|eqwWa|3|2|351","JosHUI|BGqtL|4|2|0045","JdcTyw|epzQf|4|2|4020","lhvHyT|msngR|4|2|0534","DyVHFI|AxUaX|3|2|345","MPByus|wUOAz|4|2|0445","kvYqoW|lmrZT|4|2|0315","VMstiP|XurNp|4|2|3544","qcJKQs|uoRTL|3|2|231","HDCoia|ybjzE|4|2|0213","cSQBIW|xdVKw|4|2|1321","qoCYBJ|aLrnb|3|2|024","uCJlLD|AKsIt|3|2|213","iQxvUq|XVhoR|4|2|1132","FCaZMJ|DPGbO|4|2|1135","ymVXHT|xGUzS|3|2|315","JQLUhg|ViIKj|3|2|015","pivdYE|otZqu|3|2|351","MRTroW|SCVNq|4|2|4223","RZqaoU|WGQHT|4|2|2134","XsIAln|CULtW|4|2|0454","claoDW|AXneZ|4|2|1233","ViMPXd|fgUGN|3|2|243","mikHnI|SQhlR|4|2|0345","ovjYrb|dfgsa|4|2|0354","QgKARa|LjCBZ|3|2|540","qWEUxo|wYarV|4|2|1032","dWTBlI|AQnec|3|2|051","SqIHxy|JForc|3|2|504","bgwDcl|Ciyjx|3|2|045","lRhbfQ|kjcdg|3|2|351","LdwBQg|hjARy|4|2|0201","yodtlq|kfscz|3|2|150","EoKpXY|OWIHb|4|2|1153"],"medium":["OJbTgZkV|hnYmWU|5|1|01123","bBYtxdhw|jvRAzC|5|1|27050","SrlndRVU|hqimTp|5|1|25674","QtEripgH|jNquhO|5|1|02752","chjruQdR|pgsEeH|5|1|75022","mxUkdVKQ|LyJnSG|5|1|25243","lkIqLFhX|UHpKrR|5|1|31064","wIVYKceW|Lfyzam|5|1|01267","RdWZNlec|zOnyfk|5|1|20163","PImVSXuv|LOsCAl|5|1|54237","parQENlM|YSnGoF|4|1|5720","pjaevcst|fYIKio|5|1|76045","YZTpJvUL|quVSKW|5|1|71060","lAdGUYkb|VFPeDX|5|1|07565","kmzfjCuB|nvcYah|5|1|42715","lsIMxGyu|LfOmEH|5|1|61741","PIOyKiXb|WxTRhN|5|1|27041","OMmgwbfk|ezcZhn|5|1|00217","IopqHPvJ|trNsKG|5|1|06143","coEuyfxF|tzrdBH|4|1|7254","SatpXylR|ZusUvo|5|1|53607","UnzmPVdK|xMXroI|5|1|60137","YBCcfqXx|WOodzD|5|1|20103","mxJIKVsp|zqAnLX|5|1|53446","WZYgiFdE|eHtjha|5|1|21007","dwAeGtlv|jsncfy|5|1|11247","mQZbKykw|UzYWJT|5|1|13650","yLHJsita|EIpKuh|5|1|65070","cfXAsVGR|UtuCvB|5|1|10276","NuSqBoCH|vtDQGE|5|1|05063","kOHDPCzE|lmwMAt|5|1|04257","ULZJYamV|kXbhiI|5|1|23015","qeCEQBVd|ucFARt|5|1|05760","JvmdgIuo|CjlpDK|5|1|10635","qIxSjoYb|ZiTutr|5|1|20715","Qxorptue|Skzfvw|5|1|42532","OlhTKroL|PpkijI|5|1|42537","coxrIlLa|JenqzY|4|1|2417","TNlpsEBF|tHQDGq|5|1|01223","rfupySxv|cwQotZ|5|1|00176","IshGmbRu|EHZing|5|1|07160","oJSwbsIj|QuRpiK|5|1|11643","MVPiWHRU|fOjETQ|5|1|14712","BebZhWXl|UzYfgV|5|1|20750","PLdJDfQA|CMKctT|4|1|3456","MJtOzpjI|NiqLPK|4|1|4213","KzbVALfP|wZOxCX|5|1|06350","vjuKXSJt|ILWRMU|4|1|2701","cgMLKrom|bPidnj|5|1|36543","nBpwPFDk|mHMqoC|4|1|3106","nMsrQmkg|PqyRvi|5|1|57006","nzXudmCB|kscAwf|4|1|1702","LhDOpKFj|iIMEGJ|4|1|5472","DrMLvxsz|ihwouA|5|1|04352","rYZpkmxW|zqnalw|4|1|2705","ACNWHGBg|EFDXuh|4|1|0127","JCOYZcVB|NvafbW|5|1|60017","iFRXHsBJ|EQTKSD|5|1|01536","dQcnvYay|TtZfxV|5|1|00163","jeVydADF|OCfXHP|5|1|01063","GrKmINpo|sulOJy|5|1|04716","rgzdEsjZ|iwfGob|4|1|5670","WLBgruoD|AhFUtG|5|1|67141","SwxHgMPi|yhATOD|5|1|53242","IMeEtKWf|GFJVNL|5|1|27425","XEYpnaUm|HGkWqZ|5|1|05027","KTphugLw|yiIoGJ|4|1|3146","KyxIDVEO|wXFBPz|5|1|01203","AtuWXBeQ|SvfVEH|4|1|3520","oUKeVuml|WdYIZt|5|1|07165","iXCKcneW|JQmRdg|5|1|70142","rgqVSfcF|DRdXoC|5|1|00176","IYMsSjZd|bOQPvh|5|1|21057","VtUaTDRf|AXSCej|5|1|06013","jPwfOrMJ|NIchqo|5|1|21741","oeWpujCg|Vvnmic|5|1|60153","GkHSVZLa|RKIUmW|5|1|70205","GiuvZTla|FREtsh|5|1|01467","HvkjlxwL|mngGtN|5|1|06755","oNOgkiLt|PqhJub|4|1|5472","serWdLYO|bXvMfo|5|1|23435","XWIziNUg|ZLjPYt|5|1|06314","OqdfekFw|rHUxMy|5|1|52334","ySwZgVjh|WautzN|5|1|17046","gGIabcdE|wiZLFY|5|1|44765","IFkHhLGu|WvKimt|5|1|03106","SPrJLlWv|ItspkM|5|1|01361","WHgZhuqG|UbilFk|5|1|47655","XZmulzyx|VaJtnL|5|1|45676","NaIMxtZK|BCbLOz|5|1|04567","oTLcsurR|KQdvpg|4|1|6570","mhHpFnva|EgZlrG|4|1|6534","bCoRtqBx|ySaDpi|5|1|17421","oUpVMmkw|lXqPxO|4|1|1760","qypYiVXG|aWrUbx|4|1|7142","ISakbfmG|KgYhFi|5|1|41653","NuaqpgSM|nQmPri|5|1|12530","qfolnhDX|dWpAcj|4|1|5342","AupwgjCU|ezsqBx|5|1|47564","LPNIdbYX|aJMWue|4|1|1463","GUjeWZaH|FnmYgE|5|1|30416","ByxKwcOn|daYzIL|5|1|10467","cVxkmeLy|bXJwaZ|5|1|05234","lmHXTYbz|yedFSc|5|1|31560","TjOnrdeN|QiDMCh|5|1|45236","zVEDcdRw|iSxygT|5|1|12345","csvRKxEe|tufSGT|4|1|5647","XWVEGiPz|UagZOH|5|1|43172","KMYEqHOp|onGPrb|5|1|01123","IKWwpodc|DUqAyB|5|1|06147","mdjFQqGP|igTNEc|5|1|15032","jHOMXiJV|ChDIWl|5|1|01423","fvHQCOMA|qtrRFD|5|1|05476","tmBJcPks|yLwMfD|5|1|27610","yQrnTZVa|oXWlRp|5|1|60475","untekVaF|cEmbWZ|5|1|03021","whjVEBCz|HDFAWx|5|1|01027","fnQlqeLM|DCmkcJ|5|1|26574","pAriHYbE|Dhvosg|5|1|57064","oAQjbSlC|DxiYyn|5|1|52706","sfmcyxZV|MwUkPn|5|1|01364","XgknAyEx|GCiweB|4|1|2053","vryqcBdM|eOfklA|5|1|03215","jwbLITJg|zaViXe|5|1|56034","WsUNpaYv|bVZoOr|5|1|06107","rtAkEBvy|mDGqCF|5|1|71066","QqJOebMZ|pTKaSf|4|1|5463","EWJRUNHP|BQXFGO|5|1|27524","zYejbulw|xyavmi|5|1|03012","FIzfZrea|EGdJYx|5|1|04253","naOsemdq|viPchb|5|1|71605","ZjhpRDKA|IQiMoS|5|1|20577","mZreyklE|xnpdbf|4|1|0167","vTlnOuSY|MQbpmo|5|1|05366","eDWbxyAX|PUdOBZ|5|1|13452","pfxCLXeg|yhwcrI|5|1|13524","DCOeTdva|lSmfPn|5|1|10576","JfbKzaji|qLegwd|5|1|07520","lKkCYgjb|AmaivN|4|1|7601","IxroVXRz|JWUpwT|5|1|00163","ieTxEMGc|hzNXFW|5|1|47122","JuXzEGLh|btwUFZ|5|1|05760","TJRbGsYt|HkLnQa|5|1|03576","IebdUKXt|avNWcO|5|1|63005","XbqFaVDj|pUiGYh|5|1|61070","VgMHCtiT|PBGFvN|5|1|60171","jZgHACnT|aEDmtv|4|1|5702","nKQzSRPe|MykwJd|5|1|23475","TQqwdohc|yiRpbY|4|1|7241","bCpaXQOr|TtoMVW|5|1|10320","YBnWrwDA|XlmzkC|5|1|70416","ORbihBAD|ICJgTL|5|1|02475","GRHlNwJT|xESMOY|4|1|1630","nDfOCwmc|AzekMy|4|1|0132","NEPumMBS|sDFHkT|5|1|72050","BCDhneWc|qikpXf|5|1|17052","IzwjDAky|CJiKlS|5|1|01752","CwyNMrkn|qbBmaP|5|1|12436","uKjvgksn|emhlib|5|1|01036","nJIhTpqV|ZbkLXl|5|1|15463","opjuVzUh|AriWCx|5|1|05324","oTQSKAVz|nymqUC|5|1|13542","iXNEfZVd|bWMhac|5|1|35647","zaYmgnAJ|ClDKjw|5|1|01230","wlzHcAQB|KmJDfy|5|1|25630","tAzuDhIR|CJvKiS|5|1|01721","DCeYPjMB|fAObvN|4|1|6507","tlMIFJGm|njsLiN|5|1|32416","EalHmvFQ|Rtunkb|5|1|30106","JXkoMDqV|PaCWZn|5|1|02136","ikYBOgNl|QDPTjR|5|1|07241","lhMnuNSZ|szaPxb|5|1|01365","gnADKCoG|dEmqiL|5|1|23524","YgjEXNOZ|WPuFMa|5|1|01272","Hnjimbrk|BgCqlZ|5|1|07425","hOniGCxP|kgRMTy|5|1|64135","JyKAhXkL|gjIVDW|5|1|00617","NFvMunUe|tmiscf|5|1|01363","sfYzeMAN|tOadvb|4|1|4365","exVfZBzQ|vWubyT|5|1|36705","FaTNlWdG|kMbSZU|4|1|0756","ydxhTvsF|gtHwuW|5|1|11342","bJZfzamI|kLwYuy|4|1|2301","IzVLYWEX|UGwKdh|4|1|3254","DjPdJcYI|LMKusf|5|1|06315","UQmPbCLn|NDYXWI|5|1|71026","fUNLSHed|TVMEKR|5|1|01617","ONigdQGS|fMhEcK|4|1|0572","UlnmdWKG|XIHeFy|4|1|1230","XlDMOgiS|eAckTU|5|1|06453","GJxDvtNw|ijzsEg|5|1|26314","zIGxApLl|qDmnkC|5|1|10236","YOqoMtcJ|IPXvpW|5|1|30116","HAqpsFew|cnzDEd|5|1|23354","zFQJgPwG|OyuIis|5|1|12070","XWQOmiEz|GjNnxU|4|1|2170","gmNeFCDH|jPUBdc|5|1|46117","cnwALXfu|UIkztV|5|1|00563","JmCKjbWZ|XsLalt|5|1|23435","dfhPnAlj|egcDir|5|1|03416","eikoSXfu|TjnRQg|5|1|05637","FyGEotdf|hHscrq|5|1|06130","swxIplKa|qZmzBJ|4|1|0316","bYBHuXFp|WtGqva|4|1|1023","nsAiEgrC|jHvtDm|5|1|10263","CPueIqLW|stpUBJ|5|1|16134","gTSHJMlP|kNQjmK|4|1|2354","BDYVpvFu|CUtWsZ|5|1|42163","bGpKDrAW|CVFBvY|4|1|0352","UlKfzeVE|xnqWck|5|1|05227","KmYFbAwk|yZalCz|5|1|00631","DbCKsXIE|GxyBUA|5|1|30461","tvPEVxTU|SFszrO|4|1|2741","GOobMfcx|PHpaBN|4|1|5467","EOopQHbw|FjgYNz|5|1|43725","hBqapzIA|DixJMO|4|1|3412","dWcNbOnE|UZMemV|4|1|5076","igIubLnh|OPjKJl|5|1|04316","VCBGfXcx|yHEWUd|5|1|32614","jdtsrzqe|Mxpouw|5|1|01027","rTsdKpfM|cPuQLg|5|1|03650","Tghbztxi|Sjsauv|4|1|4617","loWeXkiO|qngPjh|4|1|5423","HaESDRQx|OwCbTY|5|1|03052","HMklIcNg|fhOFGE|4|1|1324","fPtZuxbw|CAszYS|5|1|04617","nKZqfkrx|wYdmIc|4|1|3601","xJDCXzaZ|LbBKWV|5|1|02750","xqCsVDur|zoBtia|4|1|4312","mBgwNYln|jMZIxi|5|1|60177","TrRUYXht|eWbpgZ|5|1|07052","jxyreifa|cDpCzP|5|1|01756","nTeMEoOR|dGSNus|4|1|6057","PZBzWwUV|bCHNxG|5|1|56447","LgDkrNfJ|cmoBhq|5|1|07065","qRItKdvD|VXsfup|5|1|04217","VzrRyMTZ|cWaNdq|5|1|24316","LIrDOAcb|NoYKji|4|1|0635","kwvnLZRs|tKSzMY|4|1|3025","ztIpQYow|rsvqTb|5|1|20570","dihJPlNB|OejnDa|5|1|01613","njtugsoW|yXkrhq|5|1|23425","UuAfzwKB|xvLCHs|4|1|0523","CLBKbHtW|GUJDVX|5|1|10764","tGBbedHv|FXcsEW|5|1|20035","iqZUECtu|bDFGXA|5|1|61007","YtCROhgs|bSiajx|5|1|07142","iPhQWHOa|UgVXYG|5|1|06153","iUMzBxjX|AbVwag|5|1|02316","wOyCAzpY|dBqMas|5|1|00253","NRYMoZUL|gjWSPp|5|1|04257","fbeGTEQX|SdYZUx|5|1|06153","yrNcmwzs|eGpnPx|5|1|70506","rDvqNUPI|XMtLuZ|4|1|1063","nFCxMcWV|yfDGHN|5|1|71604","gAqiuQKs|ISXUhL|5|1|21047","fWxgIord|zeDBcq|5|1|63154","oRSbHCFr|IqZAGu|5|1|14712","oWPriMed|AXhDcp|5|1|25063","PSCrKwNB|RqAJXU|4|1|5760","HaXDCGKQ|ArSFoU|5|1|02316","ADGcleIh|iLBgnC|5|1|02530","guILqDxi|zpywtn|5|1|20375","SIyxHBgC|QZzLbA|5|1|42756","bpZWSfrT|QIeXaY|5|1|01176","QYOJXIbS|aNPLUK|5|1|21570","RVYXyKHI|TxzbJk|5|1|41563","vpuqAVgS|orjRtZ|5|1|15234","XIyZLmPN|KYxcJn|5|1|07655","WzRNcVxs|wUSMtC|4|1|5467","JAKCyUue|vxoBVw|5|1|20171","WVsuInoH|qLeGfU|5|1|20135","plQZPSkN|RmMorb|4|1|1234","wyhYgaDz|robAiF|5|1|15720","qcomWKev|kfuXIL|5|1|02301","EOSNUwij|TXxygR|5|1|60113","mokAZEaG|FCpDlH|5|1|30546","LxctsAwR|gDJSfh|5|1|11436","TIqmynLU|JkoxVg|4|1|5760","tvJPLDrH|ysGoBK|5|1|14321","wzLknJlT|RbxKIa|5|1|31416","qVtLIfgs|WjuUKE|5|1|02350","LWsKDqJe|XCvuIr|5|1|50267","RhuTJGSK|vMQIOE|5|1|61435","lRFDEAkS|wHxBGb|5|1|10576","oMLRuHqh|OTEFvJ|5|1|57260","LBNJjoqA|frChIp|5|1|02507","egbJDZuv|dtIYLB|4|1|4271","UjWgeEOx|iPwfVz|4|1|5230","FXQYbMyz|BROGaA|5|1|16147","dwxsrbJM|tupyZo|5|1|07061","uGSFDvcW|UeHsjT|4|1|3254","lnGEowYP|bzarOy|5|1|01203","HWgmjhDC|xlyGUi|5|1|27645","UwDRqSXg|TJCrQB|5|1|10607","scdGhnwz|kjuxEF|5|1|10227","qokWhNJt|XpvliU|5|1|05360","fTiKhlId|FeJmLQ|5|1|14217","ZOvLNwCM|KJAYyq|5|1|17241","alonMrZV|UTNkbQ|5|1|30052","qSRBXyot|zCrWQZ|4|1|1720","heDXUBwC|VyEAcF|5|1|02335","ZSJczfux|ebtsRv|5|1|74225","NPifvTYZ|BRbduh|5|1|01270","QTISHrfd|OGMqem|5|1|20613","vzuZEFeQ|HYGDcB|5|1|07122","ZOGpEoqc|kNbFen|5|1|35463","xUlnmdvW|VzZXYu|5|1|34256","rcGPHOoC|epLDFK|5|1|52030","UZwLlGHX|naWRzm|5|1|05366","EplcTvfu|mqdkRD|5|1|05760","ZEknDUVd|hFAeli|5|1|05036","TkVmbxQc|UnYSez|5|1|05023","ALRSGPoF|KqsHCI|5|1|52334","ZgstzKyJ|IhGFvw|5|1|35046","bhLpzxTR|KXWjYo|5|1|63754","omxGjpih|FrglzY|4|1|7425","rBnUsZKl|toWCmJ|5|1|05756","SqFfKdTg|DRoJci|5|1|02507","gQilSfIc|mndLje|5|1|15324","ACrpfPnM|GBHqok|5|1|05467","cdPGTwyf|NjSHzU|5|1|60071","EdqYZMlr|mbkOoH|5|1|00213","IcYOmPLq|ahkjdo|5|1|63075","vXVJlsih|IAtWuL|5|1|71164","mXketfbB|ZcDsJY|4|1|2130","FgGhvDtn|sjHMON|5|1|05637","uyGIjtor|vJxFgL|4|1|4756","JtxaGoNu|rbEsvO|5|1|17026","phILDEBX|krlJiH|5|1|24675","MOufozFq|vDCepP|5|1|61570","XcdMjFGg|nflUNm|5|1|16547","MPUjhBLD|piCgoX|5|1|20176","mGivXVEC|WAtFjl|5|1|03556","lgVCZbIk|BiYnjU|5|1|72146","MNfKadGD|FJOHYc|5|1|07520","CSOzvmtK|xTswMB|5|1|05076","isSFADuT|xjCGQg|5|1|14176","JPasguCV|hADvXL|5|1|01213","VAGEvRQY|gTubjS|5|1|12035","cUueIOWJ|KsBdXv|5|1|06575","mAHDtnrd|UeBVuo|5|1|23560","brtiOTqP|koZjlY|5|1|12475","IbZHMQKN|PLaOvE|4|1|0253","rOWtiqBC|SoUQAp|5|1|01643","xYVUQFPK|aRyNWM|5|1|50227","upcokdbi|ejsZnw|4|1|1342","HiLSYKXI|ORhMbU|5|1|27560","KvVSZJgW|uhXiTa|5|1|50647","pTqgfOdQ|LSeIoJ|5|1|13056","mYogeEGy|cajZFH|5|1|01752","UEgWyhAG|BizuXw|5|1|21077","kGdcVSUN|OwxWXT|5|1|31502","pbhEOMGN|lgPnZo|5|1|06345","RuQWKJeY|dZbTsL|5|1|23345","udtfwPBj|OiHAvD|5|1|13224","UwIfjCzJ|cXKyZb|4|1|7465","jNOmQwfP|zrqnie|5|1|12674","oCEqnJeK|GrzDwm|5|1|64357","yCPYLiJI|xwjaOZ|5|1|04176","uYZlqzng|xDtajw|5|1|13463","btCBEwTv|ouDpHQ|5|1|13650","hwIANsCL|JuvPKt|5|1|30106","hdRtkQcm|SABnue|5|1|12607","vcpLQyeT|RUqduV|5|1|34654","haIVvWjw|bgTKRz|5|1|54367","BFSqXdUk|oHCrWG|5|1|25472","RhQVGkWc|fgtFvU|5|1|35206","OJuIkgUq|lVmnhr|5|1|02371","UzGwiKVI|XxLEyu|4|1|4536","KqVWwLQO|nkTMJx|5|1|04231","YLksmzJp|ZOKIvn|5|1|42257","wcfPdgTE|YQFexy|5|1|22354","xVqhSbjR|yZirOg|4|1|4176","gZbQPwSx|TJOaIz|5|1|23057","uNxnOkUW|XlvmtZ|4|1|2147","YvVxTFbR|ZSXeud|5|1|43655","XmjEHUBg|edWDFi|5|1|04127","PZajmAgx|NbDYBw|5|1|45367","zyCiNMZq|swvbhu|5|1|05427","dTPSXIHW|OJVcNe|4|1|6134","erqRzkGL|mpTlyS|5|1|06710","npmrFcEj|lhfekH|5|1|43116","QoIpvyBi|AJhwDR|5|1|06314","VmdFbYSg|keQfZG|5|1|53270","WECmHpnQ|VqGkrR|5|1|42576","pKrGEiFd|jnfHlg|5|1|10324","wxXikUmF|BWVzHE|5|1|11643","OihdjeID|oNgfKC|5|1|24572","SczIbrqV|UQKydL|5|1|34565","OrVLkJvo|uNWqIs|5|1|14631","aJZrouLK|dpYcIs|5|1|07645","kMjohmWZ|UANipB|5|1|20507","aohEkFbK|lHiqZp|4|1|0765","zxjvaSbh|QtyFiG|5|1|17466","xDliEzuY|gwjCmy|5|1|34756","oebHQjrd|ZqFiWS|4|1|6471","yIKGUSve|wLEuXt|4|1|4572","RkVbuplX|rUnTEZ|4|1|1324","ZUmIdkvW|aucVlY|5|1|02031","pnhvkZuA|tbjriq|4|1|7164","QNExjIKr|pgwGMi|5|1|00765","QyuMKOds|fNxYLb|5|1|27500","phRUgPqy|stOzrj|5|1|04132","FGUCWYeS|adDRBX|5|1|12034","HKfQdCDp|AqFcmn|4|1|1346"],"hard":["cvtzhLXT|sRyfSVg|5|1|52746","YLNZzMst|yaqPwxf|6|1|071126","pIrqCFyE|ojDGwag|5|1|70012","WXOHKLCr|VjioUJP|5|1|42635","vVYBMRtN|qXrQWsb|6|1|034172","MegPiwRl|huOzfTS|6|1|017122","OXWAtdkx|ehcuUlC|6|1|307052","zjEFqvdc|Hrbiyfa|6|1|603533","lmLBTwgS|KQhaIyb|6|1|032141","MaZyzPOB|wqDNbTG|5|1|01316","rzGELVfI|JHQXcWS|5|1|07112","XLowDaKp|QrUCbxh|6|1|060017","EFoaAZSR|JHqIQKY|5|1|05643","mVsUtNdi|QchRnTl|5|1|12354","HqxwCVDO|MiGAefp|6|1|314215","SNZgOuoy|hWpXtYU|5|1|70241","tEIAmNBn|uPilKoF|5|1|41336","qQkUNuMb|YOmnABW|6|1|301526","uXcmqJMO|CpPWLDU|6|1|203116","aZNSxzXe|byREwPU|6|1|007116","PsCDUmZa|oltqYkB|6|1|025436","xlvyKtYp|ohknwgZ|6|1|312645","rxyRanPN|pfzOQcd|5|1|42527","JnqdQRyV|LzNlUmx|5|1|42353","BUWtxzqi|jefuryF|6|1|004721","qgoFXmzd|lxiRpfh|6|1|123343","kwzotTRM|jSQBhCs|6|1|012347","TEXQsqHV|UWPMJvr|6|1|361500","FqmyvJdK|TISGwuQ|5|1|21647","zMGxSlIN|yKwJQnm|6|1|007201","RgJchapS|deWZQLo|6|1|041136","OoGxtyfm|uwkldar|5|1|01232","biyGjYcO|atFseuD|5|1|10742","YaktceoD|LAIOlMK|6|1|034165","LKuidWRe|DtvfXjp|6|1|006017","YMOmeTwf|lSPuFsQ|6|1|716044","jWLGtqEv|irKowFu|6|1|416177","vpqnkUWD|tCBjlXr|6|1|415272","cQeKjsgm|iLlfORt|6|1|033655","clyjvJnw|HExGisf|6|1|016570","FDcbKrIB|fysqJYE|6|1|600107","yTYwLVQX|WlInRAb|5|1|13072","euOtjfQE|VUJPvLN|6|1|041675","xjPefzry|HIpicFh|6|1|022574","yoqTsJut|fveUXRc|6|1|024157","smuXkZPO|anLJUly|5|1|10267","fiuQCncv|jJtgmIs|6|1|023416","sHXoijzu|UmvgtSp|5|1|61314","QFPLsrUy|ORMXVKS|6|1|145227","SpHUqZVa|WmNrPkl|6|1|203574","zKZsNyFU|QLMJYuW|6|1|000567","iOgPysVZ|MWDoqvY|6|1|720041","RqDzxmNs|PnvkoyX|5|1|20345","lxvksYar|OinyupH|6|1|334563","xoSrvgwA|hyeZcsa|6|1|123070","jGHzOJYI|Fmlhvyw|6|1|526477","JqGCHYAN|DPZBuOs|6|1|201744","zPkfDmcw|ZyKJNdM|6|1|030452","SQNvlmJb|PZtRAuG|6|1|630544","wGiZVacT|fFhyzjN|6|1|250374","QDvSUwHy|AznYkEZ|6|1|530242","QYHiEFsO|LShNvPK|6|1|147125","lvqIBYGb|ZukctdD|6|1|124367","BehrwIlz|oUxnXCk|5|1|71025","PbOYGIpw|SQZTHKL|6|1|027601","TrsKgIUj|ZaFoQib|6|1|263543","hAlwYHJn|RTEDByS|6|1|041267","sPWNxFLc|yelOkvw|5|1|03256","WCmTZlSu|JGDkIav|6|1|305670","jeYbaBcF|UiDHSTp|6|1|141326","otdrEiRe|YgsZSFA|6|1|305720","SCtdcOeb|DlyfwvA|6|1|500746","INmkRTaA|LCxlzde|5|1|43165","YLqwIUJR|dcQaroS|5|1|15346","RaLUzOxm|syMNTWJ|6|1|121147","wMORhond|SmTgjic|6|1|027015","GMPWNzRS|HxedXIV|5|1|41267","hVAefJWU|LIDXzgv|6|1|116344","qtocAwMy|pdfsxBC|5|1|42653","GLAaSPcH|IOYCZJQ|6|1|013674","dKhcMknW|jJlfqpL|6|1|052704","rTMWUdfJ|aYINoKZ|5|1|15364","kUDNvuMS|ogsQApB|6|1|011364","zEosVDyg|GhCArpu|5|1|53046","MFLJXUDi|WCTNfeS|6|1|123437","qwUGOoca|fLedxpr|6|1|233754","sTWHpOGJ|KFkVQUo|6|1|320054","bxfmhXwj|UkyEGpl|5|1|17204","kLEgUOvn|KmdNHMG|6|1|530064","ZCBiHOXM|hqYrxNP|6|1|724611","EjHIgBXV|AWedcGy|6|1|123374","terdlYGE|ycaZbvf|6|1|171264","QSbykglX|VTRxZfY|5|1|34566","svkTLRxH|QuIJKth|5|1|75026","MuFKseJD|bGtAIEN|6|1|005324","XOQMeHPy|xraYNRz|6|1|300456","KVlfXjys|uBcvwAh|6|1|017425","IhRiBNYZ|baPqrOt|5|1|23104","NqHXrQVG|EPhklFS|6|1|341156","BCtDoyEK|ZGFurwL|6|1|037601","qmBDCpur|abAxyvZ|6|1|047152","rcHhkFjU|smitofP|6|1|207655","rhYtuzxo|LJfisZH|6|1|045576","vPENwbsc|WxZXeSd|5|1|20163","gyApEBrJ|YaixTLq|6|1|264533","kcmvgnhi|XudltUD|6|1|035674","POQnRhUr|MzlSdcy|6|1|417615","WvRXBTEG|qVHtuFO|6|1|142153","zMSpVXjg|iuHrvUF|6|1|201741","etakAHmv|OEnNuYG|5|1|01243","FcmXlYHE|VzRSGyg|6|1|701524","IcSxknoh|Trwyqef|6|1|603745","BkXuZecD|zYVRnts|6|1|006557","tPThevJa|LbrfMSN|5|1|23005","dteJiCsT|cPRIAub|6|1|411712","usSjEfcM|DCqPdQT|6|1|041316","SKNJyAjG|TMbFPYg|6|1|411365","hozuGvZq|AEpDayt|5|1|10352","DiUBqCNn|pfOkdPM|5|1|01235","JCPMRzme|ZyKSOnf|6|1|010072","hVFEpHja|JGPXOYi|6|1|060543","YatwOAyR|VXWTxNs|6|1|015320","TiQceFIh|KRadYfJ|5|1|24175","ClLDkEHO|mNdnafI|6|1|032566","KdiVkjTB|hnRlmFE|5|1|10237","uNhgPnsd|BlQOCtk|6|1|310072","kJVRPluO|aNZKctf|6|1|034522","FLkcbUVQ|dlDJaIf|5|1|76050","vNUXpVCf|wclrxBy|6|1|130052","ewAJXfLv|CdxStsl|5|1|64533","QUStVkOD|YoPBlrs|6|1|002314","DHXbZpOi|gWGhqAa|6|1|161314","yBmuopwQ|YrCqZDR|6|1|203167","ODXMyamo|NCZbpqT|5|1|45263","MNlqBGvS|atoRCEm|6|1|020301","YDhaczEg|spuxjot|6|1|024136","tRnTFLuk|GmoVSvE|6|1|032252","VuAolXIU|syCWnEz|5|1|50630","roWMGFEh|HPZjpgO|6|1|072256","txdKeTzN|IDOCQya|6|1|003412","xSQdHPKy|fOCVJGM|6|1|710020","EFSmkbjQ|ZfRGdxI|5|1|12346","OtslvACP|MIpkBDN|6|1|411712","GEdQlTDN|fUnASPr|6|1|000213","nDhquRQA|eBmflkE|6|1|132546","QxwRVXLy|TntkSzr|6|1|415576","ePdLFwxG|jKvhMcW|6|1|074456","pwmOnNuV|vPXstxA|5|1|01324","SnqbcZfX|kWydVQE|6|1|522234","jeGDtHnh|LmgKlvI|6|1|103520","WskuzRfX|UAtCnSy|5|1|30546","OgBoWRqc|bXQDSje|6|1|003675","JOCNBsov|IKqWULr|6|1|142375","NfulsvrE|Pyntzmq|5|1|41765","pQMjEJVT|UxLWiXg|6|1|011274","neHTQkBs|CcoFElf|6|1|253374","LHqzyNDC|QPAofcJ|6|1|013604","EtUiAzNC|HWXwVZg|5|1|43617","htTSERVH|vQkOnjG|6|1|563474","YduByWLb|CsxKZwa|6|1|711245","pEmHVUix|GoJIhkZ|5|1|54372","dnPNOZTz|yGMkQYm|5|1|30052","MBpgLJdI|OCijywh|6|1|452637","MqaPhAfr|CSZgQxB|5|1|13607","NQwWhmTG|KnEMURL|6|1|112472","tDanUxzK|vWkCMsN|6|1|207566","EPnALGzt|KkRBTCO|5|1|06175","aBSwQPDn|FHOqYCy|6|1|371242","yCRPMxbH|NAkBSwQ|6|1|031761","dgpbAaej|ZMHCiOq|6|1|120036","hWvGSyBx|iTAQpoD|6|1|412537","SlYkqbEz|nATZQCv|6|1|503674","cdSPlTJh|FmCDfLG|6|1|003752","wKWOrxvp|bMPJqyu|6|1|226534","CLfZEdwg|hBAcHJb|5|1|31560","QUWqpSxg|VfRoThY|5|1|61174","ejUGNEzc|HfgAWhw|5|1|74566","GWQwgzAI|LKViuTH|6|1|035066","KWVpaebw|TcEqGZo|6|1|010742","PRkpILxH|NQOGFMj|6|1|254336","VJKjdGHZ|fhQEWXM|6|1|071126","JWjeAOPU|DKVQhId|6|1|013565","SDPCkELU|VONRzAF|6|1|326455","SwvCVtkm|QnsKByR|5|1|42177","wRWavqrj|uoihbQp|5|1|01267","rxhKtoRq|LOwkMlT|6|1|705246","xDXGsmaC|UgiAZEY|6|1|004527","bZxmFJDg|fICyGkH|6|1|010607","CypakJws|YqvSbLQ|6|1|063141","lOWJSRuv|ztIxNyY|5|1|02745","mFoZyPYz|eaXVfqG|6|1|071546","ZBOJhEKN|IajPsGH|6|1|200311","LhRQwbFA|YExPSKG|5|1|12077","NenblhYG|coMEjfi|6|1|214316","wvbLYHkz|JCDZxKt|5|1|71564","WnGrEQNk|TvuRqMs|6|1|004172","XbQUzRrg|WjDAqTB|5|1|43152","FSdWAxwq|QzVTcyv|5|1|01746","yPwErpOA|vqHxbzZ|6|1|117466","OKwkpRBM|AcfTnlq|5|1|20417","denfzpBx|oIcDaYV|6|1|107204","flTrRKId|xLNqyPz|6|1|012746","wAHrkSaF|GxnqBcQ|5|1|60075","jxRADaHG|wBXUWSE|6|1|503376","grhLfIcA|dyaJYeq|6|1|011752","msPCgAtn|uNvRQDo|6|1|064157","iDCtbVJI|ucKZjXe|6|1|702011","bymrIhDz|JYgKwLM|5|1|24163","KkrmeYBU|oClcqWE|5|1|12705","JDOLCMir|KZhoqPG|6|1|412131","JYOPzFqh|DHZpECy|6|1|035274","muvCEJHj|lAFztnh|5|1|47255","DoFUbmAZ|ELlkrVJ|6|1|600457","GFsuIxnS|pQfmyJq|6|1|030210","dIkbEgif|MmhlaPG|6|1|011674","niGSfusE|jAFktmR|5|1|52342","XHgijPBc|WMfQTwz|5|1|41326","SDxnVTBw|rAXmlyU|6|1|020153","CXhWPonk|SlViURD|6|1|025474","xqBoCfIy|FtvEKcz|6|1|037421","FdJGupMK|PcEUVrL|5|1|25437","XaWJuhrb|ZYQLSUi|6|1|041756","ZsznRkUa|FYmXxSt|6|1|031060","CIZUwYPL|gMaDinN|5|1|32147","rnRCIhBK|pYlbgSA|6|1|431716","ZvMOCDnz|NbHxQuP|6|1|643355","QvrFhiTR|pEHLtjg|6|1|607050","odLfeBvq|iRrDjSH|6|1|023146","BpNhMOVR|iClXmTU|5|1|74125","OPNDsgTv|xCkjuSA|6|1|070102","xzyInKgk|QhJTMwS|6|1|027455","DesUkICv|ABHEJFc|5|1|24371","ygPtTOmh|ZkvejYc|6|1|027454","iGwkHPdX|REjezSm|6|1|354277","PIzVfWeD|OlxNcmA|6|1|136507","nbAXTlUB|oCNpDkG|6|1|031461","euPAqQlO|atTZBov|6|1|201670","zLeoqHBf|WvCrdEJ|6|1|002031","MiuLGZJO|IswbFHt|5|1|76010","tuegBbDZ|csrahNM|5|1|64117","nCOyjPze|ihlxcNg|5|1|15423","tsvMJYoZ|aAOBrWX|5|1|10742","jAwecaBl|YmCDOfS|6|1|032500","GWUXvqsI|ctpugVd|6|1|001277","pAIEVKrW|oklGhXJ|6|1|215700","vlfdRGQX|WuhZYSj|6|1|341152","mtHkeFXa|lKEsfzy|5|1|70650","kzBuiDeI|gdqJnwv|6|1|023355","BpNMnuAW|OJDmros|5|1|70205","hrkGwzxq|AHjyBbD|5|1|17425","OvCcZVln|matMdeU|5|1|20577","IZERnKiA|GYxzDCw|5|1|65043","ZvtXHUIi|LVdYeag|5|1|21347","KQhwqXNr|pSWjIzi|5|1|31164","rLWIHZge|cYRaFSG|6|1|302106","hJuOMQVi|jaZgLbY|5|1|32645","uMcemplb|rYgkoPZ|6|1|032245","MCBqlVKT|nmOtAuo|6|1|154367","xSqTovzX|VrROFyQ|6|1|305222","paTGvHmr|oUlbFnt|5|1|42257","NrfMBSQC|gRhLIcA|6|1|014376","tsNBLGwz|nPCvOmx|6|1|027564","Idfobpat|ruDBLWU|5|1|13264","FVboIYHg|ZpjrGcE|5|1|10342","LsropZmE|nBGIJCH|6|1|203154","QntmKhgN|eOjMcLD|6|1|102350","csBPqlop|zOdDTkA|6|1|174611","NfSVbEHQ|OKWIaFU|6|1|017502","mThQRjNF|VckSOXa|6|1|124725","pIRcTSBQ|GgqfCFl|6|1|124725","BCpfzawD|erZsjgo|6|1|761004","sOLaobNT|lpyZPwv|6|1|001725","cWjwhGya|PbZNVdD|6|1|233654","UiJfuzvt|sgeSqpI|6|1|057226","PJREIFvu|tnSxzLD|6|1|306045","zMTivnEN|HKJGPhj|6|1|004257","fGzTDjIi|eRJwCch|6|1|170605","SHyMidsE|jTRQfxt|6|1|013716","QcxwOrbW|MGyXHUp|5|1|01635","bTltirzf|RmxskeS|5|1|50274","ltfogTkJ|cmdLeiq|5|1|14536","AvdeZiCa|hEtDgHb|6|1|035247","gqkvIKMd|efJuNop|5|1|04172","VwtDmlAd|BUiXkeS|6|1|201413","uakhUdgv|lAYWmDc|6|1|035067","uyURjEwF|MOWxTHV|5|1|04657","AfDJesQg|hBYjTia|6|1|142325","faAwgzei|qhZRpQu|6|1|035246","vsfTBJtx|hSWcIji|6|1|071614","SCqAhgGw|scvReBz|6|1|125467","OiqCBVNj|AtZXsou|6|1|031176","FXjvdtxb|hfnHVck|6|1|634457","wuzXgUEp|iHTQRor|6|1|021153","VoxzmyYJ|ZSwUnQL|6|1|217005","VbXoSgic|RhJLZQT|5|1|02375","dJvchTNu|iPtpOoU|6|1|013125","PZTSVxOK|gMyJeXN|6|1|021300","ZRbipzcE|SFyYhwf|6|1|500674","KgyqMzPi|VjTQJoO|6|1|252647","MnGhHvxO|KEpPjus|6|1|161471","lKTcdniw|mtfgJDC|5|1|42725","ZAxaeIRD|dbmTSwJ|6|1|071156","OWXStZsv|DNRxAub|6|1|147252","cuULgRFQ|zvTtSyi|6|1|021634","GcqNgOFl|HuMendk|6|1|201034","joTkvnBC|Rxzurqw|5|1|63705","IObWoFRr|TdKYaNM|6|1|234375","AYOrwhiz|dbFMyEj|6|1|050634","LHdwDJIW|KefUAhB|5|1|10630","WmPZaelC|AdcyMzp|6|1|301064","vrGYQUty|pxToqNF|5|1|23056","qGSxBlwo|jERKIhT|6|1|056374","HxrETXAB|lCQWnNO|5|1|23016","wxNjUinK|byuYvVM|6|1|253670","WtsNLVhU|FISMEjG|6|1|102752","zKBeQNxl|mkCvLud|6|1|036054","pdgLezIk|jFyJKGl|6|1|001274","XNmObDwB|yCWknQz|5|1|21437","XgGfEVMP|HyiezcL|5|1|02576","kSfIehyM|NlKPbYz|6|1|147526","kmTvGMwj|WVzuSPF|6|1|041761","urAmcbZs|dlEhBoi|6|1|075565","lrICKSZo|YLpJmAV|5|1|21354","rLtRusgP|NUvpIMO|5|1|34645","OIStdYjQ|KaTngJl|6|1|013224","hEIZmNHB|LViblOP|6|1|600701","JlZNFzPg|kGsKYEi|6|1|534467","FlnhxAHS|MeDEQfR|6|1|001234","SxGRDQyj|aiHFwBe|6|1|030650","ThEHaZyQ|GYpqwoF|5|1|70152","TMyxpLPl|mkRqwOF|6|1|030065","DErMPfyq|vdBSRzu|6|1|114372","jaMFTXbZ|UOqvthH|6|1|163374","zMyrqEIF|DBlJPGK|6|1|042253","orBtNQcp|qPTvaSZ|6|1|502766","iGTXejKf|hLWZSYI|6|1|107064","KTLAWgjl|UzwBIJn|5|1|01576","cvdDPAJe|LCOoGFq|6|1|210337","PrpviGHZ|OMjqgaC|6|1|041653","PdeXZVYs|fBtUOzy|5|1|61314","hzSHvpUV|TNujOXF|6|1|610353","RKBhxyJD|gCMLTQj|5|1|76454","HVqgiSLe|IbdTpYK|6|1|003164","pmuUlMZr|YaXNAoF|6|1|127144","KXWBoyfx|zDnUJCd|5|1|17464","SXkKHJRy|IzMNvFQ|6|1|132600","iRGvHyBc|OTwhNQu|6|1|231467","nkTCyOce|GUNXRfH|6|1|001463","uJBPMYtL|CTsIhag|6|1|614311","EAhjSmkM|QUPgWXi|5|1|01365","IgDAYCRQ|cKTSdLZ|5|1|14235","dJRTtmUf|OHWunMk|6|1|302017","CHkRcOIl|EBjJiAe|5|1|54327","PjkShbwa|IyJFgEx|6|1|024357","jwGXarJb|ugqFyxI|6|1|141637","VwFkBMoc|nECfmxr|5|1|16035","EpDGfNbU|rYXATSq|6|1|503604","ZhmVjGCA|nfdbLKU|6|1|615437","XkHmaWKS|UlRnFAd|5|1|10346","DtrHWkXi|goTQBjv|5|1|36154","QRZVHUxl|aLnIbTr|6|1|003465","jhDwqmkA|xzluntB|6|1|041327","AVPRWNlo|yTMOpwS|6|1|011634","hgjcvQFo|BfNPAEM|6|1|071542","GMSoghwm|rHQsvlq|5|1|74615","ivLxaQbT|hMRJjty|6|1|033645","WUmwTpXo|AnEQxCr|6|1|160075","kAaZbWPI|lMmCVXf|6|1|024537","CQdXMABH|PETJWcf|6|1|035666","CvlShiEM|gXnmBNA|6|1|122643","FOGXUbqr|BHVAoQE|5|1|14752","EHFXAlzI|CnWmkJL|5|1|01726","LBkbprDi|SZnqzCA|6|1|076055","KYzPNnmB|AJopraM|6|1|342265","ArwqZzFC|xRgTbBE|6|1|120603","mstfQLGu|oBrlEJe|6|1|317421","VItkuRJX|gKOUlhT|6|1|124475","akMDOWsV|vExGBnX|6|1|204475","WGediYXl|CtDVZuB|6|1|034217","gVSnGhmw|WICLxBH|6|1|502436","nQfUymYb|pcwaedr|6|1|010356","KyfNjiax|SMXwQWR|6|1|072546","YCaIPiAH|rBjqFJG|5|1|02143","jzEGyTPx|DRAFOJM|5|1|01472","MIWKQSTc|elghLRi|6|1|300452","vWMQcPpO|NRSndrk|6|1|107002","xdIwqObM|yrzScQT|6|1|007256","ytomHFix|kjzqXsv|6|1|724555","HSvlgkGI|PfhmJtF|6|1|000136","eRBALDoP|CpSXrcv|6|1|635474","INMubqvO|SsAQtCB|6|1|021475","cngfmAuh|jqdvpJi|5|1|31425","zsleUkTi|nWXNvgQ|6|1|600353","AexzEGdD|uiCfvhs|6|1|013245","ElschdqP|otrueON|6|1|002413","YyFVGSIJ|wTHzRbX|6|1|136574","yaXgsuhU|iJVbHEZ|6|1|203504","APYLoqsu|EDWtMbF|6|1|343356","HSWPjuys|wNEcUVt|6|1|274115","CMKpOgTR|iHqLrSD|6|1|100643","Ipmgedtq|runLfvH|5|1|31641","UirQdShw|qpyGgeb|6|1|063050","XexzNykh|cOGwmVj|5|1|50272","duVvAJLg|HsWtywx|6|1|056704","NMYlcRKI|naSLhbg|6|1|701244","vOrQBScu|zCxNdos|5|1|30752"],"insane":["TRJUVzuhHi|GOWQENwy|7|0|0296370","UWFQZSYVML|JdXuEvTK|7|0|4060758","tduGClVgUe|DKEBfWkH|7|0|2087410","cOKkgjwFEM|ZLGzixIb|8|0|01239865","MYwHgGTZav|siIbASEJ|8|0|09021185","cormnLbRKI|dakhgYqC|7|0|5184917","oQpuEyISNs|rJGWURXF|6|0|519382","SfoklqJjir|INgOKdTy|7|0|2439765","PIGjXykJzd|qweOfKnc|7|0|1315421","XcVwOqzPlf|mDNUMWHr|8|0|30219600","RzUjQdCesc|NVgkxWOn|8|0|02846759","ihRofFVeIW|cUGzTlKj|7|0|9103733","OTSwhCFfcz|RQUjlAXV|7|0|6739008","mnkczFesgR|htvDOfyE|8|0|30200190","plrIHJwSxR|ouUWvtTy|8|0|51162743","xnYzQZORiL|hwjaHlNF|8|0|08574119","kRNoKTbqJc|ehHIgLSY|8|0|02037901","TaLtWihVDY|gqpvIjJb|6|0|049871","tbXvrpUGVY|gLuKqCEh|8|0|01869225","GigpwhWFvH|IUaZEsbY|8|0|01024357","svnxHhEbXy|wjAcGzBW|7|0|4021187","KntkmWQPyv|ICxSBrRs|8|0|51326474","RjtAsfLDxa|wWbyvJuB|8|0|00430152","nOAcjMedyR|pQqtSCsz|8|0|01514763","tMcDYXrZpU|SuWVbxQy|8|0|10042368","MCBnexzdFO|DghYftuH|8|0|60522493","KfuDtRBmsY|FEQnJCIW|7|0|1602489","vxVCeUocij|XGDAfrbg|8|0|01182144","YbmExXPzaf|pHWoeurO|8|0|08024171","UNqPzeDkRL|JBymfdKr|7|0|0192385","agWtocrBVm|YUdvspZj|7|0|1302796","yBUzNIWPoZ|OAcwpKde|7|0|2640309","afceHKJugi|qyZvbEow|8|0|01328956","gqGkcoRpwP|FjfvNOdM|8|0|75133468","MpAXioONjs|PYmFnCta|8|0|10348745","LWdwAxzVkK|qCmXojIn|7|0|1932655","TqeciJOaxo|zINwuZrv|7|0|0013224","wYGdAFEBuI|LfxaSynm|8|0|48062527","qXlHVPhLru|JEidoneK|7|0|1814579","sbtNqGyTzY|RxVPIMoF|8|0|21000890","AGjMDgNzHO|sPvwCuht|7|0|0132980","eCcszjvHxg|fPkmdhiG|8|0|10386042","nyGwFsQVUk|LWvSgXTx|8|0|02043396","opfjKiOBYU|PhsvtXLa|8|0|10227393","SXNPhsJzKu|xkIvQCVM|7|0|2334566","cHPkELlQvf|nzaIZNmb|7|0|1040978","ymqrdgpNGh|vLfnjcJt|8|0|02364875","QiUAXWscGg|KBtRveIj|7|0|1845926","lXWZbphMkO|UGaqwzCm|8|0|60902733","LXQSKmzWwl|YTiVaIUp|7|0|0822596","JEFrTCaKnB|WQUvtAbI|7|0|2973801","PrnwzhNWlR|ikUOoftQ|8|0|03214444","WRLBSbVach|JpiTlZkf|7|0|7046308","KBJPeWNXmO|kCIxodfU|8|0|36522292","YAwTzxiRsj|yQSlkegX|7|0|0281644","hLdleIaEvm|styJVHfg|8|0|23262295","YnJseKdyRx|vzcSkZtA|6|0|229365","PAjpXymtgs|WkHUEOwu|8|0|01398002","ajfMcOlFBD|NAbGYPtm|6|0|041268","JBHSPeqkih|MoNrFQGA|8|0|00952876","uHBIJCRLwO|EgzTSiNj|7|0|6032754","BNyCGcuMQW|OexsiPfU|8|0|03714584","KANCWbgyXJ|tDYadOuc|8|0|06384759","BesCpTJDGA|IgruSQKL|8|0|01973815","sMGwEpVqiQ|rOSodUtF|8|0|31481157","xTpZJoLvyi|aVSUKBsX|7|0|8065922","jzVWeUfqtJ|pRcAxTIB|8|0|20134548","UPfxpIJrhd|NcVKgYzq|8|0|14512282","FgmXnuMorj|NiHUVsCE|8|0|14208077","nzbJkMLumA|vVhxgKWU|7|0|2046985","iMOqmUkCay|lwBbAZog|7|0|1400258","stbYniZyWP|RSVajzTN|6|0|493102","xFzKJpSTDh|CwlXWEVn|8|0|35244697","vNPUVQrCOM|bnWDpESa|8|0|30921008","YCkVaimXdG|QeBNMHAZ|8|0|13127465","PnlJdtLNSs|ZCgfYQDm|8|0|01395367","PVxYXmnrgw|zkKqvisM|7|0|4012136","jwVQqlSEvh|RUaZXbiH|8|0|10235842","GrvWOYHfwn|VcEzFtUZ|7|0|4113579","vumipRwMyt|OIPsGzjN|8|0|01241185","QdlmkoxcTO|fXwVBDnC|7|0|2015389","WjmFnDBwiy|bkxvAIJC|8|0|07400381","ADhUVmTLyY|PkXNWJQB|6|0|108692","LzcqoTQxMX|VwWIdZfP|8|0|12451363","AngYLXUKPu|ZopWlrht|7|0|8040697","GQpxowVEaI|RFWzSyLC|6|0|421098","VJasYZHUEA|WxygGDtc|7|0|2051148","TVKkSoiWbq|hnXfcuRe|7|0|1820599","gBJYKEXkPh|vCVGODZM|8|0|02104789","xpjItKZwBe|GsLfqDHA|7|0|2004637","nCLrDvTByq|GmZwSsFt|8|0|25131479","RTbcLAtyox|JefksrnY|7|0|9052137","SrWbVpJMqI|YTKUAyNZ|7|0|8519222","doNXTDtEaW|PbFOpvsr|7|0|0325649","IWLXOAnghB|plPJaVqi|7|0|0197585","EnPXkqVgcO|HefMvsWY|7|0|5134271","WJfBwaYQxM|ALuONDTs|8|0|06024825","sKBJgTNPez|otIOMvqf|7|0|0481295","dCIcuvfjNl|DsHBtneG|8|0|00260487","utdGDZpsgk|izhBeabw|8|0|00397165","IXNWpAztcO|KUoTdDPq|7|0|0690307","GKJCWgFdXb|jDfecBYL|7|0|0112684","CQAejdDFol|MranOPBN|8|0|03141576","QsthjIeTcP|SLxGERdv|8|0|00249236","NWgbqhApTK|YCDeSdUo|8|0|00523769","PKNOswMItV|UhyRTgun|7|0|4102763","SLoKOjiJPF|IrcEdfQN|7|0|6734385","PnCTRlMkmz|jNfDgQVX|8|0|01375938","LOMhKUgRnQ|wPNBzDlC|7|0|0674593","jQhkDzHdty|csoSfFrC|8|0|03012159","LunYKwPJMa|pyreZtjk|8|0|30844677","RjPdUOphVK|XgWLDHiC|8|0|02340565","zNdogvtqKf|DcwuLaPj|8|0|07003669","evEmaNgkoj|cMsHGlRb|8|0|00627899","ZPhgvnCdtE|ysealcYB|8|0|03040291","SnTkRDxcEr|YlUmbfGB|8|0|14096230","FpcsedSuYD|qfrnbHZm|8|0|17634598","RTKyfGzxlX|PHMpNOwJ|8|0|10466987","uWGsrCoklQ|xARjwniV|7|0|1042637","sMIwgnxadK|vYOblDLi|8|0|03680779","kQjiGDywHT|hxlEKnLA|7|0|7103459","ePMgmlVXpr|UdZoRNkf|7|0|1533779","bpUEaxInKG|RWFyuokv|8|0|00403628","zLJQZIqgcv|iejKARpB|8|0|00204819","oUniEtqClg|ALDVvakH|8|0|00260339","TMcJjyvgPL|HdizwsEN|7|0|0793815","kxwSjypcNl|bmAaMizQ|7|0|1536397","wvsxGPbzjQ|YRyioMag|6|0|142300","zKCsBTnyZI|YJblvQmd|6|0|247180","PCOigBQbzu|AdklNMwv|7|0|6349573","NcRKITyjHe|PEgrSiXf|8|0|53147644","LQEGJkqaud|eoTnfDIr|8|0|23607898","VPgQSbkHWj|aiInclTf|8|0|04112187","pYxPuTLleo|yntMNQqz|8|0|12008046","SkJdewfOPK|mFxZzQGb|8|0|62348579","JWNCBSQaKL|nIoMVZOq|8|0|03046295","kZTDFIoqpQ|SmJGBXuU|8|0|70098166","OhyqQlBTno|jPCRDKmX|7|0|6529733","fAycmVbXzD|HYQSFkTe|8|0|01225978","gUKyFVEQnh|ToxIXikJ|8|0|20006435","taEFxoOyLP|kbVIWnrm|7|0|2643970","WgiDwzxNvR|ByQEhtsu|7|0|8041716","TIXdchaCBA|bYteMPLv|8|0|05284967","nSDTNYpROf|taqjAlik|8|0|00137489","RWfdMOTQvs|pePtqyoU|8|0|07034696","LwJytWVlbP|mOvcYHds|8|0|24013565","kTMUpVILoQ|lSEWqzvJ|8|0|56289222","vZrSRYhjNo|XWxQytVP|8|0|11297563","UglmXqCwJr|DnzPoBef|8|0|08200149","fUPmWNIeOF|pEwMkdnq|8|0|04131265","tNUOiCFPVu|QkvREBYb|8|0|20471038","fyURdbjZzm|ieXBYxkl|6|0|197003","vyQqJPnuwR|ztMrXUFm|6|0|620849","iNugRxTbEO|psqwPazH|8|0|01514263","sTjefCUcOh|PIALuSvN|7|0|3207469","TOIQdfHrJy|YKqCpwLA|8|0|03015476","GtXbyuPLsq|vUNpOzJx|8|0|01141328","AVfZEtQJLK|knsuHCeR|7|0|1638957","yArKnaigeB|IOxbpZPc|7|0|8154796","PcAOMGFEaR|dXeyfVTZ|8|0|02536743","lswEzDkSPM|TQmJytHA|7|0|2256968","VhjnwtsduU|XzIyxkfY|7|0|5126982","ATcyxeEgJK|jwSRfNdi|8|0|18490676","NqAeLcdJBR|hpiDCakM|8|0|46937555","yFRvBEezUS|IuANLQTc|8|0|08115471","WjmoEYrGKQ|TnUylZaq|8|0|41517168","areWlinNbB|joRCqDmZ|8|0|01226793","mKUELhYIyb|xRBXGjzC|8|0|10478069","YdMLPtHofG|NvelEOsZ|6|0|703119","hiedQZIRLG|cMNJngbO|7|0|7493060","dkcYWaQRVP|bfspuqMU|7|0|0713684","tvsphwjQTM|VkKuWNLo|8|0|01175468","PjxMShuokz|RXlFnNmV|8|0|91233576","tzAivcfjor|yOdgkClu|7|0|6008479","dGERquscoa|Zlxtvmpz|7|0|4200173","eQxNTvBmks|XMgRuyci|7|0|4846475","HsoKmrpxZI|GNaSOwqt|7|0|5431921","pRhiTgMeUH|BcQWXPGV|8|0|02003145","hxjFXeHYdw|JRiIGKQg|8|0|11548967","nBsyZLYUKv|bWtJchwi|7|0|1240888","sRIzwyrmoV|FLtxKGJq|7|0|1359768","YcSukIDnTU|GKJHtWCe|7|0|0275841","UxePRLlHyJ|FsOKVWTz|7|0|2080169","NPBwuCgpAF|sdvHOcqK|7|0|0354682","DzlPsyrcpn|woUFmMfO|7|0|0122482","XQZULHJqkO|rRwVIMlG|7|0|2115143","CezWHZBrPX|oOxRATwq|7|0|2304195","qXVOcGPkov|sQINtrFm|8|0|00014302","eDBYfxdPKT|wtRQZvSA|7|0|0124867","LvlTQSxoPW|pMYzROJn|7|0|2111935","DgZTCdRJux|QiIehSsj|6|0|142098","ouPetlLkaf|zdKMvjgO|7|0|0817905","QRAefBEzZl|awTdKYmJ|7|0|0268454","iDqtcLlfPg|ovkKusHd|6|0|741089","hAsqmLoXDi|btnJIVZC|8|0|01916253","vfEhmUklcG|FiLqCBod|8|0|48002756","RytbvNCldD|aiksmTjA|7|0|8129256","APMgvyximq|Gwulkhon|8|0|00113246","sweGcdrCXx|ftEDJFqA|7|0|9512181","EWZbgfKXwy|YAjIkdxD|7|0|7091003","MUgTZcpYfd|GPCBFeDQ|8|0|15226478","PZnqdbejMx|imwhNaLc|6|0|074536","wZqFrGQAnP|EUCDyWST|7|0|8249571","RwAaBJYItZ|sLUyfoSp|8|0|32464459","HFbDkYIKJC|GWQEBMlP|8|0|52268297","PCErVHnAaM|qGvzlpDX|8|0|00111829","tcnLwPKybO|NBslDxvI|7|0|0137698","IeywqgYobN|MdcvKast|7|0|4162537","QbzvykoDrs|LRFuZGpx|7|0|2524673","ofcbqHruGL|DmZQEBdn|8|0|14800679","qFnLTfdAoC|IkpRBsrK|8|0|12392556","YerihRptSX|WgfbdKTJ|8|0|19156237","OeoTqWXIEu|MQKLraPf|8|0|08229556","WOVNIDfcHm|PqBwrUon|8|0|60033784","UXdSbmekZo|TVBCPqcY|7|0|8516447","bsBiZtAqFl|haYopeuw|7|0|8592266","CDMeXOFtVf|BWaNZIcU|7|0|5317644","bVXFCxpTgZ|IjEBKJqa|8|0|11892715","SZaCTKIkme|lAfBLFVG|8|0|20451388","dSIKlmBzYr|axZTLnyc|6|0|025689","kMCIJaEHAX|LwByzlVi|7|0|8171654","JinTCDqhoc|RsAIBflW|7|0|8115647","taIcBJFHLo|XqCAdvVE|7|0|1427856","MBVUxZJzfS|aRNhYODw|8|0|04300862","WdiAyOIFVG|EaxNwDzg|7|0|2010689","rZqISUVKux|yvtJwQWs|7|0|0132591","aYXlgeiLqA|PVhZcNnr|6|0|379608","EtLMvNewVf|GgiHOUWz|8|0|01658492","UaSlRZdDLK|CQGbvYsu|7|0|2900368","HPBWMDsuyS|AbEiYzXj|8|0|71546399","ILVElnSDMy|NmsXTWPA|8|0|00141932","frNTUwJzxO|pRuQYePM|8|0|63484547","toaXDkvInE|lUZBmFAx|7|0|0171346","IRSgJwPlcx|nQdyeajZ|7|0|2604588","ZUxPhBCKXD|spaOqtAb|7|0|1258764","PdBMCTVxQe|YHSUzZFW|7|0|0431259","kRGIDxlaoS|QyKpTLFb|6|0|402367","rDtYkBRAxq|ZmMySwPC|7|0|8902175","FwdOEhHArb|NVWqaPXU|8|0|01234567","oavXjhcbdp|YBWAkneU|7|0|2085491","fdXVczjYbs|UeIyaBCq|7|0|7600349","GqneFsQoAu|vrVpfCBH|7|0|0246849","xCZHYApVOe|bUwTMFcf|8|0|92511816","kxyJWOiZng|CMbtsYlB|8|0|10249236","rQlmIPjXMh|ORNKfiUJ|7|0|0139112","DqPOpHeZEW|cjdYizBU|8|0|13128454","KWorVMbJTF|ZAIXGaRf|7|0|0226453","XvAgMOCInY|UhbGtPsF|8|0|08412076","QqAmhbjurt|ZKaSDHop|8|0|43957336","RUwQLaquZo|JTstYSxg|7|0|9016087","TJceEtqzFS|dxvZnrRH|7|0|8201114","lruwLSYFen|aZbsGvpR|8|0|03842960","EOyHjhprzd|fiGuStTv|7|0|4081267","ByrcqoMEmz|dkDxZAYC|8|0|13142576","LbfZTazgOv|tNRcdise|7|0|0391625","nyBbGIAsHD|taLJpkvC|8|0|18162524","NfZijFtEuQ|egrShRPK|7|0|6822975","ehPfCaGRHY|WzwjENVx|7|0|0496375","pThzXMxuIo|KQwfjsrO|8|0|06800240","PvtmYqknCO|uiEhRbHB|8|0|60253973","DTmARIcKUz|lQudSMXs|8|0|70019335","WrPdCfzVio|qUvOuchy|6|0|451768","zoplHiwOLh|YMdfcxGJ|8|0|02005193","IqnolkjieB|DPftgEHL|8|0|41311275","GVFpPglkjY|hmnxWUzI|7|0|0123498","kujTRMnYZl|hsWwVPtx|8|0|70348069","cSLCekUqMy|drlwxBzT|6|0|920168","lWqMUDJhsj|IniLuavp|8|0|15413337","qSpflVFmXx|oRdnIAzy|7|0|5682444","QpFOSbfqeL|RiwhYdxy|7|0|9126037","VGXNnFbkif|cuDPtlEZ|7|0|4028526","qaopYBCJjn|UxKImryX|8|0|01224865","OFitwVLJDW|MgjIBchu|7|0|5471399","YdJaXonbCe|fZLspQkU|7|0|4870011","NneEMpxkzt|hPsdqHvg|7|0|0917086","tILWuajzJY|fGKZheFb|7|0|0234157","rRqzEtiHVh|xvUSdpCe|8|0|00364799","xWXBfUtkvZ|uGVAcmyz|6|0|100892","yXJZCvSjIN|bDUTMOLa|7|0|8901057","HIiMTeafxK|QVFEzgRW|8|0|00163795","eqQdOPzryA|RTfKBbYS|8|0|05814167","FvdcfzxjYm|rPinOsGu|7|0|2324865","UsivPNSXZo|cbRejVup|6|0|431975","fDxYyPTVsX|OuNQzbcW|7|0|2171985","CJpGSToylL|BAnHmQXV|8|0|05186927","kxZspquUaO|mwWVKtoC|7|0|5622889","XLUdwYeBEb|sCfIymaH|7|0|0286900","ySQNOJsndo|MIwTLmUX|6|0|845692","MFYaoXyfwg|PWqdOGjb|6|0|309286","emGAIvzfsc|tLbKplYD|8|0|02296678","yfBcPMLkzD|hxCjNFIA|7|0|0375911","yuOndpBCzo|XWMqsgfc|7|0|3870699","QOUGXpsDhE|uoPNHqIr|8|0|10274388","wHDPIdJvzQ|xACTbZRG|8|0|30522746","pABQCmoSNE|jDOMlhPc|7|0|1734069","BNnRdOwZvt|bkaIcesu|8|0|07511634","wJImhRFpor|sLlzdGiE|7|0|1785119","GazVBDHbvy|ZfCXcALF|6|0|210869","EuIOWPKHqA|MChcFBJL|8|0|81115417","ihKulkzTfc|gIRvLdns|6|0|512864","VWDGkczZYg|fiubsnav|7|0|0112693","iIoOgkmRLU|bKYMDjBW|7|0|0658297","KCNoJZasib|gIhpcYOW|7|0|0958117","ZMWaJECiHo|pIhDqPGV|7|0|0921533","rtAMojnvDT|xSCNUhXu|7|0|0478106","qXeuVUlkiH|jDArCETS|8|0|31156427","UzZQVxeTnp|sIvRkmfq|8|0|01521314","CgIOXYRUBt|NSLxjWTw|7|0|8075695","EngirRALHQ|jKIZCYOh|8|0|70541988","ZqMmDPGFtn|XflNCapv|7|0|5587956","abgFZvsuIh|MjKEmYPG|8|0|04325657","ASBEswldDH|gvuRQjft|8|0|01638529","AKZErFvBuD|GQkCnRmp|8|0|01223689","HeEzgPSOcw|yMRFlbjf|7|0|8017999","wvluFhOsQx|ByJTnACL|8|0|04037165","QbTiDphurZ|BaeqmUfg|8|0|96207778","UfVIJbkZac|FEuQKRXn|8|0|05139871","RTSHgDjaAU|NKVBCLiP|7|0|0240371","aVvGDJsPLH|MhxKuNbw|8|0|11431259","qDagVidjuG|PMZXtYBH|7|0|0529376","RxLIwngTSd|bJByAhcl|8|0|07308140","QTGeKCzmZx|FSEJkRBD|6|0|358926","STKIwPpXoN|OJWQVlkb|7|0|0736849","focLmHIrpZ|hNgvuGKd|8|0|10649087","QMTqPBrwmx|eHdSnRCA|8|0|13653749","ELpgDKPOcI|UujCFofd|8|0|11895716","UNEkmFHwBL|yWDIAXjn|8|0|20146588","QupHqrKvxy|gwozRYat|7|0|1374516","CRwelMOkQp|zrqAPDtn|8|0|70531899","chpCnsoKfe|MBNmPROu|8|0|18296070","LDcPVCFKHd|vXAxNisE|8|0|29018171","ZQkmCqbKTi|oAjDIRBl|6|0|014623","tVohHUywpk|FnzamGZv|8|0|11236985","rHNdGenEgw|lWfyohVi|7|0|1204337","WoNkhrmbUZ|DAzjdOpc|8|0|05393768","GEHuwMnkaZ|Usxorqpl|8|0|08901562","tBzZOyxugX|hvMwWDbl|6|0|320046","zYlyaAQhZu|VnmwDSid|7|0|0498012","GxbMZREAKI|JVBXyaHs|6|0|302569","eNOfIVRDCM|QXLUxWwb|7|0|1092378","KlNRQvzkmA|YOJuanfT|8|0|17006399","jSgyfTnzHN|MxUXVwWd|7|0|4201586","aYNEPjqvhA|gXFHoDrU|8|0|01273486","HluTSwrGPo|jbhtkzqE|7|0|3087604","ozuwOtqyfn|NkYhmpZx|8|0|90215178","vWHmUrBoNC|sEOcPnDp|7|0|5714684","TufvxcpknB|AyeldPwm|7|0|4103766","UQNRnmqhib|pTYtVZWX|8|0|18222457","jDaxIFGCPW|VbAUuyXt|7|0|0764585","qaXbBLgizo|CZhjwcdF|7|0|9012305","ucGpHzKoht|LJfDFjri|7|0|0562932","bXPehgMpYw|rFajOoLf|8|0|11591288","ebCyYMXVRW|nBalQzsf|8|0|17963555","PguiWmQIZx|wRSNbzYT|8|0|11253437","oIFMHYybBP|uONDGAwJ|7|0|0480751","MAXzcfSNCI|tRYQDeuK|8|0|12073064","KyotxiLlZj|qJYWuRIX|8|0|71345559","wkCiBuArKq|sSInUzXv|8|0|23364597","puWOfMFocC|YTNtHaeG|8|0|02862597","osvGAWfkyr|lpuHmKLc|7|0|0468205","tCwgzhnXSF|jRlTQDUG|7|0|0314922","MxtTEHugGV|sbjNwadv|8|0|34256988","UkPLXNxDEm|wMzYVden|8|0|07539386","jqJAUnKoXm|CvkHFuRh|8|0|81427655","UuRMfBopAO|INjTQdsV|8|0|28227965","qzMGDZJwtN|COuEPYFn|7|0|0431706","uCTaJVjhQU|LSNADHXG|8|0|93006207","vlPdIwKGbY|FREmTcxn|7|0|0426980","qvwLUIBVEJ|dKRtxucQ|8|0|04137856","lPUyahzGEk|HgixJQnm|8|0|21684445","cTXRkxOFVw|zfgueiMy|8|0|02317814","TwDSkKlJBG|jtvyHgRL|7|0|0276458","tzAHlVQnCS|GdxXufRD|7|0|8260474","lbsDhAPwZu|ankSTtHB|8|0|31627400","gUFMhGYZqb|miEeVxrf|8|0|09026337","aXzWefbRHU|COdDcPxE|7|0|1306987","mgDBfiCIco|yqbLanhQ|7|0|2432856","ivsdLcgUQt|CroVEBeT|8|0|14920603","RCtvucyXVQ|TEGBsode|7|0|4276800","lbTQfePmZJ|cwKzyusa|8|0|01416273","VROtPmMrUk|pWdxJsQK|8|0|25444869","orvKnGbFyj|fgEatcsY|6|0|340178","IWKlVOCHTh|NbRPMAGk|7|0|0134912","sUPeunktgA|jfOaYMNC|8|0|08016574","ukSNvVGPfF|pEnoqrwU|8|0|24637800","qpcLPadAuC|oBefZNkm|6|0|623809","bPnEYOZtNR|eIJHfKsQ|8|0|01185624","TpUBgjcYRQ|DObFASPi|8|0|01208460","luCsaqZSDK|MdknPoIT|8|0|10386042","pSrzoBALbT|mugiDxsK|8|0|00491852","vhQLKdYcrs|yZauxSzt|8|0|11143785","ivApfXgVEG|qtJYCBFb|8|0|86002745","KhxyCHsAvM|EPGFDBVi|8|0|02382966","yzEROePwWB|xLNMSDJV|7|0|2011845","leSKnEvrmq|OtHwdckL|8|0|01022798","PNnZeYFrMq|OACboxGp|7|0|3270411","bumKIGUsEd|SgFJTVeW|7|0|2008714","DwQAUFLlYs|tkCbEBHG|6|0|421306","pZLTolVbMs|OuSnJmrd|7|0|1481765","NHoXlWfyEM|xwJUpFLs|7|0|0548769","oQXyTNbMHq|SgBhWYFP|7|0|9015713","NSDdpojfQs|TXrUBMeK|6|0|319675","RGCOEvsyWA|awYgbBuH|8|0|02308406","PlZajkunSK|sLRhMiNJ|6|0|143257","PGshctlnHS|iFdRUTpN|8|0|86925755","UQGsopNRJb|mlkEKZYa|8|0|00573146"]};</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const CFG=window.STROKES_CONFIG||{};
+const TC=window.TALLY_CONFIG||{};
+const SB_URL=(CFG.url||TC.url||TC.supabaseUrl||(TC.supabase&&TC.supabase.url)||'').replace(/\/$/,'');
+const SB_KEY=CFG.key||TC.key||TC.supabaseKey||TC.anonKey||(TC.supabase&&(TC.supabase.key||TC.supabase.anonKey))||'';
+const TABLE=CFG.lbTable||'strokes_scores';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const P0='kso1-';
+const PENALTY=5;
+const LV=[
+ {n:'easy',  t:'Easy',  h:1,min:6, col:'var(--easy)',  d:'3 columns · par 3–4'},
+ {n:'medium',t:'Medium',h:2,min:8, col:'var(--med)',   d:'4 columns · par 4–5'},
+ {n:'hard',  t:'Hard',  h:2,min:10,col:'var(--hard)',  d:'4 columns · par 5–6'},
+ {n:'insane',t:'Insane',h:3,min:12,col:'var(--insane)',d:'5 columns · par 6–8, no spare strokes'}];
+const DAY0=Date.UTC(2026,11,6);
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function pid(){let p=ls.get('hd-pid',null);if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function puzzle(lv){const b=window.STROKES_BANK[lv.n];return b[((DAY%b.length)+b.length)%b.length];}
+const key=lv=>P0+DAY+'-'+lv.n;
+
+/* ads + analytics (kiwisart.com only) */
+(function(){
+  const adtest=/[?&]adtest=1/.test(location.search);
+  if(ONSITE&&CFG.ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',CFG.ga);}
+  if(ONSITE&&(CFG.ads||adtest)){
+    const s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.client;
+    s.onerror=()=>document.querySelectorAll('.ad').forEach(a=>a.innerHTML='');
+    document.head.appendChild(s);
+    window.fillAd=function(id){const box=$(id);if(!box||box.dataset.f)return;box.dataset.f=1;
+      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
+      ins.dataset.adClient=CFG.client;ins.dataset.adSlot=CFG.slot;ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+      if(CFG.adsTest||adtest)ins.dataset.adtest='on';
+      box.appendChild(ins);try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};
+  } else window.fillAd=function(){};
+})();
+
+/* ---------- state ---------- */
+let S=null,timerT=null,last=0,busy=false;
+const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
+function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
+function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('dateline').textContent='Puzzle #'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const stk=ls.get(P0+'streak',{last:-9,count:0});const sn=(stk.last>=DAY-1)?stk.count:0;$('streak').textContent=sn;$('tStreak').hidden=!(sn>0);
+  const box=$('levels');box.innerHTML='';
+  LV.forEach(lv=>{
+    const s=status(lv);const sv=saved(lv);const best=ls.get(P0+'best-'+lv.n,null);
+    const b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=lv.n;
+    const sub=s==='done'?('Finished in '+fmt(sv.tot)+(sv.hints?' · '+sv.hints+' hint'+(sv.hints>1?'s':''):'')):s==='rev'?'Revealed':(s==='play'&&sv&&sv.secs)?'In progress · '+fmt(sv.secs):lv.d+(best!=null?' · best '+fmt(best):'');
+    b.innerHTML='<span><b></b><small></small></span>'+(s==='done'||s==='rev'?'<span class="tick">✓</span>':'<span class="go">›</span>');
+    b.querySelector('b').textContent=lv.t;b.querySelector('small').textContent=sub;b.onclick=()=>openLevel(lv);box.appendChild(b);
+  });
+  window.fillAd('ad1');
+}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+function goHome(){pause();save();S=null;renderHome();showHome();document.body.classList.remove('win');}
+function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');clearTimeout(say.t);say.t=setTimeout(()=>{updateUI.hold=false;if(S)updateUI();},ms||2000);}
+function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
+function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
+$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
+var armed=0;
+$('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
+  if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
+  this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
+};
+$('bBack').onclick=()=>{goHome();};
+$('bHelp').onclick=()=>{pause();openM('mHow');};
+$('bHow').onclick=()=>openM('mHow');
+$('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
+document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
+
+/* ---------- Strokes rules ---------- */
+// p.C columns, grid p.g (2C cards, column c = cards c and c+C), stock p.s (face up, top first). Cards 0..51: rank = id>>2.
+// A stroke: swap grid card i with the top stock card (old card goes to the bottom), or lay up (i = -1: top card to the bottom).
+// Goal: every column a pair of equal rank, within par + slack strokes.
+const ST=(function(){
+  const rk=c=>c>>2;
+  function unpaired(g,C){let n=0;for(let c=0;c<C;c++)if(rk(g[c])!==rk(g[c+C]))n++;return n;}
+  function step(g,s,i){if(i<0)return [g,s.slice(1).concat([s[0]])];const g2=g.slice();g2[i]=s[0];return [g2,s.slice(1).concat([g[i]])];}
+  function sim(p,mv){let g=p.g.slice(),s=p.s.slice();for(const i of mv)[g,s]=step(g,s,i);
+    const left=unpaired(g,p.C),lim=p.par+p.slack;return {g,s,n:mv.length,left,res:left===0?'win':mv.length>=lim?'out':null};}
+  // shortest finish from the current state within the strokes left (null if none)
+  function solve(p,mv){const st=sim(p,mv);if(st.res==='win')return [];const budget=p.par+p.slack-mv.length;if(budget<=0)return null;
+    let best=null;const seen=new Map();
+    function dfs(g,s,d,lim,path){const h=unpaired(g,p.C);if(!h){best=path.slice();return true;}if(d+h>lim)return false;
+      const k=g.join(',')+'|'+s.join(',');if((seen.get(k)??99)<=d)return false;seen.set(k,d);
+      for(let i=0;i<g.length;i++){const [g2,s2]=step(g,s,i);path.push(i);if(dfs(g2,s2,d+1,lim,path))return true;path.pop();}
+      const [g2,s2]=step(g,s,-1);path.push(-1);if(dfs(g2,s2,d+1,lim,path))return true;path.pop();return false;}
+    for(let lim=unpaired(st.g,p.C);lim<=budget;lim++){seen.clear();if(dfs(st.g,st.s,0,lim,[]))return best;}
+    return null;}
+  return {rk,unpaired,step,sim,solve};})();
+if(typeof window!=='undefined')window.ST=ST;
+if(typeof module!=='undefined')module.exports=ST;
+/* ---------- Strokes UI ---------- */
+/* bank rows: "grid|stock|par|slack|par line" (cards as letters, x = lay up) */
+(function(){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',B=window.STROKES_BANK;
+  for(const k in B)B[k]=B[k].map(r=>{if(typeof r!=='string')return r;const [g,s,par,sl,line]=r.split('|');
+    const gg=[...g].map(c=>A.indexOf(c));return {g:gg,s:[...s].map(c=>A.indexOf(c)),C:gg.length/2,par:+par,slack:+sl,line:[...line].map(c=>c==='x'?-1:+c)};});})();
+const RANK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUIT=['♠','♥','♦','♣'],REDS=[false,true,true,false];
+let anim=false,hintAt=null,flash=-1;
+function load(lv){const [st,sv]=baseState(lv);st.mv=sv&&sv.mv?sv.mv.slice():[];st.ud=sv&&sv.ud||0;st.order=false;
+  if(st.st==='rev'){st.mv=st.p.line.slice();st.order=true;}anim=false;hintAt=null;return st;}
+function saveExtra(){return {mv:S.mv,ud:S.ud};}
+function snapMine(){return S.mv.length?S.mv.slice():null;}
+function viewBoard(){if(S.viewMine){S.mv=S.mine.slice();S.order=false;}else{S.mv=S.p.line.slice();S.order=true;}}
+function doReveal(){S.mv=S.p.line.slice();S.order=true;hintAt=null;clearTimeout(say.t);updateUI.hold=false;}
+function build(){render();}
+function cardEl(c,cls){const d=document.createElement('div');d.className='ecard'+(REDS[c&3]?' red':'')+(cls?' '+cls:'');
+  const f=document.createElement('div');f.className='ef';f.innerHTML=`<b>${RANK[c>>2]}<i>${SUIT[c&3]}</i></b><span>${SUIT[c&3]}</span>`;d.appendChild(f);
+  d.setAttribute('aria-label',RANK[c>>2]+' of '+['spades','hearts','diamonds','clubs'][c&3]);return d;}
+function render(){const p=S.p,st=ST.sim(p,S.mv),play=S.st==='play'&&!anim&&!st.res,lim=p.par+p.slack;
+  $('sScore').innerHTML=`<span>Stroke <b>${st.n}</b> / ${lim}</span><span>Par <b>${p.par}</b></span><span>⛳ <b>${p.C-st.left}</b> / ${p.C}</span>`;
+  // stock: top card big, the rest in a row
+  const sk=$('sStock');sk.innerHTML='';const lab=document.createElement('div');lab.className='slab';lab.textContent='Next';sk.appendChild(lab);
+  const row=document.createElement('div');row.className='srow';sk.appendChild(row);
+  st.s.forEach((c,k)=>{const e=cardEl(c,k===0?'top':'q');if(k===0&&hintAt&&hintAt.i===-1)e.classList.add('hint');row.appendChild(e);});
+  // grid
+  const gr=$('sGrid');gr.innerHTML='';gr.style.setProperty('--sc',p.C);
+  for(let r=0;r<2;r++)for(let c=0;c<p.C;c++){const i=r*p.C+c,e=cardEl(st.g[i],'gcard');
+    const pr=ST.rk(st.g[c])===ST.rk(st.g[c+p.C]);if(pr)e.classList.add('paired');if(i===flash)e.classList.add('pop');
+    if(hintAt&&hintAt.i===i)e.classList.add('hint');
+    if(play){e.setAttribute('role','button');e.tabIndex=0;e.setAttribute('aria-label',e.getAttribute('aria-label')+': swap with the top stock card');
+      e.onclick=()=>swap(i);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();swap(i);}};}
+    gr.appendChild(e);}
+  for(let c=0;c<p.C;c++){const f=document.createElement('div');f.className='sflag'+(ST.rk(st.g[c])===ST.rk(st.g[c+p.C])?' on':'');f.style.gridColumn=c+1;f.style.gridRow=3;f.textContent='⛳';gr.appendChild(f);}
+  $('sLay').disabled=!play;$('sLay').classList.toggle('pulse',!!(hintAt&&hintAt.i===-1));
+  $('sUndo').disabled=!S||S.st!=='play'||!S.mv.length||anim;$('sUndo').hidden=!!S.order;
+  $('sLay').hidden=!!S.order;$('sWatch').hidden=!S.order||!!S.viewMine;$('sWatch').disabled=anim;
+  flash=-1;return st;}
+function act(i){if(!S||S.st!=='play'||anim||busy)return;const st=ST.sim(S.p,S.mv);if(st.res)return;startPlay();hintAt=null;
+  S.mv.push(i);flash=i;save();const s2=render();updateUI();
+  if(s2.res==='win'){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},450);}}
+function swap(i){act(i);}
+$('sLay').onclick=()=>act(-1);
+$('sUndo').onclick=()=>{if(!S||S.st!=='play'||anim||!S.mv.length)return;startPlay();S.mv.pop();S.ud++;hintAt=null;save();render();updateUI();};
+$('sWatch').onclick=()=>{if(!S||!S.order||anim)return;const line=S.p.line.slice();anim=true;let k=0;S.mv=[];render();
+  const tick=()=>{if(!S||!S.order){anim=false;return;}k++;S.mv=line.slice(0,k);flash=line[k-1];render();if(k<line.length)setTimeout(tick,750);else{anim=false;render();}};setTimeout(tick,750);};
+function solveFrom(mv){const l=S.p.line;if(mv.length<=l.length&&mv.every((m,k)=>m===l[k]))return l.slice(mv.length);return ST.solve(S.p,mv);}
+function doHint(){if(anim)return false;let n=0;
+  while(true){const q=solveFrom(S.mv);
+    if(q&&q.length){hintAt={i:q[0]};let t=q[0]<0?'Lay up: send the top card to the bottom.':'Swap the glowing grid card with the top stock card.';
+      if(n)t=`Took back ${n} stroke${n>1?'s':''}: no way to finish within the limit from there. `+t;
+      save();render();say(t,3600);setTimeout(()=>{if(hintAt){hintAt=null;if(S)render();}},3600);return true;}
+    if(!S.mv.length)return false;S.mv.pop();n++;}}
+function step(n,t){document.querySelectorAll('#steps li').forEach(li=>{const k=+li.dataset.s;li.className=k===n?'on':'';});$('stepTxt').textContent=t;}
+function updateUI(){hintMeter();const p=S.p,st=ST.sim(p,S.mv),lim=p.par+p.slack;
+  if(S.st==='rev'&&S.viewMine){step(0,'Your grid when you revealed.');setMsg('');return;}
+  if(S.st==='rev'){step(0,`Revealed: par is ${p.par} strokes. Tap Watch par to see it.`);setMsg(S.mine?'Tap My board to compare.':'');return;}
+  if(S.st!=='play'){step(3,'Holed out!');setMsg('');return;}
+  setMsg('');
+  if(st.res==='out'){step(3,'Out of strokes. Take back and try another order.');return;}
+  if(!S.mv.length){step(1,`Every column needs a pair. You have ${lim} strokes${p.slack?'':' (par, no spares)'}.`);return;}
+  step(2,`${st.left} column${st.left>1?'s':''} to pair, ${lim-st.n} stroke${lim-st.n>1?'s':''} left.`);}
+function winMist(){return S.ud;}
+function winSent(){const n=S.mv.length,d=n-S.p.par;return d<0?`${-d} under par!`:d===0?`Par ${S.p.par}. ${S.ud?'':'Clean round!'}`:`${n} strokes: ${d} over par.`;}
+function shareText(){const n=S.mv.length;return `Strokes ⛳ #${DAY+1} ${S.lv.t}\n${n} strokes (par ${S.p.par}) · ⏱ ${fmt(S.tot)} · 💡 ${S.hints}\nhttps://kiwisart.com/strokes/`;}
+window.addEventListener('resize',()=>{if(S&&!anim)render();});
+
+/* ---------- timer ---------- */
+function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
+function resume(){if(!S||S.st!=='play'||timerT)return;last=performance.now();timerT=setInterval(()=>{tick();if(Math.floor(S.secs)%5===0)save();},250);}
+function pause(){if(timerT){tick();clearInterval(timerT);timerT=null;save();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(S&&S.st==='play'&&S.started&&!document.body.classList.contains('welcoming')&&!document.querySelector('.modal.on'))resume();});
+
+/* ---------- open / solve ---------- */
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6cc36c','#f6c344','#ef6a6a','#b57bee','#5aa9ee','#ee7aa9'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+function openLevel(lv){
+  S=load(lv);busy=false;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+lv.col+'">'+lv.t+'</span>#'+(DAY+1);
+  $('gTime').textContent=fmt(S.st==='done'?S.tot:S.secs+S.bruises*PENALTY);
+  showGame();document.body.classList.remove('win');updateUI.hold=false;build();updateUI();window.fillAd('ad2');if(S.st==='play')startPlay();
+  if(S.st==='done')setTimeout(()=>showWin(true),150);
+  track('select_level',{level:lv.n});
+}
+function solved(){
+  pause();S.st='done';S.tot=Math.round((S.secs+S.bruises*PENALTY)*10)/10;S.typed='';save();build();updateUI();
+  const best=ls.get(P0+'best-'+S.lv.n,null);S.newBest=(best==null||S.tot<best);if(S.newBest)ls.set(P0+'best-'+S.lv.n,Math.floor(S.tot));
+  const stk=ls.get(P0+'streak',{last:-9,count:0});
+  if(stk.last!==DAY){stk.count=(stk.last===DAY-1)?stk.count+1:1;stk.last=DAY;ls.set(P0+'streak',stk);}
+  track('puzzle_complete',{level:S.lv.n,secs:Math.floor(S.tot),hints:S.hints,mistakes:S.bruises});
+  document.body.classList.add('win');$('gTime').textContent=fmt(S.tot);confetti();
+  setTimeout(()=>showWin(false),900);
+}
+function showWin(){
+  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();
+  const b=ls.get(P0+'best-'+S.lv.n,null);$('wBest').textContent=b==null?'–':fmt(b);
+  const bd=$('wBadge');bd.className='badge'+(S.newBest?' nb':'');bd.textContent=S.newBest?'New best':'Solved';
+  const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
+  const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
+  const lbOn=!!(SB_URL&&SB_KEY);
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
+  const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
+  $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
+  window.fillAd('ad3');openM('mWin');
+  /* once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
+}
+$('bWHome').onclick=()=>{closeM('mWin');goHome();};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
+$('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
+$('bShare').onclick=async()=>{
+  const txt=shareText();
+  track('share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard');}catch(e){toast('Could not copy');}
+};
+
+/* ---------- leaderboard ---------- */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+/* ---------- shared leaderboard name (same plain-text 'hd-name' as Tally, Split, Balance, Peel) ---------- */
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints&level=eq.${lvn}&day=eq.${DAY}&order=secs.asc,hints.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
+$('bPost').onclick=async function(){
+  const name=cleanName($('nm').value);
+  if(!name){toast('Type a name first');return;}
+  if(S.st!=='done')return;setName(name);this.disabled=true;
+  try{
+    const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pid:pid()})});
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
+    else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
+  }catch(e){toast('Offline – try again later');this.disabled=false;}
+};
+let lbLv='easy',lbR=1;
+function openLb(lvn,range){
+  lbLv=lvn||lbLv;lbR=range||lbR;$('lbLv').innerHTML='';
+  LV.forEach(l=>{const t=document.createElement('button');t.type='button';t.className='lbt';t.setAttribute('aria-pressed',l.n===lbLv?'true':'false');t.textContent=l.t;t.onclick=()=>openLb(l.n,lbR);$('lbLv').appendChild(t);});
+  document.querySelectorAll('#lbRange .lbt').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.r===lbR?'true':'false'));
+  openM('mLb');loadLb();
+}
+document.querySelectorAll('#lbRange .lbt').forEach(t=>t.onclick=()=>openLb(lbLv,+t.dataset.r));
+async function loadLb(){
+  const body=$('lbBody');
+  const note=t=>{body.innerHTML='';const p=document.createElement('p');p.className='lbn';p.style.textAlign='center';p.textContent=t;body.appendChild(p);};
+  if(!(SB_URL&&SB_KEY)){note('The leaderboard goes live on kiwisart.com once the scores table is set up. Finish a puzzle there to post your time.');return;}
+  note('Loading…');
+  try{
+    const q=`${TABLE}?select=name,secs,hints,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=secs.asc,hints.asc&limit=20`;
+    const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
+    if(!rows.length){note('No scores yet – be the first!');return;}
+    const ul=document.createElement('ul');ul.className='lbl';const my=getName();
+    rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
+      const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=fmt(row.secs);sc.appendChild(b);
+      if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
+      li.append(rk,nm,sc);ul.appendChild(li);});
+    body.innerHTML='';body.appendChild(ul);
+  }catch(e){note('Could not load the leaderboard.');}
+}
+$('bLb').onclick=()=>openLb('easy',1);
+$('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
+
+window.addEventListener('beforeunload',()=>{pause();});
+/* duel:start — shared time-race duels & ghosts (kiwisart games) */
+const DU_GHOST=false;/* ghosts off until more players */
+const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
+const duOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
+const duPen=(()=>{try{return /PENALTY/.test(String(solved));}catch(e){return false;}})();
+const duEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const duKey=(lv,k)=>P0+k+'-'+DAY+'-'+lv.n;
+const duMine=()=>ls.get('du-mycodes',[]);
+const duGet=lv=>ls.get(duKey(lv,'duel'),null);
+function duCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
+function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(duPen?(S.bruises||0)*PENALTY:0);}
+const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
+const duH=n=>n+' hint'+(n===1?'':'s');
+(function(){const st=document.createElement('style');st.textContent=`
+.durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}
+.durace .who{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.durace .who small{font-weight:600;color:var(--mute,#777)}
+.durace .dutk{position:relative;height:12px;border-radius:8px;background:var(--line,#e6e6e6);margin:8px 0 4px;overflow:visible}
+.durace .dufill,.durace .dumark{display:block;padding:0;margin:0;border:0;box-shadow:none;background-image:none;min-width:0;font-style:normal}
+.durace .dutk .dufill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--ok,#6cc36c);transition:width .25s linear}
+.durace .dutk .dufill.over{background:var(--bad,#ef6a6a)}
+.durace .dutk .dumark{position:absolute;top:-5px;width:3px;height:22px;border-radius:2px;background:var(--ink,#222)}
+.durace .dutk .dumark:after{content:'👻';position:absolute;top:-17px;left:-7px;font-size:13px}
+.durace .dutk.du-f .dumark:after{content:'⚔️'}
+.durace p{margin:2px 0 0;color:var(--mute,#666);font-weight:600}
+#bDuelHome{background:#62c9f0!important;color:#141414!important;border-color:#141414!important}#bDuelHome small,#bDuelHome .go{color:#141414!important;opacity:.8}
+.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}
+.dusheet{width:min(100%,420px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}
+.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}
+.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}
+.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}
+.dusheet>.btn{margin-top:12px}
+.dughost{display:block;margin:6px auto 0;padding:7px 14px;font-size:13px}
+.ducard{margin:10px 0 4px;text-align:center}
+.ducard .res{font-weight:800;margin:0 0 8px}
+.ducard .rep{margin:4px 0 0;font-size:13px;color:var(--mute,#666)}
+.duban{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:#fff6d8;border:1.5px solid #f2c94c;color:#3a2f00;text-align:left}
+.duban b{flex:1 1 60%}.duban small{flex:1 1 100%;font-weight:600}.duban .btn{padding:6px 14px}
+`;document.head.appendChild(st);})();
+async function duFetch(code){const r=await sb(`${DU_T}?select=code,day,level,name,secs,hints&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
+async function duUpload(name){if(!S||S.st!=='done'||!duOn())return null;const lv=S.lv,have=ls.get(duKey(lv,'run'),null);if(have)return have;
+  const d=duGet(lv),code=duCode(),body={game:DU_G,code,day:DAY,level:lv.n,name,secs:duSecs(),hints:S.hints||0,vs:d&&d.code||null,pid:pid()};
+  try{const r=await sb(DU_T,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
+  ls.set(duKey(lv,'run'),code);const m=duMine();m.push(code);ls.set('du-mycodes',m.slice(-80));return code;}
+function duAuto(){const n=getName();if(n&&S&&S.st==='done')duUpload(n).then(()=>duCard());}
+function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name);
+  if(S.st==='rev')return `${nm} wins: ${fmt(d.secs)}. You revealed this one.`;
+  if(S.st!=='done')return '';const me=duSecs(),h=S.hints||0;
+  if(me<d.secs)return `🏆 You win: ${fmt(me)} vs ${fmt(d.secs)}.`;
+  if(me>d.secs)return `${nm} wins: ${fmt(d.secs)} vs your ${fmt(me)}.`;
+  if(h!==d.hints)return h<d.hints?`🏆 Same time; you used fewer hints (${h} vs ${d.hints}).`:`Same time; ${nm} used fewer hints (${d.hints} vs ${h}).`;
+  return `Dead heat: ${fmt(me)}, ${duH(h)} each!`;}
+function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
+function duRace(){const box=duBox();if(!box)return;if(!S||document.body.classList.contains('welcoming')){if(box.innerHTML)box.innerHTML='';return;}
+  const d=duGet(S.lv);
+  if(!d){const want=DU_GHOST&&S.st==='play'&&duOn()&&S.secs<30;if(want&&!$('duGhostB'))box.innerHTML='<button class="btn dughost" id="duGhostB" type="button">👻 Race a ghost</button>',$('duGhostB').onclick=()=>duPick(S.lv);else if(!want&&box.innerHTML)box.innerHTML='';return;}
+  const me=duClock(),g=d.secs,max=Math.max(g*1.25,me+4),pct=Math.min(100,me/max*100),gp=g/max*100,done=S.st!=='play';
+  let line;if(done)line=duResult();else if(me<g)line=`${fmt(g-me)} left to beat ${duEsc(d.name)}${d.hints?' ('+duH(d.hints)+')':''}`;else line=`${duEsc(d.name)} finished at ${fmt(g)}. Keep going!`;
+  box.innerHTML=`<div class="durace"><div class="who"><span>${d.ghost?'👻 Ghost race':'⚔️ Duel'} vs ${duEsc(d.name)}</span><small>${fmt(me)} / ${fmt(g)}</small></div>
+<div class="dutk${d.ghost?'':' du-f'}"><span class="dufill${me>g?' over':''}" style="width:${pct.toFixed(1)}%"></span><span class="dumark" style="left:calc(${gp.toFixed(1)}% - 1px)"></span></div><p>${line}</p></div>`;}
+setInterval(duRace,500);
+async function duPick(lv){if(!duOn())return false;
+  try{const r=await sb(`${DU_T}?select=code,name,secs,hints&game=eq.${DU_G}&day=eq.${DAY}&level=eq.${lv.n}&order=created_at.desc&limit=300`);if(!r.ok)throw 0;
+    const mine=duMine(),rows=(await r.json()).filter(x=>!mine.includes(x.code));
+    if(!rows.length){toast('No ghosts yet for '+lv.t+'. Finish and you’ll be one!');return false;}
+    rows.sort((a,b)=>a.secs-b.secs||a.hints-b.hints);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3));
+    const g=rows[lo+Math.floor(Math.random()*(hi-lo))]||rows[0];
+    ls.set(duKey(lv,'duel'),{code:g.code,name:g.name,secs:+g.secs,hints:+g.hints||0,ghost:1});
+    if(S&&S.lv===lv)say(`Racing ${g.name}'s ghost: ${fmt(g.secs)}.`,2400);duRace();return true;}
+  catch(e){toast('Could not find a ghost right now');return false;}}
+function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)return;let c=$('duCard');
+  if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
+  const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">⚔️ Duel a friend</button><div id="duReplies"></div>':'');
+  const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
+async function duShare(){const name=getName()||cleanName(($('nm')||{}).value||'');if(!name){toast('Type your name in the leaderboard box first');const n=$('nm');if(n)n.focus();return;}
+  if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the duel right now');return;}
+  const url=location.origin+location.pathname+'?duel='+code,txt=`⚔️ I solved ${DU_NAME} ${S.lv.t} #${DAY+1} in ${fmt(duSecs())}${S.hints?' with '+duH(S.hints):''}. Can you beat me?\n${url}`;
+  track('duel_share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Duel link copied');}catch(e){toast(url);}}
+async function duReplies(){const box=$('duReplies'),code=S&&ls.get(duKey(S.lv,'run'),null);if(!box||!code)return;
+  try{const r=await sb(`${DU_T}?select=name,secs,hints&game=eq.${DU_G}&vs=eq.${code}&order=secs.asc,hints.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
+    const me=duSecs(),h=S.hints||0,cmp=x=>x.secs<me||(x.secs===me&&x.hints<h)?'(beat you)':x.secs>me||x.hints>h?'(you won)':'(tie)';
+    box.innerHTML='<p class="rep">Took your duel:</p>'+rows.map(x=>`<p class="rep">${duEsc(x.name)}: ${fmt(x.secs)}${x.hints?' · '+duH(x.hints):''} ${cmp(x)}</p>`).join('');}catch(e){}}
+const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAuto();};
+{const bp=$('bPost');if(bp)bp.addEventListener('click',()=>setTimeout(duAuto,1500));}
+// incoming duel link
+let duIn=null;
+async function duLink(){const code=new URLSearchParams(location.search).get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
+  try{duIn=await duFetch(code);}catch(e){duIn=null;}if(duIn)renderHome();}
+function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  ls.set(duKey(lv,'duel'),{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0});duIn=null;openLevel(lv);}
+function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
+  const rows=LV.map(lv=>{const st=status(lv),sv=saved(lv),sub=st==='done'?'You: '+fmt(sv&&sv.tot||0):st==='rev'?'Revealed today':st==='play'?'In progress':'Not played yet';
+    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${lv.n}">⚔️ Send duel</button>`:st==='rev'?'<button class="btn" type="button" disabled>No duel</button>':`<button class="btn" type="button" data-dplay="${lv.n}">${st==='play'?'Continue':'Play'}</button>`;
+    return `<div class="durow"><span><b>${lv.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Duel a friend"><h2>⚔️ Duel a friend</h2><p>Finish a level, then send your link. Your friend plays the same puzzle and you both see who was faster.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  document.body.appendChild(m);track('duel_menu',{});
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;
+    const lv=LV.find(l=>l.n===(t.dataset.dsend||t.dataset.dplay));if(!lv)return;m.remove();openLevel(lv);if(t.dataset.dsend&&S&&S.st==='done')duShare();};}
+async function duFromHome(){if(!DU_GHOST){duMenu();return;}const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
+  if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap ⚔️ Duel a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
+  if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap ⚔️ Duel a friend');}
+const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
+  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
+    const any=LV.some(l=>status(l)==='new'||status(l)==='play');
+    c.innerHTML='<span><b>⚔️ Duel</b><small>'+(DU_GHOST&&any?'Race a ghost or challenge a friend':any?'Finish a level, then challenge a friend':'Challenge a friend to beat your time')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
+  let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t} in ${fmt(duIn.secs)}${duIn.hints?' · '+duH(duIn.hints):''}`;
+  if(duIn.day!==DAY)bn.innerHTML=`<b>⚔️ This duel was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
+  else if(duMine().includes(duIn.code))bn.innerHTML=`<b>⚔️ That’s your own duel link.</b><small>Send it to a friend.</small>`;
+  else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>⚔️ ${nm}: ${sc}</b><small>You already ${st==='done'?'finished '+lv.t+' in '+fmt(sv&&sv.tot||0):'revealed '+lv.t} today.</small>`;}
+  else{bn.innerHTML=`<b>⚔️ ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
+  box.before(bn);};
+window.addEventListener('load',duLink);
+/* duel:end */
+/* howfirst:start — show How to play automatically only to someone new to this game (no saved progress, never shown before) */
+{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
+const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
+renderHome();
+if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
+window.__game={get S(){return S;},LV,DAY,openLevel};
+})();
+</script>
+<script src="/names.js"></script>
+<script src="/games/app.js"></script>
+</body></html>
