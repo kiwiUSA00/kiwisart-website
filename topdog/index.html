@@ -120,19 +120,20 @@ body:not(.welcoming) .welcome{display:none}
 .dc b{font:900 1.05rem/1 var(--body);letter-spacing:-.04em}.dc i{font-style:normal;font-size:1.05rem;line-height:1.1}
 .dc.mini{width:30px;height:42px;border-radius:5px;border-width:1.5px;padding:2px 0 0 3px;box-shadow:-2px 0 0 rgba(0,0,0,.12)}
 .dc.mini b{font-size:.8rem}.dc.mini i{font-size:.72rem}
-.dsay{margin:8px auto 0;width:fit-content;max-width:94%;padding:5px 12px;border-radius:14px;background:#fffdf7;color:#141414;font:800 .9rem/1.25 var(--body);text-align:center;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.dsay{margin:6px auto 0;width:fit-content;max-width:94%;padding:5px 12px;border-radius:14px;background:#fffdf7;color:#141414;font:800 .9rem/1.25 var(--body);text-align:center;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .dsay.rv::before{content:'';position:absolute;left:50%;top:-7px;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fffdf7}
 .dsay.me::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fffdf7}
 .dsay.pop{animation:dpop .3s ease-out}
 @keyframes dpop{from{scale:.85;opacity:.3}}
-.dmid{height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.dmid{height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .dmid p{margin:0;font:700 .85rem var(--body);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
 .dmid p b{color:#ffd23f}
-.dfan{display:flex;justify-content:center;min-height:62px}
+.dfan{display:flex;justify-content:center;min-height:56px}
+.dfan .dc{width:40px;height:56px}
 .dfan .dc{margin:0 -7px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .dfan.in .dc{animation:din .45s cubic-bezier(.3,.6,.3,1)}
 @keyframes din{from{translate:0 -70px;scale:1.25;opacity:.2}}
-.dnext{width:min(100% - 16px,420px);margin:8px auto 0;min-height:2.5em;text-align:center;font:800 .92rem/1.25 var(--body);color:var(--ink)}
+.dnext{width:min(100% - 16px,420px);margin:6px auto 0;min-height:2.5em;text-align:center;font:800 .92rem/1.25 var(--body);color:var(--ink)}
 .dnext.good{color:#1f9d55}.dnext.win{color:#1f9d55}.dnext.bad{color:#d0302a}
 @media (prefers-color-scheme:dark){.dnext.good,.dnext.win{color:#5fd68e}.dnext.bad{color:#ff7b7b}}
 .dme{width:min(100% - 8px,430px);margin:2px auto 0}
@@ -148,6 +149,8 @@ body:not(.welcoming) .welcome{display:none}
 .wsent{margin:2px 0 10px;font:800 1.02rem/1.35 var(--body);text-align:center}
 .wlogo .ec1{transform-box:fill-box;transform-origin:50% 100%;animation:ec 2.8s ease-in-out infinite}
 @keyframes ec{0%,55%,100%{transform:none}70%{transform:translateY(-10px) rotate(6deg)}}
+.dc.back{background:repeating-linear-gradient(45deg,#3a6ed8 0 5px,#2a57b5 5px 10px);border-color:#141414}
+.dctl .btn{padding-left:14px;padding-right:14px}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -266,7 +269,7 @@ body:not(.welcoming) .welcome{display:none}
   </div></div>
   <p class="dnext" id="dnext" aria-live="polite"></p>
   <div class="dme"><div class="dmetop"><b>Your hand</b><span id="dme"></span></div><div class="dhand" id="dhand" aria-label="Your hand"></div></div>
-  <div class="dctl"><button class="btn" id="dUndo" type="button">↩ Back</button><button class="btn" id="dPass" type="button">Pass</button><button class="btn primary" id="dPlay" type="button">Play</button><button class="btn" id="dWatch" type="button">▶ Watch</button></div>
+  <div class="dctl"><button class="btn" id="dUndo" type="button">↩ Back</button><button class="btn" id="dPeek" type="button">👁 Peek</button><button class="btn" id="dPass" type="button">Pass</button><button class="btn primary" id="dPlay" type="button">Play</button><button class="btn" id="dWatch" type="button">▶ Watch</button></div>
 
   <div class="ad" id="ad2"></div>
   </main>
@@ -277,7 +280,7 @@ body:not(.welcoming) .welcome{display:none}
   <h2 id="howTitle">Empty your hand first</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}</style>
   <p class="hi">You and one rival. <b>Play all your cards before it does.</b> Low to high: 3 4 5 … K A <b>2</b>.</p>
-  <ol class="hs"><li><span class="n">1</span><span><b>Your lead:</b> play any card. A pair (or three) goes down together</span></li><li><span class="n">2</span><span><b>Beat it:</b> play a higher card, the same number of them. Can't or won't? <b>Pass</b>, and whoever played last leads again</span></li><li><span class="n">3</span><span>Your rival's cards are face up and it always follows its rule. <b>Tap a card to see its reply</b> before you play</span></li></ol>
+  <ol class="hs"><li><span class="n">1</span><span><b>Your lead:</b> play any card. A pair (or three) goes down together</span></li><li><span class="n">2</span><span><b>Beat it:</b> play a higher card, the same number of them. Can't or won't? <b>Pass</b>, and whoever played last leads again</span></li><li><span class="n">3</span><span>Your rival always follows its rule. <b>Tap a card to see its reply</b> before you play</span></li><li><span class="n">4</span><span>From Medium up, some rival cards are <b>face down</b>. They flip when played. Use a <b>👁 Peek</b> to turn one over early</span></li></ol>
   <div class="hk"><span>Save your big cards</span><span>Pass on purpose</span><span>There is always a way to win</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
@@ -330,10 +333,10 @@ const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
 const P0='ktd1-';
 const PENALTY=5;
 const LV=[
- {n:'easy',  t:'Easy',  h:2,min:3, col:'var(--easy)',  d:'7 cards vs Eager'},
- {n:'medium',t:'Medium',h:2,min:5, col:'var(--med)',   d:'8 cards vs Careful'},
- {n:'hard',  t:'Hard',  h:3,min:7, col:'var(--hard)',  d:'9 cards vs the Boss'},
- {n:'insane',t:'Insane',h:3,min:9, col:'var(--insane)',d:'11 cards vs the Boss'}];
+ {n:'easy',  t:'Easy',  h:2,min:3, col:'var(--easy)',  d:'7 cards vs Eager · all face up'},
+ {n:'medium',t:'Medium',h:2,min:5, col:'var(--med)',   d:'8 cards vs Careful · 2 hidden'},
+ {n:'hard',  t:'Hard',  h:3,min:7, col:'var(--hard)',  d:'9 cards vs the Boss · 4 hidden'},
+ {n:'insane',t:'Insane',h:3,min:9, col:'var(--insane)',d:'11 cards vs the Boss · 8 hidden'}];
 const DAY0=Date.UTC(2026,11,6);
 function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
 const DAY=dayIdx();
@@ -453,12 +456,24 @@ if(typeof module!=='undefined')module.exports=TD;else window.TD=TD;
 const RN=['3','4','5','6','7','8','9','10','J','Q','K','A','2'],SU=['♠','♥','♦','♣'],RED=[0,1,1,0];
 const WHO={e:['Eager','⚡','Always beats you if it can, with its lowest card that works.'],
   c:['Careful','🛡️','Beats you with its lowest card, but never breaks up a pair.'],
-  b:['Boss','👑','Beats you with its lowest card. On its lead, plays its biggest set.']};
+  b:['Boss','👑','Beats you with its lowest card. Leads its biggest set.']};
 const NUM=['','one','two','three','four'];
-let sel=null,anim=false,show=null,suits=null,timer=null;
-function load(lv){const [st,sv]=baseState(lv);st.mv=sv&&sv.mv?sv.mv.map(x=>x&&x.slice()):[];st.tb=sv&&sv.tb||0;
-  if(st.st==='rev')st.mv=st.p.line.map(x=>x&&x.slice());sel=null;stop();suits=mkSuits(st.p);return st;}
-function saveExtra(){return {mv:S.mv,tb:S.tb};}
+let note=null,sel=null,anim=false,show=null,suits=null,timer=null,HID=[];
+// face-down rival cards: how many per level, and how many peeks you get
+const NHID={easy:0,medium:2,hard:4,insane:8},NPK={easy:0,medium:1,hard:2,insane:2};
+// which of the rival's cards are face down: a fixed shuffle seeded by the deal, so everyone gets the same ones
+function mkHidden(p,lv){const n=NHID[lv.n]||0,all=[];for(let r=0;r<13;r++)for(let j=0;j<p.h[1][r];j++)all.push(r+':'+j);
+  let x=0;const t=JSON.stringify(p.h)+lv.n;for(let i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))>>>0;
+  const rnd=()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};for(let i=all.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[all[i],all[k]]=[all[k],all[i]];}
+  return all.slice(0,n);}
+const allOpen=()=>S.st!=='play';
+const isHid=(r,j)=>!allOpen()&&HID.includes(r+':'+j)&&!S.pkd.includes(r+':'+j);
+// the rival's cards you can see right now
+function seen(h){const v=h.slice();for(let r=0;r<13;r++)for(let j=0;j<h[r];j++)if(isHid(r,j))v[r]--;return v;}
+const nHid=h=>TD.sum(h)-TD.sum(seen(h));
+function load(lv){const [st,sv]=baseState(lv);st.mv=sv&&sv.mv?sv.mv.map(x=>x&&x.slice()):[];st.tb=sv&&sv.tb||0;st.pkd=sv&&sv.pkd||[];
+  if(st.st==='rev')st.mv=st.p.line.map(x=>x&&x.slice());sel=null;stop();suits=mkSuits(st.p);HID=mkHidden(st.p,lv);return st;}
+function saveExtra(){return {mv:S.mv,tb:S.tb,pkd:S.pkd};}
 function snapMine(){return S.mv.length?S.mv.map(x=>x&&x.slice()):null;}
 function viewBoard(){stop();S.mv=(S.viewMine?S.mine:S.p.line).map(x=>x&&x.slice());}
 function doReveal(){stop();sel=null;S.mv=S.p.line.map(x=>x&&x.slice());}
@@ -481,7 +496,9 @@ function told(E,prev){const a=E.a,rv=RV();
 // what happens if you make move a: the rival's answer, in words
 function preview(s,a){const rv=RV(),st=S.p.st[0];const s2=TD.apply(S.p,s,a);
   if(s2.out===0)return ['win','That is your last card. You win!'];
-  if(!a){const b=TD.rival(st,s2.h[1],null,s2.rev);return ['',`${rv} will lead ${say2(b)} next.`];}
+  if(!a){if(nHid(s2.h[1]))return ['',`${rv} leads next.`];const b=TD.rival(st,s2.h[1],null,s2.rev);return ['',`${rv} will lead ${say2(b)} next.`];}
+  if(nHid(s2.h[1])){const v=TD.rival(st,seen(s2.h[1]),s2.table,s2.rev);
+    return v?['',`${rv} can beat it with ${say2(v)}, unless a hidden card is lower.`]:['',`None of ${rv}'s face-up cards beat that. Its hidden cards might.`];}
   const b=TD.rival(st,s2.h[1],s2.table,s2.rev);
   if(!b)return ['good',`${rv} can't beat that. You lead again.`];
   const s3=TD.apply(S.p,s2,b);if(s3.out===1)return ['bad',`${rv} beats it with ${say2(b)} and goes out. You lose!`];
@@ -490,10 +507,11 @@ function build(){render();}
 function render(){const R=cur(),k=show!=null?show:R.ev.length-1,E=R.ev[k],s=E.s,p=S.p,play=S.st==='play'&&!anim,w=WHO[p.st[0]];
   // the rival
   $('dwho').textContent=w[1]+' '+w[0];$('drule').textContent=w[2];
-  const n1=TD.sum(s.h[1]);$('dtag').textContent=s.out===1?'Out!':n1+' card'+(n1>1?'s':'');
+  const n1=TD.sum(s.h[1]),nh=nHid(s.h[1]);$('dtag').textContent=s.out===1?'Out!':n1+' card'+(n1>1?'s':'')+(nh?' · '+nh+' hidden':'');
   $('dseat').className='dseat'+(s.out<0&&s.turn===1?' turn':'')+(s.out===1?' won':'');
   const row=$('drow');row.innerHTML='';let first=true;
-  for(const r of TD.ord(s.rev)){for(let j=0;j<s.h[1][r];j++)row.appendChild(card(r,suits[1][r][j],'mini'+(j===0&&!first?' gap':'')));if(s.h[1][r])first=false;}
+  let backs=0;for(const r of TD.ord(s.rev)){let any=false;for(let j=0;j<s.h[1][r];j++){if(isHid(r,j)){backs++;continue;}row.appendChild(card(r,suits[1][r][j],'mini'+(!any&&!first?' gap':'')));any=true;}if(any)first=false;}
+  for(let k=0;k<backs;k++){const b=document.createElement('div');b.className='dc mini back'+(k===0&&!first?' gap':'');b.setAttribute('aria-label','Hidden card');row.appendChild(b);}
   fit(row,30,14,5);
   // what just happened
   const ds=$('dsay');ds.textContent=told(E,R.ev[k-1]);ds.className='dsay'+(E.p===1?' rv':E.p===0?' me':'')+(show!=null?' pop':'');
@@ -517,22 +535,24 @@ function render(){const R=cur(),k=show!=null?show:R.ev.length-1,E=R.ev[k],s=E.s,
   else if(anim)t='';
   else if(s.out===1){t=`${RV()} emptied its hand first. Tap Back and try another way.`;cls='bad';}
   else if(s.out===0)t='You emptied your hand first!';
-  else if(sel){const q=preview(s,sel);t=q[1];cls=q[0];}
+  else if(note){t=note;cls=note[0]==='T'?'bad':'';}
+  else if(sel){const q=preview(s,sel);t=q[1];cls=q[0];if(!s.table&&s.h[0][sel[0]]>1)t+=` Tap the ${RN[sel[0]]}s again to play fewer.`;}
   else if(yours)t=s.table?`Tap a glowing card to see ${RV()}'s reply, or Pass.`:`Tap a card to see ${RV()}'s reply.`;
   nx.textContent=t;nx.className='dnext'+(cls?' '+cls:'');
   $('dPlay').disabled=!(play&&yours&&sel);$('dPlay').textContent=sel?`Play ${sel[1]>1?NUM[sel[1]]+' '+RN[sel[0]]+'s':RN[sel[0]]}`:'Play';
   $('dPass').disabled=!(play&&yours&&!lead);$('dUndo').disabled=!(S.st==='play'&&!anim&&S.mv.length);
   $('dUndo').classList.toggle('pulse',S.st==='play'&&!anim&&s.out===1);
   $('dWatch').style.display=S.st==='rev'?'':'none';$('dPlay').style.display=$('dPass').style.display=S.st==='rev'?'none':'';
+  const pl=(NPK[S.lv.n]||0)-S.pkd.length,pk=$('dPeek');pk.style.display=S.st==='play'&&NPK[S.lv.n]?'':'none';pk.textContent='👁 Peek '+Math.max(0,pl);
+  pk.disabled=!(play&&pl>0&&s.out<0&&nHid(s.h[1])>0);
   $('dWatch').disabled=anim;
   return R;}
-function tap(r,ok){if(!S||S.st!=='play'||anim||busy)return;startPlay();const s=cur().s;if(s.out>=0||s.turn!==0)return;
-  if(!ok){const [tr,tc]=s.table;say(`Too low. You need ${tc>1?NUM[tc]+' cards':'a card'} higher than ${RN[tr]}.`,2200,'warn');return;}
+function tap(r,ok){if(!S||S.st!=='play'||anim||busy)return;startPlay();note=null;const s=cur().s;if(s.out>=0||s.turn!==0)return;
+  if(!ok){const [tr,tc]=s.table;note=`Too low. You need ${tc>1?NUM[tc]+' cards':'a card'} higher than ${RN[tr]}.`;sel=null;render();return;}
   const n=s.h[0][r];if(s.table)sel=sel&&sel[0]===r?null:[r,s.table[1]];
   else sel=!sel||sel[0]!==r?[r,n]:sel[1]>1?[r,sel[1]-1]:null; // tap again to split a set
-  if(sel&&!s.table&&n>1&&sel[1]===n)say(`Tap the ${RN[r]}s again to play fewer.`,2000);
   render();}
-function move(a){sel=null;const before=cur().ev.length;S.mv.push(a);save();watch(before);}
+function move(a){sel=null;note=null;const before=cur().ev.length;S.mv.push(a);save();watch(before);}
 // one play at a time, slow enough to read
 function watch(from){const R=cur();anim=true;let k=from;
   const tick=()=>{if(!S){anim=false;return;}show=k;render();updateUI();k++;if(k<R.ev.length)timer=setTimeout(tick,R.ev[k].p===1?1100:700);else timer=setTimeout(done,R.ev[k-1].p===1?900:400);};
@@ -540,7 +560,10 @@ function watch(from){const R=cur();anim=true;let k=from;
   if(from>=R.ev.length)done();else tick();}
 $('dPlay').onclick=()=>{if(!S||S.st!=='play'||anim||!sel)return;startPlay();move(sel);};
 $('dPass').onclick=()=>{if(!S||S.st!=='play'||anim)return;const s=cur().s;if(s.turn!==0||!s.table||s.out>=0)return;startPlay();move(null);};
-$('dUndo').onclick=()=>{if(!S||S.st!=='play'||anim||!S.mv.length)return;startPlay();S.mv.pop();S.tb++;sel=null;save();render();updateUI();};
+$('dUndo').onclick=()=>{if(!S||S.st!=='play'||anim||!S.mv.length)return;startPlay();S.mv.pop();S.tb++;sel=null;note=null;save();render();updateUI();};
+$('dPeek').onclick=()=>{if(!S||S.st!=='play'||anim)return;const s=cur().s;if(S.pkd.length>=(NPK[S.lv.n]||0))return;
+  const k=HID.find(x=>{const [r,j]=x.split(':').map(Number);return j<s.h[1][r]&&!S.pkd.includes(x);});if(!k)return;startPlay();
+  S.pkd.push(k);save();const r=+k.split(':')[0];sel=null;note=`👁 Peek: one hidden card is ${'8A'.includes(RN[r][0])?'an':'a'} ${RN[r]}.`;render();};
 $('dWatch').onclick=()=>{if(!S||anim)return;watch(1);};
 function doHint(){if(anim)return false;let n=0;
   while(true){const q=TD.solve(S.p,S.mv);if(q){if(!q.length)return false;const a=q[0];
@@ -550,7 +573,7 @@ function doHint(){if(anim)return false;let n=0;
 function updateUI(){hintMeter();if(S.st==='rev'&&S.mine)setMsg(S.viewMine?'Your plays when you revealed.':'Tap My board to compare.');else setMsg('');}
 function winMist(){return S.tb;}
 function winSent(){return S.tb?`Out first with ${S.tb} take-back${S.tb>1?'s':''}.`:'Out first without a take-back!';}
-function shareText(){return `Top Dog 👑 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ↩️ ${S.tb}\nThink you can beat the ${RV()}? https://kiwisart.com/topdog/`;}
+function shareText(){return `Top Dog 👑 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ↩️ ${S.tb}${NPK[S.lv.n]?' · 👁 '+S.pkd.length:''}\nThink you can beat the ${RV()}? https://kiwisart.com/topdog/`;}
 window.addEventListener('resize',()=>{if(S&&!anim)render();});
 
 /* ---------- timer ---------- */
