@@ -144,7 +144,7 @@ section.mine:not(.on){display:none!important}
 </header>
 <div class="hub2" id="hub2">
   <section class="tcardx" id="todayCard" aria-label="Today"></section>
-  <div class="hsearch"><label class="hq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="vh">Search games</span><input id="q" type="search" placeholder="Search 38 games" autocomplete="off"></label></div>
+  <div class="hsearch"><label class="hq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="vh">Search games</span><input id="q" type="search" placeholder="Search games" autocomplete="off"></label></div>
   <nav class="chips" id="chips" aria-label="Filter games"></nav>
   <p class="noresults" id="noRes" hidden>No games match. <button type="button" class="linkbtn" id="clearQ">Show all</button></p>
 </div>
@@ -1470,7 +1470,7 @@ if(!row.children.length)row.closest('section').hidden=true;})();</script>
 @media (min-width:820px){.trow .tcard{flex-basis:calc((100% - 42px)/5)!important}.shelf{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}}
 </style>
 <script>(function(){
-const $=id=>document.getElementById(id),SHOW=6,NEW=['infill','sixes','speed','blanks'];
+const $=id=>document.getElementById(id),SHOW=1e9,NEW=['infill','sixes','speed','blanks'];
 const cards=[...document.querySelectorAll('.shelfsec:not(.trend) a.game')],secs=[...document.querySelectorAll('.shelfsec:not(.trend)')];
 const played=a=>!!a.querySelector('.lvls i.done');
 // see-all per section
