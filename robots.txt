@@ -58,6 +58,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /pinch/
 Allow: /flip/
 Allow: /topdog/
 Disallow: /
@@ -104,6 +105,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /pinch/
 Allow: /flip/
 Allow: /topdog/
 Disallow: /
@@ -165,6 +167,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /pinch/
 Allow: /flip/
 Allow: /topdog/
 Disallow: /
