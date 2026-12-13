@@ -58,6 +58,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /topdog/
 Disallow: /
 
 User-agent: OAI-SearchBot
@@ -102,6 +103,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /topdog/
 Disallow: /
 
 User-agent: Google-Extended
@@ -161,6 +163,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /topdog/
 Disallow: /
 
 User-agent: Bytespider
