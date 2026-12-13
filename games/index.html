@@ -42,6 +42,8 @@ a{color:inherit}
 .tcard .tb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px}
 .tcard .tb b{font:900 1.05rem var(--body);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tcard .btn{flex:none;min-height:30px;padding:2px 12px;font-size:.8rem}
+.mine .tcard .hot{background:#2f7fd8}
+section.mine:not(.on){display:none!important}
 .tcard .hot{position:absolute;top:8px;left:8px;z-index:2;background:#141414;color:#fff;font:800 .68rem var(--body);padding:3px 8px;border-radius:999px}
 .tcard .art{position:relative}
 @media(max-width:760px){.trow{gap:12px;margin-left:-2px;margin-right:-2px}.trow .tcard{flex-basis:44%}.trow .tcard .tb{padding:9px 9px}.trow .tcard .btn{padding:2px 10px}}
@@ -193,6 +195,10 @@ a{color:inherit}
 @media (min-width:820px){.shelfsec{max-width:860px}}
 </style>
 <main class="shelves" aria-label="Games">
+  <section class="shelfsec trend mine" aria-labelledby="secMine" hidden>
+  <div class="shelfh"><h2 id="secMine">⭐ Your games</h2><span>Pick up where you left off</span></div>
+  <div class="trow" id="mineRow"></div>
+  </section>
   <section class="shelfsec trend" aria-labelledby="secTrend">
   <div class="shelfh"><h2 id="secTrend">🔥 Trending</h2><span>What everyone’s playing · swipe →</span></div>
   <div class="trow" id="trendRow"></div>
@@ -1352,6 +1358,37 @@ if(ios&&!app)b.hidden=false;
 b.onclick=async()=>{ev('app_install_tap');if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==='accepted')b.hidden=true;}catch(e){}dp=null;}else if(ios)sh.hidden=false;};
 document.getElementById('appClose').onclick=()=>{sh.hidden=true;};sh.onclick=e=>{if(e.target===sh)sh.hidden=true;};
 addEventListener('appinstalled',()=>{b.hidden=true;ev('app_installed');});})();</script>
+<script>(function(){/* Your games: built only from this browser's saved progress, nothing leaves the device */
+const row=document.getElementById('mineRow');if(!row)return;
+const MAP={balance:['kb1',1],blanks:['kbl1',0],bounce:['kbo1',0],chomp:['kch1',0],crease:['kcr1',0],drop:['kdr1',0],eights:['kei1',0],exitwords:['kex1',0],herd:['khd1',0],huddle:['khu1',0],junction:['kjn1',0],keypad:['kkp1',0],line:['klne1',0],lineup:['kln1',0],linkup:['klu1',0],posts:['kpst2',0],rain:['krn1',0],ripple:['kr1',0],shoe:['ksh1',0],sixes:['ksx1',0],snapshot:['ksn1',0],spark:['ksp1',0],speed:['kspd1',0],split:['ks1',1],spokes:['kpk1',0],stack:['kst1',0],sticky:['kstk3',0],strike:['kst2',0],tilt:['kt1',0],trace:['kw1',0],tray:['ktr1',0],tumble:['ktb2',0],twist:['ktw1',0],unfold:['kuf1',0],wordlite:['kwl1',0],wordscales:['kws1',0]},LV=['easy','medium','hard','insane'];
+const now=new Date(),DAY=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,6))/864e5);
+const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
+const H={};const add=(g,day)=>{(H[g]=H[g]||{days:new Set(),last:-1e9}).days.add(day);if(day>H[g].last)H[g].last=day;};
+const PRE={};for(const g in MAP)PRE[MAP[g][0]]=g;
+let keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i));}catch(e){}
+keys.forEach(k=>{const m=/^(k[a-z0-9]+)-(-?\d+)-(easy|medium|hard|insane)$/.exec(k||'');if(m&&PRE[m[1]])add(PRE[m[1]],+m[2]);});
+/* Tally keeps its own date-keyed records */
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const tT=get('hd-times')||{},tR=get('hd-run')||{};
+Object.keys(Object.assign({},tT,tR)).forEach(k=>{const m=/^(\d{4})-(\d{2})-(\d{2}):/.exec(k);if(m)add('tally',Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(2026,11,6))/864e5));});
+function today(g){let done=0,open=false;
+  if(g==='tally'){const t=ymd(now);LV.forEach(l=>{const k=`${t}:${l}-0`,a=tT[k],r=tR[k];if((a&&a.best)||(r&&(r.solved||r.peeked)))done++;else if(r)open=true;});return {done,open};}
+  const [pre,df]=MAP[g];LV.forEach(l=>{const v=get(`${pre}-${DAY}-${l}`);if(!v)return;if(df?v.done:(v.st==='done'||v.st==='rev'))done++;else open=true;});return {done,open};}
+const list=Object.keys(H).filter(g=>document.querySelector('a.game.'+g)).map(g=>Object.assign({g,n:H[g].days.size,last:H[g].last},today(g)));
+if(!list.length)return;
+/* in progress today first, then the games you play most, then the most recent */
+list.sort((a,b)=>(b.open&&b.done<4)-(a.open&&a.done<4)||b.n-a.n||b.last-a.last);
+list.slice(0,10).forEach(it=>{const src=document.querySelector('a.game.'+it.g);
+  const a=document.createElement('a');a.className='tcard '+it.g;a.href=src.getAttribute('href');
+  const art=src.querySelector('.art').cloneNode(true);art.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  const tag=document.createElement('span');tag.className='hot';
+  tag.textContent=it.done>=4?'✓ All done':it.open||it.done?'▶ Continue':(it.n>1?`Played ${it.n} days`:'Played');
+  art.appendChild(tag);
+  const tb=document.createElement('div');tb.className='tb';const b=document.createElement('b');b.textContent=src.querySelector('h2').textContent;
+  const p=document.createElement('span');p.className='btn';p.textContent='Play';tb.append(b,p);a.append(art,tb);
+  a.addEventListener('click',()=>{try{if(window.gtag)gtag('event','select_game',{game:b.textContent,from:'mine'});}catch(e){}});
+  row.appendChild(a);});
+row.closest('section').hidden=false;row.closest('section').classList.add('on');})();</script>
 <script>(function(){/* Trending: hard-coded for now. Edit this list to change it. */
 const TREND=['tally','eights','split','sticky','lineup','junction','stack'],NEW=['sixes','speed','blanks','line'],row=document.getElementById('trendRow');if(!row)return;
 for(let i=TREND.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[TREND[i],TREND[j]]=[TREND[j],TREND[i]];}
