@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T14:53:06.417Z",
+ "updated": "2026-12-13T05:59:18.103Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,179 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10001092-1797062400-1797091200@www.prospectpark.org",
-   "title": "Greenmarket at Grand Army Plaza",
-   "start": "2026-12-12T08:00:00",
-   "end": "2026-12-12T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
-   "tags": [
-    "Food",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2026-12-12/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "bp:85699-1797069600-1797087600@www.brooklynbp.nyc.gov",
-   "title": "D75 Stress Free Saturday",
-   "start": "2026-12-12T10:00:00",
-   "end": "2026-12-12T15:00:00",
-   "allDay": false,
-   "location": "",
-   "summary": "D75 families, Stress Free Saturday is back! Join us for a self-care day featuring yoga and guided breathing, mini massages, crafts, healthy food and drinks, and more. 📅 Saturday, December 12 ⏰ 10:00 AM – 3:00 PM 📍2525…",
-   "tags": [],
-   "image": null,
-   "url": "https://www.brooklynbp.nyc.gov/event/d75-stress-free-saturday/",
-   "source": "bp",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10024616-1797069600-1797076800@www.prospectpark.org",
-   "title": "Introduction to Birdwatching Outings",
-   "start": "2026-12-12T10:00:00",
-   "end": "2026-12-12T12:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Whether you’re new to birding or looking to build your skills, this introductory outing is a great way to explore Prospect Park and learn about the birds that visit throughout the year. Join a member of the Brooklyn Bird…",
-   "tags": [
-    "Audubon Center",
-    "Birdwatching",
-    "Free",
-    "Nature Programs"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2026-12-12/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:988689",
-   "title": "Little Caribbean Holiday Market",
-   "start": "2026-12-12T11:00:00",
-   "end": "2026-12-12T17:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Washington Empire Plaza: Washington Empire Plaza Washington Avenue between Empire Boulevard and Sterling Street",
-   "summary": "",
-   "tags": [
-    "Plaza Partner Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025474-1797073200-1797076800@www.prospectpark.org",
-   "title": "Urban Park Rangers | Puppet Making and Puppet Show",
-   "start": "2026-12-12T11:00:00",
-   "end": "2026-12-12T12:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Join the Urban Park Rangers for a whimsical winter adventure in Prospect Park! After a short nature walk for inspiration, you’ll design and create your very own storyteller puppet to bring the park’s creatures and…",
-   "tags": [
-    "Free",
-    "Kids",
-    "Nature Programs",
-    "Urban Park Rangers"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/10/DSC-0202-Nature-Exploration-Kids-Week-Bx-2-21-17-mp-cropped__66904b89bf04a.jpg",
-   "url": "https://www.prospectpark.org/event/urban-park-rangers-puppet-making-and-puppet-show/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:992193",
-   "title": "Holiday Crafts - Music in the Plaza",
-   "start": "2026-12-12T11:30:00",
-   "end": "2026-12-12T17:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:991601",
-   "title": "A FAB Holiday Stroll",
-   "start": "2026-12-12T12:00:00",
-   "end": "2026-12-12T15:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Fowler Square Plaza: Fowler Square Plaza Lafayette Ave between Fulton St and S Elliott Pl",
-   "summary": "",
-   "tags": [
-    "Plaza Partner Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025453-1797078600-1797079500@www.prospectpark.org",
-   "title": "Skate with Santa at Lakeside",
-   "start": "2026-12-12T12:30:00",
-   "end": "2026-12-12T12:45:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Celebrate the holiday season with a magical skating experience at the LeFrak Center at Lakeside in Prospect Park! Santa Claus is trading his sleigh for a pair of skates and joining us on the ice for a limited time this…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-12/1/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025454-1797085800-1797086700@www.prospectpark.org",
-   "title": "Skate with Santa at Lakeside",
-   "start": "2026-12-12T14:30:00",
-   "end": "2026-12-12T14:45:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Celebrate the holiday season with a magical skating experience at the LeFrak Center at Lakeside in Prospect Park! Santa Claus is trading his sleigh for a pair of skates and joining us on the ice for a limited time this…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-12/2/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:992166",
-   "title": "Our Lady of Guadalue Procession",
-   "start": "2026-12-12T17:30:00",
-   "end": "2026-12-12T19:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "260 Parkside Avenue",
-   "summary": "",
-   "tags": [
-    "Parade"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
   {
    "id": "permits:898942",
    "title": "Carroll Gardens Greenmarket Sunday",
@@ -459,6 +286,23 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
    "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2026-12-19/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "permits:992193",
+   "title": "Holiday Crafts - Music in the Plaza",
+   "start": "2026-12-19T11:30:00",
+   "end": "2026-12-19T17:30:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
+   "summary": "",
+   "tags": [
+    "Plaza Event"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
