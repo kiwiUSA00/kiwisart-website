@@ -112,41 +112,45 @@ body:not(.welcoming) .welcome{display:none}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,.0)}50%{box-shadow:0 0 0 6px rgba(255,196,0,.55)}}
 .bscore{display:flex;justify-content:center;align-items:center;gap:14px;margin:2px auto 0;font:800 .82rem var(--body);color:var(--mute)}.bscore b{color:var(--ink);font-size:1rem}.bscore b.bad{color:#e5484a}
 .bo{display:inline-flex;align-items:center;gap:3px}.bo i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);box-sizing:border-box}.bo i.on{background:#e5484a;border-color:#e5484a}
-/* 3D field: a tilted ballpark; players stand up off it; the ball flies on it */
-.bfield{position:relative;height:176px;perspective:620px;perspective-origin:50% -40%;margin:0 auto;width:100%;overflow:hidden;pointer-events:none}
-.bdia{position:absolute;left:50%;top:-38px;width:204px;height:204px;margin-left:-102px;transform-style:preserve-3d;transform:rotateX(54deg) rotateZ(45deg);
-  background:repeating-linear-gradient(45deg,#43b36a 0 16px,#3aa35f 16px 32px);border:4px solid #141414;border-radius:0 50% 14px 50%;box-shadow:0 0 0 6px #2a7a46}
-.bin{position:absolute;left:26%;top:26%;width:60%;height:60%;background:#d9a066;border:3px solid #141414;border-radius:8px 30% 8px 30%}
-.bbase,.bhome{position:absolute;width:13px;height:13px;background:#fff;border:2.5px solid #141414;margin:-6.5px 0 0 -6.5px}
-.bbase.on{background:#ffd23f}
+/* 3D ballpark seen from behind home plate: players stand up off the grass, the ball flies above it */
+.bfield{position:relative;height:194px;perspective:480px;perspective-origin:50% -70%;margin:0 auto;width:100%;overflow:hidden;pointer-events:none;
+  background:linear-gradient(#1c3c66 0,#2b5a8f 22%,transparent 40%);border-radius:14px}
+.bdia{position:absolute;left:50%;top:-74px;width:262px;height:262px;margin-left:-131px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(45deg);
+  background:repeating-linear-gradient(45deg,#43b36a 0 18px,#3aa35f 18px 36px);border:4px solid #141414;border-radius:0 50% 14px 50%;box-shadow:0 0 0 8px #2a7a46,0 0 0 11px #141414}
+.bin{position:absolute;left:24%;top:24%;width:62%;height:62%;background:#d9a066;border:3px solid #141414;border-radius:8px 30% 8px 30%}
+.bgrass2{position:absolute;left:38%;top:38%;width:34%;height:34%;background:repeating-linear-gradient(45deg,#43b36a 0 10px,#3aa35f 10px 20px);border:2px solid #141414}
+.bbase,.bhome{position:absolute;width:14px;height:14px;background:#fff;border:2.5px solid #141414;margin:-7px 0 0 -7px}
+.bbase.on{background:#ffd23f;box-shadow:0 0 10px 3px rgba(255,210,63,.9)}
 .bhome{border-radius:2px}
-.bmound{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:#c58a52;border:2.5px solid #141414}
+.bmound{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#c58a52;border:2.5px solid #141414}
 .btok{position:absolute;width:0;height:0;transform-style:preserve-3d}
-.bstand{position:absolute;left:-30px;bottom:0;width:60px;transform-origin:50% 100%;transform:rotateZ(-45deg) rotateX(-54deg);display:flex;flex-direction:column;align-items:center}
-.bhead{width:13px;height:13px;border-radius:50%;background:#f0c7a0;border:2px solid #141414;box-sizing:border-box;margin-bottom:-1px}
-.bbody{width:16px;height:19px;border-radius:7px 7px 3px 3px;border:2px solid #141414;box-sizing:border-box;background:#fff}
-.bpit .bbody{background:#fff}.bpit .bhead{box-shadow:inset 0 5px 0 #1f3a6b}
-.bbat .bbody{background:#9aa4b2}.bbat .bhead{box-shadow:inset 0 5px 0 #8a1f1f}
-.brun .bbody{background:#9aa4b2}.brun .bhead{box-shadow:inset 0 5px 0 #8a1f1f}
-.bstick{position:absolute;bottom:14px;left:34px;width:5px;height:24px;border-radius:3px;background:#b07a3a;border:1.5px solid #141414;transform-origin:50% 100%;transform:rotate(-30deg)}
-.bbat.swing .bstick{animation:bswing .35s ease-out forwards}
-@keyframes bswing{to{transform:rotate(-170deg)}}
-.btag{white-space:nowrap;font:900 .58rem/1 var(--body);padding:2px 5px;border-radius:999px;background:#141414;color:#fff;margin-bottom:2px}
-.bpit.empty .btag{background:#ffd23f;color:#141414}
-.bball{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;border:1.5px solid #141414;opacity:0;box-shadow:2px 2px 0 rgba(0,0,0,.25)}
-.bball.live{opacity:1}.bball.high{width:14px;height:14px;margin:-7px;box-shadow:10px 10px 0 rgba(0,0,0,.2)}
-.bcall{position:absolute;left:50%;top:8px;transform:translateX(-50%) scale(.6);opacity:0;font:900 1.15rem var(--body);padding:3px 12px;border-radius:12px;border:2.5px solid #141414;white-space:nowrap;transition:all .2s;z-index:3}
+.bstand{position:absolute;left:-30px;bottom:0;width:60px;transform-origin:50% 100%;transform:rotateZ(-45deg) rotateX(-60deg);display:flex;flex-direction:column;align-items:center}
+.bhead{width:15px;height:15px;border-radius:50%;background:#f0c7a0;border:2px solid #141414;box-sizing:border-box;margin-bottom:-1px;box-shadow:inset 0 6px 0 #1f3a6b}
+.bbody{width:19px;height:24px;border-radius:8px 8px 3px 3px;border:2px solid #141414;box-sizing:border-box;background:#fff}
+.bfld .bhead{width:11px;height:11px;border-width:1.5px;box-shadow:inset 0 4px 0 #1f3a6b}.bfld .bbody{width:13px;height:15px;border-width:1.5px}
+.bbat .bbody,.brun .bbody{background:#9aa4b2}.bbat .bhead,.brun .bhead{box-shadow:inset 0 6px 0 #8a1f1f}
+.bstick{position:absolute;bottom:18px;left:38px;width:6px;height:30px;border-radius:3px;background:#b07a3a;border:1.5px solid #141414;transform-origin:50% 100%;transform:rotate(-30deg)}
+.bbat.swing .bstick{animation:bswing .3s ease-out forwards}
+@keyframes bswing{to{transform:rotate(-175deg)}}
+.bpit.wind .bstand{animation:bwind .42s ease-in-out}
+@keyframes bwind{40%{transform:rotateZ(-45deg) rotateX(-60deg) translateY(-4px) rotate(-14deg)}80%{transform:rotateZ(-45deg) rotateX(-60deg) rotate(10deg)}}
+.btag{white-space:nowrap;font:900 .6rem/1 var(--body);padding:2px 6px;border-radius:999px;background:#141414;color:#fff;margin-bottom:3px}
+.bpit.empty .btag{background:#ffd23f;color:#141414}.bpit.empty .bbody,.bpit.empty .bhead{opacity:.4}
+.bball{position:absolute;width:12px;height:6px;margin:-3px -6px;border-radius:50%;background:rgba(0,0,0,.3);opacity:0;transform-style:preserve-3d}
+.bball.live{opacity:1}
+.bz{position:absolute;left:1px;top:-3px;width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid #141414;box-sizing:border-box;transform:rotateZ(-45deg) rotateX(-60deg) translateY(-10px)}
+.bcall{position:absolute;left:50%;top:8px;transform:translateX(-50%) scale(.6);opacity:0;font:900 1.2rem var(--body);padding:3px 12px;border-radius:12px;border:2.5px solid #141414;white-space:nowrap;transition:all .2s;z-index:3}
 .bcall.on{opacity:1;transform:translateX(-50%) scale(1)}.bcall.y{background:#3ec46d;color:#fff}.bcall.n{background:#e5484a;color:#fff}
 .bpill{display:inline-block;padding:1px 6px;border-radius:999px;color:#fff;font:800 .62rem/1.3 var(--body);background:#888;white-space:nowrap}
 /* due up */
-.bdue{display:flex;justify-content:center;gap:4px;margin:4px auto 8px;padding:0 6px;max-width:440px}
-.bdue .bbat{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);color:var(--ink)}
+.bdue{display:flex;justify-content:center;gap:4px;margin:3px auto 4px;padding:0 6px;max-width:440px}
+.bdue .bbat{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 2px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);color:var(--ink)}
 .bdue .bbat.now{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .bdue .bbat small{font:800 .6rem var(--body);color:var(--mute)}.bbat b{font:900 .95rem/1 var(--body)}
 .bdue .bbat em{font-style:normal;font:900 .85rem/1 var(--body)}.bdue .bbat em.y{color:#2f9e6b}.bbat em.n{color:#e5484a}
 /* bullpen cards with a little depth */
 .bpen{display:flex;justify-content:center;gap:5px;margin:0 auto 6px;padding:0 6px;max-width:440px;perspective:500px}
-.brp{position:relative;flex:1;min-width:0;max-width:72px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;border-radius:12px;border:2.5px solid #141414;
+.brp{position:relative;flex:1;min-width:0;max-width:72px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px 4px;border-radius:12px;border:2.5px solid #141414;
   background:linear-gradient(170deg,#fffdf7,#ece6d8);color:#141414;box-shadow:0 5px 0 #141414;transform:rotateX(12deg);transform-origin:50% 100%;cursor:pointer;transition:transform .15s}
 .brp b{font:900 1.05rem/1 var(--body)}.brp small{font:800 .58rem/1 var(--body);color:#555;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .bdots{display:flex;gap:2px}.bdots i{width:7px;height:7px;border-radius:50%;border:1.5px solid #141414;box-sizing:border-box}.bdots i.on{background:#141414}
@@ -156,7 +160,7 @@ body:not(.welcoming) .welcome{display:none}
 .brp.used{opacity:.4;cursor:default;box-shadow:0 2px 0 #141414}
 .brp.locked{cursor:default;filter:saturate(.6)}
 .brp.hint{box-shadow:0 0 0 4px #ffd23f,0 0 14px 4px rgba(255,210,63,.8);animation:pulse 1.1s infinite}
-.ectl{display:flex;justify-content:center;gap:8px;margin:4px auto 6px}
+.ectl{display:flex;justify-content:center;gap:8px;margin:2px auto 6px}
 .bgo{background:#2f6b4f!important;color:#fff!important}.bgo:disabled{opacity:.45}
 #msg:empty{min-height:0;margin:0}
 .steps p{min-height:0}
@@ -471,16 +475,19 @@ function build(){render();}
 function pill(k){return `<span class="bpill" style="background:${PC[k]}">${PN[k]}</span>`;}
 function who(st){if(nextP!=null)return nextP;return st.cur>=0&&BP.options(S.p,st).includes(st.cur)?st.cur:null;}
 /* field coordinates are % of the tilted square: home bottom-right, 2nd base top-left, outfield beyond */
-const SPOT={mound:[52,52],home:[80,80],b1:[80,32],b2:[32,32],b3:[32,80],catcher:[90,90],ss:[34,58],deepL:[2,60],deepR:[60,2],gone:[-30,-30]};
+const SPOT={mound:[54,54],home:[82,82],b1:[82,30],b2:[30,30],b3:[30,82],catcher:[92,92],ss:[24,48],
+  f1b:[76,22],f2b:[46,18],fss:[22,44],f3b:[20,72],lf:[4,50],cf:[6,6],rf:[50,4],deepL:[6,46],deepR:[46,6],gone:[-40,-40]};
 function stand(cls,html,pos){return `<div class="btok ${cls}" style="left:${pos[0]}%;top:${pos[1]}%"><div class="bstand">${html}</div></div>`;}
+const FIG='<i class="bhead"></i><i class="bbody"></i>';
 function drawField(st,w){const p=S.p,bat=p.lineup[st.bi%9],pit=w!=null?p.pen[w]:null;
-  let h=`<div class="bin"></div><div class="bmound" style="left:${SPOT.mound[0]}%;top:${SPOT.mound[1]}%"></div>`;
+  let h=`<div class="bin"></div><div class="bgrass2"></div><div class="bmound" style="left:${SPOT.mound[0]}%;top:${SPOT.mound[1]}%"></div>`;
   ['b1','b2','b3'].forEach((b,i)=>{h+=`<b class="bbase ${st.bases>>i&1?'on':''}" style="left:${SPOT[b][0]}%;top:${SPOT[b][1]}%"></b>`;});
   h+=`<b class="bhome" style="left:${SPOT.home[0]}%;top:${SPOT.home[1]}%"></b>`;
-  ['b1','b2','b3'].forEach((b,i)=>{if(st.bases>>i&1)h+=stand('brun','<i class="bhead"></i><i class="bbody"></i>',SPOT[b]);});
-  h+=stand('bpit '+(pit?'':'empty'),`<span class="btag">${pit?pit.h+' · '+PN[pit.k]:'Pick a pitcher'}</span><i class="bhead"></i><i class="bbody"></i>`,SPOT.mound);
-  if(!st.res&&st.outs<p.need)h+=stand('bbat',`<span class="btag">${bat.h} · ${bat.pw?'Power':'Contact'}</span><i class="bhead"></i><i class="bbody"></i><i class="bstick"></i>`,[SPOT.home[0]+2,SPOT.home[1]-6]);
-  h+=`<i class="bball" id="bBall" style="left:${SPOT.mound[0]}%;top:${SPOT.mound[1]}%"></i>`;
+  ['cf','lf','rf','f2b','fss','f1b','f3b'].forEach(f=>{h+=stand('bfld',FIG,SPOT[f]);});
+  ['b2','b1','b3'].forEach(b=>{const i={b1:0,b2:1,b3:2}[b];if(st.bases>>i&1)h+=stand('brun',FIG,[SPOT[b][0]+4,SPOT[b][1]+4]);});
+  h+=stand('bpit '+(pit?'':'empty'),`<span class="btag">${pit?pit.h+' · '+PN[pit.k]:'Pick a pitcher'}</span>`+FIG,SPOT.mound);
+  if(!st.res&&st.outs<p.need)h+=stand('bbat',`<span class="btag">${bat.h} · ${bat.pw?'Power':'Contact'}</span>`+FIG+'<i class="bstick"></i>',[SPOT.home[0]+1,SPOT.home[1]-8]);
+  h+=`<i class="bball" id="bBall" style="left:${SPOT.mound[0]}%;top:${SPOT.mound[1]}%"><i class="bz" id="bZ"></i></i>`;
   $('bDia').innerHTML=h;}
 function render(){const p=S.p,st=BP.sim(p,S.mv),play=S.st==='play'&&!anim&&!st.res,nm=names(p),inn=Math.floor(st.outs/3),first=9-p.need/3+1;
   let outs='';for(let k=0;k<3;k++)outs+=`<i class="${k<st.outs%3||(st.outs>=p.need&&st.outs>0)?'on':''}"></i>`;
@@ -509,17 +516,18 @@ function render(){const p=S.p,st=BP.sim(p,S.mv),play=S.st==='play'&&!anim&&!st.r
 function pick(j){if(!S||S.st!=='play'||anim||busy)return;const st=BP.sim(S.p,S.mv);if(st.res)return;startPlay();hintAt=null;call=null;
   if(!BP.options(S.p,st).includes(j))return;nextP=j===st.cur?null:(nextP===j?null:j);render();updateUI();}
 const CALLS={k:['STRIKEOUT','y'],g:['GROUND OUT','y'],'1b':['SINGLE','n'],hr:['HOME RUN','n']};
-function playCall(st,s2,done){/* the delivery, the swing and where the ball goes */
-  const L=s2.last,ball=$('bBall'),bat=$('bDia').querySelector('.bbat');
-  const to=(pos,ms)=>{ball.style.transition=`left ${ms}ms ease-out,top ${ms}ms ease-out`;ball.style.left=pos[0]+'%';ball.style.top=pos[1]+'%';};
-  ball.classList.add('live');
-  setTimeout(()=>to(SPOT.home,380),30);
+function playCall(st,s2,done){/* wind-up, the pitch, the swing, then where the ball goes (with height) */
+  const L=s2.last,ball=$('bBall'),z=$('bZ'),dia=$('bDia'),bat=dia.querySelector('.bbat'),pit=dia.querySelector('.bpit');
+  const to=(pos,ms,ease)=>{ball.style.transition=`left ${ms}ms ${ease||'linear'},top ${ms}ms ${ease||'linear'}`;ball.style.left=pos[0]+'%';ball.style.top=pos[1]+'%';};
+  const up=(h,ms)=>{z.animate([{transform:'rotateZ(-45deg) rotateX(-60deg) translateY(-10px)'},{transform:`rotateZ(-45deg) rotateX(-60deg) translateY(${-10-h}px)`,offset:.5},{transform:`rotateZ(-45deg) rotateX(-60deg) translateY(${h>60?-10-h*.6:-6}px)`}],{duration:ms,easing:'ease-out',fill:'forwards'});};
+  if(pit)pit.classList.add('wind');
+  setTimeout(()=>{ball.classList.add('live');to(SPOT.home,360);up(8,360);},380);
   setTimeout(()=>{if(bat)bat.classList.add('swing');
-    if(L.kind==='k'){to(SPOT.catcher,200);}
-    else if(L.kind==='g'){ball.classList.add('low');to(SPOT.ss,420);}
-    else if(L.kind==='1b'){ball.classList.add('low');to(L.bat%2?SPOT.deepL:SPOT.deepR,480);}
-    else{ball.classList.add('high');to(SPOT.gone,700);}},420);
-  setTimeout(()=>{const c=CALLS[L.kind];call={t:c[0]+(L.r?` · ${L.r} run${L.r>1?'s':''}`:''),c:c[1]};done();},L.kind==='hr'?1150:900);}
+    if(L.kind==='k'){to(SPOT.catcher,180);}
+    else if(L.kind==='g'){to(SPOT.ss,520,'ease-out');up(4,520);}
+    else if(L.kind==='1b'){const t=L.bat%2?SPOT.deepL:SPOT.deepR;to(t,600,'ease-out');up(34,600);}
+    else{to(SPOT.gone,950,'ease-out');up(150,950);}},760);
+  setTimeout(()=>{const c=CALLS[L.kind];call={t:c[0]+(L.r?` · ${L.r} run${L.r>1?'s':''}`:''),c:c[1]};done();},L.kind==='hr'?1800:1350);}
 function pitch(){if(!S||S.st!=='play'||anim||busy)return;const st=BP.sim(S.p,S.mv);const w=who(st);if(st.res||w==null)return;startPlay();hintAt=null;
   call=null;drawField(st,w);S.mv.push(w);nextP=null;const s2=BP.sim(S.p,S.mv);save();anim=true;$('bGo').disabled=true;
   playCall(st,s2,()=>{anim=false;render();updateUI();setTimeout(()=>{if(call&&!anim){call=null;if(S)render();}},1600);
