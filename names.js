@@ -65,7 +65,42 @@
       if (close && close.parentNode) close.parentNode.insertBefore(a, close); else b.appendChild(a);
     });
   }
+
+  /* Share button: on every game (under the ? button) and on the games page (next to Leaders) */
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function toast(t){ var d = document.createElement('div'); d.textContent = t; d.setAttribute('role','status');
+    d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#141414;color:#fff;padding:10px 16px;border-radius:999px;font:700 .9rem system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2200); }
+  function doShare(){
+    var c = document.querySelector('link[rel=canonical]'), url = (c && c.href) || location.href.split('#')[0];
+    var hub = location.pathname.indexOf('/games') === 0, h = document.querySelector('header.top h1');
+    var name = h ? h.textContent.trim() : '';
+    var text = hub ? "Free daily puzzle games, new every day. Kiwi's Art Games:" : 'Play ' + name + ', a free daily puzzle:';
+    if (navigator.share) { navigator.share({ title: hub ? "Kiwi's Art Games" : name, text: text, url: url }).catch(function(){}); return; }
+    var full = text + ' ' + url;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(function(){ toast('Link copied'); }, function(){ prompt('Copy this link:', url); });
+    else prompt('Copy this link:', url);
+  }
+  function addShare(){
+    var wr = document.querySelector('.wrow');
+    if (wr && !wr.querySelector('#wShare,.kaShareW')) { var w2 = document.createElement('button'); w2.type = 'button'; w2.className = 'btn kaShareW'; w2.textContent = 'Share'; w2.onclick = doShare; wr.appendChild(w2); }
+    if (document.querySelector('.kaShare')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kaShare'; b.setAttribute('aria-label', 'Share'); b.title = 'Share'; b.onclick = doShare;
+    var top = document.querySelector('header.top'), help = top && top.lastElementChild;
+    if (help && help.tagName === 'BUTTON') {
+      b.className = 'btn help kaShare'; b.innerHTML = SHARE_SVG;
+      var col = document.createElement('div'); col.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:6px';
+      top.insertBefore(col, help); col.appendChild(help); col.appendChild(b); return;
+    }
+    var lb = document.getElementById('lbPill');
+    if (lb) {
+      b.innerHTML = SHARE_SVG;
+      b.style.cssText = 'display:inline-grid;place-items:center;width:32px;height:32px;padding:0;margin-top:4px;border-radius:999px;border:2px solid #141414;background:#fff;color:#141414;font:800 .74rem system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 #141414;white-space:nowrap';
+      var w = document.createElement('div'); w.style.cssText = 'grid-area:lb;justify-self:end;align-self:start;display:flex;gap:6px';
+      lb.parentNode.insertBefore(w, lb); w.appendChild(b); w.appendChild(lb);
+    }
+  }
   var addT = 0;
-  function watch(){ addAll(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(addAll, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
+  function watch(){ addShare(); addAll(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(addAll, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();
