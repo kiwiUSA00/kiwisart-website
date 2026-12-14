@@ -50,7 +50,7 @@
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var d = document.createElement('div'); d.className = 'kaN'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     d.innerHTML = '<div class="b"><h3>That name is taken</h3><p>' + (name ? '“' + name.replace(/[&<>]/g, '') + '” ' : 'This name ') +
-      'belongs to another player. Pick a different name, or if it’s you on another device, enter your player code. Your code is under 🏆 Leaders › My games on a device you’ve played on.</p>' +
+      'belongs to another player. Pick a different name, or if it’s you on another device, enter your player code. Your code is under the 👤 button on the games page, on a device you’ve played on.</p>' +
       '<input id="kaNc" maxlength="8" placeholder="Player code" autocomplete="off" aria-label="Player code"><div class="e" id="kaNe"></div>' +
       '<div class="r"><button type="button" id="kaNx">Pick another name</button><button type="button" class="y" id="kaNy">Use code</button></div></div>';
     document.body.appendChild(d);
