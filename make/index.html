@@ -3,16 +3,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)">
 <!-- Make a Puzzle, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
-<title>Make a Puzzle · Build a Tally for a friend | Kiwi’s Art Games</title>
-<meta name="description" content="Build your own Tally domino puzzle, we check it has one answer, then send it to a friend.">
+<title>Make a Puzzle · Build one for a friend | Kiwi’s Art Games</title>
+<meta name="description" content="Make a Tally domino puzzle or a LineUp word grid with a secret name, then send it to a friend and see how fast they solve it.">
 <link rel="canonical" href="https://kiwisart.com/make/">
 <meta property="og:url" content="https://kiwisart.com/make/"><meta property="og:site_name" content="Kiwi’s Art Games">
-<meta property="og:title" content="A friend made you a puzzle 🧩"><meta property="og:description" content="Make every row and column add up, then beat everyone’s time. Free, no sign-up.">
-<meta property="og:image" content="https://kiwisart.com/games/share/make.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A domino puzzle board with a domino being dropped in, and the words: Can you solve my puzzle?"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kiwisart.com/games/share/make.jpg">
+<meta property="og:title" content="A friend made you a puzzle 🧩"><meta property="og:description" content="Dominoes or hidden words. Solve it, then beat everyone’s time. Free, no sign-up.">
+<meta property="og:image" content="https://kiwisart.com/games/share/make2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A domino puzzle board and letter tiles, with the words: Can you solve my puzzle?"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kiwisart.com/games/share/make2.jpg">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
 <style>
-:root{--bg:#e6f2fd;--card:#fff;--tile:#e1ebf7;--ink:#141414;--mute:#4a5b72;--line:#c3d7ee;--ivory:#fffdf6;--pip:#171717;
+:root{--easy:#6cc36c;--med:#f6c344;--c5:#46bfae;--bg:#e6f2fd;--card:#fff;--tile:#e1ebf7;--ink:#141414;--mute:#4a5b72;--line:#c3d7ee;--ivory:#fffdf6;--pip:#171717;
  --c0:#f5a04c;--c1:#46bfae;--c2:#ee7aa9;--c3:#a78bea;--ok:#1f9d57;--bad:#d6382d;--gold:#f2b705;
  --shadow:0 2px 0 rgba(20,20,20,.28),0 6px 14px rgba(20,20,20,.16);--body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1b2e;--card:#17263d;--tile:#223652;--ink:#eef3fa;--mute:#9db0c9;--line:#2e4668;--ok:#4fc386;--bad:#ff7b6e;--shadow:0 2px 0 rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.45);color-scheme:dark}}
@@ -99,6 +99,50 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .nx{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font:800 .85rem/1.2 var(--body);text-align:left}
 .nx b{font-size:1.3rem}
 .nx.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:8px}
+.pkh{font:900 1.15rem var(--body);margin:4px 0 12px}
+.pk{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px;border:2px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--ink)}
+.pk:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.pk .go{flex:none;padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 .85rem var(--body)}
+.pktx{flex:1;min-width:0;display:flex;flex-direction:column}.pktx b{font:900 1.15rem var(--body)}.pktx small{font:600 .82rem/1.3 var(--body);color:var(--mute)}
+.pkart{position:relative;flex:none;width:64px;height:54px}
+.pkart.t b{position:absolute;display:flex;width:46px;height:24px;border:1.5px solid #141414;border-radius:6px;background:linear-gradient(165deg,#fffef9,#ebe1c6);box-shadow:0 2px 0 #7d735a}
+.pkart.t b i{flex:1;position:relative}.pkart.t b i+i{border-left:1px solid rgba(0,0,0,.3)}
+.pkart.t b i::before{content:"";position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:50%;background:#141414;box-shadow:-6px -5px 0 #141414,6px 5px 0 #141414}
+.pkart.t .d1{left:2px;top:3px;transform:rotate(-12deg)}.pkart.t .d2{left:14px;top:26px;transform:rotate(8deg)}
+.pkart.w{display:grid;grid-template-columns:repeat(2,26px);gap:3px;place-content:center;transform:rotate(-6deg)}
+.pkart.w i{font:900 .95rem var(--body);font-style:normal;display:grid;place-items:center;width:26px;height:24px;border:2px solid #141414;border-radius:6px;background:#fffdf6;color:#141414}
+.pkart.w i.g{background:var(--easy)}.pkart.w i.y{background:var(--gold)}
+.pknote{font:600 .85rem var(--body);color:var(--mute);text-align:center;margin:6px 0 0}
+/* LineUp grids */
+.rgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;width:min(100%,calc(var(--n) * 62px));margin:4px auto 0;touch-action:manipulation}
+.rc{position:relative;aspect-ratio:1;min-width:0;border:2.5px solid var(--line);border-radius:10px;background:var(--card);display:grid;place-items:center;font:900 calc(min(100vw - 44px,var(--n) * 62px) / var(--n) * .48) var(--body);text-transform:uppercase;color:var(--ink);padding:0;cursor:pointer;transition:background .2s}
+.rc.alt{background:color-mix(in srgb,var(--c5) 16%,var(--card))}
+.rc.sel{border-color:var(--ink);box-shadow:0 2px 0 rgba(20,20,20,.25)}
+.rc.gv{background:color-mix(in srgb,var(--gold) 40%,var(--card));border-color:var(--ink)}
+.rc.cf{color:#e0453a;border-color:#e0453a}
+.rc.g{background:var(--easy);color:#141414;border-color:#141414}
+.rc.y{background:var(--med);color:#141414;border-color:#141414}
+.rc.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card);border-color:transparent}
+.rc.dg{border-style:dashed;border-color:var(--gold)}
+.rc.dg::after{content:"✨";position:absolute;right:2px;top:0;font-size:.7rem}
+.rc.ok{background:color-mix(in srgb,var(--easy) 30%,var(--card))}
+.rc.nw{border-color:var(--bad)}
+.rc.sec{background:linear-gradient(135deg,#ffe08a,#ffb4cf);color:#141414;border-color:#141414;animation:pop .5s both}
+.rgrid.mk .rc.dg.sec{animation:none}
+.rhist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px auto 0;min-height:22px;max-width:420px}
+.rhist .hl{font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:2px}
+.hw{display:flex;gap:2px}.hw i{font-style:normal;width:20px;height:22px;border-radius:5px;display:grid;place-items:center;font:900 .72rem var(--body);text-transform:uppercase;color:#141414}
+.hw i.g{background:var(--easy)}.hw i.y{background:var(--med)}.hw i.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card)}
+.rkb{display:grid;gap:6px;width:min(100%,480px);margin:10px auto 0}
+.kr{display:flex;gap:4px;justify-content:center}
+.ky{flex:1 1 0;max-width:42px;min-height:46px;border:2px solid var(--ink);border-radius:9px;background:var(--card);font:800 .95rem var(--body);text-transform:uppercase;color:var(--ink);padding:0;box-shadow:0 2px 0 rgba(20,20,20,.25)}
+.ky:active{transform:translateY(2px);box-shadow:none}
+.ky.wide{flex:1.6 1 0;max-width:68px;font-size:.78rem}.ky.go{background:var(--ink);color:var(--bg)}
+.ky.g{background:var(--easy);color:#141414}.ky.y{background:var(--med);color:#141414}.ky.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card)}
+.ky:disabled{opacity:.35}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 0}
+.sugg button{border:2px solid var(--ink);border-radius:999px;background:var(--card);padding:4px 12px;font:800 .85rem var(--body);text-transform:uppercase;color:var(--ink)}
+.dsecret{margin:4px 0 8px;padding:8px 12px;border-radius:14px;background:linear-gradient(135deg,#ffe08a,#ffb4cf);color:#141414;font:800 1rem var(--body);border:2px solid #141414}
 .minebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px;padding:10px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font:800 .92rem var(--body);box-shadow:0 3px 0 var(--ink)}
 .minebar b{color:var(--mute);font-weight:800}
 .btn.back{min-height:38px;padding:4px 14px;margin:0 0 12px}
@@ -139,12 +183,22 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 <div class="wrap">
  <div class="top"><a id="bMore" class="backpill" href="/games/">‹ More games</a></div>
  <div class="eyebrow" style="margin-top:14px">Games</div><h1 id="title">Make a Puzzle</h1>
- <p class="tag" id="tagline">Build a Tally. Stump a friend.</p>
+ <p class="tag" id="tagline">Build one. Stump a friend.</p>
+ <a class="minebar" id="mineBar" href="#mine" hidden><span>📬 Your puzzles <b id="mineCount"></b></span><span><span class="newpill" id="mineNew" hidden></span> ›</span></a>
+
+ <!-- PICK A GAME -->
+ <section id="picker" hidden>
+  <h2 class="pkh">What do you want to make?</h2>
+  <a class="pk" href="?g=tally" data-g="tally"><span class="pkart t" aria-hidden="true"><b class="d1"><i></i><i></i></b><b class="d2"><i></i><i></i></b></span><span class="pktx"><b>Tally</b><small>Fill a board with dominoes. Every row and column adds up.</small></span><span class="go">Make ›</span></a>
+  <a class="pk" href="?g=lineup" data-g="lineup"><span class="pkart w" aria-hidden="true"><i>S</i><i class="g">A</i><i>M</i><i class="y">✨</i></span><span class="pktx"><b>LineUp</b><small>Hide a word in every row, plus a secret name on the diagonal.</small></span><span class="go">Make ›</span></a>
+  <p class="pknote">Your friend gets a link. You see who solves it, and how fast.</p>
+ </section>
 
  <!-- MAKE -->
- <section id="make">
-  <a class="minebar" id="mineBar" href="#mine" hidden><span>📬 Your puzzles <b id="mineCount"></b></span><span><span class="newpill" id="mineNew" hidden></span> ›</span></a>
-  <ol class="steps"><li><b>1</b>Fill the board</li><li><b>2</b>Check it</li><li><b>3</b>Send it</li></ol>
+ <section id="make" hidden>
+  <button class="btn back" id="mkBack" type="button">‹ Choose a game</button>
+  <ol class="steps"><li><b>1</b><span id="step1">Fill the board</span></li><li><b>2</b>Check it</li><li><b>3</b>Send it</li></ol>
+  <div id="mkTally">
   <div class="row" style="justify-content:space-between;margin-bottom:14px">
    <div class="seg" id="segSize" role="group" aria-label="Size"><button type="button" data-n="4" aria-pressed="true">4×4</button><button type="button" data-n="5" aria-pressed="false">5×5</button><button type="button" data-n="6" aria-pressed="false">6×6</button></div>
    <div class="row"><button class="btn" id="bClear" type="button">Clear</button><button class="btn" id="bFill" type="button">🎲 Fill</button></div>
@@ -152,6 +206,20 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <div class="bwrap" id="mBoardWrap"></div>
   <p class="msg" id="mMsg"></p>
   <div class="row"><button class="btn primary" id="bCheck" type="button" disabled>Check it</button></div>
+  </div>
+  <div id="mkWord" hidden>
+   <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <div class="seg" id="segWSize" role="group" aria-label="Size"><button type="button" data-n="4" aria-pressed="true">4×4</button><button type="button" data-n="5" aria-pressed="false">5×5</button></div>
+    <div class="row"><button class="btn" id="wClear" type="button">Clear</button><button class="btn" id="wFill" type="button">🎲 Fill</button></div>
+   </div>
+   <div class="secret"><label class="f" for="wSecret">✨ Secret word on the diagonal <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
+    <input class="t" id="wSecret" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="A name or word, 4 letters"><p class="lvnote" id="wSecretNote">Your friend finds it when they solve the puzzle.</p></div>
+   <div class="rgrid mk" id="wGrid"></div>
+   <p class="msg" id="wMsg"></p>
+   <div class="sugg" id="wSugg"></div>
+   <div class="rkb" id="wKb"></div>
+   <div class="row" style="margin-top:12px"><button class="btn primary" id="wCheck" type="button" disabled>Check it</button><button class="btn" id="wIdeas" type="button">💡 Ideas for this row</button></div>
+  </div>
   <div class="panel" id="sendBox" hidden>
    <div id="sendInfo" style="font-weight:700"></div>
    <label class="f">How hard?</label>
@@ -170,6 +238,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
     <button class="nx" id="nxAgain" type="button"><b>📨</b><span>Send to someone else</span></button>
     <a class="nx" id="nxMine" href="#mine"><b>📬</b><span>See who solves it</span></a>
     <button class="nx" id="nxNew" type="button"><b>✏️</b><span>Make another puzzle</span></button>
+    <button class="nx" id="nxOther" type="button"><b>🔁</b><span id="nxOtherT">Make a LineUp too</span></button>
     <a class="nx" href="/tally/"><b>🎲</b><span>Play today’s Tally</span></a>
     <a class="nx wide" href="/games/"><b>🏠</b><span>Home · more games</span></a>
    </div>
@@ -190,20 +259,22 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
  <!-- PLAY -->
  <section id="play" hidden>
   <button class="btn back" id="pBack" type="button" hidden>‹ Your puzzles</button>
-  <div class="from"><span class="big">🧩</span><div><span id="pFromLine"><b id="pFrom">A friend</b> made this puzzle for you.</span><q id="pNote" hidden></q></div></div>
+  <div class="from"><span class="big" id="pIcon">🧩</span><div><span id="pFromLine"><b id="pFrom">A friend</b> made this puzzle for you.</span><q id="pNote" hidden></q></div></div>
   <div class="panel lb" id="pBoardList" hidden></div>
   <div class="meter"><span>Time <b id="pTime">0:00</b></span><span id="pLeft"></span><button class="btn hintb" id="bHint" type="button">💡 Hint</button></div>
-  <div class="bwrap" id="pBoardWrap"></div>
+  <div id="pTallyArea"><div class="bwrap" id="pBoardWrap"></div>
   <div class="trayHead" id="pTrayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Swipe · drag up · tap to turn</span></div>
-  <div class="tray" id="pTray"></div>
+  <div class="tray" id="pTray"></div></div>
+  <div id="pWordArea" hidden><div class="rgrid" id="pGrid" role="grid" aria-label="Word grid. Tap a row to guess it."></div><div class="rhist" id="pHist"></div><p class="msg" id="pWMsg"></p><div class="rkb" id="pKb"></div></div>
   <p class="msg" id="pMsg">Every row and column must add up to its number.</p>
   <div class="panel done" id="pDone" hidden>
    <div style="font-size:2rem">🎉</div><h2>Solved in <span id="dTime"></span></h2>
+   <p class="dsecret" id="dSecret" hidden></p>
    <p id="dLine" style="margin:0 0 10px"></p>
    <form class="nameRow" id="dNameRow" hidden><input class="t" id="dName" maxlength="16" autocomplete="nickname" placeholder="Your name"><button class="btn primary" type="submit">Add my time</button></form>
    <div class="lb" id="dBoard" hidden></div>
    <div class="row" style="justify-content:center"><button class="btn gold" id="bTell" type="button">📨 Tell them</button><a class="btn primary" id="bBack" href="/make/" style="text-decoration:none;display:inline-grid;place-items:center">✏️ Make one back</a></div>
-   <p style="margin:12px 0 0"><a href="/tally/" style="color:inherit;font-weight:800">Play today’s Tally ›</a></p>
+   <p style="margin:12px 0 0"><a id="dOther" href="/make/?g=lineup" style="color:inherit;font-weight:800">Or make a LineUp ›</a> · <a id="dDaily" href="/tally/" style="color:inherit;font-weight:800">Play today’s Tally ›</a></p>
    <p class="msg" id="tellMsg"></p>
   </div>
  </section>
@@ -468,33 +539,40 @@ function mCheck(){$('bCheck').disabled=true;$('mMsg').className='msg';$('mMsg').
    $('sendBox').hidden=false;mTrayShow(false);if(!$('iName').value)$('iName').value=savedName();
    $('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});};
   w.postMessage({n:M.n,blocked:blockedOf(M.n),doms:L.map(d=>({a:d.a,b:d.b,va:d.va,vb:d.vb})),limit:1500000});}
-function setLevel(lv){M.level=lv;M.code=null;document.querySelectorAll('#segLv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
+let MODE=null;   // which maker is open: 'tally' | 'lineup'
+const CUR=()=>MODE==='lineup'?W:M;
+function setLevel(lv){if(MODE==='lineup'){wSetLevel(lv);return;}M.level=lv;M.code=null;document.querySelectorAll('#segLv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
   if(!M.L)return;const k=M.base.concat(M.extra.slice(0,EXTRA[M.n][lv]));M.pins=k.map(j=>M.L[j].i);M.locked=encode(M.n,M.L,k);draw(M);
   $('sendInfo').textContent=k.length+' domino'+(k.length>1?'es':'')+' 🔒 start in place. Your friend gets '+HINTS[M.n]+' hint'+(HINTS[M.n]>1?'s':'')+'.';
   $('lvNote').textContent=LVNOTE[lv]+(lv==='hard'?' Feels: '+M.feel+'.':'');}
 document.querySelectorAll('#segLv button').forEach(b=>b.onclick=()=>setLevel(b.dataset.lv));
-function linkFor(){const p=new URLSearchParams();p.set('p',M.locked);const nm=$('iName').value.trim().slice(0,16),nt=$('iNote').value.trim().slice(0,60);
+function linkFor(){const X=CUR(),p=new URLSearchParams();p.set('p',X.locked);if(MODE==='lineup')p.set('g','lineup');const nm=$('iName').value.trim().slice(0,16),nt=$('iNote').value.trim().slice(0,60);
   if(nm)p.set('by',nm);if(nt)p.set('m',nt);return location.origin+location.pathname+'?'+p.toString();}
-async function mSend(){const nm=$('iName').value.trim(),nt=$('iNote').value.trim();if(nm)lsS('hd-name',JSON.stringify(nm));
+const GNAME={tally:'Tally',lineup:'LineUp'};
+const sendText=(nm,g)=>(nm||'Someone')+' made you a '+GNAME[g]+' puzzle '+(g==='lineup'?'🔠':'🧩')+' Can you solve it?';
+async function mSend(){const X=CUR(),nm=$('iName').value.trim(),nt=$('iNote').value.trim();if(nm)lsS('hd-name',JSON.stringify(nm));
   const b=$('bSend');b.disabled=true;let url;
-  try{if(!M.code)M.code=await rpc('make_create',{p_pid:myPid(),p_data:M.locked,p_size:M.n,p_level:M.level,p_by:nm,p_note:nt});
-    url=location.origin+location.pathname+'?c='+M.code;lsS('ka-make-sent','1');}
+  try{if(!X.code)X.code=await rpc('make_create',{p_pid:myPid(),p_data:X.locked,p_size:X.n,p_level:X.level,p_by:nm,p_note:nt,p_game:MODE});
+    url=location.origin+location.pathname+'?c='+X.code;lsS('ka-make-sent','1');}
   catch(e){url=linkFor();}   // offline: fall back to a link that carries the puzzle itself
-  b.disabled=false;M.url=url;
-  const how=await share((nm||'Someone')+' made you a puzzle 🧩 Can you solve it?',url,$('sendMsg'));
-  if(how!=='cancel')showSent(how,!!M.code);
-  if(M.code)loadMine();}
-function showSent(how,saved){$('sendBox').hidden=true;$('bCheck').parentElement.hidden=true;$('mMsg').textContent='';$('sentBox').hidden=false;$('sentUrl').value=M.url;$('sentMsg').textContent='';
+  b.disabled=false;X.url=url;
+  const how=await share(sendText(nm,MODE),url,$('sendMsg'));
+  if(how!=='cancel')showSent(how,!!X.code);
+  if(X.code)loadMine();}
+function checkRow(){return MODE==='lineup'?$('wCheck').parentElement:$('bCheck').parentElement;}
+function showSent(how,saved){const X=CUR();$('sendBox').hidden=true;checkRow().hidden=true;$('mMsg').textContent='';$('wMsg').textContent='';$('wKb').hidden=true;$('wSugg').innerHTML='';$('sentBox').hidden=false;$('sentUrl').value=X.url;
+  $('nxOtherT').textContent=MODE==='lineup'?'Make a Tally too':'Make a LineUp too';$('sentMsg').textContent='';
   $('sentH').textContent=how==='shared'?'Puzzle sent!':'Link ready!';
   $('sentLine').textContent=(how==='shared'?'':'Paste it to a friend in any chat. ')+(saved?'You’ll see who solves it, and their times, in Your puzzles.':'This link has no leaderboard because we couldn’t reach the server.');
   $('nxMine').hidden=!saved;
   setTimeout(()=>$('sentBox').scrollIntoView({behavior:'smooth',block:'center'}),80);}
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('sentUrl').value);$('bCopy').textContent='Copied ✓';}catch(e){$('sentUrl').select();}};
-$('nxAgain').onclick=async()=>{const nm=$('iName').value.trim();const how=await share((nm||'Someone')+' made you a puzzle 🧩 Can you solve it?',M.url,$('sentMsg'));if(how==='shared'){$('sentMsg').className='msg ok';$('sentMsg').textContent='Sent again ✓';}};
-$('nxNew').onclick=()=>{mReset();window.scrollTo({top:0,behavior:'smooth'});};
+$('nxAgain').onclick=async()=>{const nm=$('iName').value.trim();const how=await share(sendText(nm,MODE),CUR().url,$('sentMsg'));if(how==='shared'){$('sentMsg').className='msg ok';$('sentMsg').textContent='Sent again ✓';}};
+$('nxNew').onclick=()=>{if(MODE==='lineup')wReset();else mReset();window.scrollTo({top:0,behavior:'smooth'});};
+$('nxOther').onclick=()=>{goMaker(MODE==='lineup'?'tally':'lineup');};
 document.querySelectorAll('#segSize button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segSize button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.n=+b.dataset.n;mReset();});
 $('bClear').onclick=mReset;$('bFill').onclick=mFill;$('bCheck').onclick=mCheck;$('bSend').onclick=mSend;
-$('bTry').onclick=()=>{pStart(decode(M.locked),$('iName').value.trim(),$('iNote').value.trim(),{trial:true});window.scrollTo(0,0);};
+$('bTry').onclick=()=>{const o={trial:true};if(MODE==='lineup')wStart(wDecode(W.locked),$('iName').value.trim(),$('iNote').value.trim(),o);else pStart(decode(M.locked),$('iName').value.trim(),$('iNote').value.trim(),o);window.scrollTo(0,0);};
 /* ---------- the maker's puzzles ---------- */
 function seenAt(){return +lsG('ka-make-seen')||0;}
 let MINE=[];
@@ -505,25 +583,212 @@ async function loadMine(){if(!lsG('ka-make-sent'))return MINE;try{const l=await 
 function pzRow(p,seen){const sv=p.solves||[];
   const best=sv.slice().sort((a,b)=>(a.secs+a.hints*30)-(b.secs+b.hints*30))[0];
   const who=sv.slice(0,3).map(x=>(new Date(x.at).getTime()>seen?'<span class="nw">NEW</span>':'')+esc(x.name)+' '+scoreTxt(x)).join(' · ');
-  return '<div class="pzr" data-code="'+p.code+'"><a class="pz" href="?c='+p.code+'"><div class="t1"><span>'+p.size+'×'+p.size+' · '+(p.level[0].toUpperCase()+p.level.slice(1))+' ›</span><small>sent '+ago(p.created_at)+'</small></div>'+
+  return '<div class="pzr" data-code="'+p.code+'"><a class="pz" href="?c='+p.code+'"><div class="t1"><span>'+(GNAME[p.game]||'Tally')+' · '+p.size+'×'+p.size+' · '+(p.level[0].toUpperCase()+p.level.slice(1))+' ›</span><small>sent '+ago(p.created_at)+'</small></div>'+
     '<div class="t2">'+(sv.length?(sv.length+' solved · best '+esc(best.name)+' '+fmt(best.secs)+'<br>'+who):'No solves yet.')+'</div></a>'+
     '<div class="acts"><button class="btn" type="button" data-act="share">📨 Send again</button><button class="btn del" type="button" data-act="del">🗑 Delete</button></div></div>';}
 function drawMine(){const seen=seenAt();
   $('mineList').innerHTML=MINE.length?MINE.map(p=>pzRow(p,seen)).join(''):'<p class="msg">No puzzles yet. Make one and send it to a friend!</p>';}
-async function showMine(){$('make').hidden=true;$('play').hidden=true;$('mineView').hidden=false;$('title').textContent='Your puzzles';$('tagline').hidden=true;
+async function showMine(){$('make').hidden=true;$('picker').hidden=true;$('play').hidden=true;$('mineView').hidden=false;mTrayShow(false);$('title').textContent='Your puzzles';$('tagline').hidden=true;
   document.querySelector('.foot').hidden=false;window.scrollTo(0,0);
   $('mineMsg').textContent=MINE.length?'':'Loading…';drawMine();await loadMine();$('mineMsg').textContent='';drawMine();
   lsS('ka-make-seen',String(Date.now()));$('mineNew').hidden=true;}
-function showMake(){$('mineView').hidden=true;$('play').hidden=true;$('make').hidden=false;$('title').textContent='Make a Puzzle';$('tagline').hidden=false;}
+function showMake(){if(MODE)goMaker(MODE,true);else showPicker();}
+function showPicker(){MODE=null;$('mineView').hidden=true;$('play').hidden=true;$('make').hidden=true;$('picker').hidden=false;mTrayShow(false);
+  $('title').textContent='Make a Puzzle';$('tagline').hidden=false;$('tagline').textContent='Build one. Stump a friend.';document.title='Make a Puzzle · Build one for a friend | Kiwi’s Art Games';}
+function goMaker(g,keep){MODE=g==='lineup'?'lineup':'tally';
+  try{history.replaceState(null,'',location.pathname+'?g='+MODE);}catch(e){}
+  $('picker').hidden=true;$('mineView').hidden=true;$('play').hidden=true;$('make').hidden=false;$('tagline').hidden=false;
+  $('mkTally').hidden=MODE!=='tally';$('mkWord').hidden=MODE!=='lineup';
+  $('title').textContent=MODE==='lineup'?'Make a LineUp':'Make a Tally';
+  $('tagline').textContent=MODE==='lineup'?'Hide your words. Stump a friend.':'Build a Tally. Stump a friend.';
+  $('step1').textContent=MODE==='lineup'?'Type a word in each row':'Fill the board';
+  document.title=$('title').textContent+' · for a friend | Kiwi’s Art Games';
+  if(!keep){$('sendBox').hidden=true;$('sentBox').hidden=true;if(MODE==='lineup'){mTrayShow(false);wReset();}else{mReset();}}
+  else{mTrayShow(MODE==='tally'&&$('sendBox').hidden&&$('sentBox').hidden);}
+  window.scrollTo(0,0);}
+document.querySelectorAll('#picker .pk').forEach(a=>a.onclick=e=>{e.preventDefault();goMaker(a.dataset.g);});
+$('mkBack').onclick=()=>{try{history.replaceState(null,'',location.pathname);}catch(e){}showPicker();};
 $('mineList').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const row=b.closest('.pzr'),code=row.dataset.code,p=MINE.find(x=>x.code===code);
-  if(b.dataset.act==='share'){share((p&&p.by_name||'Someone')+' made you a puzzle 🧩 Can you solve it?',location.origin+location.pathname+'?c='+code,$('mineMsg'));return;}
+  if(b.dataset.act==='share'){share(sendText(p&&p.by_name,(p&&p.game)||'tally'),location.origin+location.pathname+'?c='+code,$('mineMsg'));return;}
   if(b.dataset.act==='del'){const a=row.querySelector('.acts');a.innerHTML='<span>Delete this puzzle and its results?</span><button class="btn" type="button" data-act="no">No</button><button class="btn del yes" type="button" data-act="yes">Delete</button>';return;}
   if(b.dataset.act==='no'){drawMine();return;}
   if(b.dataset.act==='yes'){b.disabled=true;try{await rpc('make_delete',{p_code:code,p_pid:myPid()});MINE=MINE.filter(x=>x.code!==code);drawMine();
       $('mineBar').hidden=!MINE.length;$('mineCount').textContent='('+MINE.length+')';$('mineMsg').className='msg ok';$('mineMsg').textContent='Deleted.';}
     catch(err){$('mineMsg').className='msg bad';$('mineMsg').textContent='Couldn’t delete it. Try again.';b.disabled=false;}}});
-$('mineBack').onclick=()=>{history.replaceState(null,'',location.pathname);showMake();};
+$('mineBack').onclick=()=>{history.replaceState(null,'',location.pathname+(MODE?'?g='+MODE:''));showMake();};
 window.addEventListener('hashchange',()=>{if(location.hash==='#mine')showMine();else if(!new URLSearchParams(location.search).get('c'))showMake();});
+
+
+/* ================= LINEUP: shared word helpers ================= */
+let WORDS=null,WPROM=null;
+function loadWords(){if(WORDS)return Promise.resolve(WORDS);if(WPROM)return WPROM;
+  WPROM=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=location.pathname.replace(/[^/]*$/,'')+'words.js';sc.onload=()=>{const m=window.MK_WORDS||{};
+    WORDS={d:{4:new Set(m.d4.split(' ')),5:new Set(m.d5.split(' '))},c:{4:m.c4.split(' '),5:m.c5.split(' ')},all:{4:m.d4.split(' '),5:m.d5.split(' ')}};ok(WORDS);};
+    sc.onerror=()=>{WPROM=null;no(new Error('words'));};document.head.appendChild(sc);});
+  return WPROM;}
+const inDict=w=>!!(WORDS&&WORDS.d[w.length]&&WORDS.d[w.length].has(w));
+const bxOf=(n,r,c)=>n===4?(r>>1)*2+(c>>1):-1;
+const distinct=w=>new Set(w).size===w.length;
+function grade(g,a){const r=new Array(g.length).fill('x'),c={};
+  for(let i=0;i<g.length;i++){if(g[i]===a[i])r[i]='g';else c[a[i]]=(c[a[i]]||0)+1;}
+  for(let i=0;i<g.length;i++)if(r[i]!=='g'&&c[g[i]]>0){r[i]='y';c[g[i]]--;}return r;}
+const KBR=['qwertyuiop','asdfghjkl','zxcvbnm'];
+function buildKb(el,onKey,onDel,onEnter,enterLabel){el.innerHTML='';
+  KBR.forEach((row,ri)=>{const d=document.createElement('div');d.className='kr';
+    if(ri===2){const b=document.createElement('button');b.type='button';b.className='ky wide go';b.textContent=enterLabel||'Enter';b.onclick=onEnter;d.appendChild(b);}
+    row.split('').forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='ky';b.dataset.k=ch;b.textContent=ch;b.onclick=()=>onKey(ch);d.appendChild(b);});
+    if(ri===2){const b=document.createElement('button');b.type='button';b.className='ky wide';b.textContent='⌫';b.setAttribute('aria-label','Delete');b.onclick=onDel;d.appendChild(b);}
+    el.appendChild(d);});}
+function wEncode(o){const t=JSON.stringify({n:o.n,w:o.w,g:o.g,s:o.s?1:0}),b=[2].concat(Array.from(new TextEncoder().encode(t)));
+  for(let i=1;i<b.length;i++)b[i]=(b[i]+i*29)&255;return b64e(b);}
+function wDecode(t){const b=b64d(t);if(b[0]!==2)throw 0;for(let i=1;i<b.length;i++)b[i]=(b[i]-i*29+256*4)&255;
+  const o=JSON.parse(new TextDecoder().decode(new Uint8Array(b.slice(1))));const n=o.n;
+  if(!(n===4||n===5)||!Array.isArray(o.w)||o.w.length!==n||!o.w.every(w=>typeof w==='string'&&/^[a-z]+$/.test(w)&&w.length===n))throw 0;
+  o.g=(o.g||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<n*n);o.s=!!o.s;return o;}
+
+/* ================= LINEUP MAKER ================= */
+const W={n:4,rows:[],sel:0,secret:'',level:'normal',locked:null,code:null,url:null,order:null};
+function wReset(){W.rows=Array.from({length:W.n},()=>new Array(W.n).fill(''));W.sel=0;W.locked=null;W.code=null;W.order=null;
+  $('sendBox').hidden=true;$('sentBox').hidden=true;$('wCheck').parentElement.hidden=false;$('wKb').hidden=false;$('wSugg').innerHTML='';
+  $('wSecret').maxLength=W.n;$('wSecret').placeholder='A name or word, '+W.n+' letters';applySecret();wBuild();loadWords().then(()=>wRender()).catch(()=>{});}
+function applySecret(){const v=$('wSecret').value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,W.n);if($('wSecret').value!==v)$('wSecret').value=v;
+  const ok=v.length===W.n;W.secret=ok?v.toLowerCase():'';
+  $('wSecretNote').textContent=!v?'Your friend finds it when they solve the puzzle.':ok?'✨ It runs corner to corner. Fit your row words around it.':'Needs '+W.n+' letters ('+(W.n-v.length)+' more).';
+  for(let r=0;r<W.n;r++){if(W.secret)W.rows[r][r]=W.secret[r];}}
+function wUnlock(){if(W.locked||W.code||W.order){W.locked=null;W.code=null;W.order=null;$('sendBox').hidden=true;$('sentBox').hidden=true;$('wCheck').parentElement.hidden=false;$('wKb').hidden=false;}}
+$('wSecret').addEventListener('input',()=>{const had=W.secret;applySecret();if(had&&!W.secret)for(let r=0;r<W.n;r++)if(W.rows[r][r]===had[r])W.rows[r][r]='';wUnlock();wRender();});
+const isDiag=(r,c)=>!!W.secret&&r===c;
+function wBuild(){const n=W.n,g=$('wGrid');g.innerHTML='';g.style.setProperty('--n',n);
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){const e=document.createElement('button');e.type='button';e.className='rc';e.dataset.r=r;e.dataset.c=c;
+    const bi=bxOf(n,r,c);if(bi===1||bi===2)e.classList.add('alt');e.onclick=()=>{W.sel=r;wIdeasClear();wRender();};g.appendChild(e);}
+  buildKb($('wKb'),wPress,wDel,wNext,'Next');wRender();}
+function wClash(r,c){const n=W.n,ch=W.rows[r][c];if(!ch)return false;
+  for(let rr=0;rr<n;rr++)for(let cc=0;cc<n;cc++){if(rr===r&&cc===c)continue;if(W.rows[rr][cc]!==ch)continue;
+    if(rr===r||cc===c)return true;const b=bxOf(n,r,c);if(b>=0&&bxOf(n,rr,cc)===b)return true;}return false;}
+const rowWord=r=>W.rows[r].join('');
+function rowState(r){const w=rowWord(r);if(w.length<W.n)return 'part';if(!WORDS)return 'full';if(!inDict(w))return 'bad';if(!distinct(w))return 'rep';return 'ok';}
+function wRender(){const n=W.n;
+  document.querySelectorAll('#wGrid .rc').forEach(e=>{const r=+e.dataset.r,c=+e.dataset.c,ch=W.rows[r][c],st=rowState(r);
+    let cl='rc'+(e.classList.contains('alt')?' alt':'')+(r===W.sel&&!W.order?' sel':'')+(isDiag(r,c)?' dg':'');
+    if(wClash(r,c))cl+=' cf';else if(st==='ok')cl+=' ok';else if(st==='bad'||st==='rep')cl+=' nw';
+    e.className=cl;e.textContent=ch;e.setAttribute('aria-label','Row '+(r+1)+' letter '+(c+1)+(ch?' '+ch:' empty'));});
+  const bad=[];let full=true,clash=false;
+  for(let r=0;r<n;r++){const st=rowState(r);if(st==='part')full=false;else if(st==='bad')bad.push('“'+rowWord(r).toUpperCase()+'” isn’t in our word list');else if(st==='rep')bad.push('Row '+(r+1)+' repeats a letter');}
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(wClash(r,c))clash=true;
+  const m=$('wMsg');
+  if(W.order){}
+  else if(clash){m.className='msg bad';m.textContent='Red letters repeat in a row, column'+(n===4?' or box':'')+'. Change one.';}
+  else if(bad.length){m.className='msg bad';m.textContent=bad[0]+'.';}
+  else if(full){m.className='msg ok';m.textContent='All rows are words. Tap Check it.';}
+  else{m.className='msg';m.textContent='Row '+(W.sel+1)+': type a '+n+'-letter word. No letter can repeat in a column'+(n===4?' or box':'')+'.';}
+  $('wCheck').disabled=!full||clash||bad.length>0||!WORDS;
+  $('wClear').disabled=W.rows.every((row,r)=>row.every((ch,c)=>!ch||isDiag(r,c)));}
+function wPress(ch){const n=W.n,r=W.sel;for(let c=0;c<n;c++){if(isDiag(r,c))continue;if(!W.rows[r][c]){W.rows[r][c]=ch;wUnlock();wRender();if(rowWord(r).length===n&&rowState(r)==='ok')setTimeout(wNext,150);return;}}}
+function wDel(){const n=W.n,r=W.sel;for(let c=n-1;c>=0;c--){if(isDiag(r,c))continue;if(W.rows[r][c]){W.rows[r][c]='';wUnlock();wRender();return;}}
+  if(r>0){W.sel=r-1;wRender();}}
+function wNext(){const n=W.n;wIdeasClear();for(let k=1;k<=n;k++){const r=(W.sel+k)%n;if(rowWord(r).length<n){W.sel=r;wRender();return;}}wRender();}
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;
+  if(MODE==='lineup'&&!$('make').hidden&&!$('wKb').hidden){if(/^[a-z]$/i.test(e.key)){wPress(e.key.toLowerCase());e.preventDefault();}else if(e.key==='Backspace'){wDel();e.preventDefault();}else if(e.key==='Enter'){wNext();e.preventDefault();}return;}
+  if(GP&&!GP.done&&!$('play').hidden){if(/^[a-z]$/i.test(e.key)){gPress(e.key.toLowerCase());e.preventDefault();}else if(e.key==='Backspace'){gDel();e.preventDefault();}else if(e.key==='Enter'){gEnter();e.preventDefault();}}});
+// can `word` go in row r? (its own letters distinct, the diagonal letter, no repeats in columns or boxes with the other rows)
+function wFits(r,word,rows){const n=W.n;if(!distinct(word))return false;
+  for(let c=0;c<n;c++){const ch=word[c];if(isDiag(r,c)&&W.secret[r]!==ch)return false;
+    for(let rr=0;rr<n;rr++){if(rr===r)continue;const o=rows[rr]||(W.secret?W.secret.split('').map((x,k)=>k===rr?x:''):null);if(!o)continue;
+      for(let cc=0;cc<n;cc++){if(o[cc]!==ch)continue;if(cc===c)return false;const b=bxOf(n,r,c);if(b>=0&&bxOf(n,rr,cc)===b)return false;}}}
+  return true;}
+function otherRows(skip){return W.rows.map((row,r)=>r===skip||row.join('').length<W.n?null:row.join(''));}
+function wIdeasClear(){$('wSugg').innerHTML='';}
+async function wIdeas(){await loadWords();const n=W.n,r=W.sel,rows=otherRows(r),typed=W.rows[r];
+  const keepTyped=w=>typed.every((ch,c)=>!ch||isDiag(r,c)||ch===w[c]);
+  let L=WORDS.c[n].filter(w=>keepTyped(w)&&wFits(r,w,rows));
+  if(L.length<6)L=L.concat(WORDS.all[n].filter(w=>!L.includes(w)&&keepTyped(w)&&wFits(r,w,rows)).slice(0,300));
+  if(!L.length)L=WORDS.c[n].filter(w=>wFits(r,w,rows));
+  L=L.sort(()=>Math.random()-.5).slice(0,6);
+  $('wSugg').innerHTML=L.length?L.map(w=>'<button type="button" data-w="'+w+'">'+w+'</button>').join(''):'<span class="lvnote">No words fit here. Try changing another row.</span>';
+  $('wSugg').querySelectorAll('button').forEach(b=>b.onclick=()=>{W.rows[r]=b.dataset.w.split('');wUnlock();wNext();});}
+$('wIdeas').onclick=wIdeas;
+async function wFill(){await loadWords();const n=W.n,rows=W.rows.map(x=>x.join(''));
+  const keep=rows.map((w,r)=>w.length===n&&inDict(w)&&distinct(w)&&!W.rows[r].some((_,c)=>wClash(r,c)));
+  const cur=rows.map((w,r)=>keep[r]?w:null);let budget=80000;const pools={};
+  for(let r=0;r<n;r++)if(!keep[r]){const c=WORDS.c[n].slice().sort(()=>Math.random()-.5),a=WORDS.all[n].slice().sort(()=>Math.random()-.5).slice(0,3000);pools[r]=c.concat(a);}
+  const order=[...Array(n).keys()].filter(r=>!keep[r]);
+  (function rec(k){if(k===order.length)return true;const r=order[k];
+    for(const w of pools[r]){if(--budget<0)return false;if(!wFits(r,w,cur))continue;cur[r]=w;if(rec(k+1))return true;cur[r]=null;if(budget<0)return false;}return false;})(0);
+  let missed=0;for(let r=0;r<n;r++){if(cur[r])W.rows[r]=cur[r].split('');else missed++;}
+  wUnlock();wIdeasClear();wRender();
+  if(missed){$('wMsg').className='msg bad';$('wMsg').textContent='Couldn’t fill every row around your words. Change a row or the secret word and try again.';}}
+$('wFill').onclick=wFill;
+$('wClear').onclick=()=>{for(let r=0;r<W.n;r++)for(let c=0;c<W.n;c++)if(!isDiag(r,c))W.rows[r][c]='';W.sel=0;wUnlock();wIdeasClear();wRender();};
+document.querySelectorAll('#segWSize button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segWSize button').forEach(x=>x.setAttribute('aria-pressed',x===b));W.n=+b.dataset.n;$('wSecret').value=$('wSecret').value.slice(0,W.n);wReset();});
+const GIVW={easy:2,normal:1,hard:0},HINTW={4:2,5:3};
+const LVNOTEW={easy:'Two letters in each row start in place.',normal:'One letter in each row starts in place.',hard:'No letters start in place. Colour clues only.'};
+function wCheckIt(){const n=W.n;W.order=[];for(let r=0;r<n;r++)W.order.push([...Array(n).keys()].filter(c=>!isDiag(r,c)).sort(()=>Math.random()-.5));
+  wSetLevel(W.level||'normal');wRender();
+  $('wMsg').className='msg ok';$('wMsg').textContent='✓ Ready to send.';$('wKb').hidden=true;$('wSugg').innerHTML='';
+  $('sendBox').hidden=false;if(!$('iName').value)$('iName').value=savedName();$('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function wSetLevel(lv){W.level=lv;W.code=null;document.querySelectorAll('#segLv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
+  if(!W.order)return;const n=W.n,g=[];W.order.forEach((cs,r)=>cs.slice(0,GIVW[lv]).forEach(c=>g.push(r*n+c)));
+  W.locked=wEncode({n,w:W.rows.map(x=>x.join('')),g,s:!!W.secret});
+  $('sendInfo').textContent=(g.length?g.length+' gold letters start in place. ':'')+'Your friend gets '+HINTW[n]+' hints.'+(W.secret?' ✨ They find '+W.secret.toUpperCase()+' on the diagonal when they finish.':'');
+  $('lvNote').textContent=LVNOTEW[lv];}
+$('wCheck').onclick=wCheckIt;
+
+/* ================= LINEUP PLAY ================= */
+let GP=null;
+function wStart(o,by,note,opt){opt=opt||{};playIntro(by,note,opt,'lineup');
+  GP={n:o.n,w:o.w,g:new Set(o.g),s:o.s,gs:{},hg:[],row:0,typed:[],pen:0,done:false};P.hintsLeft=HINTW[o.n]||2;hintLabel();
+  const n=GP.n,g=$('pGrid');g.innerHTML='';g.style.setProperty('--n',n);
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){const e=document.createElement('button');e.type='button';e.className='rc';e.dataset.r=r;e.dataset.c=c;
+    const bi=bxOf(n,r,c);if(bi===1||bi===2)e.classList.add('alt');e.onclick=()=>gPick(r);g.appendChild(e);}
+  buildKb($('pKb'),gPress,gDel,gEnter);gFresh();gRender();
+  loadWords().catch(()=>{$('pWMsg').className='msg bad';$('pWMsg').textContent='Couldn’t load the word list. Check your connection.';});}
+const gGiven=i=>GP.g.has(i)||GP.hg.includes(i);
+const gSolved=r=>(GP.gs[r]||[]).includes(GP.w[r]);
+function gFresh(){const n=GP.n,r=GP.row;GP.typed=[];for(let c=0;c<n;c++)GP.typed.push(gGiven(r*n+c)?GP.w[r][c]:'');}
+function gOpen(from){const n=GP.n;for(let k=0;k<n;k++){const r=(from+k)%n;if(!gSolved(r))return r;}return -1;}
+function gKnown(){const n=GP.n,k={};for(let r=0;r<n;r++)for(let c=0;c<n;c++){const i=r*n+c;if(gGiven(i)||gSolved(r))k[i]=GP.w[r][c];}return k;}
+function gClash(r,c,ch){if(!ch)return false;const n=GP.n,K=gKnown();
+  for(const i in K){const rr=Math.floor(i/n),cc=i%n;if(rr===r)continue;if(K[i]===ch&&(cc===c||(bxOf(n,r,c)>=0&&bxOf(n,rr,cc)===bxOf(n,r,c))))return true;}return false;}
+function gRender(){const n=GP.n,done=GP.done;
+  document.querySelectorAll('#pGrid .rc').forEach(e=>{const r=+e.dataset.r,c=+e.dataset.c,i=r*n+c;let ch='',cl='rc'+(e.classList.contains('alt')?' alt':'');
+    const gs=GP.gs[r]||[],last=gs[gs.length-1];
+    if(gSolved(r)){ch=GP.w[r][c];cl+=' g';}
+    else if(!done&&r===GP.row){ch=GP.typed[c];cl+=' sel'+(gGiven(i)?' gv':'')+(gClash(r,c,ch)&&!gGiven(i)?' cf':'');}
+    else if(last){ch=last[c];cl+=' '+grade(last,GP.w[r])[c];}
+    else if(gGiven(i)){ch=GP.w[r][c];cl+=' gv';}
+    if(done&&GP.s&&r===c){cl+=' sec';e.style.animationDelay=(r*0.15)+'s';}
+    e.className=cl;e.textContent=ch;e.setAttribute('aria-label','Row '+(r+1)+' letter '+(c+1)+(ch?' '+ch:' empty'));});
+  const h=$('pHist');h.innerHTML='';const r=done?-1:GP.row;
+  if(r>=0){const gs=GP.gs[r]||[];const lab=document.createElement('span');lab.className='hl';lab.textContent='Row '+(r+1)+(gs.length?'':' · no guesses yet');h.appendChild(lab);
+    gs.forEach(g=>{const m=grade(g,GP.w[r]),w=document.createElement('span');w.className='hw';g.split('').forEach((ch,k)=>{const i=document.createElement('i');i.className=m[k];i.textContent=ch;w.appendChild(i);});h.appendChild(w);});}
+  const best={};if(r>=0)(GP.gs[r]||[]).forEach(g=>{const m=grade(g,GP.w[r]);g.split('').forEach((ch,k)=>{const v={g:3,y:2,x:1}[m[k]];if(!best[ch]||best[ch]<v)best[ch]=v;});});
+  document.querySelectorAll('#pKb .ky[data-k]').forEach(b=>{const v=best[b.dataset.k];b.className='ky'+(v===3?' g':v===2?' y':v===1?' x':'');});
+  $('pKb').hidden=done;$('pHist').hidden=done;
+  const left=GP.w.filter((_,k)=>!gSolved(k)).length;$('pLeft').innerHTML=left&&!done?'Rows left <b>'+left+'</b>':'';
+  if(done)return;const m=$('pWMsg'),clash=GP.typed.some((ch,k)=>!gGiven(GP.row*n+k)&&gClash(GP.row,k,ch));
+  if(clash){m.className='msg bad';m.textContent='A red letter repeats one already fixed in its column'+(n===4?' or box':'')+'.';}
+  else{m.className='msg';m.textContent=GP.typed.every(Boolean)?'Tap Enter to check row '+(GP.row+1)+'.':'Row '+(GP.row+1)+': guess the word. Tap a row to switch. Wrong guesses add 5 s.';}}
+function gPick(r){if(!GP||GP.done)return;if(gSolved(r)){$('pWMsg').textContent='Row '+(r+1)+' is solved.';return;}GP.row=r;gFresh();gRender();}
+function gSlot(){for(let c=0;c<GP.n;c++)if(!GP.typed[c])return c;return -1;}
+function gPress(ch){if(!GP||GP.done)return;const c=gSlot();if(c<0)return;if(!P.t0)pTimer();GP.typed[c]=ch;gRender();}
+function gDel(){if(!GP||GP.done)return;const n=GP.n;for(let c=n-1;c>=0;c--)if(GP.typed[c]&&!gGiven(GP.row*n+c)){GP.typed[c]='';break;}gRender();}
+function gShake(){document.querySelectorAll('#pGrid .rc.sel').forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});}
+function gEnter(){if(!GP||GP.done)return;const n=GP.n,w=GP.typed.join('');
+  if(w.length<n){$('pWMsg').className='msg bad';$('pWMsg').textContent='Fill all '+n+' letters first.';gShake();return;}
+  if(!WORDS){$('pWMsg').textContent='Loading words…';loadWords().then(gEnter).catch(()=>{});return;}
+  if(!inDict(w)&&w!==GP.w[GP.row]){$('pWMsg').className='msg bad';$('pWMsg').textContent='“'+w.toUpperCase()+'” isn’t in the word list.';gShake();return;}
+  const r=GP.row;(GP.gs[r]=GP.gs[r]||[]).push(w);if(!P.t0)pTimer();
+  if(w!==GP.w[r])GP.pen+=5;
+  const all=GP.w.every((_,k)=>gSolved(k));
+  if(!all&&w===GP.w[r]){const f=gOpen(r);if(f>=0)GP.row=f;}
+  gFresh();gRender();if(all)gWin();}
+function gHint(){if(!GP||GP.done||P.hintsLeft<1)return;const n=GP.n,r=GP.row,gs=GP.gs[r]||[];
+  const gr=new Set();gs.forEach(g=>grade(g,GP.w[r]).forEach((m,c)=>{if(m==='g')gr.add(c);}));
+  let c=[...Array(n).keys()].find(c=>!gGiven(r*n+c)&&!gr.has(c)&&!(GP.s&&r===c));if(c==null)c=[...Array(n).keys()].find(c=>!gGiven(r*n+c));
+  if(c==null)return;GP.hg.push(r*n+c);GP.typed[c]=GP.w[r][c];P.hints++;P.hintsLeft--;if(!P.t0)pTimer();hintLabel();gRender();}
+function gWin(){GP.done=true;clearInterval(P.tick);const el=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;P.secs=el+GP.pen;gRender();hintLabel();
+  if(GP.s){$('dSecret').hidden=false;$('dSecret').textContent='✨ Hidden word: '+GP.w.map((w,r)=>w[r]).join('').toUpperCase();}
+  finish('Every row lined up!'+(GP.pen?' (+'+GP.pen+' s for wrong guesses)':''));}
 
 /* ================= PLAY ================= */
 const P={play:true,n:4,doms:[],at:[],rot:[],pins:[],t0:0,tick:null,done:false,B:null,tray:$('pTray'),from:'',secs:0,sol:[],hints:0,hintsLeft:0,code:null,mine:false,trial:false,solves:[]};
@@ -533,38 +798,45 @@ P.onChange=st=>{$('pLeft').innerHTML=st.left?'Left <b>'+st.left+'</b>':'';$('pTr
   if(!st.left&&st.r.every((v,i)=>v===P.rows[i])&&st.c.every((v,i)=>v===P.cols[i]))pWin();
   else if(!st.left){$('pMsg').className='msg bad';$('pMsg').textContent='Not quite. Drag a domino off the board to try again.';}
   else{$('pMsg').className='msg';$('pMsg').textContent='Every row and column must add up. Drag to move or swap, tap to turn.';}};
-function pStart(data,by,note,o){o=o||{};P.code=o.code||null;P.mine=!!o.mine;P.trial=!!o.trial;P.solves=o.solves||[];P.sol=data.doms;P.hints=0;P.rank=0;P.hintsLeft=HINTS[data.n]||1;P.n=data.n;P.doms=data.doms.map(d=>({va:d.va,vb:d.vb}));P.pins=data.pins;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);
-  const s=sums(P.n,data.doms);P.rows=s.r;P.cols=s.c;
-  P.at=data.doms.map((d,i)=>P.pins.includes(i)?{a:d.a,b:d.b,va:d.va,vb:d.vb}:null);
-  P.rot=P.doms.map(()=>Math.random()<.5?0:2);
-  $('make').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('pDone').hidden=true;$('pTime').textContent='0:00';
+function playIntro(by,note,o,game){P.game=game;$('pIcon').textContent=game==='lineup'?'🔠':'🧩';P.code=o.code||null;P.mine=!!o.mine;P.trial=!!o.trial;P.solves=o.solves||[];P.hints=0;P.rank=0;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);GP=null;
+  $('make').hidden=true;$('picker').hidden=true;$('mineView').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('pDone').hidden=true;$('pTime').textContent='0:00';$('dSecret').hidden=true;$('tellMsg').textContent='';
+  $('pTallyArea').hidden=game!=='tally';$('pWordArea').hidden=game!=='lineup';$('pMsg').hidden=game!=='tally';mTrayShow(false);
+  $('pFromLine').innerHTML='<b id="pFrom"></b> made this '+GNAME[game]+' puzzle for you.';
+  $('bBack').href=location.pathname+'?g='+game;$('dOther').href=location.pathname+'?g='+(game==='lineup'?'tally':'lineup');$('dOther').textContent='Or make a '+(game==='lineup'?'Tally':'LineUp')+' ›';
+  $('dDaily').href='/'+game+'/';$('dDaily').textContent='Play today’s '+GNAME[game]+' ›';
   $('title').textContent=by?by+'’s puzzle':'Your puzzle';
   $('pFrom').textContent=by||'A friend';$('pNote').hidden=!note;$('pNote').textContent=note||'';
   $('pBack').hidden=!(P.mine||P.trial);$('pBack').textContent=P.trial?'‹ Back to editing':'‹ Your puzzles';
   if(P.mine||P.trial){$('pFromLine').innerHTML=P.trial?'<b>Try your puzzle.</b> This run doesn’t count.':'<b>This is your puzzle.</b> Your plays don’t count. Send it to more friends!';}
   $('pBoardList').hidden=!P.solves.length;if(P.solves.length){const b=P.solves[0];$('pBoardList').innerHTML='👥 <b>'+P.solves.length+' solved</b> · best '+esc(b.name)+' '+scoreTxt(b)+(P.mine?'':' · can you beat it?');}
+  document.title=(by?by+'’s':'A')+' '+GNAME[game]+' puzzle · Make a Puzzle';}
+function pStart(data,by,note,o){o=o||{};playIntro(by,note,o,'tally');P.sol=data.doms;P.hintsLeft=HINTS[data.n]||1;P.n=data.n;P.doms=data.doms.map(d=>({va:d.va,vb:d.vb}));P.pins=data.pins;
+  const s=sums(P.n,data.doms);P.rows=s.r;P.cols=s.c;
+  P.at=data.doms.map((d,i)=>P.pins.includes(i)?{a:d.a,b:d.b,va:d.va,vb:d.vb}:null);
+  P.rot=P.doms.map(()=>Math.random()<.5?0:2);
   hintLabel();
-  document.title=(by?by+'’s':'A')+' puzzle · Make a Puzzle';
   P.B=buildBoard($('pBoardWrap'),P.n);draw(P);}
-function hintLabel(){$('bHint').textContent='💡 Hint · '+P.hintsLeft;$('bHint').disabled=P.done||P.hintsLeft<1;}
+function hintLabel(){$('bHint').textContent='💡 Hint · '+P.hintsLeft;$('bHint').disabled=P.done||(GP&&GP.done)||P.hintsLeft<1;}
 function pHint(){if(P.done||P.hintsLeft<1)return;
   const k=P.sol.findIndex((d,i)=>!P.pins.includes(i)&&!(P.at[i]&&P.at[i].a===d.a&&P.at[i].b===d.b&&P.at[i].va===d.va));
   if(k<0)return;const d=P.sol[k];
   P.at.forEach((x,i)=>{if(x&&i!==k&&!P.pins.includes(i)&&[x.a,x.b].some(c=>c===d.a||c===d.b))P.at[i]=null;});
   P.at[k]={a:d.a,b:d.b,va:d.va,vb:d.vb};P.pins.push(k);P.hints++;P.hintsLeft--;if(!P.t0)pTimer();hintLabel();draw(P);
   const el=P.B.board.querySelector('.dom[data-i="'+k+'"]');if(el)el.classList.add('spin');}
-$('bHint').onclick=pHint;
-$('pBack').onclick=()=>{clearInterval(P.tick);if(P.trial){$('play').hidden=true;$('make').hidden=false;$('title').textContent='Make a Puzzle';$('tagline').hidden=false;$('sendBox').scrollIntoView({block:'center'});}
+$('bHint').onclick=()=>{if(P.game==='lineup')gHint();else pHint();};
+$('pBack').onclick=()=>{clearInterval(P.tick);if(P.trial){goMaker(P.game,true);$('sendBox').scrollIntoView({block:'center'});}
   else location.href=location.pathname+'#mine';};
-function pTimer(){P.t0=Date.now();P.tick=setInterval(()=>{$('pTime').textContent=fmt(Math.floor((Date.now()-P.t0)/1000));},500);}
-function pWin(){P.done=true;clearInterval(P.tick);const secs=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;P.secs=secs;
+function pTimer(){P.t0=Date.now();clearInterval(P.tick);P.tick=setInterval(()=>{$('pTime').textContent=fmt(Math.floor((Date.now()-P.t0)/1000)+(GP?GP.pen:0));},500);}
+function pWin(){P.done=true;clearInterval(P.tick);const secs=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;P.secs=secs;finish('Every row and column adds up!');
+  setTimeout(()=>{P.B.board.querySelectorAll('.dom').forEach(e=>e.classList.remove('live'));},60);}
+function finish(okMsg){P.done=true;const secs=P.secs;
   $('pTime').textContent=fmt(secs);$('dTime').innerHTML=fmt(secs)+(P.hints?' <small style="font-size:.6em">+'+P.hints+' hint'+(P.hints>1?'s':'')+'</small>':'');hintLabel();
   $('dLine').textContent=P.mine||P.trial?'Nice! Now send it to some friends.':(P.from?('Tell '+P.from+' how you did, or make them one back.'):'Send your time back, or make one of your own.');
   $('dBoard').hidden=true;$('dNameRow').hidden=true;
   if(P.code&&!P.mine){const nm=savedName();if(nm)postSolve(nm);else{$('dNameRow').hidden=false;}}
   else if(P.code&&P.mine&&P.solves.length){$('dBoard').hidden=false;$('dBoard').innerHTML=boardHTML(P.solves,'👥 Friends who solved it');}
-  $('pMsg').className='msg ok';$('pMsg').textContent='Every row and column adds up!';$('pDone').hidden=false;
-  setTimeout(()=>{P.B.board.querySelectorAll('.dom').forEach(e=>e.classList.remove('live'));$('pDone').scrollIntoView({behavior:'smooth',block:'center'});},60);}
+  const mm=P.game==='lineup'?$('pWMsg'):$('pMsg');mm.className='msg ok';mm.textContent=okMsg;$('pDone').hidden=false;
+  setTimeout(()=>{$('pDone').scrollIntoView({behavior:'smooth',block:'center'});},P.game==='lineup'&&GP&&GP.s?900:60);}
 async function postSolve(nm){$('dNameRow').hidden=true;lsS('hd-name',JSON.stringify(nm));
   try{const g=await rpc('make_solve',{p_code:P.code,p_pid:myPid(),p_name:nm,p_secs:P.secs,p_hints:P.hints});P.solves=(g&&g.solves)||[];
     P.rank=P.solves.findIndex(x=>x.me)+1;
@@ -574,20 +846,20 @@ $('dNameRow').onsubmit=e=>{e.preventDefault();const v=$('dName').value.replace(/
 const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
 $('bTell').onclick=()=>{const who=P.from?P.from+'’s':'your',hint=P.hints?' with '+P.hints+' hint'+(P.hints>1?'s':''):'',rk=P.rank&&P.solves.length>1?' ('+ord(P.rank)+' of '+P.solves.length+')':'';
   const url=P.code?location.origin+location.pathname+'?c='+P.code:location.origin+location.pathname;
-  share('I solved '+who+' puzzle in '+fmt(P.secs)+hint+rk+' 🧩 Can you beat me?',url,$('tellMsg'));};
+  share('I solved '+who+' '+GNAME[P.game||'tally']+' puzzle in '+fmt(P.secs)+hint+rk+' '+(P.game==='lineup'?'🔠':'🧩')+' Can you beat me?',url,$('tellMsg'));};
 
 /* ---------- start ---------- */
 const q=new URLSearchParams(location.search);
-mReset();
-if(q.get('c')){const code=q.get('c').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);$('make').hidden=true;$('tagline').textContent='Loading the puzzle…';
-  rpc('make_get',{p_code:code,p_pid:myPid()}).then(g=>{if(!g)throw new Error('not found');$('tagline').textContent='Build a Tally. Stump a friend.';
-    pStart(decode(g.data),g.by||'',g.note||'',{code:g.code,mine:g.mine,solves:g.solves||[]});})
-  .catch(()=>{$('make').hidden=false;$('tagline').textContent='Build a Tally. Stump a friend.';$('mMsg').className='msg bad';$('mMsg').textContent='We couldn’t find that puzzle. Make a new one!';loadMine();});}
-else if(q.get('p')){try{pStart(decode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60));}
-  catch(e){$('mMsg').className='msg bad';$('mMsg').textContent='That puzzle link looks broken. Make a new one!';loadMine();}}
-else{loadMine();if(location.hash==='#mine')showMine();}
-$('bBack').href=location.pathname;
-window.__mk={M,P,encode,decode};
+mReset();mTrayShow(false);
+function fail(msg){showPicker();$('tagline').textContent=msg;loadMine();}
+if(q.get('c')){const code=q.get('c').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);$('tagline').textContent='Loading the puzzle…';
+  rpc('make_get',{p_code:code,p_pid:myPid()}).then(g=>{if(!g)throw new Error('not found');$('tagline').textContent='Build one. Stump a friend.';
+    const o={code:g.code,mine:g.mine,solves:g.solves||[]};if(g.game==='lineup')wStart(wDecode(g.data),g.by||'',g.note||'',o);else pStart(decode(g.data),g.by||'',g.note||'',o);})
+  .catch(()=>fail('We couldn’t find that puzzle. Make a new one!'));}
+else if(q.get('p')){try{if(q.get('g')==='lineup')wStart(wDecode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60),{});else pStart(decode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60));}
+  catch(e){fail('That puzzle link looks broken. Make a new one!');}}
+else{loadMine();if(location.hash==='#mine'){MODE=q.get('g')||null;showMine();}else if(q.get('g'))goMaker(q.get('g'));else showPicker();}
+window.__mk={M,P,W,get GP(){return GP;},encode,decode,wEncode,wDecode,goMaker,showPicker};
 })();
 </script>
 <script src="/names.js"></script>

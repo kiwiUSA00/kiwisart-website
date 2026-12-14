@@ -456,7 +456,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   <p class="wcta" id="wCta" hidden>Today’s puzzles are ready. Pick a level.</p>
   <div class="wlevels" id="wLevels"></div>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
-  <a class="wmake" href="/make/">✏️ Make your own Tally for a friend ›</a>
+  <a class="wmake" href="/make/?g=tally">✏️ Make your own Tally for a friend ›</a>
   <button class="wremind" id="wRemind" type="button" hidden></button>
   <div class="wad" id="wAd"></div>
   <p class="wday" id="wDay" hidden></p>
@@ -1500,7 +1500,7 @@ function renderDone(){
     (!rv && !S.newBest && best ? '<p class="st" style="margin:0">Your best is ' + fmt(best) + '.</p>' : '') + '</div>' +
     lbBlock() +
     nextBtn() +
-    (rv ? '' : '<a class="btn mkbtn" href="/make/">✏️ Make your own Tally</a>') +
+    (rv ? '' : '<a class="btn mkbtn" href="/make/?g=tally">✏️ Make your own Tally</a>') +
     '<button class="btn" type="button" data-closedone="1">View the board</button>';
   const dyn = el.dataset.solve === solveId ? el.querySelector('.cdyn') : null;
   if (dyn){ dyn.innerHTML = inner; el.hidden = false; return; }   // keep the ad loaded when the card updates
