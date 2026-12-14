@@ -576,7 +576,7 @@ $('bTry').onclick=()=>{const o={trial:true};if(MODE==='lineup')wStart(wDecode(W.
 /* ---------- the maker's puzzles ---------- */
 function seenAt(){return +lsG('ka-make-seen')||0;}
 let MINE=[];
-async function loadMine(){if(!lsG('ka-make-sent'))return MINE;try{const l=await rpc('make_mine',{p_pid:myPid()});MINE=Array.isArray(l)?l:[];}catch(e){return MINE;}
+async function loadMine(){if(!myPid())return MINE;try{const l=await rpc('make_mine',{p_pid:myPid()});MINE=Array.isArray(l)?l:[];if(MINE.length)lsS('ka-make-sent','1');}catch(e){return MINE;}
   const seen=seenAt();let nNew=0;MINE.forEach(p=>(p.solves||[]).forEach(x=>{if(new Date(x.at).getTime()>seen)nNew++;}));
   $('mineBar').hidden=!MINE.length;$('mineCount').textContent='('+MINE.length+')';$('mineNew').hidden=!nNew;$('mineNew').textContent=nNew+' new';
   return MINE;}

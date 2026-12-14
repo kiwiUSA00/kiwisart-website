@@ -184,7 +184,7 @@ body.howonly .gad{display:none}
 .adcard ins{width:100%;min-height:60px;max-height:120px;border-radius:12px;overflow:hidden;background:var(--tile)}
 .adcard ins[data-ad-status="unfilled"]{display:none!important}
 .adcard.unfilled{display:none}
-.doneOverlay{position:absolute;inset:-8px;z-index:30;display:grid;place-items:center;padding:12px;border-radius:22px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.doneOverlay{position:fixed;inset:0;z-index:60;display:grid;place-items:safe center;align-content:safe center;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:0;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .doneCard{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px;animation:pop .25s ease-out}
 .doneCard .btn{width:100%}
 .doneCard h2{margin:0;font:900 1.6rem/1.1 var(--body);letter-spacing:-.02em}

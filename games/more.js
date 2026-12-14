@@ -61,9 +61,9 @@
   function tryNext(){ if (onHub) return;
     const hosts = [];
     const mw = document.querySelector('#mWin.on .sheet'); if (mw) hosts.push(mw);
-    const dn = document.getElementById('done'); if (dn && !dn.hidden && dn.offsetParent) hosts.push(dn);
+    const dn = document.getElementById('done'); if (dn && !dn.hidden && dn.getClientRects().length) hosts.push(dn);
     const lw = document.getElementById('lbWrap'); if (lw && lw.parentElement && lw.parentElement.offsetParent) hosts.push(lw.parentElement);
-    hosts.forEach(h => { if (h.querySelector('.kaNext')) return; const p = picks(); if (!p.length) return;
+    hosts.forEach(h => { if (h.id === 'done') h = h.querySelector('.doneCard') || h; if (h.querySelector('.kaNext')) return; const p = picks(); if (!p.length) return;
       const d = document.createElement('div'); d.className = 'kaNext';
       d.innerHTML = '<h4>Try next</h4><div class="kaNg">' + p.map(x => `<a class="kaNc" href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}">${x.svg}</i><span><b>${esc(x.t)}</b><small>${SEC[x.s] || ''}</small></span></a>`).join('') + '</div>';
       d.querySelectorAll('.kaNc').forEach(a => a.addEventListener('click', () => track('try_next', { from: here, to: a.getAttribute('href') })));
@@ -86,7 +86,7 @@
     m.innerHTML = `<div class="sh" role="dialog" aria-modal="true" aria-labelledby="kaYouT">
   <div class="hd"><div class="av">${initial()}</div><div><b id="kaYouT">${name ? esc(name) : 'You'}</b><small>${name ? 'Your player name' : 'Pick a name to get started'}</small></div><button class="x" type="button" aria-label="Close">✕</button></div>
   <div class="bx"><h4>Your streaks</h4><div class="st"><div><b>🔥 ${s.d5}</b><span>Daily 5 streak</span></div><div><b>${s.best}</b><span>Best streak</span></div><div><b>${s.played}</b><span>Played today</span></div></div>${s.sent ? `<p>You’ve sent ${s.sent} challenge${s.sent === 1 ? '' : 's'}.</p>` : ''}</div>
-  <div class="bx"><h4>✏️ Your puzzles</h4><p>${localStorage.getItem('ka-make-sent') ? 'See who solved the puzzles you made.' : 'Make a puzzle and send it to a friend.'} <a href="/make/${localStorage.getItem('ka-make-sent') ? '#mine' : ''}" style="color:inherit;font-weight:800">${localStorage.getItem('ka-make-sent') ? 'Open your puzzles ›' : 'Make a Puzzle ›'}</a></p></div>
+  <div class="bx"><h4>✏️ Your puzzles</h4><p>${(localStorage.getItem('ka-make-sent')||localStorage.getItem('hd-name')) ? 'See who solved the puzzles you made.' : 'Make a puzzle and send it to a friend.'} <a href="/make/${(localStorage.getItem('ka-make-sent')||localStorage.getItem('hd-name')) ? '#mine' : ''}" style="color:inherit;font-weight:800">${(localStorage.getItem('ka-make-sent')||localStorage.getItem('hd-name')) ? 'Open your puzzles ›' : 'Make a Puzzle ›'}</a></p></div>
   <div class="bx"><h4>Your name</h4><form class="row" id="kaNameF"><input id="kaNameI" maxlength="16" placeholder="Your name" autocomplete="nickname" value="${esc(name)}"><button class="bt" type="submit">Save</button></form>
     <p>Friends see it on your challenges. Your scores are saved under this name too, for leaderboards later.</p><p class="msg" id="kaNameM"></p></div>
   <div class="bx"><h4>Your player code</h4><div id="kaCode"><p>${name ? 'Loading…' : 'You get a code after your first solve with a name.'}</p></div>
