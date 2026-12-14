@@ -59,6 +59,7 @@
     var t = document.getElementById('modal'); if (t && t.querySelector('[data-lbl]')) boxes.push(t.querySelector('.sheet,[role=dialog]') || t);
     boxes.forEach(function(b){
       if (b.querySelector('.kaAll')) return;
+      try { if (localStorage.getItem('ka-lb-owner') !== '1') return; } catch (e) { return; }
       var a = document.createElement('a'); a.className = 'kaAll'; a.href = '/games/#leaders'; a.textContent = '🏆 All-games leaders ›';
       a.style.cssText = 'display:block;text-align:center;margin:10px auto 6px;font-weight:800;font-size:.92rem;color:inherit;text-decoration:underline;text-underline-offset:3px';
       var close = null; b.querySelectorAll('button').forEach(function(x){ if (/^close$/i.test((x.textContent || '').trim())) close = x; });

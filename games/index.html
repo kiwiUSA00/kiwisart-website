@@ -1670,8 +1670,11 @@ document.querySelectorAll('.lbtabs button').forEach(b=>b.onclick=()=>show(b.data
 // the strip appears once at least 3 players have scored today
 fetchL('day').then(L=>{if(!L.length||L[0].players<3)return;const me=L.find(x=>x.is_me),m=['🥇','🥈','🥉'];
   $('lbWho').innerHTML=L.filter(x=>x.rk<=3).map(x=>`<span>${m[x.rk-1]} ${esc(x.name)} ${x.pts}</span>`).join('')+(me?`<span>You #${me.rk}</span>`:'');$('lbStrip').hidden=false;}).catch(()=>{});
-if(!URL_||!KEY)$('lbPill').hidden=true;
-if(location.hash==='#leaders'){open_();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+// leaders are owner-only for now: a private link turns them on for this device (#owner-KEY); #owner-off turns them off
+function ownerCheck(){let own=false;try{if(location.hash==='#owner-e4ghvq426w'){localStorage.setItem('ka-lb-owner','1');history.replaceState(null,'',location.pathname+'#leaders');}if(location.hash==='#owner-off'){localStorage.removeItem('ka-lb-owner');history.replaceState(null,'',location.pathname);close_();}own=localStorage.getItem('ka-lb-owner')==='1';}catch(e){}
+  $('lbPill').hidden=!URL_||!KEY||!own;return own;}
+const own=ownerCheck();addEventListener('hashchange',()=>{if(ownerCheck()&&location.hash==='#leaders'){open_();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}});
+if(own&&location.hash==='#leaders'){open_();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
 })();</script>
 <script src="/names.js"></script>
 </body></html>
