@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Zilch"><meta name="description" content="A new Farkle puzzle every day, with every die face up. Choose how many dice to throw, keep the scorers, and bank before you zilch. Plan the line to hit par. Free, no sign-up."><meta property="og:title" content="Zilch – Free Daily Farkle Dice Puzzle"><meta property="og:description" content="Read the dice. Bank big. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Zilch, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
+<title>Zilch · Free Daily Farkle Dice Puzzle | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+/* step guide, shared look */
+.steps{width:min(100% - 12px,440px);margin:2px auto 0}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;gap:4px;counter-reset:st}
+.steps li{flex:1;counter-increment:st;display:flex;align-items:center;gap:4px;padding:3px 5px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--mute);font:800 .68rem/1.15 var(--body)}
+.steps li::before{content:counter(st);flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:900 .7rem var(--body)}
+.steps li.on{border-color:var(--ink);background:#ffd23f;color:#141414}.steps li.on::before{background:#141414;color:#ffd23f}
+.steps li.done{color:var(--ink)}.steps li.done::before{content:'✓';background:#3ec46d;color:#fff}
+.steps p{margin:4px 0 0;text-align:center;font:800 .9rem/1.25 var(--body);color:var(--ink);min-height:2.5em}
+.pulse{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,.0)}50%{box-shadow:0 0 0 6px rgba(255,196,0,.55)}}
+/* Zilch: a face-up line of dice, a felt table */
+.zturns{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap;margin:2px auto 6px;width:min(100% - 12px,440px)}
+.zt{min-width:44px;padding:4px 7px;border:2px solid var(--ink);border-radius:10px;background:var(--card);font:900 .78rem var(--body);color:var(--mute);text-align:center}
+.zt.now{border-color:#ff8a00;color:var(--ink);box-shadow:0 0 0 2px #ffd23f}.zt.won{background:#c9f2d8;color:#14532d}.zt.zip{background:#ffd6d6;color:#9b1c1c}
+.ztot{margin-left:4px;font:800 .82rem var(--body);color:var(--mute)}.ztot b{font-size:1.15rem;color:var(--ink)}
+.zlinewrap{width:min(100% - 12px,440px);margin:0 auto 8px;padding:8px;border:3px solid var(--ink);border-radius:16px;background:var(--card)}
+.zlinewrap .tlab{display:flex;justify-content:space-between;font:900 .74rem var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:0 2px 6px}
+.zline{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+.zd{display:inline-grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:26px;height:26px;padding:3px;box-sizing:border-box;border:2px solid #141414;border-radius:6px;background:#fff}
+.zd i{border-radius:50%;margin:1px}.zd i.p{background:#141414}
+.zd.gone{opacity:.18}.zd.next{background:#ffd23f;transform:translateY(-2px)}
+.zd.hint{box-shadow:0 0 0 3px #ff8a00}
+.ztable{width:min(100% - 12px,440px);margin:0 auto 6px;padding:12px 10px 8px;border:3px solid #141414;border-radius:18px;background:radial-gradient(circle at 50% 30%,#2f8f5b,#1f6b42);min-height:96px;box-sizing:border-box}
+.zthrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:50px}
+.zd.big{width:46px;height:46px;padding:6px;border-width:3px;border-radius:10px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.zd.big i{margin:1.5px}
+.zd.big.kept{background:#ffd23f;transform:translateY(-6px);box-shadow:0 0 0 3px #fff,0 8px 0 rgba(0,0,0,.35)}
+.zd.big.dead{opacity:.6;filter:grayscale(1)}
+.zd.roll{animation:zroll .42s ease-out both}
+@keyframes zroll{0%{transform:translateY(-30px) rotate(-200deg);opacity:0}100%{transform:none;opacity:1}}
+.zinfo{margin:8px 0 0;text-align:center;font:800 .92rem var(--body);color:#eafff1}.zinfo b{color:#ffd23f;font-size:1.1rem}.zinfo .zz{color:#ff9b9b}
+.zacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+.zstep{display:flex;gap:6px}.zstep .btn{min-width:44px}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
+
+</style><style>/* level buttons: two per row, to leave room for ads */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+</style>
+
+<link rel="canonical" href="https://kiwisart.com/zilch/"><meta property="og:url" content="https://kiwisart.com/zilch/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/zilch.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Zilch: Read the dice. Bank big."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zilch – Free Daily Farkle Dice Puzzle"><meta name="twitter:description" content="A new Farkle dice puzzle every day, with every die face up. Choose how many dice to throw, keep the scorers and bank before you zilch. Plan the line to hit par. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/zilch.jpg?v=2">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Zilch", "url": "https://kiwisart.com/zilch/", "description": "A new Farkle dice puzzle every day, with every die face up. Choose how many dice to throw, keep the scorers and bank before you zilch. Plan the line to hit par. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/zilch.jpg?v=2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Zilch", "item": "https://kiwisart.com/zilch/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Zilch logo: a line of dice with two dice tumbling out">
+<svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="4"><rect x="24" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="62" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="100" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="138" y="140" width="34" height="34" rx="7" fill="#fff" opacity=".6"/><rect x="176" y="140" width="34" height="34" rx="7" fill="#fff" opacity=".4"/></g>
+  <g fill="#141414"><circle cx="41" cy="157" r="4"/><circle cx="71" cy="149" r="3.5"/><circle cx="87" cy="165" r="3.5"/><circle cx="108" cy="148" r="3.5"/><circle cx="126" cy="166" r="3.5"/><circle cx="117" cy="157" r="3.5"/></g>
+  <g class="ec1"><rect x="70" y="40" width="58" height="58" rx="12" fill="#fff" stroke="#141414" stroke-width="5" transform="rotate(-14 99 69)"/><g fill="#141414" transform="rotate(-14 99 69)"><circle cx="99" cy="69" r="7"/></g>
+  <rect x="136" y="30" width="58" height="58" rx="12" fill="#ffd23f" stroke="#141414" stroke-width="5" transform="rotate(12 165 59)"/><g fill="#141414" transform="rotate(12 165 59)"><circle cx="150" cy="44" r="6"/><circle cx="180" cy="44" r="6"/><circle cx="165" cy="59" r="6"/><circle cx="150" cy="74" r="6"/><circle cx="180" cy="74" r="6"/></g></g>
+  <path d="M96 112c10 14 30 20 50 14" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+</svg>
+  </div>
+  <p class="umb">Games</p><h1>Zilch</h1>
+  <p class="tag">Read the dice. Bank big.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
+</section>
+
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand">
+      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="4"><rect x="8" y="34" width="38" height="38" rx="8" fill="#fff" transform="rotate(-10 27 53)"/><rect x="54" y="30" width="38" height="38" rx="8" fill="#ffd23f" transform="rotate(8 73 49)"/></g><g fill="#141414"><circle cx="27" cy="53" r="5"/><circle cx="64" cy="40" r="4.5"/><circle cx="82" cy="58" r="4.5"/><circle cx="73" cy="49" r="4.5"/></g><path d="M12 86h76" stroke="currentColor" stroke-width="4" stroke-dasharray="6 6"/></svg>
+      <div><p class="umb">Games</p><h1>Zilch</h1><p class="day" id="dayChip"></p></div>
+    </div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar" id="bar">
+    <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
+    <button class="btn" id="bHint" type="button">Hint</button>
+    <button class="btn reveal" id="bReveal" type="button">Reveal</button>
+  </div>
+  <div class="steps" id="steps"><ol><li data-s="1">Pick how many</li><li data-s="2">Keep scorers</li><li data-s="3">Bank it</li></ol><p id="stepTxt" aria-live="polite"></p></div>
+  <p class="status" id="msg" aria-live="polite"></p>
+  <div class="zturns" id="zTurns"></div>
+  <div class="zlinewrap"><div class="tlab"><span>Today's dice</span><span id="zLeft"></span></div><div class="zline" id="zLine" aria-label="Today's line of dice"></div></div>
+  <div class="ztable" id="zTable"><div class="zthrow" id="zThrow"></div><p class="zinfo" id="zInfo"></p></div>
+  <div class="zacts" id="zActs">
+    <div class="zstep" id="zStep"><button class="btn" id="zMinus" type="button" aria-label="Fewer dice">−</button><button class="btn primary" id="zGo" type="button">Throw</button><button class="btn" id="zPlus" type="button" aria-label="More dice">+</button></div>
+    <button class="btn" id="zKeep" type="button">Keep</button><button class="btn" id="zBank" type="button">Bank</button><button class="btn primary" id="zWatch" type="button">▶ Watch</button>
+  </div>
+
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div>
+  <h2 id="howTitle">Read the dice</h2>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}</style>
+  <p class="hi"><b>Goal:</b> score as many points as you can in <b>5 turns</b>. All of today's dice are in a face-up line.</p>
+  <ol class="hs"><li><span class="n">1</span><span><b>You choose how many dice to throw</b>, from 1 up to the dice in your hand. They come off the front of the line</span></li><li><span class="n">2</span><span>Keep at least one scoring die. <b>1 = 100, 5 = 50</b>, three of a kind = face × 100 (three 1s = 1000), 4/5/6 of a kind = 2×/3×/4×, three pairs = 750, 1-2-3-4-5-6 = 1500</span></li><li><span class="n">3</span><span>Then throw again or <b>bank</b>. Nothing to score is a <b>zilch</b>: the turn's points are gone. Keep all six (hot dice) and you get six again</span></li></ol>
+  <div class="hk"><span>Fewer dice can skip a bad patch</span><span>Line up big hands</span><span>Par is the best possible</span></div>
+<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+</div></div>
+
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow">Puzzle complete</div>
+  <h2 id="wTitle">Banked!</h2>
+  <p class="wsent" id="wSent"></p>
+  <div class="big" id="wTime">0:00</div>
+  <span class="badge" id="wBadge">Solved</span>
+  <div class="cstats"><div class="cstat"><b id="wHints">0</b><span>Hints</span></div><div class="cstat"><b id="wMist">0</b><span>Points</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div><div class="cstat"><b id="wStreak">0</b><span>Streak</span></div></div>
+  <div class="lbask" id="gp">
+    <h3>🏆 Get on today's leaderboard</h3>
+    <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
+    <p class="lbn" id="postNote"></p>
+  </div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts">
+    <button class="btn primary" id="bShare" type="button">Share</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
+    <button class="btn" id="bNext" type="button">Next level</button>
+    <button class="btn" id="bWHome" type="button">Home</button>
+  </div>
+  <div class="ad" id="ad3"></div>
+</div></div>
+
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Leaderboard</div>
+  <div class="lbtabs" id="lbLv"></div>
+  <div class="lbtabs" id="lbRange"><button class="lbt" data-r="1" aria-pressed="true">Today</button><button class="lbt" data-r="7" aria-pressed="false">Last 7 days</button></div>
+  <div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../tally/config.js" onerror="void 0"></script>
+<script src="config.js" onerror="void 0"></script>
+<script>window.ZILCH_BANK={"easy":["436543523434355151332332612233243513461463|5|2500|t43.t52.b.t6012345.t10.t10.b.t10.t50134.b.t50234.b.t6014.t30.t21.b","463256254355564645551435414532256113326216|5|2900|t1.t63.b.t60345.b.t6012345.t10.t10.b.t602345.t10.t43.t21.t40.t32.b","412551116323551612556346246236322152336625|5|3300|t1.t10.t21.t10.b.t5012.t32.t10.t10.t21.t21.t30.b.t6012345.t65.t10.b.t6012345.t10.b","554634543651521422266262364632562534146332|5|3350|t10.t10.b.t6035.t32.t10.t10.t31.b.t60125.b.t6035.t32.b.t6012345.b","661124454431446222263311215421321461522312|5|3250|t32.b.t20.t501234.t51.t50123.b.t6235.b.t10.t32.t32.t32.b.t10.t50134.b","311262616244551366412445114325626262132421|5|3650|t21.b.t20.t50234.b.t43.t10.t30.b.t61245.t10.t10.t6012345.t5024.b.t10.t54.b","662515263333126441612546145542612654536412|5|3550|t43.b.t10.t30.t40123.t20.b.t6012345.t21.b.t32.t21.t40.t30.t20.b.t6012345.b","654146125253123544223261216316426366231615|5|2550|t1.t10.t21.t32.t31.t20.t10.t52.t5013.b.t6025.b.t1.t6245.t32.t21.t10.b","464214612245532144444641121463512346625315|5|4700|t60245.b.t1.t10.t43.t10.b.t32.t501234.t6235.b.t6012345.t65.t21.t10.b","366122436562533441664335155566325445325322|5|2200|t53.t54.t32.b.t4.t60.t501234.t54.b.t2.t6012345.b","261235353244554462336466612445214431344311|5|3550|t42.t501234.t612345.b.t4.t61345.t20.b.t6015.t32.b.t6012345.b","165343223333533216445446264365245242116545|5|4000|t10.b.t21.b.t6025.b.t6012345.t31.t501234.t6025.b.t6012345.t21.t10.t21.t21.b","523465656232465231155464652212215436116424|5|5150|t40.t501234.b.t3.t6012345.t10.b.t6012345.t10.t40123.b.t6012345.t10.t10.b","565421355521464154434123213665656551363355|5|5350|t10.b.t6012345.b.t4012.t30.t21.t10.t4013.b.t6012345.t6012345.t10.b.t10.t10.t4023.t10.t10.b","253266661533663362563166144661263615646136|5|4700|t1.t20.t51234.t10.t20.b.t6012345.t21.t32.b.t60125.b.t60135.t10.t10.t60235.b","542523166522663543451266156253126263434333|5|3250|t10.t32.t42.b.t6045.t31.b.t6012345.t21.t10.b.t42.t50.b.t60245.b","321215444511334652631616654135534546565634|5|3150|t1.t21.t21.t10.b.t3012.t10.t10.t10.t54.t43.t40123.t60245.b.t1.t6012345.t10.b","415252554166416556214136223552521436363461|5|4100|t21.b.t60245.b.t21.t50134.t10.t10.t32.t41.b.t601345.b.t6012345.t65.b","314362315426262552523226231666546461534616|5|4050|t41.b.t6012345.t5024.b.t4013.b.t60235.t21.b.t601235.b","114535242322342541112613124542631155152413|5|4850|t10.t10.t21.b.t61.t5014.t20.b.t60125.b.t41.b.t6012345.t10.t40123.b","411625612115644161456614222356351642333622|5|4300|t1.t10.b.t10.t42.t4023.t10.t43.b.t601345.t10.t4123.t31.b.t6012345.t3012.b","554556436435256652321326166555143342523243|5|4200|t50134.b.t6012345.t10.b.t6012345.t42.t51234.b.t3012.b.t50.t50124.b","131436311536613222415363241536123416644633|5|4550|t10.b.t60135.t10.t10.t30.t51.b.t6012345.b.t1.t6012345.t50.t5014.b","516623152626122526651553325466425461265624|5|2450|t21.t54.t40.t31.b.t6012345.t10.b.t6015.b.t65.t1.t601345.b","143535325154611235644113141146226244232426|5|5000|t20.t501234.t21.t10.t10.t32.b.t6012345.t21.b.t60245.b.t6235.b.t6015.b","434465315146316651341652466263361256314432|5|5250|t4023.b.t1.t10.t21.t10.t10.b.t61345.t10.t10.t6012345.t6124.t32.b.t6012345.b","126664113246636526412532664311265332643213|5|3700|t10.b.t4123.t21.b.t30.t5124.t20.b.t6012345.t65.t10.t32.b.t6015.t21.b","134416264555335635352361145556561414114626|5|4500|t40.t50.b.t60125.b.t32.t21.t43.t20.b.t60124.b.t60245.b","516151363252524243561545544331615413232554|5|5300|t10.t50234.b.t54.t41.b.t6012345.t20.b.t6012345.t60235.b.t6012345.b","346544451564462326612512123336261162435362|5|4200|t43.t3012.t10.t10.t40.b.t6045.b.t60235.b.t5123.t32.b.t6012345.b","422542554646643155562125134616325225251324|5|4600|t2.t6145.b.t6012345.t21.t4012.t21.b.t6012345.t40.b.t6012345.t10.b","552324545523546351651616155126461536156243|5|4150|t10.t50.t4023.b.t62.b.t6012345.t602345.b.t54.t30.b.t6012345.b","343412646126531622434443534363214653365436|5|3950|t64.b.t60235.t10.b.t51.t50234.b.t60124.b.t6012345.t60135.b","413165163462542215615335224526463456645556|5|3100|t1.t60245.b.t3.t6145.t10.t20.t10.t6012345.t51.b.t60345.t21.t10.t10.b","311166666534652335653236561346232434361425|5|5700|t4123.b.t501234.t10.t53.b.t601245.b.t43.t51.b.t6012345.t6012345.b","563646123644256322663324454334225124322264|5|2900|t10.t5024.b.t40.t53.b.t6012345.t54.b.t6012345.t10.t10.b.t60345.b","553262416364355211212334132341462232166464|5|2900|t10.b.t40.t52.t43.t10.b.t6012345.t50134.b.t53.t5124.b.t10.t4013.b","353134236351615145154353352641644165561524|5|4050|t21.t51.t43.b.t60234.b.t60125.b.t1.t6012345.t53.t50134.b","525414661124556634346516161552134564564354|5|4700|t10.b.t1.t20.b.t6045.t32.t10.b.t6012345.t21.t5024.t10.t10.t6012345.t21.t43.b","563311265633536162223551155246451621266222|5|3550|t10.t43.t20.b.t6012345.t32.t5123.b.t6012345.t54.t10.b.t60245.b.t3012.b","614254255515625451152231312515611111265133|5|6250|t21.b.t6012345.t60123.b.t602345.b.t6012345.t21.t10.b.t20.t501234.t32.t10.b","452533513424431644323521226456316433624311|5|2100|t1.t6025.b.t10.t5134.b.t41.t54.t40123.t32.t52.b.t6015.t10.t10.b","346436531261166436244425215554424211234334|5|4500|t6012345.b.t10.b.t6145.b.t6014.t3012.t21.t21.t4012.b.t6012345.t5134.b","155562661633123555663151426321644612444341|5|5400|t10.t3012.b.t602345.b.t5014.t3012.t43.b.t6012345.t21.b.t64.t50124.t10.b","363226223621243233542632234364341163236155|5|2400|t6012345.t5014.b.t20.t5134.t20.b.t6034.b.t6035.b.t10.t30.t43.t10.t10.b","432422352431244411162632625116336531231166|5|4200|t1.t1.t5023.t30.t21.b.t4123.t3012.t6025.t21.b.t6012345.t20.t5034.b","452544223113424231351355412631432424445424|5|5300|t1.t6012345.t32.t10.b.t6012345.t6012345.t6012345.t10.b.t6035.b.t601235.b","545216133563233546332453136614424156663535|5|3050|t10.t21.t21.t31.b.t60135.b.t6045.t32.b.t6012345.t4013.t10.t20.b.t6012345.b","213345216614562314233315416636335425642463|5|4750|t1.t10.b.t1.t6012345.t21.b.t6012345.t5234.t10.t20.t10.t6012345.t10.t32.b","133614136415123233313315264425453444251613|5|3900|t10.b.t43.t21.t43.t10.b.t40.t501234.t6012345.t32.b.t601345.b.t21.t10.t21.b","136446326452255243661512164364166165324353|5|3800|t10.b.t6012345.b.t43.t501234.t54.t10.t10.b.t51.t50234.b.t6012345.t21.b","641231452414435436344153622262366416334514|5|3600|t42.t51.t40123.t60135.b.t1.t6012345.t4013.b.t61245.b.t43.t10.b","652242543311522124132244316122324123441635|5|3150|t21.t4013.b.t40.b.t6015.t32.b.t6012345.t10.t21.t4013.b.t60145.t10.b","623453152215112352432656522264224514156264|5|3200|t1.t43.b.t21.t30.t40123.t62.b.t6012345.t60145.b.t6012345.b","134465665152122332351315652133253524126455|5|3350|t30.t51234.b.t6012345.b.t4.t6012345.t21.t31.b.t6012345.t21.t43.t10.b","165333342151334452535255663534323432345544|5|3100|t10.t21.b.t50123.t21.t10.t50.t5024.t21.b.t6012345.t6135.b.t1.t612345.b","532456533454135311224521325166426216324646|5|3100|t10.t53.b.t6012345.t60245.b.t50134.b.t10.t32.b.t10.t5014.t21.b","433553451653546356322365432245324453152514|5|2700|t2.t6125.t20.t20.t10.t43.b.t6012345.t50.b.t60145.b.t60235.t10.b","431436513164211641134634515265464545341533|5|3750|t42.t53.t40.b.t60145.b.t65.t10.t20.b.t6012345.t21.b.t602345.b","421525144223332162331543241526542562542641|5|2450|t1.t6012345.t6012345.t52.b.t601235.b.t32.t10.b.t32.t42.t41.t32.b","532456656521346624234213535246641165334216|5|3600|t10.t43.t40123.t6012345.b.t1.t6025.b.t10.t21.t41.b.t601345.t10.t54.b","133644652626625165416634514213131524624522|5|5200|t10.b.t6012345.t10.t5134.t21.t10.t601345.b.t32.b.t6035.b.t6012345.t50234.b","321441433254124421464462565121416453416143|5|3150|t32.t40123.b.t53.b.t6012345.t4023.t32.b.t21.t5024.b.t32.t32.t21.b","142164334666522431314341532452613332643344|5|3700|t10.b.t32.b.t6012345.t32.t54.b.t6012345.t30.b.t6012345.t6015.b","246634441531162362532252235264432434611441|5|2700|t1.t6045.t21.t20.t10.t20.b.t64.t501234.t41.t5014.b.t2.t6125.b","151654224115444142312263441336651546354633|5|3250|t10.t10.t10.t21.b.t6012345.t10.t501234.t60234.b.t60345.b.t32.t10.t30.b.t60145.b","252431621556665455643323261535226615656236|5|4100|t1.t6012345.b.t21.b.t6012345.t21.b.t30.t5013.t21.t10.t41.t501234.t10.b","613322142623551651441223135213116642126152|5|3250|t1.t6012345.b.t4.t61235.b.t6012345.t21.t31.t4023.b","531555221663361163264316163165144441465341|5|4600|t602345.b.t32.t5014.t10.t10.b.t6.t6025.t21.t10.b.t6012345.t21.t32.b","545662552653462312352323344513446532635456|5|2050|t10.t21.b.t6012345.t21.b.t65.t42.t4023.b.t601235.b.t32.t54.t21.b","351461123155433265565223564564336131234651|5|4450|t52.t5014.t10.b.t50.t5124.b.t3.t6012345.t50134.b.t6012345.t10.b","631462353545125414446352364422124411365226|5|3750|t2.t6012345.t21.t21.t10.b.t21.t501234.t42.b.t6.t6045.t32.b","242125412556411146643134545214221624121516|5|3350|t50234.b.t60245.b.t5234.b.t65.t32.t21.t31.b.t62.t50234.b","144523665326515124534545552134332535634243|5|2650|t10.b.t52.b.t60125.t10.t10.t10.t10.b.t52.t50234.b.t21.t5023.t20.t10.b","434643434326122152526512521646436352541432|5|2900|t4.t6012345.t32.t501234.t30.b.t6012345.b.t1.t6012345.t10.t21.t21.b","236522612126443416314116365452222123442542|5|3750|t60345.b.t6012345.b.t4013.t20.b.t6134.t32.t21.b.t6012345.t61245.b","362354112242224121512226461342626536622361|5|4400|t1.t6012345.t10.b.t601345.b.t6135.t3012.t63.t54.b.t6012345.t21.b","165333634422333513313441233346664432561212|5|4900|t10.t21.t4012.b.t6012345.t501234.b.t6012345.t4123.b.t5123.b.t6012345.t21.b","464146426514625666264346325426153613344654|5|4350|t53.t54.t20.b.t602345.b.t1.t6012345.t21.b.t6012345.t41.t50134.b","544256635334613135636222632123454534324611|5|2600|t40.b.t6012345.t43.b.t601235.b.t6123.t31.b.t6012345.t65.t10.b","521234411326315634224331562433613416412135|5|4750|t10.b.t31.b.t6012345.t43.t20.b.t6012345.t6012345.t60134.b.t6035.t21.b","254616415354436644656341416552346333432336|5|3400|t21.b.t6012345.t6012345.t5014.b.t10.t43.t21.t21.b.t20.t5034.b.t60245.b","245435462324156114216616546166364126411263|5|5050|t1.t31.t51.b.t6012345.t6014.b.t601235.t10.t5013.b.t6045.b","635436122134662352416532661346321361661543|5|4800|t1.t1.t6012345.t51.t53.b.t6012345.t60125.b.t32.t51234.t10.t10.b","435635445125546133134466113123456646534313|5|3550|t1.t21.t32.t32.t10.t21.b.t10.t32.t40123.t6012345.b.t1.t6012345.t43.t50234.b","415346623552621551433521355242643233522656|5|2200|t21.t40.t43.t30.t21.t10.t10.t40.b.t60245.b.t3.t6245.b.t6012345.b","254215646326144364566455366615552645464453|5|3750|t21.t32.t10.b.t6025.b.t40.t50234.b.t21.t10.t4123.t10.t5012.b.t601245.t10.b","663566332551645545613356342152543311344133|5|4650|t601345.b.t3.t60125.t20.t10.t21.t32.b.t6012345.t51.b.t6015.b","133364121656363362336646615531651652146315|5|5500|t10.t5012.t20.t10.t50124.b.t60145.b.t50134.t10.b.t60135.t20.b.t6012345.t10.t10.b","626125141235532142623136212443555516264346|5|3200|t1.t2.t60235.b.t6012345.t30.t53.b.t62.t51234.t10.b","436413424521352564623343652223441243633163|5|2200|t3.t60135.t20.t10.t31.t50.t4013.b.t21.t3012.b.t61235.b.t4023.t10.b","126325511252121432361535362632366121112413|5|4400|t10.t54.t10.b.t60135.b.t31.t54.t10.t21.b.t6012345.t53.b.t60125.b","446115325544441325621213256612345152412516|5|4950|t1.t32.t10.b.t5034.t3012.t6012345.t601235.b.t20.b.t6012345.t10.t10.t32.t21.t10.b","513664541422342335425261653132313222424535|5|2200|t10.t40.b.t601234.b.t6145.b.t10.t32.t32.b.t21.t50124.t10.t61235.t21.b","462162265241632164224666436415152342465126|5|3750|t2.t60134.b.t6012345.t60145.b.t1.t60125.t21.t10.t10.t40.t43.t10.b","151311514424635121256363461515221625432641|5|6800|t601245.b.t10.t30.b.t6012345.t21.t21.b.t6025.b.t6012345.t6012345.t43.b","223345631541132446522124461443345526154246|5|2850|t2.t63.t50134.b.t65.t40123.b.t50134.b.t6012345.t32.t10.b","362441364632634324566253662335646445523644|5|1850|t65.t1.t6025.b.t65.b.t60135.b.t54.t5134.t10.t10.b","554655352612136312544615636532322543456125|5|5400|t60145.b.t21.t32.t31.b.t6012345.t32.b.t6012345.t4023.t20.b.t6012345.t10.b","544163512324262434525414551436352622522342|5|1850|t10.b.t32.t32.b.t10.t5024.b.t65.t31.b.t6012345.t63.t501234.b","661235454531332152152663634126442635226635|5|4300|t1.t6012345.b.t10.t21.t40123.b.t6012345.t5124.t32.b.t6012345.t31.t54.b","426232151364311121664535541423551555261463|5|4400|t6135.t10.t10.b.t50.t50124.b.t43.b.t21.t20.t40.b.t6012345.t32.b","213664563463511142324235231261262512226561|5|3500|t1.t20.t50134.b.t54.t4012.b.t6024.t30.b.t6012345.t6012345.t21.t21.b","156561352456512124116555661654362463545213|5|4350|t10.b.t10.t21.b.t6012345.t10.t21.b.t20.t5034.b.t6012345.t20.t50.t43.t21.t21.b","126551464462131116242643161341552121446152|5|4750|t10.t32.t10.b.t10.t5023.b.t61345.b.t6012345.t21.t21.t32.t10.t10.b.t6012345.t21.t10.b","514523636213132153466112362263255432321366|5|4700|t10.b.t6012345.t43.t31.b.t6012345.t21.t20.b.t6012345.t21.t20.b.t60245.b","516142651234613435124261621541314445463553|5|4050|t10.t10.t41.b.t6012345.t21.b.t43.t40.t41.b.t60135.b.t60124.t21.t10.b","133435134345521666656311512452616126112464|5|5450|t10.b.t4013.t10.t10.b.t6012345.t21.b.t6012345.t61234.t21.b.t42.t5034.b","524262111244214555265242342113361561441113|5|5950|t6135.t3012.t61245.b.t60125.b.t6025.b.t6015.t20.b.t60345.b","564162214231443341532336213463256662615642|5|2900|t10.b.t1.t31.t50124.b.t21.t5014.t10.t10.t4023.t32.b.t65.t50124.t10.t10.b","234233153163342436136626325166626114326565|5|4550|t1.t5034.t10.t10.b.t60134.b.t64.t5013.t21.b.t10.t50124.t10.t6012345.t21.b","314316531352546654433161646214146241421613|5|3550|t21.t32.t21.t31.t20.b.t6012345.t43.b.t50124.t21.b.t60125.b.t6035.b","245654112544452662224313444235166523122262|5|3750|t32.t21.t21.b.t10.t21.t3012.t10.t60345.b.t60245.b.t6012345.t21.b.t32.t50124.b","426121234625316623351465356415634125456254|5|4250|t1.t602345.b.t1.t6012345.t65.t10.t32.t31.t21.b.t6012345.t6025.b","122361415341152516612344142535241251415561|5|3400|t10.b.t1.t53.b.t60145.t20.t10.t10.t52.t40123.t21.t41.b.t60235.t10.t10.t21.b","154564413523646235442262446254545622653154|5|2550|t10.b.t10.t50134.t10.t51.t54.b.t3.t6012345.t21.t31.b.t6012345.t21.t10.b","164536666624516425523124133146546636342644|5|4100|t10.b.t1.t31.t501234.t32.t10.t43.t30.t20.b.t6012345.t21.t5124.b.t6145.b","254423524221243541645212243631361633143155|5|2450|t21.t54.b.t602345.b.t32.b.t21.t32.t40123.t61345.b.t6012345.t32.t10.t10.b","222225542111155536241654265611655331355652|5|6200|t501234.b.t10.b.t10.b.t62345.t10.t10.t6012345.t41.b.t6012345.t10.t10.t40123.t4013.b","416451526346145341245223445613246334132126|5|4150|t21.t32.b.t6012345.t21.t21.b.t32.t50234.b.t3.t6012345.t61245.t21.b","621413651313655616422164222651425253136112|5|2800|t1.t1.t10.t21.t32.t20.t20.b.t6012345.t43.t5234.t21.t10.t32.b.t31.t5034.b","353332254612546133543646325464215555351511|5|5450|t6023.t31.t21.b.t6012345.t21.b.t6012345.t21.t54.b.t601235.b.t40123.b","533522155361366123445121461614313623234353|5|3650|t6012345.t10.t10.b.t20.t50134.t10.t54.b.t6025.t31.b.t60125.b.t61345.b","564645166321632232113316135433115366163426|5|4150|t6012345.t10.b.t60145.b.t5124.b.t5014.b.t21.t50134.t10.t10.t20.t40123.b","251531241412415464524262234612263555625641|5|3150|t21.t10.t10.t21.b.t6012345.t601235.t10.t60245.b.t2.t61.b.t60125.b","236465662454411555245421343633332513651643|5|3950|t2.t602345.b.t5134.t10.t20.t10.t6012345.t30.b.t602345.b.t21.t10.t32.t10.b","341535614522462565451313413245425362136366|5|3300|t32.t10.t21.t31.b.t60.t5024.b.t6025.b.t1.t6012345.t43.t5134.b","246132526642662325534411216216513411443446|5|5600|t1.t6012345.b.t1.t60145.b.t6012345.t6235.t32.t21.t10.t42.t50134.b","132464536111116223211314425616135644613535|5|4850|t10.b.t1.t1.t63.t501234.t5124.b.t6013.t31.t20.t10.t21.t54.t21.t21.b","166364415461621336131454635263541232154631|5|5150|t10.b.t4013.b.t601234.t10.b.t32.t50134.t10.t21.t53.b.t6012345.t6012345.t21.b","154636266445265546324323115331441336535344|5|3200|t10.b.t20.b.t60245.b.t32.t32.t30.b.t6035.t10.t10.t10.t6012345.t50134.t10.b","314432365516563425326336564266626535446362|5|2400|t1.t60.b.t61235.b.t54.t5034.b.t51.t50124.t10.t21.b","515142133326615112665333514322354122525254|5|3450|t10.b.t60125.b.t4012.b.t62345.b.t43.t3012.t10.t10.t65.t21.t40123.t10.t21.b","415553446424343551122465136141315662155443|5|4700|t1.t10.t3012.b.t6124.b.t6012345.t10.t20.b.t6012345.t6135.t30.t21.t10.t10.b","523226612651531634514251234334425316551341|5|3650|t10.b.t4023.b.t50124.t10.t10.b.t10.t21.t43.t20.t21.t10.t6134.b.t6012345.t10.t10.t10.t32.b","664245445634314531244532626453123414561416|5|3050|t1.t1.t602345.t10.t54.b.t21.t51.t40.b.t6012345.t43.t21.t21.t21.b","521315452433266441131514642535631322612155|5|3050|t10.t21.t21.t10.b.t61.t5.t601345.b.t54.t21.b.t42.t50134.t10.t10.t10.b","212235464352243135111656145223132655423165|5|4550|t40123.b.t61.t50.b.t602345.b.t21.t21.t21.b.t60135.t21.t10.t6012345.b","114112533664325455133653134615344232166334|5|4400|t50134.t21.b.t6015.b.t5134.b.t10.t50134.t10.t43.t10.b.t6012345.t10.b","565263166614622561424223351342322644216356|5|4000|t10.t31.b.t602345.t10.t54.t31.t4023.b.t601234.b.t6023.b.t6012345.b","556235422521416355632216562536621124455262|5|3450|t6015.b.t1.t40123.t20.t10.b.t6012345.t32.t21.b.t60245.t21.t10.t6012345.b","154324331542243462464662415264656164423634|5|2500|t10.b.t20.t5034.t10.t10.t6035.b.t1.t6245.t32.b.t20.t50234.t10.b","612223216435356221262235255613154152662213|5|4050|t21.t4012.b.t6012345.t21.t43.t4023.b.t6134.b.t60235.b.t10.t5034.t10.b","455431211454311256423636614344266453643554|5|3250|t21.t10.b.t6245.t31.t21.b.t20.t50.t4023.t10.t5023.b.t60135.b.t32.t10.b","516645235536166132516516155154122655231623|5|3450|t51.t5034.b.t5134.t20.t21.b.t60235.b.t40123.t21.b.t60135.t21.b","136246451534364311152114324423352225356111|5|4850|t30.t54.t10.t10.b.t6025.b.t601235.b.t20.b.t6012345.t21.t3012.t20.t10.t4123.b","513433525446461354262231354635114511415444|5|5650|t10.b.t10.t4023.t20.t10.t4013.b.t6012345.t54.t21.t43.b.t601345.b.t6012345.b","355346464624144556211115511661535621141415|5|6950|t1.t10.t20.b.t6012345.t51234.t10.t10.t62345.t10.t10.t5014.b.t10.t41.b.t60135.t10.b","553166116614146551411163562645354656124144|5|5900|t10.t20.b.t6012345.t6012345.t10.b.t10.t50234.b.t6035.t21.t21.b.t32.t31.t40123.b","422234314551635543663646115242453236234631|5|3500|t5123.t32.t21.b.t60145.b.t2.t60135.t10.t10.t6012345.t6025.b.t43.b","265242626353663564535261162541312322412116|5|4200|t32.t5024.b.t60245.b.t1.t6035.t32.t10.b.t6012345.t50.t5134.b","354542561315543332313544254412514545421235|5|4300|t1.t10.t21.b.t6012345.t10.t10.t10.b.t61235.t20.t10.t601345.t10.t21.b.t10.t501234.t21.t32.b","256542545153562524316466121562315521415646|5|3300|t1.t6025.b.t61235.b.t2.t6012345.t43.t21.t20.t32.t10.t10.t21.t21.t10.b","463161614543632354362332554564525521215614|5|3650|t1.t602345.t10.t31.t5024.b.t40.b.t6012345.t41.t5023.b.t60235.b","231214135233136215416513153131454565234534|5|4800|t1.t6135.b.t50134.t10.b.t6012345.t60235.t20.t10.t31.b.t6024.t32.b","611432113346422551344311222344436546226562|5|3350|t1.t6015.b.t40.t54.t10.t10.b.t6012345.t4012.t3012.t42.b.t60345.b","523624563114442633166154252253241351535535|5|4450|t40.b.t6012345.t10.t4012.b.t60345.b.t10.t20.t40123.t10.t43.t21.t10.b.t60235.b","224422356222133123333415521513563121645564|5|3600|t5014.b.t60245.b.t6012345.t40123.b.t21.t50134.t10.t21.t32.t21.b.t6012345.b","415355531364414361512234436654142435144266|5|3400|t21.b.t60234.t20.b.t61234.t21.t10.t10.b.t6012345.t32.b.t50124.t21.t10.b","123463636623135655226313222215632322443246|5|3600|t40.b.t60245.b.t32.t21.b.t6012345.t21.t51234.t10.t40.b.t6012345.b"],"medium":["351552663362644322663314433566226233|5|3200|t51234.b.t6125.b.t4.t6012345.t60145.t10.b.t6012345.b","661461355166641126533535216132452366|5|4200|t50124.b.t10.b.t21.t10.t10.t3012.t21.t30.b.t6012345.t21.b.t6012345.b","411415363526532632164556561165663314|5|4150|t1.t4013.b.t10.b.t53.t51.b.t6012345.t6012345.t50123.t21.b","634154311421161421554161464525262341|5|3600|t43.t30.b.t60145.b.t21.t32.t10.t10.b.t6012345.t21.b.t60124.t21.b","661114133622431254333156214646564261|5|3550|t1.t61235.b.t3.t60145.b.t10.t4123.t10.t10.t42.t50234.b","653555635644524263661665411255415243|5|3650|t61345.b.t42.t50124.b.t2.t612345.t10.t21.b.t20.t50134.b","552542232113456625544115436145436342|5|2550|t6013.b.t6012345.b.t1.t6045.b.t6012345.t32.t21.b","333262125354431321522415634346132633|5|3500|t3012.b.t50234.b.t6012345.b.t10.t32.t20.b.t6012345.t54.t5034.b","154434145254155356416523354132242264|5|3800|t10.t10.b.t601345.t10.t21.b.t21.t5013.b.t6012345.t21.b.t31.t50134.b","465531331132311656523536614562241361|5|3050|t32.t10.t40123.t6015.t20.b.t6025.b.t1.t601245.b.t43.t32.b","324465533565212434552265266463531663|5|1900|t4.t6125.b.t31.t50.b.t6015.b.t5124.t21.t21.b","533411653335235122155343446516656234|5|2950|t10.b.t1.t32.t10.t21.b.t601235.b.t6012345.t10.t5134.t21.t10.t40123.b","565145513653244334615656252435422364|5|2150|t10.b.t1.t50134.b.t10.b.t52.t5014.t21.t10.t6012345.t32.b","511154355566621462233225353466144344|5|4400|t10.t3012.b.t60345.b.t3012.t21.b.t5.t6012345.t54.t50134.b","336154354422254116432661166331553146|5|3100|t43.t10.b.t5034.t3012.t32.t50.b.t6012345.b.t1.t6012345.b","163613335421624623424165235523251341|5|4200|t20.t50234.b.t6012345.b.t1.t6.t6012345.t6015.t20.t21.b","145212634556526326332324421524621266|5|4100|t10.b.t31.b.t6012345.t10.t21.b.t6012345.t6012345.t21.t30.b.t60245.b","465431545122653635464244143462355322|5|2750|t32.b.t32.t10.t21.t30.b.t6012345.t5024.b.t60124.b.t6012345.b","616144613513162545115624534252115112|5|4950|t1.t10.b.t6012345.t21.t10.b.t6012345.t10.t10.t10.t30.t21.b.t53.t501234.b","134566123235464353246412635543331242|5|2300|t10.b.t1.t31.t51.b.t61.t50.b.t6012345.t10.t4123.t10.b","333214515121161552323562435436565366|5|4200|t3012.b.t21.t21.t10.t10.b.t60235.b.t6012345.t20.t53.b.t6012345.b","365612212325334553431343236222124354|5|2500|t1.t21.t21.t40123.t50234.b.t6012345.t10.t5024.b.t612345.b.t32.b","132454122225253413656424365643166165|5|2000|t10.b.t1.t32.t21.b.t6012345.t10.t32.t42.b.t65.t43.t40123.t10.b","353456266626262355446314411142521226|5|4150|t21.t32.t4023.b.t6012345.t21.t50.b.t60345.b.t1.t6012345.b","566551612523465522215613246556151621|5|4050|t10.b.t6012345.b.t10.t21.b.t54.t10.t3012.t10.t6012345.t21.t20.b.t60125.b","631121365352652336112552634532442526|5|2400|t6235.t32.b.t41.t50.b.t6012345.b.t2.t60145.t21.b","666236451425664443352165341351215641|5|5300|t3012.b.t6012345.b.t42.t5123.t21.b.t6012345.t60235.b.t10.t32.b","624533125661442364436631261116236663|5|4250|t1.t32.t32.t21.t32.b.t5.t6012345.t60345.b.t60345.b","654335255226264565342566456251666521|5|3050|t1.t40.b.t6012345.t60245.b.t10.t43.b.t50134.t21.t10.t3012.t10.t21.b","313462152124315422416341323241521126|5|3400|t21.b.t6012345.t21.t43.t40.t31.b.t60235.b.t1.t61245.b","643614633636534455626142654454443124|5|3000|t1.t53.b.t6012345.t6045.b.t43.t43.b.t6012345.t21.b","121553223362616432632155661233243365|5|2750|t10.b.t21.b.t6012345.t61345.b.t6.t6012345.t6125.t32.b","522131212366153263625446256212615365|5|2900|t20.b.t6135.b.t54.t10.b.t6012345.t10.t54.b.t6012345.t10.t32.b","425655415136443542215665116132366115|5|2650|t1.t31.t50134.b.t30.b.t60134.t21.t10.t32.t4013.b.t65.t10.t10.b","614341522152333616652141143146161325|5|3950|t51.b.t6012345.t4123.b.t40123.t20.b.t6023.b.t6035.t32.b","665254311556431662453616246364445235|5|3700|t1.t1.t10.t21.t32.t10.t10.t10.b.t60345.b.t6012345.t6035.t3012.t10.t32.b","622415126323536355662115625416136313|5|2450|t54.t10.b.t30.t50234.b.t602345.b.t21.t10.t10.t32.t21.b.t6012345.b","633146366151641312423521561535646331|5|2900|t1.t32.t5134.t10.t10.t6035.b.t60245.t10.b.t60235.b.t65.b","655115551143541162511523442344146554|5|4300|t1.t10.b.t10.b.t6012345.t10.t42.b.t60145.t10.t10.t6012345.t40123.t21.t10.b","154666524464446236454562155242612141|5|3900|t10.t5234.t20.b.t601345.b.t3.t6012345.t21.t10.b.t50.t5024.b","261633524333221115324316353542512256|5|2400|t1.t1.t10.t53.b.t6123.t3012.t40.b.t601345.t10.t612345.t10.b","255516123531656146133255243331523163|5|3000|t1.t3012.b.t10.t21.t32.t21.b.t601235.t10.t6012345.t4123.b.t10.t10.t32.b","224441251445315634123612631642254243|5|2750|t1.t1.t3012.t10.t21.t10.t32.t21.b.t6012345.t32.b.t63.t50124.b","236212631356523441333464564312152314|5|2650|t60345.b.t1.t21.t21.t41.t32.b.t6012.b.t6012345.t10.t10.t32.b","154136164465465321422556146435536554|5|3700|t10.t10.t31.b.t60125.t10.b.t6012345.t43.b.t20.t50.b.t60145.b","136164325652214525116234245223452624|5|2550|t10.b.t2.t6012345.t21.b.t601245.t10.t10.t40.t43.b.t60145.b","643443466325413414436542325564413641|5|3150|t1.t60235.b.t1.t6012345.t42.t53.t43.t20.b.t60125.t10.b","222664324633553132333435652665156541|5|2700|t3012.b.t3.t6045.t10.t10.b.t41.t50124.t10.t50134.b.t50124.t21.b","456125561653332232412113134614125314|5|3500|t1.t10.t31.b.t6015.t3012.t5013.b.t60235.b.t43.t21.t21.t21.b","463654235361644532146332131232542225|5|2950|t1.t53.t52.t40.b.t6012345.b.t2.t6012345.t601345.t10.b","335425416366552251246166413643142131|5|4250|t1.t1.t20.b.t6012345.t6012345.t10.t30.t40123.t61.b.t6035.b","445422223543354654331441511116324211|5|5400|t40123.b.t50123.b.t6012345.t21.b.t60345.b.t6012345.t65.t10.b","545246525332234142242533146235443142|5|3200|t10.b.t51.b.t6012345.t43.b.t5124.t30.b.t6012345.t50134.b","344351664426655234612315125343234136|5|3000|t1.t43.t10.b.t6015.t21.b.t6012345.t32.t10.t10.b.t21.t5024.t21.b","246133563226213662666662446625614236|5|5200|t43.t50124.b.t2.t60245.b.t612345.b.t6012345.t6012345.b","551262562245646466225161134136656115|5|3750|t10.t10.t20.b.t61245.t21.b.t60245.b.t32.t4023.b.t32.t51234.t10.t10.t10.b","634654651434151541651664352235412135|5|3700|t2.t6012345.t40.b.t601235.b.t601234.b.t6012345.t21.t21.t21.b","356613145252364351454332124642142154|5|1450|t1.t10.t32.b.t21.t31.t40.t32.b.t20.t50.t40.b.t6012345.t10.b","336314416436235252625633161351341423|5|2500|t54.t50124.b.t64.b.t6012345.b.t2.t6025.t32.b","614653635512346235633662666456536111|5|5600|t1.t20.b.t6012345.t6012345.t61245.b.t601345.b.t21.t31.t4123.b","415254234145166621514331436635146664|5|3100|t1.t10.b.t10.t21.b.t60345.t10.b.t10.t3012.t21.t10.t6012345.t54.t10.t4123.b","323131211526121365554314451625444543|5|4300|t1.t1.t1.t60245.b.t10.t32.t41.t3012.t50234.t10.t10.t32.t501234.b","265545134624436255113114315652426224|5|4300|t1.t21.t20.b.t6012345.t65.t10.b.t60134.t21.t10.t21.b.t60245.b","236533414216234423625316164152614416|5|3150|t61345.b.t21.t42.b.t6012345.t42.b.t6025.t20.b.t6012345.b","131151326251336443656555523452125135|5|5250|t602345.b.t54.t20.b.t6012345.t602345.b.t3.t6012345.t21.b","322254661641253514331332264636523436|5|3350|t1.t3012.t30.t21.b.t6012345.t10.t20.b.t601234.b.t6135.t10.b","133364423311263221363535316144525526|5|2350|t10.b.t3012.b.t1.t2.t6012345.t54.t50234.t10.t21.t41.t4023.b","411623344652663532311221341425111651|5|4200|t21.t20.t4.t61245.b.t50124.b.t6014.t31.t21.b.t601245.b","565523125246532226514513622656435313|5|3250|t4023.b.t602345.b.t1.t1.t10.t4123.t21.t10.t6012345.t52.t501234.b","546265535213265541533262422511343435|5|2500|t40.t5124.b.t51.t50134.b.t2.t60245.t10.b.t6012345.t21.b","631215165344124442534113243131454622|5|3050|t2.t60234.t20.b.t601245.b.t32.t32.t30.b.t6012345.t10.b","115263326655232242416524521235225463|5|2100|t10.t10.t10.b.t6012345.t21.t10.b.t60235.b.t21.t21.t32.b.t21.t50234.t10.b","611564356146445535635146231444641644|5|3800|t1.t10.t10.t10.b.t43.t21.t4023.b.t5013.b.t6012345.t21.t50124.t10.b","564634522654451614265616216255664461|5|2100|t10.b.t1.t54.t43.t32.t10.b.t41.t501234.t41.b.t6012345.t21.b","413543324142623641335445424162464643|5|2550|t21.b.t60134.b.t61.b.t60345.t10.b.t601235.t10.t6035.b","524253362312643336665331216345121363|5|3250|t10.b.t1.t32.t5014.b.t20.t5234.b.t3012.t30.t20.t10.t6012345.t10.b","521442462425654135231225343551111566|5|3650|t10.b.t31.b.t6025.t31.t20.t10.t21.t50234.b.t6045.b.t40123.t10.b","234134544366265246243522326524366656|5|2750|t1.t32.t51234.b.t5124.b.t30.t54.t4013.b.t51.t501234.b","151663361324463135352216322153335563|5|2800|t10.t10.b.t10.t5014.b.t30.t54.b.t6012345.t10.t54.b.t6012345.b","441542344156131433321246115225124243|5|3250|t42.t5034.b.t60135.b.t5123.b.t6045.b.t10.t501234.b","136412626542613641465144554534352351|5|3350|t10.b.t2.t61.b.t6012345.t32.b.t602345.t10.t6012345.t10.t32.t10.b","521641245531353424266363666253662241|5|2950|t10.t31.t41.b.t60135.b.t1.t6012345.t61345.b.t41.t54.b","252423555516313435256445235125553343|5|3300|t50124.b.t51234.b.t20.t50124.t10.t31.t52.b.t601345.b.t4013.b","552241643452114616234253362513124554|5|2300|t10.t30.b.t60135.b.t20.t5014.b.t2.t6045.t32.t20.t10.t32.t10.b","523343151622243355142346615612424564|5|2300|t10.b.t1.t4013.t10.t10.b.t20.t5012.t21.t10.t50.t501234.t20.b.t60235.b","263455214423153165356546543115643123|5|3000|t1.t1.t32.t10.b.t21.t54.t10.t31.t20.t10.t6012345.t21.t10.b.t6012345.b","265525343442156452311264223664314613|5|3050|t1.t5124.b.t5134.t21.t10.b.t6012345.t10.t5034.b.t65.t32.b","412413155566143141522225333453346133|5|3650|t1.t6035.b.t5012.b.t6035.b.t10.t40123.t10.t601245.b","413644415656446632361114636436526363|5|4350|t1.t10.b.t1.t4123.t10.b.t6012345.t6015.t3012.t6012345.t60135.b","612442465224135355615653626134635345|5|2450|t1.t10.b.t5124.t21.b.t43.t5134.t21.t10.t60135.t10.b.t60345.t21.b","524535313452113664515612315263426222|5|3050|t6035.b.t1.t10.b.t32.t21.t30.t32.t10.t10.t41.b.t6012345.t50234.b","163444155253224163524513324253151114|5|4850|t10.b.t5234.t10.b.t6013.b.t6012345.t32.t20.b.t64.t501234.b","244252515264356332426224465111542555|5|5100|t1.t6012345.t6012345.t10.b.t6.t6012345.t10.t3012.b.t60345.b","546366152343522455214444656236344312|5|3550|t50.b.t6012345.t21.b.t601345.t10.t40123.b.t60125.b.t54.b","152112552521532241642121514162646142|5|3850|t50134.b.t5124.b.t601245.b.t51.t50234.b.t21.t5024.t10.b","231443413634412343222645661566246242|5|2900|t32.t4013.b.t40.b.t60125.b.t4123.t32.b.t6012345.t6035.b","553441332413663655511446311553626211|5|3400|t10.b.t10.t43.b.t60145.b.t4013.t3012.t10.t40.b.t6012345.t6012345.b","163641254225416665152236446355535152|5|4450|t10.b.t1.t6012345.b.t43.t21.t3012.t10.t10.t30.b.t6012345.t50124.t10.t10.b","553362416563134212344214554556362356|5|2000|t10.b.t20.t54.t21.t32.b.t63.t50134.b.t50134.b.t65.b","361426215415622516633552121225363114|5|2150|t1.t1.t10.b.t1.t43.t10.t21.t30.t21.t10.t6012345.t6012345.t10.t43.t10.b","326141566521314112552263253661324344|5|3150|t1.t1.t21.t21.t20.t31.b.t60245.t21.t10.t5014.b.t20.t52.t4023.b","113525461166544423413234553251153242|5|2800|t10.b.t10.b.t21.t21.b.t612345.t10.t60125.b.t50.t5014.t10.t10.t10.b","411134465225242541664335612221364312|5|2450|t1.t3012.b.t1.t63.b.t6012345.t20.t54.t21.t3012.t10.t54.b","253242444531115345111464313143433346|5|4350|t1.t30.t50234.b.t10.t4123.t10.b.t32.t5012.b.t6012345.t50234.b","415624212451226352252131543464451544|5|2150|t1.t10.b.t10.b.t61345.t21.t10.t54.t40123.t10.t21.t10.b.t60245.t10.t10.t10.b","322651441462154155515233532261135525|5|3050|t1.t1.t32.t10.b.t50123.t21.t10.t21.t501234.t51234.b.t43.t20.t4013.b","161115632553133163452453166542443165|5|5150|t50234.b.t6045.b.t21.b.t50124.t21.b.t6012345.t21.t5023.t20.t10.b","223546134355225326243245414321665241|5|2650|t1.t6012345.t43.t10.t42.b.t6025.b.t501234.b.t32.t32.t32.b","145554432166133644362452366252554153|5|3200|t10.b.t6012345.t32.b.t60125.b.t6015.t30.b.t6012345.t10.t21.t10.b","644546142212644165434552643243466325|5|2200|t51234.b.t31.t50123.b.t601245.b.t32.t20.t4.t6012345.t21.b","611226563564626522615336555663121255|5|3450|t6012345.t40.t5024.b.t10.t43.t30.b.t6012345.b.t1.t6012345.b","512231532434251412326415344314322165|5|3450|t10.b.t10.t43.t10.b.t6012345.t10.t10.t31.b.t6012345.t61245.b.t43.t21.b","341554153145646626161243224643435316|5|3100|t1.t6012345.b.t10.t21.t21.b.t60235.t20.t10.t5034.b.t5024.t21.t21.b","221162131664612166311354262564253266|5|3600|t1.t1.t5014.b.t21.t4013.t20.t10.t43.b.t6012345.t21.t43.b","344436543141426515664456566115522114|5|3550|t1.t3012.t32.b.t602345.b.t32.t10.b.t6012345.t40123.t10.t10.t6012345.b","163453664545466141321565342365151265|5|3700|t10.b.t2.t61.b.t6012345.t6025.t20.t20.b.t6012345.t10.t10.t32.b","533353336246523636355464126322136663|5|2800|t10.b.t6012345.t65.b.t2.t6012345.t43.t5034.b.t10.t4123.b","556325426126451646651225423632614622|5|2400|t6015.b.t1.t32.b.t43.t10.t4023.t10.t10.t42.b.t6012345.t10.b","526624546565346364614631142422432313|5|3450|t10.b.t4.t6012345.t30.t5024.b.t6045.b.t6012345.t50234.b","146651643544461126632523552441643265|5|3850|t20.t501234.b.t602345.b.t601245.b.t6012345.t20.t50124.b.t43.b","533442362122165221355323141142265216|5|2550|t50.b.t60345.b.t601345.t10.t601235.b.t4023.b.t61245.t10.b","224535141544452163365234363356442616|5|3050|t1.t32.t21.b.t10.t501234.t6012345.t42.b.t60245.b.t20.t54.b","633314654554451213122623612165363633|5|3400|t1.t3012.b.t10.t32.b.t6012345.t5024.b.t5013.t31.t20.t10.t60245.b","523515564153435645254342524613265161|5|3050|t20.t51234.b.t32.t40.b.t6035.b.t4.t6012345.t32.t10.t21.b","426313163361245465251215344263253343|5|3150|t3.t601235.b.t6012345.b.t2.t6012345.t40.t54.t4013.b","265513513532465433632366553264446653|5|3000|t32.t10.b.t6012345.t64.t5013.b.t6012345.b.t1.t6012345.t10.b","564331531652244214446245646515512213|5|3150|t20.b.t612345.t10.t41.b.t601345.b.t3.t6012345.t6012345.t10.b","613224454241156325154461422363656321|5|2800|t1.t40.b.t601235.b.t10.t10.t20.t32.t10.t10.t50134.b.t6012345.t10.t43.b","221253354432443242544442652612442566|5|2850|t40123.b.t6012345.b.t6012345.b.t32.t40123.b.t32.t42.t43.b","613451431162612262663345651151112661|5|5300|t1.t10.t32.b.t6034.t32.b.t6012345.t43.t21.b.t6012345.t43.b","656336565224342454136525666164515415|5|4900|t1.t10.b.t3.t6012345.t5024.t10.b.t6012345.t10.t501234.t6012345.t10.b","545542434265245653654152522251632442|5|3550|t4023.b.t5024.b.t2.t6035.t32.t21.b.t10.t501234.t6012345.b","143554416656452232415112633443356332|5|3300|t10.b.t602345.b.t10.t50123.t10.t5013.b.t60123.b.t60145.t10.b","546431363436153646423625213322333336|5|1850|t10.b.t54.t5024.t21.b.t60.b.t60345.b.t50.t501234.b","324343323246514252331435556626134135|5|3600|t2.t6134.b.t6012345.t42.t50124.b.t3012.b.t4013.t30.t20.t10.b","543225543211426512116611255411245315|5|3000|t10.b.t1.t43.b.t10.t43.t20.t32.t20.b.t60145.t21.t10.t21.t10.t32.t21.t10.b","531261243653235546331435362335165315|5|2850|t10.b.t1.t30.b.t6012345.t43.b.t30.t50124.t10.t5034.t10.t20.t10.t21.t10.b","244265124452561445135365311141444321|5|4050|t65.t10.b.t6012345.t21.t32.t10.b.t601245.b.t50124.b.t3012.t32.b","511333633434516211612553166614662636|5|5750|t10.t10.t10.b.t601245.b.t1.t6012345.t4013.t21.t20.t10.t3012.t20.b.t60135.b","444223636522565331416253624463355445|5|4050|t3012.b.t6012345.t6035.t32.b.t6012345.b.t5.t6012345.t10.b","251432444162414114115336446244141121|5|5950|t21.t10.b.t60345.t10.b.t53.t50134.t10.t6012345.b.t3.t60235.b","552464625424263426364364312616561256|5|2650|t10.b.t10.b.t6012345.t40.b.t6.t6012345.t31.t501234.t10.t21.b","631554453221125132625254624534434162|5|2500|t32.t5014.b.t2.t61245.b.t61345.b.t20.t53.t4013.t10.b","454414131462422621421654313453222131|5|4000|t40123.b.t5024.b.t2.t60235.t20.b.t6012345.t10.t32.t4123.t10.t21.b","335416245662651563166156361412613552|5|4300|t1.t6012345.b.t1.t10.t4013.t10.t10.t10.t50234.t10.t40.b.t6025.t21.t10.b","624644425234623644155251664134262525|5|1950|t1.t1.t50234.b.t1.t60.t54.t4013.t10.t63.t50234.t10.b","535414226531113355162214162313465564|5|2800|t10.b.t21.t31.t43.b.t6012345.t10.t10.b.t10.t43.t41.t31.b.t6012345.b","351556561624541253242225342654642642|5|2800|t51234.b.t501234.b.t32.t21.b.t31.t50234.t10.t64.b.t6012345.b","516234625124525661652433146243525251|5|3950|t10.b.t30.b.t6012345.t32.t41.b.t6012345.t61.b.t6135.t10.b","366241161641663562632445525545611124|5|4000|t3.t6235.b.t32.t50134.b.t3.t6012345.t5013.t3012.b","232163663323442524335224461522542552|5|2200|t1.t1.t21.t5023.b.t6012345.t30.t52.t43.b.t30.t5034.b","136536631566223553462156542161642663|5|3350|t10.b.t1.t50134.t21.t10.t65.b.t6012345.t10.t21.t32.b.t21.t5034.b","532156432412444312365534346424526156|5|3500|t10.b.t2.t6012345.t601345.b.t51.b.t6012345.t54.t32.t10.b","456652315152536253265551655152113562|5|3100|t1.t10.t32.t32.b.t60124.b.t62.b.t601235.t10.t50134.t21.b","354613432224325432624644665541125231|5|2450|t1.t20.t51.b.t60125.b.t30.b.t6012345.t6012345.t10.t10.t21.t32.b","613231216633425443415461335564462625|5|2450|t1.t6012345.b.t20.b.t65.t4013.t10.t10.t32.t32.t20.b.t6012345.t10.b","454233633122146431521232122362423632|5|2950|t1.t30.t50134.b.t10.t42.b.t6012345.t10.b.t602345.b","254636465265236334314536535255266224|5|2750|t1.t60.b.t6012345.t60235.t20.b.t6035.b.t6012345.b","651214521411512542151632135651342332|5|4300|t21.t10.t21.t31.b.t602345.b.t21.b.t32.t10.t20.t32.t21.b.t6012345.b","544643665623122421414466433562412421|5|3950|t10.b.t5013.b.t60123.t20.b.t6012345.t6014.b.t6012345.t43.b"],"hard":["355235214223312364542265411342|5|2550|t1.t5014.b.t50134.b.t2.t6012345.t54.t21.t10.b","313215225515455114651341215145|5|3750|t1.t20.t501234.b.t601235.t10.t60145.b.t1.t61345.t21.b","315223642325265623363433446661|5|2500|t21.t10.b.t6015.b.t1.t6012345.t5124.b.t5034.t3012.t10.b","635211561665242221131513531366|5|4050|t1.t31.t50124.b.t32.t50234.b.t601345.b.t501234.b","355452515622521114636422223335|5|3150|t1.t60135.b.t10.t20.t40123.t6012.b.t62345.b.t3012.t10.b","235645461644332456152166536255|5|3250|t1.t1.t6012345.t50.b.t6012345.t10.t21.b.t50124.t21.t10.b","616512454121422312212343524544|5|1950|t1.t10.b.t21.t10.t32.b.t6012345.t32.t40123.b.t43.t51234.b","163435326125453242353141531122|5|1850|t10.b.t1.t50234.b.t32.t31.t40.t32.b.t31.t50134.b","666121121243324315361555451411|5|5600|t3012.b.t60235.b.t6012345.t21.t10.b.t32.t50124.b.t4023.b","242534443236414511553421333116|5|2900|t43.t4123.b.t4.t61345.b.t10.t40.b.t6012345.b","563314644541545342222652364461|5|1750|t10.b.t1.t1.t21.b.t602345.t10.t10.t41.t40123.t41.t54.b","163643164314415436422422564516|5|1450|t10.b.t1.t1.t1.t42.t50234.t10.t50.t50134.t10.t32.t10.b","356222245523452361326414534334|5|2600|t1.t20.t50123.t10.t30.b.t6012345.b.t3.t601235.b","332662546126243463423241466341|5|1850|t6012345.b.t10.b.t42.b.t6.t6012345.t20.t54.b","451165364614354154631246515616|5|3350|t1.t10.t10.t10.b.t6035.t30.t20.t10.t6012345.b.t1.t6012345.b","355242143636224645521266235335|5|1750|t1.t10.t20.t42.b.t6012345.t43.t10.b.t60125.b.t40123.t10.b","164613664531254452134635266266|5|5100|t10.b.t60235.b.t6012345.b.t30.b.t6012345.t31.t50134.b","232466566521131355152154145141|5|4100|t3.t612345.t10.t5124.b.t51234.b.t21.t20.b.t60235.b","514266556262313112265334661533|5|2100|t10.b.t10.b.t4.t6012345.t5134.b.t53.t54.t10.b","534546423265435142152355641442|5|1800|t10.b.t61235.b.t54.t32.t10.b.t32.t5034.b.t51234.b","361664164542646424413162223634|5|2450|t1.t40123.b.t601345.b.t2.t60245.t20.t10.t4123.b","634316211322241222423451346455|5|1950|t1.t1.t2.t6034.t3012.t21.b.t60124.t21.t10.t54.t10.b","662253431352132366221561416316|5|2500|t1.t1.t32.b.t50234.t20.t10.t6012345.t21.t20.b.t6025.b","553216425423245333563656131541|5|3900|t10.b.t6012345.t60135.b.t21.t3012.b.t10.t50234.b.t60235.b","365245512344526336646521411151|5|3450|t1.t1.t5034.b.t30.b.t62.t5124.t20.t10.t612345.b","362626446512336126152332512146|5|3250|t1.t5024.b.t1.t6012345.t32.t32.b.t6012345.t10.t21.b","422253135524226143336663513142|5|2250|t1.t3012.b.t60245.b.t4023.t21.b.t4123.t3012.t21.t10.t21.b","442431511614556142146453565433|5|3650|t5013.b.t601235.b.t21.t10.t21.b.t60235.b.t5024.b","556525263363544423433336534515|5|3350|t60135.b.t6235.t10.b.t60125.b.t50123.b.t60345.b","152635644434344414222521151666|5|3950|t10.t10.b.t53.t50124.b.t612345.b.t501234.b.t4013.t3012.b","241416465366446331166533543664|5|2550|t1.t1.t6012345.b.t20.t5014.b.t6012345.t10.t50124.b","144626356445515456516655115136|5|3750|t30.b.t60245.b.t2.t601235.b.t501234.t10.t10.t40123.b","221541533125363412264411446141|5|2050|t32.t10.t21.t10.b.t601245.b.t1.t62.b.t6012345.t21.t21.b","336146534562235535252325663562|5|1950|t1.t1.t1.t10.t32.t42.b.t6012345.t10.t50124.t10.t50134.b","134546331653242425616214214211|5|2900|t10.b.t1.t61.b.t6012345.t43.t21.b.t52.t5034.b","626542526445251222552355656521|5|1900|t1.t1.t21.t42.t43.b.t6012345.t10.t30.b.t60135.t21.b","114265162562345462223341445166|5|1300|t10.b.t10.b.t1.t32.b.t20.t51.t41.t3012.t62345.t10.t10.b","351656444315645215511635363461|5|2350|t1.t10.b.t10.b.t21.t4123.t21.t10.t42.t501234.t61235.b.t32.b","266352163241446642365132445653|5|2250|t1.t1.t32.t51.b.t60123.b.t6012345.t54.t21.b","432466226153524122433636315221|5|1950|t1.t1.t1.t6125.t10.t20.t10.t60234.b.t60135.t10.t10.t32.b","222342421313331321154346343164|5|2750|t60125.b.t1.t1.t10.t501234.t5034.t10.b.t6025.t21.b","442465231213551625432433463444|5|4000|t3.t6012345.t21.t21.t10.b.t6012345.b.t4.t60345.b","221263121536241562562146266114|5|3650|t40123.b.t1.t1.t10.t21.b.t6012345.t6012345.t10.t5134.t10.t10.b","265216135546313432232122636434|5|2000|t32.b.t21.t21.t21.t30.b.t60124.b.t602345.b.t6012345.b","312663362645321561123556462621|5|3250|t1.t20.b.t6014.b.t6012345.t10.t21.t10.t32.b.t10.t5024.t21.b","124622622616224422516635124442|5|3050|t10.t5034.b.t60345.b.t60145.b.t10.t20.b.t6012345.b","633521126333622331124153523554|5|2100|t1.t32.t21.t30.t3012.b.t4.t6125.b.t20.t5034.b","364662143342255265126633212643|5|2900|t1.t4023.b.t21.b.t6012345.t5014.t10.b.t6012345.t10.b","464521544352332126542141646124|5|1550|t1.t32.t21.b.t30.t50134.b.t21.t32.t32.b.t6012345.b","224454416542255525141421646546|5|3650|t1.t1.t501234.t10.t51.t50124.b.t6025.b.t60235.b","422411456542354414222233152354|5|2300|t1.t6012345.b.t10.b.t21.t43.t40123.t40123.b.t601235.t10.b","232141223664216341341515113441|5|3200|t1.t32.t51.b.t60145.b.t52.b.t6012345.t43.b","561553512342221452366463236662|5|3250|t10.t21.t4013.t10.b.t60345.b.t6012345.b.t2.t6045.b","334165445666126436232146116611|5|4000|t2.t601345.t10.t601235.b.t3.t63.b.t60145.b","355352566523464633566446433313|5|3750|t1.t4013.b.t6012345.b.t6012345.t21.b.t6012345.t501234.b","253216245416364656313366366153|5|2700|t1.t10.t32.t43.b.t21.t5024.b.t10.t51234.b.t50134.t10.t10.b","432221523256664342611264222556|5|2250|t1.t1.t6012345.t32.b.t6012.b.t6012345.t4123.t10.t10.b","432161553335234251621556563256|5|3150|t43.t21.b.t6012345.b.t1.t6012345.t21.b.t5013.t32.b","125614216436425153523146311614|5|4400|t10.b.t1.t10.t31.t41.b.t6012345.t20.b.t6012345.t5124.b","622252426254225335154625535632|5|1900|t1.t1.t601235.b.t42.b.t6012345.t10.t40.t4013.b","133466445436152164366164562123|5|3350|t10.b.t6012345.b.t1.t10.b.t6012345.t40.t50123.t10.t32.b","616556643164251643543215336141|5|3100|t1.t10.t501234.t52.b.t6012345.t20.b.t602345.b.t21.t21.b","235415414146453455531553132442|5|3000|t1.t1.t6012345.t50124.b.t60345.b.t6012345.b","665542632154254356563163463545|5|2600|t1.t1.t10.t30.b.t6012345.t31.b.t6012345.t20.t54.t21.b","523133544314435363356252425541|5|3000|t10.b.t51234.t10.b.t601345.b.t601245.t10.t32.b.t6012345.t10.b","551412462415234521366466166333|5|3550|t10.b.t10.b.t10.t41.t43.t30.b.t6012345.t602345.b.t4123.b","311662361323526446134666415332|5|2200|t21.b.t10.t5014.b.t20.t52.b.t60135.b.t3012.t21.t10.b","512415164662614464331255643656|5|3650|t10.b.t60345.b.t60235.b.t10.b.t4013.t32.t21.t10.t60345.b","443122315154365365336345411413|5|3050|t1.t1.t6012345.t10.t10.t20.b.t6012345.t4013.b.t21.t5124.b","342164516354466445545325654324|5|1700|t1.t1.t21.t32.t10.t32.b.t60145.b.t4013.t32.t21.b","254225612642313233623242545465|5|1900|t50134.b.t20.t50.b.t601245.b.t3.t6012345.t32.b","664544655625255142536153242151|5|3200|t1.t1.t21.b.t6012345.t5134.b.t6012345.t10.t20.t43.t10.t10.b","662555245625445462215655112661|5|3100|t3.t60125.b.t32.t40123.b.t43.t4023.b.t6015.b","631562116233246121431515265555|5|3250|t2.t60145.b.t1.t6.t6025.t10.t10.t10.t62345.b","621634142212631145643212214152|5|2950|t1.t41.t51.b.t6045.b.t1.t6012345.t32.t21.t10.b","141141334432343466111315156262|5|5250|t60235.b.t5014.b.t1.t6012345.b.t50124.t10.t10.t10.b","145614345615214544361442521364|5|2600|t10.b.t1.t10.t21.t43.t21.b.t10.t21.t40123.t62.b.t6012345.b","251251412633224413631132525625|5|3100|t6012345.b.t41.b.t6012345.t6045.b.t2.t6025.b","612536156632415231555333164125|5|2950|t1.t10.b.t21.t32.t20.b.t6012345.t32.b.t3012.t3012.t10.t32.t21.b","235564622614253455213365326416|5|3300|t1.t21.b.t60.b.t6012345.t21.t20.t40.b.t6012345.b","136313425161115521614541231546|5|4650|t10.b.t1.t32.b.t6012345.t3012.b.t10.t10.t21.t31.t20.t10.t6012345.b","324335334161632231154511215352|5|2800|t1.t1.t1.t601234.t10.t31.b.t6012345.t10.t21.t4013.t10.t21.b","222163224615222513623151541464|5|1900|t1.t1.t60145.b.t32.t10.t3012.t10.t50.b.t601235.b","414535642152341654112111146334|5|6300|t1.t10.b.t21.b.t6012345.t6012345.t10.t21.b.t602345.b","364636142435566416364363154356|5|2000|t6135.b.t10.t54.b.t10.t50134.b.t6035.b.t10.t10.t32.b","615244364565454136134146321643|5|1450|t1.t10.b.t20.t5014.b.t5024.b.t21.t42.t41.t32.b","145523165412621412246446553654|5|3350|t10.b.t1.t10.t10.b.t6012345.t40.b.t6012345.t6012345.t32.b","335154544415325135455434531446|5|2650|t1.t21.t10.b.t10.t501234.t10.t30.b.t60135.b.t6012345.t10.b","152455412551442325224352665522|5|2150|t10.b.t5034.t21.t21.t10.t30.b.t602345.b.t32.b.t6012345.b","466222212454635665231212414361|5|2550|t3.t6012345.t31.t50234.b.t30.b.t6025.b.t43.b","363531654366243626411436512613|5|2900|t50234.b.t10.t41.b.t6015.b.t43.t10.b.t6012345.t21.b","641131146634626326412626136161|5|3600|t1.t61245.b.t5.t6025.t31.b.t60235.t20.t10.b","554662616514315266311532213666|5|4000|t10.b.t20.b.t601345.t10.t10.b.t6012345.t32.b.t10.t20.t42.t3012.b","562453112416321241434466463112|5|3700|t10.b.t6012345.t10.t52.b.t6012345.b.t1.t6012345.t21.t10.b","141324463424663253125466115342|5|2400|t10.b.t41.b.t6014.b.t65.b.t6012345.t21.t10.t10.b","245143616621541415336624124635|5|3450|t32.b.t30.t50123.b.t60135.t10.b.t6.t6012345.b","363556352254552535611416223131|5|3600|t1.t6012345.t10.t42.b.t60135.b.t6124.b.t6012345.b","256626226361651342242231615443|5|2900|t1.t10.b.t1.t6012345.t32.b.t6012345.t4023.t21.t21.t10.b","464121665552246243654342463666|5|2550|t1.t32.t31.t4123.b.t5014.b.t43.t5024.b.t50234.b","545421124133246132136216625436|5|2050|t10.b.t1.t30.t5014.b.t65.t32.b.t61345.t21.b","451314252343455414214213534253|5|2000|t1.t10.b.t10.t21.t42.b.t6012345.t21.b.t6012345.t21.t43.b","155263646426221462516523665154|5|2100|t10.b.t10.b.t10.b.t6135.b.t5134.t30.t21.t10.t60145.t10.t10.t10.b","323315261253563623233516416165|5|2700|t4023.b.t10.b.t10.t42.b.t6012345.t5134.t10.b.t6035.t21.b","136233623661243263622213264632|5|2150|t10.b.t5034.b.t5034.b.t30.b.t6012345.t50124.b","414635562512221436526461326111|5|3500|t1.t30.b.t6125.b.t10.t3012.b.t6012345.t53.t5234.b","644136645315254361413332451135|5|2500|t1.t1.t1.t10.t54.t21.t10.b.t6012345.t21.t4012.t21.t10.t10.t21.b","212224522224563141141611612246|5|4450|t40123.b.t602345.b.t6012345.b.t1.t60135.t20.t10.b","163566426551163514416562236322|5|2800|t10.b.t1.t21.t5014.t10.t10.t60145.b.t32.t21.b.t6012345.b","243625566214364311632234121355|5|1550|t1.t1.t2.t6012345.t20.t54.t30.b.t60145.t20.t10.t10.b","441331661216654412365552162446|5|3300|t6012345.b.t1.t601345.b.t20.b.t6012345.t10.t10.t21.b","262443444362446366152661366165|5|3400|t2.t61245.b.t6045.b.t4023.t10.t20.b.t601245.t10.t21.b","644243132356263165433263334544|5|2650|t5124.b.t50124.t10.b.t60245.t20.b.t60145.b.t51234.b","314513352326614425165234533242|5|2300|t1.t10.t21.b.t10.t50124.b.t43.t43.b.t6012345.t10.b","124254525214223465542151341151|5|2950|t10.b.t6012345.t21.t50134.b.t3.t60145.b.t20.t51234.b","213112354315666346441346356421|5|4400|t1.t5023.t31.t21.t10.b.t60125.b.t60124.b.t6012345.b","462634342656131412653463664643|5|2950|t1.t1.t3.t65.t21.t31.b.t6012345.t60235.b","452514256156245154426225664266|5|2450|t1.t10.t21.b.t10.t32.t21.t30.b.t6012345.t4023.t10.b.t60145.b","546256412616253156145665113345|5|2100|t10.b.t1.t52.b.t6012345.t10.t21.t10.b.t601345.t10.t10.t10.t43.b","232112146156115255565533364416|5|4000|t2.t6124.b.t61245.t20.b.t601245.b.t4012.t32.b","654526132152632132651545532335|5|3250|t1.t10.b.t6012345.t21.t50.t40.b.t601245.b.t4023.t10.b","512454115546324563332261413265|5|2900|t10.b.t10.b.t32.b.t6012345.t64.t5012.t21.b.t6012345.b","433225134245234256444332436162|5|1050|t1.t1.t1.t32.b.t30.t52.t42.t3012.t5014.t21.b","166446446351615422354213643413|5|3000|t10.b.t6012345.b.t43.t10.b.t21.t50.b.t6012345.t43.b","621666351612366511516243311163|5|4900|t602345.b.t1.t10.t10.b.t60145.t10.t10.t10.b.t6012345.t4123.b","321246635132621365464232516535|5|2350|t1.t31.t54.t40.b.t6012345.b.t5.t60135.b","623546254254462261211244536335|5|2300|t1.t1.t21.t43.t32.b.t6012345.t4023.b.t43.t4023.t10.b","622446435263646246644626123433|5|2800|t6012345.b.t1.t31.b.t6024.b.t6012345.t32.t5134.b","646413264311433155342524332645|5|1600|t1.t3.t60.b.t6015.b.t6015.b","632635331621363552646321153316|5|1700|t1.t60345.b.t21.t32.t43.t10.b.t6.t60125.b","446155661144322354515531235625|5|3050|t1.t1.t6012345.t10.t10.b.t6012345.t602345.b.t21.t32.t32.b","265454235255261334241616323556|5|1000|t1.t1.t10.b.t41.t5134.b.t42.t54.t41.t32.t10.b","566233636226145615656255255645|5|2800|t10.b.t4.t6012345.t21.t21.b.t6012345.t61245.b.t32.b","665562125351531126654163255425|5|3950|t501234.b.t21.t21.b.t21.t50134.b.t3.t6012345.t5014.b","234461335136152423542121622441|5|2300|t1.t1.t43.t32.t10.b.t6012345.t32.t32.b.t60134.t21.b","565213636565165462532422654661|5|2050|t10.b.t1.t10.t21.b.t61345.t10.t10.t21.t53.t4023.b.t50134.t10.b","554523231666161445452524642366|5|3400|t4013.b.t1.t1.t32.t501234.t10.t32.b.t6012345.t6045.b","534226653561646415212266315443|5|2000|t10.b.t4.t601245.b.t6012345.t10.b.t60123.t21.t10.b","221162165423323551211624465231|5|4500|t601235.b.t6012345.b.t43.t10.t4023.b.t3.t6012345.b","312226143314315635115115424643|5|3750|t1.t10.b.t4012.b.t6012345.t21.t10.b.t32.t501234.t10.t5024.b","141422546265654352233353264462|5|2950|t6012345.b.t10.b.t1.t50234.t10.b.t52.t501234.t6012345.b","344553144356113426331141141241|5|3600|t6012345.b.t10.t43.t21.t10.b.t6045.b.t50134.b.t21.t32.b","213541533333545531641656363625|5|2600|t1.t10.b.t1.t10.t21.b.t10.t501234.t5023.t30.t20.t10.t5024.t21.b","122434365136421454253426214621|5|2750|t10.b.t6012345.b.t1.t6012345.t10.b.t31.t51.t42.t32.b","461423562512225416332115525236|5|4150|t1.t6012345.t612345.b.t6012345.b.t1.t6012345.t10.b","644552234452635224232423122321|5|1650|t1.t6012345.b.t43.t43.b.t60135.b.t43.t4013.t10.b","412453451453213513443351641566|5|1800|t1.t10.b.t1.t1.t10.t32.t20.t30.t20.t10.t10.t5034.t10.t10.t602345.b","663125562424123662113561222142|5|2050|t43.t21.t20.b.t60245.b.t4.t60135.b.t601235.b","465651412135263421264453252145|5|1500|t1.t1.t10.b.t21.t5024.b.t51.t52.t42.t31.t20.t10.b","116134166524136464412635464165|5|4650|t10.b.t6025.b.t1.t6012345.t5134.b.t6012345.t32.t21.b","615225213314635665356136615146|5|2350|t1.t10.b.t10.t40123.b.t10.t52.b.t6012345.t10.t50134.t10.t10.t10.b","413346426421663266263344652631|5|3050|t51.b.t6012345.t10.b.t60145.b.t1.t6012345.t10.t43.b","355331133233262343332445622614|5|2100|t1.t6012345.t50134.b.t2.t61345.b.t43.t54.b","442662362535254245165432334634|5|3400|t6012345.b.t1.t1.t21.t21.b.t6012345.t6012345.t5014.b","614162164311221646132135335165|5|2750|t1.t6025.b.t2.t6125.b.t43.t32.t40123.t10.t10.t21.b","542423643612433425121345346115|5|1450|t10.b.t1.t3.t65.b.t6012345.t10.t10.t41.t30.t21.t10.t10.b","322326145134343654165654563245|5|2600|t1.t2.t6012345.t10.t5024.t21.b.t31.t5024.b.t54.b","424443325136442316512253154331|5|4500|t50234.b.t1.t1.t6012345.t6012345.t10.t32.b.t601245.t10.b","424336532544212623626165135466|5|1600|t1.t1.t61245.b.t41.t50124.b.t61345.t10.t10.t21.b","323655163645645342545161424654|5|1700|t1.t1.t32.t10.t30.b.t6012345.t43.t21.t10.t21.b.t60245.b","652165461643111154336614662666|5|4850|t21.t21.b.t601345.b.t62345.b.t30.t53.b.t601345.b"],"insane":["66565114441643416322361162|5|3150|t40123.b.t10.b.t6012345.b.t54.b.t6012345.t10.t10.b","34246355236363353163634126|5|1250|t1.t1.t54.t20.b.t60245.t10.b.t60135.t21.b","41323534424251545633311562|5|2000|t1.t10.t50234.b.t4013.b.t61235.b.t4123.t10.t10.t10.b","41551533616646311461244413|5|3500|t21.b.t60123.b.t601235.b.t1.t6014.t3012.t10.b","65142526421446254166464543|5|1700|t1.t10.t20.b.t60125.t10.b.t60145.b.t10.t4013.t21.b","51624113145211621666231554|5|3400|t10.b.t6045.b.t1.t60245.b.t602345.b","66544325611612316125624363|5|2700|t1.t1.t10.b.t1.t6012345.t6025.t21.t21.b","64146634322264324135345626|5|1250|t1.t1.t10.b.t6012345.t3012.b.t65.t21.t32.b","12631441424253323512623124|5|1900|t10.b.t1.t32.b.t601235.b.t21.t4013.t10.t10.t60245.b","65514256342236222534543551|5|2950|t21.t10.b.t6012345.b.t1.t60145.t21.b.t6012345.t10.t10.b","42625636422135446262615312|5|1800|t1.t1.t60235.b.t43.t21.b.t6012345.t21.t10.t21.b","64616131562326441331622441|5|1900|t1.t1.t6135.b.t60.b.t6012345.t65.b","13342633524521266323325224|5|1600|t10.b.t1.t6045.b.t10.t32.t21.b.t6012345.t51234.b","16465241543362313642316556|5|2250|t10.b.t1.t32.t32.t10.b.t6125.t30.b.t6012345.t10.b","62436313665452366333412463|5|1500|t1.t3.t60245.b.t10.t31.b.t60345.t21.b","43625631224351254516533656|5|1600|t1.t1.t52.t50.b.t60135.t10.b.t6012345.b","25332513534146314365125166|5|2750|t6012345.b.t10.b.t1.t10.t32.t43.b.t6012345.t10.t10.b","53541242211565264112412326|5|1700|t10.b.t1.t10.b.t21.b.t4023.t10.t10.t10.t51.t5014.b","24453464112661563112351354|5|2600|t1.t1.t60135.b.t6015.t30.b.t60145.t21.b","15155465136365653526531532|5|2150|t10.b.t10.b.t10.t5014.b.t20.t50234.b.t6025.t21.t10.b","21654255235231161352361326|5|2100|t1.t10.b.t1.t10.t32.b.t6012345.t5013.t30.t21.b","34525144341261114112654124|5|3850|t1.t21.t21.t10.b.t4013.t30.b.t601245.b.t32.t21.b","16526242632215224514666344|5|1650|t10.b.t1.t10.t5024.b.t2.t6012345.t21.t10.t4123.b","31331126435363433244336463|5|3350|t40123.b.t10.b.t6012345.t60245.b.t2.t6012345.b","63536543231154365443662461|5|2150|t6012345.b.t1.t43.t10.t10.b.t60345.b.t6125.t10.b","22234442331632515533431541|5|2150|t3012.b.t4123.b.t61235.b.t51234.b.t4013.t10.t20.t10.b","62125516663453556455425315|5|2600|t1.t6012345.b.t4012.t31.b.t60145.b.t32.t21.t10.b","66514322665634411642654141|5|3000|t1.t6012345.b.t61234.b.t601235.b.t32.t21.t21.b","54645533514563432345114266|5|1250|t10.b.t1.t1.t6125.t10.b.t31.t5024.t21.t10.t10.b","63253162121562463115134652|5|2850|t1.t42.b.t6035.b.t20.t54.t10.t10.b.t6012345.b","41662166521646241161264622|5|2750|t1.t10.b.t601345.t10.b.t61.t5124.b.t6045.b","14344226231464254442663551|5|1850|t10.b.t4023.b.t5013.t30.b.t602345.b.t54.t10.t10.b","61436321443563361626324266|5|1250|t1.t10.b.t2.t63.t50134.b.t50124.b","64224362546155562236333633|5|2200|t1.t1.t6015.b.t10.t32.t3012.b.t6012345.t50134.b","34442261346362226343135311|5|1750|t1.t4012.b.t62.t5234.b.t4.t60245.b","41256663246561645543263536|5|1950|t1.t10.t21.b.t6012.b.t601234.t10.t20.b.t60345.b","31352556226221234656224515|5|2700|t1.t10.b.t5134.b.t61245.b.t6012345.t54.t10.t10.b","53431566436136364621251263|5|1950|t10.b.t43.b.t10.t5014.b.t20.t5024.b.t6012345.b","62564113255664561221543113|5|2150|t1.t21.t32.t10.t32.b.t10.t50134.b.t30.b.t60145.b","43161631261662632614223611|5|2600|t2.t6025.b.t1.t601235.b.t53.t54.t10.b","63533524262124416155112222|5|2650|t1.t40123.b.t50.b.t6012345.t612345.b.t40123.b","62343512432555316254534415|5|2350|t1.t1.t1.t32.t40.t4123.b.t6012345.t10.t43.t10.b","62236164264243253462122152|5|2700|t1.t54.b.t6012345.b.t3.t6012345.t501234.b","43125225424513633446266656|5|3150|t32.b.t40123.t20.b.t6012345.b.t3.t61345.t10.b","52364624444543653254435452|5|1900|t10.b.t1.t5.t6012345.t32.b.t32.t50134.t10.b","43464436125532541263241124|5|4200|t5024.b.t6012345.b.t10.b.t2.t6012345.t6012345.b","24122545225351641243311514|5|2100|t50234.b.t10.b.t1.t6035.b.t30.t50.t40123.b","14444651246165666416544642|5|2950|t10.b.t40123.b.t1.t10.t10.b.t43.t501234.t21.t21.t4013.b","55431412451446461315412366|5|2550|t10.b.t10.b.t1.t21.t21.t32.b.t10.t5013.t20.t10.t6012345.b","22163623131322211544242363|5|1500|t1.t1.t60.b.t6012345.t21.b.t10.t10.t4013.b","35156612414315132366163163|5|2150|t1.t10.t10.t30.t30.b.t60345.b.t1.t62345.t21.b","21634235566523451536641265|5|1550|t1.t50.b.t6125.b.t43.t10.t20.b.t60135.t10.b","24226441644434111254265242|5|2600|t1.t6045.b.t20.t50124.b.t3012.t31.b.t60235.b","16341356342126323355265116|5|2700|t10.b.t1.t42.b.t6012345.t6245.b.t5014.t10.t10.b","36652124126141564356342522|5|1500|t1.t1.t21.t41.b.t6035.b.t30.t51.t40123.b","64325342161262132113341422|5|2900|t1.t3.t6012345.t10.b.t60235.b.t6015.b","52156161546614362441452251|5|2550|t20.b.t60135.t20.b.t60125.b.t51234.b.t10.t32.t10.b","45465614462642655313425243|5|1850|t6012345.b.t10.b.t1.t6012345.b.t21.t10.t31.t32.b","53143225415515352464453464|5|1850|t10.b.t1.t10.t54.t21.b.t601235.b.t5134.t10.b","42121566323214464362524252|5|1800|t1.t1.t10.t21.t10.b.t6012345.t10.t4013.b.t43.t50234.b","33466153515562315556233622|5|2550|t1.t54.b.t602345.b.t43.t3012.b.t6012345.b","64456654335424325243615456|5|3000|t60345.b.t6012345.b.t1.t3.t6012345.t10.t21.b","36554264224553643561134516|5|1950|t1.t1.t10.t40.b.t6012345.t64.b.t60145.b","43436236653321126516362222|5|2550|t1.t2.t6145.t10.b.t6012345.t601235.b.t40123.b","51251434654234151656643511|5|1900|t10.b.t10.t21.t10.b.t60245.b.t43.b.t10.t10.t40123.t32.t10.t10.b","35645252664311144223355363|5|2650|t1.t10.b.t2.t6012345.t5234.b.t6012345.t10.t10.b","34142255515256622453356614|5|2300|t1.t1.t40.t501234.t60145.b.t1.t6012345.t10.b","51146615524466361141225441|5|2900|t10.b.t6015.b.t10.b.t30.t5124.b.t5013.t31.t21.b","66214254144124542346265526|5|1950|t1.t1.t21.t32.t40123.t20.b.t60125.b.t6012345.b","54652621616216165411316652|5|2750|t10.b.t1.t1.t10.b.t6012345.t602345.t10.t5124.t32.b","12463123663422232261512441|5|1150|t10.b.t54.b.t6.t601245.b.t21.t10.t20.t32.b","15444235215363414423512452|5|1450|t10.b.t10.b.t3012.b.t32.b.t21.t40.t40123.t32.t10.t32.b","44366556211332241252461466|5|2500|t1.t1.t612345.b.t6012345.t602345.b.t61245.b","63342522353421345625235434|5|2350|t1.t4.t6012345.b.t1.t6012345.t21.t32.b","61535113134214325142523325|5|2200|t1.t10.b.t10.t21.t4013.b.t43.t43.t30.b.t6012345.b","65556452632243213665235316|5|1500|t1.t60125.b.t2.t6125.b.t10.t43.t32.t21.b","42333232543436122164346246|5|1800|t1.t1.t50124.b.t61.b.t6012345.t6025.b","35143253634555344315133262|5|1550|t1.t10.b.t20.b.t60235.t21.b.t6012345.t10.t10.t10.b","64454211525322246645132431|5|3000|t1.t40123.b.t6012345.b.t6123.b.t6012345.t32.b","42441555611666515415223633|5|3400|t4023.b.t10.b.t3012.b.t6012345.t601245.b.t6245.b","55366453261641132325366416|5|3100|t10.b.t40.b.t6012345.b.t2.t6012345.t20.t50134.b","64344443552565336162553653|5|2800|t1.t602345.b.t1.t60135.b.t63.t5014.b","45122241326553463523643152|5|3450|t1.t10.b.t10.t3012.b.t6012345.t30.t52.b.t6012345.b","15652351662542666344622515|5|1550|t10.b.t6025.b.t10.b.t53.t5123.b.t65.t10.t10.b","24214232436236161443522264|5|1900|t1.t1.t21.b.t6012345.t60345.b.t10.t43.t3012.b","33564625414526665462254244|5|1950|t1.t1.t10.t54.t21.t31.b.t601235.b.t32.t4023.b","14534461426233552154653546|5|2000|t10.b.t31.t50134.b.t2.t6012345.t10.b.t6035.b","52426624532365332434114643|5|1800|t10.b.t1.t6012345.t10.b.t54.t5014.b.t601235.b","12431642434232231146522334|5|1400|t10.b.t1.t42.b.t6024.b.t6012345.t32.b","25435666524554443416352536|5|3200|t21.b.t32.t3012.t20.b.t6012345.b.t1.t6012345.t10.b","25611366341616344634361354|5|1950|t1.t10.b.t21.t20.b.t60145.t10.b.t6012345.t43.t21.b","46432543552226311442344112|5|1900|t1.t1.t2.t6145.t3012.t32.t10.b.t60145.t10.t10.b","31446363121366636452126166|5|3850|t1.t10.b.t6012345.b.t10.t21.t4123.b.t6012345.t51234.b","53236624225356456613532251|5|2500|t10.b.t6012345.b.t1.t32.b.t21.t50234.t10.t6012345.t10.b","56126431662244144226111364|5|2750|t10.t31.b.t60345.b.t1.t612345.b.t6345.b","65436512633455243323362266|5|2850|t1.t10.b.t6012345.t54.b.t30.t50134.b.t5034.b","62511453445465543525242436|5|1500|t1.t1.t10.t10.b.t10.t31.t40123.t6125.b.t50124.b","54552664365514223664523356|5|1400|t4023.b.t1.t5014.b.t10.t10.b.t40.t54.t43.b","15334445136311631625533466|5|1800|t10.b.t10.b.t5234.b.t10.t30.b.t6125.t32.t10.b","34551346415563566552322451|5|1500|t1.t1.t10.b.t10.t20.t43.t10.b.t10.t50234.t10.t10.t4023.t21.t10.b","45564643162125344246434414|5|2300|t1.t6012345.b.t21.t32.b.t31.t5013.b.t602345.b","15354523246554131643435152|5|1100|t10.b.t5024.b.t1.t54.b.t10.t31.t40.t32.t10.t10.b","55533621413264521416354612|5|3800|t3012.b.t1.t53.b.t6012345.t21.t31.b.t6012345.b","65242665254261563262613235|5|1700|t1.t10.b.t2.t6012345.t43.t10.b.t6035.t30.t21.b","25362551242361143522646531|5|1000|t1.t6045.b.t10.b.t1.t54.t30.t40.t32.t21.b","23542152436451115226434163|5|2750|t1.t1.t30.b.t6012345.t21.t3012.b.t30.t54.b","42666534231624661141534522|5|2450|t1.t1.t3012.t10.b.t54.t5034.b.t4013.t20.t21.b","55461565621265222353231664|5|1900|t10.b.t20.b.t6012345.t21.b.t602345.b.t50124.t10.b","41632614356413532466646533|5|3000|t1.t10.b.t2.t6012345.t32.b.t51.t50124.t10.b","61342354113636253224533633|5|1800|t1.t10.b.t64.b.t6012345.t50134.b.t21.t50134.b","45314526161251644422643313|5|3400|t1.t10.b.t6012345.t60245.b.t6123.b.t62345.b","66141642314565321366642622|5|3650|t601245.b.t1.t6012345.b.t10.t42.b.t60125.b","16611664352551352341651363|5|3850|t6012345.b.t1.t1.t31.t50124.b.t6012345.t10.b","36516415446533565215554161|5|2750|t1.t1.t10.b.t20.t501234.t6012345.t602345.b.t21.t21.b","32354415631665313616155351|5|2550|t1.t32.t32.t10.b.t50234.t20.b.t6035.b.t4013.t10.b","35153644462526265663356646|5|2550|t1.t10.t10.b.t30.t5012.t20.b.t602345.b.t32.t4013.b","35434163263622242252235622|5|1650|t1.t10.b.t43.b.t6035.b.t601245.t10.t60135.b","14334216431543651222262141|5|2450|t10.b.t1.t1.t43.t43.t10.b.t6012345.t50124.t20.t10.b","51544364522335466652445236|5|2700|t10.b.t10.b.t10.t5014.b.t6012345.t4123.b.t6012345.b","21654513335222435542524131|5|1850|t1.t10.b.t1.t10.t21.t10.t3012.t10.t4012.t21.b.t6012345.t10.t21.b","24541224636312533421354641|5|2200|t32.t21.b.t6.t601345.b.t1.t6012345.t21.b","26635233323613423635326244|5|1100|t1.t1.t1.t31.t50124.b.t51.t50234.b","25363222212516152143632216|5|3100|t1.t20.b.t62345.b.t60235.b.t6012345.t43.b","64655143665414244131266342|5|1350|t1.t1.t1.t10.t10.t30.t32.b.t601245.t10.t21.b","23464413441241416352263523|5|2650|t1.t1.t2.t601245.t10.t32.b.t6012345.t43.b","13554253126113311264123344|5|2800|t10.b.t1.t6014.t30.b.t60145.b.t43.b","36243151152422641423246644|5|2450|t1.t6012345.b.t10.t10.b.t10.t5023.b.t61.t5034.b","45624114154615465521221114|5|3700|t1.t20.b.t6235.t20.t21.b.t6034.b.t60345.b","41414365146344115153425312|5|2400|t501234.b.t32.b.t10.t5034.b.t40123.b.t10.t43.t21.b","55253235151655232536146653|5|3100|t10.b.t10.b.t6012345.t10.t50134.b.t2.t6012345.t32.b","15444342152622532433343255|5|2050|t10.b.t10.b.t50124.b.t21.t10.t4023.t10.t60345.b.t43.t10.b","54565233261656445542331614|5|1950|t5024.b.t3.t612345.b.t501234.b.t43.t21.b","51165412346411346464512554|5|2950|t10.b.t10.t10.b.t6012345.t43.b.t20.t5024.b.t50134.b","53562431332615235154315633|5|2700|t20.b.t6012345.t54.b.t60345.b.t1.t601245.b","55365414532324363516123121|5|2100|t5014.b.t1.t10.t21.b.t6025.t32.b.t6025.t21.b","34551542151234446614331241|5|1550|t1.t1.t40123.b.t1.t21.t10.t30.t3012.t32.t43.t32.b","46116353444654461424224212|5|2100|t1.t21.t10.t42.b.t601245.b.t60235.b.t601345.b","64235256652631531314446516|5|2400|t54.b.t6012345.b.t2.t60135.b.t3012.t21.t10.b","11455126323641422541635263|5|3500|t601345.b.t6012345.b.t1.t10.t43.b.t6012345.b","52615545642616561531313266|5|2450|t10.b.t1.t21.t4013.b.t60345.t20.b.t60135.b","15563452626232461263562636|5|1550|t10.b.t6015.b.t1.t6135.t32.b.t43.t5024.b","34554312563623656355626165|5|3150|t1.t21.t10.b.t6012345.b.t3.t6012345.t10.t50234.t10.b","22112423615253631223165314|5|2850|t501234.b.t6012345.b.t1.t30.b.t6012345.t21.t21.b","36541342256135652165114344|5|1850|t1.t1.t10.t31.t43.t21.t21.b.t31.t50234.b.t4023.b","26635336455642214312164652|5|2100|t1.t62345.b.t6012345.b.t2.t6035.b","66354433425461635425444446|5|3250|t1.t1.t21.b.t6014.t30.b.t6012345.t10.t501234.b","64132343512552634532324143|5|1450|t32.t5024.b.t50134.b.t2.t60235.b.t32.b","42322135135564621624242543|5|2150|t5134.b.t6012345.t10.b.t60245.b.t1.t60245.b","12156362412163645623352143|5|1250|t10.b.t1.t10.t30.t43.t21.b.t60245.b.t43.t21.b","24632253344534352526556444|5|2000|t3.t60345.b.t1.t6012345.t6145.b.t4123.b","51143345411415346426561116|5|3550|t10.b.t6012345.t10.b.t5124.t30.b.t60345.b.t3012.b","35121564266115355135652626|5|2450|t1.t10.b.t10.t21.b.t10.t5034.t10.t10.t4023.t20.b.t6012345.b","24221321465335135243625154|5|3850|t4023.b.t10.b.t6012345.t501234.b.t20.b.t6012345.t10.b","53426226256132621446155134|5|1000|t10.b.t1.t1.t60235.b.t10.t41.t42.t32.t10.t10.t10.b","25333632165556225336435461|5|1750|t1.t10.b.t50124.b.t31.t5012.t21.b.t5014.t20.t21.b","66215133624154331622354441|5|2400|t1.t1.t1.t10.t10.t20.b.t6012345.t43.t54.t3012.t10.b","22454416155652514445513422|5|2350|t1.t1.t40123.t20.t10.b.t60135.b.t10.t3012.t10.t10.t10.b","51442414143552336413522165|5|3200|t10.t10.b.t601345.b.t20.b.t601245.b.t6012345.t21.t21.b","31361566515616564561534231|5|3450|t1.t10.b.t1.t501234.t10.t10.t10.b.t601234.t10.t6012345.t21.b","64426532241365155136222364|5|2050|t1.t1.t63.b.t6012345.t10.b.t10.t10.t30.t3012.b"]};</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const CFG=window.ZILCH_CONFIG||{};
+const TC=window.TALLY_CONFIG||{};
+const SB_URL=(CFG.url||TC.url||TC.supabaseUrl||(TC.supabase&&TC.supabase.url)||'').replace(/\/$/,'');
+const SB_KEY=CFG.key||TC.key||TC.supabaseKey||TC.anonKey||(TC.supabase&&(TC.supabase.key||TC.supabase.anonKey))||'';
+const TABLE=CFG.lbTable||'zilch_scores';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const P0='kzl1-';
+const PENALTY=5;
+const LV=[
+ {n:'easy',  t:'Easy',  h:3,min:6, col:'var(--easy)',  d:'42 dice · 5 turns'},
+ {n:'medium',t:'Medium',h:3,min:8, col:'var(--med)',   d:'36 dice · 5 turns'},
+ {n:'hard',  t:'Hard',  h:3,min:10,col:'var(--hard)',  d:'30 dice · 5 turns'},
+ {n:'insane',t:'Insane',h:3,min:12,col:'var(--insane)',d:'26 dice · 5 turns'}];
+const DAY0=Date.UTC(2026,11,6);
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function pid(){let p=null;try{p=localStorage.getItem('hd-pid');}catch(e){}if(p&&p.charAt(0)==='"'){try{p=JSON.parse(p);}catch(e){p=null;}}if(p&&!/^[0-9a-f]{12,}$/.test(p))p=null;if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function puzzle(lv){const b=window.ZILCH_BANK[lv.n];return b[((DAY%b.length)+b.length)%b.length];}
+const key=lv=>P0+DAY+'-'+lv.n;
+
+/* ads + analytics (kiwisart.com only) */
+(function(){
+  const adtest=/[?&]adtest=1/.test(location.search);
+  if(ONSITE&&CFG.ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',CFG.ga);}
+  if(ONSITE&&(CFG.ads||adtest)){
+    const s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.client;
+    s.onerror=()=>document.querySelectorAll('.ad').forEach(a=>a.innerHTML='');
+    document.head.appendChild(s);
+    window.fillAd=function(id){const box=$(id);if(!box||box.dataset.f)return;box.dataset.f=1;
+      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
+      ins.dataset.adClient=CFG.client;ins.dataset.adSlot=CFG.slot;ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+      if(CFG.adsTest||adtest)ins.dataset.adtest='on';
+      box.appendChild(ins);try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};
+  } else window.fillAd=function(){};
+})();
+
+/* ---------- state ---------- */
+let S=null,timerT=null,last=0,busy=false;
+const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
+function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
+function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('dateline').textContent='Puzzle #'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const stk=ls.get(P0+'streak',{last:-9,count:0});const sn=(stk.last>=DAY-1)?stk.count:0;$('streak').textContent=sn;$('tStreak').hidden=!(sn>0);
+  const box=$('levels');box.innerHTML='';
+  LV.forEach(lv=>{
+    const s=status(lv);const sv=saved(lv);const best=ls.get(P0+'best-'+lv.n,null);
+    const b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=lv.n;
+    const sub=s==='done'?('Finished in '+fmt(sv.tot)+(sv.hints?' · '+sv.hints+' hint'+(sv.hints>1?'s':''):'')):s==='rev'?'Revealed':(s==='play'&&sv&&sv.secs)?'In progress · '+fmt(sv.secs):lv.d+(best!=null?' · best '+fmt(best):'');
+    b.innerHTML='<span><b></b><small></small></span>'+(s==='done'||s==='rev'?'<span class="tick">✓</span>':'<span class="go">›</span>');
+    b.querySelector('b').textContent=lv.t;b.querySelector('small').textContent=sub;b.onclick=()=>openLevel(lv);box.appendChild(b);
+  });
+  window.fillAd('ad1');
+}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+function goHome(){pause();save();S=null;renderHome();showHome();document.body.classList.remove('win');}
+function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');clearTimeout(say.t);say.t=setTimeout(()=>{updateUI.hold=false;if(S)updateUI();},ms||2000);}
+function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
+function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
+$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
+var armed=0;
+$('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
+  if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
+  this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
+};
+$('bBack').onclick=()=>{goHome();};
+$('bHelp').onclick=()=>{pause();openM('mHow');};
+$('bHow').onclick=()=>openM('mHow');
+$('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
+document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
+
+/* ---------- Zilch rules: Farkle on a face-up line of dice ---------- */
+// Today's dice sit face up in a line. You get T turns. Each throw you choose how many dice to throw (1 up to the dice you have);
+// they come off the front of the line. Keep scoring dice (at least one), then throw again or bank. A throw with nothing
+// to score is a zilch: the turn's points are lost. Keep all your dice (hot dice) and you have 6 again.
+// Scoring: 1 = 100, 5 = 50; three of a kind = face x 100 (three 1s = 1000); four/five/six of a kind = 2x/3x/4x that;
+// 1-2-3-4-5-6 = 1500; three pairs = 750.
+const ZL=(function(){
+  const memo=new Map();
+  // best score using ALL of these dice (or -1 if some die can't score); counts c[1..6]
+  function scoreC(c){const k=c.join();if(memo.has(k))return memo.get(k);let n=c.reduce((a,b)=>a+b,0),best=-1;
+    if(!n)best=0;else{
+      if(n===6&&c.slice(1).every(x=>x===1))best=Math.max(best,1500);
+      if(n===6&&c.slice(1).filter(x=>x===2).length===3)best=Math.max(best,750);
+      for(let f=1;f<=6;f++){if(c[f]>=3){for(let m=3;m<=c[f];m++){const b=(f===1?1000:f*100)*(m-2);const d=c.slice();d[f]-=m;const r=scoreC(d);if(r>=0)best=Math.max(best,b+r);}}}
+      if(c[1]){const d=c.slice();d[1]--;const r=scoreC(d);if(r>=0)best=Math.max(best,100+r);}
+      if(c[5]){const d=c.slice();d[5]--;const r=scoreC(d);if(r>=0)best=Math.max(best,50+r);}}
+    memo.set(k,best);return best;}
+  const counts=ds=>{const c=[0,0,0,0,0,0,0];ds.forEach(d=>c[d]++);return c;};
+  const score=ds=>scoreC(counts(ds));
+  // distinct keepable choices from a throw: [{keep:[indices],pts}]
+  function keeps(ds){const out=new Map(),n=ds.length;for(let m=1;m<(1<<n);m++){const idx=[];for(let i=0;i<n;i++)if(m>>i&1)idx.push(i);
+      const v=idx.map(i=>ds[i]),s=score(v);if(s>0){const k=v.slice().sort().join();if(!out.has(k)||out.get(k).pts<s)out.set(k,{keep:idx,pts:s});}}
+    return [...out.values()];}
+  // exact best total from a state. st: {p, a, acc, t}. Returns {v, act} where act = ['b'] or ['t',k,keepIdx]
+  function solver(line,T){const M=new Map();
+    function V(p,a,acc,t){if(t<=0)return {v:0};const key=p*1e6+a*1e5+acc/50*10+t;if(M.has(key))return M.get(key);
+      let best={v:-1};
+      if(acc>0){const nb=acc+V(p,6,0,t-1).v;best={v:nb,act:['b']};}
+      for(let k=1;k<=Math.min(a,line.length-p);k++){const ds=line.slice(p,p+k),K=keeps(ds);let bk;
+        if(!K.length){const v=V(p+k,6,0,t-1).v;bk={v,act:['t',k,[]]};}
+        else for(const o of K){const na=a-o.keep.length||6,v=V(p+k,na,acc+o.pts,t).v;if(!bk||v>bk.v)bk={v,act:['t',k,o.keep]};}
+        if(bk&&bk.v>best.v)best=bk;}
+      if(best.v<0)best={v:acc,act:acc>0?['b']:null};
+      M.set(key,best);return best;}
+    return V;}
+  function line(V,p,a,acc,t){const out=[];let tot=0;
+    for(let g=0;g<200&&t>0;g++){const r=V(p,a,acc,t);if(!r||!r.act)break;out.push(r.act);
+      if(r.act[0]==='b'){tot+=acc;acc=0;a=6;t--;continue;}
+      const k=r.act[1],keep=r.act[2];if(!keep.length){p+=k;acc=0;a=6;t--;continue;}
+      acc+=0;const ds=keep.map(i=>LINE[p+i]);acc+=score(ds);a=a-keep.length||6;p+=k;}
+    return out;}
+  let LINE=null;
+  function bestLine(lineArr,T){LINE=lineArr;const V=solver(lineArr,T);const v=V(0,6,0,T).v;return {v,acts:line(V,0,6,0,T),V};}
+  return {score,keeps,solver,bestLine,counts};})();
+if(typeof module!=='undefined')module.exports=ZL;
+/* ---------- Zilch UI ---------- */
+/* bank rows: "line digits|turns|par|best actions ('b' bank, 't'+count+kept indices; '.' joined)" */
+(function(){const B=window.ZILCH_BANK;for(const k in B)B[k]=B[k].map(r=>{if(typeof r!=='string')return r;const [ln,T,par,ac]=r.split('|');
+  return {line:[...ln].map(Number),T:+T,par:+par,acts:ac.split('.').map(x=>x==='b'?['b']:['t',+x[1],[...x.slice(2)].map(Number)])};});})();
+let kept=[],anim=false,watchOn=false,wtmr=null,hintAct=null,Vc=null,Vkey='';
+function load(lv){const [st,sv]=baseState(lv);st.acts=sv&&sv.acts?sv.acts:[];st.pend=sv&&sv.pend||0;st.k=sv&&sv.k||6;kept=[];anim=false;watchOn=false;hintAct=null;clearTimeout(wtmr);return st;}
+function saveExtra(){return {acts:S.acts,pend:S.pend,k:S.k};}
+function snapMine(){return S.acts.length?JSON.parse(JSON.stringify(S.acts)):null;}
+function viewBoard(){watchOn=false;clearTimeout(wtmr);}
+function doReveal(){kept=[];hintAct=null;S.pend=0;}
+// replay a list of actions: {p,a,acc,t,banks:[...],total,last:{dice,keep,zilch}}
+function zsim(acts){const L=S.p.line,T=S.p.T;let p=0,a=6,acc=0,t=T,total=0;const banks=[];let last=null;
+  for(const x of acts){if(x[0]==='b'){total+=acc;banks.push(acc);acc=0;a=6;t--;last=null;continue;}
+    const k=x[1],ds=L.slice(p,p+k);p+=k;
+    if(!x[2].length){banks.push(0);acc=0;a=6;t--;last={dice:ds,keep:[],zilch:true};continue;}
+    acc+=ZL.score(x[2].map(i=>ds[i]));a=a-x[2].length||6;last={dice:ds,keep:x[2]};}
+  const left=L.length-p,over=t<=0||(left<=0&&acc===0);return {p,a,acc,t,banks,total,last,left,over};}
+function zacts(){return S.st==='rev'&&!S.viewMine?(watchOn?S.wacts:S.p.acts):S.st==='rev'?(S.mine||[]):S.acts;}
+function build(){render();}
+const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dieEl(n,cls){const d=document.createElement('span');d.className='zd '+(cls||'');let h='';for(let i=0;i<9;i++)h+=`<i${PIP[n].includes(i)?' class="p"':''}></i>`;d.innerHTML=h;d.setAttribute('aria-label','die showing '+n);return d;}
+function render(){const s=zsim(zacts()),L=S.p.line,play=S.st==='play'&&!anim&&!watchOn,pend=S.st==='play'?S.pend:0;
+  // turns
+  const tz=$('zTurns');tz.innerHTML='';for(let i=0;i<S.p.T;i++){const c=document.createElement('span');const b=s.banks[i];
+    c.className='zt'+(b==null?(i===s.banks.length?' now':''):b>0?' won':' zip');c.textContent=b==null?(i===s.banks.length&&s.acc?s.acc:'–'):b>0?b:'Zilch';tz.appendChild(c);}
+  const tot=document.createElement('span');tot.className='ztot';tot.innerHTML=`<b>${s.total}</b> · par ${S.p.par}`;tz.appendChild(tot);
+  // line
+  const ln=$('zLine');ln.innerHTML='';const k=pend||(play&&!s.over?Math.min(S.k,s.a,s.left):0);
+  L.forEach((v,i)=>{let cls=i<s.p?'gone':'';if(pend&&i>=s.p&&i<s.p+pend)cls='gone';else if(!pend&&k&&i>=s.p&&i<s.p+k)cls='next';if(hintAct&&hintAct[0]==='t'&&i>=s.p&&i<s.p+hintAct[1])cls+=' hint';ln.appendChild(dieEl(v,cls));});
+  $('zLeft').textContent=`${Math.max(0,s.left-(pend||0))} left`;
+  // throw area
+  const th=$('zThrow');th.innerHTML='';let info='';
+  if(pend){const ds=L.slice(s.p,s.p+pend);ds.forEach((v,i)=>{const d=dieEl(v,'big'+(kept.includes(i)?' kept':''));if(play){d.setAttribute('role','button');d.tabIndex=0;d.onclick=()=>ztoggle(i);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ztoggle(i);}};}th.appendChild(d);});
+    const ks=kept.length?ZL.score(kept.map(i=>ds[i])):0;info=kept.length?(ks>0?`Keep <b>${ks}</b> · turn total ${s.acc+ks}`:'Those dice don\'t all score'):'Tap the dice you want to keep';}
+  else if(s.last&&s.last.zilch&&S.st==='play'){s.last.dice.forEach(v=>th.appendChild(dieEl(v,'big dead')));info='<b class="zz">Zilch!</b> Nothing scored. Turn over.';}
+  else if(S.st==='play'&&!s.over){info=s.acc?`This turn: <b>${s.acc}</b> · ${s.a} dice in hand`:`Turn ${s.banks.length+1}: ${s.a} dice in hand`;}
+  else if(S.st!=='play'){info=S.st==='rev'&&!S.viewMine?`Best possible: <b>${S.p.par}</b>`:`Final score: <b>${s.total}</b>`;}
+  $('zInfo').innerHTML=info;
+  // controls
+  const aim=play&&!pend&&!s.over&&s.left>0,keep=play&&pend;
+  $('zStep').style.display=aim?'':'none';$('zGo').textContent=`Throw ${k}`;$('zMinus').disabled=!aim||k<=1;$('zPlus').disabled=!aim||k>=Math.min(s.a,s.left);
+  $('zKeep').style.display=keep?'':'none';const ds=pend?L.slice(s.p,s.p+pend):[],ok=kept.length&&ZL.score(kept.map(i=>ds[i]))>0;$('zKeep').disabled=!ok;$('zKeep').classList.toggle('pulse',!!ok);
+  $('zBank').style.display=play&&!pend&&s.acc>0?'':'none';$('zBank').textContent=`Bank ${s.acc}`;
+  $('zWatch').style.display=S.st==='rev'&&!S.viewMine?'':'none';$('zWatch').disabled=watchOn;
+  $('zGo').classList.toggle('pulse',!!(hintAct&&hintAct[0]==='t'));$('zBank').classList.toggle('pulse',!!(hintAct&&hintAct[0]==='b'));
+  return s;}
+function ztoggle(i){if(!S||S.st!=='play'||anim||!S.pend)return;const k=kept.indexOf(i);if(k>=0)kept.splice(k,1);else kept.push(i);hintAct=null;render();updateUI();}
+$('zMinus').onclick=()=>{if(!S||S.st!=='play')return;S.k=Math.max(1,(Math.min(S.k,zsim(S.acts).a))-1);hintAct=null;save();render();updateUI();};
+$('zPlus').onclick=()=>{if(!S||S.st!=='play')return;const s=zsim(S.acts);S.k=Math.min(Math.min(s.a,s.left),Math.min(S.k,s.a)+1);hintAct=null;save();render();updateUI();};
+$('zGo').onclick=()=>{if(!S||S.st!=='play'||anim||S.pend)return;startPlay();const s=zsim(S.acts),k=Math.min(S.k,s.a,s.left);if(k<1)return;
+  const ds=S.p.line.slice(s.p,s.p+k);hintAct=null;kept=[];anim=true;S.pend=k;render();
+  const els=[...$('zThrow').children];els.forEach((e,i)=>{e.style.animationDelay=(i*60)+'ms';e.classList.add('roll');});
+  setTimeout(()=>{anim=false;if(!S||S.st!=='play')return;
+    if(!ZL.keeps(ds).length){S.pend=0;S.acts.push(['t',k,[]]);save();render();updateUI();endCheck();return;}
+    save();render();updateUI();},420+k*60);};
+$('zKeep').onclick=()=>{if(!S||S.st!=='play'||!S.pend)return;const s=zsim(S.acts),ds=S.p.line.slice(s.p,s.p+S.pend);if(!kept.length||ZL.score(kept.map(i=>ds[i]))<=0)return;
+  S.acts.push(['t',S.pend,kept.slice().sort((a,b)=>a-b)]);const hot=s.a-kept.length===0;S.pend=0;kept=[];hintAct=null;const s2=zsim(S.acts);S.k=Math.min(S.k,s2.a);save();render();updateUI();
+  if(hot)say('Hot dice! All six back in your hand.',1800);endCheck();};
+$('zBank').onclick=()=>{if(!S||S.st!=='play'||S.pend)return;const s=zsim(S.acts);if(!s.acc)return;S.acts.push(['b']);S.k=6;hintAct=null;save();render();updateUI();say(`Banked ${s.acc}.`,1300);endCheck();};
+function endCheck(){const s=zsim(S.acts);if(s.over||(s.left<=0&&!s.acc)){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},900);}
+  else if(s.left<=0&&s.acc)say('No dice left in the line: bank what you have.',2600);}
+$('zWatch').onclick=()=>{if(!S||S.st!=='rev'||watchOn)return;watchOn=true;S.viewMine=false;let i=0;const A=S.p.acts;
+  const stepW=()=>{if(!S||S.st!=='rev'||!watchOn)return;S.wacts=A.slice(0,i);render();
+    if(i>=A.length){watchOn=false;render();updateUI();return;}
+    const x=A[i];setMsg(x[0]==='b'?'Bank.':`Throw ${x[1]}`+(x[2].length?`, keep ${x[2].length}`:' (zilch)'));i++;wtmr=setTimeout(stepW,900);};stepW();};
+// best move from here, using the exact solver
+function solverNow(){const k=S.lv.n+DAY;if(!Vc||Vkey!==k){Vc=ZL.solver(S.p.line,S.p.T);Vkey=k;}return Vc;}
+function doHint(){if(anim)return false;const s=zsim(S.acts),V=solverNow();
+  if(S.pend){const ds=S.p.line.slice(s.p,s.p+S.pend),K=ZL.keeps(ds);let best=null;
+    for(const o of K){const na=s.a-o.keep.length||6,v=V(s.p+S.pend,na,s.acc+o.pts,s.t).v;if(!best||v>best.v)best={v,o};}
+    if(!best)return false;kept=best.o.keep.slice();render();say(`Keep the dice now raised (${best.o.pts}). Best total from here: ${best.v}.`,3800);return true;}
+  const r=V(s.p,s.a,s.acc,s.t);if(!r||!r.act)return false;hintAct=r.act;
+  if(r.act[0]==='t')S.k=r.act[1];render();say(r.act[0]==='b'?`Bank now. Best total from here: ${r.v}.`:`Throw ${r.act[1]} (the glowing dice). Best total from here: ${r.v}.`,3800);return true;}
+function step(n,t){document.querySelectorAll('#steps li').forEach(li=>{const k=+li.dataset.s;li.className=k===n?'on':'';});$('stepTxt').textContent=t;}
+function updateUI(){hintMeter();const s=zsim(zacts());
+  if(S.st==='rev'){step(0,S.viewMine?'Your game when you revealed.':`The best possible game: ${S.p.par}. Tap Watch.`);setMsg(S.mine&&!S.viewMine?'Tap My board to compare.':'');return;}
+  if(S.st!=='play'){step(3,`Final score ${s.total}.`);setMsg('');return;}
+  if(S.pend){step(2,'Tap scoring dice to keep, then Keep.');return;}
+  if(s.acc){step(3,`Throw again with ${s.a} dice, or bank ${s.acc}.`);return;}
+  step(1,'Pick how many dice to throw. The next ones in the line are lit.');}
+function ztot(){return zsim(S.acts).total;}
+function duScore(){return 20000-ztot();}
+function winMist(){return ztot();}
+function winSent(){const t=ztot(),p=S.p.par;return t>=p?`${t} points: a perfect game! 🏆`:`${t} points. Best possible was ${p}.`;}
+function shareText(){const s=zsim(S.acts);return `Zilch 🎲 #${DAY+1} ${S.lv.t}\n${s.banks.map(b=>b>0?'🟩':'🟥').join('')} ${s.total} / ${S.p.par}${s.total>=S.p.par?' 🏆':''}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints}\nCan you read the dice? https://kiwisart.com/zilch/`;}
+window.addEventListener('resize',()=>{if(S&&!anim)render();});
+
+/* ---------- timer ---------- */
+function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
+function resume(){if(!S||S.st!=='play'||timerT)return;last=performance.now();timerT=setInterval(()=>{tick();if(Math.floor(S.secs)%5===0)save();},250);}
+function pause(){if(timerT){tick();clearInterval(timerT);timerT=null;save();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(S&&S.st==='play'&&S.started&&!document.body.classList.contains('welcoming')&&!document.querySelector('.modal.on'))resume();});
+
+/* ---------- open / solve ---------- */
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6cc36c','#f6c344','#ef6a6a','#b57bee','#5aa9ee','#ee7aa9'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+function openLevel(lv){
+  S=load(lv);busy=false;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+lv.col+'">'+lv.t+'</span>#'+(DAY+1);
+  $('gTime').textContent=fmt(S.st==='done'?S.tot:S.secs+S.bruises*PENALTY);
+  showGame();document.body.classList.remove('win');updateUI.hold=false;build();updateUI();window.fillAd('ad2');if(S.st==='play')startPlay();
+  if(S.st==='done')setTimeout(()=>showWin(true),150);
+  track('select_level',{level:lv.n});
+}
+function solved(){
+  pause();S.st='done';S.tot=Math.round((S.secs+S.bruises*PENALTY)*10)/10;S.typed='';save();build();updateUI();
+  const best=ls.get(P0+'best-'+S.lv.n,null);S.newBest=(best==null||S.tot<best);if(S.newBest)ls.set(P0+'best-'+S.lv.n,Math.floor(S.tot));
+  const stk=ls.get(P0+'streak',{last:-9,count:0});
+  if(stk.last!==DAY){stk.count=(stk.last===DAY-1)?stk.count+1:1;stk.last=DAY;ls.set(P0+'streak',stk);}
+  track('puzzle_complete',{level:S.lv.n,secs:Math.floor(S.tot),hints:S.hints,mistakes:S.bruises});
+  document.body.classList.add('win');$('gTime').textContent=fmt(S.tot);confetti();
+  setTimeout(()=>showWin(false),900);
+}
+function showWin(){
+  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();
+  const b=ls.get(P0+'best-'+S.lv.n,null);$('wBest').textContent=b==null?'–':fmt(b);
+  const bd=$('wBadge');bd.className='badge'+(S.newBest?' nb':'');bd.textContent=S.newBest?'New best':'Solved';
+  const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
+  const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
+  const lbOn=!!(SB_URL&&SB_KEY);
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
+  const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
+  $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
+  window.fillAd('ad3');openM('mWin');
+  /* once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
+}
+$('bWHome').onclick=()=>{closeM('mWin');goHome();};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
+$('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
+$('bShare').onclick=async()=>{
+  const txt=shareText();
+  track('share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard');}catch(e){toast('Could not copy');}
+};
+
+/* ---------- leaderboard ---------- */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+/* ---------- shared leaderboard name (same plain-text 'hd-name' as Tally, Split, Balance, Peel) ---------- */
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,putts,secs,hints&level=eq.${lvn}&day=eq.${DAY}&order=putts.asc,secs.asc,hints.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
+$('bPost').onclick=async function(){
+  const name=cleanName($('nm').value);
+  if(!name){toast('Type a name first');return;}
+  if(S.st!=='done')return;setName(name);this.disabled=true;
+  try{
+    const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pid:pid(),putts:duScore()})});
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
+    else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
+  }catch(e){toast('Offline – try again later');this.disabled=false;}
+};
+let lbLv='easy',lbR=1;
+function openLb(lvn,range){
+  lbLv=lvn||lbLv;lbR=range||lbR;$('lbLv').innerHTML='';
+  LV.forEach(l=>{const t=document.createElement('button');t.type='button';t.className='lbt';t.setAttribute('aria-pressed',l.n===lbLv?'true':'false');t.textContent=l.t;t.onclick=()=>openLb(l.n,lbR);$('lbLv').appendChild(t);});
+  document.querySelectorAll('#lbRange .lbt').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.r===lbR?'true':'false'));
+  openM('mLb');loadLb();
+}
+document.querySelectorAll('#lbRange .lbt').forEach(t=>t.onclick=()=>openLb(lbLv,+t.dataset.r));
+async function loadLb(){
+  const body=$('lbBody');
+  const note=t=>{body.innerHTML='';const p=document.createElement('p');p.className='lbn';p.style.textAlign='center';p.textContent=t;body.appendChild(p);};
+  if(!(SB_URL&&SB_KEY)){note('The leaderboard goes live on kiwisart.com once the scores table is set up. Finish a puzzle there to post your time.');return;}
+  note('Loading…');
+  try{
+    const q=`${TABLE}?select=name,putts,secs,hints,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=putts.asc,secs.asc,hints.asc&limit=20`;
+    const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
+    if(!rows.length){note('No scores yet – be the first!');return;}
+    const ul=document.createElement('ul');ul.className='lbl';const my=getName();
+    rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
+      const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=(20000-row.putts)+' pts';sc.appendChild(b);const tm=document.createElement('small');tm.textContent=fmt(row.secs);sc.appendChild(tm);
+      if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
+      li.append(rk,nm,sc);ul.appendChild(li);});
+    body.innerHTML='';body.appendChild(ul);
+  }catch(e){note('Could not load the leaderboard.');}
+}
+$('bLb').onclick=()=>openLb('easy',1);
+$('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
+
+window.addEventListener('beforeunload',()=>{pause();});
+/* duel:start — shared challenge links (kiwisart games): finish, send a link, a friend plays the same puzzle and tries to beat you */
+const DU_GHOST=false;/* ghosts off until more players */
+const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
+const duOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
+const duPen=(()=>{try{return /PENALTY/.test(String(solved));}catch(e){return false;}})();
+const duEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const duKey=(lv,k)=>P0+k+'-'+DAY+'-'+lv.n;
+const duMine=()=>ls.get('du-mycodes',[]);
+const duGet=lv=>ls.get(duKey(lv,'duel'),null);
+function duCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
+function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(duPen?(S.bruises||0)*PENALTY:0);}
+const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
+const duH=n=>n+' hint'+(n===1?'':'s');
+const duScoreFn=(typeof duScore==='function')?duScore:null;
+const duP=n=>(20000-n)+' points';
+const duTgt=d=>(d.putts!=null?duP(d.putts)+' · ':'')+fmt(d.secs)+(d.hints?' · '+duH(d.hints):'');
+(function(){const st=document.createElement('style');st.textContent=`
+.durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}
+.durace .who{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.durace .who small{font-weight:600;color:var(--mute,#777)}
+.durace .dutk{position:relative;height:12px;border-radius:8px;background:var(--line,#e6e6e6);margin:8px 0 4px;overflow:visible}
+.durace .dufill,.durace .dumark{display:block;padding:0;margin:0;border:0;box-shadow:none;background-image:none;min-width:0;font-style:normal}
+.durace .dutk .dufill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--ok,#6cc36c);transition:width .25s linear}
+.durace .dutk .dufill.over{background:var(--bad,#ef6a6a)}
+.durace .dutk .dumark{position:absolute;top:-5px;width:3px;height:22px;border-radius:2px;background:var(--ink,#222)}
+.durace .dutk .dumark:after{content:'👻';position:absolute;top:-17px;left:-7px;font-size:13px}
+.durace .dutk.du-f .dumark:after{content:'🎯'}
+.durace p{margin:2px 0 0;color:var(--mute,#666);font-weight:600}
+#bDuelHome{background:#ffd23f!important;color:#141414!important;border-color:#141414!important}#bDuelHome small,#bDuelHome .go{color:#141414!important;opacity:.8}
+.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}
+.dusheet{width:min(100%,420px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}
+.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}
+.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}
+.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}
+.dusheet>.btn{margin-top:12px}
+.dughost{display:block;margin:6px auto 0;padding:7px 14px;font-size:13px}
+.ducard{margin:10px 0 4px;text-align:center}
+.ducard .res{font-weight:800;margin:0 0 8px}
+.ducard .rep{margin:4px 0 0;font-size:13px;color:var(--mute,#666)}
+.duban{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:#fff6d8;border:1.5px solid #f2c94c;color:#3a2f00;text-align:left}
+.duban b{flex:1 1 60%}.duban small{flex:1 1 100%;font-weight:600}.duban .btn{padding:6px 14px}
+`;document.head.appendChild(st);})();
+async function duFetch(code){const r=await sb(`${DU_T}?select=code,day,level,name,secs,hints,putts&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
+async function duUpload(name){if(!S||S.st!=='done'||!duOn())return null;const lv=S.lv,have=ls.get(duKey(lv,'run'),null);if(have)return have;
+  const d=duGet(lv),code=duCode(),body={game:DU_G,code,day:DAY,level:lv.n,name,secs:duSecs(),hints:S.hints||0,vs:d&&d.code||null,pid:pid()};if(duScoreFn)body.putts=duScoreFn();
+  try{const r=await sb(DU_T,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
+  ls.set(duKey(lv,'run'),code);const m=duMine();m.push(code);ls.set('du-mycodes',m.slice(-80));return code;}
+function duAuto(){const n=getName();if(n&&S&&S.st==='done')duUpload(n).then(()=>duCard());}
+function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name);
+  if(S.st==='rev')return `${nm} wins: ${duTgt(d)}. You revealed this one.`;
+  if(S.st!=='done')return '';const me=duSecs(),h=S.hints||0,mp=duScoreFn?duScoreFn():null;
+  if(mp!=null&&d.putts!=null&&mp!==d.putts)return mp<d.putts?`🏆 You win: ${duP(mp)} vs ${duP(d.putts)}.`:`${nm} wins: ${duP(d.putts)} vs your ${duP(mp)}.`;
+  if(me<d.secs)return `🏆 You win: ${fmt(me)} vs ${fmt(d.secs)}.`;
+  if(me>d.secs)return `${nm} wins: ${fmt(d.secs)} vs your ${fmt(me)}.`;
+  if(h!==d.hints)return h<d.hints?`🏆 Same time; you used fewer hints (${h} vs ${d.hints}).`:`Same time; ${nm} used fewer hints (${d.hints} vs ${h}).`;
+  return `Dead heat: ${fmt(me)}, ${duH(h)} each!`;}
+function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
+function duRace(){const box=duBox();if(!box)return;let html='';
+  if(S&&!document.body.classList.contains('welcoming')){const d=duGet(S.lv);
+    if(d){const line=S.st==='play'?(d.putts!=null?'Most points wins.':'Finish faster to win.'):duResult();
+      html=`<div class="durace"><div class="who"><span>🎯 ${duEsc(d.name)}’s challenge</span><small>${duTgt(d)}</small></div><p>${line}</p></div>`;}}
+  if(box.innerHTML!==html)box.innerHTML=html;}
+setInterval(duRace,500);
+async function duPick(lv){if(!duOn())return false;
+  try{const r=await sb(`${DU_T}?select=code,name,secs,hints&game=eq.${DU_G}&day=eq.${DAY}&level=eq.${lv.n}&order=created_at.desc&limit=300`);if(!r.ok)throw 0;
+    const mine=duMine(),rows=(await r.json()).filter(x=>!mine.includes(x.code));
+    if(!rows.length){toast('No ghosts yet for '+lv.t+'. Finish and you’ll be one!');return false;}
+    rows.sort((a,b)=>a.secs-b.secs||a.hints-b.hints);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3));
+    const g=rows[lo+Math.floor(Math.random()*(hi-lo))]||rows[0];
+    ls.set(duKey(lv,'duel'),{code:g.code,name:g.name,secs:+g.secs,hints:+g.hints||0,ghost:1});
+    if(S&&S.lv===lv)say(`Racing ${g.name}'s ghost: ${fmt(g.secs)}.`,2400);duRace();return true;}
+  catch(e){toast('Could not find a ghost right now');return false;}}
+function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)return;let c=$('duCard');
+  if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
+  const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duReplies"></div>':'');
+  const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
+async function duShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
+  if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the challenge right now');return;}
+  const url=location.origin+location.pathname+'?challenge='+code,mp=duScoreFn?duScoreFn():null,txt=`🎯 I solved ${DU_NAME} ${S.lv.t} #${DAY+1} in ${mp!=null?duP(mp)+', ':''}${fmt(duSecs())}${S.hints?' with '+duH(S.hints):''}. Can you beat me?\n${url}`;
+  track('challenge_share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Challenge link copied');}catch(e){toast(url);}}
+async function duReplies(){const box=$('duReplies'),code=S&&ls.get(duKey(S.lv,'run'),null);if(!box||!code)return;
+  try{const r=await sb(`${DU_T}?select=name,secs,hints,putts&game=eq.${DU_G}&vs=eq.${code}&order=secs.asc,hints.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
+    const me=duSecs(),h=S.hints||0,mp=duScoreFn?duScoreFn():null;
+    const cmp=x=>{if(mp!=null&&x.putts!=null&&x.putts!==mp)return x.putts<mp?'(beat you)':'(you won)';return x.secs<me||(x.secs===me&&x.hints<h)?'(beat you)':x.secs>me||x.hints>h?'(you won)':'(tie)';};
+    box.innerHTML='<p class="rep">Took your challenge:</p>'+rows.map(x=>`<p class="rep">${duEsc(x.name)}: ${duTgt(x)} ${cmp(x)}</p>`).join('');}catch(e){}}
+const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAuto();};
+{const bp=$('bPost');if(bp)bp.addEventListener('click',()=>setTimeout(duAuto,1500));}
+// incoming challenge link (old ?duel= links still work)
+let duIn=null;
+async function duLink(){const q=new URLSearchParams(location.search),code=q.get('challenge')||q.get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
+  try{duIn=await duFetch(code);}catch(e){duIn=null;}if(duIn)renderHome();}
+function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  ls.set(duKey(lv,'duel'),{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0,putts:duIn.putts==null?null:+duIn.putts});duIn=null;openLevel(lv);}
+function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
+  const rows=LV.map(lv=>{const st=status(lv),sv=saved(lv),sub=st==='done'?'You: '+fmt(sv&&sv.tot||0):st==='rev'?'Revealed today':st==='play'?'In progress':'Not played yet';
+    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${lv.n}">🎯 Send challenge</button>`:st==='rev'?'<button class="btn" type="button" disabled>Revealed</button>':`<button class="btn" type="button" data-dplay="${lv.n}">${st==='play'?'Continue':'Play'}</button>`;
+    return `<div class="durow"><span><b>${lv.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Challenge a friend"><h2>🎯 Challenge a friend</h2><p>Finish a level, then send your link. Your friend plays the same puzzle and sees if they can beat you.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  document.body.appendChild(m);track('challenge_menu',{});
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;
+    const lv=LV.find(l=>l.n===(t.dataset.dsend||t.dataset.dplay));if(!lv)return;m.remove();openLevel(lv);if(t.dataset.dsend&&S&&S.st==='done')duShare();};}
+async function duFromHome(){if(!DU_GHOST){duMenu();return;}const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
+  if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap 🎯 Challenge a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
+  if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap 🎯 Challenge a friend');}
+const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
+  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
+    const any=LV.some(l=>status(l)==='new'||status(l)==='play');
+    c.innerHTML='<span><b>🎯 Challenge a friend</b><small>'+(any?'Finish a level, then send it':'Send a friend today’s puzzle to beat')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
+  let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t}: ${duTgt(duIn)}`;
+  if(duIn.day!==DAY)bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
+  else if(duMine().includes(duIn.code))bn.innerHTML=`<b>🎯 That’s your own challenge link.</b><small>Send it to a friend.</small>`;
+  else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>🎯 ${nm}: ${sc}</b><small>You already ${st==='done'?'finished '+lv.t+' in '+fmt(sv&&sv.tot||0):'revealed '+lv.t} today.</small>`;}
+  else{bn.innerHTML=`<b>🎯 ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
+  box.before(bn);};
+window.addEventListener('load',duLink);
+/* duel:end */
+/* howfirst:start — show How to play automatically only to someone new to this game (no saved progress, never shown before) */
+{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
+const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
+renderHome();
+if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
+window.__game={get S(){return S;},LV,DAY,openLevel};
+})();
+</script>
+<script src="/names.js"></script>
+<script src="/games/app.js"></script>
+</body></html>
