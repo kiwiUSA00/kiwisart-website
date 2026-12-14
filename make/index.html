@@ -21,6 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:520px;margin:0 auto;padding:18px max(22px,env(safe-area-inset-left)) 40px}
 .top{display:flex;align-items:center;gap:10px}
+.backpill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:5px 14px 5px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:800 .85rem var(--body);text-decoration:none;box-shadow:0 2px 0 var(--ink)}
 .home{display:grid;grid-template-columns:repeat(2,11px);gap:3px;padding:8px;border:2px solid var(--ink);border-radius:50%;background:var(--card);text-decoration:none}
 .home i{width:11px;height:11px;border-radius:50%}.home i:nth-child(1){background:var(--c0)}.home i:nth-child(2){background:var(--c1)}.home i:nth-child(3){background:var(--c2)}.home i:nth-child(4){background:var(--c3)}
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
@@ -38,7 +39,7 @@ h1{font:900 2rem/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
 .from .big{font-size:1.9rem}.from b{font-weight:900}.from q{display:block;font-style:italic;margin-top:2px}
 /* board */
 .bwrap{display:grid;grid-template-columns:minmax(0,1fr) 2.4rem;grid-template-rows:auto 2.3rem;gap:8px 10px;margin:4px auto 0;max-width:330px}
-.frame{padding:8px;border-radius:18px;background:linear-gradient(160deg,#cfe0f3,#b6cbe6);border:2px solid #141414;box-shadow:0 5px 0 #141414,0 12px 22px rgba(20,20,20,.18)}
+.frame{touch-action:pan-x pan-y;padding:8px;border-radius:18px;background:linear-gradient(160deg,#cfe0f3,#b6cbe6);border:2px solid #141414;box-shadow:0 5px 0 #141414,0 12px 22px rgba(20,20,20,.18)}
 @media (prefers-color-scheme:dark){.frame{background:linear-gradient(160deg,#28405f,#1a2d47)}}
 .board{position:relative;display:grid;aspect-ratio:1;touch-action:manipulation}
 .cell{background:var(--tile);border-radius:9px;box-shadow:inset 0 3px 6px rgba(20,40,80,.22),inset 0 0 0 2px rgba(255,255,255,.35);margin:2px;transition:background .12s}
@@ -93,8 +94,8 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pipG" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".45" stop-color="#1b1b1b"/><stop offset="1" stop-color="#000"/></radialGradient></defs></svg>
 <div class="wrap">
- <div class="top"><a class="home" href="/games/" aria-label="All games"><i></i><i></i><i></i><i></i></a>
-  <div><div class="eyebrow">Games</div><h1 id="title">Make a Puzzle</h1></div></div>
+ <div class="top"><a id="bMore" class="backpill" href="/games/">‹ More games</a></div>
+ <div class="eyebrow" style="margin-top:14px">Games</div><h1 id="title">Make a Puzzle</h1>
  <p class="tag" id="tagline">Build a Tally. Stump a friend.</p>
 
  <!-- MAKE -->
@@ -294,14 +295,23 @@ function doPlan(G,i,c,r,p){const o=oriented(G,i,r);
   if(p.kind==='swap'){const jd=G.at[p.j],base=(jd.va===G.doms[p.j].va)?0:2,rj=base+(p.y===p.x+G.n?1:0);
     G.at[p.j]={a:p.x,b:p.y,va:jd.va,vb:jd.vb};G.rot[p.j]=rj;}
   G.at[i]={a:c,b:p.b,va:o.va,vb:o.vb};G.rot[i]=r;}
-let dragging=false;
+let dragging=false, active=null;   // active = the one drag in progress (only one finger at a time)
 document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault();},{passive:false});
+function cancelDrag(){if(!active)return;const a=active;active=null;a.end(false);}
+// a second finger (pinch) or a zoom change cancels the drag so nothing is left floating
+window.addEventListener('pointerdown',e=>{if(active&&e.pointerId!==active.id)cancelDrag();},true);
+if(window.visualViewport)visualViewport.addEventListener('resize',cancelDrag);
+window.addEventListener('blur',cancelDrag);
+document.addEventListener('visibilitychange',cancelDrag);
+// no pinch-zoom on the board or the tray (iOS gesture events); the rest of the page can still zoom
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('.frame,.tray'))e.preventDefault();},{passive:false}));
 function grab(G,el,i,fromBoard){
-  el.addEventListener('pointerdown',e=>{if(G.done||(e.button&&e.button!==0))return;if(fromBoard||e.pointerType==='mouse')e.preventDefault();
+  el.addEventListener('pointerdown',e=>{if(G.done||(e.button&&e.button!==0))return;if(active){cancelDrag();return;}
+    if(fromBoard||e.pointerType==='mouse')e.preventDefault();
     const sx=e.clientX,sy=e.clientY;let ghost=null,anchor=-1,ok=false,pl=null;const touch=e.pointerType!=='mouse';
     const cw=G.B.board.getBoundingClientRect().width/G.n;const r=G.rot[i],v=r&1;
     try{el.setPointerCapture(e.pointerId);}catch(_){}
-    const move=ev=>{if(ghost===false)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;
+    const move=ev=>{if(ev.pointerId!==e.pointerId||ghost===false)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;
       if(!ghost){if(Math.hypot(dx,dy)<7)return;if(!fromBoard&&touch&&Math.abs(dx)>Math.abs(dy)*1.2){ghost=false;return;}dragging=true;
         ghost=document.createElement('div');ghost.className='ghost'+(v?' v':'');ghost.style.width=(v?cw:2*cw)+'px';ghost.style.height=(v?2*cw:cw)+'px';
         ghost.innerHTML=domHTML(fromBoard?G.at[i]:oriented(G,i,r));document.body.appendChild(ghost);el.classList.add('drag');}
@@ -315,16 +325,22 @@ function grab(G,el,i,fromBoard){
           if(pl.kind==='swap'){G.B.cells[pl.x].classList.add('swp2');G.B.cells[pl.y].classList.add('swp2');}
           if(pl.j!=null){const je=G.B.board.querySelector('.dom[data-i="'+pl.j+'"]');if(je)je.classList.add('swapme');}}
         else G.B.cells[anchor].classList.add('nogo');}};
-    const up=ev=>{dragging=false;el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
-      clearTgt(G);
-      if(ghost===false)return;if(!ghost){if(ev.type==='pointerup')turn(G,i,fromBoard);return;}
-      ghost.remove();
-      if(ev.type==='pointerup'&&anchor>=0&&ok){doPlan(G,i,anchor,r,pl);G.moved&&G.moved();}
-      else if(fromBoard&&anchor<0){G.at[i]=null;G.moved&&G.moved();}
+    let ended=false;
+    const end=drop=>{if(ended)return;ended=true;if(active&&active.id===e.pointerId)active=null;dragging=false;
+      el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',cancel);el.removeEventListener('lostpointercapture',cancel);
+      try{el.releasePointerCapture(e.pointerId);}catch(_){}
+      clearTgt(G);document.querySelectorAll('.ghost').forEach(g=>g.remove());el.classList.remove('drag');
+      if(ghost===false)return;
+      if(!ghost){if(drop)turn(G,i,fromBoard);return;}
+      if(drop&&anchor>=0&&ok){doPlan(G,i,anchor,r,pl);G.moved&&G.moved();}
+      else if(drop&&fromBoard&&anchor<0){G.at[i]=null;G.moved&&G.moved();}
       draw(G);};
-    el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
+    const up=ev=>{if(ev.pointerId===e.pointerId)end(true);};
+    const cancel=ev=>{if(ev.pointerId===e.pointerId)end(false);};
+    active={id:e.pointerId,end};
+    el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',cancel);el.addEventListener('lostpointercapture',cancel);});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
-    if(!fromBoard){const o=occ(G,-1);for(let c=0;c<G.n*G.n;c++){if(o[c]<0&&placeDom(G,i,c,G.rot[i])){G.moved&&G.moved();draw(G);return;}}}else{G.at[i]=null;G.moved&&G.moved();draw(G);}}});
+    if(!fromBoard){const o=occ(G,-1);for(let c=0;c<G.n*G.n;c++){if(o[c]===-1&&placeDom(G,i,c,G.rot[i])){G.moved&&G.moved();draw(G);return;}}}else{G.at[i]=null;G.moved&&G.moved();draw(G);}}});
 }
 
 /* ================= MAKE ================= */
