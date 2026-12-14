@@ -1928,8 +1928,8 @@ function kDuel(A){
       rows.sort((a,b)=>a.secs-b.secs||a.hints-b.hints);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3)),g=rows[lo+Math.floor(Math.random()*(hi-lo))]||rows[0];
       ls.set(key(n,'duel'),{code:g.code,name:g.name,secs:+g.secs,hints:+g.hints||0,ghost:1});toast(`Racing ${g.name}'s ghost: ${fmt(g.secs)}`);race();return true;}
     catch(e){toast('Could not find a ghost right now');return false;}}
-  async function share(){const c=A.cur();if(!c||c.st!=='done')return;const nb=document.querySelector('#lbName,#nm');const name=A.getName()||String(nb&&nb.value||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
-    if(!name){toast('Type your name in the leaderboard box first');if(nb)nb.focus();return;}if(!A.getName())A.setName(name);
+  async function share(){const c=A.cur();if(!c||c.st!=='done')return;const nb=document.querySelector('#lbName,#nm');let name=A.getName()||String(nb&&nb.value||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+    if(!name&&window.kaAskName)name=String(await kaAskName()||'').slice(0,16);if(!name){if(nb&&nb.offsetParent){toast('Type your name first');nb.focus();}return;}if(!A.getName())A.setName(name);
     const code=await upload(name);if(!code){toast('Could not create the challenge right now');return;}
     const url=location.origin+location.pathname+'?challenge='+code,txt=`🎯 I solved ${A.title} ${lvT(c.lv)} in ${fmt(c.secs)}${c.hints?' with '+H(c.hints):''}. Can you beat me?\n${url}`;
     try{if(window.gtag)gtag('event','challenge_share',{level:c.lv});}catch(e){}

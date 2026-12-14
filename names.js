@@ -1,6 +1,36 @@
 /* Shared leaderboard names: one name per player, linked across devices with a player code. */
 (function(){
   if (window.__kaNames) return; window.__kaNames = true;
+
+  /* Per-game leaderboards are off for now (Dec 2026, until there are more players), except on the owner's devices
+     (unlocked with the hub's private #owner- link). Scores tables stay; this only hides the boards and the Post box. */
+  var LBOFF = true; try { LBOFF = localStorage.getItem('ka-lb-owner') !== '1'; } catch(e){}
+  window.KA_LB_OFF = LBOFF;
+  if (LBOFF) {
+    document.documentElement.classList.add('ka-lboff');
+    var lbcss = document.createElement('style'); lbcss.id = 'kaLbOff';
+    lbcss.textContent = 'html.ka-lboff #bLb,html.ka-lboff #bLbOpen,html.ka-lboff #gp,html.ka-lboff #postedNote,html.ka-lboff #mLb,html.ka-lboff #wBoard,html.ka-lboff #lbWrap,html.ka-lboff #lbModal,html.ka-lboff .lbask,html.ka-lboff [data-openboard],html.ka-lboff p.lbn,html.ka-lboff .kaAll{display:none!important}';
+    (document.head || document.documentElement).appendChild(lbcss);
+  }
+  /* Ask for a name once (for challenge links), since the leaderboard name box may be hidden. Resolves to '' if cancelled. */
+  window.kaAskName = function(){
+    return new Promise(function(done){
+      var old = document.getElementById('kaAsk'); if (old) old.remove();
+      var m = document.createElement('div'); m.id = 'kaAsk';
+      m.setAttribute('style','position:fixed;inset:0;z-index:2000;background:rgba(10,20,35,.5);display:grid;place-items:center;padding:16px');
+      m.innerHTML = '<form style="width:min(100%,360px);background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:22px;padding:18px;text-align:center;font-family:inherit">' +
+        '<h2 style="margin:0 0 4px;font-size:1.2rem">🎯 Your name</h2><p style="margin:0 0 12px;font-size:.9rem;opacity:.75">Your friend sees who challenged them.</p>' +
+        '<input id="kaAskIn" maxlength="16" placeholder="Your name" autocomplete="nickname" style="width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid #141414;border-radius:12px;font:inherit;font-size:1rem">' +
+        '<div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button type="button" data-x="1" class="btn">Cancel</button><button type="submit" class="btn primary">Send challenge</button></div></form>';
+      document.body.appendChild(m);
+      var inp = m.querySelector('input'), f = m.querySelector('form');
+      try { var v = localStorage.getItem('hd-name'); if (v && v.charAt(0) === '"') v = JSON.parse(v); if (v) inp.value = v; } catch(e){}
+      setTimeout(function(){ inp.focus(); }, 50);
+      function close(v){ m.remove(); done(v); }
+      f.onsubmit = function(e){ e.preventDefault(); var v = String(inp.value || '').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16); if (!v){ inp.focus(); return; } close(v); };
+      m.addEventListener('click', function(e){ if (e.target === m || (e.target.dataset && e.target.dataset.x)) close(''); });
+    });
+  };
   function cfg(){ var C = window.TALLY_CONFIG || {}; return { url: (C.url || 'https://azdlmhgpjdasrcuoboia.supabase.co').replace(/\/$/, ''), key: C.key || 'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv' }; }
   function pid(){ try { var v = localStorage.getItem('hd-pid') || ''; if (v.charAt(0) === '"') { try { v = JSON.parse(v); } catch(e){} } return String(v); } catch(e){ return ''; } }
   var realFetch = window.fetch.bind(window);

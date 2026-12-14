@@ -767,7 +767,7 @@ async function pickGhost(){if(!S||S.balls.length||S.st!=='play')return;
 function duelCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S||S.prac)return;let c=$('skduel');if(!c){c=document.createElement('div');c.id='skduel';c.className='skduelc';m.insertBefore(c,m.querySelector('.acts'));}
   c.innerHTML=(S.duel?`<p class="res">${resultLine()}</p>`:'')+(lbOn()?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duelReplies"></div>':'');
   const b=$('bDuel');if(b)b.onclick=duelShare;replies();}
-async function duelShare(){const name=getName()||cleanName(($('nm')||{}).value||'');if(!name){toast('Type your name in the leaderboard box first');const n=$('nm');if(n)n.focus();return;}
+async function duelShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
   if(!getName())setName(name);const code=await uploadRun(name);if(!code){toast('Could not create the challenge right now');return;}
   const url=location.origin+location.pathname+'?duel='+code,txt=`🎯 ${S.fm.n>1?`I bowled them out in ${S.balls.length} balls`:`I took the wicket in ${S.balls.length} balls`} on Sticky #${DAY+1} (${S.fm.t}). Can you beat me?\n${url}`;
   try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}

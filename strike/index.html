@@ -623,7 +623,7 @@ function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)retur
   if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
   const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duReplies"></div>':'');
   const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
-async function duShare(){const name=getName()||cleanName(($('nm')||{}).value||'');if(!name){toast('Type your name in the leaderboard box first');const n=$('nm');if(n)n.focus();return;}
+async function duShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
   if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the challenge right now');return;}
   const url=location.origin+location.pathname+'?challenge='+code,mp=duScoreFn?duScoreFn():null,txt=`🎯 I solved ${DU_NAME} ${S.lv.t} #${DAY+1} in ${mp!=null?duP(mp)+', ':''}${fmt(duSecs())}${S.hints?' with '+duH(S.hints):''}. Can you beat me?\n${url}`;
   track('challenge_share',{level:S.lv.n});
