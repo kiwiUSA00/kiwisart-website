@@ -63,12 +63,14 @@ h1{font:900 2rem/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
 .dom.dup .domin{background:linear-gradient(165deg,#ffe3de,#ffc4bb)}
 .dom.edit .half:active{background:rgba(70,191,174,.28)}
 .dom.drag{opacity:.25}
-.dom.live,.tdom{touch-action:none;cursor:grab}
+.dom.live{touch-action:none;cursor:grab}.tdom{touch-action:pan-x;cursor:grab}
 .ghost{position:fixed;z-index:50;pointer-events:none;padding:3px;transform:scale(1.08) rotate(-2deg);transition:transform .1s}
 .ghost .domin{box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 5px 0 #7d735a,0 18px 26px rgba(0,0,0,.35)}
 /* tray */
 .trayHead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}
-.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:54px;align-items:center;padding:10px;border-radius:16px;background:rgba(20,40,80,.07);box-shadow:inset 0 3px 8px rgba(20,40,80,.15)}
+.tray{position:sticky;bottom:0;z-index:6;display:flex;gap:10px;align-items:center;min-height:96px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));margin:0 -14px;background:var(--bg);border-top:2px solid var(--ink);box-shadow:0 -8px 16px rgba(20,40,80,.12)}
+.tray::-webkit-scrollbar{display:none}
+.tdom{flex:0 0 auto}
 .tdom{position:relative;width:84px;height:44px;padding:0;border:0;background:transparent;transition:transform .15s}
 .tdom .domin{width:100%;height:100%}
 .tdom.v{width:44px;height:84px}
@@ -93,14 +95,16 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 
  <!-- MAKE -->
  <section id="make">
-  <div class="panel"><ol class="steps"><li>Tap a domino half to change its dots.</li><li>Tap <b>Check it</b>. We make sure there’s only one answer.</li><li>Send it to a friend.</li></ol></div>
+  <div class="panel"><ol class="steps"><li><b>Drag</b> dominoes onto the board until it’s full. Tap one to turn it.</li><li>Tap <b>Check it</b>. We make sure there’s only one answer.</li><li>Send it to a friend.</li></ol></div>
   <div class="row" style="justify-content:space-between;margin-bottom:10px">
    <div class="seg" role="group" aria-label="Size"><button type="button" data-n="4" aria-pressed="true">4×4</button><button type="button" data-n="6" aria-pressed="false">6×6</button></div>
-   <button class="btn" id="bNew" type="button">🎲 New board</button>
+   <div class="row"><button class="btn" id="bClear" type="button">Clear</button><button class="btn" id="bFill" type="button">🎲 Fill</button></div>
   </div>
   <div class="bwrap" id="mBoardWrap"></div>
   <p class="msg" id="mMsg"></p>
-  <div class="row"><button class="btn primary" id="bCheck" type="button">Check it</button></div>
+  <div class="trayHead" id="mTrayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Swipe for more · drag up to place · tap to turn</span></div>
+  <div class="tray small" id="mTray"></div>
+  <div class="row"><button class="btn primary" id="bCheck" type="button" disabled>Check it</button></div>
   <div class="panel" id="sendBox" hidden>
    <div id="sendInfo" style="font-weight:700"></div>
    <label class="f" for="iName">Your name</label><input class="t" id="iName" maxlength="16" autocomplete="nickname" placeholder="So they know it’s from you">
@@ -115,8 +119,8 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <div class="from"><span class="big">🧩</span><div><b id="pFrom">A friend</b> made this puzzle for you.<q id="pNote" hidden></q></div></div>
   <div class="meter"><span>Time <b id="pTime">0:00</b></span><span id="pLeft"></span></div>
   <div class="bwrap" id="pBoardWrap"></div>
-  <div class="trayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Drag onto the board · tap to turn</span></div>
-  <div class="tray" id="tray"></div>
+  <div class="trayHead" id="pTrayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Swipe for more · drag up to place · tap to turn</span></div>
+  <div class="tray" id="pTray"></div>
   <p class="msg" id="pMsg">Every row and column must add up to its number.</p>
   <div class="panel done" id="pDone" hidden>
    <div style="font-size:2rem">🎉</div><h2>Solved in <span id="dTime"></span></h2>
@@ -201,28 +205,26 @@ function lockUnique(n, doms, limit){
 <script>
 (function(){
 const PIP=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+const PXY=[[22,22],[50,22],[78,22],[22,50],[50,50],[78,50],[22,78],[50,78],[78,78]];
 const $=id=>document.getElementById(id);
 const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function savedName(){let v=lsG('hd-name');if(v&&v.charAt(0)==='"'){try{v=JSON.parse(v)}catch(e){v=null}}return (v||'').trim();}
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-/* ---------- board drawing ---------- */
-const PXY=[[22,22],[50,22],[78,22],[22,50],[50,50],[78,50],[22,78],[50,78],[78,78]];
-function halfHTML(v,tag){return '<'+tag+' class="half" data-v="'+v+'"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+PIP[v].map(k=>'<circle cx="'+PXY[k][0]+'" cy="'+PXY[k][1]+'" r="10.5" fill="url(#pipG)"/>').join('')+'</svg></'+tag+'>';}
-function domHTML(d){return '<div class="domin">'+halfHTML(d.va,'span')+halfHTML(d.vb,'span')+'</div>';}
+function halfHTML(v){return '<span class="half"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+PIP[v].map(k=>'<circle cx="'+PXY[k][0]+'" cy="'+PXY[k][1]+'" r="10.5" fill="url(#pipG)"/>').join('')+'</svg></span>';}
+function domHTML(d){return '<div class="domin">'+halfHTML(d.va)+halfHTML(d.vb)+'</div>';}
 function buildBoard(wrap,n){
   wrap.innerHTML='<div class="frame"><div class="board" style="grid-template-columns:repeat('+n+',1fr)">'+'<div class="cell"></div>'.repeat(n*n)+'</div></div>'+
    '<div class="rsum" style="grid-template-rows:repeat('+n+',1fr)">'+'<div class="sum"><span></span></div>'.repeat(n)+'</div>'+
    '<div class="csum" style="grid-template-columns:repeat('+n+',1fr)">'+'<div class="sum"><span></span></div>'.repeat(n)+'</div><div></div>';
   return {board:wrap.querySelector('.board'),cells:[...wrap.querySelectorAll('.cell')],rs:[...wrap.querySelectorAll('.rsum .sum')],cs:[...wrap.querySelectorAll('.csum .sum')]};
 }
-function placeEl(B,n,d,el){const r=Math.floor(d.a/n),c=d.a%n,v=d.b===d.a+n;
+function placeEl(n,d,el){const r=Math.floor(d.a/n),c=d.a%n,v=d.b===d.a+n;
   el.classList.toggle('v',v);el.style.left=(c/n*100)+'%';el.style.top=(r/n*100)+'%';
   el.style.width=((v?1:2)/n*100)+'%';el.style.height=((v?2:1)/n*100)+'%';}
 /* ---------- link format ---------- */
 function b64e(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);return Array.from(s,ch=>ch.charCodeAt(0));}
 function encode(n,doms,pins){const b=[1,n];doms.forEach((d,i)=>{b.push(d.a,(d.b===d.a+n?1:0)|(pins.includes(i)?2:0),d.va*10+d.vb);});
-  // light scramble so the answer isn't readable at a glance
   for(let i=2;i<b.length;i++)b[i]=(b[i]+i*37)&255;return b64e(b);}
 function decode(t){const b=b64d(t);if(b[0]!==1)throw 0;const n=b[1];if(n!==4&&n!==6)throw 0;for(let i=2;i<b.length;i++)b[i]=(b[i]-i*37+256*4)&255;
   const doms=[],pins=[],seen=new Set();if((b.length-2)!==n*n/2*3)throw 0;
@@ -230,139 +232,145 @@ function decode(t){const b=b64d(t);if(b[0]!==1)throw 0;const n=b[1];if(n!==4&&n!
     if(a>=n*n||bb>=n*n||(!(f&1)&&a%n===n-1)||va>6||vb>6||seen.has(a)||seen.has(bb))throw 0;seen.add(a);seen.add(bb);
     if(f&2)pins.push(doms.length);doms.push({a,b:bb,va,vb});}
   return {n,doms,pins};}
-/* ---------- random board ---------- */
-function randomBoard(n){const N=n*n,v=new Array(N).fill(-1),d=[];
-  (function rec(){const c=v.indexOf(-1);if(c<0)return true;const o=[];if(c%n+1<n&&v[c+1]<0)o.push(1);if(c+n<N&&v[c+n]<0)o.push(n);o.sort(()=>Math.random()-.5);
-   for(const s of o){v[c]=v[c+s]=d.length;d.push({a:c,b:c+s});if(rec())return true;d.pop();v[c]=v[c+s]=-1;}return false;})();
-  const pairs=[];for(let x=0;x<=6;x++)for(let y=x;y<=6;y++)pairs.push([x,y]);pairs.sort(()=>Math.random()-.5);
-  d.forEach((q,i)=>{const p=pairs[i],f=Math.random()<.5;q.va=f?p[0]:p[1];q.vb=f?p[1]:p[0];});return d;}
 function sums(n,doms){const r=new Array(n).fill(0),c=new Array(n).fill(0);doms.forEach(d=>{r[Math.floor(d.a/n)]+=d.va;c[d.a%n]+=d.va;r[Math.floor(d.b/n)]+=d.vb;c[d.b%n]+=d.vb;});return {r,c};}
-const key=d=>Math.min(d.va,d.vb)+'|'+Math.max(d.va,d.vb);
+async function share(text,url,msgEl){const full=text+' '+url;
+  try{if(navigator.share){await navigator.share({text,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(full);msgEl.className='msg ok';msgEl.textContent='Link copied. Paste it to your friend.';}
+  catch(e){msgEl.className='msg';msgEl.textContent=full;}}
+
+/* ================= shared drag-and-drop board =================
+   G: {n, doms:[{va,vb}], at:[{a,b,va,vb}|null], rot:[0..3], pins:[], locked:bool, rows, cols (targets, play only), B, tray, done, onChange}
+   rot: 0 = across a|b, 1 = down a/b, 2 = across b|a, 3 = down b/a */
+function oriented(G,i,r){const d=G.doms[i];return r<2?{va:d.va,vb:d.vb}:{va:d.vb,vb:d.va};}
+function occ(G,skip){const o=new Array(G.n*G.n).fill(-1);G.at.forEach((d,i)=>{if(d&&i!==skip){o[d.a]=i;o[d.b]=i;}});return o;}
+function fits(G,c,r,skip){const n=G.n,b=(r&1)?c+n:c+1;if(c<0||c>=n*n)return -1;if((r&1)?b>=n*n:c%n===n-1)return -1;
+  const o=occ(G,skip);return (o[c]>=0||o[b]>=0)?-1:b;}
+function placeDom(G,i,c,r){const b=fits(G,c,r,i);if(b<0)return false;const o=oriented(G,i,r);G.at[i]={a:c,b,va:o.va,vb:o.vb};G.rot[i]=r;return true;}
+function draw(G){const n=G.n;G.B.board.querySelectorAll('.dom').forEach(e=>e.remove());
+  G.at.forEach((d,i)=>{if(!d)return;const el=document.createElement('div');const pin=G.pins.includes(i);
+   el.className='dom'+(pin?' pin':'')+(G.done||(pin&&G.play)?'':' live');el.innerHTML=domHTML(d);placeEl(n,d,el);
+   if(!G.done&&!(pin&&G.play))grab(G,el,i,true);G.B.board.appendChild(el);});
+  G.tray.innerHTML='';let left=0;
+  G.doms.forEach((d,i)=>{if(G.at[i])return;left++;const b=document.createElement('button');b.type='button';
+   const o=oriented(G,i,G.rot[i]);b.className='tdom'+((G.rot[i]&1)?' v':'');b.dataset.i=i;
+   b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb+'. Drag to the board, tap to turn.');
+   b.innerHTML=domHTML(o);grab(G,b,i,false);G.tray.appendChild(b);});
+  const r=new Array(n).fill(0),c=new Array(n).fill(0),rf=new Array(n).fill(0),cf=new Array(n).fill(0);
+  G.at.forEach(d=>{if(!d)return;[[d.a,d.va],[d.b,d.vb]].forEach(([x,v])=>{const rr=Math.floor(x/n),cc=x%n;r[rr]+=v;c[cc]+=v;rf[rr]++;cf[cc]++;});});
+  if(G.play){const cls=(v,f,t)=>'sum'+(v>t||(f===n&&v!==t)?' over':(f===n?' ok':''));
+    G.B.rs.forEach((e,i)=>{e.firstChild.textContent=G.rows[i];e.className=cls(r[i],rf[i],G.rows[i]);});
+    G.B.cs.forEach((e,i)=>{e.firstChild.textContent=G.cols[i];e.className=cls(c[i],cf[i],G.cols[i]);});}
+  else{G.B.rs.forEach((e,i)=>e.firstChild.textContent=r[i]);G.B.cs.forEach((e,i)=>e.firstChild.textContent=c[i]);}
+  G.onChange&&G.onChange({left,r,c,full:G.at.filter(Boolean).length===n*n/2});}
+function clearTgt(G){G.B.cells.forEach(c=>c.classList.remove('tgt','nogo'));}
+function turn(G,i,fromBoard){
+  if(!fromBoard){G.rot[i]=(G.rot[i]+1)%4;G.moved&&G.moved();draw(G);const t=G.tray.querySelector('[data-i="'+i+'"]');if(t)t.classList.add('spin');return;}
+  const d=G.at[i];G.at[i]=null;
+  for(let k=1;k<=4;k++){const r=(G.rot[i]+k)%4;if(placeDom(G,i,d.a,r)){G.moved&&G.moved();draw(G);return;}}
+  G.at[i]=d;draw(G);}
+let dragging=false;
+document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault();},{passive:false});
+function grab(G,el,i,fromBoard){
+  el.addEventListener('pointerdown',e=>{if(G.done||(e.button&&e.button!==0))return;if(fromBoard||e.pointerType==='mouse')e.preventDefault();
+    const sx=e.clientX,sy=e.clientY;let ghost=null,anchor=-1,ok=false;const touch=e.pointerType!=='mouse';
+    const cw=G.B.board.getBoundingClientRect().width/G.n;const r=G.rot[i],v=r&1;
+    try{el.setPointerCapture(e.pointerId);}catch(_){}
+    const move=ev=>{if(ghost===false)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(!ghost){if(Math.hypot(dx,dy)<7)return;if(!fromBoard&&touch&&Math.abs(dx)>Math.abs(dy)*1.2){ghost=false;return;}dragging=true;
+        ghost=document.createElement('div');ghost.className='ghost'+(v?' v':'');ghost.style.width=(v?cw:2*cw)+'px';ghost.style.height=(v?2*cw:cw)+'px';
+        ghost.innerHTML=domHTML(fromBoard?G.at[i]:oriented(G,i,r));document.body.appendChild(ghost);el.classList.add('drag');}
+      const br=G.B.board.getBoundingClientRect(),w=v?cw:2*cw,h=v?2*cw:cw;
+      const gx=ev.clientX-w/2,gy=ev.clientY-h/2-(touch?cw*.55:0);
+      ghost.style.left=gx+'px';ghost.style.top=gy+'px';
+      const col=Math.floor((gx+cw/2-br.left)/cw),row=Math.floor((gy+cw/2-br.top)/cw);
+      clearTgt(G);anchor=-1;ok=false;
+      if(col>=0&&row>=0&&col<G.n&&row<G.n){anchor=row*G.n+col;const b=fits(G,anchor,r,fromBoard?i:-1);ok=b>=0;
+        if(ok){G.B.cells[anchor].classList.add('tgt');G.B.cells[b].classList.add('tgt');}else G.B.cells[anchor].classList.add('nogo');}};
+    const up=ev=>{dragging=false;el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
+      clearTgt(G);
+      if(ghost===false)return;if(!ghost){if(ev.type==='pointerup')turn(G,i,fromBoard);return;}
+      ghost.remove();
+      if(ev.type==='pointerup'&&anchor>=0&&ok){if(fromBoard)G.at[i]=null;placeDom(G,i,anchor,r);G.moved&&G.moved();}
+      else if(fromBoard&&anchor<0){G.at[i]=null;G.moved&&G.moved();}
+      draw(G);};
+    el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
+    if(!fromBoard){const o=occ(G,-1);for(let c=0;c<G.n*G.n;c++){if(o[c]<0&&placeDom(G,i,c,G.rot[i])){G.moved&&G.moved();draw(G);return;}}}else{G.at[i]=null;G.moved&&G.moved();draw(G);}}});
+}
 
 /* ================= MAKE ================= */
-const M={n:4,doms:[],pins:[],locked:null,els:[],B:null};
+const ALL=[];for(let x=0;x<=6;x++)for(let y=x;y<=6;y++)ALL.push({va:x,vb:y});
+const M={n:4,doms:ALL,at:[],rot:[],pins:[],play:false,locked:null,B:null,tray:$('mTray')};
 let worker=null;
 function getWorker(){if(worker)return worker;const src=$('solverSrc').textContent+
  '\nonmessage=e=>{const r=lockUnique(e.data.n,e.data.doms,e.data.limit);postMessage(r);};';
  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));return worker;}
-function mNew(){M.doms=randomBoard(M.n);M.pins=[];M.locked=null;mDraw();$('mMsg').textContent='';$('mMsg').className='msg';$('sendBox').hidden=true;}
-function mDraw(){M.B=buildBoard($('mBoardWrap'),M.n);M.els=M.doms.map((d,i)=>{const el=document.createElement('div');el.className='dom edit';
-  el.innerHTML='<div class="domin">'+halfHTML(d.va,'button')+halfHTML(d.vb,'button')+'</div>';placeEl(M.B,M.n,d,el);M.B.board.appendChild(el);
-  el.querySelectorAll('.half').forEach((h,k)=>{h.type='button';h.setAttribute('aria-label','Change dots');h.onclick=()=>mBump(i,k);});return el;});mRefresh();}
-function mBump(i,k){const d=M.doms[i];if(k)d.vb=(d.vb+1)%7;else d.va=(d.va+1)%7;
-  const el=M.els[i];el.querySelector('.domin').innerHTML=halfHTML(d.va,'button')+halfHTML(d.vb,'button');
-  el.querySelectorAll('.half').forEach((h,kk)=>{h.type='button';h.setAttribute('aria-label','Change dots');h.onclick=()=>mBump(i,kk);});
-  M.pins=[];M.locked=null;$('sendBox').hidden=true;mRefresh();}
-function mRefresh(){const s=sums(M.n,M.doms);M.B.rs.forEach((e,i)=>e.firstChild.textContent=s.r[i]);M.B.cs.forEach((e,i)=>e.firstChild.textContent=s.c[i]);
-  const cnt={};M.doms.forEach(d=>cnt[key(d)]=(cnt[key(d)]||0)+1);let dup=null;
-  M.els.forEach((el,i)=>{const isD=cnt[key(M.doms[i])]>1;el.classList.toggle('dup',isD);if(isD&&!dup)dup=M.doms[i];el.classList.toggle('pin',M.pins.includes(i));});
-  $('bCheck').disabled=!!dup;
-  if(dup){$('mMsg').textContent='Two dominoes are the same ('+Math.min(dup.va,dup.vb)+'|'+Math.max(dup.va,dup.vb)+'). Change one: every domino must be different.';$('mMsg').className='msg bad';}
-  else if(!M.locked){$('mMsg').textContent='';$('mMsg').className='msg';}}
+function mReset(){M.at=ALL.map(()=>null);M.rot=ALL.map(()=>0);M.pins=[];M.locked=null;M.B=buildBoard($('mBoardWrap'),M.n);$('sendBox').hidden=true;draw(M);}
+M.moved=()=>{if(M.locked||M.pins.length){M.locked=null;M.pins=[];$('sendBox').hidden=true;}};
+M.onChange=st=>{const placed=M.at.filter(Boolean).length,need=M.n*M.n/2;
+  $('bCheck').disabled=!st.full;$('bClear').disabled=!placed;$('bFill').disabled=st.full;
+  if(!M.locked){$('mMsg').className='msg';$('mMsg').textContent=st.full?'Board full. Tap Check it.':(placed?(need-placed)+' more to go.':'Drag dominoes from below onto the board, or tap 🎲 Fill.');}};
+function mFill(){const n=M.n,N=n*n,o=occ(M,-1);let budget=40000;
+  const free=()=>ALL.map((_,i)=>i).filter(i=>!M.at[i]).sort(()=>Math.random()-.5);
+  const added=[];
+  (function rec(){if(--budget<0)return false;const c=o.indexOf(-1);if(c<0)return true;
+    const dirs=[];if(c%n+1<n&&o[c+1]<0)dirs.push(1);if(c+n<N&&o[c+n]<0)dirs.push(n);dirs.sort(()=>Math.random()-.5);
+    for(const s of dirs){const i=free()[0];const r=(s===1?0:1)+(Math.random()<.5?0:2);
+      const or=oriented(M,i,r);M.at[i]={a:c,b:c+s,va:or.va,vb:or.vb};M.rot[i]=r;o[c]=o[c+s]=i;added.push(i);
+      if(rec())return true;M.at[i]=null;o[c]=o[c+s]=-1;added.pop();}
+    return false;})()||added.forEach(i=>M.at[i]=null);
+  M.moved();draw(M);
+  if(M.at.filter(Boolean).length<n*n/2){$('mMsg').className='msg bad';$('mMsg').textContent='Some gaps can’t fit a domino. Move a piece and try again.';}}
+function placedList(){const L=[];M.at.forEach((d,i)=>{if(d)L.push({i,a:d.a,b:d.b,va:d.va,vb:d.vb});});L.sort((x,y)=>x.a-y.a);return L;}
 function mCheck(){$('bCheck').disabled=true;$('mMsg').className='msg';$('mMsg').textContent='Checking every possible answer…';
+  const L=placedList();
   const w=getWorker();w.onmessage=e=>{const r=e.data;$('bCheck').disabled=false;
-   if(!r.ok){$('mMsg').className='msg bad';$('mMsg').textContent='We couldn’t prove it has one answer. Try changing a few dots.';return;}
-   M.pins=r.pins;M.locked=encode(M.n,M.doms,M.pins);mRefresh();
+   if(!r.ok){$('mMsg').className='msg bad';$('mMsg').textContent='We couldn’t prove it has one answer. Try swapping a few dominoes.';return;}
+   M.pins=r.pins.map(k=>L[k].i);M.locked=encode(M.n,L,r.pins);draw(M);
    const k=r.pins.length,feel=r.nodes<400?'Gentle':r.nodes<5000?'Tricky':'Tough';
    $('mMsg').className='msg ok';$('mMsg').textContent='✓ Only one answer.';
    $('sendInfo').textContent=(k?('We locked '+k+' domino'+(k>1?'es':'')+' 🔒 so there’s only one answer. '):'')+'Feels: '+feel+'.';
    $('sendBox').hidden=false;if(!$('iName').value)$('iName').value=savedName();
    $('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});};
-  w.postMessage({n:M.n,doms:M.doms,limit:1500000});}
+  w.postMessage({n:M.n,doms:L.map(d=>({a:d.a,b:d.b,va:d.va,vb:d.vb})),limit:1500000});}
 function linkFor(){const p=new URLSearchParams();p.set('p',M.locked);const nm=$('iName').value.trim().slice(0,16),nt=$('iNote').value.trim().slice(0,60);
   if(nm)p.set('by',nm);if(nt)p.set('m',nt);return location.origin+location.pathname+'?'+p.toString();}
-async function share(text,url,msgEl){const full=text+' '+url;
-  try{if(navigator.share){await navigator.share({text,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{await navigator.clipboard.writeText(full);msgEl.className='msg ok';msgEl.textContent='Link copied. Paste it to your friend.';}
-  catch(e){msgEl.className='msg';msgEl.textContent=full;}}
 function mSend(){const nm=$('iName').value.trim();if(nm)lsS('hd-name',JSON.stringify(nm));
   share((nm||'Someone')+' made you a puzzle 🧩 Can you solve it?',linkFor(),$('sendMsg'));}
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.n=+b.dataset.n;mNew();});
-$('bNew').onclick=mNew;$('bCheck').onclick=mCheck;$('bSend').onclick=mSend;
-$('bTry').onclick=()=>{const nm=$('iName').value.trim(),nt=$('iNote').value.trim();pStart(decode(M.locked),nm,nt);window.scrollTo(0,0);};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.n=+b.dataset.n;mReset();});
+$('bClear').onclick=mReset;$('bFill').onclick=mFill;$('bCheck').onclick=mCheck;$('bSend').onclick=mSend;
+$('bTry').onclick=()=>{pStart(decode(M.locked),$('iName').value.trim(),$('iNote').value.trim());window.scrollTo(0,0);};
 
 /* ================= PLAY ================= */
-const P={n:4,doms:[],pins:[],at:[],rot:[],t0:0,tick:null,done:false,B:null,from:'',secs:0};
-// rot: 0 = across a|b, 1 = down a/b, 2 = across b|a, 3 = down b/a
-function oriented(i,r){const d=P.doms[i];return r<2?{va:d.va,vb:d.vb}:{va:d.vb,vb:d.va};}
-function fits(c,r,skip){const n=P.n,b=(r&1)?c+n:c+1;if(c<0||c>=n*n)return -1;if((r&1)?b>=n*n:c%n===n-1)return -1;
-  const o=occ(skip);return (o[c]>=0||o[b]>=0)?-1:b;}
-function occ(skip){const o=new Array(P.n*P.n).fill(-1);P.at.forEach((d,i)=>{if(d&&i!==skip){o[d.a]=i;o[d.b]=i;}});return o;}
-function pStart(data,by,note){P.n=data.n;P.doms=data.doms;P.pins=data.pins;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);
-  const s=sums(P.n,P.doms);P.rows=s.r;P.cols=s.c;
-  P.at=P.doms.map((d,i)=>P.pins.includes(i)?{a:d.a,b:d.b,va:d.va,vb:d.vb}:null);
+const P={play:true,n:4,doms:[],at:[],rot:[],pins:[],t0:0,tick:null,done:false,B:null,tray:$('pTray'),from:'',secs:0};
+P.moved=()=>{if(!P.t0)pTimer();};
+P.onChange=st=>{$('pLeft').innerHTML=st.left?'Left <b>'+st.left+'</b>':'';$('pTrayHead').hidden=!st.left;
+  if(P.done)return;
+  if(!st.left&&st.r.every((v,i)=>v===P.rows[i])&&st.c.every((v,i)=>v===P.cols[i]))pWin();
+  else if(!st.left){$('pMsg').className='msg bad';$('pMsg').textContent='Not quite. Drag a domino off the board to try again.';}
+  else{$('pMsg').className='msg';$('pMsg').textContent='Every row and column must add up to its number.';}};
+function pStart(data,by,note){P.n=data.n;P.doms=data.doms.map(d=>({va:d.va,vb:d.vb}));P.pins=data.pins;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);
+  const s=sums(P.n,data.doms);P.rows=s.r;P.cols=s.c;
+  P.at=data.doms.map((d,i)=>P.pins.includes(i)?{a:d.a,b:d.b,va:d.va,vb:d.vb}:null);
   P.rot=P.doms.map(()=>Math.random()<.5?0:2);
   $('make').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('pDone').hidden=true;$('pTime').textContent='0:00';
   $('title').textContent=by?by+'’s puzzle':'Your puzzle';
   $('pFrom').textContent=by||'A friend';$('pNote').hidden=!note;$('pNote').textContent=note||'';
   document.title=(by?by+'’s':'A')+' puzzle · Make a Puzzle';
-  P.B=buildBoard($('pBoardWrap'),P.n);pDraw();}
-function pDraw(){P.B.board.querySelectorAll('.dom').forEach(e=>e.remove());
-  P.at.forEach((d,i)=>{if(!d)return;const el=document.createElement('div');const pin=P.pins.includes(i);
-   el.className='dom'+(pin?' pin':(P.done?'':' live'));el.innerHTML=domHTML(d);placeEl(P.B,P.n,d,el);
-   if(!pin&&!P.done)grab(el,i,true);P.B.board.appendChild(el);});
-  const tr=$('tray');tr.innerHTML='';let left=0;
-  P.doms.forEach((d,i)=>{if(P.at[i])return;left++;const b=document.createElement('button');b.type='button';
-   const o=oriented(i,P.rot[i]);b.className='tdom'+((P.rot[i]&1)?' v':'');b.dataset.i=i;
-   b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb+'. Drag to the board, tap to turn.');
-   b.innerHTML=domHTML(o);grab(b,i,false);tr.appendChild(b);});
-  $('pLeft').innerHTML=left?'Left <b>'+left+'</b>':'';document.querySelector('.trayHead').hidden=!left;
-  const n=P.n,r=new Array(n).fill(0),c=new Array(n).fill(0),rf=new Array(n).fill(0),cf=new Array(n).fill(0);
-  P.at.forEach(d=>{if(!d)return;[[d.a,d.va],[d.b,d.vb]].forEach(([x,v])=>{const rr=Math.floor(x/n),cc=x%n;r[rr]+=v;c[cc]+=v;rf[rr]++;cf[cc]++;});});
-  const cls=(v,f,t)=>'sum'+(v>t||(f===n&&v!==t)?' over':(f===n?' ok':''));
-  P.B.rs.forEach((e,i)=>{e.firstChild.textContent=P.rows[i];e.className=cls(r[i],rf[i],P.rows[i]);});
-  P.B.cs.forEach((e,i)=>{e.firstChild.textContent=P.cols[i];e.className=cls(c[i],cf[i],P.cols[i]);});
-  if(!left&&!P.done&&r.every((v,i)=>v===P.rows[i])&&c.every((v,i)=>v===P.cols[i]))pWin();
-  else if(!left&&!P.done){$('pMsg').className='msg bad';$('pMsg').textContent='Not quite. Drag a domino off the board to try again.';}
-  else if(!P.done){$('pMsg').className='msg';$('pMsg').textContent='Every row and column must add up to its number.';}}
-function clearTgt(){P.B.cells.forEach(c=>c.classList.remove('tgt','nogo'));}
-function placeDom(i,c,r){const b=fits(c,r,i);if(b<0)return false;const o=oriented(i,r);P.at[i]={a:c,b,va:o.va,vb:o.vb};P.rot[i]=r;if(!P.t0)pTimer();return true;}
-function turn(i,fromBoard){
-  if(!fromBoard){P.rot[i]=(P.rot[i]+1)%4;pDraw();const t=$('tray').querySelector('[data-i="'+i+'"]');if(t)t.classList.add('spin');return;}
-  const d=P.at[i];P.at[i]=null;
-  for(let k=1;k<=4;k++){const r=(P.rot[i]+k)%4;if(placeDom(i,d.a,r)){pDraw();return;}}
-  P.at[i]=d;pDraw();}
-function grab(el,i,fromBoard){
-  el.addEventListener('pointerdown',e=>{if(P.done||(e.button&&e.button!==0))return;e.preventDefault();
-    const sx=e.clientX,sy=e.clientY;let ghost=null,anchor=-1,ok=false;const touch=e.pointerType!=='mouse';
-    const rect=P.B.board.getBoundingClientRect(),cw=rect.width/P.n;const r=P.rot[i],v=r&1;
-    try{el.setPointerCapture(e.pointerId);}catch(_){}
-    const move=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;
-      if(!ghost){if(Math.hypot(dx,dy)<7)return;
-        ghost=document.createElement('div');ghost.className='ghost'+(v?' v':'');ghost.style.width=(v?cw:2*cw)+'px';ghost.style.height=(v?2*cw:cw)+'px';
-        ghost.innerHTML=domHTML(fromBoard?P.at[i]:oriented(i,r));document.body.appendChild(ghost);el.classList.add('drag');}
-      const br=P.B.board.getBoundingClientRect(),w=v?cw:2*cw,h=v?2*cw:cw;
-      const gx=ev.clientX-w/2,gy=ev.clientY-h/2-(touch?cw*.55:0);
-      ghost.style.left=gx+'px';ghost.style.top=gy+'px';
-      const col=Math.floor((gx+cw/2-br.left)/cw),row=Math.floor((gy+cw/2-br.top)/cw);
-      clearTgt();anchor=-1;ok=false;
-      if(col>=0&&row>=0&&col<P.n&&row<P.n){anchor=row*P.n+col;const b=fits(anchor,r,fromBoard?i:-1);ok=b>=0;
-        if(ok){P.B.cells[anchor].classList.add('tgt');P.B.cells[b].classList.add('tgt');}else P.B.cells[anchor].classList.add('nogo');}};
-    const up=ev=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
-      clearTgt();
-      if(!ghost){if(ev.type==='pointerup')turn(i,fromBoard);return;}
-      ghost.remove();
-      if(ev.type==='pointerup'&&anchor>=0&&ok){if(fromBoard)P.at[i]=null;placeDom(i,anchor,r);}
-      else if(fromBoard&&anchor<0)P.at[i]=null; // dragged off the board: back to the tray
-      pDraw();};
-    el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
-    if(!fromBoard){const o=occ(-1);for(let c=0;c<P.n*P.n;c++){if(o[c]<0&&placeDom(i,c,P.rot[i])){pDraw();return;}}}else{P.at[i]=null;pDraw();}}});
-}
+  P.B=buildBoard($('pBoardWrap'),P.n);draw(P);}
 function pTimer(){P.t0=Date.now();P.tick=setInterval(()=>{$('pTime').textContent=fmt(Math.floor((Date.now()-P.t0)/1000));},500);}
 function pWin(){P.done=true;clearInterval(P.tick);const secs=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;P.secs=secs;
   $('pTime').textContent=fmt(secs);$('dTime').textContent=fmt(secs);
   $('dLine').textContent=P.from?('Send '+P.from+' your time, or make them one back.'):'Send your time back, or make one of your own.';
   $('pMsg').className='msg ok';$('pMsg').textContent='Every row and column adds up!';$('pDone').hidden=false;
-  P.B.board.querySelectorAll('.dom').forEach(e=>e.classList.remove('live'));
-  setTimeout(()=>$('pDone').scrollIntoView({behavior:'smooth',block:'center'}),60);}
+  setTimeout(()=>{P.B.board.querySelectorAll('.dom').forEach(e=>e.classList.remove('live'));$('pDone').scrollIntoView({behavior:'smooth',block:'center'});},60);}
 $('bTell').onclick=()=>share('I solved '+(P.from?P.from+'’s':'your')+' puzzle in '+fmt(P.secs)+' 🧩 Make me one back:',location.origin+location.pathname,$('tellMsg'));
 
 /* ---------- start ---------- */
 const q=new URLSearchParams(location.search);
+mReset();
 if(q.get('p')){try{pStart(decode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60));}
-  catch(e){$('mMsg').className='msg bad';$('mMsg').textContent='That puzzle link looks broken. Make a new one below!';mNew();}}
-else mNew();
+  catch(e){$('mMsg').className='msg bad';$('mMsg').textContent='That puzzle link looks broken. Make a new one!';}}
 $('bBack').href=location.pathname;
 window.__mk={M,P,encode,decode};
 })();
