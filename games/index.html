@@ -1601,8 +1601,8 @@ const cards=[...document.querySelectorAll('.shelfsec:not(.trend) a.game')],secs=
 const played=a=>!!a.querySelector('.lvls i.done');
 // see-all per section
 secs.forEach(sec=>{const gs=[...sec.querySelectorAll('a.game')];gs.forEach((g,i)=>{if(i>=SHOW)g.classList.add('more');});
-  if(gs.length>SHOW){const b=document.createElement('button');b.type='button';b.className='seeall';b.textContent=`See all ${gs.length}`;
-    b.onclick=()=>{const o=sec.classList.toggle('open');b.textContent=o?'Show fewer':`See all ${gs.length}`;};sec.querySelector('.shelf').after(b);}});
+  if(gs.length>SHOW){const b=document.createElement('button');b.type='button';b.className='seeall';b.textContent='See all';
+    b.onclick=()=>{const o=sec.classList.toggle('open');b.textContent=o?'Show fewer':'See all';};sec.querySelector('.shelf').after(b);}});
 // filters
 const F=[['all','All'],['new','New'],['todo','Not played'],['secNum','Number'],['secWord','Word'],['secCards','Cards & dice'],['secBrain','Brain'],['secSport','Sports'],['secBoard','Board']];
 let f='all',q='';
