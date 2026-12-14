@@ -627,7 +627,7 @@ function loadWords(){if(WORDS)return Promise.resolve(WORDS);if(WPROM)return WPRO
     sc.onerror=()=>{WPROM=null;no(new Error('words'));};document.head.appendChild(sc);});
   return WPROM;}
 const inDict=w=>!!(WORDS&&WORDS.d[w.length]&&WORDS.d[w.length].has(w));
-const bxOf=(n,r,c)=>n===4?(r>>1)*2+(c>>1):-1;
+const bxOf=(n,r,c)=>-1;   // made puzzles use columns only (no 2×2 boxes)
 const distinct=w=>new Set(w).size===w.length;
 function grade(g,a){const r=new Array(g.length).fill('x'),c={};
   for(let i=0;i<g.length;i++){if(g[i]===a[i])r[i]='g';else c[a[i]]=(c[a[i]]||0)+1;}
@@ -664,23 +664,23 @@ function wBuild(){const n=W.n,g=$('wGrid');g.innerHTML='';g.style.setProperty('-
   buildKb($('wKb'),wPress,wDel,wNext,'Next');wRender();}
 function wClash(r,c){const n=W.n,ch=W.rows[r][c];if(!ch)return false;
   for(let rr=0;rr<n;rr++)for(let cc=0;cc<n;cc++){if(rr===r&&cc===c)continue;if(W.rows[rr][cc]!==ch)continue;
-    if(rr===r||cc===c)return true;const b=bxOf(n,r,c);if(b>=0&&bxOf(n,rr,cc)===b)return true;}return false;}
+    if(rr!==r&&cc===c)return true;}return false;}
 const rowWord=r=>W.rows[r].join('');
-function rowState(r){const w=rowWord(r);if(w.length<W.n)return 'part';if(!WORDS)return 'full';if(!inDict(w))return 'bad';if(!distinct(w))return 'rep';return 'ok';}
+function rowState(r){const w=rowWord(r);if(w.length<W.n)return 'part';if(!WORDS)return 'full';if(!inDict(w))return 'bad';return 'ok';}
 function wRender(){const n=W.n;
   document.querySelectorAll('#wGrid .rc').forEach(e=>{const r=+e.dataset.r,c=+e.dataset.c,ch=W.rows[r][c],st=rowState(r);
     let cl='rc'+(e.classList.contains('alt')?' alt':'')+(r===W.sel&&!W.order?' sel':'')+(isDiag(r,c)?' dg':'');
     if(wClash(r,c))cl+=' cf';else if(st==='ok')cl+=' ok';else if(st==='bad'||st==='rep')cl+=' nw';
     e.className=cl;e.textContent=ch;e.setAttribute('aria-label','Row '+(r+1)+' letter '+(c+1)+(ch?' '+ch:' empty'));});
   const bad=[];let full=true,clash=false;
-  for(let r=0;r<n;r++){const st=rowState(r);if(st==='part')full=false;else if(st==='bad')bad.push('“'+rowWord(r).toUpperCase()+'” isn’t in our word list');else if(st==='rep')bad.push('Row '+(r+1)+' repeats a letter');}
+  for(let r=0;r<n;r++){const st=rowState(r);if(st==='part')full=false;else if(st==='bad')bad.push('“'+rowWord(r).toUpperCase()+'” isn’t in our word list')}
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(wClash(r,c))clash=true;
   const m=$('wMsg');
   if(W.order){}
-  else if(clash){m.className='msg bad';m.textContent='Red letters repeat in a row, column'+(n===4?' or box':'')+'. Change one.';}
+  else if(clash){m.className='msg bad';m.textContent='Red letters repeat in a column. Change one.';}
   else if(bad.length){m.className='msg bad';m.textContent=bad[0]+'.';}
   else if(full){m.className='msg ok';m.textContent='All rows are words. Tap Check it.';}
-  else{m.className='msg';m.textContent='Row '+(W.sel+1)+': type a '+n+'-letter word. No letter can repeat in a column'+(n===4?' or box':'')+'.';}
+  else{m.className='msg';m.textContent='Row '+(W.sel+1)+': type a '+n+'-letter word. A letter can’t repeat in a column.';}
   $('wCheck').disabled=!full||clash||bad.length>0||!WORDS;
   $('wClear').disabled=W.rows.every((row,r)=>row.every((ch,c)=>!ch||isDiag(r,c)));}
 function wPress(ch){const n=W.n,r=W.sel;for(let c=0;c<n;c++){if(isDiag(r,c))continue;if(!W.rows[r][c]){W.rows[r][c]=ch;wUnlock();wRender();if(rowWord(r).length===n&&rowState(r)==='ok')setTimeout(wNext,150);return;}}}
@@ -691,7 +691,7 @@ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(docu
   if(MODE==='lineup'&&!$('make').hidden&&!$('wKb').hidden){if(/^[a-z]$/i.test(e.key)){wPress(e.key.toLowerCase());e.preventDefault();}else if(e.key==='Backspace'){wDel();e.preventDefault();}else if(e.key==='Enter'){wNext();e.preventDefault();}return;}
   if(GP&&!GP.done&&!$('play').hidden){if(/^[a-z]$/i.test(e.key)){gPress(e.key.toLowerCase());e.preventDefault();}else if(e.key==='Backspace'){gDel();e.preventDefault();}else if(e.key==='Enter'){gEnter();e.preventDefault();}}});
 // can `word` go in row r? (its own letters distinct, the diagonal letter, no repeats in columns or boxes with the other rows)
-function wFits(r,word,rows){const n=W.n;if(!distinct(word))return false;
+function wFits(r,word,rows){const n=W.n;
   for(let c=0;c<n;c++){const ch=word[c];if(isDiag(r,c)&&W.secret[r]!==ch)return false;
     for(let rr=0;rr<n;rr++){if(rr===r)continue;const o=rows[rr]||(W.secret?W.secret.split('').map((x,k)=>k===rr?x:''):null);if(!o)continue;
       for(let cc=0;cc<n;cc++){if(o[cc]!==ch)continue;if(cc===c)return false;const b=bxOf(n,r,c);if(b>=0&&bxOf(n,rr,cc)===b)return false;}}}
@@ -708,12 +708,14 @@ async function wIdeas(){await loadWords();const n=W.n,r=W.sel,rows=otherRows(r),
   $('wSugg').querySelectorAll('button').forEach(b=>b.onclick=()=>{W.rows[r]=b.dataset.w.split('');wUnlock();wNext();});}
 $('wIdeas').onclick=wIdeas;
 async function wFill(){await loadWords();const n=W.n,rows=W.rows.map(x=>x.join(''));
-  const keep=rows.map((w,r)=>w.length===n&&inDict(w)&&distinct(w)&&!W.rows[r].some((_,c)=>wClash(r,c)));
-  const cur=rows.map((w,r)=>keep[r]?w:null);let budget=80000;const pools={};
-  for(let r=0;r<n;r++)if(!keep[r]){const c=WORDS.c[n].slice().sort(()=>Math.random()-.5),a=WORDS.all[n].slice().sort(()=>Math.random()-.5).slice(0,3000);pools[r]=c.concat(a);}
-  const order=[...Array(n).keys()].filter(r=>!keep[r]);
-  (function rec(k){if(k===order.length)return true;const r=order[k];
-    for(const w of pools[r]){if(--budget<0)return false;if(!wFits(r,w,cur))continue;cur[r]=w;if(rec(k+1))return true;cur[r]=null;if(budget<0)return false;}return false;})(0);
+  const keep=rows.map((w,r)=>w.length===n&&inDict(w)&&!W.rows[r].some((_,c)=>wClash(r,c)));
+  const order=[...Array(n).keys()].filter(r=>!keep[r]);let cur;
+  // common words first (LineUp's own answers); only reach into the full word list if that fails
+  for(const wide of [false,true]){cur=rows.map((w,r)=>keep[r]?w:null);let budget=60000;const pools={};
+    for(const r of order){const c=WORDS.c[n].slice().sort(()=>Math.random()-.5);pools[r]=wide?c.concat(WORDS.all[n].slice().sort(()=>Math.random()-.5).slice(0,3000)):c;}
+    const ok=(function rec(k){if(k===order.length)return true;const r=order[k];
+      for(const w of pools[r]){if(--budget<0)return false;if(!wFits(r,w,cur))continue;cur[r]=w;if(rec(k+1))return true;cur[r]=null;if(budget<0)return false;}return false;})(0);
+    if(ok)break;}
   let missed=0;for(let r=0;r<n;r++){if(cur[r])W.rows[r]=cur[r].split('');else missed++;}
   wUnlock();wIdeasClear();wRender();
   if(missed){$('wMsg').className='msg bad';$('wMsg').textContent='Couldn’t fill every row around your words. Change a row or the secret word and try again.';}}
@@ -766,7 +768,7 @@ function gRender(){const n=GP.n,done=GP.done;
   $('pKb').hidden=done;$('pHist').hidden=done;
   const left=GP.w.filter((_,k)=>!gSolved(k)).length;$('pLeft').innerHTML=left&&!done?'Rows left <b>'+left+'</b>':'';
   if(done)return;const m=$('pWMsg'),clash=GP.typed.some((ch,k)=>!gGiven(GP.row*n+k)&&gClash(GP.row,k,ch));
-  if(clash){m.className='msg bad';m.textContent='A red letter repeats one already fixed in its column'+(n===4?' or box':'')+'.';}
+  if(clash){m.className='msg bad';m.textContent='A red letter repeats one already fixed in its column.';}
   else{m.className='msg';m.textContent=GP.typed.every(Boolean)?'Tap Enter to check row '+(GP.row+1)+'.':'Row '+(GP.row+1)+': guess the word. Tap a row to switch. Wrong guesses add 5 s.';}}
 function gPick(r){if(!GP||GP.done)return;if(gSolved(r)){$('pWMsg').textContent='Row '+(r+1)+' is solved.';return;}GP.row=r;gFresh();gRender();}
 function gSlot(){for(let c=0;c<GP.n;c++)if(!GP.typed[c])return c;return -1;}
