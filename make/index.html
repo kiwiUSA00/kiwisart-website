@@ -89,6 +89,15 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .meter{display:flex;gap:14px;font:700 .85rem var(--body);color:var(--mute);margin:0 0 12px}.meter b{color:var(--ink);font-size:1.05rem}
 .done{text-align:center}.done h2{font:900 1.6rem var(--body);margin:4px 0}
 .steps{list-style:none;margin:0 0 16px;padding:0;display:flex;gap:6px;flex-wrap:wrap}.steps li{flex:1 1 0;min-width:0;display:flex;gap:6px;align-items:center;font:700 .8rem/1.2 var(--body);color:var(--mute)}.steps li b{flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.75rem}
+.sent{border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.sentTop{display:flex;gap:12px;align-items:center}
+.sentTop .ok{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font:900 1.5rem var(--body);animation:pop .35s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:none}}
+.sentTop h3{margin:0;font:900 1.25rem var(--body)}.sentTop p{margin:2px 0 0;font:600 .85rem var(--body);color:var(--mute)}
+.linkrow{display:flex;gap:8px;margin-top:12px}.linkrow input{flex:1;min-width:0;font-size:.85rem;padding:8px 10px}
+.nexts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nx{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font:800 .85rem/1.2 var(--body);text-align:left}
+.nx b{font-size:1.3rem}
 .minebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px;padding:10px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font:800 .92rem var(--body);box-shadow:0 3px 0 var(--ink)}
 .minebar b{color:var(--mute);font-weight:800}
 .btn.back{min-height:38px;padding:4px 14px;margin:0 0 12px}
@@ -151,6 +160,18 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
    <label class="f" for="iNote">Message (optional)</label><input class="t" id="iNote" maxlength="60" placeholder="Bet you can’t do it in 2 minutes">
    <div class="row" style="margin-top:12px"><button class="btn gold" id="bSend" type="button">📨 Send to a friend</button><button class="btn" id="bTry" type="button">Try it</button></div>
    <p class="msg" id="sendMsg"></p>
+  </div>
+  <div class="panel sent" id="sentBox" hidden>
+   <div class="sentTop"><span class="ok">✓</span><div><h3 id="sentH">Puzzle sent!</h3><p id="sentLine">You’ll see who solves it, and their times, in Your puzzles.</p></div></div>
+   <div class="linkrow"><input class="t" id="sentUrl" readonly aria-label="Puzzle link"><button class="btn" id="bCopy" type="button">Copy</button></div>
+   <h4 class="eyebrow" style="margin:14px 0 8px">What next?</h4>
+   <div class="nexts">
+    <button class="nx" id="nxAgain" type="button"><b>📨</b><span>Send to someone else</span></button>
+    <a class="nx" id="nxMine" href="#mine"><b>📬</b><span>See who solves it</span></a>
+    <button class="nx" id="nxNew" type="button"><b>✏️</b><span>Make another puzzle</span></button>
+    <a class="nx" href="/tally/"><b>🎲</b><span>Play today’s Tally</span></a>
+   </div>
+   <p class="msg" id="sentMsg"></p>
   </div>
   <div class="trayHead" id="mTrayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Swipe · drag up · tap to turn</span></div>
   <div class="tray small" id="mTray"></div>
@@ -305,10 +326,11 @@ function decode(t){const b=b64d(t);if(b[0]!==1)throw 0;const n=b[1];if(n<4||n>6)
     if(f&2)pins.push(doms.length);doms.push({a,b:bb,va,vb});}
   return {n,doms,pins};}
 function sums(n,doms){const r=new Array(n).fill(0),c=new Array(n).fill(0);doms.forEach(d=>{r[Math.floor(d.a/n)]+=d.va;c[d.a%n]+=d.va;r[Math.floor(d.b/n)]+=d.vb;c[d.b%n]+=d.vb;});return {r,c};}
+// returns 'shared' | 'copied' | 'shown' | 'cancel'
 async function share(text,url,msgEl){const full=text+' '+url;
-  try{if(navigator.share){await navigator.share({text,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{await navigator.clipboard.writeText(full);msgEl.className='msg ok';msgEl.textContent='Link copied. Paste it to your friend.';}
-  catch(e){msgEl.className='msg';msgEl.textContent=full;}}
+  try{if(navigator.share){await navigator.share({text,url});return 'shared';}}catch(e){if(e&&e.name==='AbortError')return 'cancel';}
+  try{await navigator.clipboard.writeText(full);msgEl.className='msg ok';msgEl.textContent='Link copied. Paste it to your friend.';return 'copied';}
+  catch(e){msgEl.className='msg';msgEl.textContent=full;return 'shown';}}
 
 /* ================= shared drag-and-drop board =================
    G: {n, doms:[{va,vb}], at:[{a,b,va,vb}|null], rot:[0..3], pins:[], locked:bool, rows, cols (targets, play only), B, tray, done, onChange}
@@ -415,9 +437,9 @@ let worker=null;
 function getWorker(){if(worker)return worker;const src=$('solverSrc').textContent+
  '\nonmessage=e=>{const r=lockUnique(e.data.n,e.data.doms,e.data.limit,e.data.blocked);postMessage(r);};';
  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));return worker;}
-function mReset(){mTrayShow(true);M.at=ALL.map(()=>null);M.rot=ALL.map(()=>0);M.pins=[];M.locked=null;M.B=buildBoard($('mBoardWrap'),M.n);$('sendBox').hidden=true;draw(M);}
+function mReset(){mTrayShow(true);$('sentBox').hidden=true;$('bCheck').parentElement.hidden=false;$('bCopy').textContent='Copy';M.at=ALL.map(()=>null);M.rot=ALL.map(()=>0);M.pins=[];M.locked=null;M.B=buildBoard($('mBoardWrap'),M.n);$('sendBox').hidden=true;draw(M);}
 function mTrayShow(on){$('mTray').hidden=!on;$('mTrayHead').hidden=!on;}
-M.moved=()=>{if(M.locked||M.pins.length){M.locked=null;M.pins=[];M.code=null;$('sendBox').hidden=true;mTrayShow(true);}};
+M.moved=()=>{if(M.locked||M.pins.length){M.locked=null;M.pins=[];M.code=null;$('sendBox').hidden=true;$('sentBox').hidden=true;$('bCheck').parentElement.hidden=false;mTrayShow(true);}};
 ['iName','iNote'].forEach(id=>$(id).addEventListener('focus',e=>{const el=e.target;setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){}},350);}));
 M.onChange=st=>{const placed=M.at.filter(Boolean).length,need=Math.floor(M.n*M.n/2);
   $('bCheck').disabled=!st.full;$('bClear').disabled=!placed;$('bFill').disabled=st.full;
@@ -456,9 +478,18 @@ async function mSend(){const nm=$('iName').value.trim(),nt=$('iNote').value.trim
   try{if(!M.code)M.code=await rpc('make_create',{p_pid:myPid(),p_data:M.locked,p_size:M.n,p_level:M.level,p_by:nm,p_note:nt});
     url=location.origin+location.pathname+'?c='+M.code;lsS('ka-make-sent','1');}
   catch(e){url=linkFor();}   // offline: fall back to a link that carries the puzzle itself
-  b.disabled=false;
-  await share((nm||'Someone')+' made you a puzzle 🧩 Can you solve it?',url,$('sendMsg'));
+  b.disabled=false;M.url=url;
+  const how=await share((nm||'Someone')+' made you a puzzle 🧩 Can you solve it?',url,$('sendMsg'));
+  if(how!=='cancel')showSent(how,!!M.code);
   if(M.code)loadMine();}
+function showSent(how,saved){$('sendBox').hidden=true;$('bCheck').parentElement.hidden=true;$('mMsg').textContent='';$('sentBox').hidden=false;$('sentUrl').value=M.url;$('sentMsg').textContent='';
+  $('sentH').textContent=how==='shared'?'Puzzle sent!':'Link ready!';
+  $('sentLine').textContent=(how==='shared'?'':'Paste it to a friend in any chat. ')+(saved?'You’ll see who solves it, and their times, in Your puzzles.':'This link has no leaderboard because we couldn’t reach the server.');
+  $('nxMine').hidden=!saved;
+  setTimeout(()=>$('sentBox').scrollIntoView({behavior:'smooth',block:'center'}),80);}
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('sentUrl').value);$('bCopy').textContent='Copied ✓';}catch(e){$('sentUrl').select();}};
+$('nxAgain').onclick=async()=>{const nm=$('iName').value.trim();const how=await share((nm||'Someone')+' made you a puzzle 🧩 Can you solve it?',M.url,$('sentMsg'));if(how==='shared'){$('sentMsg').className='msg ok';$('sentMsg').textContent='Sent again ✓';}};
+$('nxNew').onclick=()=>{mReset();window.scrollTo({top:0,behavior:'smooth'});};
 document.querySelectorAll('#segSize button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segSize button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.n=+b.dataset.n;mReset();});
 $('bClear').onclick=mReset;$('bFill').onclick=mFill;$('bCheck').onclick=mCheck;$('bSend').onclick=mSend;
 $('bTry').onclick=()=>{pStart(decode(M.locked),$('iName').value.trim(),$('iNote').value.trim(),{trial:true});window.scrollTo(0,0);};
