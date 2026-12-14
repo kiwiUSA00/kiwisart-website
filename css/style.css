@@ -983,3 +983,12 @@ h1 .badge-sold { font-size: 0.8rem; padding: 4px 10px; }
   .games-promo { grid-template-columns: 1fr; gap: 24px; }
   .games-promo-art { order: -1; padding: 20px; }
 }
+
+/* Homepage: colouring promo */
+.colour-promo-section { padding: 56px 0; text-align: center; }
+.colour-promo-section .lede { margin: 0 auto 28px; max-width: 560px; }
+.colour-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.colour-card { display: block; text-decoration: none; color: inherit; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.colour-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.colour-card span { display: block; padding: 10px 8px 12px; font-weight: 600; }
+@media (max-width: 720px) { .colour-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
