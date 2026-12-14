@@ -1618,8 +1618,8 @@ $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();apply(
 $('clearQ').onclick=()=>{q='';$('q').value='';f='all';apply();};
 // today card: how many games you've played today, your best streak, and what to play next
 function today(){const n=cards.filter(played).length,tot=cards.length;let stk=0;document.querySelectorAll('.lvls .stk').forEach(b=>{const v=parseInt(b.textContent.replace(/\D/g,''))||0;if(v>stk)stk=v;});
-  const next=cards.find(a=>!played(a));const box=$('todayCard');const pct=Math.round(n/tot*100);
-  box.innerHTML=`<div class="ring" style="--p:${pct}" role="img" aria-label="${n} of ${tot} games played today"><b>${n}<small>/${tot}</small></b></div><div class="tx"><b>${n?(n===tot?'Every game played today!':'Today: '+n+' of '+tot+' played'):'Today’s puzzles are ready'}</b>${stk>1?`<span class="st">🔥 ${stk}-day streak</span>`:''}<span>${next?'Up next: '+next.querySelector('h2').textContent:'Come back tomorrow for new puzzles.'}</span></div>${next?`<a class="btn" href="${next.getAttribute('href')}">Play</a>`:''}`;}
+  const next=cards.find(a=>!played(a));const box=$('todayCard');
+  box.innerHTML=`<div class="ring" style="--p:${n?100:0}" role="img" aria-label="${n} ${n===1?'game':'games'} played today"><b>${n}</b></div><div class="tx"><b>${n?(n===tot?'Every game played today!':'Today: '+n+' played'):'Today’s puzzles are ready'}</b>${stk>1?`<span class="st">🔥 ${stk}-day streak</span>`:''}<span>${next?'Up next: '+next.querySelector('h2').textContent:'Come back tomorrow for new puzzles.'}</span></div>${next?`<a class="btn" href="${next.getAttribute('href')}">Play</a>`:''}`;}
 today();apply();
 // short date so it fits beside the app button
 try{$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}catch(e){}
