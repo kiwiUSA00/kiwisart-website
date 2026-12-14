@@ -89,6 +89,31 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .meter{display:flex;gap:14px;font:700 .85rem var(--body);color:var(--mute);margin:0 0 12px}.meter b{color:var(--ink);font-size:1.05rem}
 .done{text-align:center}.done h2{font:900 1.6rem var(--body);margin:4px 0}
 .steps{list-style:none;margin:0 0 16px;padding:0;display:flex;gap:6px;flex-wrap:wrap}.steps li{flex:1 1 0;min-width:0;display:flex;gap:6px;align-items:center;font:700 .8rem/1.2 var(--body);color:var(--mute)}.steps li b{flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.75rem}
+.inbox .ih{font:900 1rem var(--body)}
+.newpill{background:var(--bad);color:#fff;border-radius:999px;padding:2px 10px;font:800 .75rem var(--body)}
+.pz{display:block;text-decoration:none;color:inherit;border-top:1.5px solid var(--line);padding:10px 0 8px}
+.pz:first-child{border-top:0}
+.pz .t1{display:flex;justify-content:space-between;gap:8px;font:800 .9rem var(--body)}
+.pz .t1 small{font:700 .75rem var(--body);color:var(--mute)}
+.pz .t2{font:600 .82rem var(--body);color:var(--mute);margin-top:2px}
+.pz .nw{display:inline-block;background:var(--bad);color:#fff;border-radius:6px;padding:0 5px;font:800 .66rem var(--body);margin-right:4px;vertical-align:1px}
+.mineMore{font:800 .82rem var(--body);background:none;border:0;padding:6px 0 0;color:var(--mute);text-decoration:underline}
+.lb{text-align:left}
+#pBoardList{padding:8px 12px;font:600 .85rem var(--body);box-shadow:0 3px 0 var(--ink);margin:0 0 12px}
+.lb h3{margin:0 0 6px;font:900 .95rem var(--body)}
+.lb ol{margin:0;padding:0;list-style:none}
+.lb li{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:10px;font:700 .9rem var(--body)}
+.lb li:nth-child(odd){background:rgba(120,140,170,.1)}
+.lb li.me{background:#fff3c4;color:#141414}
+.lb li .rk{width:1.6rem;font-weight:900;color:var(--mute)}.lb li.me .rk{color:#141414}
+.lb li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb li .tm{font-weight:900}.lb li small{font-weight:700;opacity:.7}
+.lb .lbnote{margin:6px 0 0;font:600 .75rem var(--body);color:var(--mute)}
+#dBoard{margin:12px 0}
+.nameRow{display:flex;gap:8px;margin:0 0 10px}.nameRow input{flex:1;min-width:0}
+.meter{align-items:center}.hintb{margin-left:auto;min-height:36px;padding:4px 12px;font-size:.82rem}
+.lvnote{margin:6px 0 0;font:600 .8rem var(--body);color:var(--mute);min-height:1.2em}
+#segLv button{padding:6px 14px}
 .foot{text-align:center;color:var(--mute);font-size:.8rem;margin-top:22px}.foot a{color:inherit}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.shake{animation:shake .25s 2}
 </style></head><body>
@@ -100,9 +125,13 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 
  <!-- MAKE -->
  <section id="make">
+  <div class="panel inbox" id="mine" hidden>
+   <div class="row" style="justify-content:space-between"><b class="ih">📬 Your puzzles</b><span class="newpill" id="mineNew" hidden></span></div>
+   <div id="mineList"></div>
+  </div>
   <ol class="steps"><li><b>1</b>Fill the board</li><li><b>2</b>Check it</li><li><b>3</b>Send it</li></ol>
   <div class="row" style="justify-content:space-between;margin-bottom:14px">
-   <div class="seg" role="group" aria-label="Size"><button type="button" data-n="4" aria-pressed="true">4×4</button><button type="button" data-n="5" aria-pressed="false">5×5</button><button type="button" data-n="6" aria-pressed="false">6×6</button></div>
+   <div class="seg" id="segSize" role="group" aria-label="Size"><button type="button" data-n="4" aria-pressed="true">4×4</button><button type="button" data-n="5" aria-pressed="false">5×5</button><button type="button" data-n="6" aria-pressed="false">6×6</button></div>
    <div class="row"><button class="btn" id="bClear" type="button">Clear</button><button class="btn" id="bFill" type="button">🎲 Fill</button></div>
   </div>
   <div class="bwrap" id="mBoardWrap"></div>
@@ -110,6 +139,9 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <div class="row"><button class="btn primary" id="bCheck" type="button" disabled>Check it</button></div>
   <div class="panel" id="sendBox" hidden>
    <div id="sendInfo" style="font-weight:700"></div>
+   <label class="f">How hard?</label>
+   <div class="seg" id="segLv" role="group" aria-label="How hard"><button type="button" data-lv="easy" aria-pressed="false">Easy</button><button type="button" data-lv="normal" aria-pressed="true">Normal</button><button type="button" data-lv="hard" aria-pressed="false">Hard</button></div>
+   <p class="lvnote" id="lvNote"></p>
    <label class="f" for="iName">Your name</label><input class="t" id="iName" maxlength="16" autocomplete="nickname" placeholder="So they know it’s from you">
    <label class="f" for="iNote">Message (optional)</label><input class="t" id="iNote" maxlength="60" placeholder="Bet you can’t do it in 2 minutes">
    <div class="row" style="margin-top:12px"><button class="btn gold" id="bSend" type="button">📨 Send to a friend</button><button class="btn" id="bTry" type="button">Try it</button></div>
@@ -121,8 +153,9 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 
  <!-- PLAY -->
  <section id="play" hidden>
-  <div class="from"><span class="big">🧩</span><div><b id="pFrom">A friend</b> made this puzzle for you.<q id="pNote" hidden></q></div></div>
-  <div class="meter"><span>Time <b id="pTime">0:00</b></span><span id="pLeft"></span></div>
+  <div class="from"><span class="big">🧩</span><div><span id="pFromLine"><b id="pFrom">A friend</b> made this puzzle for you.</span><q id="pNote" hidden></q></div></div>
+  <div class="panel lb" id="pBoardList" hidden></div>
+  <div class="meter"><span>Time <b id="pTime">0:00</b></span><span id="pLeft"></span><button class="btn hintb" id="bHint" type="button">💡 Hint</button></div>
   <div class="bwrap" id="pBoardWrap"></div>
   <div class="trayHead" id="pTrayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Swipe · drag up · tap to turn</span></div>
   <div class="tray" id="pTray"></div>
@@ -130,6 +163,8 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <div class="panel done" id="pDone" hidden>
    <div style="font-size:2rem">🎉</div><h2>Solved in <span id="dTime"></span></h2>
    <p id="dLine" style="margin:0 0 10px"></p>
+   <form class="nameRow" id="dNameRow" hidden><input class="t" id="dName" maxlength="16" autocomplete="nickname" placeholder="Your name"><button class="btn primary" type="submit">Add my time</button></form>
+   <div class="lb" id="dBoard" hidden></div>
    <div class="row" style="justify-content:center"><button class="btn gold" id="bTell" type="button">📨 Tell them</button><a class="btn primary" id="bBack" href="/make/" style="text-decoration:none;display:inline-grid;place-items:center">✏️ Make one back</a></div>
    <p style="margin:12px 0 0"><a href="/tally/" style="color:inherit;font-weight:800">Play today’s Tally ›</a></p>
    <p class="msg" id="tellMsg"></p>
@@ -229,6 +264,21 @@ function buildBoard(wrap,n){const bl=blockedOf(n);
 function placeEl(n,d,el){const r=Math.floor(d.a/n),c=d.a%n,v=d.b===d.a+n;
   el.classList.toggle('v',v);el.style.left=(c/n*100)+'%';el.style.top=(r/n*100)+'%';
   el.style.width=((v?1:2)/n*100)+'%';el.style.height=((v?2:1)/n*100)+'%';}
+/* ---------- server (Supabase, same project as the other games) ---------- */
+const SB={url:'https://azdlmhgpjdasrcuoboia.supabase.co',key:'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv'};
+function rpc(fn,body){return fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(r=>r.json().then(j=>{if(!r.ok)throw new Error((j&&j.message)||'Something went wrong');return j;}));}
+function myPid(){let p=lsG('hd-pid');if(p&&p.charAt(0)==='"'){try{p=JSON.parse(p)}catch(e){p=null}}
+  if(!p||!/^[0-9a-f]{12,}$/.test(p)){p=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');lsS('hd-pid',p);}return p;}
+const HINTS={4:1,5:2,6:3}, EXTRA={4:{easy:2,normal:1,hard:0},5:{easy:3,normal:1,hard:0},6:{easy:4,normal:2,hard:0}};
+const LVNOTE={easy:'A few extra dominoes start in place.',normal:'Some extra help to get going.',hard:'Only the dominoes needed for one answer.'};
+function ago(t){const s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);return s<90?'just now':s<5400?Math.round(s/60)+' min ago':s<129600?Math.round(s/3600)+' h ago':Math.round(s/86400)+' days ago';}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function scoreTxt(x){return fmt(x.secs)+(x.hints?' <small>+'+x.hints+' hint'+(x.hints>1?'s':'')+'</small>':'');}
+function boardHTML(list,title,meName){if(!list.length)return '';
+  return (title?'<h3>'+title+'</h3>':'')+'<ol>'+list.slice(0,10).map((x,k)=>'<li class="'+(x.me?'me':'')+'"><span class="rk">'+(k+1)+'</span><span class="nm">'+esc(x.name)+(x.me?' (you)':'')+'</span><span class="tm">'+scoreTxt(x)+'</span></li>').join('')+'</ol>'+
+   (list.length>10?'<p class="lbnote">+'+(list.length-10)+' more</p>':'')+'<p class="lbnote">Ranked by time; each hint adds 30 seconds.</p>';}
+
 /* ---------- link format ---------- */
 function b64e(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);return Array.from(s,ch=>ch.charCodeAt(0));}
@@ -264,6 +314,7 @@ function draw(G){const n=G.n;G.B.board.querySelectorAll('.dom').forEach(e=>e.rem
    b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb+'. Drag to the board, tap to turn.');
    b.innerHTML=domHTML(o);grab(G,b,i,false);G.tray.appendChild(b);});
   const r=new Array(n).fill(0),c=new Array(n).fill(0),rf=new Array(n).fill(0),cf=new Array(n).fill(0);
+  blockedOf(n).forEach(x=>{rf[Math.floor(x/n)]++;cf[x%n]++;});
   G.at.forEach(d=>{if(!d)return;[[d.a,d.va],[d.b,d.vb]].forEach(([x,v])=>{const rr=Math.floor(x/n),cc=x%n;r[rr]+=v;c[cc]+=v;rf[rr]++;cf[cc]++;});});
   if(G.play){const cls=(v,f,t)=>'sum'+(v>t||(f===n&&v!==t)?' over':(f===n?' ok':''));
     G.B.rs.forEach((e,i)=>{e.firstChild.textContent=G.rows[i];e.className=cls(r[i],rf[i],G.rows[i]);});
@@ -345,14 +396,14 @@ function grab(G,el,i,fromBoard){
 
 /* ================= MAKE ================= */
 const ALL=[];for(let x=0;x<=6;x++)for(let y=x;y<=6;y++)ALL.push({va:x,vb:y});
-const M={n:4,doms:ALL,at:[],rot:[],pins:[],play:false,locked:null,B:null,tray:$('mTray')};
+const M={n:4,doms:ALL,at:[],rot:[],pins:[],play:false,locked:null,B:null,tray:$('mTray'),base:[],extra:[],L:null,level:'normal',code:null};
 let worker=null;
 function getWorker(){if(worker)return worker;const src=$('solverSrc').textContent+
  '\nonmessage=e=>{const r=lockUnique(e.data.n,e.data.doms,e.data.limit,e.data.blocked);postMessage(r);};';
  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));return worker;}
 function mReset(){mTrayShow(true);M.at=ALL.map(()=>null);M.rot=ALL.map(()=>0);M.pins=[];M.locked=null;M.B=buildBoard($('mBoardWrap'),M.n);$('sendBox').hidden=true;draw(M);}
 function mTrayShow(on){$('mTray').hidden=!on;$('mTrayHead').hidden=!on;}
-M.moved=()=>{if(M.locked||M.pins.length){M.locked=null;M.pins=[];$('sendBox').hidden=true;mTrayShow(true);}};
+M.moved=()=>{if(M.locked||M.pins.length){M.locked=null;M.pins=[];M.code=null;$('sendBox').hidden=true;mTrayShow(true);}};
 ['iName','iNote'].forEach(id=>$(id).addEventListener('focus',e=>{const el=e.target;setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){}},350);}));
 M.onChange=st=>{const placed=M.at.filter(Boolean).length,need=Math.floor(M.n*M.n/2);
   $('bCheck').disabled=!st.full;$('bClear').disabled=!placed;$('bFill').disabled=st.full;
@@ -373,51 +424,102 @@ function mCheck(){$('bCheck').disabled=true;$('mMsg').className='msg';$('mMsg').
   const L=placedList();
   const w=getWorker();w.onmessage=e=>{const r=e.data;$('bCheck').disabled=false;
    if(!r.ok){$('mMsg').className='msg bad';$('mMsg').textContent='We couldn’t prove it has one answer. Try swapping a few dominoes.';return;}
-   M.pins=r.pins.map(k=>L[k].i);M.locked=encode(M.n,L,r.pins);draw(M);
-   const k=r.pins.length,feel=r.nodes<400?'Gentle':r.nodes<5000?'Tricky':'Tough';
+   M.L=L;M.base=r.pins.slice();M.extra=L.map((_,k)=>k).filter(k=>!r.pins.includes(k)).sort(()=>Math.random()-.5);M.feel=r.nodes<400?'Gentle':r.nodes<5000?'Tricky':'Tough';
+   setLevel(M.level);
    $('mMsg').className='msg ok';$('mMsg').textContent='✓ Only one answer.';
-   $('sendInfo').textContent=(k?('We locked '+k+' domino'+(k>1?'es':'')+' 🔒 so there’s only one answer. '):'')+'Feels: '+feel+'.';
    $('sendBox').hidden=false;mTrayShow(false);if(!$('iName').value)$('iName').value=savedName();
    $('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});};
   w.postMessage({n:M.n,blocked:blockedOf(M.n),doms:L.map(d=>({a:d.a,b:d.b,va:d.va,vb:d.vb})),limit:1500000});}
+function setLevel(lv){M.level=lv;M.code=null;document.querySelectorAll('#segLv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
+  if(!M.L)return;const k=M.base.concat(M.extra.slice(0,EXTRA[M.n][lv]));M.pins=k.map(j=>M.L[j].i);M.locked=encode(M.n,M.L,k);draw(M);
+  $('sendInfo').textContent=k.length+' domino'+(k.length>1?'es':'')+' 🔒 start in place. Your friend gets '+HINTS[M.n]+' hint'+(HINTS[M.n]>1?'s':'')+'.';
+  $('lvNote').textContent=LVNOTE[lv]+(lv==='hard'?' Feels: '+M.feel+'.':'');}
+document.querySelectorAll('#segLv button').forEach(b=>b.onclick=()=>setLevel(b.dataset.lv));
 function linkFor(){const p=new URLSearchParams();p.set('p',M.locked);const nm=$('iName').value.trim().slice(0,16),nt=$('iNote').value.trim().slice(0,60);
   if(nm)p.set('by',nm);if(nt)p.set('m',nt);return location.origin+location.pathname+'?'+p.toString();}
-function mSend(){const nm=$('iName').value.trim();if(nm)lsS('hd-name',JSON.stringify(nm));
-  share((nm||'Someone')+' made you a puzzle 🧩 Can you solve it?',linkFor(),$('sendMsg'));}
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.n=+b.dataset.n;mReset();});
+async function mSend(){const nm=$('iName').value.trim(),nt=$('iNote').value.trim();if(nm)lsS('hd-name',JSON.stringify(nm));
+  const b=$('bSend');b.disabled=true;let url;
+  try{if(!M.code)M.code=await rpc('make_create',{p_pid:myPid(),p_data:M.locked,p_size:M.n,p_level:M.level,p_by:nm,p_note:nt});
+    url=location.origin+location.pathname+'?c='+M.code;lsS('ka-make-sent','1');}
+  catch(e){url=linkFor();}   // offline: fall back to a link that carries the puzzle itself
+  b.disabled=false;
+  await share((nm||'Someone')+' made you a puzzle 🧩 Can you solve it?',url,$('sendMsg'));
+  if(M.code)loadMine();}
+document.querySelectorAll('#segSize button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segSize button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.n=+b.dataset.n;mReset();});
 $('bClear').onclick=mReset;$('bFill').onclick=mFill;$('bCheck').onclick=mCheck;$('bSend').onclick=mSend;
-$('bTry').onclick=()=>{pStart(decode(M.locked),$('iName').value.trim(),$('iNote').value.trim());window.scrollTo(0,0);};
+$('bTry').onclick=()=>{pStart(decode(M.locked),$('iName').value.trim(),$('iNote').value.trim(),{trial:true});window.scrollTo(0,0);};
+/* ---------- the maker's inbox ---------- */
+function seenAt(){return +lsG('ka-make-seen')||0;}
+async function loadMine(){if(!lsG('ka-make-sent'))return;let list;try{list=await rpc('make_mine',{p_pid:myPid()});}catch(e){return;}
+  if(!Array.isArray(list)||!list.length)return;const seen=seenAt();let nNew=0;
+  const rows=list.map(p=>{const sv=p.solves||[],fresh=sv.filter(x=>new Date(x.at).getTime()>seen);nNew+=fresh.length;
+    const best=sv.slice().sort((a,b)=>(a.secs+a.hints*30)-(b.secs+b.hints*30))[0];
+    const who=sv.slice(0,3).map(x=>(new Date(x.at).getTime()>seen?'<span class="nw">NEW</span>':'')+esc(x.name)+' '+scoreTxt(x)).join(' · ');
+    return '<a class="pz" href="?c='+p.code+'"><div class="t1"><span>'+p.size+'×'+p.size+' · '+(p.level[0].toUpperCase()+p.level.slice(1))+'</span><small>sent '+ago(p.created_at)+'</small></div>'+
+      '<div class="t2">'+(sv.length?(sv.length+' solved · best '+esc(best.name)+' '+fmt(best.secs)+(sv.length?'<br>'+who:'')):'No solves yet. Send it to more friends!')+'</div></a>';});
+  $('mineList').innerHTML=rows.slice(0,3).join('')+(rows.length>3?'<div id="mineRest" hidden>'+rows.slice(3).join('')+'</div><button class="mineMore" type="button" id="mineMore">Show all '+rows.length+'</button>':'');
+  if($('mineMore'))$('mineMore').onclick=()=>{$('mineRest').hidden=false;$('mineMore').remove();};
+  $('mineNew').hidden=!nNew;$('mineNew').textContent=nNew+' new';$('mine').hidden=false;
+  lsS('ka-make-seen',String(Date.now()));}
 
 /* ================= PLAY ================= */
-const P={play:true,n:4,doms:[],at:[],rot:[],pins:[],t0:0,tick:null,done:false,B:null,tray:$('pTray'),from:'',secs:0};
+const P={play:true,n:4,doms:[],at:[],rot:[],pins:[],t0:0,tick:null,done:false,B:null,tray:$('pTray'),from:'',secs:0,sol:[],hints:0,hintsLeft:0,code:null,mine:false,trial:false,solves:[]};
 P.moved=()=>{if(!P.t0)pTimer();};
-P.onChange=st=>{$('pLeft').innerHTML=st.left?'Left <b>'+st.left+'</b>':'';$('pTrayHead').hidden=!st.left;
+P.onChange=st=>{$('pLeft').innerHTML=st.left?'Left <b>'+st.left+'</b>':'';$('pTrayHead').hidden=!st.left;$('pTray').hidden=!st.left;
   if(P.done)return;
   if(!st.left&&st.r.every((v,i)=>v===P.rows[i])&&st.c.every((v,i)=>v===P.cols[i]))pWin();
   else if(!st.left){$('pMsg').className='msg bad';$('pMsg').textContent='Not quite. Drag a domino off the board to try again.';}
   else{$('pMsg').className='msg';$('pMsg').textContent='Every row and column must add up. Drag to move or swap, tap to turn.';}};
-function pStart(data,by,note){P.n=data.n;P.doms=data.doms.map(d=>({va:d.va,vb:d.vb}));P.pins=data.pins;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);
+function pStart(data,by,note,o){o=o||{};P.code=o.code||null;P.mine=!!o.mine;P.trial=!!o.trial;P.solves=o.solves||[];P.sol=data.doms;P.hints=0;P.rank=0;P.hintsLeft=HINTS[data.n]||1;P.n=data.n;P.doms=data.doms.map(d=>({va:d.va,vb:d.vb}));P.pins=data.pins;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);
   const s=sums(P.n,data.doms);P.rows=s.r;P.cols=s.c;
   P.at=data.doms.map((d,i)=>P.pins.includes(i)?{a:d.a,b:d.b,va:d.va,vb:d.vb}:null);
   P.rot=P.doms.map(()=>Math.random()<.5?0:2);
   $('make').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('pDone').hidden=true;$('pTime').textContent='0:00';
   $('title').textContent=by?by+'’s puzzle':'Your puzzle';
   $('pFrom').textContent=by||'A friend';$('pNote').hidden=!note;$('pNote').textContent=note||'';
+  if(P.mine||P.trial){$('pFromLine').innerHTML=P.trial?'<b>Try your puzzle.</b> This run doesn’t count.':'<b>This is your puzzle.</b> Your plays don’t count. Send it to more friends!';}
+  $('pBoardList').hidden=!P.solves.length;if(P.solves.length){const b=P.solves[0];$('pBoardList').innerHTML='👥 <b>'+P.solves.length+' solved</b> · best '+esc(b.name)+' '+scoreTxt(b)+(P.mine?'':' · can you beat it?');}
+  hintLabel();
   document.title=(by?by+'’s':'A')+' puzzle · Make a Puzzle';
   P.B=buildBoard($('pBoardWrap'),P.n);draw(P);}
+function hintLabel(){$('bHint').textContent='💡 Hint · '+P.hintsLeft;$('bHint').disabled=P.done||P.hintsLeft<1;}
+function pHint(){if(P.done||P.hintsLeft<1)return;
+  const k=P.sol.findIndex((d,i)=>!P.pins.includes(i)&&!(P.at[i]&&P.at[i].a===d.a&&P.at[i].b===d.b&&P.at[i].va===d.va));
+  if(k<0)return;const d=P.sol[k];
+  P.at.forEach((x,i)=>{if(x&&i!==k&&!P.pins.includes(i)&&[x.a,x.b].some(c=>c===d.a||c===d.b))P.at[i]=null;});
+  P.at[k]={a:d.a,b:d.b,va:d.va,vb:d.vb};P.pins.push(k);P.hints++;P.hintsLeft--;if(!P.t0)pTimer();hintLabel();draw(P);
+  const el=P.B.board.querySelector('.dom[data-i="'+k+'"]');if(el)el.classList.add('spin');}
+$('bHint').onclick=pHint;
 function pTimer(){P.t0=Date.now();P.tick=setInterval(()=>{$('pTime').textContent=fmt(Math.floor((Date.now()-P.t0)/1000));},500);}
 function pWin(){P.done=true;clearInterval(P.tick);const secs=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;P.secs=secs;
-  $('pTime').textContent=fmt(secs);$('dTime').textContent=fmt(secs);
-  $('dLine').textContent=P.from?('Send '+P.from+' your time, or make them one back.'):'Send your time back, or make one of your own.';
+  $('pTime').textContent=fmt(secs);$('dTime').innerHTML=fmt(secs)+(P.hints?' <small style="font-size:.6em">+'+P.hints+' hint'+(P.hints>1?'s':'')+'</small>':'');hintLabel();
+  $('dLine').textContent=P.mine||P.trial?'Nice! Now send it to some friends.':(P.from?('Tell '+P.from+' how you did, or make them one back.'):'Send your time back, or make one of your own.');
+  $('dBoard').hidden=true;$('dNameRow').hidden=true;
+  if(P.code&&!P.mine){const nm=savedName();if(nm)postSolve(nm);else{$('dNameRow').hidden=false;}}
+  else if(P.code&&P.mine&&P.solves.length){$('dBoard').hidden=false;$('dBoard').innerHTML=boardHTML(P.solves,'👥 Friends who solved it');}
   $('pMsg').className='msg ok';$('pMsg').textContent='Every row and column adds up!';$('pDone').hidden=false;
   setTimeout(()=>{P.B.board.querySelectorAll('.dom').forEach(e=>e.classList.remove('live'));$('pDone').scrollIntoView({behavior:'smooth',block:'center'});},60);}
-$('bTell').onclick=()=>share('I solved '+(P.from?P.from+'’s':'your')+' puzzle in '+fmt(P.secs)+' 🧩 Make me one back:',location.origin+location.pathname,$('tellMsg'));
+async function postSolve(nm){$('dNameRow').hidden=true;lsS('hd-name',JSON.stringify(nm));
+  try{const g=await rpc('make_solve',{p_code:P.code,p_pid:myPid(),p_name:nm,p_secs:P.secs,p_hints:P.hints});P.solves=(g&&g.solves)||[];
+    P.rank=P.solves.findIndex(x=>x.me)+1;
+    $('dBoard').hidden=false;$('dBoard').innerHTML=boardHTML(P.solves,P.rank?('You’re #'+P.rank+' of '+P.solves.length):'Results');}
+  catch(e){$('tellMsg').className='msg bad';$('tellMsg').textContent='Couldn’t save your time ('+e.message+').';}}
+$('dNameRow').onsubmit=e=>{e.preventDefault();const v=$('dName').value.replace(/[<>]/g,'').trim().slice(0,16);if(!v){$('dName').focus();return;}postSolve(v);};
+const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+$('bTell').onclick=()=>{const who=P.from?P.from+'’s':'your',hint=P.hints?' with '+P.hints+' hint'+(P.hints>1?'s':''):'',rk=P.rank&&P.solves.length>1?' ('+ord(P.rank)+' of '+P.solves.length+')':'';
+  const url=P.code?location.origin+location.pathname+'?c='+P.code:location.origin+location.pathname;
+  share('I solved '+who+' puzzle in '+fmt(P.secs)+hint+rk+' 🧩 Can you beat me?',url,$('tellMsg'));};
 
 /* ---------- start ---------- */
 const q=new URLSearchParams(location.search);
 mReset();
-if(q.get('p')){try{pStart(decode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60));}
-  catch(e){$('mMsg').className='msg bad';$('mMsg').textContent='That puzzle link looks broken. Make a new one!';}}
+if(q.get('c')){const code=q.get('c').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);$('make').hidden=true;$('tagline').textContent='Loading the puzzle…';
+  rpc('make_get',{p_code:code,p_pid:myPid()}).then(g=>{if(!g)throw new Error('not found');$('tagline').textContent='Build a Tally. Stump a friend.';
+    pStart(decode(g.data),g.by||'',g.note||'',{code:g.code,mine:g.mine,solves:g.solves||[]});})
+  .catch(()=>{$('make').hidden=false;$('tagline').textContent='Build a Tally. Stump a friend.';$('mMsg').className='msg bad';$('mMsg').textContent='We couldn’t find that puzzle. Make a new one!';loadMine();});}
+else if(q.get('p')){try{pStart(decode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60));}
+  catch(e){$('mMsg').className='msg bad';$('mMsg').textContent='That puzzle link looks broken. Make a new one!';loadMine();}}
+else loadMine();
 $('bBack').href=location.pathname;
 window.__mk={M,P,encode,decode};
 })();

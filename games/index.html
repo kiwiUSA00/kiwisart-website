@@ -169,8 +169,16 @@ section.mine:not(.on){display:none!important}
 <a class="mkcard" id="mkCard" href="/make/" aria-label="Make a Puzzle: build one and stump a friend">
   <span class="mkart" aria-hidden="true"><b class="d1"><i></i><i></i></b><b class="d2"><i></i><i></i></b></span>
   <span class="mktx"><small>New · for friends</small><b>✏️ Make a Puzzle</b><span>Build one. Stump a friend.</span></span>
-  <span class="mkgo">Make ›</span>
+  <span class="mkgo">Make ›</span><span class="mkbadge" id="mkBadge" hidden></span>
 </a>
+<script>
+/* "N new" on the Make a Puzzle card when friends have solved this player's puzzles */
+(function(){try{if(!localStorage.getItem('ka-make-sent'))return;var p=localStorage.getItem('hd-pid')||'';if(p.charAt(0)==='"')p=JSON.parse(p);if(!p)return;
+ var seen=+localStorage.getItem('ka-make-seen')||0,U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
+ fetch(U+'/rest/v1/rpc/make_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:p})})
+ .then(function(r){return r.json()}).then(function(L){if(!Array.isArray(L))return;var n=0;L.forEach(function(x){(x.solves||[]).forEach(function(s){if(new Date(s.at).getTime()>seen)n++;});});
+  if(n){var b=document.getElementById('mkBadge');b.textContent='🔔 '+n+' new';b.hidden=false;document.querySelector('#mkCard .mktx span').textContent=n===1?'A friend solved your puzzle!':n+' friends solved your puzzles!';}}).catch(function(){});}catch(e){}})();
+</script>
 <style>
 .mkcard{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border:2px solid #141414;border-radius:20px;box-shadow:0 4px 0 #141414;text-decoration:none;color:#141414;
  background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.45) 1.5px,transparent 2px) 0 0/16px 16px,linear-gradient(135deg,#ffe08a,#ffb4cf 60%,#c9b6ff);transition:transform .1s}
@@ -185,6 +193,7 @@ section.mine:not(.on){display:none!important}
 .mktx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .mktx small{font:800 .66rem var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .mktx b{font:900 1.05rem var(--body)}.mktx span{font:600 .82rem var(--body)}
+.mkcard{position:relative}.mkbadge{position:absolute;top:-10px;right:12px;background:#d6382d;color:#fff;border:2px solid #141414;border-radius:999px;padding:1px 9px;font:800 .75rem var(--body)}
 .mkgo{flex:none;padding:7px 14px;border-radius:999px;background:#141414;color:#fff;font:800 .85rem var(--body)}
 </style>
   <div class="hsearch"><label class="hq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="vh">Search games</span><input id="q" type="search" placeholder="Search games" autocomplete="off"></label></div>
