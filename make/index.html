@@ -108,8 +108,6 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <div class="bwrap" id="mBoardWrap"></div>
   <p class="msg" id="mMsg"></p>
   <div class="row"><button class="btn primary" id="bCheck" type="button" disabled>Check it</button></div>
-  <div class="trayHead" id="mTrayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Swipe · drag up · tap to turn</span></div>
-  <div class="tray small" id="mTray"></div>
   <div class="panel" id="sendBox" hidden>
    <div id="sendInfo" style="font-weight:700"></div>
    <label class="f" for="iName">Your name</label><input class="t" id="iName" maxlength="16" autocomplete="nickname" placeholder="So they know it’s from you">
@@ -117,6 +115,8 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
    <div class="row" style="margin-top:12px"><button class="btn gold" id="bSend" type="button">📨 Send to a friend</button><button class="btn" id="bTry" type="button">Try it</button></div>
    <p class="msg" id="sendMsg"></p>
   </div>
+  <div class="trayHead" id="mTrayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Swipe · drag up · tap to turn</span></div>
+  <div class="tray small" id="mTray"></div>
  </section>
 
  <!-- PLAY -->
@@ -350,8 +350,10 @@ let worker=null;
 function getWorker(){if(worker)return worker;const src=$('solverSrc').textContent+
  '\nonmessage=e=>{const r=lockUnique(e.data.n,e.data.doms,e.data.limit,e.data.blocked);postMessage(r);};';
  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));return worker;}
-function mReset(){M.at=ALL.map(()=>null);M.rot=ALL.map(()=>0);M.pins=[];M.locked=null;M.B=buildBoard($('mBoardWrap'),M.n);$('sendBox').hidden=true;draw(M);}
-M.moved=()=>{if(M.locked||M.pins.length){M.locked=null;M.pins=[];$('sendBox').hidden=true;}};
+function mReset(){mTrayShow(true);M.at=ALL.map(()=>null);M.rot=ALL.map(()=>0);M.pins=[];M.locked=null;M.B=buildBoard($('mBoardWrap'),M.n);$('sendBox').hidden=true;draw(M);}
+function mTrayShow(on){$('mTray').hidden=!on;$('mTrayHead').hidden=!on;}
+M.moved=()=>{if(M.locked||M.pins.length){M.locked=null;M.pins=[];$('sendBox').hidden=true;mTrayShow(true);}};
+['iName','iNote'].forEach(id=>$(id).addEventListener('focus',e=>{const el=e.target;setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){}},350);}));
 M.onChange=st=>{const placed=M.at.filter(Boolean).length,need=Math.floor(M.n*M.n/2);
   $('bCheck').disabled=!st.full;$('bClear').disabled=!placed;$('bFill').disabled=st.full;
   if(!M.locked){$('mMsg').className='msg';$('mMsg').textContent=st.full?'Board full. Tap Check it.':(placed?(need-placed)+' more to go.':'Drag dominoes from below onto the board, or tap 🎲 Fill.');}};
@@ -375,7 +377,7 @@ function mCheck(){$('bCheck').disabled=true;$('mMsg').className='msg';$('mMsg').
    const k=r.pins.length,feel=r.nodes<400?'Gentle':r.nodes<5000?'Tricky':'Tough';
    $('mMsg').className='msg ok';$('mMsg').textContent='✓ Only one answer.';
    $('sendInfo').textContent=(k?('We locked '+k+' domino'+(k>1?'es':'')+' 🔒 so there’s only one answer. '):'')+'Feels: '+feel+'.';
-   $('sendBox').hidden=false;if(!$('iName').value)$('iName').value=savedName();
+   $('sendBox').hidden=false;mTrayShow(false);if(!$('iName').value)$('iName').value=savedName();
    $('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});};
   w.postMessage({n:M.n,blocked:blockedOf(M.n),doms:L.map(d=>({a:d.a,b:d.b,va:d.va,vb:d.vb})),limit:1500000});}
 function linkFor(){const p=new URLSearchParams();p.set('p',M.locked);const nm=$('iName').value.trim().slice(0,16),nt=$('iNote').value.trim().slice(0,60);
