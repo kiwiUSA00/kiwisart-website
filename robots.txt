@@ -58,6 +58,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /shut/
 Allow: /rack/
 Allow: /hop/
 Allow: /stones/
@@ -110,6 +111,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /shut/
 Allow: /rack/
 Allow: /hop/
 Allow: /stones/
@@ -177,6 +179,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /shut/
 Allow: /rack/
 Allow: /hop/
 Allow: /stones/
