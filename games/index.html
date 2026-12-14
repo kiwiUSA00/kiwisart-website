@@ -177,7 +177,7 @@ section.mine:not(.on){display:none!important}
  var seen=+localStorage.getItem('ka-make-seen')||0,U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
  fetch(U+'/rest/v1/rpc/make_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:p})})
  .then(function(r){return r.json()}).then(function(L){if(!Array.isArray(L))return;var n=0;L.forEach(function(x){(x.solves||[]).forEach(function(s){if(new Date(s.at).getTime()>seen)n++;});});
-  if(n){var b=document.getElementById('mkBadge');b.textContent='🔔 '+n+' new';b.hidden=false;document.querySelector('#mkCard .mktx span').textContent=n===1?'A friend solved your puzzle!':n+' friends solved your puzzles!';}}).catch(function(){});}catch(e){}})();
+  if(n){document.getElementById('mkCard').href='/make/#mine';var b=document.getElementById('mkBadge');b.textContent='🔔 '+n+' new';b.hidden=false;document.querySelector('#mkCard .mktx span').textContent=n===1?'A friend solved your puzzle!':n+' friends solved your puzzles!';}}).catch(function(){});}catch(e){}})();
 </script>
 <style>
 .mkcard{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border:2px solid #141414;border-radius:20px;box-shadow:0 4px 0 #141414;text-decoration:none;color:#141414;

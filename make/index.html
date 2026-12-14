@@ -89,7 +89,15 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .meter{display:flex;gap:14px;font:700 .85rem var(--body);color:var(--mute);margin:0 0 12px}.meter b{color:var(--ink);font-size:1.05rem}
 .done{text-align:center}.done h2{font:900 1.6rem var(--body);margin:4px 0}
 .steps{list-style:none;margin:0 0 16px;padding:0;display:flex;gap:6px;flex-wrap:wrap}.steps li{flex:1 1 0;min-width:0;display:flex;gap:6px;align-items:center;font:700 .8rem/1.2 var(--body);color:var(--mute)}.steps li b{flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.75rem}
-.inbox .ih{font:900 1rem var(--body)}
+.minebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px;padding:10px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font:800 .92rem var(--body);box-shadow:0 3px 0 var(--ink)}
+.minebar b{color:var(--mute);font-weight:800}
+.btn.back{min-height:38px;padding:4px 14px;margin:0 0 12px}
+.pzr{border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:0 3px 0 var(--ink);margin:0 0 12px;padding:10px 12px}
+.pzr .pz{border:0;padding:0}
+.pzr .acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px;font:700 .82rem var(--body)}
+.pzr .acts .btn{min-height:34px;padding:3px 12px;font-size:.8rem}
+.btn.del{border-color:var(--bad);color:var(--bad)}
+.btn.del.yes{background:var(--bad);color:#fff}
 .newpill{background:var(--bad);color:#fff;border-radius:999px;padding:2px 10px;font:800 .75rem var(--body)}
 .pz{display:block;text-decoration:none;color:inherit;border-top:1.5px solid var(--line);padding:10px 0 8px}
 .pz:first-child{border-top:0}
@@ -125,10 +133,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 
  <!-- MAKE -->
  <section id="make">
-  <div class="panel inbox" id="mine" hidden>
-   <div class="row" style="justify-content:space-between"><b class="ih">📬 Your puzzles</b><span class="newpill" id="mineNew" hidden></span></div>
-   <div id="mineList"></div>
-  </div>
+  <a class="minebar" id="mineBar" href="#mine" hidden><span>📬 Your puzzles <b id="mineCount"></b></span><span><span class="newpill" id="mineNew" hidden></span> ›</span></a>
   <ol class="steps"><li><b>1</b>Fill the board</li><li><b>2</b>Check it</li><li><b>3</b>Send it</li></ol>
   <div class="row" style="justify-content:space-between;margin-bottom:14px">
    <div class="seg" id="segSize" role="group" aria-label="Size"><button type="button" data-n="4" aria-pressed="true">4×4</button><button type="button" data-n="5" aria-pressed="false">5×5</button><button type="button" data-n="6" aria-pressed="false">6×6</button></div>
@@ -151,8 +156,17 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <div class="tray small" id="mTray"></div>
  </section>
 
+ <!-- YOUR PUZZLES -->
+ <section id="mineView" hidden>
+  <button class="btn back" id="mineBack" type="button">‹ Make a puzzle</button>
+  <p class="msg" id="mineMsg"></p>
+  <div id="mineList"></div>
+  <p class="lbnote" style="margin-top:14px">Deleting a puzzle removes it and its results. Links you sent stop working.</p>
+ </section>
+
  <!-- PLAY -->
  <section id="play" hidden>
+  <button class="btn back" id="pBack" type="button" hidden>‹ Your puzzles</button>
   <div class="from"><span class="big">🧩</span><div><span id="pFromLine"><b id="pFrom">A friend</b> made this puzzle for you.</span><q id="pNote" hidden></q></div></div>
   <div class="panel lb" id="pBoardList" hidden></div>
   <div class="meter"><span>Time <b id="pTime">0:00</b></span><span id="pLeft"></span><button class="btn hintb" id="bHint" type="button">💡 Hint</button></div>
@@ -448,19 +462,35 @@ async function mSend(){const nm=$('iName').value.trim(),nt=$('iNote').value.trim
 document.querySelectorAll('#segSize button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segSize button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.n=+b.dataset.n;mReset();});
 $('bClear').onclick=mReset;$('bFill').onclick=mFill;$('bCheck').onclick=mCheck;$('bSend').onclick=mSend;
 $('bTry').onclick=()=>{pStart(decode(M.locked),$('iName').value.trim(),$('iNote').value.trim(),{trial:true});window.scrollTo(0,0);};
-/* ---------- the maker's inbox ---------- */
+/* ---------- the maker's puzzles ---------- */
 function seenAt(){return +lsG('ka-make-seen')||0;}
-async function loadMine(){if(!lsG('ka-make-sent'))return;let list;try{list=await rpc('make_mine',{p_pid:myPid()});}catch(e){return;}
-  if(!Array.isArray(list)||!list.length)return;const seen=seenAt();let nNew=0;
-  const rows=list.map(p=>{const sv=p.solves||[],fresh=sv.filter(x=>new Date(x.at).getTime()>seen);nNew+=fresh.length;
-    const best=sv.slice().sort((a,b)=>(a.secs+a.hints*30)-(b.secs+b.hints*30))[0];
-    const who=sv.slice(0,3).map(x=>(new Date(x.at).getTime()>seen?'<span class="nw">NEW</span>':'')+esc(x.name)+' '+scoreTxt(x)).join(' · ');
-    return '<a class="pz" href="?c='+p.code+'"><div class="t1"><span>'+p.size+'×'+p.size+' · '+(p.level[0].toUpperCase()+p.level.slice(1))+'</span><small>sent '+ago(p.created_at)+'</small></div>'+
-      '<div class="t2">'+(sv.length?(sv.length+' solved · best '+esc(best.name)+' '+fmt(best.secs)+(sv.length?'<br>'+who:'')):'No solves yet. Send it to more friends!')+'</div></a>';});
-  $('mineList').innerHTML=rows.slice(0,3).join('')+(rows.length>3?'<div id="mineRest" hidden>'+rows.slice(3).join('')+'</div><button class="mineMore" type="button" id="mineMore">Show all '+rows.length+'</button>':'');
-  if($('mineMore'))$('mineMore').onclick=()=>{$('mineRest').hidden=false;$('mineMore').remove();};
-  $('mineNew').hidden=!nNew;$('mineNew').textContent=nNew+' new';$('mine').hidden=false;
-  lsS('ka-make-seen',String(Date.now()));}
+let MINE=[];
+async function loadMine(){if(!lsG('ka-make-sent'))return MINE;try{const l=await rpc('make_mine',{p_pid:myPid()});MINE=Array.isArray(l)?l:[];}catch(e){return MINE;}
+  const seen=seenAt();let nNew=0;MINE.forEach(p=>(p.solves||[]).forEach(x=>{if(new Date(x.at).getTime()>seen)nNew++;}));
+  $('mineBar').hidden=!MINE.length;$('mineCount').textContent='('+MINE.length+')';$('mineNew').hidden=!nNew;$('mineNew').textContent=nNew+' new';
+  return MINE;}
+function pzRow(p,seen){const sv=p.solves||[];
+  const best=sv.slice().sort((a,b)=>(a.secs+a.hints*30)-(b.secs+b.hints*30))[0];
+  const who=sv.slice(0,3).map(x=>(new Date(x.at).getTime()>seen?'<span class="nw">NEW</span>':'')+esc(x.name)+' '+scoreTxt(x)).join(' · ');
+  return '<div class="pzr" data-code="'+p.code+'"><a class="pz" href="?c='+p.code+'"><div class="t1"><span>'+p.size+'×'+p.size+' · '+(p.level[0].toUpperCase()+p.level.slice(1))+' ›</span><small>sent '+ago(p.created_at)+'</small></div>'+
+    '<div class="t2">'+(sv.length?(sv.length+' solved · best '+esc(best.name)+' '+fmt(best.secs)+'<br>'+who):'No solves yet.')+'</div></a>'+
+    '<div class="acts"><button class="btn" type="button" data-act="share">📨 Send again</button><button class="btn del" type="button" data-act="del">🗑 Delete</button></div></div>';}
+function drawMine(){const seen=seenAt();
+  $('mineList').innerHTML=MINE.length?MINE.map(p=>pzRow(p,seen)).join(''):'<p class="msg">No puzzles yet. Make one and send it to a friend!</p>';}
+async function showMine(){$('make').hidden=true;$('play').hidden=true;$('mineView').hidden=false;$('title').textContent='Your puzzles';$('tagline').hidden=true;
+  document.querySelector('.foot').hidden=false;window.scrollTo(0,0);
+  $('mineMsg').textContent=MINE.length?'':'Loading…';drawMine();await loadMine();$('mineMsg').textContent='';drawMine();
+  lsS('ka-make-seen',String(Date.now()));$('mineNew').hidden=true;}
+function showMake(){$('mineView').hidden=true;$('play').hidden=true;$('make').hidden=false;$('title').textContent='Make a Puzzle';$('tagline').hidden=false;}
+$('mineList').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const row=b.closest('.pzr'),code=row.dataset.code,p=MINE.find(x=>x.code===code);
+  if(b.dataset.act==='share'){share((p&&p.by_name||'Someone')+' made you a puzzle 🧩 Can you solve it?',location.origin+location.pathname+'?c='+code,$('mineMsg'));return;}
+  if(b.dataset.act==='del'){const a=row.querySelector('.acts');a.innerHTML='<span>Delete this puzzle and its results?</span><button class="btn" type="button" data-act="no">No</button><button class="btn del yes" type="button" data-act="yes">Delete</button>';return;}
+  if(b.dataset.act==='no'){drawMine();return;}
+  if(b.dataset.act==='yes'){b.disabled=true;try{await rpc('make_delete',{p_code:code,p_pid:myPid()});MINE=MINE.filter(x=>x.code!==code);drawMine();
+      $('mineBar').hidden=!MINE.length;$('mineCount').textContent='('+MINE.length+')';$('mineMsg').className='msg ok';$('mineMsg').textContent='Deleted.';}
+    catch(err){$('mineMsg').className='msg bad';$('mineMsg').textContent='Couldn’t delete it. Try again.';b.disabled=false;}}});
+$('mineBack').onclick=()=>{history.replaceState(null,'',location.pathname);showMake();};
+window.addEventListener('hashchange',()=>{if(location.hash==='#mine')showMine();else if(!new URLSearchParams(location.search).get('c'))showMake();});
 
 /* ================= PLAY ================= */
 const P={play:true,n:4,doms:[],at:[],rot:[],pins:[],t0:0,tick:null,done:false,B:null,tray:$('pTray'),from:'',secs:0,sol:[],hints:0,hintsLeft:0,code:null,mine:false,trial:false,solves:[]};
@@ -477,6 +507,7 @@ function pStart(data,by,note,o){o=o||{};P.code=o.code||null;P.mine=!!o.mine;P.tr
   $('make').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('pDone').hidden=true;$('pTime').textContent='0:00';
   $('title').textContent=by?by+'’s puzzle':'Your puzzle';
   $('pFrom').textContent=by||'A friend';$('pNote').hidden=!note;$('pNote').textContent=note||'';
+  $('pBack').hidden=!(P.mine||P.trial);$('pBack').textContent=P.trial?'‹ Back to editing':'‹ Your puzzles';
   if(P.mine||P.trial){$('pFromLine').innerHTML=P.trial?'<b>Try your puzzle.</b> This run doesn’t count.':'<b>This is your puzzle.</b> Your plays don’t count. Send it to more friends!';}
   $('pBoardList').hidden=!P.solves.length;if(P.solves.length){const b=P.solves[0];$('pBoardList').innerHTML='👥 <b>'+P.solves.length+' solved</b> · best '+esc(b.name)+' '+scoreTxt(b)+(P.mine?'':' · can you beat it?');}
   hintLabel();
@@ -490,6 +521,8 @@ function pHint(){if(P.done||P.hintsLeft<1)return;
   P.at[k]={a:d.a,b:d.b,va:d.va,vb:d.vb};P.pins.push(k);P.hints++;P.hintsLeft--;if(!P.t0)pTimer();hintLabel();draw(P);
   const el=P.B.board.querySelector('.dom[data-i="'+k+'"]');if(el)el.classList.add('spin');}
 $('bHint').onclick=pHint;
+$('pBack').onclick=()=>{clearInterval(P.tick);if(P.trial){$('play').hidden=true;$('make').hidden=false;$('title').textContent='Make a Puzzle';$('tagline').hidden=false;$('sendBox').scrollIntoView({block:'center'});}
+  else location.href=location.pathname+'#mine';};
 function pTimer(){P.t0=Date.now();P.tick=setInterval(()=>{$('pTime').textContent=fmt(Math.floor((Date.now()-P.t0)/1000));},500);}
 function pWin(){P.done=true;clearInterval(P.tick);const secs=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;P.secs=secs;
   $('pTime').textContent=fmt(secs);$('dTime').innerHTML=fmt(secs)+(P.hints?' <small style="font-size:.6em">+'+P.hints+' hint'+(P.hints>1?'s':'')+'</small>':'');hintLabel();
@@ -519,7 +552,7 @@ if(q.get('c')){const code=q.get('c').toUpperCase().replace(/[^A-Z0-9]/g,'').slic
   .catch(()=>{$('make').hidden=false;$('tagline').textContent='Build a Tally. Stump a friend.';$('mMsg').className='msg bad';$('mMsg').textContent='We couldn’t find that puzzle. Make a new one!';loadMine();});}
 else if(q.get('p')){try{pStart(decode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60));}
   catch(e){$('mMsg').className='msg bad';$('mMsg').textContent='That puzzle link looks broken. Make a new one!';loadMine();}}
-else loadMine();
+else{loadMine();if(location.hash==='#mine')showMine();}
 $('bBack').href=location.pathname;
 window.__mk={M,P,encode,decode};
 })();
