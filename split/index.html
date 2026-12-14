@@ -894,7 +894,7 @@ const cleanName = n => String(n || '').replace(/[\u0000-\u001f<>]/g, '').replace
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 function playerId(){   // shared with Tally (same site, same device ID)
-  let p = lsGet('hd-pid');
+  let p = lsGet('hd-pid'); if (p && p.charAt(0) === '"') { try { p = JSON.parse(p); } catch(e){ p = null; } }
   if (!p || !/^[0-9a-f]{24}$/.test(p)){
     const a = new Uint8Array(12); crypto.getRandomValues(a);
     p = Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); lsSet('hd-pid', p);

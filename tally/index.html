@@ -1358,7 +1358,7 @@ const escH = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
 function playerId(){
-  let p = lsGet('hd-pid');
+  let p = lsGet('hd-pid'); if (p && p.charAt(0) === '"') { try { p = JSON.parse(p); } catch(e){ p = null; } }
   if (!p){
     const a = new Uint8Array(12);
     if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (let i = 0; i < 12; i++) a[i] = Math.floor(Math.random() * 256);
