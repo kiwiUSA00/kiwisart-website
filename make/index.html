@@ -98,6 +98,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .nexts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nx{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font:800 .85rem/1.2 var(--body);text-align:left}
 .nx b{font-size:1.3rem}
+.nx.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:8px}
 .minebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px;padding:10px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font:800 .92rem var(--body);box-shadow:0 3px 0 var(--ink)}
 .minebar b{color:var(--mute);font-weight:800}
 .btn.back{min-height:38px;padding:4px 14px;margin:0 0 12px}
@@ -170,6 +171,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
     <a class="nx" id="nxMine" href="#mine"><b>📬</b><span>See who solves it</span></a>
     <button class="nx" id="nxNew" type="button"><b>✏️</b><span>Make another puzzle</span></button>
     <a class="nx" href="/tally/"><b>🎲</b><span>Play today’s Tally</span></a>
+    <a class="nx wide" href="/games/"><b>🏠</b><span>Home · more games</span></a>
    </div>
    <p class="msg" id="sentMsg"></p>
   </div>
