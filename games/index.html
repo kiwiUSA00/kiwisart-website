@@ -166,6 +166,27 @@ section.mine:not(.on){display:none!important}
 <div class="hub2" id="hub2">
   <section class="tcardx d5wrap" id="todayCard" aria-label="Daily 5"></section>
 <script src="/daily5.js"></script>
+<a class="mkcard" id="mkCard" href="/make/" aria-label="Make a Puzzle: build one and stump a friend">
+  <span class="mkart" aria-hidden="true"><b class="d1"><i></i><i></i></b><b class="d2"><i></i><i></i></b></span>
+  <span class="mktx"><small>New · for friends</small><b>✏️ Make a Puzzle</b><span>Build one. Stump a friend.</span></span>
+  <span class="mkgo">Make ›</span>
+</a>
+<style>
+.mkcard{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border:2px solid #141414;border-radius:20px;box-shadow:0 4px 0 #141414;text-decoration:none;color:#141414;
+ background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.45) 1.5px,transparent 2px) 0 0/16px 16px,linear-gradient(135deg,#ffe08a,#ffb4cf 60%,#c9b6ff);transition:transform .1s}
+.mkcard:active{transform:translateY(2px);box-shadow:0 2px 0 #141414}
+.mkart{position:relative;flex:none;width:58px;height:50px}
+.mkart b{position:absolute;display:flex;width:44px;height:23px;border:1.5px solid #141414;border-radius:6px;background:linear-gradient(165deg,#fffef9,#ebe1c6);box-shadow:0 2px 0 #7d735a}
+.mkart b i{flex:1;position:relative}.mkart b i+i{border-left:1px solid rgba(0,0,0,.3)}
+.mkart b i::before{content:"";position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:50%;background:#141414;box-shadow:-6px -5px 0 #141414,6px 5px 0 #141414}
+.mkart b.d1 i+i::before{box-shadow:-6px -5px 0 #141414,6px 5px 0 #141414,-6px 5px 0 #141414,6px -5px 0 #141414}
+.mkart .d1{left:0;top:2px;transform:rotate(-12deg)}.mkart .d2{left:12px;top:24px;transform:rotate(8deg)}
+.mkart .d2 i:first-child::before{box-shadow:none}
+.mktx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.mktx small{font:800 .66rem var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.mktx b{font:900 1.05rem var(--body)}.mktx span{font:600 .82rem var(--body)}
+.mkgo{flex:none;padding:7px 14px;border-radius:999px;background:#141414;color:#fff;font:800 .85rem var(--body)}
+</style>
   <div class="hsearch"><label class="hq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="vh">Search games</span><input id="q" type="search" placeholder="Search games" autocomplete="off"></label></div>
   <nav class="chips" id="chips" aria-label="Filter games"></nav>
   <p class="noresults" id="noRes" hidden>No games match. <button type="button" class="linkbtn" id="clearQ">Show all</button></p>

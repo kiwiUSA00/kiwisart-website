@@ -46,6 +46,8 @@ h1{font:900 2rem/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
 .cell.swp{background:#ffe9a8;box-shadow:inset 0 0 0 3px var(--gold)}
 .cell.swp2{box-shadow:inset 0 0 0 3px var(--gold);outline:2px dashed var(--gold);outline-offset:-6px}
 .dom.swapme .domin{outline:3px solid var(--gold);outline-offset:1px;transform:scale(.94);transition:transform .1s}
+.cell.block{position:relative;background:linear-gradient(160deg,#2b2b2b,#141414);box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 2px 0 rgba(0,0,0,.3);display:grid;grid-template-columns:repeat(2,26%);gap:8%;place-content:center}
+.cell.block i{aspect-ratio:1;border-radius:50%}.cell.block i:nth-child(1){background:var(--c0)}.cell.block i:nth-child(2){background:var(--c1)}.cell.block i:nth-child(3){background:var(--c2)}.cell.block i:nth-child(4){background:var(--c3)}
 .cell.nogo{background:#ffd6d0;box-shadow:inset 0 0 0 3px var(--bad)}
 .rsum{display:grid;padding:10px 0}.csum{display:grid;padding:0 10px}
 .sum{display:grid;place-items:center}
@@ -99,14 +101,14 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
  <section id="make">
   <ol class="steps"><li><b>1</b>Fill the board</li><li><b>2</b>Check it</li><li><b>3</b>Send it</li></ol>
   <div class="row" style="justify-content:space-between;margin-bottom:14px">
-   <div class="seg" role="group" aria-label="Size"><button type="button" data-n="4" aria-pressed="true">4×4</button><button type="button" data-n="6" aria-pressed="false">6×6</button></div>
+   <div class="seg" role="group" aria-label="Size"><button type="button" data-n="4" aria-pressed="true">4×4</button><button type="button" data-n="5" aria-pressed="false">5×5</button><button type="button" data-n="6" aria-pressed="false">6×6</button></div>
    <div class="row"><button class="btn" id="bClear" type="button">Clear</button><button class="btn" id="bFill" type="button">🎲 Fill</button></div>
   </div>
   <div class="bwrap" id="mBoardWrap"></div>
   <p class="msg" id="mMsg"></p>
+  <div class="row"><button class="btn primary" id="bCheck" type="button" disabled>Check it</button></div>
   <div class="trayHead" id="mTrayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Swipe · drag up · tap to turn</span></div>
   <div class="tray small" id="mTray"></div>
-  <div class="row"><button class="btn primary" id="bCheck" type="button" disabled>Check it</button></div>
   <div class="panel" id="sendBox" hidden>
    <div id="sendInfo" style="font-weight:700"></div>
    <label class="f" for="iName">Your name</label><input class="t" id="iName" maxlength="16" autocomplete="nickname" placeholder="So they know it’s from you">
@@ -137,12 +139,13 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 <script id="solverSrc" type="text/plain">// Tally-style solution counter. Used by the maker in a Web Worker and by node tests.
 // n: size; rows/cols: target sums; tray: [[x,y],...]; givens: [{a,b,va,vb,ti}]
 // Returns {count, nodes, capped, sols:[vals...]} where count stops at cap.
-function countSol(n, rows, cols, tray, givens, cap, limitNodes){
+function countSol(n, rows, cols, tray, givens, cap, limitNodes, blocked){
   const N=n*n, val=new Int8Array(N).fill(-1), own=new Int16Array(N).fill(-1);
   const used=new Uint8Array(tray.length);
   const rs=new Int32Array(n), cs=new Int32Array(n), re=new Int32Array(n).fill(n), ce=new Int32Array(n).fill(n);
   function put(c,v){val[c]=v;const r=(c/n)|0,k=c%n;rs[r]+=v;cs[k]+=v;re[r]--;ce[k]--;}
   function take(c){const v=val[c],r=(c/n)|0,k=c%n;rs[r]-=v;cs[k]-=v;re[r]++;ce[k]++;val[c]=-1;}
+  for(const c of (blocked||[]))put(c,0);
   for(const g of givens){put(g.a,g.va);put(g.b,g.vb);used[g.ti]=1;}
   let lo=0,hi=0;
   function avail(){lo=99;hi=-1;for(let i=0;i<tray.length;i++)if(!used[i]){const x=tray[i][0],y=tray[i][1];if(x<lo)lo=x;if(y<lo)lo=y;if(x>hi)hi=x;if(y>hi)hi=y;}if(hi<0){lo=0;hi=0;}}
@@ -176,15 +179,16 @@ function countSol(n, rows, cols, tray, givens, cap, limitNodes){
 }
 // Make a layout unique by pinning dominoes from the maker's answer, then drop pins that aren't needed.
 // doms: [{a,b,va,vb}] (the maker's answer). Returns {pins:[idx...], ok, nodes}
-function lockUnique(n, doms, limit){
-  const rows=new Array(n).fill(0), cols=new Array(n).fill(0), vals=new Array(n*n);
+function lockUnique(n, doms, limit, blocked){
+  blocked=blocked||[];
+  const rows=new Array(n).fill(0), cols=new Array(n).fill(0), vals=new Array(n*n).fill(0);
   doms.forEach(d=>{vals[d.a]=d.va;vals[d.b]=d.vb;});
   vals.forEach((v,c)=>{rows[(c/n)|0]+=v;cols[c%n]+=v;});
   const tray=doms.map(d=>d.va<=d.vb?[d.va,d.vb]:[d.vb,d.va]);
   const cellDom=new Array(n*n); doms.forEach((d,i)=>{cellDom[d.a]=i;cellDom[d.b]=i;});
   const pinned=new Set();
   const giv=()=>[...pinned].map(i=>({a:doms[i].a,b:doms[i].b,va:doms[i].va,vb:doms[i].vb,ti:i}));
-  const test=()=>countSol(n,rows,cols,tray,giv(),2,limit);
+  const test=()=>countSol(n,rows,cols,tray,giv(),2,limit,blocked);
   let rounds=0, last=null;
   while(rounds++<n*n){
     const r=test(); last=r;
@@ -214,8 +218,9 @@ function savedName(){let v=lsG('hd-name');if(v&&v.charAt(0)==='"'){try{v=JSON.pa
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function halfHTML(v){return '<span class="half"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+PIP[v].map(k=>'<circle cx="'+PXY[k][0]+'" cy="'+PXY[k][1]+'" r="10.5" fill="url(#pipG)"/>').join('')+'</svg></span>';}
 function domHTML(d){return '<div class="domin">'+halfHTML(d.va)+halfHTML(d.vb)+'</div>';}
-function buildBoard(wrap,n){
-  wrap.innerHTML='<div class="frame"><div class="board" style="grid-template-columns:repeat('+n+',1fr)">'+'<div class="cell"></div>'.repeat(n*n)+'</div></div>'+
+const blockedOf=n=>n%2?[(n*n-1)/2]:[];
+function buildBoard(wrap,n){const bl=blockedOf(n);
+  wrap.innerHTML='<div class="frame"><div class="board" style="grid-template-columns:repeat('+n+',1fr)">'+Array.from({length:n*n},(_,c)=>bl.includes(c)?'<div class="cell block" aria-label="Blocked square"><i></i><i></i><i></i><i></i></div>':'<div class="cell"></div>').join('')+'</div></div>'+
    '<div class="rsum" style="grid-template-rows:repeat('+n+',1fr)">'+'<div class="sum"><span></span></div>'.repeat(n)+'</div>'+
    '<div class="csum" style="grid-template-columns:repeat('+n+',1fr)">'+'<div class="sum"><span></span></div>'.repeat(n)+'</div><div></div>';
   return {board:wrap.querySelector('.board'),cells:[...wrap.querySelectorAll('.cell')],rs:[...wrap.querySelectorAll('.rsum .sum')],cs:[...wrap.querySelectorAll('.csum .sum')]};
@@ -228,8 +233,8 @@ function b64e(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return
 function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);return Array.from(s,ch=>ch.charCodeAt(0));}
 function encode(n,doms,pins){const b=[1,n];doms.forEach((d,i)=>{b.push(d.a,(d.b===d.a+n?1:0)|(pins.includes(i)?2:0),d.va*10+d.vb);});
   for(let i=2;i<b.length;i++)b[i]=(b[i]+i*37)&255;return b64e(b);}
-function decode(t){const b=b64d(t);if(b[0]!==1)throw 0;const n=b[1];if(n!==4&&n!==6)throw 0;for(let i=2;i<b.length;i++)b[i]=(b[i]-i*37+256*4)&255;
-  const doms=[],pins=[],seen=new Set();if((b.length-2)!==n*n/2*3)throw 0;
+function decode(t){const b=b64d(t);if(b[0]!==1)throw 0;const n=b[1];if(n<4||n>6)throw 0;for(let i=2;i<b.length;i++)b[i]=(b[i]-i*37+256*4)&255;
+  const doms=[],pins=[],seen=new Set(blockedOf(n));if((b.length-2)!==Math.floor(n*n/2)*3)throw 0;
   for(let i=2;i<b.length;i+=3){const a=b[i],f=b[i+1],vv=b[i+2],bb=a+((f&1)?n:1),va=Math.floor(vv/10),vb=vv%10;
     if(a>=n*n||bb>=n*n||(!(f&1)&&a%n===n-1)||va>6||vb>6||seen.has(a)||seen.has(bb))throw 0;seen.add(a);seen.add(bb);
     if(f&2)pins.push(doms.length);doms.push({a,b:bb,va,vb});}
@@ -244,9 +249,9 @@ async function share(text,url,msgEl){const full=text+' '+url;
    G: {n, doms:[{va,vb}], at:[{a,b,va,vb}|null], rot:[0..3], pins:[], locked:bool, rows, cols (targets, play only), B, tray, done, onChange}
    rot: 0 = across a|b, 1 = down a/b, 2 = across b|a, 3 = down b/a */
 function oriented(G,i,r){const d=G.doms[i];return r<2?{va:d.va,vb:d.vb}:{va:d.vb,vb:d.va};}
-function occ(G,skip){const o=new Array(G.n*G.n).fill(-1);G.at.forEach((d,i)=>{if(d&&i!==skip){o[d.a]=i;o[d.b]=i;}});return o;}
+function occ(G,skip){const o=new Array(G.n*G.n).fill(-1);blockedOf(G.n).forEach(c=>o[c]=-2);G.at.forEach((d,i)=>{if(d&&i!==skip){o[d.a]=i;o[d.b]=i;}});return o;}
 function fits(G,c,r,skip){const n=G.n,b=(r&1)?c+n:c+1;if(c<0||c>=n*n)return -1;if((r&1)?b>=n*n:c%n===n-1)return -1;
-  const o=occ(G,skip);return (o[c]>=0||o[b]>=0)?-1:b;}
+  const o=occ(G,skip);return (o[c]!==-1||o[b]!==-1)?-1:b;}
 function placeDom(G,i,c,r){const b=fits(G,c,r,i);if(b<0)return false;const o=oriented(G,i,r);G.at[i]={a:c,b,va:o.va,vb:o.vb};G.rot[i]=r;return true;}
 function draw(G){const n=G.n;G.B.board.querySelectorAll('.dom').forEach(e=>e.remove());
   G.at.forEach((d,i)=>{if(!d)return;const el=document.createElement('div');const pin=G.pins.includes(i);
@@ -263,7 +268,7 @@ function draw(G){const n=G.n;G.B.board.querySelectorAll('.dom').forEach(e=>e.rem
     G.B.rs.forEach((e,i)=>{e.firstChild.textContent=G.rows[i];e.className=cls(r[i],rf[i],G.rows[i]);});
     G.B.cs.forEach((e,i)=>{e.firstChild.textContent=G.cols[i];e.className=cls(c[i],cf[i],G.cols[i]);});}
   else{G.B.rs.forEach((e,i)=>e.firstChild.textContent=r[i]);G.B.cs.forEach((e,i)=>e.firstChild.textContent=c[i]);}
-  G.onChange&&G.onChange({left,r,c,full:G.at.filter(Boolean).length===n*n/2});}
+  G.onChange&&G.onChange({left,r,c,full:G.at.filter(Boolean).length===Math.floor(n*n/2)});}
 function clearTgt(G){G.B.cells.forEach(c=>c.classList.remove('tgt','nogo','swp','swp2'));G.B.board.querySelectorAll('.dom.swapme').forEach(e=>e.classList.remove('swapme'));}
 function turn(G,i,fromBoard){
   if(!fromBoard){G.rot[i]=(G.rot[i]+1)%4;G.moved&&G.moved();draw(G);const t=G.tray.querySelector('[data-i="'+i+'"]');if(t)t.classList.add('spin');return;}
@@ -276,7 +281,7 @@ function turn(G,i,fromBoard){
 /* where a dragged domino would land: plain place, swap with one board domino, or replace it (from the tray) */
 function plan(G,i,c,r,fromBoard){const n=G.n,b=(r&1)?c+n:c+1;
   if(c<0||c>=n*n||((r&1)?b>=n*n:c%n===n-1))return null;
-  const o=occ(G,fromBoard?i:-1),hit=new Set([o[c],o[b]].filter(x=>x>=0));
+  const o=occ(G,fromBoard?i:-1);if(o[c]===-2||o[b]===-2)return null;const hit=new Set([o[c],o[b]].filter(x=>x>=0));
   if(!hit.size)return {kind:'place',b};
   if(hit.size>1)return null;const j=[...hit][0];if(G.play&&G.pins.includes(j))return null;
   if(!fromBoard)return {kind:'replace',b,j};
@@ -327,24 +332,24 @@ const ALL=[];for(let x=0;x<=6;x++)for(let y=x;y<=6;y++)ALL.push({va:x,vb:y});
 const M={n:4,doms:ALL,at:[],rot:[],pins:[],play:false,locked:null,B:null,tray:$('mTray')};
 let worker=null;
 function getWorker(){if(worker)return worker;const src=$('solverSrc').textContent+
- '\nonmessage=e=>{const r=lockUnique(e.data.n,e.data.doms,e.data.limit);postMessage(r);};';
+ '\nonmessage=e=>{const r=lockUnique(e.data.n,e.data.doms,e.data.limit,e.data.blocked);postMessage(r);};';
  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));return worker;}
 function mReset(){M.at=ALL.map(()=>null);M.rot=ALL.map(()=>0);M.pins=[];M.locked=null;M.B=buildBoard($('mBoardWrap'),M.n);$('sendBox').hidden=true;draw(M);}
 M.moved=()=>{if(M.locked||M.pins.length){M.locked=null;M.pins=[];$('sendBox').hidden=true;}};
-M.onChange=st=>{const placed=M.at.filter(Boolean).length,need=M.n*M.n/2;
+M.onChange=st=>{const placed=M.at.filter(Boolean).length,need=Math.floor(M.n*M.n/2);
   $('bCheck').disabled=!st.full;$('bClear').disabled=!placed;$('bFill').disabled=st.full;
   if(!M.locked){$('mMsg').className='msg';$('mMsg').textContent=st.full?'Board full. Tap Check it.':(placed?(need-placed)+' more to go.':'Drag dominoes from below onto the board, or tap 🎲 Fill.');}};
 function mFill(){const n=M.n,N=n*n,o=occ(M,-1);let budget=40000;
   const free=()=>ALL.map((_,i)=>i).filter(i=>!M.at[i]).sort(()=>Math.random()-.5);
   const added=[];
   (function rec(){if(--budget<0)return false;const c=o.indexOf(-1);if(c<0)return true;
-    const dirs=[];if(c%n+1<n&&o[c+1]<0)dirs.push(1);if(c+n<N&&o[c+n]<0)dirs.push(n);dirs.sort(()=>Math.random()-.5);
+    const dirs=[];if(c%n+1<n&&o[c+1]===-1)dirs.push(1);if(c+n<N&&o[c+n]===-1)dirs.push(n);dirs.sort(()=>Math.random()-.5);
     for(const s of dirs){const i=free()[0];const r=(s===1?0:1)+(Math.random()<.5?0:2);
       const or=oriented(M,i,r);M.at[i]={a:c,b:c+s,va:or.va,vb:or.vb};M.rot[i]=r;o[c]=o[c+s]=i;added.push(i);
       if(rec())return true;M.at[i]=null;o[c]=o[c+s]=-1;added.pop();}
     return false;})()||added.forEach(i=>M.at[i]=null);
   M.moved();draw(M);
-  if(M.at.filter(Boolean).length<n*n/2){$('mMsg').className='msg bad';$('mMsg').textContent='Some gaps can’t fit a domino. Move a piece and try again.';}}
+  if(M.at.filter(Boolean).length<Math.floor(n*n/2)){$('mMsg').className='msg bad';$('mMsg').textContent='Some gaps can’t fit a domino. Move a piece and try again.';}}
 function placedList(){const L=[];M.at.forEach((d,i)=>{if(d)L.push({i,a:d.a,b:d.b,va:d.va,vb:d.vb});});L.sort((x,y)=>x.a-y.a);return L;}
 function mCheck(){$('bCheck').disabled=true;$('mMsg').className='msg';$('mMsg').textContent='Checking every possible answer…';
   const L=placedList();
@@ -356,7 +361,7 @@ function mCheck(){$('bCheck').disabled=true;$('mMsg').className='msg';$('mMsg').
    $('sendInfo').textContent=(k?('We locked '+k+' domino'+(k>1?'es':'')+' 🔒 so there’s only one answer. '):'')+'Feels: '+feel+'.';
    $('sendBox').hidden=false;if(!$('iName').value)$('iName').value=savedName();
    $('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});};
-  w.postMessage({n:M.n,doms:L.map(d=>({a:d.a,b:d.b,va:d.va,vb:d.vb})),limit:1500000});}
+  w.postMessage({n:M.n,blocked:blockedOf(M.n),doms:L.map(d=>({a:d.a,b:d.b,va:d.va,vb:d.vb})),limit:1500000});}
 function linkFor(){const p=new URLSearchParams();p.set('p',M.locked);const nm=$('iName').value.trim().slice(0,16),nt=$('iNote').value.trim().slice(0,60);
   if(nm)p.set('by',nm);if(nt)p.set('m',nt);return location.origin+location.pathname+'?'+p.toString();}
 function mSend(){const nm=$('iName').value.trim();if(nm)lsS('hd-name',JSON.stringify(nm));
