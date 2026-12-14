@@ -29,29 +29,53 @@
   async function share(st){const txt=shareText(st);try{if(window.gtag)gtag('event','daily5_share',{streak:st.streak});}catch(e){}
     try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
     try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it anywhere!');}catch(e){toast('Could not copy');}}
-  const css=`.d5{display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:16px;box-shadow:var(--shadow,0 4px 0 #141414)}
-.d5h{display:flex;align-items:baseline;gap:8px}.d5h b{font:900 1.05rem var(--body,system-ui)}.d5h .d5n{font:800 .8rem var(--body,system-ui);color:var(--mute,#667)}.d5h .d5s{margin-left:auto;font:800 .85rem var(--body,system-ui)}
-.d5g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.d5c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;border:2px solid #141414;background:var(--tile,#eef1f5);color:inherit;text-decoration:none;font:800 .72rem var(--body,system-ui);min-width:0}
-.d5c i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8rem;border:2px solid #141414;background:var(--card,#fff)}
-.d5c.done{background:#4caf50;color:#fff}.d5c.done i{background:#fff;color:#2e7d32}.d5c.nx{box-shadow:0 0 0 3px #ffd23f}
-.d5c span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.d5f{display:flex;align-items:center;gap:8px}.d5f span{flex:1;font:700 .82rem var(--body,system-ui);color:var(--mute,#667)}
-.d5f .btn{flex:none;min-height:40px;padding:4px 16px;font:800 .88rem var(--body,system-ui);border-radius:999px;border:2px solid #141414;background:#141414;color:#fff;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
-@media (prefers-color-scheme:dark){.d5f .btn{background:#eef3fa;color:#0f1b2e;border-color:#eef3fa}.d5c.nx{box-shadow:0 0 0 3px #f2c94c}}
-.d5bar{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);z-index:1000;width:min(94vw,440px);box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:999px;background:#141414;color:#fff;font:800 .85rem var(--body,system-ui);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.d5bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.d5bar .dots{letter-spacing:1px}
-.d5bar a,.d5bar button{flex:none;border:0;border-radius:999px;padding:7px 12px;font:900 .82rem var(--body,system-ui);background:#ffd23f;color:#141414;text-decoration:none;cursor:pointer}
-.d5bar .x{background:transparent;color:#fff;padding:4px 8px;font-size:1rem}
+  const css=`.d5{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:14px 12px 12px;border:2px solid #141414;border-radius:20px;box-shadow:var(--shadow,0 4px 0 #141414);color:#fff;
+  background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#ff9b3d 0%,#ff5f7e 52%,#7b61ff 100%)}
+.d5:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1.2px,transparent 1.6px);background-size:14px 14px}
+.d5>*{position:relative}
+.d5top{display:flex;align-items:center;gap:10px}
+.d5ttl{display:flex;flex-direction:column;line-height:1.05}.d5ttl b{font:900 1.45rem var(--display,var(--body,system-ui));letter-spacing:-.01em;text-shadow:0 2px 0 rgba(20,20,20,.35)}
+.d5ttl span{font:800 .78rem var(--body,system-ui);opacity:.9}
+.d5st{margin-left:auto;display:flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border-radius:999px;background:rgba(20,20,20,.28);border:2px solid rgba(255,255,255,.55);font:900 .95rem var(--body,system-ui)}
+.d5st .fl{font-size:1.25rem;line-height:1;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}.d5st small{font:800 .68rem var(--body,system-ui);opacity:.9}
+.d5st.zero .fl{filter:grayscale(1);opacity:.75}
+.d5prog{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.d5prog i{height:8px;border-radius:99px;background:rgba(255,255,255,.3)}.d5prog i.on{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.d5g{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.d5t{position:relative;display:flex;flex-direction:column;border-radius:14px;border:2px solid #141414;background:#141414;color:#fff;text-decoration:none;overflow:visible;box-shadow:0 3px 0 rgba(20,20,20,.45);transition:transform .15s}
+.d5t:active{transform:translateY(2px)}
+.d5t .art{aspect-ratio:1!important;border-radius:12px 12px 0 0;overflow:hidden;display:grid;place-items:center}
+.d5t .art .fig{width:96%!important;aspect-ratio:1.3}
+.d5t .nm{display:block;padding:3px 1px 4px;text-align:center;font:900 .66rem var(--body,system-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d5t .ck{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#2ecc71;color:#fff;border:2px solid #141414;font:900 .78rem var(--body,system-ui);box-shadow:0 2px 0 #141414}
+.d5t.done .nm{background:#2ecc71;color:#0d3b1f;border-radius:0 0 12px 12px}
+.d5t.nx{box-shadow:0 0 0 3px #ffd23f,0 0 16px 4px rgba(255,210,63,.75)}
+.d5t .nxt{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:6px;background:#ffd23f;color:#141414;border:2px solid #141414;font:900 .56rem var(--body,system-ui);letter-spacing:.05em;font-style:normal}
+.d5f{display:flex;align-items:center;gap:8px}.d5f span{flex:1;font:800 .84rem var(--body,system-ui);text-shadow:0 1px 0 rgba(20,20,20,.3)}
+.d5f .btn{flex:none;min-height:42px;padding:4px 18px;font:900 .92rem var(--body,system-ui);border-radius:999px;border:2px solid #141414;background:#fff;color:#141414;text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 3px 0 #141414}
+.d5.all{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.4),transparent 45%),linear-gradient(135deg,#2ecc71 0%,#1fb6a8 50%,#3a7bff 100%)}
+.d5 .cf{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;opacity:0;animation:d5cf 2.6s ease-in forwards;pointer-events:none}
+@keyframes d5cf{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(240px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.d5 .cf{display:none}}
+.d5bar{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);z-index:1000;width:min(94vw,440px);box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:999px;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff);border:2px solid #141414;color:#fff;font:800 .85rem var(--body,system-ui);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.d5bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 0 rgba(20,20,20,.3)}.d5bar .dots{letter-spacing:1px}
+.d5bar a,.d5bar button{flex:none;border:2px solid #141414;border-radius:999px;padding:6px 12px;font:900 .82rem var(--body,system-ui);background:#fff;color:#141414;text-decoration:none;cursor:pointer}
+.d5bar .x{background:transparent;border:0;color:#fff;padding:4px 8px;font-size:1rem}
 .d5toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:1001}`;
   function addCss(){if(document.getElementById('d5css'))return;const s=document.createElement('style');s.id='d5css';s.textContent=css;document.head.appendChild(s);}
-  // the hub card
+  // the hub card: each tile wears its game's own artwork from the hub
+  function art(g){const f=document.querySelector(`a.game.${g} .art .fig`);if(!f)return '';const c=f.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return c.outerHTML;}
+  let celebrated=false;
   function card(box,opt){if(!box)return;addCss();const st=state(),o=opt||{};
-    const chips=st.rows.map(r=>`<a class="d5c${r.done?' done':''}${st.next&&st.next.g===r.g?' nx':''}" href="${r.href}" aria-label="${esc(r.t)}${r.done?', solved today':''}"><i>${r.done?'✓':''}</i><span>${esc(r.t)}</span></a>`).join('');
-    const foot=st.all?`<span>All five done! ${o.others?`+ ${o.others} more today`:'See you tomorrow.'}</span><button class="btn" type="button" id="d5Share">Share</button>`
-      :`<span>${st.n} of 5 done${o.others?` · + ${o.others} more today`:''}</span><a class="btn" href="${st.next.href}">${st.n?'Next':'Start'}: ${esc(st.next.t)}</a>`;
-    box.innerHTML=`<div class="d5"><div class="d5h"><b>Daily 5</b><span class="d5n">#${st.day+1}</span>${st.streak?`<span class="d5s">🔥 ${st.streak}-day streak</span>`:''}</div><div class="d5g">${chips}</div><div class="d5f">${foot}</div></div>`;
-    const b=document.getElementById('d5Share');if(b)b.onclick=()=>share(state());}
+    const tiles=st.rows.map(r=>{const nx=st.next&&st.next.g===r.g;return `<a class="d5t ${r.g}${r.done?' done':''}${nx?' nx':''}" href="${r.href}" aria-label="${esc(r.t)}${r.done?', solved today':nx?', play next':''}"><div class="art">${art(r.g)}</div><span class="nm">${esc(r.t)}</span>${r.done?'<b class="ck" aria-hidden="true">✓</b>':''}${nx?'<em class="nxt">NEXT</em>':''}</a>`;}).join('');
+    const prog=st.rows.map(r=>`<i${r.done?' class="on"':''}></i>`).join('');
+    const stk=`<div class="d5st${st.streak?'':' zero'}" title="Days in a row with all five solved"><span class="fl">🔥</span><span>${st.streak}<small> day${st.streak===1?'':'s'}</small></span></div>`;
+    const foot=st.all?`<span>All five done! ${o.others?`+ ${o.others} more today`:'See you tomorrow.'}</span><button class="btn" type="button" id="d5Share">Share ↗</button>`
+      :`<span>${st.n?`${st.n} of 5 done`:'Five quick puzzles, one streak'}${o.others?` · + ${o.others} more`:''}</span><a class="btn" href="${st.next.href}">${st.n?'Next':'Play'}: ${esc(st.next.t)} ›</a>`;
+    box.innerHTML=`<div class="d5${st.all?' all':''}"><div class="d5top"><div class="d5ttl"><b>Daily 5</b><span>#${st.day+1} · today’s set</span></div>${stk}</div><div class="d5prog" aria-hidden="true">${prog}</div><div class="d5g">${tiles}</div><div class="d5f">${foot}</div></div>`;
+    const b=document.getElementById('d5Share');if(b)b.onclick=()=>share(state());
+    // a little confetti the first time the hub sees all five done today
+    const seen=get('ka-d5-cel');if(st.all&&!celebrated&&seen!==st.day){celebrated=true;put('ka-d5-cel',st.day);const d=box.querySelector('.d5'),cols=['#ffd23f','#fff','#ff5f7e','#7b61ff','#2ecc71'];
+      for(let k=0;k<22;k++){const c=document.createElement('i');c.className='cf';c.style.left=(4+Math.random()*92)+'%';c.style.background=cols[k%cols.length];c.style.animationDelay=(Math.random()*0.6)+'s';d.appendChild(c);}}}
   // the bar on the five game pages: appears once this game is solved today
   function bar(){const me=location.pathname.split('/')[1];if(!G.some(x=>x.g===me))return;addCss();
     let shown=false,closed=false,sig='';const mine=()=>solved(G.find(x=>x.g===me)).length>0;const was=mine();
