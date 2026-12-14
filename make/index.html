@@ -37,33 +37,44 @@ h1{font:900 2rem/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
 .from{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#ffe08a,#ffb4cf);color:#141414;border:2px solid #141414;border-radius:18px;box-shadow:0 4px 0 #141414;padding:12px 14px;margin:6px 0 12px}
 .from .big{font-size:1.9rem}.from b{font-weight:900}.from q{display:block;font-style:italic;margin-top:2px}
 /* board */
-.bwrap{display:grid;grid-template-columns:minmax(0,1fr) 2.4rem;grid-template-rows:auto 2.2rem;gap:6px}
-.board{position:relative;display:grid;gap:0;aspect-ratio:1;touch-action:manipulation}
-.cell{background:var(--tile);border-radius:9px;box-shadow:inset 0 0 0 2px var(--card)}
-.cell.target{outline:3px dashed var(--ink);outline-offset:-5px}
+.bwrap{display:grid;grid-template-columns:minmax(0,1fr) 2.4rem;grid-template-rows:auto 2.3rem;gap:6px}
+.frame{padding:7px;border-radius:18px;background:linear-gradient(160deg,#cfe0f3,#b6cbe6);border:2px solid #141414;box-shadow:0 5px 0 #141414,0 12px 22px rgba(20,20,20,.18)}
+@media (prefers-color-scheme:dark){.frame{background:linear-gradient(160deg,#28405f,#1a2d47)}}
+.board{position:relative;display:grid;aspect-ratio:1;touch-action:manipulation}
+.cell{background:var(--tile);border-radius:9px;box-shadow:inset 0 3px 6px rgba(20,40,80,.22),inset 0 0 0 2px rgba(255,255,255,.35);margin:2px;transition:background .12s}
+.cell.tgt{background:#bff0d8;box-shadow:inset 0 0 0 3px var(--ok)}
+.cell.nogo{background:#ffd6d0;box-shadow:inset 0 0 0 3px var(--bad)}
+.rsum{display:grid;padding:9px 0}.csum{display:grid;padding:0 9px}
 .sum{display:grid;place-items:center}
-.sum span{min-width:2.1rem;text-align:center;padding:2px 6px;border-radius:999px;background:var(--card);border:2px solid var(--ink);font:900 .95rem var(--body)}
-.sum.ok span{background:var(--ok);color:#fff;border-color:var(--ok)}.sum.over span{background:var(--bad);color:#fff;border-color:var(--bad)}
-.rsum{display:grid}.csum{display:grid}
-.dom{position:absolute;padding:3px;pointer-events:auto}
-.domin{display:flex;width:100%;height:100%;background:var(--ivory);border:2px solid #141414;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.35);overflow:hidden}
-.dom.v .domin{flex-direction:column}
-.half{flex:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:11%;position:relative;border:0;background:transparent}
-.half+.half{border-left:2px solid rgba(20,20,20,.35)}.dom.v .half+.half{border-left:0;border-top:2px solid rgba(20,20,20,.35)}
-.half i{width:78%;height:78%;margin:auto;border-radius:50%;background:var(--pip)}
-.dom.pin .domin{background:#dfe6ef;outline:3px solid #141414}
+.sum span{min-width:2.1rem;text-align:center;padding:2px 6px;border-radius:999px;background:var(--card);border:2px solid var(--ink);font:900 .95rem var(--body);box-shadow:0 2px 0 var(--ink)}
+.sum.ok span{background:var(--ok);color:#fff;border-color:var(--ok);box-shadow:0 2px 0 #0d5f33}.sum.over span{background:var(--bad);color:#fff;border-color:var(--bad);box-shadow:0 2px 0 #7d1d16}
+.dom{position:absolute;padding:3px;transition:left .15s,top .15s}
+.domin{position:relative;display:flex;width:100%;height:100%;border-radius:11px;border:1.5px solid #1a1a1a;
+ background:linear-gradient(165deg,#fffef9 0%,#f6efdc 60%,#ebe1c6 100%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(120,100,60,.18),0 3px 0 #7d735a,0 6px 10px rgba(0,0,0,.28)}
+.dom.v .domin,.tdom.v .domin,.ghost.v .domin{flex-direction:column}
+.half{flex:1;display:block;min-width:0;min-height:0;padding:7%;border:0;background:transparent;position:relative}
+.half svg{display:block;width:100%;height:100%}
+.half+.half{box-shadow:-1px 0 0 rgba(0,0,0,.28),-2px 0 0 rgba(255,255,255,.8)}
+.v>.domin>.half+.half{box-shadow:0 -1px 0 rgba(0,0,0,.28),0 -2px 0 rgba(255,255,255,.8)}
+.domin::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2b0,#c8961c 70%);box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.dom.pin .domin{background:linear-gradient(165deg,#eef3f9,#d3dde9);outline:3px solid #141414}
 .dom.pin::after{content:"🔒";position:absolute;right:-2px;top:-6px;font-size:.8rem}
-.dom.dup .domin{background:#ffd2cc}
-.dom.edit .half:active{background:rgba(70,191,174,.3)}
-.dom.sel .domin{outline:3px solid var(--c1);outline-offset:1px}
+.dom.dup .domin{background:linear-gradient(165deg,#ffe3de,#ffc4bb)}
+.dom.edit .half:active{background:rgba(70,191,174,.28)}
+.dom.drag{opacity:.25}
+.dom.live,.tdom{touch-action:none;cursor:grab}
+.ghost{position:fixed;z-index:50;pointer-events:none;padding:3px;transform:scale(1.08) rotate(-2deg);transition:transform .1s}
+.ghost .domin{box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 5px 0 #7d735a,0 18px 26px rgba(0,0,0,.35)}
 /* tray */
-.trayHead{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px}
-.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
-.tdom{position:relative;width:76px;height:40px;padding:0;border:0;background:transparent}
+.trayHead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:54px;align-items:center;padding:10px;border-radius:16px;background:rgba(20,40,80,.07);box-shadow:inset 0 3px 8px rgba(20,40,80,.15)}
+.tdom{position:relative;width:84px;height:44px;padding:0;border:0;background:transparent;transition:transform .15s}
 .tdom .domin{width:100%;height:100%}
-.tdom.v{width:40px;height:76px}.tdom.v .domin{flex-direction:column}
-.tdom.v .half+.half{border-left:0;border-top:2px solid rgba(20,20,20,.35)}
-.tdom[aria-pressed=true] .domin{outline:3px solid var(--c1);outline-offset:2px;transform:translateY(-3px)}
+.tdom.v{width:44px;height:84px}
+.tdom.drag{opacity:.25}
+.tdom.spin{animation:spin .2s}
+@keyframes spin{from{transform:rotate(-90deg)}to{transform:none}}
 .msg{min-height:1.5em;font-weight:700;margin:8px 0 0}
 .msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
 label.f{display:block;font:800 .8rem var(--body);margin:8px 0 3px}
@@ -74,6 +85,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .foot{text-align:center;color:var(--mute);font-size:.8rem;margin-top:22px}.foot a{color:inherit}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.shake{animation:shake .25s 2}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pipG" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".45" stop-color="#1b1b1b"/><stop offset="1" stop-color="#000"/></radialGradient></defs></svg>
 <div class="wrap">
  <div class="top"><a class="home" href="/games/" aria-label="All games"><i></i><i></i><i></i><i></i></a>
   <div><div class="eyebrow">Games</div><h1 id="title">Make a Puzzle</h1></div></div>
@@ -103,9 +115,9 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <div class="from"><span class="big">🧩</span><div><b id="pFrom">A friend</b> made this puzzle for you.<q id="pNote" hidden></q></div></div>
   <div class="meter"><span>Time <b id="pTime">0:00</b></span><span id="pLeft"></span></div>
   <div class="bwrap" id="pBoardWrap"></div>
-  <div class="trayHead"><span class="eyebrow">Dominoes</span><div class="row"><button class="btn" id="bTurn" type="button">Turn ⟳</button><button class="btn" id="bFlip" type="button">Flip ⇄</button></div></div>
+  <div class="trayHead"><span class="eyebrow">Dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Drag onto the board · tap to turn</span></div>
   <div class="tray" id="tray"></div>
-  <p class="msg" id="pMsg">Place every domino so each row and column adds up to its number.</p>
+  <p class="msg" id="pMsg">Every row and column must add up to its number.</p>
   <div class="panel done" id="pDone" hidden>
    <div style="font-size:2rem">🎉</div><h2>Solved in <span id="dTime"></span></h2>
    <p id="dLine" style="margin:0 0 10px"></p>
@@ -194,10 +206,11 @@ const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsS=(k,
 function savedName(){let v=lsG('hd-name');if(v&&v.charAt(0)==='"'){try{v=JSON.parse(v)}catch(e){v=null}}return (v||'').trim();}
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 /* ---------- board drawing ---------- */
-function halfHTML(v,tag){return '<'+tag+' class="half" data-v="'+v+'">'+Array.from({length:9},(_,i)=>PIP[v].includes(i)?'<i></i>':'<span></span>').join('')+'</'+tag+'>';}
+const PXY=[[22,22],[50,22],[78,22],[22,50],[50,50],[78,50],[22,78],[50,78],[78,78]];
+function halfHTML(v,tag){return '<'+tag+' class="half" data-v="'+v+'"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+PIP[v].map(k=>'<circle cx="'+PXY[k][0]+'" cy="'+PXY[k][1]+'" r="10.5" fill="url(#pipG)"/>').join('')+'</svg></'+tag+'>';}
 function domHTML(d){return '<div class="domin">'+halfHTML(d.va,'span')+halfHTML(d.vb,'span')+'</div>';}
 function buildBoard(wrap,n){
-  wrap.innerHTML='<div class="board" style="grid-template-columns:repeat('+n+',1fr)">'+'<div class="cell"></div>'.repeat(n*n)+'</div>'+
+  wrap.innerHTML='<div class="frame"><div class="board" style="grid-template-columns:repeat('+n+',1fr)">'+'<div class="cell"></div>'.repeat(n*n)+'</div></div>'+
    '<div class="rsum" style="grid-template-rows:repeat('+n+',1fr)">'+'<div class="sum"><span></span></div>'.repeat(n)+'</div>'+
    '<div class="csum" style="grid-template-columns:repeat('+n+',1fr)">'+'<div class="sum"><span></span></div>'.repeat(n)+'</div><div></div>';
   return {board:wrap.querySelector('.board'),cells:[...wrap.querySelectorAll('.cell')],rs:[...wrap.querySelectorAll('.rsum .sum')],cs:[...wrap.querySelectorAll('.csum .sum')]};
@@ -269,44 +282,80 @@ $('bNew').onclick=mNew;$('bCheck').onclick=mCheck;$('bSend').onclick=mSend;
 $('bTry').onclick=()=>{const nm=$('iName').value.trim(),nt=$('iNote').value.trim();pStart(decode(M.locked),nm,nt);window.scrollTo(0,0);};
 
 /* ================= PLAY ================= */
-const P={n:4,doms:[],pins:[],at:[],sel:-1,turn:false,flip:false,t0:0,tick:null,done:false,B:null,els:[],rows:[],cols:[],from:''};
-function pStart(data,by,note){P.n=data.n;P.doms=data.doms;P.pins=data.pins;P.from=by;
+const P={n:4,doms:[],pins:[],at:[],rot:[],t0:0,tick:null,done:false,B:null,from:'',secs:0};
+// rot: 0 = across a|b, 1 = down a/b, 2 = across b|a, 3 = down b/a
+function oriented(i,r){const d=P.doms[i];return r<2?{va:d.va,vb:d.vb}:{va:d.vb,vb:d.va};}
+function fits(c,r,skip){const n=P.n,b=(r&1)?c+n:c+1;if(c<0||c>=n*n)return -1;if((r&1)?b>=n*n:c%n===n-1)return -1;
+  const o=occ(skip);return (o[c]>=0||o[b]>=0)?-1:b;}
+function occ(skip){const o=new Array(P.n*P.n).fill(-1);P.at.forEach((d,i)=>{if(d&&i!==skip){o[d.a]=i;o[d.b]=i;}});return o;}
+function pStart(data,by,note){P.n=data.n;P.doms=data.doms;P.pins=data.pins;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);
   const s=sums(P.n,P.doms);P.rows=s.r;P.cols=s.c;
   P.at=P.doms.map((d,i)=>P.pins.includes(i)?{a:d.a,b:d.b,va:d.va,vb:d.vb}:null);
-  $('make').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('title').textContent=by?by+'’s puzzle':'Your puzzle';
-  $('pFrom').textContent=by||'A friend';if(note){$('pNote').hidden=false;$('pNote').textContent=note;}
+  P.rot=P.doms.map(()=>Math.random()<.5?0:2);
+  $('make').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('pDone').hidden=true;$('pTime').textContent='0:00';
+  $('title').textContent=by?by+'’s puzzle':'Your puzzle';
+  $('pFrom').textContent=by||'A friend';$('pNote').hidden=!note;$('pNote').textContent=note||'';
   document.title=(by?by+'’s':'A')+' puzzle · Make a Puzzle';
-  P.B=buildBoard($('pBoardWrap'),P.n);P.B.cells.forEach((c,i)=>c.onclick=()=>pCell(i));pDraw();}
+  P.B=buildBoard($('pBoardWrap'),P.n);pDraw();}
 function pDraw(){P.B.board.querySelectorAll('.dom').forEach(e=>e.remove());
-  P.at.forEach((d,i)=>{if(!d)return;const el=document.createElement('div');el.className='dom'+(P.pins.includes(i)?' pin':'');el.innerHTML=domHTML(d);placeEl(P.B,P.n,d,el);
-   if(!P.pins.includes(i)&&!P.done)el.onclick=()=>pPick(i);P.B.board.appendChild(el);});
+  P.at.forEach((d,i)=>{if(!d)return;const el=document.createElement('div');const pin=P.pins.includes(i);
+   el.className='dom'+(pin?' pin':(P.done?'':' live'));el.innerHTML=domHTML(d);placeEl(P.B,P.n,d,el);
+   if(!pin&&!P.done)grab(el,i,true);P.B.board.appendChild(el);});
   const tr=$('tray');tr.innerHTML='';let left=0;
   P.doms.forEach((d,i)=>{if(P.at[i])return;left++;const b=document.createElement('button');b.type='button';
-   const sel=i===P.sel;let va=d.va,vb=d.vb;if(sel&&P.flip){[va,vb]=[vb,va];}
-   b.className='tdom'+(sel&&P.turn?' v':'');b.setAttribute('aria-pressed',sel);b.setAttribute('aria-label','Domino '+va+' and '+vb);
-   b.innerHTML=domHTML({va,vb});b.onclick=()=>{P.sel=P.sel===i?-1:i;P.turn=false;P.flip=false;pDraw();};tr.appendChild(b);});
+   const o=oriented(i,P.rot[i]);b.className='tdom'+((P.rot[i]&1)?' v':'');b.dataset.i=i;
+   b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb+'. Drag to the board, tap to turn.');
+   b.innerHTML=domHTML(o);grab(b,i,false);tr.appendChild(b);});
   $('pLeft').innerHTML=left?'Left <b>'+left+'</b>':'';document.querySelector('.trayHead').hidden=!left;
-  const r=new Array(P.n).fill(0),c=new Array(P.n).fill(0),rf=new Array(P.n).fill(0),cf=new Array(P.n).fill(0);
-  P.at.forEach(d=>{if(!d)return;[[d.a,d.va],[d.b,d.vb]].forEach(([x,v])=>{const rr=Math.floor(x/P.n),cc=x%P.n;r[rr]+=v;c[cc]+=v;rf[rr]++;cf[cc]++;});});
-  P.B.rs.forEach((e,i)=>{e.firstChild.textContent=P.rows[i];e.className='sum'+(r[i]>P.rows[i]?' over':(rf[i]===P.n&&r[i]===P.rows[i]?' ok':(rf[i]===P.n?' over':'')));});
-  P.B.cs.forEach((e,i)=>{e.firstChild.textContent=P.cols[i];e.className='sum'+(c[i]>P.cols[i]?' over':(cf[i]===P.n&&c[i]===P.cols[i]?' ok':(cf[i]===P.n?' over':'')));});
-  $('bTurn').disabled=$('bFlip').disabled=P.sel<0;
+  const n=P.n,r=new Array(n).fill(0),c=new Array(n).fill(0),rf=new Array(n).fill(0),cf=new Array(n).fill(0);
+  P.at.forEach(d=>{if(!d)return;[[d.a,d.va],[d.b,d.vb]].forEach(([x,v])=>{const rr=Math.floor(x/n),cc=x%n;r[rr]+=v;c[cc]+=v;rf[rr]++;cf[cc]++;});});
+  const cls=(v,f,t)=>'sum'+(v>t||(f===n&&v!==t)?' over':(f===n?' ok':''));
+  P.B.rs.forEach((e,i)=>{e.firstChild.textContent=P.rows[i];e.className=cls(r[i],rf[i],P.rows[i]);});
+  P.B.cs.forEach((e,i)=>{e.firstChild.textContent=P.cols[i];e.className=cls(c[i],cf[i],P.cols[i]);});
   if(!left&&!P.done&&r.every((v,i)=>v===P.rows[i])&&c.every((v,i)=>v===P.cols[i]))pWin();
-  else if(!left&&!P.done){$('pMsg').className='msg bad';$('pMsg').textContent='Not quite. Tap a domino on the board to pick it back up.';}
-  else if(!P.done){$('pMsg').className='msg';$('pMsg').textContent=P.sel>=0?'Tap a square to place it. It covers that square and the one to the '+(P.turn?'bottom.':'right.'):'Tap a domino, then tap the board. Every row and column must add up to its number.';}}
-function occ(){const o=new Array(P.n*P.n).fill(-1);P.at.forEach((d,i)=>{if(d){o[d.a]=i;o[d.b]=i;}});return o;}
-function pCell(c){if(P.done||P.sel<0)return;const n=P.n,b=P.turn?c+n:c+1;
-  const o=occ();if((P.turn?b>=n*n:c%n===n-1)||o[c]>=0||o[b]>=0){P.B.cells[c].classList.add('shake');setTimeout(()=>P.B.cells[c].classList.remove('shake'),520);return;}
-  const d=P.doms[P.sel];let va=d.va,vb=d.vb;if(P.flip)[va,vb]=[vb,va];
-  P.at[P.sel]={a:c,b,va,vb};P.sel=-1;P.turn=P.flip=false;if(!P.t0)pTimer();pDraw();}
-function pPick(i){P.at[i]=null;P.sel=i;P.turn=false;P.flip=false;pDraw();}
+  else if(!left&&!P.done){$('pMsg').className='msg bad';$('pMsg').textContent='Not quite. Drag a domino off the board to try again.';}
+  else if(!P.done){$('pMsg').className='msg';$('pMsg').textContent='Every row and column must add up to its number.';}}
+function clearTgt(){P.B.cells.forEach(c=>c.classList.remove('tgt','nogo'));}
+function placeDom(i,c,r){const b=fits(c,r,i);if(b<0)return false;const o=oriented(i,r);P.at[i]={a:c,b,va:o.va,vb:o.vb};P.rot[i]=r;if(!P.t0)pTimer();return true;}
+function turn(i,fromBoard){
+  if(!fromBoard){P.rot[i]=(P.rot[i]+1)%4;pDraw();const t=$('tray').querySelector('[data-i="'+i+'"]');if(t)t.classList.add('spin');return;}
+  const d=P.at[i];P.at[i]=null;
+  for(let k=1;k<=4;k++){const r=(P.rot[i]+k)%4;if(placeDom(i,d.a,r)){pDraw();return;}}
+  P.at[i]=d;pDraw();}
+function grab(el,i,fromBoard){
+  el.addEventListener('pointerdown',e=>{if(P.done||(e.button&&e.button!==0))return;e.preventDefault();
+    const sx=e.clientX,sy=e.clientY;let ghost=null,anchor=-1,ok=false;const touch=e.pointerType!=='mouse';
+    const rect=P.B.board.getBoundingClientRect(),cw=rect.width/P.n;const r=P.rot[i],v=r&1;
+    try{el.setPointerCapture(e.pointerId);}catch(_){}
+    const move=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(!ghost){if(Math.hypot(dx,dy)<7)return;
+        ghost=document.createElement('div');ghost.className='ghost'+(v?' v':'');ghost.style.width=(v?cw:2*cw)+'px';ghost.style.height=(v?2*cw:cw)+'px';
+        ghost.innerHTML=domHTML(fromBoard?P.at[i]:oriented(i,r));document.body.appendChild(ghost);el.classList.add('drag');}
+      const br=P.B.board.getBoundingClientRect(),w=v?cw:2*cw,h=v?2*cw:cw;
+      const gx=ev.clientX-w/2,gy=ev.clientY-h/2-(touch?cw*.55:0);
+      ghost.style.left=gx+'px';ghost.style.top=gy+'px';
+      const col=Math.floor((gx+cw/2-br.left)/cw),row=Math.floor((gy+cw/2-br.top)/cw);
+      clearTgt();anchor=-1;ok=false;
+      if(col>=0&&row>=0&&col<P.n&&row<P.n){anchor=row*P.n+col;const b=fits(anchor,r,fromBoard?i:-1);ok=b>=0;
+        if(ok){P.B.cells[anchor].classList.add('tgt');P.B.cells[b].classList.add('tgt');}else P.B.cells[anchor].classList.add('nogo');}};
+    const up=ev=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
+      clearTgt();
+      if(!ghost){if(ev.type==='pointerup')turn(i,fromBoard);return;}
+      ghost.remove();
+      if(ev.type==='pointerup'&&anchor>=0&&ok){if(fromBoard)P.at[i]=null;placeDom(i,anchor,r);}
+      else if(fromBoard&&anchor<0)P.at[i]=null; // dragged off the board: back to the tray
+      pDraw();};
+    el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
+    if(!fromBoard){const o=occ(-1);for(let c=0;c<P.n*P.n;c++){if(o[c]<0&&placeDom(i,c,P.rot[i])){pDraw();return;}}}else{P.at[i]=null;pDraw();}}});
+}
 function pTimer(){P.t0=Date.now();P.tick=setInterval(()=>{$('pTime').textContent=fmt(Math.floor((Date.now()-P.t0)/1000));},500);}
 function pWin(){P.done=true;clearInterval(P.tick);const secs=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;P.secs=secs;
   $('pTime').textContent=fmt(secs);$('dTime').textContent=fmt(secs);
   $('dLine').textContent=P.from?('Send '+P.from+' your time, or make them one back.'):'Send your time back, or make one of your own.';
   $('pMsg').className='msg ok';$('pMsg').textContent='Every row and column adds up!';$('pDone').hidden=false;
-  P.B.board.querySelectorAll('.dom').forEach(e=>e.onclick=null);$('pDone').scrollIntoView({behavior:'smooth',block:'center'});}
-$('bTurn').onclick=()=>{P.turn=!P.turn;pDraw();};$('bFlip').onclick=()=>{P.flip=!P.flip;pDraw();};
+  P.B.board.querySelectorAll('.dom').forEach(e=>e.classList.remove('live'));
+  setTimeout(()=>$('pDone').scrollIntoView({behavior:'smooth',block:'center'}),60);}
 $('bTell').onclick=()=>share('I solved '+(P.from?P.from+'’s':'your')+' puzzle in '+fmt(P.secs)+' 🧩 Make me one back:',location.origin+location.pathname,$('tellMsg'));
 
 /* ---------- start ---------- */
