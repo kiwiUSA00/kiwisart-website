@@ -744,9 +744,9 @@ function race(){const box=$('race');if(!box)return;box.innerHTML='';if(!S||S.pra
   const d=S.duel,n=S.balls.length,done=S.st!=='play',shown=done?d.tl.length:Math.min(n,d.tl.length),gw=d.tl.length;
   const me=tlOf(S),meW=me.endsWith('W');
   const wk=S.fm.n>1?'all out':'wicket';let line=`To beat: ${wk} in ${gw} ball${gw>1?'s':''}, ${runsOf(d.tl)} runs`;
-  if(!done&&n>=gw)line=`${d.ghost?'👻':'⚔️'} ${esc(d.name)} ${S.fm.n>1?'bowled them out':'took the wicket'} on ball ${gw}. Keep going!`;
+  if(!done&&n>=gw)line=`${d.ghost?'👻':'🎯'} ${esc(d.name)} ${S.fm.n>1?'bowled them out':'took the wicket'} on ball ${gw}. Keep going!`;
   if(done)line=resultLine();
-  box.innerHTML=`<div class="skrace"><div class="who">${d.ghost?'👻 Ghost race':'⚔️ Duel'} vs <b>${esc(d.name)}</b></div>
+  box.innerHTML=`<div class="skrace"><div class="who">${d.ghost?'👻 Ghost race':'🎯 Challenge'} vs <b>${esc(d.name)}</b></div>
     <div class="rr"><span>You</span><div>${chips(me,n)}</div></div>
     <div class="rr"><span>${esc(d.name)}</span><div>${chips(d.tl,shown)}${shown<gw?'<i class="e">?</i>':''}</div></div>
     <p>${line}</p></div>`;}
@@ -765,16 +765,16 @@ async function pickGhost(){if(!S||S.balls.length||S.st!=='play')return;
   catch(e){toast('Could not find a ghost right now');}}
 // results card: duel result, duel-a-friend button, replies
 function duelCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S||S.prac)return;let c=$('skduel');if(!c){c=document.createElement('div');c.id='skduel';c.className='skduelc';m.insertBefore(c,m.querySelector('.acts'));}
-  c.innerHTML=(S.duel?`<p class="res">${resultLine()}</p>`:'')+(lbOn()?'<button class="btn" id="bDuel" type="button">⚔️ Duel a friend</button><div id="duelReplies"></div>':'');
+  c.innerHTML=(S.duel?`<p class="res">${resultLine()}</p>`:'')+(lbOn()?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duelReplies"></div>':'');
   const b=$('bDuel');if(b)b.onclick=duelShare;replies();}
 async function duelShare(){const name=getName()||cleanName(($('nm')||{}).value||'');if(!name){toast('Type your name in the leaderboard box first');const n=$('nm');if(n)n.focus();return;}
-  if(!getName())setName(name);const code=await uploadRun(name);if(!code){toast('Could not create the duel right now');return;}
-  const url=location.origin+location.pathname+'?duel='+code,txt=`⚔️ ${S.fm.n>1?`I bowled them out in ${S.balls.length} balls`:`I took the wicket in ${S.balls.length} balls`} on Sticky #${DAY+1} (${S.fm.t}). Can you beat me?\n${url}`;
+  if(!getName())setName(name);const code=await uploadRun(name);if(!code){toast('Could not create the challenge right now');return;}
+  const url=location.origin+location.pathname+'?duel='+code,txt=`🎯 ${S.fm.n>1?`I bowled them out in ${S.balls.length} balls`:`I took the wicket in ${S.balls.length} balls`} on Sticky #${DAY+1} (${S.fm.t}). Can you beat me?\n${url}`;
   try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{await navigator.clipboard.writeText(txt);toast('Duel link copied');}catch(e){toast(url);}}
+  try{await navigator.clipboard.writeText(txt);toast('Challenge link copied');}catch(e){toast(url);}}
 async function replies(){const box=$('duelReplies');if(!box||!S.runCode)return;try{const r=await sb(`${RUNS}?select=name,balls,secs,tl&vs=eq.${S.runCode}&order=balls.asc,secs.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
   const me=[S.balls.length,S.runs,Math.round(S.tot)];const cmp=x=>{const t=[x.balls,runsOf(x.tl),+x.secs];for(let i=0;i<3;i++){if(t[i]<me[i])return '(beat you)';if(t[i]>me[i])return '(you won)';}return '(tie)';};
-  box.innerHTML='<p class="rep">Took your duel:</p>'+rows.map(x=>`<p class="rep">${esc(x.name)}: ${x.balls} balls, ${runsOf(x.tl)} runs ${cmp(x)}</p>`).join('');}catch(e){}}
+  box.innerHTML='<p class="rep">Took your challenge:</p>'+rows.map(x=>`<p class="rep">${esc(x.name)}: ${x.balls} balls, ${runsOf(x.tl)} runs ${cmp(x)}</p>`).join('');}catch(e){}}
 const _showWin=showWin;showWin=function(){_showWin.apply(this,arguments);duelCard();};
 // incoming duel link
 let incoming=null;
@@ -783,29 +783,29 @@ async function checkDuelLink(){const code=new URLSearchParams(location.search).g
 const GHOSTS=false;/* ghosts off until more players */
 function homeDuel(){const lv=$('levels');if(!lv)return;let c=$('bDuelHome');if(!lbOn()){if(c)c.remove();return;}
   if(!c){c=document.createElement('button');c.type='button';c.id='bDuelHome';c.className='wl';c.onclick=duelFromHome;}
-  const st=LV.some(l=>status(l)==='done')?'done':'new';c.innerHTML='<span><b>⚔️ Duel</b><small>'+(st==='done'?'Challenge a friend to beat your score':(GHOSTS?'Race a ghost or challenge a friend':'Challenge a friend to beat you'))+'</small></span><span class="go">›</span>';
+  const st=LV.some(l=>status(l)==='done')?'done':'new';c.innerHTML='<span><b>🎯 Challenge</b><small>'+(st==='done'?'Challenge a friend to beat your score':(GHOSTS?'Race a ghost or challenge a friend':'Challenge a friend to beat you'))+'</small></span><span class="go">›</span>';
   const pr=$('bPracHome');if(pr)lv.insertBefore(c,pr);else lv.appendChild(c);}
 function skMenu(){let m=$('duMenu');if(m)m.remove();if(!$('skMenuCss')){const s=document.createElement('style');s.id='skMenuCss';s.textContent=`.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}.dusheet{width:min(100%,420px);background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}.dusheet>.btn{margin-top:12px}`;document.head.appendChild(s);}
   const rows=LV.map((l,i)=>{const st=status(l),sv=saved(l),sub=st==='done'?'You won'+(sv&&sv.balls?' in '+(sv.balls.length||sv.balls)+' balls':''):st==='rev'?'Not won today':st==='play'?'In progress':'Not played yet';
-    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${i}">⚔️ Send</button>`:st==='rev'?'<button class="btn" type="button" disabled>No duel</button>':`<button class="btn" type="button" data-dplay="${i}">${st==='play'?'Continue':'Play'}</button>`;
+    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${i}">🎯 Send</button>`:st==='rev'?'<button class="btn" type="button" disabled>Revealed</button>':`<button class="btn" type="button" data-dplay="${i}">${st==='play'?'Continue':'Play'}</button>`;
     return `<div class="durow"><span><b>${l.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
   m=document.createElement('div');m.id='duMenu';m.className='dumenu';
-  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Duel a friend"><h2>⚔️ Duel a friend</h2><p>Win a match, then send your link. Your friend bowls to the same batters and you both see who did it in fewer balls.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Challenge a friend"><h2>🎯 Challenge a friend</h2><p>Win a match, then send your link. Your friend bowls to the same batters and you both see who did it in fewer balls.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
   document.body.appendChild(m);
   m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;m.remove();const l=LV[+(t.dataset.dsend||t.dataset.dplay||0)];openLevel(l);if(t.dataset.dsend&&S&&S.st==='done')duelShare();};}
 async function duelFromHome(){if(!GHOSTS){skMenu();return;}const st=status(LV[0]),sv=saved(LV[0]);
   if(st==='rev'){toast('Win today’s game to challenge a friend. Try Practice!');return;}
   openLevel(LV[0]);
-  if(st==='done')return;                        // results card opens with "Duel a friend"
-  if(!GHOSTS){say('Win, then send a duel link to a friend.',3000);return;}
-  if(S&&S.st==='play'&&!S.balls.length&&!S.duel){await pickGhost();if(S&&!S.duel)say('No ghosts yet today. Win, then send a duel link to a friend.',3000);}
-  else if(S&&S.balls.length)say('Finish today’s batter, then duel a friend.',2600);}
+  if(st==='done')return;                        // results card opens with "Challenge a friend"
+  if(!GHOSTS){say('Win, then send a challenge link to a friend.',3000);return;}
+  if(S&&S.st==='play'&&!S.balls.length&&!S.duel){await pickGhost();if(S&&!S.duel)say('No ghosts yet today. Win, then send a challenge link to a friend.',3000);}
+  else if(S&&S.balls.length)say('Finish today’s batter, then challenge a friend.',2600);}
 const _rh2=renderHome;renderHome=function(){_rh2();homeDuel();const lv=$('levels');if(!lv)return;let bn=$('duelBan');if(bn)bn.remove();if(!incoming)return;
   bn=document.createElement('div');bn.id='duelBan';bn.className='skban';const IL=LV.find(l=>l.n===(incoming.level||'easy'))||LV[0],st=status(IL),FT=(FMT[IL.n]||FMT.easy);const wk=FT.n>1?'all out':'wicket';
-  incoming.runs=runsOf(incoming.tl);if(incoming.day!==DAY){bn.innerHTML=`<b>⚔️ This duel was for an earlier day.</b><small>Play today's batter instead.</small>`;}
-  else if(myCodes().includes(incoming.code)){bn.innerHTML=`<b>⚔️ That's your own duel link.</b><small>Send it to a friend.</small>`;}
-  else if(st==='done'||st==='rev'){const sv=saved(IL);bn.innerHTML=`<b>⚔️ ${esc(incoming.name)}: ${FT.t}, ${wk} in ${incoming.balls}</b><small>You already played today's ${FT.t}${st==='done'?' ('+(sv&&sv.balls?sv.balls.length:'?')+' balls)':''}.</small>`;}
-  else{bn.innerHTML=`<b>⚔️ ${esc(incoming.name)} challenged you · ${FT.t}</b><small>${wk[0].toUpperCase()+wk.slice(1)} in ${incoming.balls} balls · ${incoming.runs} runs · ${fmt(incoming.secs)}</small><button class="btn primary" type="button">Accept</button>`;
+  incoming.runs=runsOf(incoming.tl);if(incoming.day!==DAY){bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today's batter instead.</small>`;}
+  else if(myCodes().includes(incoming.code)){bn.innerHTML=`<b>🎯 That's your own challenge link.</b><small>Send it to a friend.</small>`;}
+  else if(st==='done'||st==='rev'){const sv=saved(IL);bn.innerHTML=`<b>🎯 ${esc(incoming.name)}: ${FT.t}, ${wk} in ${incoming.balls}</b><small>You already played today's ${FT.t}${st==='done'?' ('+(sv&&sv.balls?sv.balls.length:'?')+' balls)':''}.</small>`;}
+  else{bn.innerHTML=`<b>🎯 ${esc(incoming.name)} challenged you · ${FT.t}</b><small>${wk[0].toUpperCase()+wk.slice(1)} in ${incoming.balls} balls · ${incoming.runs} runs · ${fmt(incoming.secs)}</small><button class="btn primary" type="button">Accept</button>`;
     bn.querySelector('button').onclick=()=>{openLevel(IL);if(S&&!S.balls.length){S.duel={code:incoming.code,name:incoming.name,tl:incoming.tl,secs:+incoming.secs};save();render();}};}
   lv.before(bn);};
 window.addEventListener('load',checkDuelLink);

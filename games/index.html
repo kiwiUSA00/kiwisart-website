@@ -144,7 +144,8 @@ section.mine:not(.on){display:none!important}
   <div class="today" id="today"></div>
 </header>
 <div class="hub2" id="hub2">
-  <section class="tcardx" id="todayCard" aria-label="Today"></section>
+  <section class="tcardx d5wrap" id="todayCard" aria-label="Daily 5"></section>
+<script src="/daily5.js"></script>
   <div class="hsearch"><label class="hq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="vh">Search games</span><input id="q" type="search" placeholder="Search games" autocomplete="off"></label></div>
   <nav class="chips" id="chips" aria-label="Filter games"></nav>
   <p class="noresults" id="noRes" hidden>No games match. <button type="button" class="linkbtn" id="clearQ">Show all</button></p>
@@ -1532,7 +1533,7 @@ list.slice(0,10).forEach(it=>{const src=document.querySelector('a.game.'+it.g);
   row.appendChild(a);});
 row.closest('section').hidden=false;row.closest('section').classList.add('on');})();</script>
 <script>(function(){/* Trending: hard-coded for now. Edit this list to change it. */
-const TREND=['pin','tally','eights','split','sixes','sticky','tray','lineup','stack'],NEW=['pin','squeeze','pinch','flip'],row=document.getElementById('trendRow');if(!row)return;
+const TREND=['pin','tally','eights','split','sixes','sticky','tray','lineup','stack','squeeze','flip','spokes'].filter(g=>!(window.KD5&&KD5.GAMES.includes(g))),NEW=['pin','squeeze','pinch','flip'],row=document.getElementById('trendRow');if(!row)return;
 for(let i=TREND.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[TREND[i],TREND[j]]=[TREND[j],TREND[i]];}
 TREND.forEach((g,i)=>{const src=document.querySelector('a.game.'+g);if(!src)return;
   const a=document.createElement('a');a.className='tcard '+g;a.href=src.getAttribute('href');
@@ -1554,6 +1555,7 @@ if(!row.children.length)row.closest('section').hidden=true;})();</script>
 .hero .inst{grid-area:inst;margin:0!important;min-height:36px;padding:4px 12px;font-size:.8rem}
 @media (max-width:370px){.hero{grid-template-columns:62px minmax(0,1fr) auto;column-gap:8px}.hero .hlogo{width:62px!important}.hero h1{font-size:1.5rem!important}.hero .inst{min-height:34px;padding:3px 9px;font-size:.72rem}}
 .hub2{max-width:860px;margin:6px auto 0;display:flex;flex-direction:column;gap:10px}
+.tcardx.d5wrap{display:block;padding:0;border:0;box-shadow:none;background:none}
 .tcardx{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:2px solid #141414;border-radius:16px;box-shadow:var(--shadow)}
 .tcardx .ring{--p:0;flex:none;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--tile) 0);display:grid;place-items:center}
 .tcardx .ring b{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:900 .9rem var(--body)}
@@ -1617,7 +1619,8 @@ function apply(){const active=f!=='all'||q;document.querySelectorAll('.chip').fo
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();apply();});
 $('clearQ').onclick=()=>{q='';$('q').value='';f='all';apply();};
 // today card: how many games you've played today, your best streak, and what to play next
-function today(){const n=cards.filter(played).length,tot=cards.length;let stk=0;document.querySelectorAll('.lvls .stk').forEach(b=>{const v=parseInt(b.textContent.replace(/\D/g,''))||0;if(v>stk)stk=v;});
+function today(){if(window.KD5){const d5=KD5.GAMES,others=cards.filter(a=>played(a)&&!d5.includes(a.className.split(' ')[1])).length;KD5.card($('todayCard'),{others});return;}
+  const n=cards.filter(played).length,tot=cards.length;let stk=0;document.querySelectorAll('.lvls .stk').forEach(b=>{const v=parseInt(b.textContent.replace(/\D/g,''))||0;if(v>stk)stk=v;});
   const next=cards.find(a=>!played(a));const box=$('todayCard');
   box.innerHTML=`<div class="ring" style="--p:${n?100:0}" role="img" aria-label="${n} ${n===1?'game':'games'} played today"><b>${n}</b></div><div class="tx"><b>${n?(n===tot?'Every game played today!':'Today: '+n+' played'):'Today’s puzzles are ready'}</b>${stk>1?`<span class="st">🔥 ${stk}-day streak</span>`:''}<span>${next?'Up next: '+next.querySelector('h2').textContent:'Come back tomorrow for new puzzles.'}</span></div>${next?`<a class="btn" href="${next.getAttribute('href')}">Play</a>`:''}`;}
 today();apply();

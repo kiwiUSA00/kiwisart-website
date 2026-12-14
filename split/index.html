@@ -243,7 +243,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   <p class="wcta" id="wCta" hidden>Today’s puzzles are ready. Pick a level.</p>
   <div class="duelbanner" id="duelBanner" hidden></div>
   <div class="wlevels" id="wLevels"></div>
-  <button class="duelhome" id="wDuel" type="button" hidden><span class="dhi" aria-hidden="true">⚔️</span><span class="dht"><b>Duel a friend</b><small>Beat each other’s time</small></span></button>
+  <button class="duelhome" id="wDuel" type="button" hidden><span class="dhi" aria-hidden="true">🎯</span><span class="dht"><b>Challenge a friend</b><small>Beat each other’s time</small></span></button>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
   <div class="adslot wad" id="wAd"></div>
   <p class="wday" id="wDay" hidden></p>
@@ -280,7 +280,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   </main>
 </div>
 
-<div class="modal" id="duelModal" hidden><div class="sheet" id="duelSheet" role="dialog" aria-modal="true" aria-label="Duels and ghosts"></div></div>
+<div class="modal" id="duelModal" hidden><div class="sheet" id="duelSheet" role="dialog" aria-modal="true" aria-label="Challenge a friend"></div></div>
 <div class="modal" id="lbModal" hidden><div class="sheet" id="lbSheet" role="dialog" aria-modal="true" aria-label="Leaderboard"></div></div>
 <div class="modal" id="howModal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
   <div class="eyebrow" id="howStep">How to play · 1 of 3</div>
@@ -741,7 +741,7 @@ function showDone(fresh){
       ${next ? `<button class="btn primary wide" data-a="next" type="button">Next: ${LV[next].name} →</button>` : `<button class="btn primary wide" data-a="home" type="button">All levels</button>`}
       <button class="btn" data-a="view" type="button">See the board</button>
       <button class="btn" data-a="share" type="button">Share</button>
-      ${!d.revealed && lbOn() ? '<button class="btn wide" data-a="duel" type="button">⚔️ Duel a friend</button>' : ''}
+      ${!d.revealed && lbOn() ? '<button class="btn wide" data-a="duel" type="button">🎯 Challenge a friend</button>' : ''}
     </div><div class="adslot dad"></div></div>`;
   $('stage').appendChild(o);
   renderLB(); duelReplies();
@@ -997,7 +997,7 @@ $('wBoard').onclick = () => openBoard('easy', 'today');
 
 
 // ---------- duels + ghosts (Split Duel) ----------
-// Every finished run is saved with a short progress timeline. "Duel a friend" shares a link to that run;
+// Every finished run is saved with a short progress timeline. "Challenge a friend" shares a link to that run;
 // "Race a ghost" borrows a stranger's run from today with a similar time. Ghosts replay pieces done over time.
 const runBase = () => lbConf().url.replace(/\/+$/, '') + '/rest/v1/split_runs';
 const DUEL_RX = /^[a-z0-9]{8}$/;
@@ -1020,7 +1020,7 @@ function drawRace(){
   const me = S.done && !S.done.revealed ? K : piecesDone(), gp = ghostPieces(g, t);
   $('rYou').style.width = (100 * me / K) + '%'; $('rG').style.width = (100 * gp / K) + '%';
   $('rYouN').textContent = me + '/' + K; $('rGN').textContent = gp >= K ? fmt(g.secs) : gp + '/' + K;
-  $('rGn').textContent = (S.vs ? '⚔️ ' : '👻 ') + g.name;
+  $('rGn').textContent = (S.vs ? '🎯 ' : '👻 ') + g.name;
 }
 async function postRun(){
   if (!lbOn() || !S || !S.done || S.done.revealed || (S.run && S.run.code)) return S.run && S.run.code;
@@ -1060,7 +1060,7 @@ function duelLine(){
   const g = S.ghost, me = Math.round(S.done.time);
   if (S.done.revealed) return `<p class="duelres">${S.vs ? 'Duel' : 'Ghost race'} vs <b>${escH(g.name)}</b>: revealed, no result.</p>`;
   const d = g.secs - me;
-  return `<p class="duelres ${d > 0 ? 'won' : d < 0 ? 'lost' : ''}">${S.vs ? '⚔️ Duel' : '👻 Ghost race'} vs <b>${escH(g.name)}</b>: ` +
+  return `<p class="duelres ${d > 0 ? 'won' : d < 0 ? 'lost' : ''}">${S.vs ? '🎯 Challenge' : '👻 Ghost race'} vs <b>${escH(g.name)}</b>: ` +
     (d > 0 ? `you won by ${fmt(d)}!` : d < 0 ? `${escH(g.name)} was ${fmt(-d)} faster.` : 'a dead heat!') + '</p>';
 }
 async function duelReplies(){
@@ -1069,16 +1069,16 @@ async function duelReplies(){
     const rows = await getRuns('select=name,secs&vs=eq.' + S.run.code + '&order=created_at.asc&limit=20');
     if (!rows.length || !$('duelWrap')) return;
     const me = Math.round(S.done.time);
-    $('duelWrap').innerHTML = '<p class="duelhd">Your duel</p>' + rows.map(r => `<p class="duelres ${r.secs < me ? 'lost' : 'won'}"><b>${escH(r.name)}</b> ${fmt(r.secs)} · ${r.secs < me ? 'beat you' : r.secs > me ? 'you won' : 'tie'}</p>`).join('');
+    $('duelWrap').innerHTML = '<p class="duelhd">Your challenge</p>' + rows.map(r => `<p class="duelres ${r.secs < me ? 'lost' : 'won'}"><b>${escH(r.name)}</b> ${fmt(r.secs)} · ${r.secs < me ? 'beat you' : r.secs > me ? 'you won' : 'tie'}</p>`).join('');
   } catch(e){}
 }
 async function duelFriend(){
-  if (!lbOn()){ toast('Duels work on kiwisart.com'); return; }
-  const code = await postRun(); if (!code){ toast('Couldn’t create a duel right now'); return; }
-  const url = shareURL() + '?duel=' + code, text = `⚔️ I split today’s ${LV[level].name} in ${fmt(S.done.time)}${S.done.hints ? ' with ' + hintTxt(S.done.hints) : ''}. Can you beat me?`;
+  if (!lbOn()){ toast('Challenges work on kiwisart.com'); return; }
+  const code = await postRun(); if (!code){ toast('Couldn’t create a challenge right now'); return; }
+  const url = shareURL() + '?duel=' + code, text = `🎯 I split today’s ${LV[level].name} in ${fmt(S.done.time)}${S.done.hints ? ' with ' + hintTxt(S.done.hints) : ''}. Can you beat me?`;
   track('duel_create', { game:'kiwi_split', level });
-  try { if (navigator.share){ await navigator.share({ title:'Split duel', text, url }); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Duel link copied. Send it to a friend!'); } catch(e){ toast('Couldn’t copy from here'); }
+  try { if (navigator.share){ await navigator.share({ title:'Split challenge', text, url }); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Challenge link copied. Send it to a friend!'); } catch(e){ toast('Couldn’t copy from here'); }
 }
 let PENDING_DUEL = null;
 async function loadDuel(){
@@ -1086,22 +1086,22 @@ async function loadDuel(){
   try { history.replaceState(null, '', location.pathname); } catch(e){}
   try {
     const [d] = await getRuns('select=code,day,level,name,secs,hints,tl&code=eq.' + m[1]);
-    if (!d){ toast('That duel link didn’t work'); return; }
-    if (myCodes().includes(d.code)){ toast('That’s your own duel. Send it to a friend!'); return; }
+    if (!d){ toast('That challenge link didn’t work'); return; }
+    if (myCodes().includes(d.code)){ toast('That’s your own challenge. Send it to a friend!'); return; }
     PENDING_DUEL = d; duelBanner();
-  } catch(e){ toast('Couldn’t load the duel right now'); }
+  } catch(e){ toast('Couldn’t load the challenge right now'); }
 }
 function duelBanner(){
   const box = $('duelBanner'), d = PENDING_DUEL; if (!d){ box.hidden = true; return; }
   box.hidden = false;
-  if (d.day !== DAY){ box.innerHTML = `<p><b>${escH(d.name)}</b>’s duel was for an earlier puzzle. Play today’s and send your own!</p><button class="btn" type="button" data-d="x">OK</button>`; return; }
+  if (d.day !== DAY){ box.innerHTML = `<p><b>${escH(d.name)}</b>’s challenge was for an earlier puzzle. Play today’s and send your own!</p><button class="btn" type="button" data-d="x">OK</button>`; return; }
   const st = store.get(key(d.level), null);
   if (st && st.done){
     const me = Math.round(st.done.time), dd = d.secs - me;
-    box.innerHTML = `<p>⚔️ <b>${escH(d.name)}</b> did ${LV[d.level].name} in ${fmt(d.secs)}. You already did it in ${fmt(me)}: ${st.done.revealed ? 'revealed, no result' : dd > 0 ? 'you win!' : dd < 0 ? 'they win.' : 'a tie!'}</p><button class="btn" type="button" data-d="x">OK</button>`;
+    box.innerHTML = `<p>🎯 <b>${escH(d.name)}</b> did ${LV[d.level].name} in ${fmt(d.secs)}. You already did it in ${fmt(me)}: ${st.done.revealed ? 'revealed, no result' : dd > 0 ? 'you win!' : dd < 0 ? 'they win.' : 'a tie!'}</p><button class="btn" type="button" data-d="x">OK</button>`;
     return;
   }
-  box.innerHTML = `<p>⚔️ <b>${escH(d.name)}</b> challenged you: ${LV[d.level].name} in <b>${fmt(d.secs)}</b>. Race their ghost!</p><button class="btn primary" type="button" data-d="go">Accept the duel</button><button class="btn" type="button" data-d="x">Not now</button>`;
+  box.innerHTML = `<p>🎯 <b>${escH(d.name)}</b> challenged you: ${LV[d.level].name} in <b>${fmt(d.secs)}</b>. Race their ghost!</p><button class="btn primary" type="button" data-d="go">Accept the challenge</button><button class="btn" type="button" data-d="x">Not now</button>`;
 }
 $('duelBanner').addEventListener('click', e => {
   const a = e.target.closest('[data-d]'); if (!a) return; const d = PENDING_DUEL; PENDING_DUEL = null; $('duelBanner').hidden = true;
@@ -1114,12 +1114,12 @@ function openDuels(){
   const rows = ORDER.map(lv => {
     const st = store.get(key(lv), null), done = st && st.done;
     const sub = done ? (done.revealed ? 'Revealed today' : 'You: ' + fmt(done.time)) : (st && st.started ? 'In progress' : 'Not played yet');
-    const act = done ? (done.revealed ? '<button class="btn" type="button" disabled>No duel</button>' : `<button class="btn primary" type="button" data-dsend="${lv}">⚔️ Send duel</button>`)
+    const act = done ? (done.revealed ? '<button class="btn" type="button" disabled>Revealed</button>' : `<button class="btn primary" type="button" data-dsend="${lv}">🎯 Send challenge</button>`)
       : GHOSTS ? `<button class="btn" type="button" data-dghost="${lv}">👻 Race a ghost</button>` : `<button class="btn" type="button" data-dplay="${lv}">${st && st.started ? 'Continue' : 'Play'}</button>`;
     return `<div class="drow"><span><b style="color:inherit">${LV[lv].name}</b><small>${sub}</small></span>${act}</div>`;
   }).join('');
-  $('duelSheet').innerHTML = `<h2 style="text-align:center;margin:0">Duel a friend</h2>
-    <p style="margin:0;text-align:center;color:var(--mute);font-size:.9rem">Finish a level, then send your duel link. Your friend races your run on the same wheel and you both see who won.</p>
+  $('duelSheet').innerHTML = `<h2 style="text-align:center;margin:0">Challenge a friend</h2>
+    <p style="margin:0;text-align:center;color:var(--mute);font-size:.9rem">Finish a level, then send your challenge link. Your friend plays the same wheel and sees if they can beat you.</p>
     <div class="dlist">${rows}</div><button class="btn" type="button" id="duelClose">Close</button>`;
   $('duelModal').hidden = false; track('duel_menu', { game:'kiwi_split' });
 }
@@ -1147,4 +1147,5 @@ window.__ks = { get S(){ return S; }, get P(){ return P; }, openLevel, cellAt, B
 <script>(()=>{const n=document.getElementById('wStreak'),b=document.getElementById('tStreak');if(!n||!b)return;const u=()=>{const v=parseInt(n.textContent,10)||0;b.hidden=v<1;b.setAttribute('aria-label',v+' day streak');};new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u();})();</script>
 <script src="/games/app.js"></script>
 <script src="/names.js"></script>
+<script src="/daily5.js" defer></script>
 </body></html>
