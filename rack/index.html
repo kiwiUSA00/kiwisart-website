@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rack"><meta name="description" content="A new rummy tiles puzzle every day. Split runs, swap tiles between groups and rebuild the table until every tile from your rack has a place. Free, no sign-up."><meta property="og:title" content="Rack – Free Daily Rummy Tiles Puzzle"><meta property="og:description" content="Rework the table. Empty your rack. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Rack, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
+<title>Rack · Free Daily Rummy Tiles Puzzle | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+/* step guide, shared look */
+.steps{width:min(100% - 12px,440px);margin:2px auto 0}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;gap:4px;counter-reset:st}
+.steps li{flex:1;counter-increment:st;display:flex;align-items:center;gap:4px;padding:3px 5px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--mute);font:800 .68rem/1.15 var(--body)}
+.steps li::before{content:counter(st);flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:900 .7rem var(--body)}
+.steps li.on{border-color:var(--ink);background:#ffd23f;color:#141414}.steps li.on::before{background:#141414;color:#ffd23f}
+.steps li.done{color:var(--ink)}.steps li.done::before{content:'✓';background:#3ec46d;color:#fff}
+.steps p{margin:4px 0 0;text-align:center;font:800 .9rem/1.25 var(--body);color:var(--ink);min-height:2.5em}
+.pulse{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,.0)}50%{box-shadow:0 0 0 6px rgba(255,196,0,.55)}}
+/* Rack: rummy tiles */
+.rtable{width:min(100% - 16px,440px);margin:4px auto 8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rset{position:relative;display:flex;gap:3px;padding:7px 8px 7px 7px;border-radius:14px;border:2.5px solid var(--ink);background:color-mix(in srgb,#3a7d44 16%,var(--card));min-height:58px;align-items:center;touch-action:none}
+.rset.ok{border-color:#1f9d57;background:color-mix(in srgb,#1f9d57 16%,var(--card))}
+.rset.bad{border-style:dashed;border-color:#d9480f;background:color-mix(in srgb,#d9480f 10%,var(--card))}
+.rset .rtag{position:absolute;top:-9px;right:-7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 .7rem var(--body);color:#fff;background:#1f9d57;border:2px solid var(--ink)}
+.rset.bad .rtag{background:#d9480f}
+.rset.tgt{outline:3px solid #ffd23f;outline-offset:2px;cursor:pointer}
+.rset.over,.rrack.over{outline:4px solid #ff8a00;outline-offset:2px}
+.rnew{font:900 .9rem var(--body);color:var(--ink);border-style:dashed;background:transparent;padding:0 16px;cursor:pointer}
+.rtile{position:relative;width:36px;height:50px;border-radius:8px;border:2px solid #141414;background:linear-gradient(170deg,#fffdf6,#f1e7cf);box-shadow:0 3px 0 #8a7a55;display:grid;place-items:center;padding:0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.rtile b{font:900 1.35rem/1 var(--body);margin-top:-6px}
+.rtile i{position:absolute;bottom:6px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%}
+.rtile.sel{transform:translateY(-6px);box-shadow:0 0 0 3px #ffd23f,0 7px 0 #8a7a55}
+.rtile.lift{opacity:.35}
+.rtile.hint{animation:rpl 1s ease-in-out infinite}
+@keyframes rpl{0%,100%{box-shadow:0 3px 0 #8a7a55,0 0 0 0 #ffd23f}50%{box-shadow:0 3px 0 #8a7a55,0 0 0 5px #ff8a00}}
+.rghost{position:fixed;z-index:80;pointer-events:none;transform:rotate(-6deg) scale(1.12);box-shadow:0 14px 18px rgba(0,0,0,.35)}
+.rrackwrap{position:sticky;bottom:0;z-index:5;width:min(100% - 16px,440px);margin:6px auto 10px;padding:8px 10px 10px;border-radius:18px;background:linear-gradient(180deg,#c58b52,#a5703d);border:3px solid #141414;box-shadow:0 6px 0 #141414}
+.rrackwrap .tlab{display:flex;justify-content:space-between;font:900 .78rem var(--body);color:#fff4e0;margin:0 2px 6px;letter-spacing:.04em;text-transform:uppercase}
+.rrack{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:54px;align-items:center;border-radius:12px;padding:4px;background:rgba(0,0,0,.12)}
+.rrack.tgt{outline:3px solid #ffd23f}
+.rempty{font:800 .85rem var(--body);color:#fff4e0}
+.racts{display:flex;gap:8px;justify-content:center;margin-top:8px}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
+
+</style><style>/* level buttons: two per row, to leave room for ads */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+</style>
+
+<link rel="canonical" href="https://kiwisart.com/rack/"><meta property="og:url" content="https://kiwisart.com/rack/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/rack.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rack: Rework the table. Empty your rack."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Rack – Free Daily Rummy Tiles Puzzle"><meta name="twitter:description" content="A new rummy tiles puzzle every day. Split runs, swap tiles between groups and rebuild the table until every tile from your rack has a place. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/rack.jpg?v=2">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Rack", "url": "https://kiwisart.com/rack/", "description": "A new rummy tiles puzzle every day. Split runs, swap tiles between groups and rebuild the table until every tile from your rack has a place. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/rack.jpg?v=2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Rack", "item": "https://kiwisart.com/rack/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Rack logo: number tiles in a run, and one more tile lifting off a wooden rack">
+<svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <path d="M40 150h180l-12 30H52z" fill="#b07a45" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="#141414" stroke-width="5"><rect x="44" y="36" width="44" height="60" rx="9" fill="#fffaf0"/><rect x="94" y="36" width="44" height="60" rx="9" fill="#fffaf0"/><rect x="144" y="36" width="44" height="60" rx="9" fill="#fffaf0"/></g>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle"><text x="66" y="77" fill="#e03131">4</text><text x="116" y="77" fill="#e03131">5</text><text x="166" y="77" fill="#e03131">6</text></g>
+  <g class="ec1"><rect x="192" y="96" width="44" height="60" rx="9" fill="#fffaf0" stroke="#141414" stroke-width="5" transform="rotate(12 214 126)"/><text x="214" y="138" font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle" fill="#e03131" transform="rotate(12 214 126)">7</text></g>
+  <g fill="#3ec46d"><circle cx="66" cy="112" r="5"/><circle cx="116" cy="112" r="5"/><circle cx="166" cy="112" r="5"/></g>
+</svg>
+  </div>
+  <p class="umb">Games</p><h1>Rack</h1>
+  <p class="tag">Rework the table. Empty your rack.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
+</section>
+
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand">
+      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="4"><rect x="6" y="58" width="88" height="34" rx="6" fill="#b07a45"/></g><g stroke="#141414" stroke-width="3"><rect x="10" y="10" width="24" height="34" rx="5" fill="#fffaf0"/><rect x="38" y="10" width="24" height="34" rx="5" fill="#fffaf0"/><rect x="66" y="10" width="24" height="34" rx="5" fill="#fffaf0"/><rect x="38" y="52" width="24" height="34" rx="5" fill="#fffaf0"/></g><g font-family="system-ui" font-weight="900" font-size="18" text-anchor="middle"><text x="22" y="33" fill="#e03131">4</text><text x="50" y="33" fill="#e03131">5</text><text x="78" y="33" fill="#e03131">6</text><text x="50" y="75" fill="#1c7ed6">7</text></g></svg>
+      <div><p class="umb">Games</p><h1>Rack</h1><p class="day" id="dayChip"></p></div>
+    </div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar" id="bar">
+    <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
+    <button class="btn" id="bHint" type="button">Hint</button>
+    <button class="btn reveal" id="bReveal" type="button">Reveal</button>
+  </div>
+  <div class="steps" id="steps"><ol><li data-s="1">Pick up a tile</li><li data-s="2">Drop it in a set</li><li data-s="3">Empty your rack</li></ol><p id="stepTxt" aria-live="polite"></p></div>
+  <p class="status" id="msg" aria-live="polite"></p>
+  <div class="rtable" id="rTable" aria-label="Table"></div>
+  <div class="rrackwrap"><div class="tlab"><span>Your rack</span><span id="rCount"></span></div>
+    <div class="rrack" id="rRack" data-drop="rack" aria-label="Your rack"></div>
+    <div class="racts"><button class="btn" id="rUndo" type="button" aria-label="Take back a move">↩ Back</button><button class="btn" id="rReset" type="button">Start over</button></div></div>
+
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div>
+  <h2 id="howTitle">Empty your rack</h2>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}</style>
+  <p class="hi"><b>Goal:</b> get every tile off your rack. You can rebuild the table any way you like, as long as every set is valid when you finish.</p>
+  <ol class="hs"><li><span class="n">1</span><span>A <b>run</b> is 3 or more numbers in a row, one colour: <b style="color:#e03131">4 5 6</b></span></li><li><span class="n">2</span><span>A <b>group</b> is 3 or 4 of the same number, all different colours: <b style="color:#e03131">7</b> <b style="color:#1c7ed6">7</b> <b style="color:#e08e00">7</b></span></li><li><span class="n">3</span><span>Drag or tap a tile, then a set (or <b>New set</b>). Split runs and swap tiles between groups to make room</span></li></ol>
+  <div class="hk"><span>Table tiles can't go on your rack</span><span>Green = valid set</span><span>No guessing needed</span></div>
+<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+</div></div>
+
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow">Puzzle complete</div>
+  <h2 id="wTitle">Rack empty!</h2>
+  <p class="wsent" id="wSent"></p>
+  <div class="big" id="wTime">0:00</div>
+  <span class="badge" id="wBadge">Solved</span>
+  <div class="cstats"><div class="cstat"><b id="wHints">0</b><span>Hints</span></div><div class="cstat"><b id="wMist">0</b><span>Moves</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div><div class="cstat"><b id="wStreak">0</b><span>Streak</span></div></div>
+  <div class="lbask" id="gp">
+    <h3>🏆 Get on today's leaderboard</h3>
+    <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
+    <p class="lbn" id="postNote"></p>
+  </div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts">
+    <button class="btn primary" id="bShare" type="button">Share</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
+    <button class="btn" id="bNext" type="button">Next level</button>
+    <button class="btn" id="bWHome" type="button">Home</button>
+  </div>
+  <div class="ad" id="ad3"></div>
+</div></div>
+
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Leaderboard</div>
+  <div class="lbtabs" id="lbLv"></div>
+  <div class="lbtabs" id="lbRange"><button class="lbt" data-r="1" aria-pressed="true">Today</button><button class="lbt" data-r="7" aria-pressed="false">Last 7 days</button></div>
+  <div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../tally/config.js" onerror="void 0"></script>
+<script src="config.js" onerror="void 0"></script>
+<script>window.RACK_BANK={"easy":["Tgt.ERe.uvwx.UVWX|fh|ERe.tuvwx.TUVWX.fgh","tuv.nop.abc.RST.Qdq|rw|tuvw.abcd.QRST.nopqr","Wjw.HUh.DQdq.RST|Pu|Wjw.HUhu.Ddq.PQRST","efg.vwxy.CPcp|Yl|efg.Yly.vwx.CPcp","stu.PQR.GHIJ.FSf|gh|stu.PQRS.fgh.FGHIJ","FGH.vwx.CPcp.stu|Xk|FGH.Xkx.CPcp.stuvw","uvwx.DEFGHIJ|dq|Ddq.uvwx.EFGHIJ","BOb.IJKL.PQR.efgh|No|IJKL.efgh.NOPQR.Bbo","BOb.MZm.ghijk|KX|BOb.MZm.KXk.ghij","Iiv.fgh.CPcp.MZmz|Vj|fghij.IVv.CPcp.MZmz","LYl.QRST.tuvwx|Dd|LYl.DQd.RST.tuvwx","vwxy.efghijklm|MZ|MZm.vwxy.efg.hijkl","QRS.HUhu.LYly|tv|QRS.tuv.HUh.LYly","BCDEF.HUhu.Sfs|Oo|BOo.HUhu.FSfs.CDE","ERr.GTgt.JWjw|ef|efg.ERr.GTt.JWjw","pqrs.FGHIJ.STUVW|Kf|pqr.STUVW.GHIJK.Ffs","MZz.DEF.ABC.HUhu|Na|MZz.ANa.BCDEF.HUhu","DQq.jkl.WXY.JKL|wx|DQq.LYl.JWjw.KXkx","Nan.pqr.FGHIJ.Sfs|Kt|Nan.pqrst.FSf.GHIJK","STUV.hijk.opqrs|Wf|Sfs.hijk.opqr.TUVW","Ccp.Ddq.wxyz.efg|Er|CDE.pqr.wxyz.cdefg","ghi.vwx.IJK.VWX|fk|JWw.fghi.KXkx.IVv","STU.efghi.IJK.FGH|Xk|KXk.STU.efghi.FGHIJ","HIJ.PQRS.GTt.uvwxy|Fz|FGHIJ.PQRST.tuvwxyz","OPQR.GHIJK.DEF|Uh|HUh.OPQR.IJK.DEFG","GHI.JWw.stuv.OPQ.RSTUV|KN|stuvw.GHIJK.NOPQ.RSTUVW","Tgt.Ddq.Viv.jkl|Ih|Tgt.Ddq.IVv.hijkl","xyz.FGH.opq.fgh.Eer|Dn|xyz.efgh.DEFGH.nopqr","Ffs.ANn.bcde.opqr|EG|ANn.EFG.bcdef.opqrs","JWw.DEFG.LYly|Qq|JWw.DQq.EFG.LYly","Qdq.LYly.CPcp|JK|Qdq.JKL.Yly.CPcp","BCD.KXkx.GTgt.uvw|As|ABCD.KXkx.GTg.stuvw","Eer.FGHI.CPcp|Vv|Eer.IVv.CPcp.FGH","ijkl.HUh.VWX.IJKLM|GT|hijkl.TUVWX.GHIJKLM","IVv.bcdef.LYly|WX|IVv.bcdef.WXY.Lly","FSf.nop.ANa.DQdq|rs|FSf.ANa.DQd.nop.qrs","Wjw.DQd.EFG.XYZ|Cq|Wjw.XYZ.CDEFG.Qdq","stu.fghi.BObo|Vv|Viv.stu.fgh.BObo","vwx.FGH.efghi.ERr|Du|uvwx.fghi.DEFGH.Rer","FGH.tuv.PQRSTU|cp|FGH.tuv.Pcp.QRSTU","BCD.Zmz.pqr.FSfs|Mt|BCD.pqrst.MZmz.FSf","Aan.RSTU.pqr.stu|HN|HUu.RST.ANan.pqrst","Obo.HIJKL.DQdq|Bp|opq.HIJKL.BOb.DQd","KXk.opqrs.MZmz|Ob|KXk.Obo.pqrs.MZmz","VWXYZ.PQRST.Ccp|Ii|IVi.WXYZ.PQRST.Ccp","Xkx.ABC.efg.hij|Kl|ABC.KXx.efg.hijkl","ERr.Yly.STU.vwx|Lz|ERr.STU.vwxyz.LYl","HIJ.UVWX.pqrs.Tgt.hij|Kf|HIJK.TUVWX.pqrst.fghij","Hhu.DQd.vwx.BObo|Ut|DQd.tuvwx.HUh.BObo","IVi.CPc.fgh.QRS|jv|CPc.QRS.fghij.IVv","Nan.cdefg.KXkx|CP|Nan.CPc.defg.KXkx","DEF.vwx.QRSTU.ijkl.Hhu|Gt|DEF.vwx.QRS.ijkl.GTt.HUhu","FSf.Uhu.ijk.IJKLM|Hg|FSf.HUu.ghijk.IJKLM","stu.nop.BOb.CPc|Aa|stu.Aan.BObo.CPcp","rst.LYly.GTg.ERe|Ff|Ffs.LYly.GTgt.ERer","JWw.abc.RSTUV|Ii|JWw.abc.IVi.RSTU","XYZ.IJKL.HUhu|FG|XYZ.Uhu.FGHIJKL","DQq.LYy.ABC.ghijk|Ed|LYy.ABCDE.ghijk.Qdq","rstu.LYly.BObo|ER|ERr.stu.LYly.BObo","KLM.QRSTU.Yly|hu|KLM.Uhu.QRST.Yly","GHIJ.UVWX.defgh|cu|GHIJ.VWX.Uhu.cdefg","BOo.Zmz.VWX.STU|Ff|BOo.Zmz.FSf.TUVWX","TUV.opqr.abcdef|An|TUV.Aan.opqr.bcdef","Obo.RSTUV.Ffs|Ee|Obo.ERe.STUV.Ffs","ANa.efg.DQdq.KXkx|cn|cdefg.ANan.DQq.KXkx","DQd.fgh.RST.EFGHIJ|Ce|QRST.defgh.CDEFGHIJ","bcd.opqr.JWjw|hi|bcd.hij.opqr.JWw","GHI.OPQR.opqr|Ee|GHI.OPQ.opqr.ERe","FSs.uvw.GHI.hijkl.OPQR|Et|stuvw.hijkl.OPQRS.EFGHI","HUh.PQRS.Ffs|gu|fgh.PQR.HUu.FSs","CPc.def.HIJKL.FSs|bp|HIJKL.bcdef.CPp.FSs","Pcp.JKLM.uvw.GTgt|Cs|JKLM.stuvw.CPcp.GTg","Qdq.Aan.uvw.KXkx|Ny|Qdq.uvwxy.ANan.KXk","uvwx.abcde.EFGHI|Uh|vwx.abcde.EFGHI.Uhu","efgh.IVv.JKL.WXY.wxyz|Ui|efgh.JKL.wxyz.UVWXY.Iiv","EFGH.efg.hij.MZmz|Rr|EFGH.fghij.MZmz.Rer","CPc.MZm.JWjw|kl|CPc.MZm.jkl.JWw","IJK.Hhu.defg.qrst|FG|defgh.qrstu.FGHIJK","IJKL.PQRST.tuvwxy|HY|LYy.PQRST.HIJK.tuvwx","Viv.jkl.WXY.QRST|Ih|WXY.QRST.hijkl.IVv","Viv.Wjw.KXk.LYl.MZm|tu|KLM.tuvw.VWXYZ.ijklm","JWw.Qdq.nop.FSfs|Dr|JWw.DQd.nopqr.FSfs","EFGH.IViv.KXkx|Uh|HUh.EFG.IViv.KXkx","Pcp.WXYZ.FSfs|Mz|Pcp.MZz.WXY.FSfs","HIJKL.defgh.FSs|Uc|HUh.IJKL.FSs.cdefg","KXx.HUh.GTgt|EF|KXx.HUh.EFG.Tgt","efg.DQdq.IViv|TU|TUV.efg.DQdq.Iiv","KXx.GHIJ.RSTUVW|er|KXx.Rer.GHIJ.STUVW","NOP.tuvw.IJK.LYly|Ms|NOP.stuvw.IJKLM.Yly","BOb.ijk.Hhu.IJKL.qrst|go|ghijk.HIJKL.qrstu.BObo","DQq.ERr.UVWXY.stu|CS|CDE.QRS.UVWXY.qrstu","GTt.CPp.Rer.DEF|Bc|GTt.Pcp.Rer.BCDEF","Lly.ghi.cde.BObo|Ya|ghi.abcde.LYly.BOo","klm.Iiv.wxy.ERer|Vu|klm.uvwxy.IVi.ERer","Rer.ijklm.HUhu|Eg|ERer.HUu.ghijklm","nopqr.ijklm.MZz|Re|Rer.nopq.ijklm.MZz","opqr.vwxy.ghijk|LY|LYy.opqr.vwx.ghijk","DQq.FGH.Uhu.Sfs|Tt|DQq.GTt.HUhu.FSfs","stu.OPQR.ijklm|er|Rer.stu.OPQ.ijklm","Zmz.RST.defgh.DQq|MP|PQRST.efgh.MZmz.Ddq","JWj.HUu.rst.NOPQ|hv|JWj.NOPQ.rstuv.HUh","JWw.qrstu.KXkx|Uh|JWw.Uhu.qrst.KXkx","Zmz.BOo.qrst|Gg|Zmz.BOo.Ggt.qrs","bcdef.IViv.LYly|tu|tuv.bcdef.IVi.LYly","Aan.Pcp.Qdq.rst.efg|NR|PQR.pqrst.cdefg.ANan","ghij.NOPQR.UVWXYZ|Hu|ghij.NOPQR.VWXYZ.HUu","tuv.HUh.GTg.VWXYZ|Ii|GTgt.HUhu.Iiv.VWXYZ","PQR.TUVWX.Ccp.Eer|dq|Qdq.TUVWX.CPcp.ERer","Nan.wxy.KXk.LYl|JW|Nan.JWw.KXkx.LYly","abc.pqrst.FSf|GT|abc.GTt.pqr.FSfs","MZm.NOPQ.qrstuv|dz|Qdq.NOP.MZmz.rstuv","BCD.vwx.ijk.VWX|EK|BCDE.Viv.Wjw.KXkx","fgh.stu.UVWXY.Iiv|HJ|HIJ.fghi.stuv.UVWXY","Ffs.nop.tuvw.ghij|DE|nop.DEF.stuvw.fghij","Rer.abcd.wxy.stuv|Eq|abcd.ERe.qrstuvwxy","Rer.HIJKL.ijklm|Vv|Rer.HIJKL.jklm.Viv","jkl.pqrs.FGH.IJK|So|jkl.FSs.opqr.GHIJK","FSs.VWXY.bcde.PQR|Tf|VWXY.bcde.PQRST.Ffs","ghijk.BCD.EFG.KXx|Tt|BCD.KXkx.Tgt.hij.EFG","ghij.FGHI.JKLM|Wf|JWj.fghi.FGHI.KLM","Eer.GHI.stuv.bcd.BOo|Ff|EFGHI.rstuv.BOo.bcdef","Bbo.qrst.cde.GHIJ|Oa|qrst.GHIJ.abcde.BOo","qrs.JWw.ERe.DQd|Sf|JWw.Sfs.ERer.DQdq","FSf.GTg.hij.HIJ.MZmz|UV|FSf.ghij.GHIJ.TUV.MZmz","GTg.nopq.UVW.HIJK|fh|fgh.nopq.TUVW.GHIJK","BObo.GHI.JKL.CPcp|Tt|GTt.BObo.HIJKL.CPcp","def.EFGH.JWjw|ik|def.ijk.EFGH.JWw","Xkx.BCD.Obo.ERer|FK|BCDEF.KXkx.Obo.Rer","Nan.pqrst.JWjw|CP|Nan.CPp.qrst.JWjw","IVv.Pcp.JKL.DQdq|Hi|Pcp.HIJKL.Viv.DQdq","CDE.QRSTUV.MZmz|dq|CDE.RSTUV.MZmz.Qdq","NOP.KXkx.EFGHIJ|Ww|NOP.JWw.KXkx.EFGHI","Nan.EFGH.uvwxy|Uh|Nan.EFG.uvwxy.HUh","QRST.VWXY.ijklm|MZ|MZm.QRST.VWXY.ijkl","Pcp.uvwx.jklm|Mz|Pcp.Mmz.uvwx.jkl","GTg.FSfs.ERer|pq|GTg.pqr.FSfs.ERe","LYl.stuv.STU.VWX|Ff|LYl.stuv.FSf.TUVWX","KLM.TUV.FSfs.CPcp|JR|JKLM.RSTUV.Ffs.CPcp","wxy.OPQR.EFGH|ez|ERe.wxyz.OPQ.FGH","pqr.GHIJ.ghijk|Tt|pqr.GHIJ.hijk.Tgt","STU.stu.fgh.KXkx|FH|Tgt.KXkx.FSfs.HUhu","RSTU.CDE.JWjw.FGH|Pc|CPc.RSTU.JWjw.DEFGH","nop.cdef.TUVW|FS|nop.FSf.cde.TUVW","NOP.RSTU.uvwxy|er|NOP.Rer.STU.uvwxy","defg.NOP.UVWX.QRST|Kx|KXx.defg.NOP.QRSTUVW","FSs.HIJKL.uvwxyz|Zm|FSs.Zmz.HIJKL.uvwxy","HUh.IJK.pqrs.OPQR|Gu|pqrs.OPQR.GHIJK.Uhu","opq.FSs.JWj.KLM|Iw|opq.FSs.IJKLM.Wjw","KLM.def.CPcp.IViv|Jb|JKLM.bcdef.CPp.IViv","KXk.DEF.STU.Ccp.PQR|Bx|BCDEF.KXkx.QRSTU.Pcp","JWj.ABCD.STUV|fs|JWj.Sfs.ABCD.TUV","Rer.TUVW.GHIJ.stu|Eq|TUVW.GHIJ.qrstu.ERe","IVi.GTg.cdef|Pp|IVi.GTg.Pcp.def","XYZ.GTg.HIJ.ijkl|Ft|XYZ.ijkl.FGHIJ.Tgt","PQR.vwx.Hhu.efg.DEFG|Ot|OPQR.tuvwx.efgh.DEFGH","Sfs.hij.TUV.tuv.LYly|gr|STUV.fghij.rstuv.LYly","hij.BObo.GTgt|ac|abc.hij.BOo.GTgt","ERe.fgh.wxyz.VWXYZ|dr|wxyz.defgh.VWXYZ.ERr","ANn.LYly.HUhu|ij|ANn.hij.LYly.HUu","NOP.uvwx.hijk|Kt|NOP.Kkx.hij.tuvw"],"medium":["hij.CDEF.vwx.UVWXY.Lly|Bgz|ghij.BCDEF.UVWX.vwxyz.LYl","IJK.ijk.NOPQ.uvw.HUh|gxy|NOPQ.IJK.ghijk.vwxy.HUu","Bbo.STUV.ijkl.Ffs.pqr|OWt|ijkl.TUVW.BObo.FSf.pqrst","IVi.JWj.ERe.XYZ.BObo.fgh|KLr|IJKL.VWXYZ.ERer.BObo.fghij","STU.Kkx.pqrst.ghij|GRX|RSTU.pqrs.KXkx.Ggt.hij","Wjw.DEF.cdefg.KXkx.GTt|HJb|DEFGH.JWjw.KXkx.Tgt.bcdef","ghi.QRS.Ffs.GTt.HUu|VWj|fghij.QRS.FGH.stu.TUVW","Tgt.MZm.ABC.nop.NOP|abz|Tgt.CPp.MZmz.ANan.BObo","Viv.Wjw.EFG.abcd.klm.stu|HTU|EFGH.abcd.TUVW.ijklm.stuvw","STU.fgh.stuvw.BObo|FGx|Uhu.BObo.vwx.GTgt.FSfs","opq.FGH.NOPQ.hijkl|DIn|DQq.FGHI.NOP.nop.hijkl","CDE.wxyz.WXYZ.JKLM|Fjm|CDEF.KXx.LYy.MZmz.JWjw","Uhu.MZm.KXx.GTgt.ijk|Hfz|HUu.MZmz.KXx.GTt.fgh.ijk","abc.DEFGHI.QRS.TUVW|XYq|abc.DQq.EFGHI.RSTUVWXY","Zmz.OPQR.BCDE.jkl|MSo|BOo.CDE.jkl.PQRS.MZmz","JWj.RSTUV.BObo.EFGHI|Dvw|IVv.JWjw.RSTU.BObo.DEFGH","Ddq.hijk.UVWXY.Lly|Qgx|Xkx.UVW.DQdq.LYly.ghij","WXY.ghij.GHIJK.ERer|Zkt|Ggt.WXYZ.HIJK.ERer.hijk","ERr.IVv.abcd.nopq|Nei|Nan.ERer.IViv.bcd.opq","Eer.tuv.GHIJ.ghi.Wjw|RTV|ERer.Hhu.JWjw.GTgt.IViv","qrs.GTg.hij.HIJ.ERe.FSf|Wtu|JWj.qrstu.RST.efghi.EFGHI","MZm.stuvw.OPQ.RST|Nfg|MZm.Tgt.Sfs.uvw.NOPQR","ERr.FSs.nop.bcd.TUV.ANa|GHq|bcd.EFGH.RSTUV.ANa.nopqrs","Ffs.GTt.HUu.Kkx.VWX|dev|def.FGH.stuv.TUVWX.Kkx","NOP.STUV.JWw.efg.hij|QRX|Jjw.efghi.NOP.QRSTUVWX","LYy.EFGH.OPQRS.KXkx|DMl|KLM.DEFGH.OPQRS.Yly.Xkx","Jjw.STU.MZmz.Ffs.tuv|VWr|JWjw.MZmz.FSf.rstuv.TUV","Qdq.uvw.JWj.EFGH.IVi|CDh|Hhu.Qdq.JWjw.IViv.CDEFG","Ccp.GTg.DQdq.LYly|Pot|opq.CPc.GTgt.DQd.LYly","STU.jklm.wxyz.XYZ|JLW|STU.Zmz.Xkx.JWjw.LYly","ERr.FSf.hijk.DQdq|Cel|FSf.CDE.hijkl.Rer.Qdq","Lly.CDE.opqrs.HUhu.BOb|AYt|ABCDE.LYly.HUhu.Obo.pqrst","jklm.cdef.opqrs.NOPQRS|Fgn|jklm.cdefg.NOPQR.FSs.nopqr","Ffs.hijk.UVWXY.vwxyz|HZl|Ffs.HUh.vwxyz.ijkl.VWXYZ","CPc.GHI.tuv.STUV|irs|CPc.GHI.STU.rstu.Viv","vwxy.RST.UVW.EFG.HIJK|fru|ERr.FSf.uvwxy.TUVW.GHIJK","BOo.CPp.Tgt.qrs.DEFG|QRn|OPQR.Tgt.BCDEFG.nop.qrs","KXx.Wjw.ABCDEF.stuv|JSk|FSs.KXkx.JWjw.ABCDE.tuv","ERe.GTt.wxy.Ffs.DQdq|PSr|wxy.GTt.PQR.Eer.FSfs.Ddq","JWj.Ccp.BObo.HUhu|Pnw|nop.JWjw.CPc.BOb.HUhu","Ggt.HUhu.FSfs.ANan|Tei|efghi.ANan.GTt.HUu.FSs","Xkx.DEF.STU.Wjw.ghi.tuv|VYZ|DEF.ghijk.tuvwx.STU.VWXYZ","IJK.PQRS.Viv.pqr.stu|GHc|Pcp.QRS.GHIJK.Viv.qrstu","Wjw.DEFG.QRSTU.MZmz|HJd|DQd.RSTU.EFGH.JWjw.MZmz","opq.NOP.IJKL.VWXY|GHy|opq.NOP.LYy.VWX.GHIJK","Bbo.JWj.Qdq.Tgt.Rer.Sfs|OPw|def.qrs.Tgt.BObo.JWjw.PQRS","Aan.cdef.IJK.VWX.ijk|Nbw|IVi.KXk.ANan.bcdef.JWjw","Aan.UVWX.IJK.vwx|NTi|JWw.KXx.TUV.ANan.Iiv","Aan.wxyz.CDEFG.fgh.cde|NPv|CPc.vwxyz.DEFG.ANan.defgh","JKL.efg.rst.EFG.BObo|MST|JKLM.Eer.BObo.FSfs.GTgt","GHI.jklm.uvwx.UVWXYZ|itz|GHI.Zmz.tuvwx.ijkl.UVWXY","Ddq.FGH.fgh.STU.MZmz|Qst|HUh.DQdq.MZmz.FSfs.GTgt","KXx.STUV.pqrs.cdef|Fbk|STUV.pqr.bcde.KXkx.Ffs","KXk.Pcp.Yly.DQdq|Cex|Yly.cde.KXkx.CPp.DQq","GHI.KLM.jkl.ghi.OPQ.RSTU|Jtu|ghijkl.GTt.HUu.IJKLM.OPQRS","VWX.OPQ.ghij.ERe.GHI.FSf|YZd|OPQRS.VWXYZ.EFGHI.defghij","Qdq.IJKL.TUVW.uvw.Ggt|DHs|UVW.stuvw.DQdq.HIJKL.GTg","Mmz.CDE.hij.uvw.Ffs.Ggt|Zde|CDEFG.stuvw.MZmz.defghij","Eer.Ffs.GHI.ghij.LYly|Jtw|Jjw.rst.LYly.EFGHI.efghi","tuv.GHIJK.Xkx.efg.hij|EFW|JWj.tuv.KXkx.efghi.EFGHI","Viv.Wjw.bcde.MZm.xyz|Uku|ijk.UVW.bcde.MZm.uvw.xyz","xyz.nop.TUVW.GHIJK|gvw|nop.GTg.vwxyz.UVW.HIJK","Aan.TUVW.DEF.GHIJ|BCj|Aan.JWj.TUV.BCDEFGHI","def.ijkl.vwxyz.DEFGHI|Vcg|ijkl.wxyz.cdefg.DEFGH.IVv","OPQR.qrst.FGHIJ.efghij|ENw|Jjw.qrst.NOPQR.EFGHI.efghi","Pcp.TUV.jkl.wxy.tuv.ghi|GWX|Pcp.ghijkl.uvwxy.UVWX.GTt","IVi.cdef.BCDEF.LYly|ASv|FSf.cde.IViv.LYly.ABCDE","FSf.ANn.uvwxy.hijkl|Ums|ANn.Uhu.vwxy.FSfs.ijklm","Zmz.Kkx.qrs.DEF.QRS|MXe|DQq.FSs.MZmz.KXkx.ERer","Qdq.Rer.IVv.wxy.stu|STc|IVv.cde.QRST.wxy.qrstu","HUu.IVv.cdef.RST.MZmz|Gwx|GHI.cdef.uvwx.RSTUV.MZmz","FSs.BOo.Viv.ERer.GHI|Dbf|Sfs.BObo.Viv.Rer.DEF.GHI","ANn.defg.qrst.FGHIJ|Tac|qrs.FGHIJ.cdef.ANan.Tgt","jkl.DQd.Sfs.JKL.FGHI|Yiq|LYl.ijk.DQdq.Sfs.FGHIJK","IJK.abcd.tuvw.ANn|BCH|ABC.HIJK.bcd.tuvw.Nan","RST.IVv.fgh.stu.JWjw|KUr|IJK.fgh.RSTUV.Wjw.rstuv","Rer.VWX.BCD.hij.Kkx|EUl|BCD.UVW.hijkl.ERer.KXx","FSf.Zmz.vwxy.ERer|Mds|def.vwxy.FSs.MZmz.ERr","GHI.stuvw.OPQR.FSf|JTx|GHIJ.OPQRST.Ffs.tuvwx","GHIJ.QRST.abcd.ABCDE|KPg|GTg.abcd.ABCDE.HIJK.PQRS","Ccp.Eer.Xkx.Yly.Zmz|PRw|XYZ.klm.wxyz.CPcp.ERer","wxy.EFG.HIJ.WXY.RSTUV|rvz|ERr.vwxyz.FGHIJ.STUVWXY","NOP.fgh.RSTUV.stuvwx|FQi|fghi.tuvwx.FSs.NOPQR.TUV","Ddq.Eer.Viv.KXx.FGH.stu|bcf|Viv.KXx.DEFGH.bcdef.qrstu","FGH.Pcp.MZm.rst.Uhu|Evz|Pcp.EFG.rstuv.MZmz.HUh","JWw.CPc.IViv.FSfs|jux|CPc.uvwx.JWj.IVi.FSfs","Obo.hij.PQR.pqrs|BSc|hij.Pcp.qrs.QRS.BObo","klm.cde.PQR.pqr.HUhu|Eij|Pcp.Qdq.ijklm.HUhu.ERer","FGH.rst.TUVW.Jjw|klu|FGH.jkl.rstu.TUV.JWw","Sfs.Tgt.Uhu.abcd.vwx|Ver|STUV.rstuvwx.abcd.efgh","HUh.CPc.vwxy.LYl|WXu|CPc.WXY.HUh.Lly.uvwx","bcd.jklm.qrst.CPp|BOQ|BOb.Qdq.jklm.rst.CPcp","OPQ.CDE.Rer.opq.stuv|Bbd|CPp.ERer.BObo.DQdq.stuv","JKL.rst.defg.TUVWXY|GMu|JKLM.rstu.def.UVWXY.GTg","ANn.Iiv.fgh.GTt.HUu|Vsw|ANn.fghi.stuvw.GHI.TUV","HIJ.cdef.qrs.MZmz.CPp|GKo|def.opqrs.GHIJK.MZmz.CPc","ANa.HIJ.UVW.XYZ.KLM|muz|ANa.HUu.Mmz.IJKL.VWXYZ","KXk.ERe.stuv.FSf.GTg|CDU|KXk.efg.stuv.RSTU.CDEFG","QRSTU.Pcp.FGHIJKL.CDE|OVW|Ccp.OPQRSTUVW.DEFGHIJKL","CPc.def.DEF.STUVW|QRs|CPc.DQd.ERe.Ffs.STUVW","efg.RSTU.KLM.FGHIJ|Eru|HUu.FSf.GTg.ERer.IJKLM","CDE.WXYZ.ghij.OPQ.RST|FVt|Tgt.CDEF.hij.VWXYZ.OPQRS","Ddq.KXx.FGH.efg.BObo|Ekp|opq.defg.DEFGH.KXkx.BOb","LYy.PQRS.Ccp.Ffs|del|PQR.def.LYly.Ccp.FSs","Mmz.KXkx.bcdefg.GTt|FHZ|FGH.MZmz.KXkx.bcdef.Tgt","DEF.cde.CPp.JWjw.Sfs|QRr|DQd.CPcp.JWjw.FSfs.ERer","JKL.tuvw.WXYZ.OPQR|Ijs|IJKL.XYZ.OPQR.stuv.Wjw","LYy.opqr.FSf.IVi.GTg.HUh|jln|nopqr.FSf.GHI.TUV.ghij.LYly","Nan.Yly.PQRST.tuvwx|ALg|Tgt.PQRS.ANan.LYly.uvwx","GHI.TUV.Ccp.uvw|gix|Ccp.GTg.HUu.vwx.IVi","GHI.bcdef.BOo.MZmz|CDJ|BCD.GHIJ.cdef.Obo.MZmz","PQR.IVi.klm.xyz.XYZ|MOv|OPQR.Xkx.Yly.IViv.MZmz","CPc.MZm.fghij.stuvwx|Skz|CPc.Sfs.MZmz.tuvwx.ghijk","Mmz.Obo.UVW.HIJ.EFG.RST|BZe|ERe.MZmz.BObo.STUVW.FGHIJ","PQR.VWXY.efghi.BCDEF|OZr|OPQ.VWXYZ.fghi.BCDEF.Rer","GTg.CPc.HUhu.QRS|Fpt|FGH.Tgt.CPcp.Uhu.QRS","GHI.ABC.abc.NOP.rstu|npv|GHI.BOb.rstuv.CPcp.ANan","ANa.uvwx.opqr.VWX.STU|Kns|KXx.uvw.ANa.STUVW.nopqrs","ghij.GHIJ.opqrs.ANan|efw|Jjw.GHI.opqrs.ANan.efghi","IVi.HUh.CPc.FSf.DQd.ERe|Obv|HUh.CDE.FSf.bcde.OPQR.IViv","UVW.ghi.ABCDE.Rer|Tqs|ghi.qrs.TUVW.ABCD.ERe","DQd.Xkx.HUu.IVv.JWjw|Glq|jkl.GHIJ.UVWX.uvwx.DQdq","stu.FGHI.KXx.fgh.ijk|Eyz|xyz.stu.EFGHI.KXk.fghij","wxy.opq.BCD.OPQR.Eer|cuv|uvwxy.BOo.DQq.ERer.CPcp","Zmz.tuv.GHI.WXY.Jjw.Kkx|UVi|Zmz.tuvwx.GHIJK.ijk.UVWXY","UVW.KLM.uvwx.nopq|Xhr|KLM.Uhu.VWX.vwx.nopqr","Eer.xyz.NOP.DQdq|Fcp|xyz.DEF.cde.pqr.NOPQ","klm.wxy.pqrstu.CDEFGH|Pij|wxy.CPp.ijklm.qrstu.DEFGH","GTg.JWw.Obo.FSfs|EHt|JWw.Obo.EFGH.Tgt.Sfs","STU.efghi.KXkx.EFG.HIJ|QRr|fghi.QRSTU.KXkx.Eer.FGHIJ","Xkx.Wjw.bcde.ERr|aqs|Xkx.Wjw.qrs.abcd.ERe","Yly.MZm.pqr.PQR.CDE|Lce|MZm.DQq.LYly.CPcp.ERer","JWj.Tgt.nopqr.ABCDE|FGa|JWj.Aan.opqr.GTgt.BCDEF","KLM.hij.RSTU.BCDE|gkr|KLM.ERr.STU.BCD.ghijk","KXk.pqr.CDE.TUV.PQRS|dex|CPp.KXkx.ERer.DQdq.STUV","UVW.LYy.CPc.uvw.rst|Tjp|LYy.Wjw.TUV.CPcp.rstuv","Ffs.OPQ.CDE.tuv.Rer.MZmz|GNg|efg.CDEFG.rstuv.NOPQR.MZmz","Lly.Tgt.bcdef.FGHIJK|SYa|FSf.LYly.GTgt.abcde.HIJK","Lly.CPc.opq.DQd.BOb|Yae|abcde.LYly.BCD.OPQ.opq","ANa.Rer.FSfs.IViv|Enq|qrs.ANan.ERe.FSf.IViv","ghi.VWXY.ANan.CPcp|jko|nop.VWXY.ghijk.ANa.CPc","KLM.BCD.efg.QRSTU|AVq|KLM.efg.DQq.ABC.RSTUV","DQq.stu.EFGH.NOP.RSTU|Chr|qrst.Hhu.CDEFG.NOP.QRSTU","abc.FGHI.nopq.efghi|EVd|IVi.nopq.EFGH.abc.defgh","FSs.uvw.DQd.ERe.HIJK.abc|BCt|QRS.HIJK.stuvw.abcde.BCDEF","opq.JWj.IVi.abcd|Qnv|JWj.Qdq.abc.nop.IViv","BCDEF.hijklm.tuvwxyz|TUg|Tgt.Uhu.BCDEF.ijklm.vwxyz","CPc.Viv.DEFG.KXkx|HIj|CPc.ijk.IVv.KXx.DEFGH","STU.ABC.stuv.bcdef|FVr|ABC.TUV.rstuv.bcde.FSf","Xkx.BOb.fghi.rstuv|KVq|BOb.Viv.fgh.KXkx.qrstu","MZz.Xkx.bcde.ABCDE|KRm|ERe.bcd.ABCD.MZmz.KXkx","Bbo.QRSTU.rstu.cdefgh|HOq|BObo.QRST.qrst.HUu.cdefgh","Eer.Ffs.Xkx.bcd.LYly|DGt|Xkx.rst.DEFG.bcdef.LYly","KXx.Ddq.stu.efgh.EFGH|CUr|KXx.defg.qrst.CDEFGH.Uhu","Wjw.pqrs.DEF.QRST.Ggt|HJo|QRS.DEFGH.JWjw.Tgt.opqrs","MZm.Nan.PQRS.fghij|Asz|Sfs.PQR.ghij.MZmz.ANan","xyz.GHI.Sfs.Tgt.Uhu|dew|GHI.wxyz.STU.stu.defgh","FSf.GHIJ.Tgt.BObo|Krs|rst.FSf.GTg.BObo.HIJK","Sfs.Tgt.ijklm.UVWXY|FGR|ijklm.Ffs.Ggt.RSTUVWXY","Bbo.WXY.qrst.QRST|OUd|WXY.Qdq.rst.RSTU.BObo"],"hard":["EFG.wxy.ABC.NOP.nop.Rer|Dab|wxy.CPp.Rer.ANan.BObo.DEFG","JWj.Obo.IVv.QRS.qrs.DEF|efi|JWj.Obo.DQq.IViv.ERer.FSfs","Lly.Ggt.Aan.bcde.BOo.CPp.DQq|RTY|OPQR.Aan.bcde.LYly.GTgt.BCD.opq","Eer.Jjw.LYy.Sfs.Uhu.GTgt|DFW|LYy.STU.DEFG.efgh.rstu.JWjw","KLM.GTt.ANn.opq.BCD.OPQ|Jbd|GTt.JKLM.ANn.CPp.DQdq.BObo","Yly.NOPQ.Iiv.efgh.GTt.HUu|FRS|Yly.tuv.FGHI.efghi.NOPQ.RSTU","Yly.fgh.STU.FGH.NOPQ.abcd|LRt|FSf.HUh.abcd.LYly.GTgt.NOPQR","FSf.GTg.ABC.HIJK.UVWX.PQR|ekx|ABC.efg.Kkx.FGHIJ.PQR.STUVWX","ERr.opq.HUh.KXk.IVi.JWj|Geu|opq.VWX.ijk.GHIJK.ERer.Uhu","UVW.uvw.abcde.EFG.Tgt.HIJ|Dij|abcde.HUu.Tgt.JWjw.IViv.DEFG","LYly.QRSTUVW.Ggt.Hhu.Iiv|JXw|GHIJ.tuvw.LYly.ghi.QRSTUVWX","Obo.Rer.Uhu.IJKL.Sfs.Tgt.MZmz|Qiv|Obo.QRST.efg.rst.Uhu.Iiv.MZmz.JKL","klm.NOP.abc.RSTU.pqrst|ABn|klm.BOb.Pcp.RSTU.qrst.ANan","xyz.STU.fgh.WXYZ.opqrstu|GVn|xyz.Sfs.Uhu.GTgt.VWXYZ.nopqr","BOb.jkl.qrs.QRS.DEF.IJKLM|efo|jkl.DQq.IJKLM.BObo.ERer.FSfs","efg.ijklm.FGHI.stuv.ERr|Vhq|ERe.qrstu.IVv.FGH.fghijklm","JWw.LYy.Tgt.Uhu.Viv.NOPQR|Sjk|LYy.tuv.ghijk.JWw.NOPQR.STUV","Rer.Sfs.TUVW.BObo.ghijklm|qtw|Wjw.qrst.BObo.RSTUV.klm.efghi","nop.Ffs.xyz.KLM.XYZ.ghi|Smq|nopq.KXx.LYy.ghi.FSfs.MZmz","qrs.DEF.ijk.IJK.UVWX.Hhu|pvx|DEF.pqrs.JWj.HUhu.KXkx.IViv","Ccp.ANn.GTg.JWj.HUh.IVi.ERer|Saf|Ccp.GHI.JWj.ANan.ERer.STUV.fghi","qrs.FGH.BCD.uvwx.bcdef|EOU|HUu.BOb.qrs.vwx.cdef.CDEFG","HUu.Aan.Viv.JWj.KLM.klm.rst|INT|TUVW.ijklm.rstuv.ANan.HIJKLM","jkl.VWX.Ffs.Ggt.Hhu.BObo|Yem|jklm.VWXY.FGH.stu.efgh.BObo","KXk.Wjw.abc.nop.NOP.GTgt|BCJ|KXk.Nan.JWjw.GTgt.CPcp.BObo","UVW.wxy.cdef.DQq.ERr.FSs|TXt|wxy.cdef.qrst.DEF.QRSTUVWX","Rer.Tgt.Uhu.Viv.nopq.MZmz|WXj|Rer.tuv.ghij.nopq.TUVWX.MZmz","rst.KXkx.NOP.Qdq.Ccp.ERe.FSf|DTU|qrst.KXkx.NOP.Ccp.DEF.def.QRSTU","MZm.BOb.FSs.GTt.ERer.uvw|DUz|BOb.DEFG.STU.MZmz.Rer.stuvw","MZz.Hhu.Iiv.Jjw.ABCD.defg|EKL|MZz.uvw.ABCDE.HIJKL.defg.hij","JKLM.ijk.QRST.HUh.BCD.EFG|Agq|DQq.JKLM.ghijk.RSTU.ABC.EFGH","uvw.opq.BCD.OPQ.ghij.FSfs|bct|DQq.tuvw.ghij.FSfs.CPcp.BObo","QRS.opq.ijk.VWX.vwx.abcde|IOP|opq.Wjw.Xkx.OPQRS.abcde.IViv","VWX.tuvwx.nop.NOP.ABCD.Qdq|Uab|UVWX.tuvwx.CPp.DQdq.BObo.ANan","IVi.BOo.ERr.CPp.DQq.JWjw.FGH|Ksv|BOo.PQR.pqrs.Viv.Wjw.CDEFGHIJK","WXY.Uhu.Sfs.BOo.CPp.DQdq.ERer|HZg|WXYZ.BOo.HUhu.PQRS.pqrs.CDE.defg","JWw.HUu.CDEF.pqrs.PQR|Scf|JWw.HUu.DQq.ERr.FSfs.CPcp","abc.KXk.LYl.EFGH.Jjw.tuv|DWm|abc.JKL.WXY.tuvw.jklm.DEFGH","Aan.RST.Lly.HIJ.Kkx.Viv.Wjw.Eer|NUm|vwxy.HIJKL.ijklm.ANan.Eer.RST.UVW","DEF.JWw.klm.rstu.KLM.XYZ|Cxz|JWw.CDEF.LYl.rstu.KXkx.MZmz","uvwxy.STUVWX.BObo.ghi.cdef|Faj|FSf.uvwxy.TUVWX.BOo.abcde.ghij","Rer.Tgt.Uhu.JWw.OPQ.Iiv.opq.KLM|SVf|opq.Rer.tuv.JWw.KLM.fgh.OPQ.IVi.STU","DQd.KXx.Lly.FGH.STU.stu|Ygh|DQd.KXx.FSs.LYly.HUhu.GTgt","Nan.vwx.IJK.WXY.opqr.Lly|Vik|Nan.opqr.JWw.LYly.IViv.KXkx","wxyz.Bbo.JWj.CPc.DQd.ERe.pqr|STn|wxyz.BCDE.bcde.PQRST.nopqr.JWj","Pcp.DQd.WXY.JKL.fgh.ijkl|Cwy|DQd.KXk.CPcp.LYly.JWjw.fghi","ABCD.rst.KXkx.GTg.Uhu.Viv.HIJ|ERS|ABCDE.rstuv.KXkx.RSTUV.ghi.GHIJ","Uhu.Aan.FSf.CDE.GTgt.ijkl|Nev|tuv.STU.CDEFG.ANan.efghijkl","Wjw.MZm.GTt.HUu.IVv.Qdq.DEF|rsz|Wjw.TUV.MZmz.Qdq.DEFGHI.rstuv","Hhu.qrs.Viv.Wjw.abcde.XYZ|GIp|GHI.hij.uvw.pqrs.abcde.VWXYZ","ERe.JWj.KXk.LYl.fgh.NOPQ|IVm|ERe.fgh.jklm.VWXY.IJKL.NOPQ","BOb.IVv.LYy.JWw.KXx.ANan.qrstu|MZo|WXYZ.JKLM.BObo.IVv.ANan.qrstu.wxy","nop.Tgt.Uhu.Viv.ERer.LYl.wxy|SWq|ghi.nopq.ERer.LYl.STUVW.tuv.wxy","PQR.nopq.HIJ.uvw.ABCD.TUVW|ESi|nopq.HUu.JWw.ABCDE.IViv.PQRST","CPp.Tgt.WXYZ.Uhu.DQd.ERe.FSfs|Bqr|WXYZ.BCDE.Uhu.PQR.pqr.Tgt.def.FSs","BOo.JWj.Iiv.GTgt.HUhu.PQRS|Vbk|GHIJ.ghijk.BObo.tuv.PQRSTUVW","CPp.HIJ.tuvw.hij.GTg.ANan|UWc|CPcp.Iiv.GTgt.ANan.HUhu.JWjw","abc.qrs.KXkx.FSf.GTt.HUu.ghij|EVW|abc.EFGH.qrstu.KXkx.fghij.STUVW","Nan.Iiv.Jjw.Kkx.rstu.EFGH|RSl|Nan.FSs.ERr.ijkl.GHIJK.tuvwx","xyz.HUh.rst.RST.efg.CPcp|Guw|wxyz.Rer.HUhu.Sfs.CPcp.GTgt","Hhu.ijk.PQR.JWw.Eer.GTt.FSs.KXx|fgq|Hhu.PQRST.qrst.JWw.KXx.EFG.ijk.efg","IVi.pqr.DQd.ERe.FSs.abc.fgh|Tov|QRST.opqrs.IViv.DEF.abc.defgh","JWw.Kkx.bcde.ANn.BOo.CPp|QXj|bcde.ABC.nop.NOPQ.JWjw.KXkx","Lly.BOo.Uhu.Viv.Wjw.QRST|Xgx|Lly.BOo.ghij.uvwx.QRST.UVWX","VWX.Ccp.efg.RST.EFG.ijklm|Pst|VWX.ERe.ijklm.CPcp.FSfs.GTgt","Yly.Jjw.QRST.IVi.KXkx.qrs.tuv|HPW|HIJ.Yly.PQRST.Viv.KXkx.Wjw.qrstu","BOb.LYy.FGH.Tgt.Uhu.IViv|RSo|LYy.FGHI.RSTUV.BObo.ghi.tuv","Nan.Viv.XYZ.CDEF.fgh.wxy|Wsz|Nan.Ffs.CDE.ghi.VWXYZ.vwxyz","DEF.qrs.Nan.Kkx.RSTU.VWX|Ade|Ddq.FSs.ANan.Kkx.ERer.TUVWX","PQR.opq.BCD.VWXY.GHIJK.Eer|Obd|VWXY.GHIJK.CPp.ERer.DQdq.BObo","Lly.ABC.NOP.nop.uvwx.MZmz|abt|Lly.CPp.MZmz.ANan.BObo.tuvwx","def.jkl.IVi.STU.JKL.CDEFGH|BWY|def.LYl.ijk.STUVW.BCDEFGH.IJK","cde.Tgt.IVi.JKL.HUhu.nop.qrs|Wfj|TUVW.HIJKL.cde.nop.fghij.qrstu","LYl.KXk.efg.QRS.qrs.GTt|Dxy|DQq.Rer.Sfs.LYly.KXkx.GTgt","DQq.HUh.IVi.wxyz.ERr.JWj.efg|KTv|DQq.TUVW.HIJK.vwxyz.ERr.efg.hij","Iiv.BOo.jklm.JWw.CPcp|Vbx|vwx.klm.IVi.BObo.JWj.CPcp","nop.rst.Viv.jkl.ERe.WXY.STU|Qhu|nop.hijkl.stuv.Eer.QRSTUVWXY","Mmz.FSf.uvwx.BOo.CPp.DQq.Rer.ghi|EZn|uvwx.ghi.nopq.MZmz.FSf.BCD.OPQ.ERer","xyz.klm.Rer.ANan.WXY.STUV|EMZ|Xkx.Yly.ERer.ANan.MZmz.STUVW","IVv.BCDE.Tgt.Uhu.def.Lly.WXY|FJK|tuv.IJK.BCDEF.defgh.Lly.TUV.WXY","LYy.rst.RST.CDEFG.HIJK|Bfg|LYy.ERr.FSfs.GTgt.BCD.HIJK","Zmz.IVi.JWj.KXk.pqrs.PQRSTU|HYl|Zmz.pqrs.HIJK.ijkl.PQRSTU.VWXY","VWX.ijk.PQRS.ANan.EFGHIJ|KOv|JWj.KXk.OPQRS.ANan.IViv.EFGH","GHI.ANn.ijk.BOb.CPc.DQd|EFe|ANn.ijk.bcde.OPQ.BCDEFGHI","CPp.MZm.GHI.TUV.ghi.LYly|ctz|HUh.IVi.CPcp.MZmz.LYly.GTgt","LYy.Xkx.ANa.qrs.Ccp.BObo.DQd|KPe|LYy.ANa.opqrs.bcde.KXkx.BCD.OPQ","efg.ANn.GHIJ.CPp.DQq.ERr|Fas|efg.PQR.pqrs.ANan.CDEFGHIJ","Uhu.JWj.Tgt.CPp.KLM.qrs|GVi|CPp.JKLM.UVW.hij.GTg.qrstu","FSs.LYl.HUh.IVi.JWj.abcd|Geg|FSs.LYl.UVW.ghij.abcde.GHIJ","Hhu.IVv.Sfs.Tgt.Xkx.CPcp|GJU|Xkx.fgh.GHIJ.STUV.stuv.CPcp","Wjw.pqrs.klm.KXx.IViv.CDEFGH|Joy|vwxy.opqrs.ijklm.VWX.CDEFGH.IJK","KXx.FSf.TUV.Ggt.uvw.CDE.HIJ|Lek|efg.STUV.Xkx.tuvw.CDE.FGHIJKL","LYy.KXk.opq.EFG.CPc.DQd.Rer|Slx|opqr.PQRS.CDEFG.LYly.KXkx.cde","pqr.Wjw.BCDE.FSf.ghi.TUV|Jov|Viv.opqr.BCDEF.JWjw.STU.fgh","ijk.stuvw.BObo.KXx.RST.UVW|IQr|Wjw.BObo.KXkx.IVi.rstuv.QRSTU","Yly.MZm.HIJ.UVW.hij.cdef|Lvz|HUh.JWj.cdef.LYly.MZmz.IViv","Pcp.IVi.DQq.ERr.FSs.JWjw|CTv|CDEF.qrs.QRST.Pcp.IViv.JWjw","ABCD.jkl.IVi.qrs.KXx.tuv|Qdh|ABC.hijkl.IVv.KXx.DQd.qrstu","Wjw.BOb.CPp.defg.rst.RST.DQq|GJc|BOb.JWjw.GTgt.CPcp.DQdq.Sfs.Rer","LYl.ANa.HUu.IVv.JWw.BCD|EXx|LYl.ANa.HIJ.uvwx.BCDE.UVWX","TUV.Yly.Bbo.Ccp.Ddq.EFG|AHW|Yly.TUVW.bcd.opq.ABCDEFGH","FSf.CPp.Xkx.DQdq.ERer.GHIJK|Ocg|OPQRS.cdefg.Xkx.pqr.CDE.FGHIJK","stu.KXx.LYy.MZz.NOPQ.HIJ|Uhw|stu.XYZ.NOPQ.wxyz.HUh.IJKLM","Kkx.Lly.bcd.hij.uvw.QRS.NOP|Jan|Nan.JKL.bcd.hijkl.uvwxy.OPQRS","nop.STU.rst.EFG.JWjw.Hhu|Rgq|ERr.FSs.JWjw.HUhu.GTgt.nopq","IJK.opqr.CDE.bcde.LYly|FMR|opq.bcd.CDEF.IJKLM.Yly.Rer","DQd.hij.UVW.FSf.CPcp.HIJ.GTg|Rqw|DQdq.FGHI.fghi.CPcp.Jjw.RSTUVW","efg.WXY.Iiv.NOPQR.Jjw.Kkx|LVh|VWXY.IJKL.NOPQR.efg.vwx.hijk","Wjw.KLM.bcdef.klm.RSTUV.XYZ|Jyz|bcdef.JWjw.KXk.LYly.MZmz.RSTUV","Uhu.BCDE.jklm.wxyz.WXYZ|FHK|BCDEF.Wjw.Zmz.HUhu.Yly.KXkx","GHI.ijkl.Qdq.Rer.Sfs.Tgt|JKP|ijkl.def.qrs.PQRS.GHIJK.Tgt","Kkx.DQq.ghi.FGH.nop.ERer.Sfs|PXt|PQRS.efghi.DEFGH.KXkx.nop.qrst","HUu.jkl.BCDE.Iiv.wxy.GTgt|FVW|ijkl.UVW.uvwxy.Tgt.BCDE.FGHI","ERe.abc.Mmz.TUV.JKL.Wjw|XZr|abc.TUVWX.KLM.ERer.Zmz.Jjw","Eer.Jjw.Kkx.Lly.CPcp.GTt.ghi|HIR|wxy.ERer.CPcp.GTt.HIJKL.ghijkl","Aan.PQR.ghij.Obo.HIJKL.Ccp.Ddq|BSe|ghij.Aan.HIJKL.OPQRS.bcde.BCD.opq","Bbo.GHIJ.qrs.CPcp.DQd.hij.efg|AER|GHIJ.opqrs.ABCDE.PQR.bcdefghij","Sfs.Hhu.BCD.GTt.IJK.ERe.opqr.vwx|Udg|BCDE.IJK.RST.def.HUhu.Ggt.opqrs.vwx","JWw.KXx.Qdq.Yly.tuv.TUV|DIg|Yly.Tgt.IJK.DQdq.uvwx.UVWX","stuv.JKLM.Bbo.CDE.RST.Pcp.Qdq|AIw|bcd.opq.stuvw.IJKLM.ABCDE.PQRST","Bbo.Ccp.DQq.RSTUV.rstuv|Paw|abc.BCD.PQRSTUV.opqrstuvw","IVi.RST.Bbo.Ccp.DEF.Qdq.efgh|Pav|opq.PQRST.IViv.BCDEF.abc.defgh","ANa.stu.EFG.efg.JWjw.HUh|Snr|Eer.ANan.Ggt.JWjw.HUhu.FSfs","Ffs.Ggt.HUu.hijkl.VWXY.RST|EIr|ERr.IVi.jkl.HUhu.WXY.FSfs.GTgt","DEF.JWw.KXx.LYy.RSTU.bcdef|QVZ|DEF.JKL.wxy.bcdef.QRSTUVWXYZ","Nan.EFG.IVi.pqr.HUh.Sfs.Tgt|CDW|Nan.fghi.pqrst.STUVW.CDEFGHI","stu.FGH.JKLM.QRST.BObo|PUh|FSs.GTt.JKLM.BObo.HUhu.PQR","qrs.XYZ.jkl.RST.DQd.IViv|Pht|XYZ.rst.hijkl.PQRST.Ddq.IVv","QRS.vwxy.JWj.CPcp.Ddq.Eer|Fbo|PQRS.vwxy.bcde.CDEF.opqr.JWj","MZz.pqr.DEF.QRS.tuvw.CPc|dms|FSs.MZmz.ERr.CPcp.DQdq.tuvw","CPc.rst.STU.FGH.klm.ERe.hij|fpu|CPcp.GTt.hijklm.ERer.FSfs.HUu","ANa.klm.GTt.def.qrs.DEF|QRn|klm.GTt.Ffs.ANan.ERer.DQdq","DQq.tuv.FGH.IVi.CPcp.Sfs|JKd|stu.DQdq.Viv.CPcp.FSf.GHIJK","qrstuv.LYly.ERe.FSf.GTg|Hhw|efgh.EFGH.LYly.qrstuvw.RST","Ddq.FGHIJ.VWXY.vwxy.stu.STU|Qfl|Yly.DQdq.FGHIJ.Sfs.TUVWX.tuvwx","Mmz.WXY.wxy.jkl.FSfs.ERer|JKZ|MZmz.Yly.FSfs.ERer.KXkx.JWjw","Aan.OPQR.cde.uvw.opq.rst|CDb|Aan.Obo.Rer.DQdq.CPcp.stuvw","MZz.ABC.NOP.abc.JWjw.FSfs|mop|ANa.MZmz.JWjw.FSfs.CPcp.BObo","Ccp.Uhu.def.Wjw.Zmz.Xkx.Yly|HPV|def.jkl.wxy.Zmz.CPcp.HUhu.VWXY","Eer.HUh.vwx.VWXY.ijkl|IKL|Eer.HUh.LYl.Wjw.IViv.KXkx","Yly.ANa.GTg.HUh.IVi.def|Fjk|Yly.ANa.TUV.FGHI.def.ghijk","ijk.LYy.ANa.BOb.CPc.rstuv|DEl|ijk.NOP.abc.rstuv.ABCDE.LYly","stu.BObo.Lly.HUh.IViv.Jjw.WXY|FGk|stuvw.FGHIJ.BObo.Lly.UVWXY.hijk","QRS.opqr.VWX.EFGHI.LYly|Pis|IVi.PQRS.opqrs.WXY.EFGH.Lly","FGH.STU.opq.KXkx.ghij|lsu|opq.FSs.GTg.KXx.hijkl.HUu","def.DEF.RSTUV.KXkx.BObo|Qqr|FSf.TUV.KXkx.BObo.ERer.DQdq","FSf.GTg.Eer.KXkx.HIJ.hij|RUd|STU.ERr.KXkx.def.FGHIJ.ghij","FSf.Viv.Hhu.LYly.GTgt.JWjw|DEU|DEFGH.STUV.fghi.tuv.LYly.JWjw","abc.MZm.wxy.ijkl.VWXY|JLv|abc.MZm.Viv.Xkx.JWjw.LYly","MZm.BOo.Ccp.Ddq.Eer.JWjw|Fbs|MZm.bcde.pqrs.CDEF.BOo.JWjw","hij.JKLM.DEF.abc.CPp.Qdq.Rer|Bfg|JKLM.BCDEF.PQR.pqr.abcdefghij","DQq.Nan.JWw.FSfs.GTt.IVv.HUu|Xdx|Nan.DQdq.HIJ.FSfs.UVWX.uvwx.GTt","Aan.HUh.def.DQq.RST.EFG|Ngt|ANan.HUh.DQdq.GTgt.ERe.FSf","CPc.GHIJ.DQq.FSs.Tgt.Uhu.def|Vip|FGHIJ.STUV.CPcp.DQq.stu.defghi","LYy.Zmz.CDE.PQR.cde.GTgt|lqr|Zmz.CPc.LYly.GTgt.DQdq.ERer","Ccp.Tgt.QRS.DEF.MZmz.qrs|GPe|CPcp.GTgt.MZmz.ERer.DQq.FSs","MZm.Ggt.Sfs.JWjw.ABCDEF|Tez|efg.MZmz.GTt.FSs.JWjw.ABCDE","RST.Iiv.JWw.KXk.LYl.MZm.fgh|Uju|RSTU.uvw.MZm.IJKL.WXY.fgh.ijkl","HUh.rst.Qdq.RST.ijklm.efg|DEu|HUhu.ERer.DQdq.Tgt.Sfs.ijklm","Rer.ABC.Qdq.GTg.HUh.IVi|EFW|ABC.Qdq.ghi.TUVW.ERer.FGHI"],"insane":["VWX.Ffs.Hhu.ijk.Pcp.ANan.GTgt.CDE|Uelm|stu.TUVWX.Pcp.ANan.CDE.efg.hijklm.FGH","jkl.uvw.VWX.ERr.cde.DQq.CPp|Bimt|VWX.tuvw.BCD.ijklm.ERer.Pcp.Qdq","Ddq.Wjw.RSTU.EFG.nop.rstu|HQgh|Wjw.DQdq.GTgt.HUhu.ERr.nop.FSs","Pcp.Mmz.UVWX.ERer.Sfs.DQd.FGH.uvwxy|OYZq|cde.pqr.OPQR.MZmz.DEFGH.UVWXY.uvwxy.Sfs","QRS.Ggt.Viv.Wjw.DEF.Mmz.Lly.HUu.XYZ|OPhk|OPQRS.Ggt.uvw.DEF.Mmz.Lly.HUh.VWXYZ.ijk","MZz.Bbo.RST.uvw.Ffs.Ggt.HUh.ijkl|DEOm|RSTU.stuvw.DEFGH.MZmz.BObo.fgh.ijkl","Nan.MZz.CPp.DQq.ERr.TUVW.FGHI|ABSo|MZz.ANan.opqr.PQRSTUVW.BCDEFGHI","Hhu.IVv.abc.jkl.XYZ.efg.qrst|DGWd|jkl.Ddq.GHI.VWXYZ.rstuv.abc.efgh","LYl.Ccp.MZm.Obo.ERr.FSs.GTt|DPqz|LYl.Obo.RST.CPcp.MZmz.DEFG.qrst","wxy.WXY.rstu.GHIJ.cdefg.hij|FLkq|LYy.Xkx.qrstu.FGHI.JWw.cdefg.hij","wxy.ANn.cde.pqr.QRS.hijkl.Ffs|CEPz|ANn.wxyz.hijkl.Qdq.FSfs.CPcp.ERer","Ffs.BOb.opqr.IVi.LYly.vwx.JWj.KXk|HSZh|VWXYZ.hijk.HIJK.FSfs.BOb.opqr.Lly.vwx","HIJ.TUVW.BOb.cdef.PQR.CDE|aghr|HIJ.TUVW.BCD.OPQ.ERr.abcdefgh","ANa.GTt.HUu.IVv.BCD.KXkx.QRS|EPWn|GHI.tuv.BCDE.ANan.KXkx.PQRS.TUVW","EFG.Aan.PQRS.Jjw.Kkx.Lly.MZmz|HNuv|EFGH.PQRS.JKL.jkl.ANan.MZmz.uvwxy","JWj.Nan.KXk.CPp.FSs.DQq.ERr.MZmz|Atwx|CPp.DEF.QRS.qrst.JWjw.ANan.KXkx.MZmz","GTg.FSs.pqr.uvw.hijk.HIJ|VWlm|GTg.FSs.pqr.Hhu.JWjw.IViv.klm","Wjw.ABCD.fghi.PQRS.GTt.pqrs|FJko|ABCD.JWw.PQR.GTgt.opqrs.FSf.hijk","Aan.klm.Pcp.Qdq.Rer.HIJKL.TUVWX|Nbos|klm.PQR.HIJKL.TUVWX.ANan.bcde.opqrs","ghi.Obo.ANa.KXx.LYy.klm.MZz|efnw|Obo.wxy.efghi.ANan.KXk.LYl.MZmz","Bbo.RSTU.DQq.MZmz.hijk.Ggt.Eer.Ffs|COdu|BObo.Uhu.MZmz.ijk.Qdq.CDE.GTgt.Rer.FSfs","Aan.efg.ijklm.MZz.DQd.ERr.FSs.opq|CNTU|defg.CDEF.ijklm.QRSTU.ANan.MZz.opqrs","Zmz.IJK.vwx.VWX.ERr.defghi|GTkt|Zmz.JWw.ERr.defghi.GTt.KXkx.IVv","Ffs.JWj.abcd.tuv.ANn.HUh.IVi|KLXw|Ffs.abcd.UVWX.HIJKL.ANn.hij.tuvw","stu.wxy.KLM.XYZ.OPQR.ABCD.abcd|Nlmv|MZm.KXx.NOPQR.ABCD.abcd.LYly.stuvw","DQd.ANa.Ffs.Ggt.Hhu.BObo.MZmz|Iinq|stu.FGHI.fghi.DQdq.ANan.BObo.MZmz","NOPQ.VWX.qrs.GTgt.HUhu.ijk.cdef|EFKR|KXk.NOPQR.qrstu.EFGH.TUVW.cdef.ghij","ERe.CPc.Ffs.Tgt.Uhu.GHIJK|QSdr|CPc.EFGHIJK.Uhu.rst.defg.QRST","Uhu.OPQR.jklm.WXYZ.opqrs|Mbiz|Uhu.Obo.PQR.WXY.pqrs.MZz.ijklm","Qdq.Rer.KXk.HIJ.UVW.hij.FSfs|DEvw|KXk.HUh.JWjw.IViv.DQdq.ERer.FSfs","Hhu.WXYZ.IVv.JKL.DQdq.wxyz.rst|Refg|Rer.VWXYZ.HIJKL.fgh.DQdq.stuvwxyz","uvw.Mmz.LYl.Bbo.Ccp.Ddq.TUV.Rer.Sfs|EZnt|LYl.BCD.TUV.MZmz.bcd.Sfs.ERer.tuvw.nopq","DQq.Bbo.vwxy.GTgt.IVi.JWj.KXk|OYdu|VWXY.DQdq.BObo.uvwxy.GTgt.IJK.ijk","BCD.qrs.HUu.jkl.IVv.LYy.QRST.KXx.JWw|AZpt|ABCD.HUu.JWjw.Kkx.Lly.IVv.XYZ.pqrst.QRST","def.wxyz.STU.ijklm.ABC.DQq.ERr|Zgop|Zmz.wxy.opq.efg.STU.ijkl.ABC.DQd.ERr","Ccp.DQd.FSf.ANn.Rer.Iiv.KXkx.TUV|BEaq|pqr.cdef.ANan.Iiv.KXkx.BCDEF.QRSTUV","NOP.rst.HUh.WXYZ.RST.abc.def|EGgu|NOP.WXYZ.Sfs.HUhu.ERer.GTgt.abcd","BOb.ERe.TUVW.ghij.JKLM.GHI|ortv|JWj.BObo.ERer.HUh.GTgt.IViv.KLM","Uhu.ANa.BOb.KXx.LYy.MZz.DQdq|HJno|XYZ.xyz.JKLM.HUhu.ANan.BObo.DQdq","Ddq.Ccp.vwx.LYl.MZmz.JWj.KXk|PQhi|vwx.DQdq.CPcp.JKL.WXY.MZmz.hijkl","efg.Iiv.Nan.JWw.KXx.LYy.CDEF.PQRST|AGhu|WXY.IJKL.CDEFG.PQRST.uvwxy.efghi.ANan","Obo.Tgt.Uhu.Ccp.IVi.JKLM.Xkx|BWfs|Ccp.stu.fghi.IJKLM.BObo.TUVW.Xkx","TUV.CDE.KXkx.uvw.LYly.FGH|Igit|HUu.KXk.LYly.IVi.GTgt.CDEF.vwx","Viv.Nan.Tgt.cdef.pqrs.PQRS|DEGI|Nan.IViv.Pcp.DQdq.GTgt.ERer.Sfs","DQq.klm.Iiv.abc.NOP.ABC.FSfs|Vdnp|klm.DQdq.IViv.BOb.FSfs.ANan.CPcp","MZz.BOo.CPp.DQq.vwxy.IJKL.Tgt.EFG|Nmru|NOPQ.opqr.IJKL.MZmz.Tgt.BCD.EFG.uvwxy","ANa.MZz.JWw.HUu.IViv.cde.fgh|KTmx|ANa.HIJK.uvwx.TUVW.MZmz.cde.fghi","Bbo.Zmz.LYy.Ggt.Hhu.Iiv.CDEF|MOjl|tuv.ghij.BObo.MZmz.LYly.CDEFGHI","KLM.Hhu.OPQ.rst.ERe.FSf.GTg|JUbo|Obo.JKLM.HUhu.Eer.FSfs.GTgt.PQR","JKL.wxy.Nan.FSf.GTg.HUh.Pcp.CDE|RViz|JKL.Nan.wxyz.fghi.RSTUV.Pcp.CDEFGH","Yly.DQd.nop.HUh.IVi.JWj.uvwx|fgqt|Yly.nop.fghij.DQdq.tuvwx.HIJ.UVW","FSs.Mmz.HUh.BCD.opq.NOPQ.Aan|Zcfu|DQq.FSfs.MZmz.HUhu.BOo.ANan.CPcp","cde.ANn.LYy.IVi.JWj.DEFG.KXkx|HUaw|cde.wxy.ijk.UVWXY.ANan.DEFG.HIJKL","MZm.Ddq.LYl.Ccp.FSf.GTg.HUh|PQVz|LYl.FGH.fgh.STUV.MZmz.DQdq.CPcp","Mmz.LYl.abc.uvw.GTt.DQd.ERe.FSs|BCZy|abcde.stuvw.QRST.MZmz.LYly.BCD.EFG","STU.Obo.Pcp.JWj.def.qrs.LYly|FNVn|JWj.NOP.bcde.LYly.FSf.nop.TUV.qrs","IJK.ANn.Ccp.DEF.def.rstuvw|HSbq|ANn.HIJK.CDE.bcde.FSf.pqrstuvw","GTg.Jjw.Mmz.ERr.CPp.DQq.BObo|SWZs|GTg.CDE.pqrs.JWjw.MZmz.BObo.PQRS","Nan.fghi.STUV.DQdq.EFGH|Retv|Nan.Viv.DQdq.HUh.GTgt.ERe.FSf","ANn.rst.KXk.LYl.MZm.cdef.STUVW|Jaqu|klm.cdef.JKLM.qrstu.ANan.STUVWXYZ","BCD.MZz.Sfs.Tgt.Uhu.VWX.ijk.cde|Kmrx|BCD.rstu.MZmz.KXx.STUVW.cde.fghijk","Yly.cdefg.BCD.JWjw.KXkx.EFG|AILi|IJKL.ijkl.cdefg.WXY.wxy.ABCDEFG","Rer.Sfs.Tgt.JKL.jkl.xyz.MZm.UVWXY|dquw|defg.qrstu.JKL.jkl.wxyz.MZm.RST.UVWXY","MZz.GHI.hijkl.VWXY.stu.vwxy|JLSf|MZz.Sfs.GHIJ.hijk.LYl.VWX.tuvwxy","Lly.Obo.tuvw.ERe.CPc.FSs.DQd|BTaf|Lly.stuvw.BOo.abc.PQRST.CDEF.def","LYl.GHI.bcde.vwx.Tgt.ijk.UVWX|KShu|LYl.bcde.KXk.GHI.STUVW.tuvwx.ghij","DQd.BOb.VWX.fghij.EFGHIJK|koqv|JWj.KXk.DQdq.BObo.fgh.IViv.EFGH","LYl.Rer.Sfs.Tgt.HIJK.Wjw.opq|Udny|defg.RSTU.HIJK.LYly.Wjw.nopq.rst","LYl.Sfs.Jjw.CPc.Iiv.GTgt.HUhu.opqr|QRny|Jjw.LYly.fgh.CPc.Iiv.GTt.HUu.QRS.nopqrs","vwx.IJKLM.ERe.NOP.Bbo.Ccp.DQd.fghij|knuy|nop.IJKLM.ERe.NOPQ.uvwxy.BCD.fghijk.bcd","vwx.STU.Aan.Ddq.ghijk.Bbo.Ccp|EVWX|vwx.Aan.bcd.opq.ghijk.BCDE.STU.VWX","Mmz.ANa.Kkx.hij.STU.IVv.JWw.BCD.EFGH|Zgny|STUVW.MZmz.ANan.ghijk.vwxy.BCDEFGHIJK","FSf.nop.UVWX.vwxyz.HIJ.KLM|hmqu|FSf.Mmz.nopq.UVWX.Hhu.vwxy.IJKL","Nan.DQq.jkl.fgh.RST.stu.Eer|AHUd|jkl.ANan.DQdq.ERer.HUhu.Tgt.Sfs","Ccp.HUh.IVi.xyz.Wjw.GTg.qrst.def|PSuv|CPcp.Wjw.STU.Hhu.IViv.Ggt.xyz.def.qrs","pqr.HIJ.LYly.ANan.PQRSTUV.EFG|CDWd|CPp.ERr.LYly.ANan.DQdq.FGHIJ.STUVW","DEF.qrs.NOPQ.LYl.KXk.MZmz|RSfy|DQq.ERr.KXk.NOP.MZmz.FSfs.LYly","NOP.Iiv.Mmz.STU.fgh.FGH.LYly|QVZs|NOPQ.IViv.MZmz.GTg.HUh.LYly.FSfs","ABC.EFG.stu.XYZ.Jjw.STUV.Nan|DHWg|FSs.HUu.Jjw.Nan.GTgt.VWXYZ.ABCDE","stu.xyz.nop.NOPQR.DEF.ABC|Safr|xyz.rstu.nop.ANa.FSf.OPQR.BCDE","JWw.MZm.ghi.STU.DQdq.Ffs.tuv|GVjz|JWjw.MZmz.DQdq.FSfs.GTgt.Viv.Uhu","BCD.FSs.hij.Tgt.HUu.IVv.PQR|AJOk|FSs.HIJ.ABCD.ghijk.tuv.OPQR.TUV","BOo.MZz.jkl.GHI.FSf.Viv.pqrs|DEbh|MZz.hijkl.BObo.Sfs.IVv.DEFGH.pqr","DQd.HUh.nop.WXY.abc.NOP.IViv|BZqu|Nan.DQdq.HUhu.Pcp.IViv.WXYZ.BObo","Jjw.ERr.Uhu.GTg.nop.abc.NOP|ABWe|Uhu.GTg.Pcp.JWjw.ERer.ANan.BObo","LYl.Wjw.ANa.HUu.DEFG.Rer.Sfs.Tgt|JQvy|ANa.DEFGH.QRSTU.LYly.JWjw.efg.rstuv","Xkx.Zmz.Ddq.FSfs.GTgt.Rer.OPQ.UVW|CEKp|Zmz.KXkx.pqr.CDE.def.GTgt.OPQR.FSs.UVW","MZm.FSs.GTt.HUu.abcd.IJK.pqr.vwx|QRkz|Kkx.abcd.MZmz.QRSTU.FGHIJ.pqr.stuvw","HIJ.LYl.def.QRS.ABCDEF.MZmz|Kqsy|ERe.HIJK.LYly.ABC.MZmz.FSfs.DQdq","Ccp.JWw.FSs.BOb.Hhu.IViv|Ufgt|Ccp.BOb.HIJ.UVW.fghi.tuvw.FSs","ABC.Eer.IJKL.fghi.Yly.Xkx.stuvw|DVWq|ABCDE.efghi.JWw.LYly.KXkx.IVv.qrstu","Ccp.JWj.Xkx.HUu.Rer.Sfs.GTgt|FPQq|JWj.Xkx.FGH.efg.CPcp.QRSTU.qrstu","Zmz.uvw.ANa.pqrs.Obo.JWj.CPc.DQd|BMRt|ANa.OPQR.MZmz.JWj.BCD.bcd.opqrstuvw","Rer.ABC.LYy.FGH.Iiv.stu.STUV|Dfhl|Rer.ABCD.LYly.GTt.IViv.FSfs.HUhu","Yly.uvw.Zmz.Obo.Pcp.Qdq.ijk|Nghr|Yly.uvw.Zmz.bcd.NOPQ.opqr.ghijk","GTg.IVi.qrs.Uhu.BOb.KXx.DQd|HSft|BOb.KXx.GHI.STUV.fghi.DQd.qrstu","OPQ.MZz.EFG.Iiv.Jjw.Kkx.VWX|LUYm|OPQ.EFG.MZmz.UVWXY.ijk.vwx.IJKL","Nan.DEF.Tgt.vwx.ijk.VWX.Uhu|ACGK|CDEF.ANan.KXk.uvwx.hij.UVW.GTgt","ANn.RST.Hhu.JKL.Viv.XYZ.Wjw.bcd.efg|IQax|QRST.uvwx.HIJKL.VWXYZ.ANan.bcdefghij","DEFG.WXY.efg.RST.jkl.IViv|Qmqr|DQq.WXY.FSf.GTg.jklm.IViv.ERer","Ffs.Zmz.BCD.vwx.VWX.IJK.NOPQR|ESij|Zmz.KXx.BCDE.FSfs.NOPQR.JWjw.IViv","HUh.Tgt.NOPQR.Iiv.Kkx.opqrs.VWX|FGuw|FGHI.NOPQR.Kkx.ghi.TUVWX.opqrs.tuvw","Iiv.RST.ANn.KXk.LYl.JWjw.Eer|UZtu|ANn.tuvw.RSTU.WXYZ.IJKL.ijkl.Eer","stu.BCDE.IVv.JWj.klm.XYZ.KLM|Rerz|BCDE.JWj.IVv.KXk.LYl.MZmz.Rer.stu","GTg.hijk.Qdq.HUu.IVv.JKLM.DEF|eflw|TUV.uvw.Qdq.efghijkl.DEFGHIJKLM","vwx.pqrs.ijklm.CDEFG.bcdefg|TZuz|Zmz.GTg.uvwx.pqrs.ijkl.CDEF.bcdef","Eer.Ffs.Tgt.UVW.Jjw.bcd.CPp|GHOo|Obo.rst.EFGH.TUVW.Jjw.CPcp.defg","CPc.VWXY.jkl.JKL.ERr.FSs.DQdq|GUei|cde.JKL.qrs.ijkl.PQRS.CDEFG.UVWXY","CPp.hij.VWXY.FSfs.JKL.GHI|EZcv|hij.WXYZ.CPcp.Sfs.IVv.JKL.EFGH","JKL.cde.PQR.rstu.CDEFG.Xkx|HIMp|DQd.rstu.Xkx.CPcp.ERe.FGHIJKLM","ABC.Eer.ghij.NOPQ.LYly.GTt|Rqsu|ABC.hij.NOPQ.qrstu.ERe.LYly.GTg","IJK.jklm.Sfs.cde.tuv.MZz.ERr.GTg|CDFL|jklm.IJKL.cdefg.rstuv.CDEFG.MZz.RST","Aan.JWj.KXk.LYl.efgh.qrstu.CDEFG|NVim|JKL.VWXY.qrstu.CDEFG.ANan.efghijklm","Tgt.FSs.NOP.abc.nop.ijkl|BLYf|Tgt.LYl.Nan.Pcp.ijk.FSfs.BObo","FSf.JKL.ijkl.ERr.TUV.nopq.Ggt|desu|JKL.ijkl.defg.RSTUV.EFG.nopq.rstu","Eer.GTg.BOo.Uhu.Viv.KLM.Jjw|RWXb|GTg.uvw.JKLM.UVWX.ERer.BObo.hij","DEF.KXx.ANa.Viv.PQRST.fgh.JWjw|CIUY|ANa.IJK.vwx.CDEF.fghij.PQRST.UVWXY","Bbo.ERe.HUh.IVi.Ffs.JWw.xyz|OSXj|ERe.HIJ.hij.wxyz.UVWX.BObo.FSfs","LYy.Kkx.Ggt.Hhu.Iiv.ABCD.Pcp|EXjs|LYy.GHI.stuv.ABCDE.KXkx.ghij.Pcp","ABC.tuv.WXY.xyz.MZm.ghi.jkl|DJKw|ABCD.Yly.MZmz.JWj.KXk.tuvwx.ghi","Xkx.Nan.Tgt.Uhu.Viv.OPQR.pqrs|AKjw|TUV.OPQR.KXkx.ANan.ghij.pqrs.tuvw","tuv.TUV.ghi.NOPQ.IJKLM.abcde|Gpqr|pqr.Uhu.NOPQ.IJKLM.abcde.GTgt.Viv","bcd.UVW.FSf.GTgt.Hhu.qrs.vwxy|Eijz|bcd.EFGH.STUVW.fghij.qrs.tuvwxyz","Iiv.Mmz.EFGH.nop.qrst.efgh.jkl|RZuw|EFGHI.MZmz.Rer.nopq.stuvw.fghijkl","Ffs.Iiv.Ggt.ABC.NOP.nop.WXYZ|STVb|ANn.CPp.VWXYZ.FSfs.Iiv.GTgt.BObo","Yly.CPp.FSs.vwx.DQq.ERr.MZmz|BLTf|pqr.vwx.PQRST.BCDE.LYly.MZmz.Ffs","Yly.Eer.bcd.GHIJK.vwx.VWX|FLRj|bcd.IVv.LYly.ERer.KXx.JWjw.FGH","LYl.ABC.JWw.opqr.FSf.IVi.GTg.HUh|Ejny|ABC.nopqr.LYly.JWjw.STU.fgh.EFGH.IVi","Eer.NOP.STU.JWj.Kkx.Lly.Mmz.nopq|RVvw|NOP.Mmz.nopq.vwxy.ERer.JKL.jkl.STUVW","JWj.Uhu.Viv.CPp.GTt.DQq.FSs.ERr|HIow|JWjw.HUhu.IViv.CDE.PQR.opqr.GTt.FSs","FSf.Qdq.xyz.XYZ.ijklm.ERer|DKgh|FSf.Yly.Zmz.DQdq.ERer.KXkx.ghij","Uhu.DQd.JKL.XYZ.klm.ERer.Wjw|HMxz|DQd.HUhu.LYl.ERer.JWjw.MZmz.KXkx","MZz.GHI.Kkx.Ccp.def.hij.uvw|JPUl|MZz.def.GHIJK.vwx.ijkl.CPcp.Uhu","ERr.BOo.Tgt.IJKL.FSfs.hijkl|GHbq|RST.qrst.BObo.fghijkl.EFGHIJKL","KLM.ABC.UVWXY.Ddq.rstu.efghijk|EHJl|JKLM.ABCDE.UVWXY.qrst.Hhu.defg.ijkl","Rer.Wjw.Xkx.opq.GHI.FSs.Viv.fgh|EJYn|vwx.VWXY.ERer.FSs.nopq.fghijk.GHIJ","DQd.Rer.IVi.MZz.Yly.Wjw.Xkx.JKL|EGHm|DQd.ERer.VWXY.ijkl.GHI.MZmz.wxy.JKL","Sfs.BOb.Yly.hij.UVW.uvw.DQdq|FJLo|Uhu.Viv.FSfs.BObo.LYly.DQdq.JWjw","tuv.ABC.NOP.KXkx.DQq.ghi.cdef|anos|BOo.stuv.CPc.KXkx.DQdq.ANan.efghi","HUh.Viv.Kkx.GTt.QRS.Eer.Ffs|IXgq|qrst.IViv.KXkx.QRST.HUh.EFG.efg","Wjw.pqr.ANa.STUV.Iiv.bcdefg|Jhko|ANa.opqr.STU.JWw.IVv.bcdefghijk","JWj.ERe.stu.klm.IViv.KLM.FGH|SUfr|UVW.ijklm.ERe.FSf.rstuv.GHIJKLM","def.Obo.hijkl.xyz.XYZ.IVv.JWw|BLMg|MZz.BObo.IViv.JWjw.LYly.defgh.Xkx","Tgt.FSf.Hhu.xyz.KLM.XYZ.bcde|GUms|KXx.LYy.MZmz.GTgt.FSfs.HUhu.bcde","KXkx.TUVW.ghij.ANan.pqrs.tuv|GHJo|JWj.KXkx.ANan.GTg.HUh.Viv.opqrstu","JKL.WXY.Rer.Aan.hijk.DQdq|Ngxy|Rer.LYy.JWj.ghi.ANan.DQdq.KXkx","IVv.BOb.jklm.QRS.DEF.rst.GTg|dioq|ijklm.IVv.BObo.ERr.FSs.GTgt.DQdq","BOo.Ccp.DQd.ERe.GHI.Uhu.KXkx|APfq|GHI.opq.cdef.OPQR.ABCDE.Uhu.KXkx","MZm.vwxy.VWXY.Pcp.qrs.QRS.def|CEFU|MZm.vwxy.Qdq.ERer.CPcp.UVWXY.FSfs","jkl.nopq.OPQ.DEFGH.defgh.ANa|BCbi|CPp.ANan.BObo.DQq.EFGH.defghijkl","vwx.GHIJ.BOo.CDE.pqrst.PQRST|Agny|vwxy.GHIJ.ABCDE.Tgt.OPQRS.nop.qrs","DQd.Kkx.Ffs.Ggt.STUVW.ERr.uvw.HIJ|Xhjq|DQdq.KXkx.JWjw.FSfs.GTgt.HUhu.ERr.IVv","CPc.LYl.GTt.IVv.ANan.HUhu|WXfg|CPc.LYl.fgh.GHI.tuv.ANan.TUVWX","Iiv.Ffs.WXY.JKL.jkl.CPcp.BObo|SVwy|IViv.FSfs.KXk.CPcp.BObo.JWjw.LYly","OPQR.cdef.GTt.JWw.HUu.IVv.opqrs|BKXb|OPQR.cdef.UVWX.HIJK.GTt.Bbo.uvw.pqrs","fgh.nop.IVv.JWw.XYZ.FSs.HUu|Mdem|nop.MZm.HIJ.uvw.defgh.FSs.UVWXY","abc.NOP.hij.XYZ.IVv.opqrstu|Akln|XYZ.Obo.Pcp.hijkl.IVv.ANan.qrstu","CDE.jkl.KLM.rstuv.Pcp.RSTUVW|Qdim|KLM.DQd.ERr.ijklm.stuv.CPcp.STUVW","KXx.rst.RST.CPcp.EFGH.IViv|JUek|rst.KXkx.CPcp.Viv.ERe.STU.FGHIJ","opq.FSf.Hhu.VWX.ijk.vwx.CPc|JUnr|FSf.Xkx.nopqr.HUhu.Viv.CPc.JWjw"]};</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const CFG=window.RACK_CONFIG||{};
+const TC=window.TALLY_CONFIG||{};
+const SB_URL=(CFG.url||TC.url||TC.supabaseUrl||(TC.supabase&&TC.supabase.url)||'').replace(/\/$/,'');
+const SB_KEY=CFG.key||TC.key||TC.supabaseKey||TC.anonKey||(TC.supabase&&(TC.supabase.key||TC.supabase.anonKey))||'';
+const TABLE=CFG.lbTable||'rack_scores';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const P0='krk1-';
+const PENALTY=5;
+const LV=[
+ {n:'easy',  t:'Easy',  h:2,min:6, col:'var(--easy)',  d:'2 tiles on your rack'},
+ {n:'medium',t:'Medium',h:2,min:8, col:'var(--med)',   d:'3 tiles · break 2 sets'},
+ {n:'hard',  t:'Hard',  h:3,min:10,col:'var(--hard)',  d:'3 tiles · break 3 sets'},
+ {n:'insane',t:'Insane',h:3,min:12,col:'var(--insane)',d:'4 tiles · a big table'}];
+const DAY0=Date.UTC(2026,11,6);
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function pid(){let p=null;try{p=localStorage.getItem('hd-pid');}catch(e){}if(p&&p.charAt(0)==='"'){try{p=JSON.parse(p);}catch(e){p=null;}}if(p&&!/^[0-9a-f]{12,}$/.test(p))p=null;if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function puzzle(lv){const b=window.RACK_BANK[lv.n];return b[((DAY%b.length)+b.length)%b.length];}
+const key=lv=>P0+DAY+'-'+lv.n;
+
+/* ads + analytics (kiwisart.com only) */
+(function(){
+  const adtest=/[?&]adtest=1/.test(location.search);
+  if(ONSITE&&CFG.ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',CFG.ga);}
+  if(ONSITE&&(CFG.ads||adtest)){
+    const s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.client;
+    s.onerror=()=>document.querySelectorAll('.ad').forEach(a=>a.innerHTML='');
+    document.head.appendChild(s);
+    window.fillAd=function(id){const box=$(id);if(!box||box.dataset.f)return;box.dataset.f=1;
+      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
+      ins.dataset.adClient=CFG.client;ins.dataset.adSlot=CFG.slot;ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+      if(CFG.adsTest||adtest)ins.dataset.adtest='on';
+      box.appendChild(ins);try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};
+  } else window.fillAd=function(){};
+})();
+
+/* ---------- state ---------- */
+let S=null,timerT=null,last=0,busy=false;
+const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
+function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
+function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('dateline').textContent='Puzzle #'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const stk=ls.get(P0+'streak',{last:-9,count:0});const sn=(stk.last>=DAY-1)?stk.count:0;$('streak').textContent=sn;$('tStreak').hidden=!(sn>0);
+  const box=$('levels');box.innerHTML='';
+  LV.forEach(lv=>{
+    const s=status(lv);const sv=saved(lv);const best=ls.get(P0+'best-'+lv.n,null);
+    const b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=lv.n;
+    const sub=s==='done'?('Finished in '+fmt(sv.tot)+(sv.hints?' · '+sv.hints+' hint'+(sv.hints>1?'s':''):'')):s==='rev'?'Revealed':(s==='play'&&sv&&sv.secs)?'In progress · '+fmt(sv.secs):lv.d+(best!=null?' · best '+fmt(best):'');
+    b.innerHTML='<span><b></b><small></small></span>'+(s==='done'||s==='rev'?'<span class="tick">✓</span>':'<span class="go">›</span>');
+    b.querySelector('b').textContent=lv.t;b.querySelector('small').textContent=sub;b.onclick=()=>openLevel(lv);box.appendChild(b);
+  });
+  window.fillAd('ad1');
+}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+function goHome(){pause();save();S=null;renderHome();showHome();document.body.classList.remove('win');}
+function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');clearTimeout(say.t);say.t=setTimeout(()=>{updateUI.hold=false;if(S)updateUI();},ms||2000);}
+function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
+function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
+$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
+var armed=0;
+$('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
+  if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
+  this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
+};
+$('bBack').onclick=()=>{goHome();};
+$('bHelp').onclick=()=>{pause();openM('mHow');};
+$('bHow').onclick=()=>openM('mHow');
+$('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
+document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
+
+/* ---------- Rack rules: rummy tiles ---------- */
+// 52 tiles: numbers 1-13 in 4 colours, one of each. Tile id = colour*13 + (number-1).
+// A set is a RUN (3+ in a row, one colour) or a GROUP (3 or 4 of one number, all different colours).
+// Goal: rearrange the table so every table tile plus every rack tile sits in a valid set.
+const RK=(function(){
+  const col=id=>Math.floor(id/13),num=id=>id%13+1;
+  function kind(set){if(set.length<3)return null;const v=set.map(num),c=set.map(col);
+    if(v.every(x=>x===v[0])&&new Set(c).size===c.length&&c.length<=4)return 'group';
+    if(c.every(x=>x===c[0])){const s=v.slice().sort((a,b)=>a-b);if(s.every((x,i)=>!i||x===s[i-1]+1))return 'run';}
+    return null;}
+  const valid=set=>!!kind(set);
+  // every valid set that can be made from these tiles
+  function cands(tiles){const T=new Set(tiles),out=[];
+    for(let v=1;v<=13;v++){const cs=[0,1,2,3].filter(c=>T.has(c*13+v-1));
+      const sub=(k,st,a)=>{if(a.length>=3)out.push(a.map(c=>c*13+v-1));for(let i=st;i<cs.length;i++)sub(k,i+1,a.concat(cs[i]));};sub(0,0,[]);}
+    for(let c=0;c<4;c++)for(let a=1;a<=11;a++){if(!T.has(c*13+a-1))continue;let b=a;const r=[c*13+a-1];
+      while(b<13&&T.has(c*13+b)){b++;r.push(c*13+b-1);if(r.length>=3)out.push(r.slice());}}
+    return out;}
+  // all ways to split the tiles into valid sets (up to `lim`)
+  function partitions(tiles,lim){lim=lim||5000;const C=cands(tiles),by=new Map();tiles.forEach(t=>by.set(t,[]));
+    C.forEach(s=>s.forEach(t=>by.get(t).push(s)));const used=new Set(),res=[],cur=[],order=tiles.slice().sort((a,b)=>by.get(a).length-by.get(b).length);
+    (function rec(){if(res.length>=lim)return;const t=order.find(x=>!used.has(x));if(t===undefined){res.push(cur.slice());return;}
+      for(const s of by.get(t)){if(s.some(x=>used.has(x)))continue;s.forEach(x=>used.add(x));cur.push(s);rec();cur.pop();s.forEach(x=>used.delete(x));if(res.length>=lim)return;}})();
+    return res;}
+  // how many of the starting sets had to be pulled apart to reach `fin`
+  function broken(start,fin){const where=new Map();fin.forEach((s,i)=>s.forEach(t=>where.set(t,i)));return start.filter(s=>new Set(s.map(t=>where.get(t))).size>1).length;}
+  function best(start,rack,lim){const all=start.flat().concat(rack),P=partitions(all,lim);let b=null,bv=1e9;for(const p of P){const v=broken(start,p);if(v<bv){bv=v;b=p;}}return {sol:b,broken:bv,count:P.length};}
+  function sortSet(s){const k=kind(s);return s.slice().sort(k==='run'||new Set(s.map(col)).size===1?(a,b)=>num(a)-num(b):(a,b)=>num(a)-num(b)||col(a)-col(b));}
+  return {col,num,kind,valid,cands,partitions,broken,best,sortSet};})();
+if(typeof module!=='undefined')module.exports=RK;
+/* ---------- Rack UI ---------- */
+/* bank rows: "start sets|rack|solution sets", one letter per tile (A-Z a-z = ids 0-51), sets split by "." */
+(function(){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',dec=s=>s?s.split('.').map(x=>[...x].map(c=>A.indexOf(c))):[];const B=window.RACK_BANK;
+  for(const k in B)B[k]=B[k].map(r=>{if(typeof r!=='string')return r;const [st,rk,so]=r.split('|');return {start:dec(st),rack:[...rk].map(c=>A.indexOf(c)),sol:dec(so)};});})();
+const RC=['#e03131','#1c7ed6','#e08e00','#212529'],RN=['red','blue','orange','black'];
+let sel=null,anim=false,hintSet=null,drag=null;
+function fresh(){return {sets:S.p.start.map(s=>s.slice()),rack:S.p.rack.slice()};}
+function load(lv){const [st,sv]=baseState(lv);st.cur=sv&&sv.cur?sv.cur:null;st.hist=[];st.nm=sv&&sv.nm||0;sel=null;hintSet=null;anim=false;return st;}
+function cur(){if(S.st==='rev')return S.viewMine&&S.mine?S.mine:{sets:S.p.sol,rack:[]};if(!S.cur)S.cur=fresh();return S.cur;}
+function saveExtra(){return {cur:S.cur,nm:S.nm};}
+function snapMine(){return S.cur?JSON.parse(JSON.stringify(S.cur)):null;}
+function viewBoard(){sel=null;}
+function doReveal(){sel=null;hintSet=null;}
+function build(){render();}
+const tname=t=>`${RN[RK.col(t)]} ${RK.num(t)}`;
+function tileEl(t,where){const e=document.createElement('button');e.type='button';e.className='rtile';e.dataset.t=t;e.dataset.from=where;e.style.color=RC[RK.col(t)];
+  e.innerHTML=`<b>${RK.num(t)}</b><i style="background:${RC[RK.col(t)]}"></i>`;e.setAttribute('aria-label',tname(t)+(where==='rack'?', on your rack':''));
+  if(sel===t)e.classList.add('sel');if(hintSet&&hintSet.includes(t))e.classList.add('hint');
+  if(S.st==='play'&&!anim){e.addEventListener('pointerdown',down);e.onclick=ev=>{if(drag&&drag.moved)return;tap(t);};}else e.disabled=S.st!=='play';
+  return e;}
+function render(){const C=cur(),play=S.st==='play'&&!anim,tb=$('rTable');tb.innerHTML='';
+  C.sets.forEach((s,i)=>{const k=RK.kind(s),d=document.createElement('div');d.className='rset '+(k?'ok':'bad');d.dataset.drop=String(i);
+    d.setAttribute('aria-label',`Set ${i+1}: ${k?'valid '+k:'not valid yet'}`);
+    RK.sortSet(s).forEach(t=>d.appendChild(tileEl(t,'t')));
+    if(play&&sel!=null&&!s.includes(sel)){d.classList.add('tgt');d.onclick=ev=>{if(ev.target.closest('.rtile'))return;moveTo(i);};}
+    const tag=document.createElement('span');tag.className='rtag';tag.textContent=k?'✓':'✕';d.appendChild(tag);tb.appendChild(d);});
+  if(S.st==='play'){const n=document.createElement('button');n.type='button';n.className='rset rnew'+(sel!=null?' tgt':'');n.dataset.drop='new';n.textContent='＋ New set';
+    n.onclick=()=>{if(sel!=null)moveTo('new');};tb.appendChild(n);}
+  const rk=$('rRack');rk.innerHTML='';C.rack.slice().sort((a,b)=>a-b).forEach(t=>rk.appendChild(tileEl(t,'rack')));
+  if(!C.rack.length){const p=document.createElement('span');p.className='rempty';p.textContent=S.st==='play'?'Rack empty: make every set green':'Rack empty';rk.appendChild(p);}
+  rk.classList.toggle('tgt',play&&sel!=null&&S.p.rack.includes(sel)&&!C.rack.includes(sel));
+  rk.onclick=ev=>{if(ev.target.closest('.rtile'))return;if(sel!=null&&S.p.rack.includes(sel))moveTo('rack');};
+  const bad=C.sets.filter(s=>!RK.valid(s)).length;$('rCount').textContent=S.st==='rev'?'':`${C.rack.length} left${bad?` · ${bad} set${bad>1?'s':''} to fix`:''}`;
+  $('rUndo').disabled=!(S.st==='play'&&S.hist.length);$('rReset').disabled=!(S.st==='play'&&S.nm);
+  document.querySelector('.racts').style.display=S.st==='play'?'':'none';}
+function tap(t){if(!S||S.st!=='play'||anim||busy)return;startPlay();hintSet=hintSet&&hintSet.includes(t)?hintSet:null;sel=sel===t?null:t;render();updateUI();}
+// move the selected tile: to set index, 'new' or 'rack'
+function moveTo(dst,t){t=t==null?sel:t;if(!S||S.st!=='play'||t==null)return;const C=cur();
+  if(dst==='rack'&&!S.p.rack.includes(t)){say('Tiles from the table stay on the table.',2000,'bad');sel=null;render();updateUI();return;}
+  const src=C.rack.includes(t)?'rack':C.sets.findIndex(s=>s.includes(t));if(src===dst){sel=null;render();updateUI();return;}
+  S.hist.push(JSON.stringify(C));const tgtSet=typeof dst==='number'?C.sets[dst]:null;
+  if(src==='rack')C.rack.splice(C.rack.indexOf(t),1);else C.sets[src].splice(C.sets[src].indexOf(t),1);
+  if(dst==='rack')C.rack.push(t);else if(dst==='new')C.sets.push([t]);else tgtSet.push(t);
+  C.sets=C.sets.filter(s=>s.length);S.nm++;sel=null;save();render();updateUI();check();}
+function check(){const C=cur();if(!C.rack.length&&C.sets.every(RK.valid)){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},450);}}
+// drag a tile onto a set, New set or your rack
+function down(ev){if(!S||S.st!=='play'||anim)return;const e=ev.currentTarget,t=+e.dataset.t;drag={t,e,x:ev.clientX,y:ev.clientY,moved:false,id:ev.pointerId};
+  try{e.setPointerCapture(ev.pointerId);}catch(_){}e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',cancel);e.addEventListener('lostpointercapture',cancel);}
+function mv(ev){if(!drag||ev.pointerId!==drag.id)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<8)return;if(!drag.moved){drag.moved=true;startPlay();sel=drag.t;const g=drag.e.cloneNode(true);g.classList.add('rghost');document.body.appendChild(g);drag.g=g;drag.e.classList.add('lift');}
+  ev.preventDefault();drag.g.style.left=(ev.clientX-20)+'px';drag.g.style.top=(ev.clientY-34)+'px';
+  document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));const o=dropAt(ev.clientX,ev.clientY);if(o)o.classList.add('over');}
+function dropAt(x,y){if(drag&&drag.g)drag.g.style.display='none';const el=document.elementFromPoint(x,y);if(drag&&drag.g)drag.g.style.display='';return el&&el.closest('[data-drop]');}
+function finish(){if(!drag)return;const e=drag.e;e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',cancel);e.removeEventListener('lostpointercapture',cancel);
+  if(drag.g)drag.g.remove();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));}
+function up(ev){if(!drag)return;const d=drag;finish();if(d.moved){const o=dropAt(ev.clientX,ev.clientY);setTimeout(()=>{drag=null;},0);
+    if(o){const k=o.dataset.drop;moveTo(k==='new'||k==='rack'?k:+k,d.t);}else{sel=null;render();updateUI();}}else drag=null;}
+function cancel(){if(!drag)return;const d=drag;finish();drag=null;if(d.moved){sel=null;render();updateUI();}}
+document.addEventListener('gesturestart',e=>{if(drag)e.preventDefault();});
+$('rUndo').onclick=()=>{if(!S||S.st!=='play'||!S.hist.length)return;S.cur=JSON.parse(S.hist.pop());sel=null;hintSet=null;save();render();updateUI();};
+$('rReset').onclick=()=>{if(!S||S.st!=='play'||!S.nm)return;S.hist.push(JSON.stringify(cur()));S.cur=fresh();sel=null;hintSet=null;save();render();updateUI();say('Back to the starting table.',1800);};
+// hint: aim for the finished table closest to what you have, and light up one set from it that you haven't built yet
+function doHint(){if(anim)return false;const C=cur(),all=C.sets.flat().concat(C.rack),P=RK.partitions(all,4000);if(!P.length)return false;
+  const have=new Set(C.sets.filter(RK.valid).map(s=>s.slice().sort((a,b)=>a-b).join()));
+  let best=P[0],bv=-1;for(const p of P){const v=p.filter(s=>have.has(s.slice().sort((a,b)=>a-b).join())).length;if(v>bv){bv=v;best=p;}}
+  const miss=best.filter(s=>!have.has(s.slice().sort((a,b)=>a-b).join()));if(!miss.length)return false;
+  miss.sort((a,b)=>b.filter(t=>C.rack.includes(t)).length-a.filter(t=>C.rack.includes(t)).length);hintSet=miss[0];sel=null;render();
+  say(`These tiles belong together: ${RK.sortSet(hintSet).map(tname).join(', ')}.`,4200);setTimeout(()=>{if(hintSet===miss[0]){hintSet=null;if(S)render();}},6000);return true;}
+function step(n,t){document.querySelectorAll('#steps li').forEach(li=>{const k=+li.dataset.s;li.className=k===n?'on':'';});$('stepTxt').textContent=t;}
+function updateUI(){hintMeter();const C=cur();
+  if(S.st==='rev'){step(0,S.viewMine?'Your table when you revealed.':'One way to finish.');setMsg(S.mine&&!S.viewMine?'Tap My board to compare.':'');return;}
+  if(S.st!=='play'){step(3,'Every tile placed!');setMsg('');return;}
+  setMsg('');
+  if(sel!=null){step(2,`Tap a set for the ${tname(sel)}, or New set.`);return;}
+  if(!C.rack.length){step(3,'Rack empty. Make every set green to finish.');return;}
+  step(1,S.nm?`${C.rack.length} tile${C.rack.length>1?'s':''} left on your rack.`:'Drag a tile, or tap it, then tap where it goes.');}
+function winMist(){return S.nm;}
+function winSent(){return `Placed every tile in ${S.nm} move${S.nm===1?'':'s'}.`;}
+function shareText(){return `Rack 🀄 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ${S.nm} moves\nCan you empty your rack faster? https://kiwisart.com/rack/`;}
+window.addEventListener('resize',()=>{if(S&&!drag)render();});
+
+/* ---------- timer ---------- */
+function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
+function resume(){if(!S||S.st!=='play'||timerT)return;last=performance.now();timerT=setInterval(()=>{tick();if(Math.floor(S.secs)%5===0)save();},250);}
+function pause(){if(timerT){tick();clearInterval(timerT);timerT=null;save();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(S&&S.st==='play'&&S.started&&!document.body.classList.contains('welcoming')&&!document.querySelector('.modal.on'))resume();});
+
+/* ---------- open / solve ---------- */
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6cc36c','#f6c344','#ef6a6a','#b57bee','#5aa9ee','#ee7aa9'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+function openLevel(lv){
+  S=load(lv);busy=false;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+lv.col+'">'+lv.t+'</span>#'+(DAY+1);
+  $('gTime').textContent=fmt(S.st==='done'?S.tot:S.secs+S.bruises*PENALTY);
+  showGame();document.body.classList.remove('win');updateUI.hold=false;build();updateUI();window.fillAd('ad2');if(S.st==='play')startPlay();
+  if(S.st==='done')setTimeout(()=>showWin(true),150);
+  track('select_level',{level:lv.n});
+}
+function solved(){
+  pause();S.st='done';S.tot=Math.round((S.secs+S.bruises*PENALTY)*10)/10;S.typed='';save();build();updateUI();
+  const best=ls.get(P0+'best-'+S.lv.n,null);S.newBest=(best==null||S.tot<best);if(S.newBest)ls.set(P0+'best-'+S.lv.n,Math.floor(S.tot));
+  const stk=ls.get(P0+'streak',{last:-9,count:0});
+  if(stk.last!==DAY){stk.count=(stk.last===DAY-1)?stk.count+1:1;stk.last=DAY;ls.set(P0+'streak',stk);}
+  track('puzzle_complete',{level:S.lv.n,secs:Math.floor(S.tot),hints:S.hints,mistakes:S.bruises});
+  document.body.classList.add('win');$('gTime').textContent=fmt(S.tot);confetti();
+  setTimeout(()=>showWin(false),900);
+}
+function showWin(){
+  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();
+  const b=ls.get(P0+'best-'+S.lv.n,null);$('wBest').textContent=b==null?'–':fmt(b);
+  const bd=$('wBadge');bd.className='badge'+(S.newBest?' nb':'');bd.textContent=S.newBest?'New best':'Solved';
+  const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
+  const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
+  const lbOn=!!(SB_URL&&SB_KEY);
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
+  const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
+  $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
+  window.fillAd('ad3');openM('mWin');
+  /* once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
+}
+$('bWHome').onclick=()=>{closeM('mWin');goHome();};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
+$('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
+$('bShare').onclick=async()=>{
+  const txt=shareText();
+  track('share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard');}catch(e){toast('Could not copy');}
+};
+
+/* ---------- leaderboard ---------- */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+/* ---------- shared leaderboard name (same plain-text 'hd-name' as Tally, Split, Balance, Peel) ---------- */
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints&level=eq.${lvn}&day=eq.${DAY}&order=secs.asc,hints.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
+$('bPost').onclick=async function(){
+  const name=cleanName($('nm').value);
+  if(!name){toast('Type a name first');return;}
+  if(S.st!=='done')return;setName(name);this.disabled=true;
+  try{
+    const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pid:pid()})});
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
+    else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
+  }catch(e){toast('Offline – try again later');this.disabled=false;}
+};
+let lbLv='easy',lbR=1;
+function openLb(lvn,range){
+  lbLv=lvn||lbLv;lbR=range||lbR;$('lbLv').innerHTML='';
+  LV.forEach(l=>{const t=document.createElement('button');t.type='button';t.className='lbt';t.setAttribute('aria-pressed',l.n===lbLv?'true':'false');t.textContent=l.t;t.onclick=()=>openLb(l.n,lbR);$('lbLv').appendChild(t);});
+  document.querySelectorAll('#lbRange .lbt').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.r===lbR?'true':'false'));
+  openM('mLb');loadLb();
+}
+document.querySelectorAll('#lbRange .lbt').forEach(t=>t.onclick=()=>openLb(lbLv,+t.dataset.r));
+async function loadLb(){
+  const body=$('lbBody');
+  const note=t=>{body.innerHTML='';const p=document.createElement('p');p.className='lbn';p.style.textAlign='center';p.textContent=t;body.appendChild(p);};
+  if(!(SB_URL&&SB_KEY)){note('The leaderboard goes live on kiwisart.com once the scores table is set up. Finish a puzzle there to post your time.');return;}
+  note('Loading…');
+  try{
+    const q=`${TABLE}?select=name,secs,hints,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=secs.asc,hints.asc&limit=20`;
+    const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
+    if(!rows.length){note('No scores yet – be the first!');return;}
+    const ul=document.createElement('ul');ul.className='lbl';const my=getName();
+    rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
+      const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=fmt(row.secs);sc.appendChild(b);
+      if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
+      li.append(rk,nm,sc);ul.appendChild(li);});
+    body.innerHTML='';body.appendChild(ul);
+  }catch(e){note('Could not load the leaderboard.');}
+}
+$('bLb').onclick=()=>openLb('easy',1);
+$('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
+
+window.addEventListener('beforeunload',()=>{pause();});
+/* duel:start — shared challenge links (kiwisart games): finish, send a link, a friend plays the same puzzle and tries to beat you */
+const DU_GHOST=false;/* ghosts off until more players */
+const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
+const duOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
+const duPen=(()=>{try{return /PENALTY/.test(String(solved));}catch(e){return false;}})();
+const duEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const duKey=(lv,k)=>P0+k+'-'+DAY+'-'+lv.n;
+const duMine=()=>ls.get('du-mycodes',[]);
+const duGet=lv=>ls.get(duKey(lv,'duel'),null);
+function duCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
+function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(duPen?(S.bruises||0)*PENALTY:0);}
+const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
+const duH=n=>n+' hint'+(n===1?'':'s');
+const duScoreFn=(typeof duScore==='function')?duScore:null;
+const duP=n=>n+' putt'+(n===1?'':'s');
+const duTgt=d=>(d.putts!=null?duP(d.putts)+' · ':'')+fmt(d.secs)+(d.hints?' · '+duH(d.hints):'');
+(function(){const st=document.createElement('style');st.textContent=`
+.durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}
+.durace .who{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.durace .who small{font-weight:600;color:var(--mute,#777)}
+.durace .dutk{position:relative;height:12px;border-radius:8px;background:var(--line,#e6e6e6);margin:8px 0 4px;overflow:visible}
+.durace .dufill,.durace .dumark{display:block;padding:0;margin:0;border:0;box-shadow:none;background-image:none;min-width:0;font-style:normal}
+.durace .dutk .dufill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--ok,#6cc36c);transition:width .25s linear}
+.durace .dutk .dufill.over{background:var(--bad,#ef6a6a)}
+.durace .dutk .dumark{position:absolute;top:-5px;width:3px;height:22px;border-radius:2px;background:var(--ink,#222)}
+.durace .dutk .dumark:after{content:'👻';position:absolute;top:-17px;left:-7px;font-size:13px}
+.durace .dutk.du-f .dumark:after{content:'🎯'}
+.durace p{margin:2px 0 0;color:var(--mute,#666);font-weight:600}
+#bDuelHome{background:#ffd23f!important;color:#141414!important;border-color:#141414!important}#bDuelHome small,#bDuelHome .go{color:#141414!important;opacity:.8}
+.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}
+.dusheet{width:min(100%,420px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}
+.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}
+.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}
+.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}
+.dusheet>.btn{margin-top:12px}
+.dughost{display:block;margin:6px auto 0;padding:7px 14px;font-size:13px}
+.ducard{margin:10px 0 4px;text-align:center}
+.ducard .res{font-weight:800;margin:0 0 8px}
+.ducard .rep{margin:4px 0 0;font-size:13px;color:var(--mute,#666)}
+.duban{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:#fff6d8;border:1.5px solid #f2c94c;color:#3a2f00;text-align:left}
+.duban b{flex:1 1 60%}.duban small{flex:1 1 100%;font-weight:600}.duban .btn{padding:6px 14px}
+`;document.head.appendChild(st);})();
+async function duFetch(code){const r=await sb(`${DU_T}?select=code,day,level,name,secs,hints,putts&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
+async function duUpload(name){if(!S||S.st!=='done'||!duOn())return null;const lv=S.lv,have=ls.get(duKey(lv,'run'),null);if(have)return have;
+  const d=duGet(lv),code=duCode(),body={game:DU_G,code,day:DAY,level:lv.n,name,secs:duSecs(),hints:S.hints||0,vs:d&&d.code||null,pid:pid()};if(duScoreFn)body.putts=duScoreFn();
+  try{const r=await sb(DU_T,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
+  ls.set(duKey(lv,'run'),code);const m=duMine();m.push(code);ls.set('du-mycodes',m.slice(-80));return code;}
+function duAuto(){const n=getName();if(n&&S&&S.st==='done')duUpload(n).then(()=>duCard());}
+function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name);
+  if(S.st==='rev')return `${nm} wins: ${duTgt(d)}. You revealed this one.`;
+  if(S.st!=='done')return '';const me=duSecs(),h=S.hints||0,mp=duScoreFn?duScoreFn():null;
+  if(mp!=null&&d.putts!=null&&mp!==d.putts)return mp<d.putts?`🏆 You win: ${duP(mp)} vs ${duP(d.putts)}.`:`${nm} wins: ${duP(d.putts)} vs your ${duP(mp)}.`;
+  if(me<d.secs)return `🏆 You win: ${fmt(me)} vs ${fmt(d.secs)}.`;
+  if(me>d.secs)return `${nm} wins: ${fmt(d.secs)} vs your ${fmt(me)}.`;
+  if(h!==d.hints)return h<d.hints?`🏆 Same time; you used fewer hints (${h} vs ${d.hints}).`:`Same time; ${nm} used fewer hints (${d.hints} vs ${h}).`;
+  return `Dead heat: ${fmt(me)}, ${duH(h)} each!`;}
+function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
+function duRace(){const box=duBox();if(!box)return;let html='';
+  if(S&&!document.body.classList.contains('welcoming')){const d=duGet(S.lv);
+    if(d){const line=S.st==='play'?(d.putts!=null?'Hole it in fewer putts to win.':'Finish faster to win.'):duResult();
+      html=`<div class="durace"><div class="who"><span>🎯 ${duEsc(d.name)}’s challenge</span><small>${duTgt(d)}</small></div><p>${line}</p></div>`;}}
+  if(box.innerHTML!==html)box.innerHTML=html;}
+setInterval(duRace,500);
+async function duPick(lv){if(!duOn())return false;
+  try{const r=await sb(`${DU_T}?select=code,name,secs,hints&game=eq.${DU_G}&day=eq.${DAY}&level=eq.${lv.n}&order=created_at.desc&limit=300`);if(!r.ok)throw 0;
+    const mine=duMine(),rows=(await r.json()).filter(x=>!mine.includes(x.code));
+    if(!rows.length){toast('No ghosts yet for '+lv.t+'. Finish and you’ll be one!');return false;}
+    rows.sort((a,b)=>a.secs-b.secs||a.hints-b.hints);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3));
+    const g=rows[lo+Math.floor(Math.random()*(hi-lo))]||rows[0];
+    ls.set(duKey(lv,'duel'),{code:g.code,name:g.name,secs:+g.secs,hints:+g.hints||0,ghost:1});
+    if(S&&S.lv===lv)say(`Racing ${g.name}'s ghost: ${fmt(g.secs)}.`,2400);duRace();return true;}
+  catch(e){toast('Could not find a ghost right now');return false;}}
+function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)return;let c=$('duCard');
+  if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
+  const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duReplies"></div>':'');
+  const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
+async function duShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
+  if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the challenge right now');return;}
+  const url=location.origin+location.pathname+'?challenge='+code,mp=duScoreFn?duScoreFn():null,txt=`🎯 I solved ${DU_NAME} ${S.lv.t} #${DAY+1} in ${mp!=null?duP(mp)+', ':''}${fmt(duSecs())}${S.hints?' with '+duH(S.hints):''}. Can you beat me?\n${url}`;
+  track('challenge_share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Challenge link copied');}catch(e){toast(url);}}
+async function duReplies(){const box=$('duReplies'),code=S&&ls.get(duKey(S.lv,'run'),null);if(!box||!code)return;
+  try{const r=await sb(`${DU_T}?select=name,secs,hints,putts&game=eq.${DU_G}&vs=eq.${code}&order=secs.asc,hints.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
+    const me=duSecs(),h=S.hints||0,mp=duScoreFn?duScoreFn():null;
+    const cmp=x=>{if(mp!=null&&x.putts!=null&&x.putts!==mp)return x.putts<mp?'(beat you)':'(you won)';return x.secs<me||(x.secs===me&&x.hints<h)?'(beat you)':x.secs>me||x.hints>h?'(you won)':'(tie)';};
+    box.innerHTML='<p class="rep">Took your challenge:</p>'+rows.map(x=>`<p class="rep">${duEsc(x.name)}: ${duTgt(x)} ${cmp(x)}</p>`).join('');}catch(e){}}
+const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAuto();};
+{const bp=$('bPost');if(bp)bp.addEventListener('click',()=>setTimeout(duAuto,1500));}
+// incoming challenge link (old ?duel= links still work)
+let duIn=null;
+async function duLink(){const q=new URLSearchParams(location.search),code=q.get('challenge')||q.get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
+  try{duIn=await duFetch(code);}catch(e){duIn=null;}if(duIn)renderHome();}
+function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  ls.set(duKey(lv,'duel'),{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0,putts:duIn.putts==null?null:+duIn.putts});duIn=null;openLevel(lv);}
+function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
+  const rows=LV.map(lv=>{const st=status(lv),sv=saved(lv),sub=st==='done'?'You: '+fmt(sv&&sv.tot||0):st==='rev'?'Revealed today':st==='play'?'In progress':'Not played yet';
+    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${lv.n}">🎯 Send challenge</button>`:st==='rev'?'<button class="btn" type="button" disabled>Revealed</button>':`<button class="btn" type="button" data-dplay="${lv.n}">${st==='play'?'Continue':'Play'}</button>`;
+    return `<div class="durow"><span><b>${lv.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Challenge a friend"><h2>🎯 Challenge a friend</h2><p>Finish a level, then send your link. Your friend plays the same puzzle and sees if they can beat you.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  document.body.appendChild(m);track('challenge_menu',{});
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;
+    const lv=LV.find(l=>l.n===(t.dataset.dsend||t.dataset.dplay));if(!lv)return;m.remove();openLevel(lv);if(t.dataset.dsend&&S&&S.st==='done')duShare();};}
+async function duFromHome(){if(!DU_GHOST){duMenu();return;}const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
+  if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap 🎯 Challenge a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
+  if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap 🎯 Challenge a friend');}
+const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
+  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
+    const any=LV.some(l=>status(l)==='new'||status(l)==='play');
+    c.innerHTML='<span><b>🎯 Challenge a friend</b><small>'+(any?'Finish a level, then send it':'Send a friend today’s puzzle to beat')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
+  let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t}: ${duTgt(duIn)}`;
+  if(duIn.day!==DAY)bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
+  else if(duMine().includes(duIn.code))bn.innerHTML=`<b>🎯 That’s your own challenge link.</b><small>Send it to a friend.</small>`;
+  else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>🎯 ${nm}: ${sc}</b><small>You already ${st==='done'?'finished '+lv.t+' in '+fmt(sv&&sv.tot||0):'revealed '+lv.t} today.</small>`;}
+  else{bn.innerHTML=`<b>🎯 ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
+  box.before(bn);};
+window.addEventListener('load',duLink);
+/* duel:end */
+/* howfirst:start — show How to play automatically only to someone new to this game (no saved progress, never shown before) */
+{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
+const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
+renderHome();
+if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
+window.__game={get S(){return S;},LV,DAY,openLevel};
+})();
+</script>
+<script src="/names.js"></script>
+<script src="/games/app.js"></script>
+</body></html>
