@@ -37,7 +37,7 @@
   function rpc(fn, body){ var c = cfg(); return realFetch(c.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error((j && j.message) || 'Something went wrong'); return j; }); }); }
   window.kaPlayer = { me: function(){ return rpc('my_player', { p_pid: pid() }).then(function(a){ return a && a[0] || null; }); },
-    link: function(code){ return rpc('link_device', { p_pid: pid(), p_code: code }).then(function(a){ var n = a && a[0] && a[0].name; if (n) { try { localStorage.setItem('hd-name', n); } catch(e){} } return n; }); } };
+    free: function(name){ return rpc('name_free', { p_pid: pid(), p_name: name }); }, link: function(code){ return rpc('link_device', { p_pid: pid(), p_code: code }).then(function(a){ var n = a && a[0] && a[0].name; if (n) { try { localStorage.setItem('hd-name', n); } catch(e){} } return n; }); } };
 
   var css = '.kaN{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,20,35,.6);padding:16px;font-family:system-ui,-apple-system,sans-serif}'+
     '.kaN .b{width:min(100%,360px);background:#fff;color:#141414;border:2.5px solid #141414;border-radius:20px;padding:18px 16px;box-shadow:0 5px 0 #141414}'+
@@ -134,4 +134,10 @@
   var addT = 0;
   function watch(){ addShare(); addAll(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(addAll, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  /* cross-promotion and the player sheet: load the game catalog, then /games/more.js (after the page itself) */
+  function loadMore(){ if (window.__kaMoreLoad) return; window.__kaMoreLoad = true;
+    var c = document.createElement('script'); c.src = '/games/catalog.js'; c.async = true; c.charset = 'utf-8';
+    c.onload = function(){ var m = document.createElement('script'); m.src = '/games/more.js'; m.async = true; m.charset = 'utf-8'; document.body.appendChild(m); };
+    document.body.appendChild(c); }
+  if (document.readyState === 'complete') setTimeout(loadMore, 300); else window.addEventListener('load', function(){ setTimeout(loadMore, 300); });
 })();

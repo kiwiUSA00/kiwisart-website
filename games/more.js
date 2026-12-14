@@ -1,0 +1,117 @@
+/* kiwisart.com cross-promotion and player profile (loaded by /names.js on every page).
+   - Game pages: the top-left "More games" button becomes a pill with three rotating mini game pictures.
+   - Game pages: a "Try next" row with two other games on the win screen.
+   - Games hub: a 👤 account button that opens a "You" sheet (name, player code, link a device, streaks).
+   Needs /games/catalog.js (window.KA_GAMES). */
+(function(){
+  if (window.__kaMore) return; window.__kaMore = true;
+  const G = window.KA_GAMES || [], byId = {}; G.forEach(x => byId[x.g] = x);
+  const here = location.pathname.split('/')[1] || '';
+  const onHub = here === 'games' || here === '';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const now = new Date(), DAY = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 6)) / 864e5);
+  const ls = { get(k){ try { let v = localStorage.getItem(k); if (v == null) return null; try { return JSON.parse(v); } catch(e){ return v; } } catch(e){ return null; } },
+               set(k, v){ try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch(e){} } };
+  const track = (n, p) => { try { if (window.gtag) gtag('event', n, p || {}); } catch(e){} };
+  const css = `
+.kaMorePill{width:auto!important;height:40px!important;padding:0 12px 0 5px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:7px;font:900 .8rem var(--body,system-ui,sans-serif);white-space:nowrap}
+.kaMorePill .kmI{display:inline-flex}.kaMorePill .kmI i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink,#141414);display:grid;place-items:center;overflow:hidden;margin-left:-9px;box-sizing:border-box}
+.kaMorePill .kmI i:first-child{margin-left:0}.kaMorePill .kmI i .kaArt{width:150%}
+.kaNext{margin:12px 0 6px;text-align:left}.kaNext h4{margin:0 0 6px;font:900 .82rem var(--body,system-ui,sans-serif);letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.kaNext .kaNg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kaNc{display:flex;align-items:center;gap:8px;padding:6px;border-radius:14px;border:2px solid var(--ink,#141414);background:var(--card,#fff);color:var(--ink,#141414);text-decoration:none;min-width:0}
+.kaNc .a{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;overflow:hidden}.kaNc .a .kaArt{width:118%}
+.kaArt{position:relative;display:block;flex:none;aspect-ratio:260/200}.kaArt svg{position:absolute;inset:0;width:100%;height:100%}
+.kaNc span{display:flex;flex-direction:column;min-width:0}.kaNc b{font:900 .9rem var(--body,system-ui,sans-serif)}.kaNc small{font:700 .7rem var(--body,system-ui,sans-serif);opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kaAcct{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;margin-top:4px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:900 .9rem system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 #141414}
+.kaYou{position:fixed;inset:0;z-index:2000;background:rgba(10,20,35,.5);display:grid;place-items:end center}
+.kaYou .sh{width:min(100%,460px);max-height:88vh;overflow:auto;box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-bottom:0;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));font-family:var(--body,system-ui,sans-serif)}
+.kaYou .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.kaYou .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid #141414;font:900 1.3rem var(--body,system-ui);color:#141414;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff)}
+.kaYou .hd b{font:900 1.2rem var(--body,system-ui)}.kaYou .hd small{display:block;opacity:.7;font-weight:700}.kaYou .x{margin-left:auto;border:0;background:none;color:inherit;font-size:1.3rem;cursor:pointer}
+.kaYou .bx{border:2px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;padding:12px;margin:0 0 10px}.kaYou h4{margin:0 0 6px;font:900 .8rem var(--body,system-ui);letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.kaYou .row{display:flex;gap:8px}.kaYou input{flex:1;min-width:0;padding:10px 12px;border:2px solid #141414;border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:#141414}
+.kaYou .bt{flex:none;padding:8px 14px;border-radius:12px;border:2px solid #141414;background:#141414;color:#fff;font:900 .88rem var(--body,system-ui);cursor:pointer}
+.kaYou p{margin:6px 0 0;font-size:.85rem;line-height:1.35;opacity:.8}.kaYou .msg{min-height:1.2em;font-weight:800;opacity:1}.kaYou .ok{color:#1f8a46}.kaYou .er{color:#c0392b}
+.kaYou .code{font:900 1.4rem ui-monospace,Menlo,monospace;letter-spacing:.12em}
+.kaYou .st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.kaYou .st div{border-radius:12px;padding:8px 4px;background:color-mix(in srgb,currentColor 7%,transparent)}.kaYou .st b{display:block;font:900 1.2rem var(--body,system-ui)}.kaYou .st span{font:700 .7rem var(--body,system-ui);opacity:.7}
+@media (prefers-color-scheme:dark){.kaNc{border-color:#c8d3e6}.kaYou .bt{background:#eef3fa;color:#0f1b2e;border-color:#eef3fa}}`;
+  const st = document.createElement('style'); st.id = 'kaMoreCss'; st.textContent = css; document.head.appendChild(st);
+  const SEC = {secNum:'Number puzzle', secWord:'Word puzzle', secCards:'Cards & dice', secBrain:'Brain game', secSport:'Sports', secBoard:'Board game'};
+  // rotate through every game over the days, skipping this one
+  function rotation(n, salt){ const pool = G.filter(x => x.g !== here); if (!pool.length) return []; const out = [], start = ((DAY * 3 + (salt || 0)) % pool.length + pool.length) % pool.length;
+    for (let i = 0; i < pool.length && out.length < n; i++) out.push(pool[(start + i) % pool.length]); return out; }
+
+  /* ---------- game pages: "More games" pill ---------- */
+  function morePill(){ if (onHub) return;
+    const a = document.querySelector('a#bMore, a.hubBtn.hubLink[aria-label="More games"]'); if (!a || a.classList.contains('kaMorePill')) return;
+    const three = rotation(3);
+    a.classList.add('kaMorePill');
+    a.innerHTML = `<span class="kmI" aria-hidden="true">${three.map(x => `<i style="background:${esc(x.bg)}">${x.svg}</i>`).join('')}</span><span>More games</span>`;
+    a.addEventListener('click', () => track('more_games_pill', { from: here }));
+  }
+
+  /* ---------- game pages: "Try next" on the win screen ---------- */
+  function picks(){ const me = byId[here], out = [];
+    try { if (window.KD5 && KD5.GAMES.includes(here)) { const s = KD5.state(); if (s.next && s.next.g !== here) out.push(byId[s.next.g]); } } catch(e){}
+    const same = G.filter(x => me && x.s === me.s && x.g !== here && !out.includes(x)), other = G.filter(x => (!me || x.s !== me.s) && x.g !== here && !out.includes(x));
+    if (same.length && !out.length) out.push(same[DAY % same.length]);
+    if (other.length) while (out.length < 2) { const x = other[(DAY * 7 + out.length) % other.length]; if (out.includes(x)) break; out.push(x); }
+    return out.filter(Boolean).slice(0, 2); }
+  function tryNext(){ if (onHub) return;
+    const hosts = [];
+    const mw = document.querySelector('#mWin.on .sheet'); if (mw) hosts.push(mw);
+    const dn = document.getElementById('done'); if (dn && !dn.hidden && dn.offsetParent) hosts.push(dn);
+    const lw = document.getElementById('lbWrap'); if (lw && lw.parentElement && lw.parentElement.offsetParent) hosts.push(lw.parentElement);
+    hosts.forEach(h => { if (h.querySelector('.kaNext')) return; const p = picks(); if (!p.length) return;
+      const d = document.createElement('div'); d.className = 'kaNext';
+      d.innerHTML = '<h4>Try next</h4><div class="kaNg">' + p.map(x => `<a class="kaNc" href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}">${x.svg}</i><span><b>${esc(x.t)}</b><small>${SEC[x.s] || ''}</small></span></a>`).join('') + '</div>';
+      d.querySelectorAll('.kaNc').forEach(a => a.addEventListener('click', () => track('try_next', { from: here, to: a.getAttribute('href') })));
+      const acts = [...h.children].find(c => c.classList && c.classList.contains('acts'));
+      if (acts) h.insertBefore(d, acts.nextSibling); else h.appendChild(d); }); }
+
+  /* ---------- hub: account button and "You" sheet ---------- */
+  function initial(){ const n = String(ls.get('hd-name') || '').trim(); return n ? esc(n.charAt(0).toUpperCase()) : '👤'; }
+  function acctButton(){ if (!onHub || document.getElementById('kaAcct')) return;
+    const share = document.querySelector('.kaShare'); if (!share) return;
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'kaAcct'; b.className = 'kaAcct'; b.setAttribute('aria-label', 'You: your name and player code'); b.title = 'You';
+    b.innerHTML = initial(); b.onclick = openYou; share.parentNode.insertBefore(b, share); }
+  function stats(){ let d5 = { streak: 0, best: 0 }; try { if (window.KD5) d5 = KD5.state(); } catch(e){}
+    const played = document.querySelectorAll('a.game .lvls i.done').length ? [...document.querySelectorAll('a.game')].filter(a => a.querySelector('.lvls i.done')).length : 0;
+    const sent = (ls.get('du-mycodes') || []).length;
+    return { d5: d5.streak || 0, best: d5.best || 0, played, sent }; }
+  function openYou(){ track('you_open'); const old = document.getElementById('kaYou'); if (old) old.remove();
+    const name = String(ls.get('hd-name') || ''), s = stats();
+    const m = document.createElement('div'); m.id = 'kaYou'; m.className = 'kaYou';
+    m.innerHTML = `<div class="sh" role="dialog" aria-modal="true" aria-labelledby="kaYouT">
+  <div class="hd"><div class="av">${initial()}</div><div><b id="kaYouT">${name ? esc(name) : 'You'}</b><small>${name ? 'Your player name' : 'Pick a name to get started'}</small></div><button class="x" type="button" aria-label="Close">✕</button></div>
+  <div class="bx"><h4>Your streaks</h4><div class="st"><div><b>🔥 ${s.d5}</b><span>Daily 5 streak</span></div><div><b>${s.best}</b><span>Best streak</span></div><div><b>${s.played}</b><span>Played today</span></div></div>${s.sent ? `<p>You’ve sent ${s.sent} challenge${s.sent === 1 ? '' : 's'}.</p>` : ''}</div>
+  <div class="bx"><h4>Your name</h4><form class="row" id="kaNameF"><input id="kaNameI" maxlength="16" placeholder="Your name" autocomplete="nickname" value="${esc(name)}"><button class="bt" type="submit">Save</button></form>
+    <p>Friends see it on your challenges. Your scores are saved under this name too, for leaderboards later.</p><p class="msg" id="kaNameM"></p></div>
+  <div class="bx"><h4>Your player code</h4><div id="kaCode"><p>${name ? 'Loading…' : 'You get a code after your first solve with a name.'}</p></div>
+    <form class="row" id="kaLinkF" style="margin-top:8px"><input id="kaLinkI" maxlength="8" placeholder="Have a code? Link this device" autocomplete="off" autocapitalize="characters"><button class="bt" type="submit">Link</button></form><p class="msg" id="kaLinkM"></p></div>
+</div>`;
+    document.body.appendChild(m); document.body.style.overflow = 'hidden';
+    const close = () => { m.remove(); document.body.style.overflow = ''; const b = document.getElementById('kaAcct'); if (b) b.innerHTML = initial(); };
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('.x')) close(); });
+    document.addEventListener('keydown', function k(e){ if (e.key === 'Escape'){ close(); document.removeEventListener('keydown', k); } });
+    const P = window.kaPlayer;
+    if (P && name) P.me().then(r => { const c = document.getElementById('kaCode'); if (!c) return;
+        c.innerHTML = r && r.code ? `<div class="code">${esc(r.code)}</div><p>Use this code to link your phone and computer${r.devices > 1 ? ` (linked on ${r.devices} devices)` : ''}. Keep it private.</p>` : '<p>You get a code after your first solve with a name.</p>'; })
+      .catch(() => { const c = document.getElementById('kaCode'); if (c) c.innerHTML = '<p>Could not load your code right now.</p>'; });
+    document.getElementById('kaNameF').onsubmit = async e => { e.preventDefault(); const msg = document.getElementById('kaNameM');
+      const v = String(document.getElementById('kaNameI').value || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+      if (!v){ msg.className = 'msg er'; msg.textContent = 'Type a name first.'; return; }
+      if (P && P.free){ try { const ok = await P.free(v); if (ok === false){ msg.className = 'msg er'; msg.textContent = 'That name is taken. Try another, or link your code below.'; return; } } catch(err){} }
+      ls.set('hd-name', v); msg.className = 'msg ok'; msg.textContent = 'Saved.'; track('you_name');
+      const t = document.getElementById('kaYouT'); if (t) t.textContent = v; const av = m.querySelector('.av'); if (av) av.textContent = v.charAt(0).toUpperCase(); };
+    document.getElementById('kaLinkF').onsubmit = async e => { e.preventDefault(); const msg = document.getElementById('kaLinkM'), code = String(document.getElementById('kaLinkI').value || '').trim().toUpperCase();
+      if (!/^[A-Z0-9]{4,8}$/.test(code)){ msg.className = 'msg er'; msg.textContent = 'Codes are letters and numbers.'; return; }
+      if (!P){ msg.className = 'msg er'; msg.textContent = 'Linking is not available right now.'; return; }
+      msg.className = 'msg'; msg.textContent = 'Linking…';
+      try { const n = await P.link(code); if (!n) throw new Error('That code did not work.'); msg.className = 'msg ok'; msg.textContent = `Linked! You’re ${n} on this device now.`; track('you_link');
+        const t = document.getElementById('kaYouT'); if (t) t.textContent = n; const i = document.getElementById('kaNameI'); if (i) i.value = n; }
+      catch(err){ msg.className = 'msg er'; msg.textContent = (err && err.message) || 'That code did not work.'; } }; }
+
+  function tick(){ morePill(); tryNext(); acctButton(); }
+  tick(); setInterval(tick, 700);
+})();
