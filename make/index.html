@@ -1139,7 +1139,7 @@ else if(q.get('c')){const code=q.get('c').toUpperCase().replace(/[^A-Z0-9]/g,'')
   .catch(()=>fail('We couldn’t find that puzzle. Make a new one!'));}
 else if(q.get('p')){try{if(q.get('g')==='lineup')wStart(wDecode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60),{});else pStart(decode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60));}
   catch(e){fail('That puzzle link looks broken. Make a new one!');}}
-else{loadMine();loadVsMine();if(location.hash==='#vs')setTimeout(()=>{const h=$('vsH');if(h)h.scrollIntoView({block:'start'});},300);if(location.hash==='#mine'){MODE=q.get('g')||null;showMine();}else if(q.get('g'))goMaker(q.get('g'));else showPicker();}
+else{loadMine();loadVsMine();if(q.get('vs')){showPicker();const c=document.querySelector('#picker [data-vs="'+(q.get('vs')==='volley'?'volley':'rally')+'"]');if(c)setTimeout(()=>{c.click();$('vsStart').scrollIntoView({block:'center'});},200);}else if(location.hash==='#vs')setTimeout(()=>{const h=$('vsH');if(h)h.scrollIntoView({block:'start'});},300);if(location.hash==='#mine'){MODE=q.get('g')||null;showMine();}else if(q.get('g'))goMaker(q.get('g'));else showPicker();}
 window.__mk={get VS(){return VS;},R6,openMatch,rallyBoard,M,P,W,get GP(){return GP;},encode,decode,wEncode,wDecode,goMaker,showPicker};
 })();
 </script>

@@ -167,11 +167,10 @@ section.mine:not(.on){display:none!important}
   <section class="tcardx d5wrap" id="todayCard" aria-label="Daily 5"></section>
 <script src="/daily5.js"></script>
 <div class="mkcard" id="mkCard">
-  <a class="mkmain" id="mkMain" href="/make/" aria-label="Make a Puzzle: build one and stump a friend">
-  <span class="mkart" aria-hidden="true"><b class="d1"><i></i><i></i></b><b class="d2"><i></i><i></i></b><em class="lt">A</em></span>
-  <span class="mktx"><small>Make &amp; send</small><b>✏️ Make a Puzzle</b><span>Build one. Stump a friend.</span></span></a>
-  <span class="mkpick"><a href="/make/?g=tally">🎲 Tally</a><a href="/make/?g=lineup">🔠 LineUp</a><a href="/make/#vs" id="mkVs">🆚 Play a friend</a></span>
-  <span class="mkbadge" id="mkBadge" hidden></span>
+  <div class="mkh"><a class="mkhd" id="mkMain" href="/make/"><small>Make &amp; send</small><b>✏️ Make a puzzle</b><span id="mkLine">Build one. Your friend tries to solve it.</span></a>
+    <span class="mkps"><a href="/make/?g=tally">🎲 Tally</a><a href="/make/?g=lineup">🔠 LineUp</a></span><span class="mkbadge" id="mkBadge" hidden></span></div>
+  <div class="mkh"><a class="mkhd" href="/make/#vs"><small>Play together</small><b>🆚 Play a friend</b><span>Take turns from anywhere. Most points wins.</span></a>
+    <span class="mkps"><a href="/make/?vs=rally" id="mkRally">🎲 Rally</a><a href="/make/?vs=volley" id="mkVolley">🏓 Volley</a></span></div>
 </div>
 <script>
 /* "Your turn" on the Make a Puzzle card for Tally Rally / LineUp Volley games */
@@ -179,7 +178,8 @@ section.mine:not(.on){display:none!important}
  var U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
  fetch(U+'/rest/v1/rpc/vs_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:p})})
  .then(function(r){return r.ok?r.json():[];}).then(function(l){var t=(l||[]).filter(function(g){return g.myturn;});if(!t.length)return;
-  var a=document.getElementById('mkVs');a.textContent='🆚 Your turn ('+t.length+')';a.classList.add('turn');a.href=t.length===1?'/make/?m='+t[0].code:'/make/#vs';}).catch(function(){});}catch(e){}})();
+  [['rally','mkRally','🎲 Rally'],['volley','mkVolley','🏓 Volley']].forEach(function(x){var g=t.filter(function(m){return m.game===x[0];});if(!g.length)return;
+   var a=document.getElementById(x[1]);a.textContent=x[2]+' · your turn'+(g.length>1?' ('+g.length+')':'');a.classList.add('turn');a.href=g.length===1?'/make/?m='+g[0].code:'/make/#vs';});}).catch(function(){});}catch(e){}})();
 </script>
 <script>
 /* "N new" on the Make a Puzzle card when friends have solved this player's puzzles */
@@ -187,7 +187,7 @@ section.mine:not(.on){display:none!important}
  var seen=+localStorage.getItem('ka-make-seen')||0,U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
  fetch(U+'/rest/v1/rpc/make_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:p})})
  .then(function(r){return r.json()}).then(function(L){if(!Array.isArray(L))return;var n=0;L.forEach(function(x){(x.solves||[]).forEach(function(s){if(new Date(s.at).getTime()>seen)n++;});});
-  if(n){document.getElementById('mkMain').href='/make/#mine';var b=document.getElementById('mkBadge');b.textContent='🔔 '+n+' new';b.hidden=false;document.querySelector('#mkCard .mktx span').textContent=n===1?'A friend solved your puzzle!':n+' friends solved your puzzles!';}}).catch(function(){});}catch(e){}})();
+  if(n){document.getElementById('mkMain').href='/make/#mine';var b=document.getElementById('mkBadge');b.textContent='🔔 '+n+' new';b.hidden=false;document.getElementById('mkLine').textContent=n===1?'A friend solved your puzzle!':n+' friends solved your puzzles!';}}).catch(function(){});}catch(e){}})();
 </script>
 <style>
 .mkcard{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:12px 0 0;padding:12px 14px;border:2px solid #141414;border-radius:20px;box-shadow:0 4px 0 #141414;text-decoration:none;color:#141414;
@@ -203,7 +203,17 @@ section.mine:not(.on){display:none!important}
 .mktx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .mktx small{font:800 .66rem var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .mktx b{font:900 1.05rem var(--body)}.mktx span{font:600 .82rem var(--body)}
-.mkcard{position:relative}.mkbadge{position:absolute;top:-10px;right:12px;background:#d6382d;color:#fff;border:2px solid #141414;border-radius:999px;padding:1px 9px;font:800 .75rem var(--body)}
+.mkcard{position:relative;display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;padding:0!important;align-items:stretch!important}
+.mkh{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px;min-width:0}
+.mkh+.mkh{border-left:2px dashed rgba(20,20,20,.35)}
+.mkhd{display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none;line-height:1.2}
+.mkhd small{font:800 .62rem var(--body);letter-spacing:.09em;text-transform:uppercase;opacity:.7}
+.mkhd b{font:900 1rem/1.15 var(--body)}
+.mkhd span{font:600 .78rem/1.25 var(--body)}
+.mkps{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.mkps a{padding:7px 11px;border-radius:999px;background:#141414;color:#fff;font:800 .8rem var(--body);text-decoration:none;white-space:nowrap}
+.mkps a.turn{background:#f2b300;color:#141414;box-shadow:0 0 0 2px #141414;white-space:normal}
+.mkcard:active{transform:none!important;box-shadow:0 4px 0 #141414!important}.mkbadge{position:absolute;top:-10px;right:12px;background:#d6382d;color:#fff;border:2px solid #141414;border-radius:999px;padding:1px 9px;font:800 .75rem var(--body)}
 .mkmain{flex:1 1 200px;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;min-width:0}
 .mkpick{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:58%}.mkpick a.turn{background:#f2b300;color:#141414;box-shadow:0 0 0 2px #141414}.mkpick a{padding:7px 12px;border-radius:999px;background:#141414;color:#fff;font:800 .82rem var(--body);text-decoration:none;white-space:nowrap}
 .mkart .lt{position:absolute;right:-2px;top:-4px;width:22px;height:22px;display:grid;place-items:center;border:1.5px solid #141414;border-radius:6px;background:#6cc36c;color:#141414;font:900 .8rem var(--body);font-style:normal;transform:rotate(10deg)}
