@@ -170,7 +170,7 @@ section.mine:not(.on){display:none!important}
   <div class="mkh"><a class="mkhd" id="mkMain" href="/make/"><small>Make &amp; send</small><b>✏️ Make a puzzle</b><span id="mkLine">Build one. Your friend tries to solve it.</span></a>
     <span class="mkps"><a href="/make/?g=tally">🎲 Tally</a><a href="/make/?g=lineup">🔠 LineUp</a></span><span class="mkbadge" id="mkBadge" hidden></span></div>
   <div class="mkh"><a class="mkhd" href="/make/#vs"><small>Play together</small><b>🆚 Play a friend</b><span>Take turns from anywhere. Most points wins.</span></a>
-    <span class="mkps"><a href="/make/?vs=rally" id="mkRally">🎲 Rally</a><a href="/make/?vs=volley" id="mkVolley">🏓 Volley</a></span></div>
+    <span class="mkps"><a href="/make/?vs=rally" id="mkRally">🎲 Rally</a><a href="/make/?vs=showdown" id="mkShow">🔠 Showdown</a></span></div>
 </div>
 <script>
 /* "Your turn" on the Make a Puzzle card for Tally Rally / LineUp Volley games */
@@ -178,7 +178,7 @@ section.mine:not(.on){display:none!important}
  var U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
  fetch(U+'/rest/v1/rpc/vs_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:p})})
  .then(function(r){return r.ok?r.json():[];}).then(function(l){var t=(l||[]).filter(function(g){return g.myturn;});if(!t.length)return;
-  [['rally','mkRally','🎲 Rally'],['volley','mkVolley','🏓 Volley']].forEach(function(x){var g=t.filter(function(m){return m.game===x[0];});if(!g.length)return;
+  [['rally','mkRally','🎲 Rally'],['showdown','mkShow','🔠 Showdown']].forEach(function(x){var g=t.filter(function(m){return m.game===x[0];});if(!g.length)return;
    var a=document.getElementById(x[1]);a.textContent=x[2]+' · your turn'+(g.length>1?' ('+g.length+')':'');a.classList.add('turn');a.href=g.length===1?'/make/?m='+g[0].code:'/make/#vs';});}).catch(function(){});}catch(e){}})();
 </script>
 <script>
