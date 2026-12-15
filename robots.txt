@@ -49,7 +49,6 @@ Allow: /sticky/
 Allow: /posts/
 Allow: /junction/
 Allow: /strokes/
-Allow: /getaway/
 Allow: /infill/
 Allow: /sixes/
 Allow: /speed/
@@ -107,7 +106,6 @@ Allow: /sticky/
 Allow: /posts/
 Allow: /junction/
 Allow: /strokes/
-Allow: /getaway/
 Allow: /infill/
 Allow: /sixes/
 Allow: /speed/
@@ -180,7 +178,6 @@ Allow: /sticky/
 Allow: /posts/
 Allow: /junction/
 Allow: /strokes/
-Allow: /getaway/
 Allow: /infill/
 Allow: /sixes/
 Allow: /speed/
