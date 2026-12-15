@@ -270,7 +270,7 @@ body:not(.welcoming) .welcome{display:none}
   <h2 id="howTitle">Fill every word</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}</style>
   <p class="hi"><b>Goal:</b> fill the crossword. There are no clues: every missing letter is on the piles, so work out the words from the crossings and the letters you can see.</p>
-  <ol class="hs"><li><span class="n">1</span><span>The missing letters are tiles on face-up piles. Only the <b>bottom tile</b> of each pile is free</span></li><li><span class="n">2</span><span>Tap a free tile, then tap <b>its square</b>. A wrong square is a mistake: 3 mistakes and the grid resets</span></li><li><span class="n">3</span><span>Can't place it yet? <b>Park</b> it in the tiny tray. A full tray means you must place or guess</span></li></ol>
+  <ol class="hs"><li><span class="n">1</span><span>The missing letters are tiles on face-up piles. Only the <b>bottom tile</b> of each pile is free</span></li><li><span class="n">2</span><span>Tap a free tile, then tap <b>its square</b>. A wrong square bounces the letter back and adds 10 seconds to your time</span></li><li><span class="n">3</span><span>Can't place it yet? <b>Park</b> it in the tiny tray. A full tray means you must place or guess</span></li></ol>
   <div class="hk"><span>All the letters are on the piles</span><span>Pick the order wisely</span><span>There is always a way without guessing</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
@@ -494,7 +494,7 @@ function render(){const p=S.p,st=IF.sim(p,S.mv),off=sizes(),play=S.st==='play'&&
       if(sel&&sel.k==='t'&&sel.s===k)e.classList.add('sel');if(hintAt&&hintAt.k==='t'&&hintAt.d===d)e.classList.add('hint');sl.appendChild(e);}
     tr.appendChild(sl);}
   $('xCount').textContent=S.order?'':tray.length+' / '+p.T+' · '+st.left+' left';
-  let lv='';for(let k=0;k<3;k++)lv+=k<S.mk?'●':'○';$('xLives').textContent=S.order?'':'Mistakes '+lv;
+  $('xLives').textContent=S.order?'':'Mistakes '+S.mt+(S.mt?' (+'+S.mt*2*PENALTY+'s)':'');
   $('xPark').disabled=!(play&&sel&&sel.k==='p'&&tray.length<p.T);
   $('xPark').classList.toggle('pulse',!!(hintAt&&hintAt.park));
   $('xUndo').disabled=!S||S.st!=='play'||!S.mv.length||anim;
@@ -507,10 +507,9 @@ function place(c){if(!S||S.st!=='play'||anim||busy||!sel)return;const st=IF.sim(
   if(S.p.g[c]===d){S.mv.push(sel.k==='p'?[0,sel.i,c]:[2,d,c]);sel=null;hintAt=null;save();const s2=render();updateUI();
     const ce=cellEl(c);if(ce)ce.classList.add('pop');
     if(s2.res==='win'){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},450);}return;}
-  S.mk++;S.mt++;const ce=cellEl(c);if(ce){ce.textContent=d.toUpperCase();ce.classList.add('bad');}
+  S.mt++;S.bruises=(S.bruises||0)+2;const ce=cellEl(c);if(ce){ce.textContent=d.toUpperCase();ce.classList.add('bad');}
   anim=true;$('xGrid').querySelectorAll('.xc').forEach(x=>x.onclick=null);
-  setTimeout(()=>{anim=false;if(S.mk>=3){S.mk=0;S.rs++;S.mv=[];sel=null;hintAt=null;save();render();updateUI();say('3 mistakes: the grid resets. Plan before you guess.',3200,'bad');return;}
-    save();render();updateUI();say(`${d.toUpperCase()} doesn't go there. ${3-S.mk} mistake${3-S.mk>1?'s':''} left before a reset.`,2600,'bad');},650);}
+  setTimeout(()=>{anim=false;save();render();updateUI();say(`${d.toUpperCase()} doesn't go there. +${2*PENALTY}s on your time.`,2600,'bad');},650);}
 $('xPark').onclick=()=>{if(!S||S.st!=='play'||anim||!sel||sel.k!=='p')return;const st=IF.sim(S.p,S.mv);if(st.tray.length>=S.p.T)return;
   S.mv.push([1,sel.i]);sel=null;hintAt=null;save();render();updateUI();};
 $('xUndo').onclick=()=>{if(!S||S.st!=='play'||anim||!S.mv.length)return;startPlay();S.mv.pop();S.ud++;sel=null;hintAt=null;save();render();updateUI();};
@@ -644,10 +643,6 @@ $('bLb').onclick=()=>openLb('easy',1);
 $('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
 
 window.addEventListener('beforeunload',()=>{pause();});
-/* howfirst:start — show How to play automatically only to someone new to this game (no saved progress, never shown before) */
-{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
-const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
-/* howfirst:end */
 /* duel:start — shared challenge links (kiwisart games): finish, send a link, a friend plays the same puzzle and tries to beat you */
 const DU_GHOST=false;/* ghosts off until more players */
 const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
@@ -767,6 +762,10 @@ const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const b
   box.before(bn);};
 window.addEventListener('load',duLink);
 /* duel:end */
+/* howfirst:start — show How to play automatically only to someone new to this game (no saved progress, never shown before) */
+{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
+const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
 renderHome();
 if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
 window.__game={get S(){return S;},LV,DAY,openLevel};
