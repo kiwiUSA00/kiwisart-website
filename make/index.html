@@ -965,7 +965,7 @@ function rallyBoard(){const n=6,P2=randTiling(n),set=shuf(ALL.slice()).slice(0,1
   P2.forEach(([a,b],k)=>{let x=set[k].va,y=set[k].vb;if(Math.random()<.5)[x,y]=[y,x];g[a]=x;g[b]=y;doms.push(x,y);});
   const rows=[],cols=[];for(let i=0;i<n;i++){let r=0,c=0;for(let j=0;j<n;j++){r+=g[i*n+j];c+=g[j*n+i];}rows.push(r);cols.push(c);}
   return {rows,cols,doms};}
-const vsLink=code=>location.origin+location.pathname+'?m='+code;
+const vsLink=(code,game)=>location.origin+'/play/'+((game||(VS&&VS.game))==='volley'?'volley':'rally')+'/?m='+code;
 const vsMe=()=>VS?VS.me:0, vsOpp=()=>3-vsMe();
 const vsName=k=>VS?(VS['n'+k]||(k===vsMe()?'You':'Friend')):'';
 const vsMyTurn=()=>VS&&VS.status==='play'&&VS.me>0&&VS.turn===VS.me;
