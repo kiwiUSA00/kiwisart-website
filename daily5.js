@@ -24,7 +24,12 @@
     if(all&&s.last!==D){s.n=s.last===D-1?s.n+1:1;s.best=Math.max(s.best||0,s.n);s.last=D;put('ka-d5',s);}
     const streak=s.last>=D-1?s.n:0;
     return {day:D,rows,n,all,streak,best:s.best||0,next:rows.find(r=>!r.done)||null};}
-  function shareText(st){return `Kiwi Daily 5 #${st.day+1}${st.streak>1?' 🔥'+st.streak:''}\n`+st.rows.map(r=>`${r.t} ${r.lv.map(l=>EM[l]).join('')||'⬜'}`).join('\n')+'\nhttps://kiwisart.com/games/';}
+  // e.g. "🟩🟨⬜⬜ Tally": one square per level (Easy, Medium, Hard, Insane), coloured when solved today
+  const ICO={tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',infill:'🔤'};
+  function shareText(st){const n=new Date(),dt=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    const head=st.all?`✅ All 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`:`${st.n} of 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`;
+    return `🥝 Kiwi Daily 5 · ${dt}\n${head}\n\n`+st.rows.map(r=>LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join('')+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
+      '\n\n🟩 Easy 🟨 Medium 🟧 Hard 🟥 Insane\nCan you do all five? https://kiwisart.com/daily5/';}
   function toast(t){const d=document.createElement('div');d.className='d5toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
   async function share(st){const txt=shareText(st);try{if(window.gtag)gtag('event','daily5_share',{streak:st.streak});}catch(e){}
     try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
