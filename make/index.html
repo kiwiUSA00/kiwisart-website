@@ -207,6 +207,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .vsNotify{margin:14px 0 0;padding:10px 12px;border:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:14px;font:700 .85rem/1.35 var(--body);color:var(--mute);text-align:center}
 .vsNotify .btn{margin-top:6px}
 .vgm{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 3px 0 var(--ink);margin:0 0 10px;font:800 .9rem var(--body)}
+.vgr{margin:0 0 12px}.vgr .vgm{margin:0}.vgr .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;margin-top:6px}.vgr .acts .btn{min-height:34px;padding:3px 12px;font-size:.8rem}.vgr .acts span{flex:1 1 100%;font:700 .85rem var(--body);color:var(--ink);text-align:right}
 .vgm small{display:block;font:600 .78rem var(--body);color:var(--mute)}
 .turnpill{background:var(--gold);color:#141414;border:2px solid #141414;border-radius:999px;padding:2px 10px;font:900 .75rem var(--body);white-space:nowrap}
 .vsEnd{text-align:center}.vsEnd h2{margin:4px 0}
@@ -1014,10 +1015,21 @@ function drawVsMine(){mineBarUpdate();const box=$('vsList');if(!VSMINE.length){b
   box.innerHTML='<h3 class="eyebrow" style="margin:16px 0 8px">'+(mt.length?'Your turn':'Your games')+'</h3>'+show.map(vsRow).join('')+
     (VSMINE.length>show.length?'<a class="lbnote" href="#mine" style="display:block;text-align:right;color:inherit;font-weight:800">All your games ('+VSMINE.length+') ›</a>':'');}
 function drawMineGames(){const box=$('mineGames');if(!box)return;
-  if(!VSMINE.length){box.innerHTML='<p class="lbnote">No games yet. Start a <a href="?vs=rally" style="color:inherit;font-weight:800">Tally Rally</a> or a <a href="?vs=volley" style="color:inherit;font-weight:800">LineUp Volley</a> with a friend.</p>';return;}
+  if(!VSMINE.length){box.innerHTML='<p class="lbnote">No games yet. Start a <a href="?vs=rally" style="color:inherit;font-weight:800">Tally Rally</a> or a <a href="?vs=showdown" style="color:inherit;font-weight:800">LineUp Showdown</a> with a friend.</p>';return;}
   const turn=VSMINE.filter(g=>g.myturn),wait=VSMINE.filter(g=>g.status==='play'&&!g.myturn),done=VSMINE.filter(g=>g.status==='done').slice(0,10);
   const grp=(t,l)=>l.length?'<p class="lbnote" style="margin:8px 0 6px;font-weight:800">'+t+'</p>'+l.map(vsRow).join(''):'';
-  box.innerHTML=grp('Your turn',turn)+grp('Waiting for them',wait)+grp('Finished',done);}
+  const row=g=>'<div class="vgr" data-code="'+g.code+'">'+vsRow(g)+'<div class="acts">'+(g.status==='done'?'<button class="btn gold" type="button" data-act="again">🔁 Play again</button>':'')+'<button class="btn del" type="button" data-act="del">🗑 Delete</button></div></div>';
+  const grp2=(t,l)=>l.length?'<p class="lbnote" style="margin:8px 0 6px;font-weight:800">'+t+'</p>'+l.map(row).join(''):'';
+  box.innerHTML=grp2('Your turn',turn)+grp2('Waiting for them',wait)+grp2('Finished',done);}
+$('mineGames').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();const r=b.closest('.vgr'),code=r.dataset.code,g=VSMINE.find(x=>x.code===code);if(!g)return;const a=r.querySelector('.acts');
+  if(b.dataset.act==='del'){a.innerHTML='<span>Remove this game from your list? Your friend keeps theirs.</span><button class="btn" type="button" data-act="no">No</button><button class="btn del yes" type="button" data-act="yes">Delete</button>';return;}
+  if(b.dataset.act==='no'){drawMineGames();return;}
+  if(b.dataset.act==='yes'){b.disabled=true;try{const ok=await rpc('vs_hide',{p_code:code,p_pid:myPid()});if(!ok)throw new Error('not found');VSMINE=VSMINE.filter(x=>x.code!==code);drawMineGames();drawVsMine();mineBarUpdate();$('mineMsg').className='msg ok';$('mineMsg').textContent='Game deleted.';}
+    catch(err){$('mineMsg').className='msg bad';$('mineMsg').textContent='Couldn’t delete it. Try again.';b.disabled=false;}return;}
+  if(b.dataset.act==='again'){b.disabled=true;const nm=savedName()||(g.me===1?g.n1:g.n2)||'Friend';
+    try{if(g.game==='rally'){const bd=rallyBoard();openMatch(await rpc('vs_rally_create',{p_pid:myPid(),p_name:nm,p_rows:bd.rows,p_cols:bd.cols,p_doms:bd.doms}));}
+      else openMatch(await rpc('vs_show_create',{p_pid:myPid(),p_name:nm}));}
+    catch(err){$('mineMsg').className='msg bad';$('mineMsg').textContent='Couldn’t start a new game ('+err.message+').';b.disabled=false;}}});
 
 /* --- open / render a match --- */
 async function openMatch(code,quiet){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
