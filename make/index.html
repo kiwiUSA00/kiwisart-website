@@ -184,6 +184,32 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .meter{align-items:center}.hintb{margin-left:auto;min-height:36px;padding:4px 12px;font-size:.82rem}
 .lvnote{margin:6px 0 0;font:600 .8rem var(--body);color:var(--mute);min-height:1.2em}
 #segLv button{padding:6px 14px}
+.pkart.r{display:grid;place-items:center;font-size:1.9rem}
+.vsHead{display:flex;align-items:stretch;gap:8px;margin:6px 0 8px}
+.vsP{flex:1;min-width:0;border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:8px 10px;box-shadow:0 3px 0 var(--ink);text-align:center}
+.vsP b{display:block;font:800 .85rem var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsP span{display:block;font:900 1.6rem/1.1 var(--body)}
+.vsP.on{background:linear-gradient(135deg,#ffe08a,#ffd0a8);color:#141414}
+.vsP.p1{border-bottom:5px solid #6c7fd8}.vsP.p2{border-bottom:5px solid #e8628a}
+.vsMid{align-self:center;font:900 .85rem var(--body);color:var(--mute)}
+.vsBar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:10px 0 0;flex-wrap:wrap}
+.vsBar .info{font:700 .85rem/1.3 var(--body);color:var(--mute);flex:1;min-width:140px}
+#vsRally .dom.pin::after{content:none}
+#vsRally .dom.pin .domin{background:linear-gradient(165deg,#fffef9,#ebe1c6);outline:none}
+#vsRally .dom.by1 .domin{box-shadow:0 0 0 3px #6c7fd8,0 2px 0 #7d735a}
+#vsRally .dom.by2 .domin{box-shadow:0 0 0 3px #e8628a,0 2px 0 #7d735a}
+#vsRally .dom.lastmv .domin{animation:pop .5s}
+#vsRally .dom.live .domin{box-shadow:0 0 0 3px #f2b300,0 2px 0 #7d735a}
+.vsRound{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--card);margin:0 0 8px;font:700 .88rem var(--body)}
+.vsRound .w{font:900 .8rem var(--body);padding:2px 9px;border-radius:999px;background:var(--ok);color:#fff}
+.vsRound .w.l{background:var(--bad)}.vsRound .w.t{background:var(--mute)}
+.vsRound small{color:var(--mute);font-weight:700}
+.vsNotify{margin:14px 0 0;padding:10px 12px;border:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:14px;font:700 .85rem/1.35 var(--body);color:var(--mute);text-align:center}
+.vsNotify .btn{margin-top:6px}
+.vgm{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 3px 0 var(--ink);margin:0 0 10px;font:800 .9rem var(--body)}
+.vgm small{display:block;font:600 .78rem var(--body);color:var(--mute)}
+.turnpill{background:var(--gold);color:#141414;border:2px solid #141414;border-radius:999px;padding:2px 10px;font:900 .75rem var(--body);white-space:nowrap}
+.vsEnd{text-align:center}.vsEnd h2{margin:4px 0}
 .foot{text-align:center;color:var(--mute);font-size:.8rem;margin-top:22px}.foot a{color:inherit}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.shake{animation:shake .25s 2}
 </style></head><body>
@@ -200,6 +226,30 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <a class="pk" href="?g=tally" data-g="tally"><span class="pkart t" aria-hidden="true"><b class="d1"><i></i><i></i></b><b class="d2"><i></i><i></i></b></span><span class="pktx"><b>Tally</b><small>Fill a board with dominoes. Every row and column adds up.</small></span><span class="go">Make ›</span></a>
   <a class="pk" href="?g=lineup" data-g="lineup"><span class="pkart w" aria-hidden="true"><i>S</i><i class="g">A</i><i>M</i><i class="y">✨</i></span><span class="pktx"><b>LineUp</b><small>Hide a word in every row, plus a secret name on the diagonal.</small></span><span class="go">Make ›</span></a>
   <p class="pknote">Your friend gets a link. You see who solves it, and how fast.</p>
+  <h2 class="pkh" id="vsH" style="margin-top:26px">Play a friend <span style="font:700 .8rem var(--body);color:var(--mute)">· take turns</span></h2>
+  <a class="pk" href="#" data-vs="rally"><span class="pkart r" aria-hidden="true">🎲</span><span class="pktx"><b>Tally Rally</b><small>Take turns placing dominoes. Finish a row or column exactly to score its total.</small></span><span class="go">Play ›</span></a>
+  <a class="pk" href="#" data-vs="volley"><span class="pkart r" aria-hidden="true">🏓</span><span class="pktx"><b>LineUp Volley</b><small>Make a LineUp, solve theirs. The quicker solver takes the point. First to 3.</small></span><span class="go">Play ›</span></a>
+  <div class="panel" id="vsStart" hidden><label class="f" for="vsNm">Your name</label><input class="t" id="vsNm" maxlength="16" autocomplete="nickname" placeholder="So your friend knows it’s you">
+   <div class="row" style="margin-top:10px"><button class="btn gold" id="vsGoBtn" type="button">Start</button><button class="btn" id="vsCancel" type="button">Cancel</button></div><p class="msg" id="vsStartMsg"></p></div>
+  <div id="vsList"></div>
+ </section>
+
+ <!-- PLAY A FRIEND (match) -->
+ <section id="vsView" hidden>
+  <button class="btn back" id="vsBack" type="button">‹ Make a Puzzle</button>
+  <div class="vsHead"><div class="vsP p1" id="vsP1"><b></b><span>0</span></div><div class="vsMid">vs</div><div class="vsP p2" id="vsP2"><b></b><span>0</span></div></div>
+  <p class="msg" id="vsMsg"></p>
+  <div id="vsRally" hidden><div class="bwrap" id="vBoardWrap"></div>
+   <div class="vsBar"><span class="info" id="vsInfo"></span><span class="row"><button class="btn" id="vsPass" type="button">Pass</button><button class="btn gold" id="vsPlay" type="button" disabled>Play</button></span></div>
+   <div class="trayHead" id="vTrayHead"><span class="eyebrow">Your dominoes</span><span class="eyebrow" style="text-transform:none;letter-spacing:0">Drag one onto the board · tap to turn</span></div>
+   <div class="tray" id="vTray"></div></div>
+  <div id="vsVolley" hidden><div id="vsRounds"></div><div class="row" style="justify-content:center;margin-top:6px"><button class="btn gold" id="vsAct" type="button" hidden></button></div></div>
+  <div class="panel" id="vsInvite" hidden><b id="vsInvT">📨 Invite a friend</b><p class="lbnote" id="vsInvL" style="margin:4px 0 8px">Send them this link. The first person to open it plays you.</p>
+   <div class="linkrow"><input class="t" id="vsUrl" readonly aria-label="Match link"><button class="btn" id="vsCopy" type="button">Copy</button></div>
+   <div class="row" style="margin-top:8px"><button class="btn gold" id="vsShare" type="button">📨 Send the link</button></div><p class="msg" id="vsShareMsg"></p></div>
+  <div class="panel vsEnd" id="vsEnd" hidden></div>
+  <div class="vsNotify" id="vsNotify" hidden></div>
+  <p class="lbnote" id="vsHow" style="margin-top:12px"></p>
  </section>
 
  <!-- MAKE -->
@@ -285,6 +335,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
    <div class="row" style="justify-content:center"><button class="btn gold" id="bTell" type="button">📨 Tell them</button><a class="btn primary" id="bBack" href="/make/" style="text-decoration:none;display:inline-grid;place-items:center">✏️ Make one back</a></div>
    <p style="margin:12px 0 0"><a id="dOther" href="/make/?g=lineup" style="color:inherit;font-weight:800">Or make a LineUp ›</a> · <a id="dDaily" href="/tally/" style="color:inherit;font-weight:800">Play today’s Tally ›</a></p>
    <p class="msg" id="tellMsg"></p>
+   <div id="dVs" hidden><p id="dVsLine" style="font-weight:800;margin:6px 0 10px"></p><div class="row" style="justify-content:center"><button class="btn gold" id="dVsGo" type="button"></button></div></div>
   </div>
  </section>
  <p class="foot">© 2026 Kiwi’s Art · <a href="/games/">More games</a> · <a href="/games/privacy.html">Privacy</a></p>
@@ -433,7 +484,7 @@ function draw(G){const n=G.n;G.B.board.querySelectorAll('.dom').forEach(e=>e.rem
    el.dataset.i=i;el.className='dom'+(pin?' pin':'')+(G.done||(pin&&G.play)?'':' live');el.innerHTML=domHTML(d);placeEl(n,d,el);
    if(!G.done&&!(pin&&G.play))grab(G,el,i,true);G.B.board.appendChild(el);});
   G.tray.innerHTML='';let left=0;
-  G.doms.forEach((d,i)=>{if(G.at[i])return;left++;const b=document.createElement('button');b.type='button';
+  G.doms.forEach((d,i)=>{if(G.at[i]||(G.hand&&!G.hand.includes(i)))return;left++;const b=document.createElement('button');b.type='button';
    const o=oriented(G,i,G.rot[i]);b.className='tdom'+((G.rot[i]&1)?' v':'');b.dataset.i=i;
    b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb+'. Drag to the board, tap to turn.');
    b.innerHTML=domHTML(o);grab(G,b,i,false);G.tray.appendChild(b);});
@@ -551,7 +602,7 @@ function mCheck(){$('bCheck').disabled=true;$('mMsg').className='msg';$('mMsg').
    M.L=L;M.base=r.pins.slice();M.extra=L.map((_,k)=>k).filter(k=>!r.pins.includes(k)).sort(()=>Math.random()-.5);M.feel=r.nodes<400?'Gentle':r.nodes<5000?'Tricky':'Tough';
    setLevel(M.level);
    $('mMsg').className='msg ok';$('mMsg').textContent='✓ Only one answer.';
-   $('sendBox').hidden=false;$('hideBox').hidden=false;hideState();mTrayShow(false);if(!$('iName').value)$('iName').value=savedName();
+   $('sendBox').hidden=false;$('hideBox').hidden=false;hideState();vsSendBox();mTrayShow(false);if(!$('iName').value)$('iName').value=savedName();
    $('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});};
   w.postMessage({n:M.n,blocked:blockedOf(M.n),doms:L.map(d=>({a:d.a,b:d.b,va:d.va,vb:d.vb})),limit:1500000});}
 let MODE=null;   // which maker is open: 'tally' | 'lineup'
@@ -571,7 +622,7 @@ function linkFor(){const X=CUR(),p=new URLSearchParams();p.set('p',dataFor(X));i
   if(nm)p.set('by',nm);if(nt)p.set('m',nt);return location.origin+location.pathname+'?'+p.toString();}
 const GNAME={tally:'Tally',lineup:'LineUp'};
 const sendText=(nm,g)=>(nm||'Someone')+' made you a '+GNAME[g]+' puzzle '+(g==='lineup'?'🔠':'🧩')+' Can you solve it?';
-async function mSend(){const X=CUR(),nm=$('iName').value.trim(),nt=$('iNote').value.trim();if(nm)lsS('hd-name',JSON.stringify(nm));
+async function mSend(){if(VSMAKE&&MODE==='lineup')return vsSendMade();const X=CUR(),nm=$('iName').value.trim(),nt=$('iNote').value.trim();if(nm)lsS('hd-name',JSON.stringify(nm));
   if(MODE==='tally'&&!hideState().ok){$('iHide').focus();$('sendMsg').className='msg bad';$('sendMsg').textContent='Fix the hidden note first.';return;}
   const b=$('bSend');b.disabled=true;let url;
   try{if(!X.code)X.code=await rpc('make_create',{p_pid:myPid(),p_data:dataFor(X),p_size:X.n,p_level:X.level,p_by:nm,p_note:nt,p_game:MODE});
@@ -615,7 +666,9 @@ async function showMine(){$('make').hidden=true;$('picker').hidden=true;$('play'
   $('mineMsg').textContent=MINE.length?'':'Loading…';drawMine();await loadMine();$('mineMsg').textContent='';drawMine();
   lsS('ka-make-seen',String(Date.now()));$('mineNew').hidden=true;}
 function showMake(){if(MODE)goMaker(MODE,true);else showPicker();}
-function showPicker(){MODE=null;$('mineView').hidden=true;$('play').hidden=true;$('make').hidden=true;$('picker').hidden=false;mTrayShow(false);
+function vsSendBox(){const on=!!VSMAKE;$('iNote').hidden=on;$('iNote').previousElementSibling.hidden=on;
+  $('bSend').textContent=on?(VSMAKE.kind==='new'?'🏓 Start the match':'🏓 Send it back'):'📨 Send to a friend';}
+function showPicker(){MODE=null;$('vsView').hidden=true;$('mineView').hidden=true;$('play').hidden=true;$('make').hidden=true;$('picker').hidden=false;mTrayShow(false);
   $('title').textContent='Make a Puzzle';$('tagline').hidden=false;$('tagline').textContent='Build one. Stump a friend.';document.title='Make a Puzzle · Build one for a friend | Kiwi’s Art Games';}
 function goMaker(g,keep){MODE=g==='lineup'?'lineup':'tally';
   try{history.replaceState(null,'',location.pathname+'?g='+MODE);}catch(e){}
@@ -629,7 +682,8 @@ function goMaker(g,keep){MODE=g==='lineup'?'lineup':'tally';
   else{mTrayShow(MODE==='tally'&&$('sendBox').hidden&&$('sentBox').hidden);}
   window.scrollTo(0,0);}
 document.querySelectorAll('#picker .pk').forEach(a=>a.onclick=e=>{e.preventDefault();goMaker(a.dataset.g);});
-$('mkBack').onclick=()=>{try{history.replaceState(null,'',location.pathname);}catch(e){}showPicker();};
+$('mkBack').onclick=()=>{if(VSMAKE){const k=VSMAKE;VSMAKE=null;$('mkBack').textContent='‹ Choose a game';if(k.kind==='turn'){openMatch(k.code);return;}}
+  try{history.replaceState(null,'',location.pathname);}catch(e){}showPicker();};
 $('mineList').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const row=b.closest('.pzr'),code=row.dataset.code,p=MINE.find(x=>x.code===code);
   if(b.dataset.act==='share'){share(sendText(p&&p.by_name,(p&&p.game)||'tally'),location.origin+location.pathname+'?c='+code,$('mineMsg'));return;}
   if(b.dataset.act==='del'){const a=row.querySelector('.acts');a.innerHTML='<span>Delete this puzzle and its results?</span><button class="btn" type="button" data-act="no">No</button><button class="btn del yes" type="button" data-act="yes">Delete</button>';return;}
@@ -749,7 +803,7 @@ const LVNOTEW={easy:'Two letters in each row start in place.',normal:'One letter
 function wCheckIt(){const n=W.n;W.order=[];for(let r=0;r<n;r++)W.order.push([...Array(n).keys()].filter(c=>!isDiag(r,c)).sort(()=>Math.random()-.5));
   wSetLevel(W.level||'normal');wRender();
   $('wMsg').className='msg ok';$('wMsg').textContent='✓ Ready to send.';$('wKb').hidden=true;$('wSugg').innerHTML='';
-  $('sendBox').hidden=false;$('hideBox').hidden=true;if(!$('iName').value)$('iName').value=savedName();$('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});}
+  $('sendBox').hidden=false;$('hideBox').hidden=true;vsSendBox();if(!$('iName').value)$('iName').value=savedName();$('sendBox').scrollIntoView({behavior:'smooth',block:'nearest'});}
 function wSetLevel(lv){W.level=lv;W.code=null;document.querySelectorAll('#segLv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
   if(!W.order)return;const n=W.n,g=[];W.order.forEach((cs,r)=>cs.slice(0,GIVW[lv]).forEach(c=>g.push(r*n+c)));
   W.locked=wEncode({n,w:W.rows.map(x=>x.join('')),g,s:!!W.secret});
@@ -827,7 +881,7 @@ P.onChange=st=>{if(!P.done)hideDraw(st,false);$('pLeft').innerHTML=st.left?'Left
   if(!st.left&&st.r.every((v,i)=>v===P.rows[i])&&st.c.every((v,i)=>v===P.cols[i]))pWin();
   else if(!st.left){$('pMsg').className='msg bad';$('pMsg').textContent='Not quite. Drag a domino off the board to try again.';}
   else{$('pMsg').className='msg';$('pMsg').textContent='Every row and column must add up. Drag to move or swap, tap to turn.';}};
-function playIntro(by,note,o,game){P.game=game;$('pIcon').textContent=game==='lineup'?'🔠':'🧩';P.code=o.code||null;P.mine=!!o.mine;P.trial=!!o.trial;P.solves=o.solves||[];P.hints=0;P.rank=0;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);GP=null;
+function playIntro(by,note,o,game){P.game=game;P.vs=o.vs||null;$('pIcon').textContent=game==='lineup'?'🔠':'🧩';P.code=o.code||null;P.mine=!!o.mine;P.trial=!!o.trial;P.solves=o.solves||[];P.hints=0;P.rank=0;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);GP=null;
   $('make').hidden=true;$('picker').hidden=true;$('mineView').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('pDone').hidden=true;$('pTime').textContent='0:00';$('dSecret').hidden=true;$('tellMsg').textContent='';$('dSecret').classList.remove('hidebig');P.hide=null;$('pHide').hidden=true;
   $('pTallyArea').hidden=game!=='tally';$('pWordArea').hidden=game!=='lineup';$('pMsg').hidden=game!=='tally';mTrayShow(false);
   $('pFromLine').innerHTML='<b id="pFrom"></b> made this '+GNAME[game]+' puzzle for you.';
@@ -853,13 +907,17 @@ function pHint(){if(P.done||P.hintsLeft<1)return;
   P.at[k]={a:d.a,b:d.b,va:d.va,vb:d.vb};P.pins.push(k);P.hints++;P.hintsLeft--;if(!P.t0)pTimer();hintLabel();draw(P);
   const el=P.B.board.querySelector('.dom[data-i="'+k+'"]');if(el)el.classList.add('spin');}
 $('bHint').onclick=()=>{if(P.game==='lineup')gHint();else pHint();};
-$('pBack').onclick=()=>{clearInterval(P.tick);if(P.trial){goMaker(P.game,true);$('sendBox').scrollIntoView({block:'center'});}
+$('pBack').onclick=()=>{clearInterval(P.tick);if(P.vs){const c=P.vs.code;P.vs=null;openMatch(c);return;}if(P.trial){goMaker(P.game,true);$('sendBox').scrollIntoView({block:'center'});}
   else location.href=location.pathname+'#mine';};
-function pTimer(){P.t0=Date.now();clearInterval(P.tick);P.tick=setInterval(()=>{$('pTime').textContent=fmt(Math.floor((Date.now()-P.t0)/1000)+(GP?GP.pen:0));},500);}
+function pTimer(){P.t0=Date.now();if(P.vs){const k='vs-t0-'+P.vs.code+'-'+P.vs.k,o=+lsG(k);if(o>0&&o<=P.t0&&P.t0-o<864e5)P.t0=o;else lsS(k,String(P.t0));}clearInterval(P.tick);P.tick=setInterval(()=>{$('pTime').textContent=fmt(Math.floor((Date.now()-P.t0)/1000)+(GP?GP.pen:0));},500);}
 function pWin(){P.done=true;clearInterval(P.tick);const secs=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;P.secs=secs;hideDraw(null,true);if(P.hide){$('dSecret').hidden=false;$('dSecret').classList.add('hidebig');$('dSecret').textContent='🔓 '+P.hide.join(' ');}
   finish('Every row and column adds up!');
   setTimeout(()=>{P.B.board.querySelectorAll('.dom').forEach(e=>e.classList.remove('live'));},60);}
-function finish(okMsg){P.done=true;const secs=P.secs;
+function finish(okMsg){P.done=true;const secs=P.secs;$('dVs').hidden=true;
+  if(P.vs){$('pTime').textContent=fmt(secs);$('dTime').innerHTML=fmt(secs)+(P.hints?' <small style="font-size:.6em">+'+P.hints+' hint'+(P.hints>1?'s':'')+'</small>':'');hintLabel();
+    ['dLine','dBoard','dNameRow','bTell','bBack','dOther','tellMsg'].forEach(id=>{const e=$(id);(id==='bTell'||id==='bBack'?e.parentElement:id==='dOther'?e.parentElement:e).hidden=true;});
+    const mm=$('pWMsg');mm.className='msg ok';mm.textContent=okMsg;$('pDone').hidden=false;vsSolved();return;}
+  ['dLine','bTell','dOther'].forEach(id=>{const e=$(id);(id==='dLine'?e:e.parentElement).hidden=false;});
   $('pTime').textContent=fmt(secs);$('dTime').innerHTML=fmt(secs)+(P.hints?' <small style="font-size:.6em">+'+P.hints+' hint'+(P.hints>1?'s':'')+'</small>':'');hintLabel();
   $('dLine').textContent=P.mine||P.trial?'Nice! Now send it to some friends.':(P.from?('Tell '+P.from+' how you did, or make them one back.'):'Send your time back, or make one of your own.');
   $('dBoard').hidden=true;$('dNameRow').hidden=true;
@@ -878,18 +936,211 @@ $('bTell').onclick=()=>{const who=P.from?P.from+'’s':'your',hint=P.hints?' wit
   const url=P.code?location.origin+location.pathname+'?c='+P.code:location.origin+location.pathname;
   share('I solved '+who+' '+GNAME[P.game||'tally']+' puzzle in '+fmt(P.secs)+hint+rk+' '+(P.game==='lineup'?'🔠':'🧩')+' Can you beat me?',url,$('tellMsg'));};
 
+
+/* ================= PLAY A FRIEND: Tally Rally + LineUp Volley ================= */
+let VS=null, VSMAKE=null, VSPOLL=null, VSMINE=[];
+const VG={rally:'Tally Rally',volley:'LineUp Volley'};
+const PUSH_FN=SB.url+'/functions/v1/vs-push';
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function randTiling(n){const cells=new Array(n*n).fill(-1),pairs=[];
+  (function rec(){const c=cells.indexOf(-1);if(c<0)return true;const o=[];if(c%n<n-1&&cells[c+1]<0)o.push(c+1);if(c+n<n*n&&cells[c+n]<0)o.push(c+n);
+    for(const b of shuf(o)){cells[c]=cells[b]=pairs.length;pairs.push([c,b]);if(rec())return true;pairs.pop();cells[c]=cells[b]=-1;}return false;})();
+  return pairs;}
+function rallyBoard(){const n=6,P2=randTiling(n),set=shuf(ALL.slice()).slice(0,18),g=new Array(n*n).fill(0),doms=[];
+  P2.forEach(([a,b],k)=>{let x=set[k].va,y=set[k].vb;if(Math.random()<.5)[x,y]=[y,x];g[a]=x;g[b]=y;doms.push(x,y);});
+  const rows=[],cols=[];for(let i=0;i<n;i++){let r=0,c=0;for(let j=0;j<n;j++){r+=g[i*n+j];c+=g[j*n+i];}rows.push(r);cols.push(c);}
+  return {rows,cols,doms};}
+const vsLink=code=>location.origin+location.pathname+'?m='+code;
+const vsMe=()=>VS?VS.me:0, vsOpp=()=>3-vsMe();
+const vsName=k=>VS?(VS['n'+k]||(k===vsMe()?'You':'Friend')):'';
+const vsMyTurn=()=>VS&&VS.status==='play'&&VS.me>0&&VS.turn===VS.me;
+function vsPing(){if(!VS)return;fetch(PUSH_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'ping',code:VS.code,pid:myPid()})}).catch(()=>{});}
+
+/* --- start a match from the picker --- */
+let vsNew=null;
+document.querySelectorAll('#picker [data-vs]').forEach(a=>a.onclick=e=>{e.preventDefault();vsNew=a.dataset.vs;
+  $('vsNm').value=savedName();$('vsStart').hidden=false;$('vsStartMsg').textContent='';
+  $('vsGoBtn').textContent=vsNew==='rally'?'🎲 Start a Tally Rally':'🏓 Make your first LineUp';
+  a.after($('vsStart'));$('vsNm').focus();});
+$('vsCancel').onclick=()=>{$('vsStart').hidden=true;vsNew=null;};
+$('vsGoBtn').onclick=async()=>{const nm=$('vsNm').value.replace(/[<>]/g,'').trim().slice(0,16);
+  if(!nm){$('vsNm').focus();$('vsStartMsg').className='msg bad';$('vsStartMsg').textContent='Add your name so your friend knows who it is.';return;}
+  lsS('hd-name',JSON.stringify(nm));
+  if(vsNew==='volley'){VSMAKE={kind:'new'};$('vsStart').hidden=true;goMaker('lineup');vsMakeUI();return;}
+  const b=$('vsGoBtn');b.disabled=true;$('vsStartMsg').className='msg';$('vsStartMsg').textContent='Setting up the board…';
+  try{const bd=rallyBoard();const code=await rpc('vs_rally_create',{p_pid:myPid(),p_name:nm,p_rows:bd.rows,p_cols:bd.cols,p_doms:bd.doms});
+    $('vsStart').hidden=true;openMatch(code);}
+  catch(e){$('vsStartMsg').className='msg bad';$('vsStartMsg').textContent='Couldn’t start the game ('+e.message+').';}
+  b.disabled=false;};
+
+/* --- your games list (picker) --- */
+async function loadVsMine(){if(!myPid())return;try{const l=await rpc('vs_mine',{p_pid:myPid()});VSMINE=Array.isArray(l)?l:[];}catch(e){return;}drawVsMine();}
+function drawVsMine(){const box=$('vsList');if(!VSMINE.length){box.innerHTML='';return;}
+  const mt=VSMINE.filter(g=>g.myturn).length;
+  box.innerHTML='<h3 class="eyebrow" style="margin:16px 0 8px">Your games'+(mt?' · '+mt+' your turn':'')+'</h3>'+VSMINE.slice(0,12).map(g=>{
+    const me=g.me,on=g.n1||'Friend',tw=g.n2||'(waiting)',opp=me===1?tw:on,ms=me===1?g.s1:g.s2,os=me===1?g.s2:g.s1;
+    const st=g.status==='done'?(ms>os?'You won':ms<os?'You lost':'Tie'):g.myturn?'<span class="turnpill">Your turn</span>':'Their turn';
+    return '<a class="vgm" href="?m='+g.code+'"><span>'+(g.game==='rally'?'🎲 ':'🏓 ')+'vs '+esc(opp)+' <small>'+VG[g.game]+' · '+ms+'–'+os+' · '+ago(g.updated_at)+'</small></span><span>'+st+'</span></a>';}).join('');}
+
+/* --- open / render a match --- */
+async function openMatch(code,quiet){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+  try{history.replaceState(null,'',location.pathname+'?m='+code);}catch(e){}
+  ['picker','make','mineView','play'].forEach(id=>$(id).hidden=true);mTrayShow(false);$('vsView').hidden=false;$('tagline').hidden=true;$('mineBar').hidden=true;
+  if(!quiet){$('vsMsg').className='msg';$('vsMsg').textContent='Loading the game…';window.scrollTo(0,0);}
+  let g;try{g=await rpc('vs_get',{p_code:code,p_pid:myPid()});}catch(e){$('vsMsg').className='msg bad';$('vsMsg').textContent='Couldn’t load the game ('+e.message+').';return;}
+  if(!g){$('vsMsg').className='msg bad';$('vsMsg').textContent='We couldn’t find that game.';return;}
+  if(g.me===0&&!g.joined){const nm=savedName();if(!nm){vsAskJoin(g);return;}
+    try{g=await rpc('vs_join',{p_code:code,p_pid:myPid(),p_name:nm});VS=g;vsPing();}catch(e){$('vsMsg').className='msg bad';$('vsMsg').textContent=e.message;return;}}
+  VS=g;vsRender();vsPoll();}
+function vsAskJoin(g){VS=g;vsRender();$('vsMsg').className='msg';$('vsMsg').innerHTML='<b>'+esc(g.n1||'A friend')+'</b> wants to play '+VG[g.game]+'!';
+  $('vsInvite').hidden=false;$('vsInvT').textContent='Join the game';$('vsInvL').textContent='Add your name to take the empty seat.';
+  $('vsUrl').parentElement.hidden=true;$('vsShare').textContent='Join';
+  if(!$('vsJoinNm')){const i=document.createElement('input');i.className='t';i.id='vsJoinNm';i.maxLength=16;i.placeholder='Your name';i.autocomplete='nickname';$('vsInvL').after(i);}
+  $('vsShare').onclick=async()=>{const nm=$('vsJoinNm').value.replace(/[<>]/g,'').trim().slice(0,16);if(!nm){$('vsJoinNm').focus();return;}lsS('hd-name',JSON.stringify(nm));
+    try{VS=await rpc('vs_join',{p_code:g.code,p_pid:myPid(),p_name:nm});vsPing();$('vsJoinNm').remove();$('vsUrl').parentElement.hidden=false;vsRender();vsPoll();}
+    catch(e){$('vsShareMsg').className='msg bad';$('vsShareMsg').textContent=e.message;}};}
+function vsRender(){const g=VS;if(!g)return;const me=g.me;if(me)lsS('ka-vs','1');document.title=VG[g.game]+' · '+(g.n1||'?')+' vs '+(g.n2||'?')+' | Kiwi’s Art Games';
+  $('title').textContent=VG[g.game];
+  [1,2].forEach(k=>{const e=$('vsP'+k);e.querySelector('b').textContent=(g['n'+k]||(k===2?'Waiting…':'Player 1'))+(me===k?' (you)':'');
+    e.querySelector('span').textContent=g['s'+k];e.classList.toggle('on',g.status==='play'&&g.turn===k&&(k===1||g.joined));});
+  const m=$('vsMsg');m.className='msg';
+  if(g.status==='done'){m.textContent='';}
+  else if(me===0)m.textContent=g.joined?'This game is between '+g.n1+' and '+g.n2+'. You can watch.':'';
+  else if(vsMyTurn())m.innerHTML='<b>Your turn.</b>';
+  else m.textContent=g.joined?'Waiting for '+vsName(vsOpp())+'…':'Waiting for a friend to join…';
+  // invite while seat 2 is empty
+  const inv=me===1&&!g.joined;$('vsInvite').hidden=!inv;
+  if(inv){$('vsInvT').textContent='📨 Invite a friend';$('vsInvL').textContent=g.game==='rally'?'You can play your first move now. Send the link: the first person to open it plays you.':'Your first LineUp is ready. Send the link: the first person to open it plays you.';
+    $('vsUrl').value=vsLink(g.code);$('vsShare').textContent='📨 Send the link';$('vsShare').onclick=vsInvite;}
+  $('vsRally').hidden=g.game!=='rally';$('vsVolley').hidden=g.game!=='volley';
+  if(g.game==='rally')rallyRender();else volleyRender();
+  vsEndRender();vsNotifyRender();
+  $('vsHow').textContent=g.game==='rally'?'How it works: on your turn, place one domino. Rows and columns can’t go over their number, and a full line must hit it exactly. You score the pips you place, plus the line’s number when you finish a row or column. Two passes in a row end the game; dominoes left in your hand count against you.':
+    'How it works: make a LineUp for your friend and solve theirs. In each volley, the quicker solver (each hint adds 30 seconds) wins the point. First to 3 points, or the most after 5 volleys.';}
+async function vsInvite(){const url=vsLink(VS.code),nm=savedName()||'A friend';
+  const how=await share(nm+' challenged you to '+VG[VS.game]+' '+(VS.game==='rally'?'🎲':'🏓')+' Your move!',url,$('vsShareMsg'));
+  if(how==='shared'){$('vsShareMsg').className='msg ok';$('vsShareMsg').textContent='Sent ✓ You’ll see it here when they join.';}}
+$('vsCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('vsUrl').value);$('vsCopy').textContent='Copied ✓';}catch(e){$('vsUrl').select();}};
+$('vsBack').onclick=()=>{clearTimeout(VSPOLL);VS=null;try{history.replaceState(null,'',location.pathname);}catch(e){}$('vsView').hidden=true;$('mineBar').hidden=!MINE.length;showPicker();loadVsMine();};
+function vsPoll(){clearTimeout(VSPOLL);if(!VS||VS.status==='done'||vsMyTurn()&&VS.joined)return;
+  VSPOLL=setTimeout(async()=>{if(!VS||$('vsView').hidden){return;}if(document.hidden){vsPoll();return;}
+    try{const g=await rpc('vs_get',{p_code:VS.code,p_pid:myPid()});if(g&&g.ver!==VS.ver){VS=g;vsRender();}}catch(e){}vsPoll();},12000);}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&VS&&!$('vsView').hidden)openMatch(VS.code,true);});
+function vsEndRender(){const g=VS,e=$('vsEnd');e.hidden=g.status!=='done';if(e.hidden)return;
+  const me=g.me,ms=me?g['s'+me]:g.s1,os=me?g['s'+(3-me)]:g.s2,opp=me?vsName(3-me):g.n2;
+  let h=me===0?(g.s1>g.s2?g.n1+' won':g.s2>g.s1?g.n2+' won':'A tie'):(ms>os?'🏆 You won!':ms<os?esc(opp)+' won':'🤝 A tie');
+  let sub=g.s1+'–'+g.s2;if(g.game==='rally'&&g.left)sub+=' · leftover pips: '+g.left[0]+' and '+g.left[1];
+  e.innerHTML='<h2>'+h+'</h2><p class="lbnote">'+sub+'</p>'+(me?'<div class="row" style="justify-content:center;margin-top:8px"><button class="btn gold" id="vsRe" type="button">🔁 Rematch</button><a class="btn" href="'+location.pathname+'" style="text-decoration:none;display:inline-grid;place-items:center">Home</a></div><p class="msg" id="vsReMsg"></p>':'');
+  if(me)$('vsRe').onclick=async()=>{if(g.game==='volley'){VSMAKE={kind:'new'};goMaker('lineup');vsMakeUI();return;}
+    try{const bd=rallyBoard();const code=await rpc('vs_rally_create',{p_pid:myPid(),p_name:savedName()||vsName(me),p_rows:bd.rows,p_cols:bd.cols,p_doms:bd.doms});openMatch(code);}
+    catch(err){$('vsReMsg').className='msg bad';$('vsReMsg').textContent=err.message;}};}
+
+/* --- notifications --- */
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function vsNotifyRender(){const e=$('vsNotify');if(!VS||VS.me===0||VS.status==='done'){e.hidden=true;return;}e.hidden=false;
+  if(pushOK()&&Notification.permission==='granted'&&lsG('kg-push')==='1'){e.innerHTML='🔔 Turn alerts are on for this device.';return;}
+  if(!pushOK()){e.innerHTML=isIOS()&&!standalone()?'🔔 Want an alert when it’s your turn? On iPhone, first add <b>Kiwi’s Art Games</b> to your Home Screen (📲 Get the app on the <a href="/games/">games page</a>), then open your game from there.':'🔔 This browser can’t show turn alerts. You’ll see your turn here, or when your friend sends the link.';return;}
+  if(Notification.permission==='denied'){e.innerHTML='🔕 Notifications are blocked for this site. You can allow them in your browser settings.';return;}
+  e.innerHTML='Get a ping when it’s your turn?<br><button class="btn" id="vsBell" type="button">🔔 Turn on alerts</button>';$('vsBell').onclick=pushOn;}
+const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
+async function pushOn(){const e=$('vsNotify');try{
+    const perm=await Notification.requestPermission();if(perm!=='granted'){vsNotifyRender();return;}
+    const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+    const k=await fetch(PUSH_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'key'})}).then(r=>r.json());
+    if(!k||!k.key)throw new Error('no key');
+    let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.key)});
+    const j=sub.toJSON();await rpc('push_save',{p_pid:myPid(),p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});
+    lsS('kg-push','1');vsNotifyRender();}
+  catch(err){e.innerHTML='Couldn’t turn on alerts ('+esc(err.message||err)+').';}}
+
+/* ================= Tally Rally board ================= */
+const R6={play:true,n:6,doms:[],at:[],rot:[],pins:[],B:null,tray:$('vTray'),rows:[],cols:[],hand:[],done:false};
+let rallyPassArm=false;
+function rallyRender(){const g=VS,n=6;R6.doms=g.doms.map(d=>({va:d[0],vb:d[1]}));R6.rows=g.rows;R6.cols=g.cols;
+  R6.at=R6.doms.map(()=>null);R6.pins=[];g.board.forEach(p=>{R6.at[p.i]={a:p.a,b:p.b,va:p.va,vb:p.vb};R6.pins.push(p.i);});
+  if(R6.rot.length!==R6.doms.length)R6.rot=R6.doms.map(()=>0);
+  R6.hand=g.me?g.hand.slice():[];R6.done=!vsMyTurn()||!g.joined&&g.board.length>0;
+  R6.B=buildBoard($('vBoardWrap'),n);rallyPassArm=false;draw(R6);rallyDecor();}
+function rallyDecor(){const g=VS;g.board.forEach(p=>{const el=R6.B.board.querySelector('.dom[data-i="'+p.i+'"]');if(el){el.classList.add('by'+p.by);if(g.last&&g.last.i===p.i&&g.last.kind==='move')el.classList.add('lastmv');}});}
+function rallyCells(){const c=new Array(36).fill(-1);R6.at.forEach(d=>{if(d){c[d.a]=d.va;c[d.b]=d.vb;}});return c;}
+function rallyCheck(cells,a,b,va,vb){const n=6;const c=cells.slice();if(c[a]>=0||c[b]>=0)return null;c[a]=va;c[b]=vb;let bonus=0;
+  const ls=[...new Set(['r'+Math.floor(a/n),'r'+Math.floor(b/n),'c'+a%n,'c'+b%n])];
+  for(const l of ls){const k=+l.slice(1);let s=0,f=0;for(let j=0;j<n;j++){const x=l[0]==='r'?k*n+j:j*n+k;if(c[x]>=0){s+=c[x];f++;}}
+    const t=l[0]==='r'?R6.rows[k]:R6.cols[k];if(s>t||(f===n&&s!==t))return null;if(f===n)bonus+=t;}
+  return {pts:va+vb+bonus,bonus};}
+function rallyPending(){return R6.hand.filter(i=>R6.at[i]);}
+function rallyAnyMove(){const base=new Array(36).fill(-1);VS.board.forEach(p=>{base[p.a]=p.va;base[p.b]=p.vb;});
+  for(const i of R6.hand){const d=R6.doms[i];for(let a=0;a<36;a++)for(const b of [a+1,a+6]){if(b>=36||(b===a+1&&a%6===5))continue;
+    if(rallyCheck(base,a,b,d.va,d.vb)||rallyCheck(base,a,b,d.vb,d.va))return true;}}return false;}
+R6.moved=()=>{const p=rallyPending();if(p.length>1){const keep=p.find(i=>i!==R6.pend);p.forEach(i=>{if(i!==keep)R6.at[i]=null;});}R6.pend=rallyPending()[0];rallyPassArm=false;};
+R6.onChange=st=>{if(!VS||VS.game!=='rally')return;const g=VS,info=$('vsInfo'),play=$('vsPlay'),pass=$('vsPass');
+  const mine=vsMyTurn()&&(g.joined||g.board.length===0);
+  play.hidden=pass.hidden=!mine;$('vTray').hidden=$('vTrayHead').hidden=!g.me||g.status==='done';
+  const bagTxt='Bag '+g.bag+' · '+(g.me?vsName(vsOpp())+' holds '+g.opp:'');
+  if(!mine){info.textContent=g.status==='done'?'':bagTxt;play.disabled=true;setTimeout(rallyDecor,0);return;}
+  const p=rallyPending();
+  if(!p.length){play.disabled=true;play.textContent='Play';
+    info.textContent=rallyAnyMove()?'Drag a domino onto the board. '+bagTxt:'No domino fits anywhere. You have to pass. '+bagTxt;setTimeout(rallyDecor,0);return;}
+  const d=R6.at[p[0]],base=new Array(36).fill(-1);g.board.forEach(x=>{base[x.a]=x.va;base[x.b]=x.vb;});
+  const r=rallyCheck(base,d.a,d.b,d.va,d.vb);
+  play.disabled=!r;play.textContent=r?'Play +'+r.pts:'Play';
+  info.textContent=r?(r.bonus?'🎯 Finishes a line! +'+r.bonus+' bonus':'Scores '+r.pts+'. Drag it to try another spot.'):'That spot goes over a number, or a full line doesn’t add up.';
+  setTimeout(rallyDecor,0);};
+$('vsPlay').onclick=async()=>{const p=rallyPending();if(p.length!==1)return;const i=p[0],d=R6.at[i],b=$('vsPlay');b.disabled=true;
+  try{const r=await rpc('vs_rally_move',{p_code:VS.code,p_pid:myPid(),p_ver:VS.ver,p_i:i,p_a:d.a,p_b:d.b,p_va:d.va,p_vb:d.vb});vsPing();
+    await openMatch(VS.code,true);$('vsMsg').className='msg ok';$('vsMsg').textContent=(r.bonus?'🎯 Line finished! ':'')+'+'+r.pts+'. '+(VS.status==='done'?'':VS.joined?'Now it’s '+vsName(vsOpp())+'’s turn.':'Send the link so a friend can take their turn.');}
+  catch(e){$('vsMsg').className='msg bad';$('vsMsg').textContent=e.message;b.disabled=false;}};
+$('vsPass').onclick=async()=>{if(!rallyPassArm){rallyPassArm=true;$('vsInfo').textContent='Tap Pass again to skip your turn.'+(rallyAnyMove()?' (You still have a move.)':'');return;}
+  try{await rpc('vs_rally_pass',{p_code:VS.code,p_pid:myPid(),p_ver:VS.ver});vsPing();await openMatch(VS.code,true);}catch(e){$('vsMsg').className='msg bad';$('vsMsg').textContent=e.message;}};
+
+/* ================= LineUp Volley ================= */
+function volleyRender(){const g=VS,me=g.me,rs=g.rounds,box=$('vsRounds');let h='';
+  for(let v=0;v*2<rs.length;v++){const a=rs[2*v],b=rs[2*v+1];
+    const cell=(r)=>{if(!r)return '…';const solver=3-r.m;const who=solver===me?'You':esc(vsName(solver));return r.secs!=null?who+' '+fmt(r.secs)+(r.hints?' +'+r.hints+'💡':''):who+' solving…';};
+    let tag='';if(b&&b.win!=null){tag=b.win===0?'<span class="w t">tie</span>':b.win===me?'<span class="w">you</span>':me?'<span class="w l">'+esc(vsName(b.win))+'</span>':'<span class="w">'+esc(vsName(b.win))+'</span>';}
+    h+='<div class="vsRound"><span><b>Volley '+(v+1)+'</b><br><small>'+cell(a)+' · '+cell(b)+'</small></span>'+tag+'</div>';}
+  box.innerHTML=h;
+  const act=$('vsAct'),last=rs[rs.length-1];act.hidden=true;
+  if(!vsMyTurn())return;
+  if(last&&last.m!==me&&last.secs==null&&last.data){act.hidden=false;act.textContent='🔠 Solve '+vsName(vsOpp())+'’s LineUp';act.onclick=volleySolve;}
+  else{act.hidden=false;act.textContent='✏️ Make a LineUp for '+vsName(vsOpp());act.onclick=()=>{VSMAKE={kind:'turn',code:VS.code,ver:VS.ver};goMaker('lineup');vsMakeUI();};}}
+function volleySolve(){const g=VS,k=g.rounds.length-1,r=g.rounds[k];let o;try{o=wDecode(r.data);}catch(e){$('vsMsg').className='msg bad';$('vsMsg').textContent='That puzzle looks broken.';return;}
+  clearTimeout(VSPOLL);$('vsView').hidden=true;
+  wStart(o,vsName(vsOpp()),'',{vs:{code:g.code,k,ver:g.ver}});
+  $('pFromLine').innerHTML='<b>'+esc(vsName(vsOpp()))+'</b>’s LineUp · Volley '+(Math.floor(k/2)+1)+'. The clock is running!';
+  $('pBack').hidden=false;$('pBack').textContent='‹ Back to the game';pTimer();window.scrollTo(0,0);}
+async function vsSolved(){const v=P.vs,box=$('dVs');box.hidden=false;$('dVsLine').textContent='Saving your time…';$('dVsGo').hidden=true;
+  try{const r=await rpc('vs_volley_solve',{p_code:v.code,p_pid:myPid(),p_ver:v.ver,p_secs:P.secs,p_hints:P.hints});lsS('vs-t0-'+v.code+'-'+v.k,'');
+    const g=await rpc('vs_get',{p_code:v.code,p_pid:myPid()});VS=g;const opp=vsName(vsOpp());
+    if(r.done){vsPing();$('dVsLine').textContent='That’s the match! '+g.n1+' '+g.s1+' – '+g.s2+' '+g.n2;$('dVsGo').hidden=false;$('dVsGo').textContent='See the result';$('dVsGo').onclick=()=>{P.vs=null;openMatch(v.code);};}
+    else{$('dVsLine').textContent='Score: you '+g['s'+g.me]+' – '+g['s'+(3-g.me)]+' '+opp+'. Now make one for '+opp+'.';$('dVsGo').hidden=false;$('dVsGo').textContent='✏️ Make a LineUp for '+opp;
+      $('dVsGo').onclick=()=>{VSMAKE={kind:'turn',code:v.code,ver:g.ver};P.vs=null;goMaker('lineup');vsMakeUI();};}}
+  catch(e){$('dVsLine').textContent='Couldn’t save your time ('+e.message+').';$('dVsGo').hidden=false;$('dVsGo').textContent='Back to the game';$('dVsGo').onclick=()=>{P.vs=null;openMatch(v.code);};}}
+function vsMakeUI(){if(!VSMAKE)return;$('title').textContent='LineUp Volley';$('tagline').textContent=VSMAKE.kind==='new'?'Make your first LineUp. Then send the link.':'Make one for '+(VS?vsName(vsOpp()):'your friend')+'.';
+  $('mkBack').textContent=VSMAKE.kind==='new'?'‹ Cancel':'‹ Back to the game';}
+async function vsSendMade(){const b=$('bSend');b.disabled=true;const nm=$('iName').value.trim()||savedName();if(nm)lsS('hd-name',JSON.stringify(nm));
+  try{let code;
+    if(VSMAKE.kind==='new')code=await rpc('vs_volley_create',{p_pid:myPid(),p_name:nm,p_size:W.n,p_data:W.locked});
+    else{await rpc('vs_volley_make',{p_code:VSMAKE.code,p_pid:myPid(),p_ver:VSMAKE.ver,p_data:W.locked});code=VSMAKE.code;VS={code};vsPing();}
+    VSMAKE=null;b.disabled=false;$('mkBack').textContent='‹ Choose a game';await openMatch(code);
+    $('vsMsg').className='msg ok';$('vsMsg').textContent=VS.joined?'Sent! Now it’s '+vsName(vsOpp())+'’s turn.':'Ready! Send the link to a friend.';}
+  catch(e){b.disabled=false;$('sendMsg').className='msg bad';$('sendMsg').textContent='Couldn’t send ('+e.message+').';}}
+
 /* ---------- start ---------- */
 const q=new URLSearchParams(location.search);
 mReset();mTrayShow(false);
 function fail(msg){showPicker();$('tagline').textContent=msg;loadMine();}
-if(q.get('c')){const code=q.get('c').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);$('tagline').textContent='Loading the puzzle…';
+if(q.get('m')){loadMine();openMatch(q.get('m'));}
+else if(q.get('c')){const code=q.get('c').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);$('tagline').textContent='Loading the puzzle…';
   rpc('make_get',{p_code:code,p_pid:myPid()}).then(g=>{if(!g)throw new Error('not found');$('tagline').textContent='Build one. Stump a friend.';
     const o={code:g.code,mine:g.mine,solves:g.solves||[]};if(g.game==='lineup')wStart(wDecode(g.data),g.by||'',g.note||'',o);else pStart(decode(g.data),g.by||'',g.note||'',o);})
   .catch(()=>fail('We couldn’t find that puzzle. Make a new one!'));}
 else if(q.get('p')){try{if(q.get('g')==='lineup')wStart(wDecode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60),{});else pStart(decode(q.get('p')),(q.get('by')||'').slice(0,16),(q.get('m')||'').slice(0,60));}
   catch(e){fail('That puzzle link looks broken. Make a new one!');}}
-else{loadMine();if(location.hash==='#mine'){MODE=q.get('g')||null;showMine();}else if(q.get('g'))goMaker(q.get('g'));else showPicker();}
-window.__mk={M,P,W,get GP(){return GP;},encode,decode,wEncode,wDecode,goMaker,showPicker};
+else{loadMine();loadVsMine();if(location.hash==='#vs')setTimeout(()=>{const h=$('vsH');if(h)h.scrollIntoView({block:'start'});},300);if(location.hash==='#mine'){MODE=q.get('g')||null;showMine();}else if(q.get('g'))goMaker(q.get('g'));else showPicker();}
+window.__mk={get VS(){return VS;},R6,openMatch,rallyBoard,M,P,W,get GP(){return GP;},encode,decode,wEncode,wDecode,goMaker,showPicker};
 })();
 </script>
 <script src="/names.js"></script>

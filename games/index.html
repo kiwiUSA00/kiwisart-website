@@ -170,9 +170,17 @@ section.mine:not(.on){display:none!important}
   <a class="mkmain" id="mkMain" href="/make/" aria-label="Make a Puzzle: build one and stump a friend">
   <span class="mkart" aria-hidden="true"><b class="d1"><i></i><i></i></b><b class="d2"><i></i><i></i></b><em class="lt">A</em></span>
   <span class="mktx"><small>Make &amp; send</small><b>✏️ Make a Puzzle</b><span>Build one. Stump a friend.</span></span></a>
-  <span class="mkpick"><a href="/make/?g=tally">🎲 Tally</a><a href="/make/?g=lineup">🔠 LineUp</a></span>
+  <span class="mkpick"><a href="/make/?g=tally">🎲 Tally</a><a href="/make/?g=lineup">🔠 LineUp</a><a href="/make/#vs" id="mkVs">🆚 Play a friend</a></span>
   <span class="mkbadge" id="mkBadge" hidden></span>
 </div>
+<script>
+/* "Your turn" on the Make a Puzzle card for Tally Rally / LineUp Volley games */
+(function(){try{if(!localStorage.getItem('ka-vs'))return;var p=localStorage.getItem('hd-pid')||'';if(p.charAt(0)==='"')p=JSON.parse(p);if(!p)return;
+ var U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
+ fetch(U+'/rest/v1/rpc/vs_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:p})})
+ .then(function(r){return r.ok?r.json():[];}).then(function(l){var t=(l||[]).filter(function(g){return g.myturn;});if(!t.length)return;
+  var a=document.getElementById('mkVs');a.textContent='🆚 Your turn ('+t.length+')';a.classList.add('turn');a.href=t.length===1?'/make/?m='+t[0].code:'/make/#vs';}).catch(function(){});}catch(e){}})();
+</script>
 <script>
 /* "N new" on the Make a Puzzle card when friends have solved this player's puzzles */
 (function(){try{if(!localStorage.getItem('ka-make-sent'))return;var p=localStorage.getItem('hd-pid')||'';if(p.charAt(0)==='"')p=JSON.parse(p);if(!p)return;
@@ -197,7 +205,7 @@ section.mine:not(.on){display:none!important}
 .mktx b{font:900 1.05rem var(--body)}.mktx span{font:600 .82rem var(--body)}
 .mkcard{position:relative}.mkbadge{position:absolute;top:-10px;right:12px;background:#d6382d;color:#fff;border:2px solid #141414;border-radius:999px;padding:1px 9px;font:800 .75rem var(--body)}
 .mkmain{flex:1 1 200px;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;min-width:0}
-.mkpick{display:flex;gap:6px;flex:none}.mkpick a{padding:7px 12px;border-radius:999px;background:#141414;color:#fff;font:800 .82rem var(--body);text-decoration:none;white-space:nowrap}
+.mkpick{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:58%}.mkpick a.turn{background:#f2b300;color:#141414;box-shadow:0 0 0 2px #141414}.mkpick a{padding:7px 12px;border-radius:999px;background:#141414;color:#fff;font:800 .82rem var(--body);text-decoration:none;white-space:nowrap}
 .mkart .lt{position:absolute;right:-2px;top:-4px;width:22px;height:22px;display:grid;place-items:center;border:1.5px solid #141414;border-radius:6px;background:#6cc36c;color:#141414;font:900 .8rem var(--body);font-style:normal;transform:rotate(10deg)}
 .mkgo{flex:none;padding:7px 14px;border-radius:999px;background:#141414;color:#fff;font:800 .85rem var(--body)}
 </style>
