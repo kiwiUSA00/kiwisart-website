@@ -983,7 +983,7 @@ $('vsGoBtn').onclick=async()=>{const nm=$('vsNm').value.replace(/[<>]/g,'').trim
 /* --- your games list (picker) --- */
 async function loadVsMine(){if(!myPid())return;try{const l=await rpc('vs_mine',{p_pid:myPid()});VSMINE=Array.isArray(l)?l:[];}catch(e){return;}drawVsMine();}
 function vsRow(g){const me=g.me,on=g.n1||'Friend',tw=g.n2||'(waiting for a friend)',opp=me===1?tw:on,ms=me===1?g.s1:g.s2,os=me===1?g.s2:g.s1;
-  const st=g.status==='done'?(ms>os?'🏆 You won':ms<os?'You lost':'Tie'):g.myturn?'<span class="turnpill">Your turn</span>':!g.n2?'📨 Invite':'Their turn';
+  const st=g.status==='done'?(ms>os?'🏆 You won':ms<os?'You lost':'Tie'):g.myturn?'<span class="turnpill">Your turn</span>':!g.n2?(lsG('vs-sent-'+g.code)?'👋 Nudge':'📨 Invite'):'Their turn';
   return '<a class="vgm" href="?m='+g.code+'"><span>'+(g.game==='rally'?'🎲 ':'🏓 ')+'vs '+esc(opp)+' <small>'+VG[g.game]+' · '+ms+'–'+os+' · '+ago(g.updated_at)+'</small></span><span>'+st+'</span></a>';}
 function drawVsMine(){mineBarUpdate();const box=$('vsList');if(!VSMINE.length){box.innerHTML='';return;}
   const mt=VSMINE.filter(g=>g.myturn),show=(mt.length?mt:VSMINE).slice(0,3);
@@ -1022,17 +1022,26 @@ function vsRender(){const g=VS;if(!g)return;const me=g.me;if(me)lsS('ka-vs','1')
   else if(vsMyTurn())m.innerHTML='<b>Your turn.</b>';
   else m.textContent=g.joined?'Waiting for '+vsName(vsOpp())+'…':'Waiting for a friend to join…';
   // invite while seat 2 is empty
-  const inv=me===1&&!g.joined;$('vsInvite').hidden=!inv;
-  if(inv){$('vsInvT').textContent='📨 Invite a friend';$('vsInvL').textContent=g.game==='rally'?'You can play your first move now. Send the link: the first person to open it plays you.':'Your first LineUp is ready. Send the link: the first person to open it plays you.';
-    $('vsUrl').value=vsLink(g.code);$('vsShare').textContent='📨 Send the link';$('vsShare').onclick=vsInvite;}
+  // invite (nobody joined yet) or nudge (it's their turn)
+  const unj=me===1&&!g.joined,their=me>0&&g.joined&&g.status==='play'&&!vsMyTurn(),sent=!!lsG('vs-sent-'+g.code);
+  $('vsInvite').hidden=!(unj||their);$('vsShareMsg').textContent='';
+  if(unj){$('vsInvT').textContent=sent?'👋 Nudge your friend':'📨 Invite a friend';
+    $('vsInvL').textContent=sent?'Nobody has opened your link yet. Send it again, or to someone else. The first person to open it plays you.':g.game==='rally'?'You can play your first move now. Send the link: the first person to open it plays you.':'Your first LineUp is ready. Send the link: the first person to open it plays you.';
+    $('vsUrl').parentElement.hidden=false;$('vsUrl').value=vsLink(g.code);$('vsShare').textContent=sent?'👋 Send it again':'📨 Send the link';$('vsShare').onclick=vsInvite;}
+  else if(their){const o=vsName(vsOpp());$('vsInvT').textContent='👋 Nudge '+o;
+    $('vsInvL').textContent='It’s '+o+'’s turn. Waiting a while? Send them a nudge.';
+    $('vsUrl').parentElement.hidden=true;$('vsShare').textContent='👋 Nudge '+o;$('vsShare').onclick=vsInvite;}
   $('vsRally').hidden=g.game!=='rally';$('vsVolley').hidden=g.game!=='volley';
   if(g.game==='rally')rallyRender();else volleyRender();
   vsEndRender();vsNotifyRender();
   $('vsHow').textContent=g.game==='rally'?'How it works: on your turn, place one domino. Rows and columns can’t go over their number, and a full line must hit it exactly. You score the pips you place, plus the line’s number when you finish a row or column. Two passes in a row end the game; dominoes left in your hand count against you.':
     'How it works: make a LineUp for your friend and solve theirs. In each volley, the quicker solver (each hint adds 30 seconds) wins the point. First to 3 points, or the most after 5 volleys.';}
-async function vsInvite(){const url=vsLink(VS.code),nm=savedName()||'A friend';
-  const how=await share(nm+' challenged you to '+VG[VS.game]+' '+(VS.game==='rally'?'🎲':'🏓')+' Your move!',url,$('vsShareMsg'));
-  if(how==='shared'){$('vsShareMsg').className='msg ok';$('vsShareMsg').textContent='Sent ✓ You’ll see it here when they join.';}}
+async function vsInvite(){const g=VS,url=vsLink(g.code),nm=savedName()||'A friend',em=g.game==='rally'?'🎲':'🏓';
+  const joined=g.joined,o=vsName(vsOpp());
+  const text=joined?'Your move, '+o+'! It’s your turn in '+VG[g.game]+' '+em:nm+' challenged you to '+VG[g.game]+' '+em+' Your move!';
+  const how=await share(text,url,$('vsShareMsg'));
+  if(how==='shared'||how==='copied'){if(!joined){lsS('vs-sent-'+g.code,'1');vsRender();}
+    $('vsShareMsg').className='msg ok';$('vsShareMsg').textContent=how==='copied'?'Link copied. Paste it to your friend.':joined?'Nudge sent ✓':'Sent ✓ You’ll see it here when they join.';}}
 $('vsCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('vsUrl').value);$('vsCopy').textContent='Copied ✓';}catch(e){$('vsUrl').select();}};
 $('vsBack').onclick=()=>{clearTimeout(VSPOLL);VS=null;try{history.replaceState(null,'',location.pathname);}catch(e){}$('vsView').hidden=true;showPicker();mineBarUpdate();loadVsMine();};
 function vsPoll(){clearTimeout(VSPOLL);if(!VS||VS.status==='done'||vsMyTurn()&&VS.joined)return;
