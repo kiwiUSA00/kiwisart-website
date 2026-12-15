@@ -86,7 +86,7 @@
     m.innerHTML = `<div class="sh" role="dialog" aria-modal="true" aria-labelledby="kaYouT">
   <div class="hd"><div class="av">${initial()}</div><div><b id="kaYouT">${name ? esc(name) : 'You'}</b><small>${name ? 'Your player name' : 'Pick a name to get started'}</small></div><button class="x" type="button" aria-label="Close">✕</button></div>
   <div class="bx"><h4>Your streaks</h4><div class="st"><div><b>🔥 ${s.d5}</b><span>Daily 5 streak</span></div><div><b>${s.best}</b><span>Best streak</span></div><div><b>${s.played}</b><span>Played today</span></div></div>${s.sent ? `<p>You’ve sent ${s.sent} challenge${s.sent === 1 ? '' : 's'}.</p>` : ''}</div>
-  <div class="bx"><h4>✏️ Your puzzles</h4><p>${(localStorage.getItem('ka-make-sent')||localStorage.getItem('hd-name')) ? 'See who solved the puzzles you made.' : 'Make a puzzle and send it to a friend.'} <a href="/make/${(localStorage.getItem('ka-make-sent')||localStorage.getItem('hd-name')) ? '#mine' : ''}" style="color:inherit;font-weight:800">${(localStorage.getItem('ka-make-sent')||localStorage.getItem('hd-name')) ? 'Open your puzzles ›' : 'Make a Puzzle ›'}</a></p></div>
+  <div class="bx" id="kaMine"><h4>✏️ Your puzzles &amp; games</h4><p>${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? 'Games with friends and the puzzles you sent, all in one place.' : 'Make a puzzle for a friend, or play one in turns.'} <a href="/make/${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? '#mine' : ''}" style="color:inherit;font-weight:800">${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? 'Open ›' : 'Make or play ›'}</a></p><p id="kaMineN" hidden></p></div>
   <div class="bx"><h4>Your name</h4><form class="row" id="kaNameF"><input id="kaNameI" maxlength="16" placeholder="Your name" autocomplete="nickname" value="${esc(name)}"><button class="bt" type="submit">Save</button></form>
     <p>Friends see it on your challenges. Your scores are saved under this name too, for leaderboards later.</p><p class="msg" id="kaNameM"></p></div>
   <div class="bx"><h4>Your player code</h4><div id="kaCode"><p>${name ? 'Loading…' : 'You get a code after your first solve with a name.'}</p></div>
@@ -96,6 +96,13 @@
     const close = () => { m.remove(); document.body.style.overflow = ''; const b = document.getElementById('kaAcct'); if (b) b.innerHTML = initial(); };
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.x')) close(); });
     document.addEventListener('keydown', function k(e){ if (e.key === 'Escape'){ close(); document.removeEventListener('keydown', k); } });
+    if (localStorage.getItem('ka-vs')) { try { let pid = localStorage.getItem('hd-pid') || ''; if (pid.charAt(0) === '"') pid = JSON.parse(pid);
+      const K = 'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
+      if (pid) fetch('https://azdlmhgpjdasrcuoboia.supabase.co/rest/v1/rpc/vs_mine', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pid: pid }) })
+        .then(r => r.ok ? r.json() : []).then(l => { const e = document.getElementById('kaMineN'); if (!e || !Array.isArray(l) || !l.length) return;
+          const t = l.filter(g => g.myturn).length, a = l.filter(g => g.status === 'play').length;
+          e.hidden = false; e.innerHTML = (t ? `<b>🆚 ${t} game${t === 1 ? '' : 's'} waiting on you.</b> ` : '') + `${a} game${a === 1 ? '' : 's'} in play, ${l.length - a} finished.`; }).catch(() => {});
+    } catch(e){} }
     const P = window.kaPlayer;
     if (P && name) P.me().then(r => { const c = document.getElementById('kaCode'); if (!c) return;
         c.innerHTML = r && r.code ? `<div class="code">${esc(r.code)}</div><p>Use this code to link your phone and computer${r.devices > 1 ? ` (linked on ${r.devices} devices)` : ''}. Keep it private.</p>` : '<p>You get a code after your first solve with a name.</p>'; })

@@ -218,7 +218,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
  <div class="top"><a id="bMore" class="backpill" href="/games/">‹ More games</a></div>
  <div class="eyebrow" style="margin-top:14px">Games</div><h1 id="title">Make a Puzzle</h1>
  <p class="tag" id="tagline">Build one. Stump a friend.</p>
- <a class="minebar" id="mineBar" href="#mine" hidden><span>📬 Your puzzles <b id="mineCount"></b></span><span><span class="newpill" id="mineNew" hidden></span> ›</span></a>
+ <a class="minebar" id="mineBar" href="#mine" hidden><span>📬 Your puzzles &amp; games <b id="mineCount"></b></span><span><span class="turnpill" id="mineTurn" hidden></span> <span class="newpill" id="mineNew" hidden></span> ›</span></a>
 
  <!-- PICK A GAME -->
  <section id="picker" hidden>
@@ -311,6 +311,9 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
  <section id="mineView" hidden>
   <button class="btn back" id="mineBack" type="button">‹ Make a puzzle</button>
   <p class="msg" id="mineMsg"></p>
+  <h3 class="eyebrow" style="margin:6px 0 8px">🆚 Your games</h3>
+  <div id="mineGames"></div>
+  <h3 class="eyebrow" style="margin:18px 0 8px">✏️ Puzzles you sent</h3>
   <div id="mineList"></div>
   <p class="lbnote" style="margin-top:14px">Deleting a puzzle removes it and its results. Links you sent stop working.</p>
  </section>
@@ -651,7 +654,7 @@ function seenAt(){return +lsG('ka-make-seen')||0;}
 let MINE=[];
 async function loadMine(){if(!myPid())return MINE;try{const l=await rpc('make_mine',{p_pid:myPid()});MINE=Array.isArray(l)?l:[];if(MINE.length)lsS('ka-make-sent','1');}catch(e){return MINE;}
   const seen=seenAt();let nNew=0;MINE.forEach(p=>(p.solves||[]).forEach(x=>{if(new Date(x.at).getTime()>seen)nNew++;}));
-  $('mineBar').hidden=!MINE.length;$('mineCount').textContent='('+MINE.length+')';$('mineNew').hidden=!nNew;$('mineNew').textContent=nNew+' new';
+  MINENEW=nNew;mineBarUpdate();
   return MINE;}
 function pzRow(p,seen){const sv=p.solves||[];
   const best=sv.slice().sort((a,b)=>(a.secs+a.hints*30)-(b.secs+b.hints*30))[0];
@@ -659,11 +662,15 @@ function pzRow(p,seen){const sv=p.solves||[];
   return '<div class="pzr" data-code="'+p.code+'"><a class="pz" href="?c='+p.code+'"><div class="t1"><span>'+(GNAME[p.game]||'Tally')+' · '+p.size+'×'+p.size+' · '+(p.level[0].toUpperCase()+p.level.slice(1))+' ›</span><small>sent '+ago(p.created_at)+'</small></div>'+
     '<div class="t2">'+(sv.length?(sv.length+' solved · best '+esc(best.name)+' '+fmt(best.secs)+'<br>'+who):'No solves yet.')+'</div></a>'+
     '<div class="acts"><button class="btn" type="button" data-act="share">📨 Send again</button><button class="btn del" type="button" data-act="del">🗑 Delete</button></div></div>';}
-function drawMine(){const seen=seenAt();
+let MINENEW=0;
+function mineBarUpdate(){const n=MINE.length+VSMINE.length,t=VSMINE.filter(g=>g.myturn).length;
+  $('mineBar').hidden=!n||!$('vsView').hidden||!$('mineView').hidden;$('mineCount').textContent='('+n+')';
+  $('mineTurn').hidden=!t;$('mineTurn').textContent=t+' your turn';$('mineNew').hidden=!MINENEW;$('mineNew').textContent=MINENEW+' new';}
+function drawMine(){const seen=seenAt();drawMineGames();
   $('mineList').innerHTML=MINE.length?MINE.map(p=>pzRow(p,seen)).join(''):'<p class="msg">No puzzles yet. Make one and send it to a friend!</p>';}
-async function showMine(){$('make').hidden=true;$('picker').hidden=true;$('play').hidden=true;$('mineView').hidden=false;mTrayShow(false);$('title').textContent='Your puzzles';$('tagline').hidden=true;
+async function showMine(){$('make').hidden=true;$('picker').hidden=true;$('play').hidden=true;$('vsView').hidden=true;$('mineView').hidden=false;$('mineBar').hidden=true;mTrayShow(false);$('title').textContent='Your puzzles & games';$('tagline').hidden=true;
   document.querySelector('.foot').hidden=false;window.scrollTo(0,0);
-  $('mineMsg').textContent=MINE.length?'':'Loading…';drawMine();await loadMine();$('mineMsg').textContent='';drawMine();
+  $('mineMsg').textContent=MINE.length?'':'Loading…';drawMine();await Promise.all([loadMine(),loadVsMine()]);$('mineMsg').textContent='';drawMine();
   lsS('ka-make-seen',String(Date.now()));$('mineNew').hidden=true;}
 function showMake(){if(MODE)goMaker(MODE,true);else showPicker();}
 function vsSendBox(){const on=!!VSMAKE;$('iNote').hidden=on;$('iNote').previousElementSibling.hidden=on;
@@ -689,7 +696,7 @@ $('mineList').addEventListener('click',async e=>{const b=e.target.closest('[data
   if(b.dataset.act==='del'){const a=row.querySelector('.acts');a.innerHTML='<span>Delete this puzzle and its results?</span><button class="btn" type="button" data-act="no">No</button><button class="btn del yes" type="button" data-act="yes">Delete</button>';return;}
   if(b.dataset.act==='no'){drawMine();return;}
   if(b.dataset.act==='yes'){b.disabled=true;try{await rpc('make_delete',{p_code:code,p_pid:myPid()});MINE=MINE.filter(x=>x.code!==code);drawMine();
-      $('mineBar').hidden=!MINE.length;$('mineCount').textContent='('+MINE.length+')';$('mineMsg').className='msg ok';$('mineMsg').textContent='Deleted.';}
+      mineBarUpdate();$('mineMsg').className='msg ok';$('mineMsg').textContent='Deleted.';}
     catch(err){$('mineMsg').className='msg bad';$('mineMsg').textContent='Couldn’t delete it. Try again.';b.disabled=false;}}});
 $('mineBack').onclick=()=>{history.replaceState(null,'',location.pathname+(MODE?'?g='+MODE:''));showMake();};
 window.addEventListener('hashchange',()=>{if(location.hash==='#mine')showMine();else if(!new URLSearchParams(location.search).get('c'))showMake();});
@@ -975,12 +982,18 @@ $('vsGoBtn').onclick=async()=>{const nm=$('vsNm').value.replace(/[<>]/g,'').trim
 
 /* --- your games list (picker) --- */
 async function loadVsMine(){if(!myPid())return;try{const l=await rpc('vs_mine',{p_pid:myPid()});VSMINE=Array.isArray(l)?l:[];}catch(e){return;}drawVsMine();}
-function drawVsMine(){const box=$('vsList');if(!VSMINE.length){box.innerHTML='';return;}
-  const mt=VSMINE.filter(g=>g.myturn).length;
-  box.innerHTML='<h3 class="eyebrow" style="margin:16px 0 8px">Your games'+(mt?' · '+mt+' your turn':'')+'</h3>'+VSMINE.slice(0,12).map(g=>{
-    const me=g.me,on=g.n1||'Friend',tw=g.n2||'(waiting)',opp=me===1?tw:on,ms=me===1?g.s1:g.s2,os=me===1?g.s2:g.s1;
-    const st=g.status==='done'?(ms>os?'You won':ms<os?'You lost':'Tie'):g.myturn?'<span class="turnpill">Your turn</span>':'Their turn';
-    return '<a class="vgm" href="?m='+g.code+'"><span>'+(g.game==='rally'?'🎲 ':'🏓 ')+'vs '+esc(opp)+' <small>'+VG[g.game]+' · '+ms+'–'+os+' · '+ago(g.updated_at)+'</small></span><span>'+st+'</span></a>';}).join('');}
+function vsRow(g){const me=g.me,on=g.n1||'Friend',tw=g.n2||'(waiting for a friend)',opp=me===1?tw:on,ms=me===1?g.s1:g.s2,os=me===1?g.s2:g.s1;
+  const st=g.status==='done'?(ms>os?'🏆 You won':ms<os?'You lost':'Tie'):g.myturn?'<span class="turnpill">Your turn</span>':!g.n2?'📨 Invite':'Their turn';
+  return '<a class="vgm" href="?m='+g.code+'"><span>'+(g.game==='rally'?'🎲 ':'🏓 ')+'vs '+esc(opp)+' <small>'+VG[g.game]+' · '+ms+'–'+os+' · '+ago(g.updated_at)+'</small></span><span>'+st+'</span></a>';}
+function drawVsMine(){mineBarUpdate();const box=$('vsList');if(!VSMINE.length){box.innerHTML='';return;}
+  const mt=VSMINE.filter(g=>g.myturn),show=(mt.length?mt:VSMINE).slice(0,3);
+  box.innerHTML='<h3 class="eyebrow" style="margin:16px 0 8px">'+(mt.length?'Your turn':'Your games')+'</h3>'+show.map(vsRow).join('')+
+    (VSMINE.length>show.length?'<a class="lbnote" href="#mine" style="display:block;text-align:right;color:inherit;font-weight:800">All your games ('+VSMINE.length+') ›</a>':'');}
+function drawMineGames(){const box=$('mineGames');if(!box)return;
+  if(!VSMINE.length){box.innerHTML='<p class="lbnote">No games yet. Start a <a href="?vs=rally" style="color:inherit;font-weight:800">Tally Rally</a> or a <a href="?vs=volley" style="color:inherit;font-weight:800">LineUp Volley</a> with a friend.</p>';return;}
+  const turn=VSMINE.filter(g=>g.myturn),wait=VSMINE.filter(g=>g.status==='play'&&!g.myturn),done=VSMINE.filter(g=>g.status==='done').slice(0,10);
+  const grp=(t,l)=>l.length?'<p class="lbnote" style="margin:8px 0 6px;font-weight:800">'+t+'</p>'+l.map(vsRow).join(''):'';
+  box.innerHTML=grp('Your turn',turn)+grp('Waiting for them',wait)+grp('Finished',done);}
 
 /* --- open / render a match --- */
 async function openMatch(code,quiet){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
@@ -1021,7 +1034,7 @@ async function vsInvite(){const url=vsLink(VS.code),nm=savedName()||'A friend';
   const how=await share(nm+' challenged you to '+VG[VS.game]+' '+(VS.game==='rally'?'🎲':'🏓')+' Your move!',url,$('vsShareMsg'));
   if(how==='shared'){$('vsShareMsg').className='msg ok';$('vsShareMsg').textContent='Sent ✓ You’ll see it here when they join.';}}
 $('vsCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('vsUrl').value);$('vsCopy').textContent='Copied ✓';}catch(e){$('vsUrl').select();}};
-$('vsBack').onclick=()=>{clearTimeout(VSPOLL);VS=null;try{history.replaceState(null,'',location.pathname);}catch(e){}$('vsView').hidden=true;$('mineBar').hidden=!MINE.length;showPicker();loadVsMine();};
+$('vsBack').onclick=()=>{clearTimeout(VSPOLL);VS=null;try{history.replaceState(null,'',location.pathname);}catch(e){}$('vsView').hidden=true;showPicker();mineBarUpdate();loadVsMine();};
 function vsPoll(){clearTimeout(VSPOLL);if(!VS||VS.status==='done'||vsMyTurn()&&VS.joined)return;
   VSPOLL=setTimeout(async()=>{if(!VS||$('vsView').hidden){return;}if(document.hidden){vsPoll();return;}
     try{const g=await rpc('vs_get',{p_code:VS.code,p_pid:myPid()});if(g&&g.ver!==VS.ver){VS=g;vsRender();}}catch(e){}vsPoll();},12000);}
