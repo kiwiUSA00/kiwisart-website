@@ -58,6 +58,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /overlap/
 Allow: /zilch/
 Allow: /shut/
 Allow: /rack/
@@ -112,6 +113,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /overlap/
 Allow: /zilch/
 Allow: /shut/
 Allow: /rack/
@@ -181,6 +183,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /overlap/
 Allow: /zilch/
 Allow: /shut/
 Allow: /rack/
