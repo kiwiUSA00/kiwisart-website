@@ -412,6 +412,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
 .tstreak[hidden]{display:none}
 .hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}.mkbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--gold)!important;color:#141414!important}
 .wmake{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:6px 14px;border-radius:999px;border:2px dashed var(--ink);font:800 .85rem var(--body);color:var(--ink);text-decoration:none}
+.wl.wlx{text-decoration:none;background:var(--card,#fff);color:var(--ink,#141414)}.wl.wlx.mk{background:#fff3c9!important;color:#141414!important;border-color:#141414!important}.wl.wlx.vs{background:#d9e0ff!important;color:#141414!important;border-color:#141414!important}.wl.wlx small,.wl.wlx .go{color:#141414!important;opacity:.8}
 </style>
 <style>html{background:var(--bg);min-height:100%;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}</style><style>/* level buttons: two per row, to leave room for ads */
 .welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
@@ -456,7 +457,6 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
   <p class="wcta" id="wCta" hidden>Today’s puzzles are ready. Pick a level.</p>
   <div class="wlevels" id="wLevels"></div>
   <div class="wrow"><button class="btn" id="wHow" type="button">How to play</button><button class="btn" id="wBoard" type="button" hidden>Leaderboard</button><button class="btn" id="wShare" type="button">Share</button></div>
-  <a class="wmake" href="/make/?g=tally">✏️ Make your own Tally for a friend ›</a>
   <button class="wremind" id="wRemind" type="button" hidden></button>
   <div class="wad" id="wAd"></div>
   <p class="wday" id="wDay" hidden></p>
@@ -1960,12 +1960,9 @@ function kDuel(A){
       const n=t.dataset.dsend||t.dataset.dplay;if(!n)return;m.remove();A.open(n);
       if(t.dataset.dsend){const c=A.cur();if(c&&c.lv===n&&c.st==='done')share();else setTimeout(()=>{const c2=A.cur();if(c2&&c2.lv===n&&c2.st==='done')toast('Tap 🎯 Challenge a friend');},700);}};}
   function home(){const box=A.homeBox();if(!box)return;let b=$('bDuelHome');if(b)b.remove();
-    if(A.on()){b=document.createElement('button');b.type='button';b.className='wl';b.id='bDuelHome';b.dataset.duel='1';
-      const any=A.levels.some(l=>['new','play'].includes(A.status(l.n)));
-      b.innerHTML='<span>🎯 Challenge a friend<small>'+(any?'Finish a level, then send it':'Send a friend today’s puzzle to beat')+'</small></span><span class="go">›</span>';
-      b.onclick=async ev=>{ev.stopPropagation();if(!GHOST){menu();return;}const l=A.levels.find(l=>A.status(l.n)==='new')||A.levels.find(l=>A.status(l.n)==='play');
-        if(!l){const dn=[...A.levels].reverse().find(l=>A.status(l.n)==='done');if(dn){toast('Tap 🎯 Challenge a friend');A.open(dn.n);}else toast('All revealed today. Come back tomorrow!');return;}
-        if(GHOST&&!getD(l.n)&&!(await pick(l.n)))return;A.open(l.n);if(!GHOST)toast('Finish it, then tap 🎯 Challenge a friend');};box.appendChild(b);}
+    box.querySelectorAll('.wlx').forEach(e=>e.remove());
+    [['/make/?g=tally','mk','✏️ Make a Tally','Build one for a friend'],['/make/?vs=rally','vs','🆚 Play a friend','Tally Rally · take turns']].forEach(([h,k,t,sm])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;
+      a.innerHTML='<span>'+t+'<small>'+sm+'</small></span><span class="go">›</span>';a.onclick=ev=>ev.stopPropagation();box.appendChild(a);});
     let bn=$('duBan');if(bn)bn.remove();if(!inc)return;const lv=A.levels.find(l=>l.n===inc.level);if(!lv)return;
     bn=document.createElement('div');bn.id='duBan';bn.className='duban';const s=A.status(lv.n),nm=esc(inc.name),sc=`${lv.t} in ${fmt(inc.secs)}${inc.hints?' · '+H(inc.hints):''}`;
     if(inc.day!==A.day())bn.innerHTML='<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>';

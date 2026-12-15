@@ -186,6 +186,7 @@ body:not(.welcoming) .welcome{display:none}
 
 .mkbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--gold)!important;color:#141414!important}
 .wmake{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:6px 14px;border-radius:999px;border:2px dashed var(--ink);font:800 .85rem var(--body);color:var(--ink);text-decoration:none}
+.wl.wlx{text-decoration:none;background:var(--card,#fff);color:var(--ink,#141414)}.wl.wlx.mk{background:#fff3c9!important;color:#141414!important;border-color:#141414!important}.wl.wlx.vs{background:#d9e0ff!important;color:#141414!important;border-color:#141414!important}.wl.wlx small,.wl.wlx .go{color:#141414!important;opacity:.8}
 </style><style>/* level buttons: two per row, to leave room for ads */
 .welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
 .welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
@@ -223,7 +224,6 @@ body:not(.welcoming) .welcome{display:none}
   <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
   <div class="wlevels" id="levels"></div>
   <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
-  <a class="wmake" href="/make/?g=lineup">✏️ Make your own LineUp for a friend ›</a>
   <div class="ad" id="ad1"></div>
   <p class="wday" id="dateline" hidden></p>
   <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
@@ -697,9 +697,8 @@ async function duFromHome(){if(!DU_GHOST){duMenu();return;}const lv=LV.find(l=>s
   if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap 🎯 Challenge a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
   if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap 🎯 Challenge a friend');}
 const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
-  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
-    const any=LV.some(l=>status(l)==='new'||status(l)==='play');
-    c.innerHTML='<span><b>🎯 Challenge a friend</b><small>'+(any?'Finish a level, then send it':'Send a friend today’s puzzle to beat')+'</small></span><span class="go">›</span>';c.onclick=duFromHome;box.appendChild(c);}
+  [['/make/?g=lineup','mk','✏️ Make a LineUp','Build one for a friend'],['/make/?vs=showdown','vs','🆚 Play a friend','LineUp Showdown · take turns']].forEach(([h,k,t,s])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;
+    a.innerHTML='<span><b>'+t+'</b><small>'+s+'</small></span><span class="go">›</span>';box.appendChild(a);});
   let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t}: ${duTgt(duIn)}`;
   if(duIn.day!==DAY)bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
