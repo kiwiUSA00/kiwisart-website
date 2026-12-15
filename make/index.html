@@ -314,7 +314,6 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 
  <!-- YOUR PUZZLES -->
  <section id="mineView" hidden>
-  <button class="btn back" id="mineBack" type="button">‹ Make a puzzle</button>
   <div class="mkq" aria-label="Start something new">
    <div><span class="eyebrow">✏️ Make a puzzle</span><span class="row"><a class="btn" href="?g=tally">🎲 Tally</a><a class="btn" href="?g=lineup">🔠 LineUp</a></span></div>
    <div><span class="eyebrow">🆚 Play a friend</span><span class="row"><a class="btn" href="?vs=rally">🎲 Rally</a><a class="btn" href="?vs=volley">🏓 Volley</a></span></div>
@@ -707,7 +706,7 @@ $('mineList').addEventListener('click',async e=>{const b=e.target.closest('[data
   if(b.dataset.act==='yes'){b.disabled=true;try{await rpc('make_delete',{p_code:code,p_pid:myPid()});MINE=MINE.filter(x=>x.code!==code);drawMine();
       mineBarUpdate();$('mineMsg').className='msg ok';$('mineMsg').textContent='Deleted.';}
     catch(err){$('mineMsg').className='msg bad';$('mineMsg').textContent='Couldn’t delete it. Try again.';b.disabled=false;}}});
-$('mineBack').onclick=()=>{history.replaceState(null,'',location.pathname+(MODE?'?g='+MODE:''));showMake();};
+
 window.addEventListener('hashchange',()=>{if(location.hash==='#mine')showMine();else if(!new URLSearchParams(location.search).get('c'))showMake();});
 
 
