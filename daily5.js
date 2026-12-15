@@ -1,8 +1,8 @@
-/* Daily 5 (kiwisart.com): Tally, Split, Sixes, LineUp and Blanks.
+/* Daily 5 (kiwisart.com): Tally, Split, Sixes, LineUp and Infill.
    Any level counts, but only a solved puzzle (not a revealed one). One streak for finishing all five each day.
    Used by the games hub (KD5.card) and by the five game pages (a small "next game" bar). Progress lives in this browser. */
 (function(){
-  const G=[{g:'tally',t:'Tally'},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'},{g:'lineup',t:'LineUp',pre:'kln1'},{g:'blanks',t:'Blanks',pre:'kbl1'}];
+  const G=[{g:'tally',t:'Tally'},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'},{g:'lineup',t:'LineUp',pre:'kln1'},{g:'infill',t:'Infill',pre:'kif1'}];
   const LV=['easy','medium','hard','insane'],EM={easy:'🟩',medium:'🟨',hard:'🟧',insane:'🟥'};
   const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
   const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
