@@ -210,6 +210,11 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
 .vgm small{display:block;font:600 .78rem var(--body);color:var(--mute)}
 .turnpill{background:var(--gold);color:#141414;border:2px solid #141414;border-radius:999px;padding:2px 10px;font:900 .75rem var(--body);white-space:nowrap}
 .vsEnd{text-align:center}.vsEnd h2{margin:4px 0}
+.mkq{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:0 3px 0 var(--ink);margin:4px 0 16px}
+.mkq>div{display:flex;flex-direction:column;gap:8px;padding:10px 12px;min-width:0}
+.mkq>div+div{border-left:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.mkq .row{gap:6px;flex-wrap:wrap}
+.mkq .btn{min-height:34px;padding:4px 11px;font-size:.82rem;text-decoration:none;display:inline-grid;place-items:center}
 .foot{text-align:center;color:var(--mute);font-size:.8rem;margin-top:22px}.foot a{color:inherit}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.shake{animation:shake .25s 2}
 </style></head><body>
@@ -310,6 +315,10 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
  <!-- YOUR PUZZLES -->
  <section id="mineView" hidden>
   <button class="btn back" id="mineBack" type="button">‹ Make a puzzle</button>
+  <div class="mkq" aria-label="Start something new">
+   <div><span class="eyebrow">✏️ Make a puzzle</span><span class="row"><a class="btn" href="?g=tally">🎲 Tally</a><a class="btn" href="?g=lineup">🔠 LineUp</a></span></div>
+   <div><span class="eyebrow">🆚 Play a friend</span><span class="row"><a class="btn" href="?vs=rally">🎲 Rally</a><a class="btn" href="?vs=volley">🏓 Volley</a></span></div>
+  </div>
   <p class="msg" id="mineMsg"></p>
   <h3 class="eyebrow" style="margin:6px 0 8px">🆚 Your games</h3>
   <div id="mineGames"></div>
