@@ -102,7 +102,7 @@ body:not(.welcoming) .welcome{display:none}
 /* game */
 /* Overlap: domino board with ringed stack squares */
 .ovw{--cs:52px;display:grid;grid-template-columns:auto auto;gap:6px 8px;justify-content:center;margin:6px auto 4px}
-.obd{position:relative;padding:5px;background:#22324f;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.obd{position:relative;isolation:isolate;padding:5px;background:#22324f;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
 .ogrid{display:grid;grid-template-columns:repeat(var(--n),var(--cs));grid-auto-rows:var(--cs)}
 .oc{margin:2px;border-radius:9px;background:#2f4469;position:relative}
 .oc.stk::after{content:"";position:absolute;inset:6px;border-radius:50%;border:3px dashed #f2b300;opacity:.9}
@@ -134,6 +134,9 @@ body:not(.welcoming) .welcome{display:none}
 .ot.spin .oin{animation:opop .3s}
 .og{position:fixed;z-index:200;pointer-events:none;opacity:.9;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .od.up{transform:translate(4px,-5px)}.od.up .oin{box-shadow:0 3px 0 #7d735a,0 8px 12px rgba(0,0,0,.45)}
+.oring{position:absolute;width:var(--cs);height:var(--cs);z-index:98;pointer-events:none}
+.oring::after{content:"";position:absolute;inset:5px;border-radius:50%;border:3.5px dashed #f2b300;box-shadow:0 0 0 2px rgba(20,20,20,.55),inset 0 0 0 2px rgba(20,20,20,.55);animation:oringp 1.6s ease-in-out infinite}
+@keyframes oringp{50%{transform:scale(.88)}}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -438,6 +441,8 @@ function render(){if(!oB)return;const p=S.p,n=p.n,cw=oB.cw,sh=oShown(),play=S.st
   const seen=new Array(p.N).fill(0);sh.z.forEach(i=>{const d=sh.at[i];if(!d)return;const up=[d.a,d.b].some(c=>p.cap[c]>1&&seen[c]>0);seen[d.a]++;seen[d.b]++;
     if(up){const el=oB.lay.querySelector('.od[data-i="'+i+'"]');if(el)el.classList.add('up');}});
   // stacked squares: show the combined number on top
+  // ◎ squares still waiting for their second half: ring drawn on top so it shows over a placed piece
+  p.stk.forEach(c=>{if(cnt[c]===1){const r=document.createElement('span');r.className='oring';r.style.left=(c%n)*cw+'px';r.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(r);}});
   p.stk.forEach(c=>{oB.cells[c].classList.toggle('two',cnt[c]===2);if(cnt[c]===2){let s=0;sh.at.forEach(d=>{if(d){if(d.a===c)s+=d.va;if(d.b===c)s+=d.vb;}});
     const b=document.createElement('span');b.className='osum';b.textContent=s;b.style.left=(c%n)*cw+'px';b.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(b);}});
   const sm=oSums(sh.at);
