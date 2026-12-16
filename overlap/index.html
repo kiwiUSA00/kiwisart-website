@@ -431,14 +431,16 @@ function oFixed(i){return S.p.lock.includes(i)||(S.hl||[]).includes(i);}
 function oOri(i,r){const [x,y]=S.p.doms[i];return r<2?{va:x,vb:y,v:r&1}:{va:y,vb:x,v:r&1};}
 function load(lv){const [st,sv]=baseState(lv);const p=st.p;
   st.at=sv&&sv.at?sv.at:p.sol.map((d,i)=>p.lock.includes(i)?{...d}:null);st.z=sv&&sv.z?sv.z:p.lock.slice();st.rot=sv&&sv.rot?sv.rot:p.sol.map(()=>Math.random()<.5?0:2);
-  st.hl=sv&&sv.hl||[];st.sel=null;st.flip=0;st.dr=null;st.mv=sv&&sv.mv||0;
+  st.hl=sv&&sv.hl||[];st.sel=null;st.flip=0;st.dr=null;
+  // keep the draw order in step with what's on the board (a piece missing from it would count but not show)
+  st.z=st.z.filter((i,k,a)=>st.at[i]&&a.indexOf(i)===k);st.at.forEach((d,i)=>{if(d&&!st.z.includes(i))st.z.push(i);});st.mv=sv&&sv.mv||0;
   // tray order: shuffled once per day so it isn't the answer order
   if(sv&&sv.ord)st.ord=sv.ord;else{const o=p.sol.map((_,i)=>i);let s=DAY*7+p.N;for(let i=o.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[o[i],o[j]]=[o[j],o[i]];}st.ord=o;}
   return st;}
 
 /* ===== Tally's way of placing: pick → tap a cell → the domino floats there, pivoting on that square;
    keep tapping it to spin it round the pivot (even past the edge); it sets itself down 1.5s after you stop ===== */
-function saveExtra(){return {at:S.at.map((d,k)=>d||(S.dr&&S.dr.i===k&&S.dr.snap)||null),z:S.z,rot:S.rot,hl:S.hl,mv:S.mv,ord:S.ord};}
+function saveExtra(){return {at:S.at.map((d,k)=>d||(S.dr&&S.dr.i===k&&S.dr.snap)||null),z:S.dr&&S.dr.snap&&!S.z.includes(S.dr.i)?S.z.concat([S.dr.i]):S.z,rot:S.rot,hl:S.hl,mv:S.mv,ord:S.ord};}
 function snapMine(){const at=S.at.map(d=>d&&{...d});if(S.dr&&S.dr.snap)at[S.dr.i]={...S.dr.snap};return {at,z:S.z.slice()};}
 function viewBoard(){}
 function doReveal(){oDrop();}
@@ -507,6 +509,8 @@ function oPos(el,d,cw){const n=S.p.n,a=Math.min(d.a,d.b),v=Math.abs(d.b-d.a)===n
 
 function render(){if(!oB)return;const p=S.p,n=p.n,cw=oB.cw,sh=oShown(),play=S.st==='play';
   oB.lay.innerHTML='';const cnt=oCount(sh.at,-1);
+  // every piece on the board is drawn, even if the draw order lost track of it
+  sh.at.forEach((d,i)=>{if(d&&!sh.z.includes(i))sh.z=[i].concat(sh.z);});
   sh.z.forEach((i,zi)=>{const d=sh.at[i];if(!d)return;const el=document.createElement('div');const fl=play&&sh.dr===i,fx=play&&!fl&&oFixed(i);
     el.className='od'+(fx?' fx':'')+(play&&!fx&&!fl?' live':'')+(fl?' float':'');el.dataset.i=i;el.style.zIndex=fl?60:2+zi;
     const first=d.a<d.b?d.va:d.vb,second=d.a<d.b?d.vb:d.va;el.innerHTML='<span class="oin">'+oHalf(first)+oHalf(second)+'</span>';
