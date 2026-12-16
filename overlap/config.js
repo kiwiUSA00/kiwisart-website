@@ -1,4 +1,4 @@
-// Tally Overlap settings
+// Tally Stack settings
 window.OVERLAP_CONFIG = {
   ads: false,        // set true once AdSense approves kiwisart.com
   adsTest: true,     // true = Google test ads
