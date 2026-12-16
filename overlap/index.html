@@ -116,7 +116,7 @@ body:not(.welcoming) .welcome{display:none}
 .ogrid{display:grid;grid-template-columns:repeat(var(--n),var(--cs));grid-auto-rows:var(--cs)}
 .oc{border-radius:10px;background:var(--tile);box-shadow:inset 0 0 0 2px var(--card);position:relative}
 .oc.stk::after{content:"";position:absolute;inset:7px;border-radius:50%;border:3px dashed #f2b300}
-.oc.tgt{outline:4px solid var(--ink);outline-offset:-4px;z-index:2}.oc.nogo{background:color-mix(in srgb,var(--bad) 35%,var(--tile))}
+.oc.tgt{outline:4px solid var(--ink);outline-offset:-4px;z-index:2}
 .olay{position:absolute;inset:6px;pointer-events:none}
 .od{position:absolute;width:calc(var(--cs)*2);height:var(--cs);padding:3px;box-sizing:border-box;pointer-events:auto;cursor:pointer}
 .od.v{width:var(--cs);height:calc(var(--cs)*2)}
@@ -125,20 +125,23 @@ body:not(.welcoming) .welcome{display:none}
 .oh{flex:1;display:grid;place-items:center;min-width:0;min-height:0;background:var(--ivory)}.oh+.oh{border-left:2px solid rgba(20,20,20,.55)}
 .od.v .oh+.oh,.ot.v .oh+.oh,.og.v .oh+.oh{border-left:0;border-top:2px solid rgba(20,20,20,.55)}
 .oh svg{width:80%;height:80%}.oh circle{fill:#141414}
-.od.live{touch-action:none}
+.od.live,.od.float{touch-action:none;user-select:none;-webkit-user-select:none}
+.od.float{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}.od.float .oin{outline:4px solid var(--ink);box-shadow:0 0 0 4px var(--c1)}
+.oh.pivot{position:relative}.oh.pivot::after{content:"";position:absolute;inset:6%;border:3px dashed var(--c1);border-radius:9px;pointer-events:none}
 .od.fx{cursor:default}.od.fx .oin{outline-width:3.5px}.od.fx .oin,.od.fx .oh{background:#dfe6ef}
 @media (prefers-color-scheme:dark){.od.fx .oin,.od.fx .oh{background:#c5cfdc}}
 .od.drag{opacity:.25}.od.pop .oin{box-shadow:0 0 0 5px #2fbf71,0 0 20px 8px rgba(47,191,113,.75);animation:opop .5s}
 @keyframes opop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:none}}
 .osum{position:absolute;width:var(--cs);height:var(--cs);display:grid;place-items:center;z-index:99;pointer-events:none;isolation:isolate;font:900 calc(var(--cs)*.3)/1 var(--body);color:#141414}
 .osum::before{content:"";position:absolute;z-index:-1;width:calc(var(--cs)*.56);height:calc(var(--cs)*.56);border-radius:50%;background:#f2b300;border:2.5px solid #141414;box-shadow:0 2px 0 #141414}
-.otrayh{display:flex;justify-content:center;gap:14px;align-items:baseline;margin:4px 0 8px;font:800 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.otray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 0 12px;--tw:76px}
-.ot{width:var(--tw);height:calc(var(--tw)/2);padding:0;border:0;background:none;touch-action:pan-y;cursor:pointer;transition:transform .12s}.ot.v{width:calc(var(--tw)/2);height:var(--tw)}
+.otrayh{display:flex;justify-content:center;gap:14px;align-items:baseline;margin:4px 0 0;font:800 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.otray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:calc(var(--tw)/4 + 2px) 0 calc(var(--tw)/4 + 12px);--tw:76px}
+.ot{position:relative;width:var(--tw);height:calc(var(--tw)/2);padding:0;border:0;background:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .12s}
+.ot.v .oin{position:absolute;z-index:6;left:50%;top:50%;width:calc(var(--tw)/2 - 3px);height:var(--tw);margin:calc(var(--tw)/-2) 0 0 calc((var(--tw)/2 - 3px)/-2)}
 .ot .oin{border-radius:9px}
 .ot[aria-pressed="true"]{transform:translateY(-3px)}.ot[aria-pressed="true"] .oin{box-shadow:0 0 0 5px var(--c1),0 6px 14px rgba(0,0,0,.25)}
 .ot.spin .oin{animation:opop .3s}
-.og{position:fixed;z-index:200;pointer-events:none;opacity:.9;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.og{position:fixed;z-index:200;pointer-events:none;opacity:.95;transform:scale(1.05);filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .od.up{transform:translate(4px,-5px)}.od.up .oin{box-shadow:0 3px 0 rgba(20,20,20,.4),0 8px 12px rgba(0,0,0,.4)}
 .oring{position:absolute;width:var(--cs);height:var(--cs);z-index:98;pointer-events:none}
 .oring::after{content:"";position:absolute;inset:5px;border-radius:50%;border:3.5px dashed #f2b300;box-shadow:0 0 0 2px rgba(20,20,20,.55),inset 0 0 0 2px rgba(20,20,20,.55);animation:oringp 1.6s ease-in-out infinite}
@@ -423,120 +426,158 @@ function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('b
   return {n,N,cap,stk,sol,lock:lk?lk.split(',').map(Number):[],rows,cols,doms:sol.map(d=>[d.va,d.vb])};});})();
 const OPIP=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]],OXY=[[22,22],[50,22],[78,22],[22,50],[50,50],[78,50],[22,78],[50,78],[78,78]];
 function oHalf(v){return '<span class="oh"><svg viewBox="0 0 100 100" aria-hidden="true">'+OPIP[v].map(k=>'<circle cx="'+OXY[k][0]+'" cy="'+OXY[k][1]+'" r="11"/>').join('')+'</svg></span>';}
-let oB=null,oDrag=null;
+let oB=null,oDragS=null,oArmT=null;
 function oFixed(i){return S.p.lock.includes(i)||(S.hl||[]).includes(i);}
 function oOri(i,r){const [x,y]=S.p.doms[i];return r<2?{va:x,vb:y,v:r&1}:{va:y,vb:x,v:r&1};}
 function load(lv){const [st,sv]=baseState(lv);const p=st.p;
   st.at=sv&&sv.at?sv.at:p.sol.map((d,i)=>p.lock.includes(i)?{...d}:null);st.z=sv&&sv.z?sv.z:p.lock.slice();st.rot=sv&&sv.rot?sv.rot:p.sol.map(()=>Math.random()<.5?0:2);
-  st.hl=sv&&sv.hl||[];st.mv=sv&&sv.mv||0;
+  st.hl=sv&&sv.hl||[];st.sel=null;st.flip=0;st.dr=null;st.mv=sv&&sv.mv||0;
   // tray order: shuffled once per day so it isn't the answer order
   if(sv&&sv.ord)st.ord=sv.ord;else{const o=p.sol.map((_,i)=>i);let s=DAY*7+p.N;for(let i=o.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[o[i],o[j]]=[o[j],o[i]];}st.ord=o;}
   return st;}
-$('oClr').addEventListener('click',oClearAll);
-function saveExtra(){return {at:S.at,z:S.z,rot:S.rot,hl:S.hl,mv:S.mv,ord:S.ord};}
-function snapMine(){return {at:S.at.map(d=>d&&{...d}),z:S.z.slice()};}
+
+/* ===== Tally's way of placing: pick → tap a cell → the domino floats there, pivoting on that square;
+   keep tapping it to spin it round the pivot (even past the edge); it sets itself down 1.5s after you stop ===== */
+function saveExtra(){return {at:S.at.map((d,k)=>d||(S.dr&&S.dr.i===k&&S.dr.snap)||null),z:S.z,rot:S.rot,hl:S.hl,mv:S.mv,ord:S.ord};}
+function snapMine(){const at=S.at.map(d=>d&&{...d});if(S.dr&&S.dr.snap)at[S.dr.i]={...S.dr.snap};return {at,z:S.z.slice()};}
 function viewBoard(){}
-function doReveal(){}
-function oShown(){if(S.st==='rev'&&!S.viewMine)return {at:S.p.sol,z:S.p.sol.map((_,i)=>i)};if(S.st==='rev'&&S.mine)return S.mine;return {at:S.at,z:S.z};}
+function doReveal(){oDrop();}
+function oShown(){if(S.st==='rev'&&!S.viewMine)return {at:S.p.sol,z:S.p.sol.map((_,i)=>i)};if(S.st==='rev'&&S.mine)return S.mine;
+  if(S.dr){const at=S.at.slice();at[S.dr.i]=oCells(S.dr);return {at,z:S.z.concat([S.dr.i]),dr:S.dr.i};}return {at:S.at,z:S.z};}
 function oCount(at,skip){const c=new Array(S.p.N).fill(0);at.forEach((d,i)=>{if(d&&i!==skip){c[d.a]++;c[d.b]++;}});return c;}
 function oSums(at){const n=S.p.n,r=new Array(n).fill(0),c=new Array(n).fill(0),rf=new Array(n).fill(0),cf=new Array(n).fill(0),need=new Array(n).fill(0),cneed=new Array(n).fill(0);
   S.p.cap.forEach((k,x)=>{need[Math.floor(x/n)]+=k;cneed[x%n]+=k;});
   at.forEach(d=>{if(!d)return;[[d.a,d.va],[d.b,d.vb]].forEach(([x,v])=>{r[Math.floor(x/n)]+=v;c[x%n]+=v;rf[Math.floor(x/n)]++;cf[x%n]++;});});
   return {r,c,rf,cf,need,cneed};}
+
+function oDirs(){const n=S.p.n;return [1,n,-1,-n];}
+function oOther(pv,d){const n=S.p.n,o=pv+d;if(o<0||o>=S.p.N)return -1;if(d===1&&pv%n===n-1)return -1;if(d===-1&&pv%n===0)return -1;return o;}
+/* where the floating domino sits: pivot square + the square it points at; past the edge it slides back in by one */
+function oCells(dr){const o=oOther(dr.pv,dr.fd);let P=dr.pv,O=o;if(o<0){P=dr.pv-dr.fd;O=dr.pv;}
+  const r=P<O?{a:P,b:O,va:dr.pvVal,vb:dr.oVal}:{a:O,b:P,va:dr.oVal,vb:dr.pvVal};r.P=P;return r;}
+function oDup(i,a,b){return S.at.some((d,j)=>d&&j!==i&&Math.min(d.a,d.b)===Math.min(a,b)&&Math.max(d.a,d.b)===Math.max(a,b));}
+function oOk(i,a,b){const c=oCount(S.at,i);return c[a]<S.p.cap[a]&&c[b]<S.p.cap[b]&&!oDup(i,a,b);}
+function oRoom(c){return oCount(S.at,-1)[c]<S.p.cap[c];}
+function oTrayRot(i){return S.sel===i?S.flip:(S.rot[i]&2);}
+function oStart(i,pv,pvVal,oVal,pref,snap){const cnt=oCount(S.at,i);let fd=0;
+  for(const d of (pref?[pref]:[]).concat(oDirs())){const c=oOther(pv,d);if(c>=0&&cnt[c]<S.p.cap[c]&&!oDup(i,pv,c)){fd=d;break;}}
+  if(!fd)for(const d of (pref?[pref]:[]).concat(oDirs())){if(oOther(pv,d)>=0){fd=d;break;}}
+  S.dr={i,pv,fd,pvVal,oVal,snap:snap||null};S.sel=null;startPlay();}
+function oArm(){clearTimeout(oArmT);oArmT=setTimeout(()=>{if(S&&S.dr&&!oDragS)oSettle();},1500);}
+function oRotate(){const d=S.dr;if(!d)return;const ds=oDirs();d.fd=ds[(ds.indexOf(d.fd)+1)%4];oArm();render();updateUI();}
+function oSettle(){const d=S.dr;if(!d)return true;clearTimeout(oArmT);const pl=oCells(d);delete pl.P;S.dr=null;
+  if(oOk(d.i,pl.a,pl.b)){S.at[d.i]=pl;S.z=S.z.filter(x=>x!==d.i);S.z.push(d.i);S.mv++;save();render();updateUI();oCheck();return true;}
+  // no room there: it goes back where it came from (never pushes another domino off)
+  if(d.snap){S.at[d.i]=d.snap;S.z=S.z.filter(x=>x!==d.i);S.z.push(d.i);}else{S.sel=d.i;}
+  save();render();updateUI();say('No room there.',1800);return false;}
+function oDrop(){const d=S&&S.dr;if(!d)return;clearTimeout(oArmT);if(d.snap){S.at[d.i]=d.snap;S.z=S.z.filter(x=>x!==d.i);S.z.push(d.i);}S.dr=null;}
+function oCellAt(x,y){if(!oB)return null;const r=oB.grid.getBoundingClientRect(),c=Math.floor((x-r.left)/oB.cw),w=Math.floor((y-r.top)/oB.cw);
+  return c<0||w<0||c>=S.p.n||w>=S.p.n?null:w*S.p.n+c;}
+function oTopAt(c){for(let k=S.z.length-1;k>=0;k--){const d=S.at[S.z[k]];if(d&&(d.a===c||d.b===c))return S.z[k];}return null;}
+function oTrayTap(i){if(S.st!=='play'||busy)return;oSettle();
+  if(S.sel===i)S.flip=(S.flip+1)%4;else{S.sel=i;S.flip=(S.rot[i]&2)+1;}
+  S.rot[i]=(S.rot[i]&2)|0;render();updateUI();const t=$('oTray').querySelector('[data-i="'+i+'"]');if(t)t.classList.add('spin');}
+/* a tap on the board: c = square tapped, own = the domino element tapped (if any) */
+function oBoardTap(c,own){if(S.st!=='play'||busy||c==null)return;
+  if(S.dr&&own===S.dr.i)return oDraftTap(c);
+  if(S.sel!=null&&oRoom(c)){const o=oOri(S.sel,S.flip);const i=S.sel;oSettle();oStart(i,c,o.va,o.vb,o.v?S.p.n:1);oArm();render();updateUI();return;}
+  const i=own!=null?own:oTopAt(c);
+  if(i==null){if(S.dr){oSettle();return;}say('Pick a domino from the tray first.',2200);return;}
+  if(oFixed(i)){say('That domino is fixed in place.',2200);return;}
+  oSettle();const q=S.at[i];if(!q)return;
+  // lift it so it floats on top, grounded on the square that was tapped, then spin it
+  const pv=(c===q.a||c===q.b)?c:q.a,pvVal=pv===q.a?q.va:q.vb,oVal=pv===q.a?q.vb:q.va,o=pv===q.a?q.b:q.a;
+  S.at[i]=null;S.z=S.z.filter(x=>x!==i);S.dr={i,pv,fd:o-pv,pvVal,oVal,snap:q};oRotate();}
+function oDraftTap(c){const d=S.dr,cl=oCells(d),O=cl.P===cl.a?cl.b:cl.a;
+  if(c===O){d.pv=O;d.fd=cl.P-O;const v=d.pvVal;d.pvVal=d.oVal;d.oVal=v;}
+  oRotate();}
+function oClearAll(){if(S.st!=='play'||busy)return;oDrop();let k=0;S.at.forEach((d,i)=>{if(d&&!oFixed(i)){S.at[i]=null;k++;}});
+  S.z=S.z.filter(i=>S.at[i]);S.sel=null;if(k)S.mv++;save();render();updateUI();}
+$('oClr').addEventListener('click',oClearAll);
+
 function build(){const p=S.p,n=p.n,w=$('oWrap');
   const cs=Math.max(32,Math.min(60,Math.floor((Math.min(innerWidth,460)-84)/n)));w.style.setProperty('--cs',cs+'px');w.style.setProperty('--n',n);
   w.innerHTML='<div class="obd"><div class="ogrid">'+Array.from({length:p.N},(_,c)=>'<div class="oc'+(p.cap[c]>1?' stk':'')+'" data-c="'+c+'"></div>').join('')+'</div><div class="olay"></div></div>'+
     '<div class="ors">'+'<span><b></b><small></small></span>'.repeat(n)+'</div><div class="ocs">'+'<span><b></b><small></small></span>'.repeat(n)+'</div>';
   oB={w,grid:w.querySelector('.ogrid'),lay:w.querySelector('.olay'),cells:[...w.querySelectorAll('.oc')],rs:[...w.querySelectorAll('.ors span')],cs:[...w.querySelectorAll('.ocs span')],cw:cs};
-  oB.lay.addEventListener('click',e=>{if(S.st!=='play'||busy||S.sel==null||!e.target.closest('.od.fx'))return;const br=oB.grid.getBoundingClientRect(),col=Math.floor((e.clientX-br.left)/oB.cw),row=Math.floor((e.clientY-br.top)/oB.cw);if(col>=0&&row>=0&&col<S.p.n&&row<S.p.n)oTapCell(row*S.p.n+col);});
-  oB.grid.addEventListener('click',e=>{const c=e.target.closest('.oc');if(c&&S.st==='play'&&!busy)oTapCell(+c.dataset.c);});
+  oB.grid.addEventListener('click',e=>{if(Date.now()-oDragEnd<350)return;const c=e.target.closest('.oc');if(c)oBoardTap(+c.dataset.c,null);});
+  oB.lay.addEventListener('click',e=>{const f=e.target.closest('.od.fx');if(f&&Date.now()-oDragEnd>350)oBoardTap(oCellAt(e.clientX,e.clientY),null);});
   render();}
 function oPos(el,d,cw){const n=S.p.n,a=Math.min(d.a,d.b),v=Math.abs(d.b-d.a)===n;el.style.left=(a%n)*cw+'px';el.style.top=Math.floor(a/n)*cw+'px';el.classList.toggle('v',v);}
+
 function render(){if(!oB)return;const p=S.p,n=p.n,cw=oB.cw,sh=oShown(),play=S.st==='play';
   oB.lay.innerHTML='';const cnt=oCount(sh.at,-1);
-  sh.z.forEach((i,zi)=>{const d=sh.at[i];if(!d)return;const el=document.createElement('div');const fx=play&&oFixed(i);
-    el.className='od'+(fx?' fx':'')+(play&&!fx?' live':'');el.dataset.i=i;el.style.zIndex=2+zi;
-    // halves drawn in board order (top/left first)
+  sh.z.forEach((i,zi)=>{const d=sh.at[i];if(!d)return;const el=document.createElement('div');const fl=play&&sh.dr===i,fx=play&&!fl&&oFixed(i);
+    el.className='od'+(fx?' fx':'')+(play&&!fx&&!fl?' live':'')+(fl?' float':'');el.dataset.i=i;el.style.zIndex=fl?60:2+zi;
     const first=d.a<d.b?d.va:d.vb,second=d.a<d.b?d.vb:d.va;el.innerHTML='<span class="oin">'+oHalf(first)+oHalf(second)+'</span>';
-    oPos(el,d,cw);if(play&&!fx)oGrab(el,i,true);oB.lay.appendChild(el);});
+    if(fl){const P=oCells(S.dr).P;el.querySelectorAll('.oh')[P===Math.min(d.a,d.b)?0:1].classList.add('pivot');}
+    oPos(el,d,cw);oB.lay.appendChild(el);});
   // the upper piece on a double square sits a little raised so both pieces read
   const seen=new Array(p.N).fill(0);sh.z.forEach(i=>{const d=sh.at[i];if(!d)return;const up=[d.a,d.b].some(c=>p.cap[c]>1&&seen[c]>0);seen[d.a]++;seen[d.b]++;
-    if(up){const el=oB.lay.querySelector('.od[data-i="'+i+'"]');if(el)el.classList.add('up');}});
-  // stacked squares: show the combined number on top
-  // ◎ squares still waiting for their second half: ring drawn on top so it shows over a placed piece
+    if(up&&sh.dr!==i){const el=oB.lay.querySelector('.od[data-i="'+i+'"]');if(el)el.classList.add('up');}});
   p.stk.forEach(c=>{if(cnt[c]===1){const r=document.createElement('span');r.className='oring';r.style.left=(c%n)*cw+'px';r.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(r);}});
   p.stk.forEach(c=>{oB.cells[c].classList.toggle('two',cnt[c]===2);if(cnt[c]===2){let s=0;sh.at.forEach(d=>{if(d){if(d.a===c)s+=d.va;if(d.b===c)s+=d.vb;}});
     const b=document.createElement('span');b.className='osum';b.textContent=s;b.style.left=(c%n)*cw+'px';b.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(b);}});
   const sm=oSums(sh.at);
   const cls=(v,f,need,t)=>(v>t||(f===need&&v!==t))?'over':(f===need?'ok':'');
-  oB.rs.forEach((e,k)=>{e.firstChild.textContent=p.rows[k];e.lastChild.textContent=sm.r[k]||'';e.className=cls(sm.r[k],sm.rf[k],sm.need[k],p.rows[k]);});
-  oB.cs.forEach((e,k)=>{e.firstChild.textContent=p.cols[k];e.lastChild.textContent=sm.c[k]||'';e.className=cls(sm.c[k],sm.cf[k],sm.cneed[k],p.cols[k]);});
+  oB.rs.forEach((e,k)=>{const c=cls(sm.r[k],sm.rf[k],sm.need[k],p.rows[k]);e.firstChild.textContent=p.rows[k];e.lastChild.textContent=c!=='ok'&&sm.r[k]?sm.r[k]:'';e.className=c;});
+  oB.cs.forEach((e,k)=>{const c=cls(sm.c[k],sm.cf[k],sm.cneed[k],p.cols[k]);e.firstChild.textContent=p.cols[k];e.lastChild.textContent=c!=='ok'&&sm.c[k]?sm.c[k]:'';e.className=c;});
   // tray
   const tr=$('oTray');tr.innerHTML='';let left=0;
-  if(play)S.ord.forEach(i=>{if(S.at[i])return;left++;const o=oOri(i,S.rot[i]);const b=document.createElement('button');b.type='button';b.className='ot'+(o.v?' v':'');b.dataset.i=i;b.setAttribute('aria-pressed',S.sel===i?'true':'false');
-    b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb+'. Tap to pick, then tap a cell. Tap again to turn.');b.innerHTML='<span class="oin">'+oHalf(o.va)+oHalf(o.vb)+'</span>';oGrab(b,i,false);tr.appendChild(b);});
+  if(play)S.ord.forEach(i=>{if(S.at[i]||(S.dr&&S.dr.i===i))return;left++;const o=oOri(i,oTrayRot(i));const b=document.createElement('button');b.type='button';b.className='ot'+(o.v?' v':'');b.dataset.i=i;
+    b.setAttribute('aria-pressed',S.sel===i?'true':'false');b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb);
+    b.innerHTML='<span class="oin">'+oHalf(o.va)+oHalf(o.vb)+'</span>';tr.appendChild(b);});
   const tw=Math.max(56,Math.min(92,Math.floor((Math.min(innerWidth,460)-60)/5)));tr.style.setProperty('--tw',tw+'px');
   $('oLeft').textContent=left+' left of '+S.p.sol.length;tr.hidden=$('oTrayH').hidden=!play||!left;}
-/* where a piece would land: legal if both squares have room and it doesn't sit exactly on another piece */
-function oFit(i,a,r){const n=S.p.n,o=oOri(i,r),b=o.v?a+n:a+1;if(a<0||a>=S.p.N||b>=S.p.N||(!o.v&&a%n===n-1))return null;
-  const c=oCount(S.at,i);if(c[a]>=S.p.cap[a]||c[b]>=S.p.cap[b])return null;
-  if(S.at.some((d,j)=>d&&j!==i&&Math.min(d.a,d.b)===a&&Math.max(d.a,d.b)===b))return null;
-  return {a,b,va:o.va,vb:o.vb};}
-function oPlace(i,pl){if(S.sel===i)S.sel=null;S.at[i]=pl;S.z=S.z.filter(x=>x!==i);if(pl)S.z.push(i);S.mv++;startPlay();save();render();updateUI();oCheck();}
+
+/* ===== dragging, as in Tally: forgiving drop on the nearest free spot; off the board sends it back to the tray ===== */
+let oDragEnd=0;
+function oBest(x,y,hz,i){const r=oB.grid.getBoundingClientRect(),n=S.p.n,cw=oB.cw,cnt=oCount(S.at,i);
+  const cx=(x-r.left)/cw+(hz?.5:0),cy=(y-r.top)/cw+(hz?0:.5);let best=null,bd=1e9;
+  for(let w=0;w<n-(hz?0:1);w++)for(let c=0;c<n-(hz?1:0);c++){const a=w*n+c,b=hz?a+1:a+n;
+    if(cnt[a]>=S.p.cap[a]||cnt[b]>=S.p.cap[b]||oDup(i,a,b))continue;
+    const dx=c+(hz?1:.5)-cx,dy=w+(hz?.5:1)-cy,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best={a,b};}}
+  return best&&bd<=1.2?best:null;}
+function oNear(x,y){const r=oB.grid.getBoundingClientRect(),p=oB.cw*.75;return x>r.left-p&&x<r.right+p&&y>r.top-p&&y<r.bottom+p;}
+function oInfo(s){if(s.t==='tray'){const o=oOri(s.i,oTrayRot(s.i));return {hz:!o.v,a:o.va,b:o.vb};}
+  const d=s.t==='dr'?oCells(S.dr):S.at[s.i];return {hz:d.b===d.a+1,a:d.va,b:d.vb};}
+document.addEventListener('pointerdown',e=>{if(!S||S.st!=='play'||busy||oDragS||(e.button&&e.button>0)||!oB)return;
+  const td=e.target.closest('.ot'),dm=e.target.closest('.od');if(!td&&!dm)return;if(dm&&dm.classList.contains('fx'))return;
+  const i=+(td||dm).dataset.i,t=td?'tray':(S.dr&&S.dr.i===i?'dr':'dom');
+  oDragS={pid:e.pointerId,x:e.clientX,y:e.clientY,on:false,src:{t,i},el:td||dm};if(e.pointerType==='mouse')e.preventDefault();});
+document.addEventListener('pointermove',e=>{const D=oDragS;if(!D||e.pointerId!==D.pid)return;
+  if(!D.on){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<8)return;D.on=true;clearTimeout(oArmT);D.inf=oInfo(D.src);const cw=oB.cw;
+    const g=document.createElement('div');g.className='og'+(D.inf.hz?'':' v');g.style.width=(D.inf.hz?2*cw:cw)+'px';g.style.height=(D.inf.hz?cw:2*cw)+'px';
+    g.innerHTML='<span class="oin">'+oHalf(D.inf.a)+oHalf(D.inf.b)+'</span>';document.body.appendChild(g);D.g=g;D.el.classList.add('drag');}
+  e.preventDefault();const cw=oB.cw;D.g.style.left=(e.clientX-cw/2-3)+'px';D.g.style.top=(e.clientY-cw/2-3)+'px';
+  oB.cells.forEach(c=>c.classList.remove('tgt'));const own=D.src.t==='tray'?-1:D.src.i;
+  const sp=oBest(e.clientX,e.clientY,D.inf.hz,D.src.t==='dom'?own:(D.src.t==='dr'?D.src.i:-1));if(sp)[sp.a,sp.b].forEach(c=>oB.cells[c].classList.add('tgt'));});
+document.addEventListener('pointerup',e=>{const D=oDragS;if(!D||e.pointerId!==D.pid)return;oDragS=null;
+  if(!D.on){ // a tap
+    if(D.src.t==='tray')oTrayTap(D.src.i);else{oDragEnd=Date.now();oBoardTap(oCellAt(e.clientX,e.clientY),D.src.i);}return;}
+  oDragEnd=Date.now();if(D.g)D.g.remove();oB.cells.forEach(c=>c.classList.remove('tgt'));
+  const s=D.src,isDr=s.t==='dr';if(!isDr)oSettle();
+  if(s.t==='dom'&&(!S.at[s.i]||oFixed(s.i))){render();return;}
+  const sp=oBest(e.clientX,e.clientY,D.inf.hz,s.t==='tray'?-1:s.i);
+  if(!sp){if(!oNear(e.clientX,e.clientY)&&s.t!=='tray'){ // dragged well off the board: back to the tray
+      if(isDr){S.dr=null;clearTimeout(oArmT);}else{S.at[s.i]=null;S.z=S.z.filter(x=>x!==s.i);S.mv++;}
+      S.sel=s.i;S.flip=(S.rot[s.i]&2)+1;save();render();updateUI();return;}
+    if(isDr)oArm();render();return;}
+  const snap=isDr?S.dr.snap:(s.t==='dom'?S.at[s.i]:null);if(s.t==='dom'){S.at[s.i]=null;S.z=S.z.filter(x=>x!==s.i);}
+  S.dr={i:s.i,pv:sp.a,fd:sp.b-sp.a,pvVal:D.inf.a,oVal:D.inf.b,snap};S.sel=null;startPlay();oSettle();});
+document.addEventListener('pointercancel',e=>{const D=oDragS;if(!D||e.pointerId!==D.pid)return;oDragS=null;if(D.g)D.g.remove();if(oB)oB.cells.forEach(c=>c.classList.remove('tgt'));if(D.on){oDragEnd=Date.now();render();}});
+document.addEventListener('touchmove',e=>{if(oDragS&&oDragS.on)e.preventDefault();},{passive:false});
 function oCheck(){if(S.st!=='play'||S.at.some(d=>!d))return;const sm=oSums(S.at);
   if(sm.r.every((v,k)=>v===S.p.rows[k])&&sm.c.every((v,k)=>v===S.p.cols[k])){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},350);}
   else say('Not quite. A red number is off. Drag a domino off to try again.',3200,'bad');}
-function oTurn(i,fromBoard){if(!fromBoard){S.rot[i]=(S.rot[i]+1)%4;save();render();const t=$('oTray').querySelector('[data-i="'+i+'"]');if(t)t.classList.add('spin');return;}
-  const d=S.at[i],a0=Math.min(d.a,d.b),r0=S.rot[i];S.at[i]=null;
-  for(const k of [1,2,3]){const r=(r0+k)%4;for(const a of [a0,d.a,d.b,a0-1,a0-S.p.n]){const f=oFit(i,a,r);if(f&&(f.a===d.a||f.a===d.b||f.b===d.a||f.b===d.b)){S.rot[i]=r;oPlace(i,f);return;}}}
-  S.at[i]=d;render();}
-/* Tally-style taps: pick a tray domino, tap a cell to drop it, tap it again to turn */
-function oTap(i,fromBoard,e){
-  if(!fromBoard){if(S.sel===i){oTurn(i,false);}else{S.sel=i;render();updateUI();}return;}
-  if(S.sel!=null){const br=oB.grid.getBoundingClientRect(),col=Math.floor((e.clientX-br.left)/oB.cw),row=Math.floor((e.clientY-br.top)/oB.cw);
-    if(col>=0&&row>=0&&col<S.p.n&&row<S.p.n){oTapCell(row*S.p.n+col);return;}}
-  oTurn(i,true);}
-function oTapCell(c){const i=S.sel;if(i==null||S.at[i])return;const n=S.p.n,r=S.rot[i],o=oOri(i,r);
-  for(const a of [c,o.v?c-n:c-1]){if(a<0)continue;const f=oFit(i,a,r);if(f&&(f.a===c||f.b===c)){oPlace(i,f);return;}}
-  say('No room there. Tap the domino to turn it, or try another cell.',2600);}
-function oClearAll(){if(S.st!=='play'||busy)return;let k=0;S.at.forEach((d,i)=>{if(d&&!oFixed(i)){S.at[i]=null;k++;}});if(!k)return;
-  S.z=S.z.filter(i=>S.at[i]);S.sel=null;S.mv++;save();render();updateUI();}
-function oClear(){oB.cells.forEach(c=>c.classList.remove('tgt','nogo'));}
-function oGrab(el,i,fromBoard){
-  el.addEventListener('pointerdown',e=>{if(S.st!=='play'||busy||(e.button&&e.button!==0))return;if(fromBoard||e.pointerType==='mouse')e.preventDefault();
-    const sx=e.clientX,sy=e.clientY,touch=e.pointerType!=='mouse',cw=oB.cw;let ghost=null,pl=null,anchor=-1,rr=S.rot[i];const r=S.rot[i],o=oOri(i,r);
-    if(fromBoard){const d=S.at[i];o.v=Math.abs(d.b-d.a)===S.p.n;}
-    try{el.setPointerCapture(e.pointerId);}catch(_){}
-    const move=ev=>{if(ev.pointerId!==e.pointerId||ghost===false)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;
-      if(!ghost){if(Math.hypot(dx,dy)<7)return;if(!fromBoard&&touch&&Math.abs(dx)>Math.abs(dy)*1.3){ghost=false;return;}
-        ghost=document.createElement('div');ghost.className='og'+(o.v?' v':'');ghost.style.width=(o.v?cw:2*cw)+'px';ghost.style.height=(o.v?2*cw:cw)+'px';
-        const d=fromBoard?S.at[i]:{a:0,b:1,va:o.va,vb:o.vb};const f1=fromBoard?(d.a<d.b?d.va:d.vb):o.va,f2=fromBoard?(d.a<d.b?d.vb:d.va):o.vb;
-        ghost.innerHTML='<span class="oin">'+oHalf(f1)+oHalf(f2)+'</span>';document.body.appendChild(ghost);el.classList.add('drag');}
-      const w=o.v?cw:2*cw,h=o.v?2*cw:cw,gx=ev.clientX-w/2,gy=ev.clientY-h/2-(touch?cw*.6:0);ghost.style.left=gx+'px';ghost.style.top=gy+'px';
-      const br=oB.grid.getBoundingClientRect(),col=Math.floor((gx+cw/2-br.left)/cw),row=Math.floor((gy+cw/2-br.top)/cw);oClear();anchor=-1;pl=null;
-      if(col>=0&&row>=0&&col<S.p.n&&row<S.p.n){anchor=row*S.p.n+col;
-        // keep the piece's own values in board order
-        rr=r;if(fromBoard){const d=S.at[i],first=d.a<d.b?d.va:d.vb,x=S.p.doms[i][0];rr=(o.v?1:0)+(first===x?0:2);}
-        pl=oFit(i,anchor,rr);const b=pl?pl.b:anchor+(o.v?S.p.n:1);
-        [anchor,b].forEach(c=>{if(oB.cells[c])oB.cells[c].classList.add(pl?'tgt':'nogo');});}};
-    let ended=false;
-    const end=drop=>{if(ended)return;ended=true;el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',cancel);
-      try{el.releasePointerCapture(e.pointerId);}catch(_){}oClear();document.querySelectorAll('.og').forEach(g=>g.remove());el.classList.remove('drag');
-      if(ghost===false)return;if(!ghost){if(drop)oTap(i,fromBoard,e);return;}
-      if(drop&&pl){S.rot[i]=rr;S.sel=null;oPlace(i,pl);return;}
-      if(drop&&fromBoard&&anchor<0){oPlace(i,null);return;}
-      render();};
-    const up=ev=>{if(ev.pointerId===e.pointerId)end(true);},cancel=ev=>{if(ev.pointerId===e.pointerId)end(false);};
-    el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',cancel);});}
-document.addEventListener('touchmove',e=>{if(document.querySelector('.og'))e.preventDefault();},{passive:false});
-function doHint(){const p=S.p;const k=p.sol.findIndex((d,i)=>!oFixed(i)&&!(S.at[i]&&S.at[i].a===d.a&&S.at[i].b===d.b&&S.at[i].va===d.va));
-  if(k<0){say('Everything placed is right. Look at the red numbers.',3000);return false;}
+
+function doHint(){const p=S.p;oDrop();const k=p.sol.findIndex((d,i)=>!oFixed(i)&&!(S.at[i]&&S.at[i].a===d.a&&S.at[i].b===d.b&&S.at[i].va===d.va));
+  if(k<0){say('Everything placed is right. Look at the red numbers.',3000);render();return false;}
   const d=p.sol[k];
-  // clear what is in the way (keeping correct pieces), then lock the hinted piece in place
   S.at.forEach((x,i)=>{if(!x||i===k||oFixed(i))return;const ok=x.a===p.sol[i].a&&x.b===p.sol[i].b&&x.va===p.sol[i].va;if(!ok&&[x.a,x.b].some(c=>c===d.a||c===d.b))S.at[i]=null;});
-  S.at[k]={...d};S.z=S.z.filter(x=>x!==k&&S.at[x]);S.z.push(k);S.hl.push(k);save();render();
+  S.at[k]={...d};S.z=S.z.filter(x=>x!==k&&S.at[x]);S.z.push(k);S.hl.push(k);if(S.sel===k)S.sel=null;save();render();
   const el=oB.lay.querySelector('.od[data-i="'+k+'"]');if(el)el.classList.add('pop');say('That domino is now locked in place.',2400);oCheck();return true;}
-function hintMeter(){$('hintMeter').innerHTML='Hints <b>'+S.hints+'</b>';const hl=S.lv.h-S.hints;$('bHint').textContent=hl>0?'Hint · '+hl:'Hint';
+function hintMeter(){$('hintMeter').innerHTML='Hints <b>'+S.hints+'</b>';const hl=S.lv.h-S.hints;$('bHint').textContent=hl>0?'Hint · '+hl:'No hints';
   $('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
   if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';
   const c=$('oClr');if(c){c.hidden=S.st!=='play';c.disabled=!S.at||!S.at.some((d,i)=>d&&!oFixed(i));}}
@@ -544,11 +585,14 @@ function updateUI(){hintMeter();
   if(S.st==='rev'){setMsg(S.viewMine?'Your board when you revealed.':'The answer.'+(S.mine?' Tap My board to compare.':''));return;}
   if(S.st!=='play'){setMsg('');return;}
   const tot=S.at.length,placed=S.at.filter(d=>d).length;
-  setMsg(placed===tot?'':S.sel!=null&&!S.at[S.sel]?'Tap a cell to drop it. Tap the domino again to turn it.':placed+' of '+tot+' placed. Pick a domino, then tap a cell. ◎ squares take two.');}
+  setMsg(S.dr?'Keep tapping to spin it around that square, even past the edge. It sets itself down when you stop.':
+    S.sel!=null?'Tap an empty cell to drop it. Tap it in the tray to spin it.':
+    placed===tot?'Every domino is placed, but some totals are off. Tap a domino to spin it.':
+    placed+' of '+tot+' placed. Pick a domino, then tap a cell. ◎ squares take two.');}
 function winMist(){return S.mv;}
 function winSent(){return S.p.n+'×'+S.p.n+' · '+S.p.stk.length+' overlaps · '+S.mv+' moves';}
 function shareText(){return `Tally Stack 🁫 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ${S.mv} moves\nCan you stack it faster? https://kiwisart.com/overlap/`;}
-window.addEventListener('resize',()=>{if(S&&!document.querySelector('.og'))build();});
+window.addEventListener('resize',()=>{if(S&&!oDragS)build();});
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
