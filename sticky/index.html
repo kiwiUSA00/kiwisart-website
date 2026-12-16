@@ -604,13 +604,13 @@ const el=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.s
 const PLV={n:'practice',t:'Practice',h:1,min:0,col:'#6b8f3a',d:''};
 let anim=0,flash=null,fpos=null;
 const LN={short:'Short',good:'Good',full:'Full',yorker:'Yorker'},FN={slips:'Slips',legtrap:'Leg trap',closein:'Close-in',ring:'Ring',sweeper:'Sweeper',bait:'Bait'},FD={slips:'Slip cordon and gully: waits for an edge off pace or swing.',legtrap:'Short leg and a man back for the hook: traps big hitters against pace.',closein:'Silly point, short leg and slips: crowds the bat for spin.',ring:'Saves the single. Builds pressure with dot balls.',sweeper:'Everyone on the rope. Stops boundaries, frustrates big hitters.',bait:'Leaves a gap with catchers in the deep: tempts a reckless shot.'},SNm={pace:'Pace',swing:'Swing',spin:'Spin'};
-function load(lv){const [st,sv]=baseState(lv);st.fm=FMT[lv.n]||FMT.easy;st.bats=lineup(lv.n,st.p);st.balls=sv&&sv.balls||[];st.hl=sv&&sv.hl||(sv&&sv.hintTxt?[{j:0,t:sv.hintTxt}]:[]);st.f=sv&&FN[sv.f]?sv.f:'ring';st.s=sv&&sv.s||'pace';st.l=sv&&LN[sv.l]?sv.l:'good';st.appeal=false;st.duel=sv&&sv.duel||null;st.runCode=sv&&sv.runCode||null;st.prac=false;replay(st);flash=null;return st;}
+function load(lv){const [st,sv]=baseState(lv);st.fm=FMT[lv.n]||FMT.easy;st.bats=lineup(lv.n,st.p);st.balls=sv&&sv.balls||[];st.hl=sv&&sv.hl||(sv&&sv.hintTxt?[{j:0,t:sv.hintTxt}]:[]);st.f=sv&&FN[sv.f]?sv.f:'ring';st.s=sv&&sv.s||'pace';st.l=sv&&LN[sv.l]?sv.l:'good';st.appeal=false;st.duel=sv&&sv.duel||null;st.race=sv&&sv.race||null;st.runCode=sv&&sv.runCode||null;st.prac=false;replay(st);flash=null;return st;}
 function replay(st){const fm=st.fm,n=fm.n;let pr=0,runs=0,j=0;st.bs=st.bats.map(()=>({b:0,r:0,out:''}));
   st.balls.forEach((x,k)=>{x.l=x.l||'good';const b=st.bats[Math.min(j,n-1)],r=playBall(b,b.seed,k,x.f,x.s,pr,x.l,!!x.rv,fm.B,fm.tough);x.out=r.out;x.clue=r.clue;x.appeal=r.appeal;x.rvr=r.rv;x.j=j;pr=r.pr;
     const rr=x.out==='6'?6:x.out==='4'?4:x.out==='1'?1:0;runs+=rr;const q=st.bs[Math.min(j,n-1)];q.b++;q.r+=rr;
     if(x.out==='W'){q.out=dismissal(x.s,x.f,r.clue.s/3+((k*37)%10)/30,x.l);j++;pr=0;}});
   st.pr=pr;st.runs=runs;st.j=j;st.b=st.bats[Math.min(j,n-1)];st.rvLeft=fm.rv-st.balls.filter(x=>x.rv).length;}
-function saveExtra(){return {balls:S.balls.map(x=>({f:x.f,s:x.s,l:x.l,rv:x.rv?1:0})),f:S.f,s:S.s,l:S.l,hl:S.hl,duel:S.duel,runCode:S.runCode};}
+function saveExtra(){return {balls:S.balls.map(x=>({f:x.f,s:x.s,l:x.l,rv:x.rv?1:0})),f:S.f,s:S.s,l:S.l,hl:S.hl,duel:S.duel,race:S.race||null,runCode:S.runCode};}
 function snapMine(){return null;}
 function viewBoard(){}
 function doReveal(){}
@@ -727,6 +727,31 @@ function careerCard(only){const all=ls.get(P0+'career',{}),d=document.createElem
   d.innerHTML=`<h3>🏏 Career${only?'':` · ${tot.m} match${tot.m===1?'':'es'} · ${tot.wk} wickets`}</h3><table><tr><th></th><th>M</th><th>Won</th><th>Wkts</th><th>Best</th><th>Econ</th><th>SR</th><th>⭐⭐⭐</th></tr>${rows}</table><p>Best = most wickets in a match, then fewest runs. Econ = runs per over. SR = balls per wicket. Saved on this device.</p>`;return d;}
 
 /* ---------- Sticky duels & ghosts ---------- */
+/* race-first challenges: send the link before playing; every win is saved with vs = race code; fewest balls wins */
+const RACES='game_races',RC={},myRaces=()=>ls.get(P0+'myraces',[]);
+async function raceRows(code,force){const c=RC[code];if(c&&!force&&Date.now()-c.t<20000)return c.rows;
+  try{const r=await sb(`${RUNS}?select=code,name,balls,secs,tl&vs=eq.${code}&order=balls.asc,secs.asc&limit=30`);if(!r.ok)throw 0;const rows=await r.json();RC[code]={t:Date.now(),rows};return rows;}catch(e){return c?c.rows:null;}}
+function raceTxt(rc,rows,my){if(!rows)return '…';const host=rc.host?null:rc.name,me=rows.find(x=>x.code===my),others=rows.filter(x=>x.code!==my);
+  const k=x=>[x.balls,runsOf(x.tl||''),+x.secs],all=rows.slice().sort((a,b)=>{const p=k(a),q=k(b);for(let i=0;i<3;i++)if(p[i]!==q[i])return p[i]-q[i];return 0;});
+  const list=all.slice(0,4).map((x,i)=>(i===0?'🏆 ':'')+(x.code===my?'You':esc(x.name))+' '+x.balls+' balls').join(' · ');
+  const hostIn=!host||rows.some(x=>x.name===host&&x.code!==my);
+  if(!me)return others.length?list:(rc.host?'Waiting for your friends to play.':'Not won yet');
+  if(!others.length)return rc.host?'Your win is in. Waiting for your friends to play.':`Your win is in. ${esc(host)} hasn’t won yet.`;
+  return list+(!hostIn?` · ${esc(host)} hasn’t won yet`:'');}
+async function raceSend(l){if(!lbOn())return;let name=getName();if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name)return;if(!getName())setName(name);
+  const key=P0+'race-'+DAY+'-'+l.n;let rc=ls.get(key,null);
+  if(!rc){const code=mkCode();try{const r=await sb(RACES,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify({game:'sticky',code,day:DAY,level:l.n,name,pid:pid()})});if(!r.ok)throw 0;}catch(e){toast('Could not create the challenge right now');return;}
+    rc={code,name,host:1};ls.set(key,rc);const m=myRaces();m.push(code);ls.set(P0+'myraces',m.slice(-40));}
+  openLevel(l);if(S&&S.st==='play'&&!S.duel&&!S.race){S.race=rc;save();render();}
+  const url=location.origin+location.pathname+'?duel='+rc.code,txt=`🎯 Race me at Sticky ${l.t} #${DAY+1}! Same batters, fewest balls wins.\n${url}`;
+  track('challenge_share',{level:l.n,race:1});let sent=false;
+  try{if(navigator.share){await navigator.share({text:txt});sent=true;}}catch(e){if(e&&e.name==='AbortError')return;}
+  if(!sent){try{await navigator.clipboard.writeText(txt);toast('Challenge link copied. Now play '+l.t+'!');}catch(e){toast(url);}}}
+function homeRaces(lv){let w=$('skRaces');if(w)w.remove();const it=LV.map(l=>({l,sv:saved(l)})).filter(x=>x.sv&&x.sv.race);if(!it.length||!lbOn())return;
+  w=document.createElement('div');w.id='skRaces';w.className='skraces';const pr=$('bPracHome');if(pr)lv.insertBefore(w,pr);else lv.appendChild(w);
+  const draw=()=>{w.innerHTML=it.map(({l,sv})=>{const c=RC[sv.race.code];return `<p><b>🎯 ${l.t} race${sv.race.host?'':' with '+esc(sv.race.name)}:</b> ${c?raceTxt(sv.race,c.rows,sv.runCode):'…'}</p>`;}).join('');};
+  draw();it.forEach(({sv})=>raceRows(sv.race.code).then(()=>{if(document.body.contains(w))draw();}));}
+
 const RUNS='sticky_runs';
 const lbOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
 function mkCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
@@ -734,10 +759,10 @@ const tlOf=st=>st.balls.map(x=>x.out).join('');
 const myCodes=()=>ls.get(P0+'mycodes',[]);
 async function fetchRun(code){const r=await sb(`${RUNS}?select=code,day,name,balls,secs,tl,level&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
 async function uploadRun(name){if(!S||S.prac||S.st!=='done'||!lbOn())return null;if(S.runCode)return S.runCode;
-  const code=mkCode(),body={code,day:DAY,level:S.lv.n,name,balls:S.balls.length,secs:Math.max(5,Math.round(S.tot)),tl:tlOf(S),vs:S.duel&&S.duel.code||null,pid:pid()};
+  const code=mkCode(),body={code,day:DAY,level:S.lv.n,name,balls:S.balls.length,secs:Math.max(5,Math.round(S.tot)),tl:tlOf(S),vs:S.duel&&S.duel.code||S.race&&S.race.code||null,pid:pid()};
   try{const r=await sb(RUNS,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
   S.runCode=code;save();const m=myCodes();m.push(code);ls.set(P0+'mycodes',m.slice(-40));return code;}
-function autoRun(){const n=getName();if(n)uploadRun(n).then(()=>duelCard());}
+function autoRun(){const n=getName();if(n)uploadRun(n).then(()=>{duelCard();if(S&&S.race)raceRows(S.race.code,true).then(()=>duelCard());});}
 function chips(tl,n,cls){return [...tl.slice(0,n)].map(o=>`<i class="${o==='W'?'w':o==='6'?'x':o==='4'?'b':o==='1'?'s':'d'}">${o==='0'?'·':o}</i>`).join('');}
 function race(){const box=$('race');if(!box)return;box.innerHTML='';if(!S||S.prac)return;
   if(!S.duel){if(GHOSTS&&S.st==='play'&&!S.balls.length&&lbOn()){const b=document.createElement('button');b.type='button';b.className='btn skghost';b.textContent='👻 Race a ghost';b.onclick=pickGhost;box.appendChild(b);}return;}
@@ -765,7 +790,8 @@ async function pickGhost(){if(!S||S.balls.length||S.st!=='play')return;
   catch(e){toast('Could not find a ghost right now');}}
 // results card: duel result, duel-a-friend button, replies
 function duelCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S||S.prac)return;let c=$('skduel');if(!c){c=document.createElement('div');c.id='skduel';c.className='skduelc';m.insertBefore(c,m.querySelector('.acts'));}
-  c.innerHTML=(S.duel?`<p class="res">${resultLine()}</p>`:'')+(lbOn()?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duelReplies"></div>':'');
+  const rl=S.race?(S.st==='done'?(RC[S.race.code]?raceTxt(S.race,RC[S.race.code].rows,S.runCode):'Checking the race…'):'No win this time, so you’re out of the race.'):'';
+  c.innerHTML=(S.duel?`<p class="res">${resultLine()}</p>`:'')+(rl?`<p class="res">🎯 ${rl}</p>`:'')+(lbOn()?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duelReplies"></div>':'');
   const b=$('bDuel');if(b)b.onclick=duelShare;replies();}
 async function duelShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
   if(!getName())setName(name);const code=await uploadRun(name);if(!code){toast('Could not create the challenge right now');return;}
@@ -779,20 +805,22 @@ const _showWin=showWin;showWin=function(){_showWin.apply(this,arguments);duelCar
 // incoming duel link
 let incoming=null;
 async function checkDuelLink(){const code=new URLSearchParams(location.search).get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!lbOn())return;
-  try{incoming=await fetchRun(code);}catch(e){incoming=null;}renderHome();}
+  try{incoming=await fetchRun(code);}catch(e){incoming=null;}
+  if(!incoming){try{const r=await sb(`${RACES}?select=code,day,level,name&game=eq.sticky&code=eq.${encodeURIComponent(code)}`);if(r.ok){const x=(await r.json())[0];if(x)incoming={...x,race:1,tl:'',balls:0,secs:0};}}catch(e){}}renderHome();}
 const GHOSTS=false;/* ghosts off until more players */
+(function(){const st=document.createElement('style');st.textContent='#bDuelHome{background:#ffd23f!important;color:#141414!important;border:2px solid #141414!important;justify-content:center!important;min-height:0!important;padding:9px 14px!important}#bDuelHome b{font-size:.95rem}.skraces{display:flex;flex-direction:column;gap:4px;font:700 .78rem/1.3 var(--body);color:var(--mute);text-align:left}.skraces p{margin:0;padding:6px 10px;border-radius:12px;background:var(--card);border:1.5px solid var(--line,#ddd)}.skraces b{color:var(--ink)}';document.head.appendChild(st);})();
 function homeDuel(){const lv=$('levels');if(!lv)return;let c=$('bDuelHome');if(!lbOn()){if(c)c.remove();return;}
   if(!c){c=document.createElement('button');c.type='button';c.id='bDuelHome';c.className='wl';c.onclick=duelFromHome;}
-  const st=LV.some(l=>status(l)==='done')?'done':'new';c.innerHTML='<span><b>🎯 Challenge</b><small>'+(st==='done'?'Challenge a friend to beat your score':(GHOSTS?'Race a ghost or challenge a friend':'Challenge a friend to beat you'))+'</small></span><span class="go">›</span>';
-  const pr=$('bPracHome');if(pr)lv.insertBefore(c,pr);else lv.appendChild(c);}
+  c.innerHTML='<b>🎯 Challenge a friend</b>';
+  const pr=$('bPracHome');if(pr)lv.insertBefore(c,pr);else lv.appendChild(c);homeRaces(lv);}
 function skMenu(){let m=$('duMenu');if(m)m.remove();if(!$('skMenuCss')){const s=document.createElement('style');s.id='skMenuCss';s.textContent=`.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}.dusheet{width:min(100%,420px);background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}.dusheet>.btn{margin-top:12px}`;document.head.appendChild(s);}
-  const rows=LV.map((l,i)=>{const st=status(l),sv=saved(l),sub=st==='done'?'You won'+(sv&&sv.balls?' in '+(sv.balls.length||sv.balls)+' balls':''):st==='rev'?'Not won today':st==='play'?'In progress':'Not played yet';
-    const act=st==='done'?`<button class="btn primary" type="button" data-dsend="${i}">🎯 Send</button>`:st==='rev'?'<button class="btn" type="button" disabled>Revealed</button>':`<button class="btn" type="button" data-dplay="${i}">${st==='play'?'Continue':'Play'}</button>`;
+  const rows=LV.map((l,i)=>{const st=status(l),sv=saved(l),rc=ls.get(P0+'race-'+DAY+'-'+l.n,null),sub=st==='done'?'You won'+(sv&&sv.balls?' in '+(sv.balls.length||sv.balls)+' balls':'')+' · they try to beat it':st==='rev'?'Not won today':rc?'Race sent · '+(st==='play'?'keep playing':'play it now'):'Send now, then you both play';
+    const act=st==='rev'?'<button class="btn" type="button" disabled>Not won</button>':st==='done'?`<button class="btn primary" type="button" data-dsend="${i}">Send</button>`:`<button class="btn primary" type="button" data-drace="${i}">${rc?'Send again':'Send'}</button>`;
     return `<div class="durow"><span><b>${l.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
   m=document.createElement('div');m.id='duMenu';m.className='dumenu';
-  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Challenge a friend"><h2>🎯 Challenge a friend</h2><p>Win a match, then send your link. Your friend bowls to the same batters and you both see who did it in fewer balls.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Challenge a friend"><h2>🎯 Challenge a friend</h2><p>Pick a format and send the link. You both bowl to the same batters. Fewest balls wins.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
   document.body.appendChild(m);
-  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;m.remove();const l=LV[+(t.dataset.dsend||t.dataset.dplay||0)];openLevel(l);if(t.dataset.dsend&&S&&S.st==='done')duelShare();};}
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;m.remove();if(t.dataset.drace){raceSend(LV[+t.dataset.drace]);return;}const l=LV[+(t.dataset.dsend||t.dataset.dplay||0)];openLevel(l);if(t.dataset.dsend&&S&&S.st==='done')duelShare();};}
 async function duelFromHome(){if(!GHOSTS){skMenu();return;}const st=status(LV[0]),sv=saved(LV[0]);
   if(st==='rev'){toast('Win today’s game to challenge a friend. Try Practice!');return;}
   openLevel(LV[0]);
@@ -803,8 +831,10 @@ async function duelFromHome(){if(!GHOSTS){skMenu();return;}const st=status(LV[0]
 const _rh2=renderHome;renderHome=function(){_rh2();homeDuel();const lv=$('levels');if(!lv)return;let bn=$('duelBan');if(bn)bn.remove();if(!incoming)return;
   bn=document.createElement('div');bn.id='duelBan';bn.className='skban';const IL=LV.find(l=>l.n===(incoming.level||'easy'))||LV[0],st=status(IL),FT=(FMT[IL.n]||FMT.easy);const wk=FT.n>1?'all out':'wicket';
   incoming.runs=runsOf(incoming.tl);if(incoming.day!==DAY){bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today's batter instead.</small>`;}
-  else if(myCodes().includes(incoming.code)){bn.innerHTML=`<b>🎯 That's your own challenge link.</b><small>Send it to a friend.</small>`;}
+  else if(myCodes().includes(incoming.code)||myRaces().includes(incoming.code)){bn.innerHTML=`<b>🎯 That's your own challenge link.</b><small>Send it to a friend.</small>`;}
   else if(st==='done'||st==='rev'){const sv=saved(IL);bn.innerHTML=`<b>🎯 ${esc(incoming.name)}: ${FT.t}, ${wk} in ${incoming.balls}</b><small>You already played today's ${FT.t}${st==='done'?' ('+(sv&&sv.balls?sv.balls.length:'?')+' balls)':''}.</small>`;}
+  else if(incoming.race){bn.innerHTML=`<b>🎯 ${esc(incoming.name)} challenged you · ${FT.t}</b><small>Same batters, fewest balls wins</small><button class="btn primary" type="button">Accept</button>`;
+    bn.querySelector('button').onclick=()=>{const inc=incoming;incoming=null;openLevel(IL);if(S&&S.st==='play'&&!S.duel){S.race={code:inc.code,name:inc.name};save();render();}if(!getName()&&window.kaAskName)kaAskName().then(n=>{n=cleanName(n||'');if(n)setName(n);});};}
   else{bn.innerHTML=`<b>🎯 ${esc(incoming.name)} challenged you · ${FT.t}</b><small>${wk[0].toUpperCase()+wk.slice(1)} in ${incoming.balls} balls · ${incoming.runs} runs · ${fmt(incoming.secs)}</small><button class="btn primary" type="button">Accept</button>`;
     bn.querySelector('button').onclick=()=>{openLevel(IL);if(S&&!S.balls.length){S.duel={code:incoming.code,name:incoming.name,tl:incoming.tl,secs:+incoming.secs};save();render();}};}
   lv.before(bn);};
