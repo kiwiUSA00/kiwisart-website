@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Overlap"><meta name="description" content="A new Overlap puzzle every day. Place dominoes so every row and column hits its total, and on the ringed squares two dominoes overlap and count twice. Free, no sign-up."><meta property="og:title" content="Overlap – Free Daily Domino Puzzle"><meta property="og:description" content="Stack the dominoes. Make it add up. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
-<!-- Overlap, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
-<title>Overlap · Free Daily Domino Puzzle | Kiwi’s Art Games</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tally Overlap"><meta name="description" content="A new Tally Overlap puzzle every day. Place dominoes so every row and column hits its total, and on the ringed squares two dominoes overlap and count twice. Free, no sign-up."><meta property="og:title" content="Tally Overlap – Free Daily Domino Puzzle"><meta property="og:description" content="Stack the dominoes. Make it add up. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Tally Overlap, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
+<title>Tally Overlap · Free Daily Domino Puzzle | Kiwi’s Art Games</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
 <style>
 
@@ -100,43 +100,50 @@ body:not(.welcoming) .welcome{display:none}
 .hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
 .hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
 /* game */
-/* Overlap: domino board with ringed stack squares */
-.ovw{--cs:52px;display:grid;grid-template-columns:auto auto;gap:6px 8px;justify-content:center;margin:6px auto 4px}
-.obd{position:relative;isolation:isolate;padding:5px;background:#22324f;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+/* Tally Overlap: Tally's look, plus ringed stack squares */
+.obar{justify-content:center;gap:6px}
+.obar .meter{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:4.4rem;font:700 .72rem/1.25 var(--body);color:var(--mute)}
+.obar .meter b{font:900 .95rem var(--body);color:var(--ink)}
+.obar .btn{min-height:34px;padding:4px 12px;font-size:.78rem}
+.ovw{--cs:52px;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:4px;justify-content:center;margin:8px auto 0}
+.ocs{grid-row:1;grid-column:2;display:grid;grid-template-columns:repeat(var(--n),var(--cs));padding:0 6px}
+.ors{grid-row:2;grid-column:1;display:grid;grid-template-rows:repeat(var(--n),var(--cs));padding:6px 0}
+.ors span,.ocs span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:1.9rem}
+.ors b,.ocs b{min-width:1.6rem;text-align:center;padding:1px 5px;border-radius:999px;background:var(--card);border:2px solid var(--ink);font:900 .85rem/1.15 var(--body);color:var(--ink)}
+.ors small,.ocs small{font:700 .58rem var(--body);color:var(--mute);min-height:.65rem;margin-top:1px}
+.ors .ok b,.ocs .ok b{background:var(--ok);color:#fff}.ors .over b,.ocs .over b{background:var(--bad);color:#fff}
+.obd{grid-row:2;grid-column:2;position:relative;isolation:isolate;padding:6px;background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
 .ogrid{display:grid;grid-template-columns:repeat(var(--n),var(--cs));grid-auto-rows:var(--cs)}
-.oc{margin:2px;border-radius:9px;background:#2f4469;position:relative}
-.oc.stk::after{content:"";position:absolute;inset:6px;border-radius:50%;border:3px dashed #f2b300;opacity:.9}
-.oc.tgt{background:#4c8f5a}.oc.nogo{background:#a33a3a}
-.olay{position:absolute;left:5px;top:5px;right:5px;bottom:5px;pointer-events:none}
-.od{position:absolute;width:calc(var(--cs)*2);height:var(--cs);padding:3px;box-sizing:border-box;pointer-events:auto}
+.oc{border-radius:10px;background:var(--tile);box-shadow:inset 0 0 0 2px var(--card);position:relative}
+.oc.stk::after{content:"";position:absolute;inset:7px;border-radius:50%;border:3px dashed #f2b300}
+.oc.tgt{outline:4px solid var(--ink);outline-offset:-4px;z-index:2}.oc.nogo{background:color-mix(in srgb,var(--bad) 35%,var(--tile))}
+.olay{position:absolute;inset:6px;pointer-events:none}
+.od{position:absolute;width:calc(var(--cs)*2);height:var(--cs);padding:3px;box-sizing:border-box;pointer-events:auto;cursor:pointer}
 .od.v{width:var(--cs);height:calc(var(--cs)*2)}
-.oin{display:flex;width:100%;height:100%;border-radius:9px;background:linear-gradient(165deg,#fffef9,#ebe1c6);border:2px solid #141414;box-shadow:0 3px 0 #7d735a;overflow:hidden}
+.oin{display:flex;width:100%;height:100%;border-radius:calc(var(--cs)*.2);background:var(--ivory);outline:2px solid #141414;box-shadow:var(--shadow);overflow:hidden}
 .od.v .oin,.ot.v .oin,.og.v .oin{flex-direction:column}
-.oh{flex:1;display:grid;place-items:center;min-width:0;min-height:0}.oh+.oh{border-left:1.5px solid rgba(0,0,0,.28)}
-.od.v .oh+.oh,.ot.v .oh+.oh,.og.v .oh+.oh{border-left:0;border-top:1.5px solid rgba(0,0,0,.28)}
-.oh svg{width:82%;height:82%}.oh circle{fill:#141414}
-.od.live{touch-action:none;cursor:grab}
-.od.fx .oin{background:linear-gradient(165deg,#e9eef6,#cfd9e6);border-width:3px}
-.od.fx::after{content:"🔒";position:absolute;right:-3px;top:-8px;font-size:.75rem}
-.od.drag{opacity:.25}.od.pop .oin{animation:opop .5s}
+.oh{flex:1;display:grid;place-items:center;min-width:0;min-height:0;background:var(--ivory)}.oh+.oh{border-left:2px solid rgba(20,20,20,.55)}
+.od.v .oh+.oh,.ot.v .oh+.oh,.og.v .oh+.oh{border-left:0;border-top:2px solid rgba(20,20,20,.55)}
+.oh svg{width:80%;height:80%}.oh circle{fill:#141414}
+.od.live{touch-action:none}
+.od.fx{cursor:default}.od.fx .oin{outline-width:3.5px}.od.fx .oin,.od.fx .oh{background:#dfe6ef}
+@media (prefers-color-scheme:dark){.od.fx .oin,.od.fx .oh{background:#c5cfdc}}
+.od.drag{opacity:.25}.od.pop .oin{box-shadow:0 0 0 5px #2fbf71,0 0 20px 8px rgba(47,191,113,.75);animation:opop .5s}
 @keyframes opop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:none}}
-.osum{position:absolute;width:var(--cs);height:var(--cs);display:grid;place-items:center;z-index:99;pointer-events:none}
-.osum::before{content:"";position:absolute;inset:auto;width:calc(var(--cs)*.56);height:calc(var(--cs)*.56);border-radius:50%;background:#f2b300;border:2.5px solid #141414;box-shadow:0 2px 0 #141414}
-.osum{font:900 calc(var(--cs)*.3)/1 var(--body);color:#141414}.osum{isolation:isolate}.osum::before{z-index:-1}
-.ors{display:grid;grid-template-rows:repeat(var(--n),var(--cs));padding:8px 0;align-items:center}
-.ocs{display:grid;grid-template-columns:repeat(var(--n),var(--cs));padding:0 8px;justify-items:center}
-.ors span,.ocs span{display:grid;place-items:center}
-.ors b,.ocs b{min-width:2rem;text-align:center;padding:2px 6px;border-radius:999px;background:var(--card);border:2px solid var(--ink);font:900 .9rem var(--body);color:var(--ink);box-shadow:0 2px 0 var(--ink)}
-.ors .ok b,.ocs .ok b{background:#2f9e44;color:#fff;border-color:#2f9e44}.ors .over b,.ocs .over b{background:#d6382d;color:#fff;border-color:#d6382d}
-.otrayh{display:flex;justify-content:space-between;font:800 .7rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:12px 2px 0}
-.otray{position:sticky;bottom:0;z-index:6;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--ink);margin:6px -14px 0}
-.ot{width:76px;height:38px;padding:0;border:0;background:none;touch-action:pan-y;cursor:grab}.ot.v{width:38px;height:76px}
+.osum{position:absolute;width:var(--cs);height:var(--cs);display:grid;place-items:center;z-index:99;pointer-events:none;isolation:isolate;font:900 calc(var(--cs)*.3)/1 var(--body);color:#141414}
+.osum::before{content:"";position:absolute;z-index:-1;width:calc(var(--cs)*.56);height:calc(var(--cs)*.56);border-radius:50%;background:#f2b300;border:2.5px solid #141414;box-shadow:0 2px 0 #141414}
+.otrayh{display:flex;justify-content:center;gap:14px;align-items:baseline;margin:4px 0 8px;font:800 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.otray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 0 12px;--tw:76px}
+.ot{width:var(--tw);height:calc(var(--tw)/2);padding:0;border:0;background:none;touch-action:pan-y;cursor:pointer;transition:transform .12s}.ot.v{width:calc(var(--tw)/2);height:var(--tw)}
+.ot .oin{border-radius:9px}
+.ot[aria-pressed="true"]{transform:translateY(-3px)}.ot[aria-pressed="true"] .oin{box-shadow:0 0 0 5px var(--c1),0 6px 14px rgba(0,0,0,.25)}
 .ot.spin .oin{animation:opop .3s}
 .og{position:fixed;z-index:200;pointer-events:none;opacity:.9;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
-.od.up{transform:translate(4px,-5px)}.od.up .oin{box-shadow:0 3px 0 #7d735a,0 8px 12px rgba(0,0,0,.45)}
+.od.up{transform:translate(4px,-5px)}.od.up .oin{box-shadow:0 3px 0 rgba(20,20,20,.4),0 8px 12px rgba(0,0,0,.4)}
 .oring{position:absolute;width:var(--cs);height:var(--cs);z-index:98;pointer-events:none}
 .oring::after{content:"";position:absolute;inset:5px;border-radius:50%;border:3.5px dashed #f2b300;box-shadow:0 0 0 2px rgba(20,20,20,.55),inset 0 0 0 2px rgba(20,20,20,.55);animation:oringp 1.6s ease-in-out infinite}
 @keyframes oringp{50%{transform:scale(.88)}}
+#msg{text-align:center}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -203,28 +210,39 @@ body:not(.welcoming) .welcome{display:none}
 .welcome .wl .tick,.welcome .wl .go{flex:none}
 </style>
 
-<link rel="canonical" href="https://kiwisart.com/overlap/"><meta property="og:url" content="https://kiwisart.com/overlap/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/overlap.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Overlap: Stack the dominoes. Make it add up."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Overlap – Free Daily Domino Puzzle"><meta name="twitter:description" content="A new Overlap puzzle every day. Place dominoes so every row and column hits its total, and on the ringed squares two dominoes overlap and count twice. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/overlap.jpg?v=2">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Overlap", "url": "https://kiwisart.com/overlap/", "description": "A new Overlap puzzle every day. Place dominoes so every row and column hits its total, and on the ringed squares two dominoes overlap and count twice. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/overlap.jpg?v=2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Overlap", "item": "https://kiwisart.com/overlap/"}]}]</script>
+<link rel="canonical" href="https://kiwisart.com/overlap/"><meta property="og:url" content="https://kiwisart.com/overlap/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/overlap.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tally Overlap: Stack the dominoes. Make it add up."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tally Overlap – Free Daily Domino Puzzle"><meta name="twitter:description" content="A new Tally Overlap puzzle every day. Place dominoes so every row and column hits its total, and on the ringed squares two dominoes overlap and count twice. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/overlap.jpg?v=2">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tally Overlap", "url": "https://kiwisart.com/overlap/", "description": "A new Tally Overlap puzzle every day. Place dominoes so every row and column hits its total, and on the ringed squares two dominoes overlap and count twice. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/overlap.jpg?v=2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Tally Overlap", "item": "https://kiwisart.com/overlap/"}]}]</script>
 </head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
   <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
-  <div class="wlogo" role="img" aria-label="Overlap logo: two dominoes overlapping on a ringed square">
+  <div class="wlogo" role="img" aria-label="Tally Overlap logo: Tally dominoes with two overlapping on a ringed square">
 <svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g stroke="#141414" stroke-width="4">
-   <rect x="20" y="20" width="220" height="150" rx="20" fill="#22324f"/>
-   <rect x="36" y="44" width="116" height="58" rx="11" fill="#fffdf4"/>
-   <line x1="94" y1="44" x2="94" y2="102" stroke-opacity=".35"/>
+  <ellipse cx="132" cy="186" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g transform="rotate(-17 55 100)">
+    <rect x="24" y="36" width="62" height="124" rx="17" fill="#a78bea" stroke="#141414" stroke-width="6"/>
+    <line x1="30" y1="98" x2="80" y2="98" stroke="#141414" stroke-width="4" opacity=".5"/>
+    <g fill="#fffdf6"><circle cx="42" cy="54" r="7"/><circle cx="68" cy="54" r="7"/><circle cx="42" cy="80" r="7"/><circle cx="68" cy="80" r="7"/><circle cx="55" cy="130" r="7"/></g>
   </g>
-  <g class="ec1"><g stroke="#141414" stroke-width="4"><rect x="94" y="72" width="116" height="58" rx="11" fill="#ffe08a"/><line x1="152" y1="72" x2="152" y2="130" stroke-opacity=".35"/></g>
-   <g fill="#141414"><circle cx="110" cy="88" r="6"/><circle cx="136" cy="114" r="6"/><circle cx="168" cy="86" r="6"/><circle cx="194" cy="86" r="6"/><circle cx="168" cy="114" r="6"/><circle cx="194" cy="114" r="6"/></g></g>
-  <g fill="#141414"><circle cx="52" cy="58" r="6"/><circle cx="78" cy="88" r="6"/><circle cx="65" cy="73" r="6"/></g>
-  <circle cx="123" cy="101" r="27" fill="none" stroke="#f2b300" stroke-width="5" stroke-dasharray="7 6"/>
-  <g font-family="system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle"><circle cx="210" cy="40" r="18" fill="#fff" stroke="#141414" stroke-width="4"/><text x="210" y="48" fill="#141414">7</text></g>
+  <g transform="rotate(15 205 92)">
+    <rect x="174" y="28" width="62" height="124" rx="17" fill="#ee7aa9" stroke="#141414" stroke-width="6"/>
+    <line x1="180" y1="90" x2="230" y2="90" stroke="#141414" stroke-width="4" opacity=".5"/>
+    <g fill="#fffdf6"><circle cx="190" cy="46" r="7"/><circle cx="205" cy="60" r="7"/><circle cx="220" cy="74" r="7"/><circle cx="190" cy="108" r="7"/><circle cx="220" cy="134" r="7"/></g>
+  </g>
+  <g transform="rotate(-5 130 124)">
+    <rect x="42" y="96" width="130" height="66" rx="18" fill="#fffdf6" stroke="#141414" stroke-width="6"/>
+    <line x1="107" y1="104" x2="107" y2="154" stroke="#141414" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <g fill="#141414"><circle cx="64" cy="114" r="7"/><circle cx="86" cy="144" r="7"/><circle cx="75" cy="129" r="7"/></g>
+  </g>
+  <g class="ec1"><g transform="rotate(-5 130 124)">
+    <rect x="107" y="70" width="130" height="66" rx="18" fill="#f5a04c" stroke="#141414" stroke-width="6"/>
+    <line x1="172" y1="78" x2="172" y2="128" stroke="#141414" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <g fill="#141414"><circle cx="128" cy="90" r="7"/><circle cx="150" cy="116" r="7"/><circle cx="194" cy="90" r="7"/><circle cx="216" cy="90" r="7"/><circle cx="194" cy="116" r="7"/><circle cx="216" cy="116" r="7"/></g>
+  </g></g>
+  <circle cx="134" cy="122" r="30" fill="none" stroke="#f2b300" stroke-width="6" stroke-dasharray="8 6"/>
 </svg>
   </div>
-  <p class="umb">Games</p><h1>Overlap</h1>
+  <p class="umb">Games</p><h1>Tally Overlap</h1>
   <p class="tag">Stack the dominoes. Make it add up.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
   <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
   <div class="wlevels" id="levels"></div>
@@ -238,20 +256,21 @@ body:not(.welcoming) .welcome{display:none}
   <header class="top">
     <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="brand">
-      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><g stroke="#141414" stroke-width="3"><rect x="8" y="28" width="56" height="28" rx="6" fill="#fffdf4"/><rect x="40" y="44" width="56" height="28" rx="6" fill="#ffe08a"/></g><g fill="#141414"><circle cx="20" cy="38" r="3.5"/><circle cx="28" cy="46" r="3.5"/><circle cx="62" cy="58" r="3.5"/><circle cx="76" cy="52" r="3.5"/><circle cx="84" cy="64" r="3.5"/></g></svg>
-      <div><p class="umb">Games</p><h1>Overlap</h1><p class="day" id="dayChip"></p></div>
+      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><g stroke="#141414" stroke-width="2.5"><circle cx="16" cy="82" r="9.5" fill="#f5a04c"/><circle cx="38" cy="82" r="9.5" fill="#46bfae"/><circle cx="60" cy="82" r="9.5" fill="#ee7aa9"/><circle cx="76" cy="82" r="9.5" fill="#a78bea"/></g><circle cx="68" cy="82" r="16" fill="none" stroke="#f2b300" stroke-width="4" stroke-dasharray="5 4"/></svg>
+      <div><p class="umb">Games</p><h1>Tally Overlap</h1><p class="day" id="dayChip"></p></div>
     </div>
     <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
   </header>
   <main class="play">
-  <div class="bar" id="bar">
-    <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
-    <button class="btn" id="bHint" type="button">Hint</button>
+  <div class="bar obar" id="bar">
+    <div class="meter"><span class="om">Time <b id="gTime">0:00</b></span><span class="om" id="hintMeter">Hints <b>0</b></span></div>
+    <button class="btn" id="oClr" type="button">Clear</button>
+    <button class="btn primary" id="bHint" type="button">Hint</button>
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
-  <p class="status" id="msg" aria-live="polite"></p>
   <div class="ovw" id="oWrap"></div>
-  <div class="otrayh" id="oTrayH"><span>Dominoes</span><span>Drag onto the board · tap to turn</span></div>
+  <p class="status" id="msg" aria-live="polite"></p>
+  <div class="otrayh" id="oTrayH"><span>Dominoes</span><span id="oLeft"></span></div>
   <div class="otray" id="oTray"></div>
 
   <div class="ad" id="ad2"></div>
@@ -260,10 +279,10 @@ body:not(.welcoming) .welcome{display:none}
 
 <div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
   <div class="eyebrow">How to play</div>
-  <h2 id="howTitle">Stack the dominoes</h2>
+  <h2 id="howTitle">Tally, stacked</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}</style>
-  <p class="hi"><b>Goal:</b> place every domino so each row and column adds up to its number.</p>
-  <ol class="hs"><li><span class="n">1</span><span>Drag a domino onto the board. Tap it to turn it.</span></li><li><span class="n">2</span><span>On a <b>◎ ringed square</b>, two dominoes overlap, half on half. That square counts <b>both</b> numbers.</span></li><li><span class="n">3</span><span>Every other square holds exactly one half. 🔒 dominoes are already in place.</span></li></ol>
+  <p class="hi"><b>Goal:</b> like Tally, place every domino so each row and column adds up to the number at its end.</p>
+  <ol class="hs"><li><span class="n">1</span><span>Pick a domino from the tray, then tap a cell to drop it in. Tap it again to spin. You can drag too.</span></li><li><span class="n">2</span><span>The twist: on a <b>◎ ringed square</b>, two dominoes overlap, half on half. That square counts <b>both</b> numbers.</span></li><li><span class="n">3</span><span>Every other square holds one half. Grey dominoes are already in place.</span></li></ol>
   <div class="hk"><span>Use every domino</span><span>Drag off the board to take one back</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
@@ -413,6 +432,7 @@ function load(lv){const [st,sv]=baseState(lv);const p=st.p;
   // tray order: shuffled once per day so it isn't the answer order
   if(sv&&sv.ord)st.ord=sv.ord;else{const o=p.sol.map((_,i)=>i);let s=DAY*7+p.N;for(let i=o.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[o[i],o[j]]=[o[j],o[i]];}st.ord=o;}
   return st;}
+$('oClr').addEventListener('click',oClearAll);
 function saveExtra(){return {at:S.at,z:S.z,rot:S.rot,hl:S.hl,mv:S.mv,ord:S.ord};}
 function snapMine(){return {at:S.at.map(d=>d&&{...d}),z:S.z.slice()};}
 function viewBoard(){}
@@ -424,10 +444,12 @@ function oSums(at){const n=S.p.n,r=new Array(n).fill(0),c=new Array(n).fill(0),r
   at.forEach(d=>{if(!d)return;[[d.a,d.va],[d.b,d.vb]].forEach(([x,v])=>{r[Math.floor(x/n)]+=v;c[x%n]+=v;rf[Math.floor(x/n)]++;cf[x%n]++;});});
   return {r,c,rf,cf,need,cneed};}
 function build(){const p=S.p,n=p.n,w=$('oWrap');
-  const cs=Math.max(34,Math.min(60,Math.floor((Math.min(innerWidth,460)-74)/n)));w.style.setProperty('--cs',cs+'px');w.style.setProperty('--n',n);
+  const cs=Math.max(32,Math.min(60,Math.floor((Math.min(innerWidth,460)-84)/n)));w.style.setProperty('--cs',cs+'px');w.style.setProperty('--n',n);
   w.innerHTML='<div class="obd"><div class="ogrid">'+Array.from({length:p.N},(_,c)=>'<div class="oc'+(p.cap[c]>1?' stk':'')+'" data-c="'+c+'"></div>').join('')+'</div><div class="olay"></div></div>'+
-    '<div class="ors">'+'<span><b></b></span>'.repeat(n)+'</div><div class="ocs">'+'<span><b></b></span>'.repeat(n)+'</div>';
+    '<div class="ors">'+'<span><b></b><small></small></span>'.repeat(n)+'</div><div class="ocs">'+'<span><b></b><small></small></span>'.repeat(n)+'</div>';
   oB={w,grid:w.querySelector('.ogrid'),lay:w.querySelector('.olay'),cells:[...w.querySelectorAll('.oc')],rs:[...w.querySelectorAll('.ors span')],cs:[...w.querySelectorAll('.ocs span')],cw:cs};
+  oB.lay.addEventListener('click',e=>{if(S.st!=='play'||busy||S.sel==null||!e.target.closest('.od.fx'))return;const br=oB.grid.getBoundingClientRect(),col=Math.floor((e.clientX-br.left)/oB.cw),row=Math.floor((e.clientY-br.top)/oB.cw);if(col>=0&&row>=0&&col<S.p.n&&row<S.p.n)oTapCell(row*S.p.n+col);});
+  oB.grid.addEventListener('click',e=>{const c=e.target.closest('.oc');if(c&&S.st==='play'&&!busy)oTapCell(+c.dataset.c);});
   render();}
 function oPos(el,d,cw){const n=S.p.n,a=Math.min(d.a,d.b),v=Math.abs(d.b-d.a)===n;el.style.left=(a%n)*cw+'px';el.style.top=Math.floor(a/n)*cw+'px';el.classList.toggle('v',v);}
 function render(){if(!oB)return;const p=S.p,n=p.n,cw=oB.cw,sh=oShown(),play=S.st==='play';
@@ -447,19 +469,20 @@ function render(){if(!oB)return;const p=S.p,n=p.n,cw=oB.cw,sh=oShown(),play=S.st
     const b=document.createElement('span');b.className='osum';b.textContent=s;b.style.left=(c%n)*cw+'px';b.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(b);}});
   const sm=oSums(sh.at);
   const cls=(v,f,need,t)=>(v>t||(f===need&&v!==t))?'over':(f===need?'ok':'');
-  oB.rs.forEach((e,k)=>{e.firstChild.textContent=p.rows[k];e.className=cls(sm.r[k],sm.rf[k],sm.need[k],p.rows[k]);});
-  oB.cs.forEach((e,k)=>{e.firstChild.textContent=p.cols[k];e.className=cls(sm.c[k],sm.cf[k],sm.cneed[k],p.cols[k]);});
+  oB.rs.forEach((e,k)=>{e.firstChild.textContent=p.rows[k];e.lastChild.textContent=sm.r[k]||'';e.className=cls(sm.r[k],sm.rf[k],sm.need[k],p.rows[k]);});
+  oB.cs.forEach((e,k)=>{e.firstChild.textContent=p.cols[k];e.lastChild.textContent=sm.c[k]||'';e.className=cls(sm.c[k],sm.cf[k],sm.cneed[k],p.cols[k]);});
   // tray
   const tr=$('oTray');tr.innerHTML='';let left=0;
-  if(play)S.ord.forEach(i=>{if(S.at[i])return;left++;const o=oOri(i,S.rot[i]);const b=document.createElement('button');b.type='button';b.className='ot'+(o.v?' v':'');b.dataset.i=i;
-    b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb+'. Drag to the board, tap to turn.');b.innerHTML='<span class="oin">'+oHalf(o.va)+oHalf(o.vb)+'</span>';oGrab(b,i,false);tr.appendChild(b);});
-  tr.hidden=$('oTrayH').hidden=!play||!left;}
+  if(play)S.ord.forEach(i=>{if(S.at[i])return;left++;const o=oOri(i,S.rot[i]);const b=document.createElement('button');b.type='button';b.className='ot'+(o.v?' v':'');b.dataset.i=i;b.setAttribute('aria-pressed',S.sel===i?'true':'false');
+    b.setAttribute('aria-label','Domino '+o.va+' and '+o.vb+'. Tap to pick, then tap a cell. Tap again to turn.');b.innerHTML='<span class="oin">'+oHalf(o.va)+oHalf(o.vb)+'</span>';oGrab(b,i,false);tr.appendChild(b);});
+  const tw=Math.max(56,Math.min(92,Math.floor((Math.min(innerWidth,460)-60)/5)));tr.style.setProperty('--tw',tw+'px');
+  $('oLeft').textContent=left+' left of '+S.p.sol.length;tr.hidden=$('oTrayH').hidden=!play||!left;}
 /* where a piece would land: legal if both squares have room and it doesn't sit exactly on another piece */
 function oFit(i,a,r){const n=S.p.n,o=oOri(i,r),b=o.v?a+n:a+1;if(a<0||a>=S.p.N||b>=S.p.N||(!o.v&&a%n===n-1))return null;
   const c=oCount(S.at,i);if(c[a]>=S.p.cap[a]||c[b]>=S.p.cap[b])return null;
   if(S.at.some((d,j)=>d&&j!==i&&Math.min(d.a,d.b)===a&&Math.max(d.a,d.b)===b))return null;
   return {a,b,va:o.va,vb:o.vb};}
-function oPlace(i,pl){S.at[i]=pl;S.z=S.z.filter(x=>x!==i);if(pl)S.z.push(i);S.mv++;startPlay();save();render();oCheck();}
+function oPlace(i,pl){if(S.sel===i)S.sel=null;S.at[i]=pl;S.z=S.z.filter(x=>x!==i);if(pl)S.z.push(i);S.mv++;startPlay();save();render();updateUI();oCheck();}
 function oCheck(){if(S.st!=='play'||S.at.some(d=>!d))return;const sm=oSums(S.at);
   if(sm.r.every((v,k)=>v===S.p.rows[k])&&sm.c.every((v,k)=>v===S.p.cols[k])){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},350);}
   else say('Not quite. A red number is off. Drag a domino off to try again.',3200,'bad');}
@@ -467,6 +490,17 @@ function oTurn(i,fromBoard){if(!fromBoard){S.rot[i]=(S.rot[i]+1)%4;save();render
   const d=S.at[i],a0=Math.min(d.a,d.b),r0=S.rot[i];S.at[i]=null;
   for(const k of [1,2,3]){const r=(r0+k)%4;for(const a of [a0,d.a,d.b,a0-1,a0-S.p.n]){const f=oFit(i,a,r);if(f&&(f.a===d.a||f.a===d.b||f.b===d.a||f.b===d.b)){S.rot[i]=r;oPlace(i,f);return;}}}
   S.at[i]=d;render();}
+/* Tally-style taps: pick a tray domino, tap a cell to drop it, tap it again to turn */
+function oTap(i,fromBoard,e){
+  if(!fromBoard){if(S.sel===i){oTurn(i,false);}else{S.sel=i;render();updateUI();}return;}
+  if(S.sel!=null){const br=oB.grid.getBoundingClientRect(),col=Math.floor((e.clientX-br.left)/oB.cw),row=Math.floor((e.clientY-br.top)/oB.cw);
+    if(col>=0&&row>=0&&col<S.p.n&&row<S.p.n){oTapCell(row*S.p.n+col);return;}}
+  oTurn(i,true);}
+function oTapCell(c){const i=S.sel;if(i==null||S.at[i])return;const n=S.p.n,r=S.rot[i],o=oOri(i,r);
+  for(const a of [c,o.v?c-n:c-1]){if(a<0)continue;const f=oFit(i,a,r);if(f&&(f.a===c||f.b===c)){oPlace(i,f);return;}}
+  say('No room there. Tap the domino to turn it, or try another cell.',2600);}
+function oClearAll(){if(S.st!=='play'||busy)return;let k=0;S.at.forEach((d,i)=>{if(d&&!oFixed(i)){S.at[i]=null;k++;}});if(!k)return;
+  S.z=S.z.filter(i=>S.at[i]);S.sel=null;S.mv++;save();render();updateUI();}
 function oClear(){oB.cells.forEach(c=>c.classList.remove('tgt','nogo'));}
 function oGrab(el,i,fromBoard){
   el.addEventListener('pointerdown',e=>{if(S.st!=='play'||busy||(e.button&&e.button!==0))return;if(fromBoard||e.pointerType==='mouse')e.preventDefault();
@@ -488,8 +522,8 @@ function oGrab(el,i,fromBoard){
     let ended=false;
     const end=drop=>{if(ended)return;ended=true;el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',cancel);
       try{el.releasePointerCapture(e.pointerId);}catch(_){}oClear();document.querySelectorAll('.og').forEach(g=>g.remove());el.classList.remove('drag');
-      if(ghost===false)return;if(!ghost){if(drop)oTurn(i,fromBoard);return;}
-      if(drop&&pl){S.rot[i]=rr;oPlace(i,pl);return;}
+      if(ghost===false)return;if(!ghost){if(drop)oTap(i,fromBoard,e);return;}
+      if(drop&&pl){S.rot[i]=rr;S.sel=null;oPlace(i,pl);return;}
       if(drop&&fromBoard&&anchor<0){oPlace(i,null);return;}
       render();};
     const up=ev=>{if(ev.pointerId===e.pointerId)end(true);},cancel=ev=>{if(ev.pointerId===e.pointerId)end(false);};
@@ -502,13 +536,18 @@ function doHint(){const p=S.p;const k=p.sol.findIndex((d,i)=>!oFixed(i)&&!(S.at[
   S.at.forEach((x,i)=>{if(!x||i===k||oFixed(i))return;const ok=x.a===p.sol[i].a&&x.b===p.sol[i].b&&x.va===p.sol[i].va;if(!ok&&[x.a,x.b].some(c=>c===d.a||c===d.b))S.at[i]=null;});
   S.at[k]={...d};S.z=S.z.filter(x=>x!==k&&S.at[x]);S.z.push(k);S.hl.push(k);save();render();
   const el=oB.lay.querySelector('.od[data-i="'+k+'"]');if(el)el.classList.add('pop');say('That domino is now locked in place.',2400);oCheck();return true;}
+function hintMeter(){$('hintMeter').innerHTML='Hints <b>'+S.hints+'</b>';const hl=S.lv.h-S.hints;$('bHint').textContent=hl>0?'Hint · '+hl:'Hint';
+  $('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';
+  const c=$('oClr');if(c){c.hidden=S.st!=='play';c.disabled=!S.at||!S.at.some((d,i)=>d&&!oFixed(i));}}
 function updateUI(){hintMeter();
   if(S.st==='rev'){setMsg(S.viewMine?'Your board when you revealed.':'The answer.'+(S.mine?' Tap My board to compare.':''));return;}
   if(S.st!=='play'){setMsg('');return;}
-  const left=S.at.filter(d=>!d).length;setMsg(left?left+' domino'+(left>1?'es':'')+' to place. ◎ squares take two.':'');}
+  const tot=S.at.length,placed=S.at.filter(d=>d).length;
+  setMsg(placed===tot?'':S.sel!=null&&!S.at[S.sel]?'Tap a cell to drop it. Tap the domino again to turn it.':placed+' of '+tot+' placed. Pick a domino, then tap a cell. ◎ squares take two.');}
 function winMist(){return S.mv;}
 function winSent(){return S.p.n+'×'+S.p.n+' · '+S.p.stk.length+' overlaps · '+S.mv+' moves';}
-function shareText(){return `Overlap 🁫 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ${S.mv} moves\nCan you stack it faster? https://kiwisart.com/overlap/`;}
+function shareText(){return `Tally Overlap 🁫 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · ${S.mv} moves\nCan you stack it faster? https://kiwisart.com/overlap/`;}
 window.addEventListener('resize',()=>{if(S&&!document.querySelector('.og'))build();});
 
 /* ---------- timer ---------- */
