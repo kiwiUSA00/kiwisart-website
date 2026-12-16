@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:02:47.684Z",
+ "updated": "2026-12-16T05:59:09.466Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,34 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "bp:85713-1797346800-1797363000@www.brooklynbp.nyc.gov",
-   "title": "Community Board 101 Tabling",
-   "start": "2026-12-15T15:00:00",
-   "end": "2026-12-15T19:30:00",
-   "allDay": false,
-   "location": "",
-   "summary": "📅 Tuesday, December 15 ⏰ 3:00 PM – 7:30 PM 📍Stone Avenue Branch, 581 Mother Gaston Blvd, Brooklyn, NY 11212",
-   "tags": [],
-   "image": null,
-   "url": "https://www.brooklynbp.nyc.gov/event/community-board-101-tabling/",
-   "source": "bp",
-   "canceled": false
-  },
-  {
-   "id": "bp:85711-1797357600-1797361200@www.brooklynbp.nyc.gov",
-   "title": "Community Board Application Workshop",
-   "start": "2026-12-15T18:00:00",
-   "end": "2026-12-15T19:00:00",
-   "allDay": false,
-   "location": "",
-   "summary": "Join us to learn about community boards and how to apply! Application Workshop 📅 Tuesday, December 15 ⏰ 6:00 PM – 7:00 PM 📍BPL Central Library, 10 Grand Army Plaza, 1st Floor, Brooklyn, NY 11238",
-   "tags": [],
-   "image": null,
-   "url": "https://www.brooklynbp.nyc.gov/event/community-board-application-workshop-tabling/",
-   "source": "bp",
-   "canceled": false
-  },
   {
    "id": "ppa:10000769-1797408000-1797429600@www.prospectpark.org",
    "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
