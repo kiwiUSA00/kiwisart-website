@@ -118,7 +118,8 @@ section.mine:not(.on){display:none!important}
 .lbcf{display:flex;gap:6px;margin-top:8px}.lbcf input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 1rem system-ui;letter-spacing:.12em;text-transform:uppercase}
 .lbcf button{padding:8px 14px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:800 .88rem system-ui;cursor:pointer}
 .lbce{color:#e5534b;font-weight:700;min-height:1.1em;margin-top:4px}
-</style></head><body>
+</style><script>/* arriving at /games/#you or #challenges: cover the games page until that page opens */try{if(/^#(you|challenges)/.test(location.hash)){document.documentElement.classList.add('kaboot');setTimeout(function(){document.documentElement.classList.remove('kaboot');},4000);}}catch(e){}</script><style>html.kaboot body>*:not(.kaYou){visibility:hidden}html.kaboot{background:var(--bg,#e6f2fd)}</style>
+</head><body>
 
 <style>
 .hero{max-width:980px;margin:0 auto;padding:28px 0 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -1899,7 +1900,7 @@ function open(g){only=(g&&MAP[g]!==undefined)||g==='tally'||g==='split'||g==='st
   const y=document.getElementById('kaYou');if(y)y.remove();
   const m=document.createElement('div');m.id='kaChal';m.className='kaYou chsub';
   m.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="kaChalT"><div class="hd"><button class="bk" type="button" aria-label="Back to You">‹</button><div><b id="kaChalT">🎯 Your challenges</b><small>Races and challenges from the last 7 days</small></div><button class="x" type="button" aria-label="Close">✕</button></div><div class="chfl" id="chFl"></div><div class="chlist" id="chalList"></div>'+(items.length?'<p class="chft">Send a new one from any game’s home screen: tap 🎯 Challenge a friend.</p>':'')+'</div>';
-  document.body.appendChild(m);document.body.style.overflow='hidden';list=document.getElementById('chalList');draw();
+  document.body.appendChild(m);document.body.style.overflow='hidden';list=document.getElementById('chalList');draw();document.documentElement.classList.remove('kaboot');
   const close=()=>{m.remove();document.body.style.overflow='';if(/^#challenges/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);};
   m.addEventListener('click',e=>{if(e.target.closest('.bk')){close();if(window.kaOpenYou)window.kaOpenYou();return;}if(e.target===m||e.target.closest('.x'))close();});
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});}
@@ -1907,7 +1908,7 @@ const turn=items.filter(it=>it.day===DAY&&!it.done&&!it.mine).length;
 window.kaChal={open,total:items.length,turn};
 const hc=()=>{const m=/^#challenges(?:=([a-z]+))?$/.exec(location.hash);if(m){const y=document.getElementById('kaYou');if(y)y.remove();open(m[1]||'');}};addEventListener('hashchange',hc);hc();
 })();</script>
-<style>.chsub .sh{min-height:70vh}.chsub .bk{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);font:900 1.4rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.chsub .chlist{margin-top:8px}
+<style>.chsub .sh{min-height:100%}.chsub .bk{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);font:900 1.4rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.chsub .chlist{margin-top:8px}
 .chsheet{position:fixed;inset:0;z-index:300;background:rgba(10,20,35,.55);display:flex;align-items:flex-end;justify-content:center}
 .chin{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--bg,#e6f2fd);border:2px solid #141414;border-bottom:0;border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.3)}
 .chhd{position:relative;padding:2px 40px 6px 4px}.chhd b{display:block;font:900 1.3rem var(--body)}.chhd small{font:700 .78rem var(--body);opacity:.7}

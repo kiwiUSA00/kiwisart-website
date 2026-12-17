@@ -27,6 +27,10 @@
 .kaAcct{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;margin-top:4px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:900 .9rem system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 #141414}
 .kaYou{position:fixed;inset:0;z-index:2000;background:rgba(10,20,35,.5);display:grid;place-items:end center}
 .kaYou .sh{width:min(100%,460px);max-height:88vh;overflow:auto;box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-bottom:0;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));font-family:var(--body,system-ui,sans-serif)}
+/* the You sheet is a full page, not a panel over the games page */
+.kaYou{display:block!important;background:var(--bg,#e6f2fd)!important;overflow:auto;-webkit-overflow-scrolling:touch}
+.kaYou .sh{width:min(100%,560px)!important;max-height:none!important;min-height:100%;margin:0 auto;border:0!important;border-radius:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!important;background:var(--bg,#e6f2fd)!important}
+.kaYou .bx{background:var(--card,#fff)}
 .kaYou .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.kaYou .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid #141414;font:900 1.3rem var(--body,system-ui);color:#141414;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff)}
 .kaYou .hd b{font:900 1.2rem var(--body,system-ui)}.kaYou .hd small{display:block;opacity:.7;font-weight:700}.kaYou .x{margin-left:auto;border:0;background:none;color:inherit;font-size:1.3rem;cursor:pointer}
 .kaYou .bx{border:2px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;padding:12px;margin:0 0 10px}.kaYou h4{margin:0 0 6px;font:900 .8rem var(--body,system-ui);letter-spacing:.04em;text-transform:uppercase;opacity:.7}
@@ -97,7 +101,7 @@
   <div class="bx"><h4>Your player code</h4><div id="kaCode"><p>${name ? 'Loading…' : 'You get a code after your first solve with a name.'}</p></div>
     <form class="row" id="kaLinkF" style="margin-top:8px"><input id="kaLinkI" maxlength="8" placeholder="Have a code? Link this device" autocomplete="off" autocapitalize="characters"><button class="bt" type="submit">Link</button></form><p class="msg" id="kaLinkM"></p></div>
 </div>`;
-    document.body.appendChild(m); document.body.style.overflow = 'hidden';
+    document.body.appendChild(m); document.body.style.overflow = 'hidden'; document.documentElement.classList.remove('kaboot');
     const close = () => { m.remove(); document.body.style.overflow = ''; const b = document.getElementById('kaAcct'); if (b) b.innerHTML = initial(); };
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.x')) close(); });
     { const o = document.getElementById('kaChalO'); if (o && window.kaChal) o.addEventListener('click', e => { e.preventDefault(); track('you_challenges'); window.kaChal.open(); }); }
