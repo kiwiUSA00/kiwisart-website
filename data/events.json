@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T06:07:09.763Z",
+ "updated": "2026-12-17T12:43:43.036Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -14,9 +14,7 @@
    "home": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx"
   }
  },
- "errors": [
-  "permits: 503 https://data.cityofnewyork.us/resource/tvpp-9vvx.json?%24where=event_borough%3D%27Brooklyn%27+AND+event_type+in%28%27Street+Festival%27%2C%27Single+Block+Festival%27%2C%27Block+Party%27%2C%27Parade%27%2C%27Farmers+Market%27%2C%27Plaza+Event%27%2C%27Plaza+Partner+Event%27%2C%27Open+Street+Partner+Event%27%29+AND+end_date_time+%3E%3D+%272026-12-17T00%3A00%3A00%27+AND+start_date_time+%3C+%272027-03-01T00%3A00%3A00%27&%24order=start_date_time&%24limit=2000"
- ],
+ "errors": [],
  "events": [
   {
    "id": "ppa:10019491-1797501600-1797519600@www.prospectpark.org",
@@ -50,6 +48,23 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
    "url": "https://www.prospectpark.org/event/winter-corps-5/2026-12-17/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "permits:936858",
+   "title": "CHIPS Distribution",
+   "start": "2026-12-18T11:30:00",
+   "end": "2026-12-18T12:30:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
+   "summary": "",
+   "tags": [
+    "Plaza Event"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
@@ -89,6 +104,23 @@
    "canceled": false
   },
   {
+   "id": "permits:992193",
+   "title": "Holiday Crafts - Music in the Plaza",
+   "start": "2026-12-19T11:30:00",
+   "end": "2026-12-19T17:30:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
+   "summary": "",
+   "tags": [
+    "Plaza Event"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
    "id": "ppa:10025457-1797683400-1797684300@www.prospectpark.org",
    "title": "Skate with Santa at Lakeside",
    "start": "2026-12-19T12:30:00",
@@ -107,6 +139,23 @@
    "canceled": false
   },
   {
+   "id": "permits:988185",
+   "title": "Presidential community drive",
+   "start": "2026-12-19T14:15:00",
+   "end": "2026-12-19T20:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Marcy Avenue Plaza: Marcy Avenue Plaza Marcy Avenue between Fulton Street and Macdonough Street",
+   "summary": "",
+   "tags": [
+    "Plaza Event"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
    "id": "ppa:10025458-1797690600-1797691500@www.prospectpark.org",
    "title": "Skate with Santa at Lakeside",
    "start": "2026-12-19T14:30:00",
@@ -122,6 +171,74 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
    "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-19/2/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "permits:994314",
+   "title": "Pan-Transylvanian Dance Party",
+   "start": "2026-12-19T19:00:00",
+   "end": "2026-12-19T21:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Underhill Avenue Plaza: Underhill Avenue Plaza Underhill Ave between Atlantic Ave and Pacific St",
+   "summary": "",
+   "tags": [
+    "Plaza Partner Event"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
+   "id": "permits:898942",
+   "title": "Carroll Gardens Greenmarket Sunday",
+   "start": "2026-12-20T06:00:00",
+   "end": "2026-12-20T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Carroll Street between Smith Street and Court Street",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
+   "id": "permits:898937",
+   "title": "Cortelyou Greenmarket Sunday",
+   "start": "2026-12-20T06:00:00",
+   "end": "2026-12-20T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Cortelyou Road between Rugby Road and Argyle Road",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
+   "id": "permits:893705",
+   "title": "Down to Earth Park Slope Farmers Market",
+   "start": "2026-12-20T06:00:00",
+   "end": "2026-12-20T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "4th Street between Fifth Avenue and Dead End",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
