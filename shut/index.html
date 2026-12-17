@@ -636,7 +636,7 @@ function duStandTxt(d,rows,myCode){if(!rows)return '';const host=d.host?null:d.n
   const list=all.slice(0,4).map((x,k)=>(k===0?'🏆 ':'')+(x.code===myCode?'You':duEsc(x.name))+' '+duTgt(x)).join(' · ');
   const hostIn=!host||rows.some(x=>x.name===host&&x.code!==myCode);
   if(!me){return others.length?list:(d.host?'Waiting for your friends to play.':'');}
-  if(!others.length)return d.host?'Your time is in. Waiting for your friends to play.':`Your time is in. ${duEsc(host)} hasn’t finished yet.`;
+  if(!others.length)return d.host?`Your ${duScoreFn?'score':'time'} is in. Waiting for your friends to play.`:`Your ${duScoreFn?'score':'time'} is in. ${duEsc(host)} hasn’t finished yet.`;
   const win=lead.code===myCode;
   return list+(!hostIn?` · ${duEsc(host)} hasn’t finished yet`:'');}
 async function duFetch(code){const r=await sb(`${DU_T}?select=code,day,level,name,secs,hints,putts&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
