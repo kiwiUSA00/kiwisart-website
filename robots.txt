@@ -58,6 +58,7 @@ Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
 Allow: /slide/
+Allow: /slideduel/
 Allow: /glint/
 Allow: /wrap/
 Allow: /gammon/
@@ -118,6 +119,7 @@ Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
 Allow: /slide/
+Allow: /slideduel/
 Allow: /glint/
 Allow: /wrap/
 Allow: /gammon/
@@ -193,6 +195,7 @@ Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
 Allow: /slide/
+Allow: /slideduel/
 Allow: /glint/
 Allow: /wrap/
 Allow: /gammon/
