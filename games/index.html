@@ -274,10 +274,6 @@ section.mine:not(.on){display:none!important}
   <div class="shelfh"><h2 id="secMine"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8-4.2-4.1 5.8-.8z" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></i>Your games</h2><span>Pick up where you left off</span></div>
   <div class="trow" id="mineRow"></div>
   </section>
-  <section class="shelfsec chal" aria-labelledby="secChal" hidden>
-  <div class="shelfh"><h2 id="secChal"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#141414" stroke-width="2.2"/><circle cx="12" cy="12" r="5" fill="#ff6b6b" stroke="#141414" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="#141414"/></svg></i>Your challenges</h2><span>Last 3 days</span></div>
-  <div class="chlist" id="chalList"></div>
-  </section>
   <section class="shelfsec trend" aria-labelledby="secTrend">
   <div class="shelfh"><h2 id="secTrend"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.6-6.5-6.2 0-3.6 2.8-5.6 3.6-9.3 2.2 1.4 3 3.5 2.9 5.2 1-.6 1.8-1.8 2-3.4 2.4 2 4.5 4.8 4.5 7.6 0 3.6-2.5 6.1-6.5 6.1z" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></i>Trending</h2><span>What everyone’s playing · swipe →</span></div>
   <div class="trow" id="trendRow"></div>
@@ -1851,7 +1847,7 @@ list.slice(0,10).forEach(it=>{const src=document.querySelector('a.game.'+it.g);
   row.appendChild(a);});
 row.closest('section').hidden=false;row.closest('section').classList.add('on');})();</script>
 <script>(function(){/* Your challenges: races and challenges this device sent or accepted in the last 3 days, results from the runs tables */
-const sec=document.querySelector('.shelfsec.chal'),list=document.getElementById('chalList'),MAP=window.KA_MAP||{};if(!sec||!list)return;
+const MAP=window.KA_MAP||{};let list=null;
 const now=new Date(),DAY=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,6))/864e5);
 const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1869,9 +1865,7 @@ keys.forEach(k=>{let m;
     items.push({g:'split',day,lv:m[2],t:'split_runs',code:sv.race.code,race:true,host:!!(sv.race.host||sv.race.name===me),name:sv.race.name,mine:sv.run&&sv.run.code,done:!!(sv.done&&!sv.done.revealed)});}
   else if((m=/^kstk3-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))){const sv=get(k),day=+m[1];if(!sv||!sv.race||!sv.race.code||day<DAY-2)return;
     items.push({g:'sticky',day,lv:m[2],t:'sticky_runs',code:sv.race.code,race:true,host:!!(sv.race.host||sv.race.name===me),name:sv.race.name,mine:sv.runCode,done:sv.st==='done'});}});
-if(!items.length)return;
 items.sort((a,b)=>b.day-a.day||(a.done-b.done));
-sec.hidden=false;
 const card=g=>document.querySelector('a.game.'+g);
 const title=g=>{const c=card(g);return c?c.querySelector('h2').textContent:g;};
 const lvName=it=>it.g==='slide'?'Daily':it.g==='sticky'?STK[it.lv]:LVT[it.lv];
@@ -1890,16 +1884,30 @@ function line(it){const rows=(res[it.t]||[]).filter(r=>r.vs===it.code);if(it.hos
   const all=rows.slice().sort(by),lead=all[0],won=mine(lead);
   const list=all.slice(0,3).map((r,i)=>(mine(r)?'You':esc(r.name))+(score?' '+['1st','2nd','3rd'][i]:' '+fmt(r.secs))).join(' · ');
   return {t:(won?'🏆 You won':'🏆 '+esc(lead.name)+' won')+' · '+list,c:won?'won':''};}
-function draw(){list.innerHTML=items.slice(0,8).map(it=>{const l=line(it),c=card(it.g);
+function draw(){if(!list||!document.body.contains(list))return;list.innerHTML=items.length?'':'<p class="chnone">No challenges in the last 3 days.<br>Open any game and tap <b>🎯 Challenge a friend</b>.</p>';list.innerHTML+=items.slice(0,20).map(it=>{const l=line(it),c=card(it.g);
   return `<a class="chrow ${l.c}" href="${c?c.getAttribute('href'):'/'+it.g+'/'}">${art(it.g)}<span class="chtx"><b>${esc(title(it.g))} · ${esc(lvName(it))}${it.race?' race':''}${it.host?'':' with '+esc(it.name||'a friend')}</b><small>${l.t}</small><i>${when(it.day)}</i></span><span class="chgo">›</span></a>`;}).join('');}
-draw();
 const U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
 const SEL={game_runs:'code,name,secs,hints,putts,vs',split_runs:'code,name,secs,hints,vs',sticky_runs:'code,name,balls,secs,vs'};
 Object.keys(SEL).forEach(t=>{const codes=[...new Set(items.filter(i=>i.t===t).map(i=>i.code))];if(!codes.length)return;
   fetch(`${U}/rest/v1/${t}?select=${SEL[t]}&vs=in.(${codes.map(encodeURIComponent).join(',')})&limit=300`,{headers:{apikey:K,Authorization:'Bearer '+K}})
     .then(r=>r.ok?r.json():[]).then(j=>{res[t]=Array.isArray(j)?j:[];draw();}).catch(()=>{});});
+/* the full screen, opened from the You sheet or /games/#challenges */
+function open(){const old=document.getElementById('kaChal');if(old)old.remove();try{if(window.gtag)gtag('event','challenges_open',{n:items.length});}catch(e){}
+  const m=document.createElement('div');m.id='kaChal';m.className='chsheet';
+  m.innerHTML='<div class="chin" role="dialog" aria-modal="true" aria-labelledby="kaChalT"><div class="chhd"><b id="kaChalT">🎯 Your challenges</b><small>Races and challenges from the last 3 days</small><button class="chx" type="button" aria-label="Close">✕</button></div><div class="chlist" id="chalList"></div>'+(items.length?'<p class="chft">Send a new one from any game’s home screen: tap 🎯 Challenge a friend.</p>':'')+'</div>';
+  document.body.appendChild(m);document.body.style.overflow='hidden';list=document.getElementById('chalList');draw();
+  const close=()=>{m.remove();document.body.style.overflow='';if(location.hash==='#challenges')history.replaceState(null,'',location.pathname+location.search);};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.chx'))close();});
+  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});}
+const turn=items.filter(it=>it.day===DAY&&!it.done&&!it.mine).length;
+window.kaChal={open,total:items.length,turn};
+const hc=()=>{if(location.hash==='#challenges'){const y=document.getElementById('kaYou');if(y)y.remove();open();}};addEventListener('hashchange',hc);hc();
 })();</script>
-<style>.shelfsec.chal{--acc:#ff6b6b;--band:rgba(255,107,107,.12)}
+<style>.chsheet{position:fixed;inset:0;z-index:300;background:rgba(10,20,35,.55);display:flex;align-items:flex-end;justify-content:center}
+.chin{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--bg,#e6f2fd);border:2px solid #141414;border-bottom:0;border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.3)}
+.chhd{position:relative;padding:2px 40px 6px 4px}.chhd b{display:block;font:900 1.3rem var(--body)}.chhd small{font:700 .78rem var(--body);opacity:.7}
+.chx{position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);font:900 .9rem var(--body)}
+.chft{margin:10px 4px 0;font:700 .78rem var(--body);opacity:.7;text-align:center}.chnone{margin:18px 6px;text-align:center;font:700 .9rem/1.4 var(--body)}
 .chlist{display:flex;flex-direction:column;gap:8px;margin:12px auto 4px;max-width:720px}
 .chrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid #141414;border-radius:16px;background:var(--card,#fff);color:var(--ink,#141414);text-decoration:none;box-shadow:0 3px 0 #141414}
 .chrow .chart{flex:none;width:54px;height:54px;border-radius:12px;border:2px solid #141414;overflow:hidden;display:grid;place-items:center;aspect-ratio:1}
@@ -1987,7 +1995,7 @@ if(!row.children.length)row.closest('section').hidden=true;})();</script>
 </style>
 <script>(function(){
 const $=id=>document.getElementById(id),SHOW=1e9,NEW=['slide','glint','wrap','gammon','slalom','bowls'];
-const cards=[...document.querySelectorAll('.shelfsec:not(.trend):not(.fam):not(.chal) a.game')],secs=[...document.querySelectorAll('.shelfsec:not(.trend):not(.fam):not(.chal)')];
+const cards=[...document.querySelectorAll('.shelfsec:not(.trend):not(.fam) a.game')],secs=[...document.querySelectorAll('.shelfsec:not(.trend):not(.fam)')];
 const played=a=>!!a.querySelector('.lvls i.done');
 // see-all per section
 secs.forEach(sec=>{const gs=[...sec.querySelectorAll('a.game')];gs.forEach((g,i)=>{if(i>=SHOW)g.classList.add('more');});
@@ -2000,7 +2008,7 @@ F.forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.c
 // classic names people search for, so they find our twist on that game
 const ALIAS={"tally":"dominoes,domino puzzle,kakuro,sum puzzle","split":"number wheel,pie puzzle","spokes":"dominoes,domino wheel","linkup":"dominoes,domino chain","balance":"scales,weights,balance puzzle","ripple":"nonogram,picture puzzle","bounce":"pinball,bumpers","crease":"folding puzzle,paper folding","rain":"skyscrapers,trapped rain","sixes":"sudoku,mini sudoku","trace":"swipe words,word swipe","wordlite":"hidden word,word guess","tilt":"sliding puzzle,sliding tiles","lineup":"word guess,word grid","strike":"word grid","exitwords":"arrow puzzle,arrows","herd":"word groups,categories","keypad":"t9,phone keypad","wordscales":"word balance","infill":"crossword,fill-in,criss-cross","blanks":"hangman,fill in the blanks","eights":"crazy eights,card game","huddle":"dice puzzle","stack":"war,war card game","shoe":"blackjack,21,twenty-one","tumble":"dice poker,poker dice,yacht dice","topdog":"president,scum,card duel","strokes":"golf card game,card golf","speed":"spit,card race","tray":"gin rummy,rummy","line":"dominoes,draw dominoes","snapshot":"spot the difference","unfold":"cube net","twist":"rotating rings,combination lock","spark":"minesweeper,logic puzzle","chomp":"maze,maze game","sticky":"cricket","pin":"golf,putting,mini golf","stones":"curling","posts":"rugby,field goal,kicking","squeeze":"tafl,hnefatafl,viking chess","pinch":"pente,gomoku,five in a row","flip":"reversi","gammon":"backgammon,race","wrap":"tic tac toe,sliding puzzle","drop":"four in a row,connect 4 in a row","junction":"train game,railway","hop":"chinese checkers,halma,marbles","rack":"rummy tiles,tile rummy","shut":"shut the box,tric-trac,canoga,dice","zilch":"farkle,10000,ten thousand,greed,hot dice"};
 function apply(){const active=f!=='all'||q;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===f));
-  const trend=document.querySelector('.shelfsec.trend');if(trend)trend.hidden=!!active;const chl=document.querySelector('.shelfsec.chal');if(chl&&document.querySelector('#chalList .chrow'))chl.hidden=!!active;const fam=document.querySelector('.shelfsec.fam');if(fam)fam.hidden=!!active||!document.querySelector('#famRow .tcard');
+  const trend=document.querySelector('.shelfsec.trend');if(trend)trend.hidden=!!active;const fam=document.querySelector('.shelfsec.fam');if(fam)fam.hidden=!!active||!document.querySelector('#famRow .tcard');
   let shown=0;secs.forEach(sec=>{const id=sec.getAttribute('aria-labelledby'),title=sec.querySelector('h2').textContent.toLowerCase();let n=0;
     sec.querySelectorAll('a.game').forEach(a=>{const g=[...a.classList].find(c=>c!=='game'&&c!=='more'&&c!=='hide')||'',txt=(a.textContent+' '+title).toLowerCase(),al=(ALIAS[g]||'').split(',').filter(Boolean),hit=q&&!txt.includes(q)?al.find(x=>x.includes(q)||q.includes(x)):null;
       let ok=f==='all'||(f==='new'&&NEW.includes(g))||(f==='todo'&&!played(a))||f===id;if(ok&&q)ok=txt.includes(q)||!!hit;a.classList.toggle('hide',!ok);let tw=a.querySelector('.twTag');if(ok&&hit){if(!tw){tw=document.createElement('span');tw.className='twTag';(a.querySelector('.body')||a).appendChild(tw);}tw.textContent='✨ Our twist on '+hit.replace(/\b\w/g,m=>m.toUpperCase());}else if(tw)tw.remove();if(ok)n++;});
