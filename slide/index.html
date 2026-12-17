@@ -101,7 +101,7 @@ body:not(.welcoming) .welcome{display:none}
 .hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
 /* game */
 /* Tally Slide */
-#bReveal{display:none!important}
+#bReveal,#bHint,#hintMeter{display:none!important}
 .tsbar{justify-content:center;gap:6px}
 .tsbar .btn{min-height:34px;padding:4px 12px;font-size:.78rem}
 .tsseg{display:inline-flex}.tsseg .btn{border-radius:0;padding:3px 10px}.tsseg .btn:first-child{border-radius:999px 0 0 999px}.tsseg .btn:last-child{border-radius:0 999px 999px 0;margin-left:-2px}.tsseg .btn.on{background:var(--ink);color:var(--bg)}
@@ -298,8 +298,8 @@ body.tsprac .tsbar .meter{visibility:hidden}
   <h2 id="howTitle">Tally, sliding</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}.hi .g{color:var(--ok);font-weight:900}.hi .r{color:var(--bad);font-weight:900}</style>
   <p class="hi"><b>Goal:</b> make rows and columns hit the totals at their ends. A line that hits its total exactly clears and scores. Next to each total, <span class="g">−6</span> means it still needs 6, <span class="r">+2</span> means it is 2 over.</p>
-  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can.</span></li><li><span class="n">2</span><span>Your next domino slides in behind the swipe. The dashed outline shows where it lands: <b>tap or drag</b> on the board to move it, <b>tap it</b> to turn it.</span></li><li><span class="n">3</span><span>A cleared line can cut a domino in half; the other half stays as a single square. Totals creep up as you go, and the run ends when nothing fits.</span></li></ol>
-  <div class="hk"><span>Dots are 0, 2, 4 or 6</span><span>Two lines at once score 3</span><span>Daily counts once · Practice is free</span></div>
+  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can.</span></li><li><span class="n">2</span><span>Your next domino slides in behind the swipe. Tap a square to pick its row and column; the dashed outline shows where it lands, and moves as you start a swipe. <b>Tap it</b> to turn it.</span></li><li><span class="n">3</span><span>A cleared line can cut a domino in half; the other half stays as a single square. Totals creep up as you go, and the run ends when nothing fits.</span></li></ol>
+  <div class="hk"><span>Dots are 0, 2, 4 or 6</span><span>Two lines at once score 3</span><span>Daily counts once · Practice is free</span><span>Swipe slowly to preview where it lands</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
@@ -517,13 +517,16 @@ function tsSave(){if(tsMode==='practice')ls.set(P0+'prac',PR);else save();}
 function tsLoadPR(){PR=ls.get(P0+'prac',null);if(!PR||!PR.g){PR={};tsInit(PR,Math.floor(Math.random()*2e9)+1);ls.set(P0+'prac',PR);}}
 function tsLive(){const o=T();if(!o||!o.g||o.g.over)return false;return tsMode==='practice'||S.st==='play';}
 function tsCs(){const c=$('tsGrid').firstChild;return c?c.offsetWidth:44;}
+function tsTgt(o){if(!o.tgt)o.tgt=[(o.lane&&o.lane.L)||2,(o.lane&&o.lane.U)||2];return o.tgt;}
+/* the lane a domino uses when it comes in from side s: through the picked row (from left/right) or column (from top/bottom) */
+function tsLane(o,s){const t=tsTgt(o),across=(s==='L'||s==='R'),n=across?t[0]:t[1],span=across?(o.ori%2?2:1):(o.ori%2?1:2);return Math.max(0,Math.min(6-span,n-(span===2&&n===5?1:0)));}
 function tsFit(o){for(const s of 'UDLR'){const across=(s==='L'||s==='R');const h=o.ori%2===1?2:1,w=o.ori%2===0?2:1;const max=6-(across?h:w);if(o.lane[s]>max)o.lane[s]=max;}}
 function tsDistinct(g){const seen=new Set(),out=[];for(const m of TS.moves(g)){const t=TS.turn(g,...m);const k=JSON.stringify(t.pieces.map(x=>[x.c,x.v]).sort());if(!seen.has(k)){seen.add(k);out.push(m);}}return out;}
 function build(){
   if(!tsBuilt){tsBuilt=true;const gr=$('tsGrid');for(let i=0;i<36;i++){const d=document.createElement('div');d.className='tsc';gr.appendChild(d);}
     for(const s of 'UDLR'){const el=$('tsg'+s);for(let i=0;i<6;i++){const b=document.createElement('button');b.className='tsga';b.type='button';b.dataset.s=s;b.dataset.i=i;
       b.setAttribute('aria-label','Bring the next domino in from the '+{U:'top',D:'bottom',L:'left',R:'right'}[s]+', lane '+(i+1));
-      b.innerHTML='<i>'+{U:'▼',D:'▲',L:'▶',R:'◀'}[s]+'</i>';b.onclick=()=>{const o=T();if(busy||!tsLive())return;o.side=s;o.lane[s]=i;tsFit(o);tsSave();tsRender();};el.appendChild(b);}}
+      b.innerHTML='<i>'+{U:'▼',D:'▲',L:'▶',R:'◀'}[s]+'</i>';b.onclick=()=>{const o=T();if(busy||!tsLive())return;o.side=s;const t=tsTgt(o);if(s==='L'||s==='R')t[0]=i;else t[1]=i;tsSave();tsRender();};el.appendChild(b);}}
     tsBind();}
   $('tsLay').innerHTML='';tsRender();tsCue();}
 function tsPiece(p,cls){const e=document.createElement('div');const vert=p.c.length===2&&p.c[0][1]===p.c[1][1];
@@ -532,7 +535,7 @@ function tsPiece(p,cls){const e=document.createElement('div');const vert=p.c.len
   e.style.width=(p.c.length===2&&!vert?2:1)*W+'px';e.style.height=(vert?2:1)*W+'px';
   const idx=p.c.map((x,i)=>i).sort((a,b)=>(p.c[a][0]-p.c[b][0])||(p.c[a][1]-p.c[b][1]));
   e.innerHTML='<div class="tspin">'+idx.map(i=>tsHalf(p.v[i])).join('')+'</div>';e.dataset.id=p.id;return e;}
-function tsGhost(){const o=T();if(!tsLive())return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,o.lane[o.side],o.ori))return null;return t.pieces[n];}
+function tsGhost(){const o=T();if(!tsLive())return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
 function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,lay=$('tsLay'),W=tsCs();
   const have={};lay.querySelectorAll('.tsp:not(.gh)').forEach(e=>have[e.dataset.id]=e);const keep=new Set();
   g.pieces.forEach(p=>{let e=have[p.id];const ne=tsPiece(p,anim&&anim.newId===p.id?'newp':'');
@@ -548,7 +551,7 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,
     s.innerHTML='<em class="'+(d>0?'tsup':'tsdn')+'">'+(d>0?'+'+d:'−'+(-d))+'</em><b>'+t+'</b>';
     s.onclick=()=>say((el.id==='tsRs'?'Row ':'Column ')+(i+1)+': '+sum[i]+' so far, total '+t+(d>0?', '+d+' over.':', needs '+(-d)+'.'),2600);el.appendChild(s);});};
   tot($('tsCs'),g.cols,sm.cs,anim&&anim.cl&&anim.cl.cols);tot($('tsRs'),g.rows,sm.rs,anim&&anim.cl&&anim.cl.rows);
-  document.querySelectorAll('.tsga').forEach(b=>b.classList.toggle('on',tsLive()&&b.dataset.s===o.side&&+b.dataset.i===o.lane[o.side]));
+  document.querySelectorAll('.tsga').forEach(b=>b.classList.toggle('on',tsLive()&&b.dataset.s===o.side&&+b.dataset.i===tsLane(o,o.side)));
   const v=g.q[g.qi]||[0,0],vv=TS.vals(v,o.ori);const nx=$('tsNx');nx.className='tsnx'+(o.ori%2?' v':'');nx.innerHTML='<div class="tspin">'+tsHalf(vv[0])+tsHalf(vv[1])+'</div><span class="tsrot">↻</span>';
   const v2=g.q[g.qi+1]||[0,0];$('tsNx2').innerHTML='<div class="tspin">'+tsHalf(v2[0])+tsHalf(v2[1])+'</div>';
   $('tsS').textContent=g.score;$('tsL').textContent=g.lines;$('tsT').textContent=g.turns;
@@ -558,26 +561,25 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,
 function tsMsg(gp){const o=T();
   if(tsMode==='daily'&&S.st!=='play')return 'Today’s run is done: score '+S.g.score+'. New dominoes tomorrow. Try Practice!';
   if(o.g.over)return 'No more moves.';
-  return gp?'Tap the board to move the dashed domino. Tap it to turn. Then swipe.':'No room there. Tap the board to move it, or turn it.';}
+  return gp?'Tap a square to aim the next domino. Tap the dashed one to turn it. Then swipe.':'No room there. Tap another square, or turn it.';}
 function tsCue(){const on=tsLive()&&T().g.turns<1;$('tsCue').classList.toggle('on',on);}
 function tsSwipe(d){if(busy||!tsLive())return;const o=T();const s=TS_OPP[d];$('tsCue').classList.remove('on');
-  let ln=o.lane[s];const ok=l=>{if(l<0||l>5)return false;const t=TS.clone(o.g);TS.slide(t,d);return TS.entryCells(t,s,l,o.ori)&&TS.enter(t,s,l,o.ori);};
-  if(!ok(ln)){let f=-1;for(let k=1;k<6&&f<0;k++){if(ok(ln-k))f=ln-k;else if(ok(ln+k))f=ln+k;}if(f<0){say('No room for the domino from that side. Try another swipe or turn it.',2200);return;}ln=f;}
-  o.side=s;o.lane[s]=ln;if(tsMode==='daily')startPlay();
+  const ln=tsLane(o,s);{const t=TS.clone(o.g);TS.slide(t,d);if(!(TS.entryCells(t,s,ln,o.ori)&&TS.enter(t,s,ln,o.ori))){o.side=s;tsRender();say('No room for it in that '+((s==='L'||s==='R')?'row':'column')+'. Tap another spot or turn it.',2400);return;}}
+  o.side=s;if(tsMode==='daily')startPlay();
   const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);const np=t.pieces[n];
   const r0=Math.min(...np.c.map(x=>x[0])),c0=Math.min(...np.c.map(x=>x[1]));const from={L:[r0,-2],R:[r0,6],U:[-2,c0],D:[6,c0]}[s];
   const cl=TS.clearLines(t);t.turns++;
   const show=TS.clone(o.g);TS.slide(show,d);show.pieces.push(JSON.parse(JSON.stringify(np)));show.qi++;
   busy=true;tsRender({newId:np.id,from},show);
   setTimeout(()=>{if(cl){tsFlash(cl,show);say(cl.chain>1?'Chain! '+cl.n+' lines':cl.n>1?cl.n+' lines at once!':'Line cleared!',1600,'ok');}
-    setTimeout(()=>{o.g=t;o.ori=0;tsFit(o);const opts=tsDistinct(o.g);
+    setTimeout(()=>{o.g=t;{const nv=o.g.q[o.g.qi];if(nv&&nv[0]===nv[1]&&o.ori>=2)o.ori-=2;}const opts=tsDistinct(o.g);
       if(!opts.length){o.g.over=true;}
       busy=false;tsSave();tsRender({cl});
       if(o.g.over){tsEnd();return;}
       // every spot left clears nothing and leaves no moves: place it and finish
       if(opts.every(m=>{const u=TS.turn(o.g,...m);return !u.last&&!TS.moves(u).length;})){const [d2,e,l2,or]=opts[0];busy=true;
         say(opts.length===1?'Only one spot left and it scores nothing. Placing it and finishing.':'Every spot left scores nothing and ends the run. Placing it and finishing.',2400);
-        setTimeout(()=>{busy=false;o.side=e;o.lane[e]=l2;o.ori=or;tsRender();setTimeout(()=>tsSwipe(d2),350);},900);}
+        setTimeout(()=>{busy=false;o.side=e;const tg=tsTgt(o);if(e==='L'||e==='R')tg[0]=l2;else tg[1]=l2;o.ori=or;tsRender();setTimeout(()=>tsSwipe(d2),350);},900);}
     },cl?420:0);},210);}
 function tsFlash(cl,g){const lay=$('tsLay'),W=tsCs();const cut=new Set();cl.rows.forEach(r=>{for(let c=0;c<6;c++)cut.add(r*6+c);});cl.cols.forEach(c=>{for(let r=0;r<6;r++)cut.add(r*6+c);});
   g.pieces.forEach(pc=>pc.c.forEach(([r,c])=>{if(!cut.has(r*6+c))return;const k=document.createElement('div');k.className='tschip';k.style.cssText='left:'+c*W+'px;top:'+r*W+'px;width:'+W+'px;height:'+W+'px';k.innerHTML='<i></i>';lay.appendChild(k);setTimeout(()=>k.remove(),600);}));
@@ -586,13 +588,13 @@ function tsFlash(cl,g){const lay=$('tsLay'),W=tsCs();const cut=new Set();cl.rows
 function tsEnd(){if(tsMode==='practice'){tsRender();return;}
   const b=ls.get(P0+'bestscore',0);S.tsNew=S.g.score>b;if(S.tsNew)ls.set(P0+'bestscore',S.g.score);solved();}
 function tsCellAt(x,y){const cells=[...$('tsGrid').children];for(const el of document.elementsFromPoint(x,y)){const i=cells.indexOf(el);if(i>=0)return [Math.floor(i/6),i%6];}return null;}
-function tsAim(cell){const o=T();if(!cell||!tsLive())return false;const [r,c]=cell;const n=(o.side==='L'||o.side==='R')?r:c;const span=(o.side==='L'||o.side==='R')?(o.ori%2?2:1):(o.ori%2?1:2);
-  const ln=Math.max(0,Math.min(6-span,n-(span===2&&n===5?1:0)));if(o.lane[o.side]===ln)return false;o.lane[o.side]=ln;tsSave();tsRender();return true;}
+function tsAim(cell){const o=T();if(!cell||!tsLive())return false;const t=tsTgt(o),l0=tsLane(o,o.side);t[0]=cell[0];t[1]=cell[1];const ch=tsLane(o,o.side)!==l0;tsSave();tsRender();return ch;}
 function tsOnGhost(cell){const gp=tsGhost();return !!(cell&&gp&&gp.c.some(([r,c])=>r===cell[0]&&c===cell[1]));}
 function tsTurn(){const o=T();if(busy||!tsLive())return;const v=o.g.q[o.g.qi];o.ori=(o.ori+1)%4;if(v[0]===v[1]&&o.ori>=2)o.ori=0;tsFit(o);tsSave();tsRender();}
 function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
   bw.addEventListener('pointerdown',e=>{if(e.target.closest('.tsga')||busy)return;t0=[e.clientX,e.clientY];gm=tsOnGhost(tsCellAt(e.clientX,e.clientY));gmv=false;if(gm)try{bw.setPointerCapture(e.pointerId);}catch(_){}});
-  bw.addEventListener('pointermove',e=>{if(t0&&gm&&tsAim(tsCellAt(e.clientX,e.clientY)))gmv=true;});
+  bw.addEventListener('pointermove',e=>{if(!t0)return;if(gm){if(tsAim(tsCellAt(e.clientX,e.clientY)))gmv=true;return;}
+    const dx=e.clientX-t0[0],dy=e.clientY-t0[1];if(Math.max(Math.abs(dx),Math.abs(dy))<24||busy||!tsLive())return;const d=Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'),o=T();if(o.side!==TS_OPP[d]){o.side=TS_OPP[d];tsRender();}});
   bw.addEventListener('pointerup',e=>{if(!t0)return;const dx=e.clientX-t0[0],dy=e.clientY-t0[1];t0=null;const far=Math.max(Math.abs(dx),Math.abs(dy))>=24;
     if(gm){gm=false;if(!gmv&&!far)tsTurn();return;}
     if(!far){if(e.target.closest('.tscs,.tsrs'))return;tsAim(tsCellAt(e.clientX,e.clientY));return;}
@@ -612,14 +614,14 @@ function tsSetMode(m){if(busy||!S)return;tsMode=m;document.body.classList.toggle
 function doHint(){const o=T();if(busy||!tsLive())return false;let bs=-1e9,bm=null;
   for(const m of TS.moves(o.g)){const t=TS.turn(o.g,...m);const sm=TS.sums(t);let p=0;for(let i=0;i<6;i++){const a=t.rows[i]-sm.rs[i],b=t.cols[i]-sm.cs[i];p+=a<0?-a*3:a;p+=b<0?-b*3:b;}
     const sc=(t.score-o.g.score)*1000-p-t.pieces.reduce((a,x)=>a+x.c.length,0)*2;if(sc>bs){bs=sc;bm=m;}}
-  if(!bm)return false;const [d,e,ln,or]=bm;o.side=e;o.lane[e]=ln;o.ori=or;tsSave();tsRender();say('Try this spot and turn, then swipe '+TS_DW[d]+'.',3200);return tsMode==='daily';}
+  if(!bm)return false;const [d,e,ln,or]=bm;o.side=e;const tg=tsTgt(o);if(e==='L'||e==='R')tg[0]=ln;else tg[1]=ln;o.ori=or;tsSave();tsRender();say('Try this spot and turn, then swipe '+TS_DW[d]+'.',3200);return tsMode==='daily';}
 {const bh=$('bHint').onclick;$('bHint').onclick=()=>{if(tsMode==='practice'){doHint();return;}bh();};}
 function updateUI(){hintMeter();if(tsMode==='practice'){$('hintMeter').textContent='Practice';$('bHint').disabled=!tsLive();}
   $('tsDaily').classList.toggle('on',tsMode==='daily');$('tsPrac').classList.toggle('on',tsMode==='practice');if(!busy)tsRender();}
 function duScore(){return Math.max(0,999-((S&&S.g&&S.g.score)||0));}
 function winMist(){return fmt(S.tot);}
 function winSent(){return S.g.lines+' lines in '+S.g.turns+' swipes. Same dominoes for everyone today.';}
-function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} · ${S.g.lines} lines · ${S.g.turns} swipes\n⏱ ${fmt(S.tot)} · 💡 ${S.hints}\nCan you beat me? https://kiwisart.com/slide/`;}
+function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} · ${S.g.lines} lines · ${S.g.turns} swipes\n⏱ ${fmt(S.tot)}\nCan you beat me? https://kiwisart.com/slide/`;}
 {const sw=showWin;showWin=function(a){if(tsMode==='practice')return;const r=sw(a);
   const best=ls.get(P0+'bestscore',0),nb=S.tsNew!=null?S.tsNew:false;$('wTime').textContent=S.g.score+(S.g.score===1?' point':' points');$('wBest').textContent=best;
   const bd=$('wBadge');bd.className='badge'+(nb?' nb':'');bd.textContent=nb?'New best':'Run over';return r;};}
@@ -627,7 +629,7 @@ function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} ·
   if(d&&sv&&sv.st==='done'&&sv.g)d.textContent='Score '+sv.g.score+' · '+sv.g.lines+' lines · new run tomorrow';
   const b=document.createElement('button');b.type='button';b.className='wl tspr';b.innerHTML='<span><b>Practice</b><small>New dominoes every game · not scored</small></span><span class="go">›</span>';
   b.onclick=()=>{openLevel(LV[0]);tsSetMode('practice');};box.appendChild(b);};}
-window.__ts={get o(){return T();},swipe:tsSwipe,mode:()=>tsMode,setMode:tsSetMode,distinct:tsDistinct,busy:()=>busy};
+window.__ts={aim(m){const o=T();o.side=m[1];const t=tsTgt(o);if(m[1]==='L'||m[1]==='R')t[0]=m[2];else t[1]=m[2];o.ori=m[3];},lane:s=>tsLane(T(),s),get o(){return T();},swipe:tsSwipe,mode:()=>tsMode,setMode:tsSetMode,distinct:tsDistinct,busy:()=>busy};
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
