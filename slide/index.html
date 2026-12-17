@@ -194,6 +194,9 @@ body.tsprac #duRace,body.tsprac #duCard{display:none!important}
 .tsrs .tstick em,.tscs .tstick em{animation:tstk .35s ease-out}
 @keyframes tstk{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.tsp{transition-duration:60ms!important}.tspin.land,.tspin.landb,.tsp.gh.pop .tspin,.tstick em{animation:none!important}}
+
+/* no pull-to-refresh or rubber-band while playing */
+html,body{overscroll-behavior-y:contain}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -683,7 +686,10 @@ function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
   $('tsAgain').onclick=()=>{if(busy)return;PR={};tsInit(PR,Math.floor(Math.random()*2e9)+1);tsSave();$('tsLay').innerHTML='';tsRender();tsCue();};
   document.addEventListener('keydown',e=>{if(document.body.classList.contains('welcoming')||document.querySelector('.modal.on')||e.metaKey||e.ctrlKey||e.altKey)return;
     const d={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(d){e.preventDefault();tsSwipe(d);}else if(e.key===' '){e.preventDefault();tsTurn();}});
-  addEventListener('resize',()=>{if(S){$('tsLay').innerHTML='';tsRender();}});}
+  /* phones report a resize when the address bar slides in or out; only redraw if the squares really changed size */
+  let lastW=0;addEventListener('resize',()=>{if(!S||busy)return;const w=tsCs();if(Math.abs(w-lastW)<0.5)return;lastW=w;$('tsLay').innerHTML='';tsRender();});setTimeout(()=>{lastW=tsCs();},0);
+  /* keep swipes on the board from scrolling or pulling the page to refresh */
+  bw.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();},{passive:false});}
 function tsSetMode(m){if(busy||!S)return;tsMode=m;document.body.classList.toggle('tsprac',m==='practice');
   $('tsDaily').classList.toggle('on',m==='daily');$('tsPrac').classList.toggle('on',m==='practice');
   if(m==='practice'){pause();tsLoadPR();$('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Practice</span>new dominoes';}
