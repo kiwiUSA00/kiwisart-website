@@ -587,8 +587,8 @@ function tsPiece(p,cls){const e=document.createElement('div');const vert=p.c.len
   const idx=p.c.map((x,i)=>i).sort((a,b)=>(p.c[a][0]-p.c[b][0])||(p.c[a][1]-p.c[b][1]));
   e.innerHTML='<div class="tspin">'+idx.map(i=>tsHalf(p.v[i])).join('')+'</div>';e.dataset.id=p.id;return e;}
 /* move a piece on the GPU; time follows distance, then it settles with a little squash */
-function tsMove(e,to,dist,fall){const d=Math.round(Math.min(320,fall?170+dist*45:105+dist*34));
-  e.style.transitionDuration=d+'ms';e.style.transitionTimingFunction=fall?'cubic-bezier(.55,.05,.85,.35)':'cubic-bezier(.22,.9,.3,1.08)';
+function tsMove(e,to,dist,fall){const d=Math.round(Math.min(420,fall?200+dist*55:160+dist*50));
+  e.style.transitionDuration=d+'ms';e.style.transitionTimingFunction=fall?'cubic-bezier(.5,0,.85,.4)':'cubic-bezier(.33,0,.2,1)';
   e.style.transform=to.style.transform;e.dataset.r=to.dataset.r;e.dataset.c=to.dataset.c;
   const pin=e.querySelector('.tspin');clearTimeout(e._lt);e._lt=setTimeout(()=>{if(!pin)return;pin.classList.remove('land','landb');void pin.offsetWidth;pin.classList.add(fall?'landb':'land');},Math.max(0,d-30));}
 function tsGhost(){const o=T();if(!tsLive())return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
@@ -644,7 +644,7 @@ function tsSwipe(d){if(busy||!tsLive())return;const o=T();const s=TS_OPP[d];$('t
       if(opts.every(m=>{const u=TS.turn(o.g,...m);return !u.last&&!TS.moves(u).length;})){const [d2,e,l2,or]=opts[0];busy=true;
         say(opts.length===1?'Only one spot left and it scores nothing. Placing it and finishing.':'Every spot left scores nothing and ends the run. Placing it and finishing.',2400);
         setTimeout(()=>{busy=false;o.side=e;const tg=tsTgt(o);if(e==='L'||e==='R')tg[0]=l2;else tg[1]=l2;o.ori=or;tsRender();setTimeout(()=>tsSwipe(d2),350);},900);}
-    },cl?480:0);},300);}
+    },cl?500:0);},430);}
 function tsFlash(cl,g){const lay=$('tsLay'),W=tsCs();const cut=new Set();cl.rows.forEach(r=>{for(let c=0;c<6;c++)cut.add(r*6+c);});cl.cols.forEach(c=>{for(let r=0;r<6;r++)cut.add(r*6+c);});
   g.pieces.forEach(pc=>pc.c.forEach(([r,c])=>{if(!cut.has(r*6+c))return;tsBurst(c*W+W/2,r*W+W/2,5);const k=document.createElement('div');k.className='tschip';k.style.cssText='left:'+c*W+'px;top:'+r*W+'px;width:'+W+'px;height:'+W+'px';k.innerHTML='<i></i>';lay.appendChild(k);setTimeout(()=>k.remove(),600);}));
   const add=css=>{const f=document.createElement('div');f.className='tsfl';f.style.cssText=css;lay.appendChild(f);setTimeout(()=>f.remove(),500);};
