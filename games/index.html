@@ -1961,7 +1961,7 @@ F.forEach(([g,name,tag])=>{const src=document.querySelector('a.game.'+(g==='rall
 if(!row.children.length)row.closest('section').hidden=true;})();</script>
 <style>.fam .tcard .fnm{display:flex;flex-direction:column;min-width:0}.fam .tcard .ftag{font:700 .68rem/1.2 var(--body);opacity:.75;white-space:normal}.fam .rally .art{filter:hue-rotate(-30deg) saturate(1.1)}</style>
 <script>(function(){/* Trending: hard-coded for now. Edit this list to change it. */
-const TREND=['slalom','bowls','overlap','pin','tally','drop','split','sixes','sticky','rack','lineup','stack','stones','hop','spokes'].filter(g=>!(window.KD5&&KD5.GAMES.includes(g))),NEW=['slide','glint','wrap','gammon','slalom','bowls'],row=document.getElementById('trendRow');if(!row)return;
+const TREND=['slalom','bowls','pin','tally','drop','split','sixes','sticky','rack','lineup','stack','stones','hop','spokes'].filter(g=>!(window.KD5&&KD5.GAMES.includes(g))),NEW=['slide','glint','wrap','gammon','slalom','bowls'],row=document.getElementById('trendRow');if(!row)return;
 for(let i=TREND.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[TREND[i],TREND[j]]=[TREND[j],TREND[i]];}
 TREND.forEach((g,i)=>{const src=document.querySelector('a.game.'+g);if(!src)return;
   const a=document.createElement('a');a.className='tcard '+g;a.href=src.getAttribute('href');
