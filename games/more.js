@@ -81,7 +81,7 @@
     const sent = (ls.get('du-mycodes') || []).length;
     return { d5: d5.streak || 0, best: d5.best || 0, played, sent }; }
   function chalTxt(){ const c = window.kaChal; if (!c || !c.total) return 'Race a friend on any game: same puzzle, best result wins.';
-    return c.turn ? `${c.turn} waiting on you.` : `${c.total} from the last 3 days, with results.`; }
+    return c.turn ? `${c.turn} waiting on you.` : `${c.total} from the last 7 days, with results.`; }
   function openYou(){ track('you_open'); const old = document.getElementById('kaYou'); if (old) old.remove();
     const name = String(ls.get('hd-name') || ''), s = stats();
     const m = document.createElement('div'); m.id = 'kaYou'; m.className = 'kaYou';

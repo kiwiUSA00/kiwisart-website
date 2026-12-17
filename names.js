@@ -131,8 +131,30 @@
       lb.parentNode.insertBefore(w, lb); w.appendChild(b); w.appendChild(lb);
     }
   }
+  /* challenge results: a 📋 Results button beside "🎯 Challenge a friend" once this device has a challenge for this game (last 7 days); opens /games/#challenges=<game> */
+  var KA_PRE = {"ktsl1":"slide","kgl1":"glint","kwr1":"wrap","kgm1":"gammon","kslm1":"slalom","kbwl1":"bowls","kov1":"overlap","kzl1":"zilch","kshu1":"shut","krk1":"rack","khp1":"hop","kstn1":"stones","kpg1":"pin","ksq1":"squeeze","kpn1":"pinch","kfl1":"flip","ktd1":"topdog","kso2":"strokes","kif1":"infill","kb1":"balance","kbl1":"blanks","kbo1":"bounce","kch1":"chomp","kcr1":"crease","kdr1":"drop","kei1":"eights","kex1":"exitwords","khd1":"herd","khu1":"huddle","kjn1":"junction","kkp1":"keypad","klne1":"line","kln1":"lineup","klu1":"linkup","kpst2":"posts","krn1":"rain","kr1":"ripple","ksh1":"shoe","ksx1":"sixes","ksn1":"snapshot","ksp1":"spark","kspd1":"speed","ks1":"split","kpk1":"spokes","kst1":"stack","kstk3":"sticky","kst2":"strike","kt1":"tilt","kw1":"trace","ktr1":"tray","ktb2":"tumble","ktw1":"twist","kuf1":"unfold","kwl1":"wordlite","kws1":"wordscales"};
+  function chalGame(){ return (location.pathname.split('/')[1] || '').toLowerCase(); }
+  function hasChal(g){ var n = new Date(), D = Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(2026, 11, 6)) / 864e5), k, m, v;
+    try { for (var i = 0; i < localStorage.length; i++) { k = localStorage.key(i) || '';
+      if ((m = /^(k[a-z0-9]+)-duel-(-?\d+)-[a-z]+$/.exec(k)) && KA_PRE[m[1]] === g && +m[2] >= D - 6) return true;
+      if ((m = /^du-([a-z]+)-duel-(-?\d+)-[a-z]+$/.exec(k)) && m[1] === g && +m[2] >= D - 6) return true;
+      if ((m = /^(ks1|kstk3)-(-?\d+)-(easy|medium|hard|insane)$/.exec(k)) && KA_PRE[m[1]] === g && +m[2] >= D - 6) { v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && v.race) return true; } } } catch(e){}
+    return false; }
+  function addResults(){ var g = chalGame(); if (!g) return;
+    var bar = document.getElementById('bDuelHome') || document.getElementById('wDuel');
+    document.querySelectorAll('.kaDuRow').forEach(function(w){ if (!w.querySelector('#bDuelHome,#wDuel')) w.remove(); });
+    if (!bar || !hasChal(g)) return;
+    if (bar.parentNode && bar.parentNode.classList && bar.parentNode.classList.contains('kaDuRow')) return;
+    if (!document.getElementById('kaDuCss')) { var st = document.createElement('style'); st.id = 'kaDuCss';
+      st.textContent = '.kaDuRow{grid-column:1/-1;display:flex;gap:8px;align-items:stretch;width:100%}.kaDuRow:has(>[hidden]){display:none}.kaDuRow>#bDuelHome,.kaDuRow>#wDuel{flex:1 1 auto;min-width:0;width:auto;margin:0}' +
+        '.kaRes{flex:none;display:flex;align-items:center;gap:4px;padding:0 14px;border:2px solid #141414;border-radius:14px;background:#fff;color:#141414;font:900 .9rem/1 var(--body,system-ui,sans-serif);text-decoration:none;box-shadow:0 2px 0 rgba(20,20,20,.28);white-space:nowrap}';
+      document.head.appendChild(st); }
+    var w = document.createElement('div'); w.className = 'kaDuRow'; bar.parentNode.insertBefore(w, bar); w.appendChild(bar);
+    var a = document.createElement('a'); a.className = 'kaRes'; a.href = '/games/#challenges=' + g; a.textContent = '📋 Results';
+    a.addEventListener('click', function(){ try { if (window.gtag) gtag('event', 'challenge_results', { game: g }); } catch(e){} });
+    w.appendChild(a); }
   var addT = 0;
-  function watch(){ addShare(); addAll(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(addAll, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
+  function watch(){ addShare(); addAll(); addResults(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(function(){ addAll(); addResults(); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
   /* cross-promotion and the player sheet: load the game catalog, then /games/more.js (after the page itself) */
   function loadMore(){ if (window.__kaMoreLoad) return; window.__kaMoreLoad = true;

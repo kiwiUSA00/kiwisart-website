@@ -1857,19 +1857,19 @@ const PRE={};for(const g in MAP)PRE[MAP[g][0]]=g;
 let me=get('hd-name');if(typeof me!=='string')me='';
 const items=[];let keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i));}catch(e){}
 keys.forEach(k=>{let m;
-  if((m=/^(k[a-z0-9]+)-duel-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))&&PRE[m[1]]){const d=get(k),day=+m[2];if(!d||!d.code||day<DAY-2)return;const g=PRE[m[1]],sv=get(m[1]+'-'+day+'-'+m[3]);
+  if((m=/^(k[a-z0-9]+)-duel-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))&&PRE[m[1]]){const d=get(k),day=+m[2];if(!d||!d.code||day<DAY-6)return;const g=PRE[m[1]],sv=get(m[1]+'-'+day+'-'+m[3]);
     items.push({g,day,lv:m[3],t:'game_runs',code:d.code,race:!!d.race,host:!!d.host,name:d.name,mine:get(m[1]+'-run-'+day+'-'+m[3]),done:!!(sv&&sv.st==='done'),hostRow:d.race?null:{code:d.code,name:d.name,secs:d.secs,hints:d.hints||0,putts:d.putts}});}
-  else if((m=/^du-([a-z]+)-duel-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))){const d=get(k),day=+m[2];if(!d||!d.code||day<DAY-2)return;const run=get('du-'+m[1]+'-run-'+day+'-'+m[3]);
+  else if((m=/^du-([a-z]+)-duel-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))){const d=get(k),day=+m[2];if(!d||!d.code||day<DAY-6)return;const run=get('du-'+m[1]+'-run-'+day+'-'+m[3]);
     items.push({g:m[1],day,lv:m[3],t:'game_runs',code:d.code,race:!!d.race,host:!!d.host,name:d.name,mine:run,done:!!run,hostRow:d.race?null:{code:d.code,name:d.name,secs:d.secs,hints:d.hints||0}});}
-  else if((m=/^ks1-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))){const sv=get(k),day=+m[1];if(!sv||!sv.race||!sv.race.code||day<DAY-2)return;
+  else if((m=/^ks1-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))){const sv=get(k),day=+m[1];if(!sv||!sv.race||!sv.race.code||day<DAY-6)return;
     items.push({g:'split',day,lv:m[2],t:'split_runs',code:sv.race.code,race:true,host:!!(sv.race.host||sv.race.name===me),name:sv.race.name,mine:sv.run&&sv.run.code,done:!!(sv.done&&!sv.done.revealed)});}
-  else if((m=/^kstk3-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))){const sv=get(k),day=+m[1];if(!sv||!sv.race||!sv.race.code||day<DAY-2)return;
+  else if((m=/^kstk3-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))){const sv=get(k),day=+m[1];if(!sv||!sv.race||!sv.race.code||day<DAY-6)return;
     items.push({g:'sticky',day,lv:m[2],t:'sticky_runs',code:sv.race.code,race:true,host:!!(sv.race.host||sv.race.name===me),name:sv.race.name,mine:sv.runCode,done:sv.st==='done'});}});
 items.sort((a,b)=>b.day-a.day||(a.done-b.done));
 const card=g=>document.querySelector('a.game.'+g);
 const title=g=>{const c=card(g);return c?c.querySelector('h2').textContent:g;};
 const lvName=it=>it.g==='slide'?'Daily':it.g==='sticky'?STK[it.lv]:LVT[it.lv];
-const when=d=>d===DAY?'Today':d===DAY-1?'Yesterday':'2 days ago';
+const when=d=>d===DAY?'Today':d===DAY-1?'Yesterday':(DAY-d)+' days ago';
 const art=g=>{const c=card(g);if(!c)return '';const f=c.querySelector('.art').cloneNode(true);f.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));f.removeAttribute('style');f.className='art chart';return f.outerHTML;};
 const res={};
 function line(it){const rows=(res[it.t]||[]).filter(r=>r.vs===it.code);if(it.hostRow&&it.hostRow.secs!=null)rows.push(it.hostRow);
@@ -1884,7 +1884,10 @@ function line(it){const rows=(res[it.t]||[]).filter(r=>r.vs===it.code);if(it.hos
   const all=rows.slice().sort(by),lead=all[0],won=mine(lead);
   const list=all.slice(0,3).map((r,i)=>(mine(r)?'You':esc(r.name))+(score?' '+['1st','2nd','3rd'][i]:' '+fmt(r.secs))).join(' · ');
   return {t:(won?'🏆 You won':'🏆 '+esc(lead.name)+' won')+' · '+list,c:won?'won':''};}
-function draw(){if(!list||!document.body.contains(list))return;list.innerHTML=items.length?'':'<p class="chnone">No challenges in the last 3 days.<br>Open any game and tap <b>🎯 Challenge a friend</b>.</p>';list.innerHTML+=items.slice(0,20).map(it=>{const l=line(it),c=card(it.g);
+let only='';
+function draw(){if(!list||!document.body.contains(list))return;const L=only?items.filter(i=>i.g===only):items;
+  const fl=document.getElementById('chFl');if(fl)fl.innerHTML=only?'<span>Only '+esc(title(only))+'</span><button type="button" id="chAll">Show all games</button>':'';const ab=document.getElementById('chAll');if(ab)ab.onclick=()=>{only='';draw();};
+  list.innerHTML=L.length?'':'<p class="chnone">No challenges in the last 7 days'+(only?' for '+esc(title(only)):'')+'.<br>Open any game and tap <b>🎯 Challenge a friend</b>.</p>';list.innerHTML+=L.slice(0,30).map(it=>{const l=line(it),c=card(it.g);
   return `<a class="chrow ${l.c}" href="${c?c.getAttribute('href'):'/'+it.g+'/'}">${art(it.g)}<span class="chtx"><b>${esc(title(it.g))} · ${esc(lvName(it))}${it.race?' race':''}${it.host?'':' with '+esc(it.name||'a friend')}</b><small>${l.t}</small><i>${when(it.day)}</i></span><span class="chgo">›</span></a>`;}).join('');}
 const U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
 const SEL={game_runs:'code,name,secs,hints,putts,vs',split_runs:'code,name,secs,hints,vs',sticky_runs:'code,name,balls,secs,vs'};
@@ -1892,21 +1895,22 @@ Object.keys(SEL).forEach(t=>{const codes=[...new Set(items.filter(i=>i.t===t).ma
   fetch(`${U}/rest/v1/${t}?select=${SEL[t]}&vs=in.(${codes.map(encodeURIComponent).join(',')})&limit=300`,{headers:{apikey:K,Authorization:'Bearer '+K}})
     .then(r=>r.ok?r.json():[]).then(j=>{res[t]=Array.isArray(j)?j:[];draw();}).catch(()=>{});});
 /* the full screen, opened from the You sheet or /games/#challenges */
-function open(){const old=document.getElementById('kaChal');if(old)old.remove();try{if(window.gtag)gtag('event','challenges_open',{n:items.length});}catch(e){}
+function open(g){only=(g&&MAP[g]!==undefined)||g==='tally'||g==='split'||g==='sticky'?g:'';const old=document.getElementById('kaChal');if(old)old.remove();try{if(window.gtag)gtag('event','challenges_open',{n:items.length});}catch(e){}
   const m=document.createElement('div');m.id='kaChal';m.className='chsheet';
-  m.innerHTML='<div class="chin" role="dialog" aria-modal="true" aria-labelledby="kaChalT"><div class="chhd"><b id="kaChalT">🎯 Your challenges</b><small>Races and challenges from the last 3 days</small><button class="chx" type="button" aria-label="Close">✕</button></div><div class="chlist" id="chalList"></div>'+(items.length?'<p class="chft">Send a new one from any game’s home screen: tap 🎯 Challenge a friend.</p>':'')+'</div>';
+  m.innerHTML='<div class="chin" role="dialog" aria-modal="true" aria-labelledby="kaChalT"><div class="chhd"><b id="kaChalT">🎯 Your challenges</b><small>Races and challenges from the last 7 days</small><button class="chx" type="button" aria-label="Close">✕</button></div><div class="chfl" id="chFl"></div><div class="chlist" id="chalList"></div>'+(items.length?'<p class="chft">Send a new one from any game’s home screen: tap 🎯 Challenge a friend.</p>':'')+'</div>';
   document.body.appendChild(m);document.body.style.overflow='hidden';list=document.getElementById('chalList');draw();
-  const close=()=>{m.remove();document.body.style.overflow='';if(location.hash==='#challenges')history.replaceState(null,'',location.pathname+location.search);};
+  const close=()=>{m.remove();document.body.style.overflow='';if(/^#challenges/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);};
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.chx'))close();});
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});}
 const turn=items.filter(it=>it.day===DAY&&!it.done&&!it.mine).length;
 window.kaChal={open,total:items.length,turn};
-const hc=()=>{if(location.hash==='#challenges'){const y=document.getElementById('kaYou');if(y)y.remove();open();}};addEventListener('hashchange',hc);hc();
+const hc=()=>{const m=/^#challenges(?:=([a-z]+))?$/.exec(location.hash);if(m){const y=document.getElementById('kaYou');if(y)y.remove();open(m[1]||'');}};addEventListener('hashchange',hc);hc();
 })();</script>
 <style>.chsheet{position:fixed;inset:0;z-index:300;background:rgba(10,20,35,.55);display:flex;align-items:flex-end;justify-content:center}
 .chin{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--bg,#e6f2fd);border:2px solid #141414;border-bottom:0;border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.3)}
 .chhd{position:relative;padding:2px 40px 6px 4px}.chhd b{display:block;font:900 1.3rem var(--body)}.chhd small{font:700 .78rem var(--body);opacity:.7}
 .chx{position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);font:900 .9rem var(--body)}
+.chfl{display:flex;align-items:center;gap:8px;margin:4px 4px 0;font:800 .8rem var(--body)}.chfl:empty{display:none}.chfl span{padding:3px 10px;border-radius:999px;background:var(--card,#fff);border:2px solid #141414}.chfl button{border:0;background:none;color:inherit;font:900 .8rem var(--body);text-decoration:underline;padding:0}
 .chft{margin:10px 4px 0;font:700 .78rem var(--body);opacity:.7;text-align:center}.chnone{margin:18px 6px;text-align:center;font:700 .9rem/1.4 var(--body)}
 .chlist{display:flex;flex-direction:column;gap:8px;margin:12px auto 4px;max-width:720px}
 .chrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid #141414;border-radius:16px;background:var(--card,#fff);color:var(--ink,#141414);text-decoration:none;box-shadow:0 3px 0 #141414}
