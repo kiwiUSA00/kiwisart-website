@@ -199,7 +199,7 @@ body.howonly .gad{display:none}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}.confetti{display:none}}
 .small{min-height:36px;padding:5px 14px;font-size:.8rem}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
