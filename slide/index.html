@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tally Slide"><meta name="description" content="A new Tally Slide puzzle every day. Swipe to slide every domino, steer the next one in and make rows and columns hit their totals to clear them. Same dominoes for everyone, plus free practice. Free, no sign-up."><meta property="og:title" content="Tally Slide – Free Daily Domino Sliding Puzzle"><meta property="og:description" content="Slide the board. Hit every total. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Tally Slide, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
+<title>Tally Slide · Free Daily Domino Sliding Puzzle | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+/* Tally Slide */
+#bReveal{display:none!important}
+.tsbar{justify-content:center;gap:6px}
+.tsbar .btn{min-height:34px;padding:4px 12px;font-size:.78rem}
+.tsseg{display:inline-flex}.tsseg .btn{border-radius:0;padding:3px 10px}.tsseg .btn:first-child{border-radius:999px 0 0 999px}.tsseg .btn:last-child{border-radius:0 999px 999px 0;margin-left:-2px}.tsseg .btn.on{background:var(--ink);color:var(--bg)}
+body.tsprac .tsbar .meter{visibility:hidden}
+.tsmeters{display:flex;gap:6px;justify-content:center;margin:8px auto 0;max-width:420px}
+.tsm{flex:1;max-width:96px;background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:3px 6px;text-align:center;font:700 .62rem var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.tsm b{display:block;font:900 1.1rem/1.1 var(--body);color:var(--ink);letter-spacing:0}
+#msg{text-align:center}
+.tsstage{perspective:820px;perspective-origin:50% 0%;display:flex;justify-content:center;margin-top:2px}
+.tsbw{--cs:min(46px,10.4vw);--g:22px;display:grid;grid-template-columns:auto var(--g) auto var(--g);grid-template-rows:auto var(--g) auto 34px;touch-action:none;user-select:none;-webkit-user-select:none;transform:rotateX(20deg);transform-origin:50% 100%;transform-style:preserve-3d}
+.tscs{grid-row:1;grid-column:3;display:grid;grid-template-columns:repeat(6,var(--cs));padding:0 6px}
+.tsrs{grid-row:3;grid-column:1;display:grid;grid-template-rows:repeat(6,var(--cs));padding:6px 0}
+.tsrs span,.tscs span{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tscs span{flex-direction:column}.tsrs span{flex-direction:row;gap:3px;justify-content:flex-end;padding-right:2px}
+.tsrs b,.tscs b{min-width:1.6rem;text-align:center;padding:1px 5px;border-radius:999px;background:var(--card);border:2px solid var(--ink);font:900 .82rem/1.15 var(--body);color:var(--ink)}
+.tsrs em,.tscs em{font:900 .86rem/1 var(--body);font-style:normal;min-width:1.6rem;text-align:right}
+.tscs em{text-align:center;margin-bottom:2px}.tsdn{color:var(--ok)}.tsup{color:var(--bad)}
+.tsrs .tsnew b,.tscs .tsnew b{animation:tspop .5s}
+.tsgut{display:grid}.tsgT{grid-row:2;grid-column:3;grid-template-columns:repeat(6,var(--cs));padding:0 6px}.tsgB{grid-row:4;grid-column:3;grid-template-columns:repeat(6,var(--cs));padding:0 6px;align-items:end}
+.tsgL{grid-row:3;grid-column:2;grid-template-rows:repeat(6,var(--cs));padding:6px 0}.tsgR{grid-row:3;grid-column:4;grid-template-rows:repeat(6,var(--cs));padding:6px 0}
+.tsga{border:0;background:none;padding:0;display:grid;place-items:center;color:var(--mute);opacity:.35;font:900 .8rem/1 var(--body)}
+.tsga i{font-style:normal}.tsga.on{opacity:1;color:var(--ink)}.tsga.on i{background:var(--gold);color:#141414;border:2px solid #141414;border-radius:999px;padding:1px 4px}
+.tsbd{grid-row:3;grid-column:3;position:relative;padding:6px;border-radius:18px;background:linear-gradient(#ffffff,#eef3f9);box-shadow:0 3px 0 #c7d4e4,0 9px 0 #9fb3cc,0 14px 0 rgba(20,20,20,.55),0 22px 26px rgba(20,40,70,.35)}
+@media (prefers-color-scheme:dark){.tsbd{background:linear-gradient(#1d2f4a,#162539);box-shadow:0 3px 0 #0e1a2b,0 9px 0 #0a1320,0 14px 0 #000,0 22px 26px rgba(0,0,0,.6)}}
+.tsgrid{display:grid;grid-template-columns:repeat(6,var(--cs));grid-auto-rows:var(--cs)}
+.tsc{border-radius:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--tile) 80%,#000 6%),var(--tile));box-shadow:inset 0 3px 4px rgba(20,40,70,.22),inset 0 0 0 2px var(--card)}
+.tslay{position:absolute;inset:6px;pointer-events:none;overflow:visible}
+.tsp{position:absolute;padding:3px;transition:left .2s cubic-bezier(.5,0,.6,1.25),top .2s cubic-bezier(.5,0,.6,1.25)}
+.tspin{display:flex;width:100%;height:100%;border-radius:calc(var(--cs)*.2);background:linear-gradient(175deg,#fffefa 0%,#f6efdc 100%);outline:2px solid #141414;box-shadow:0 4px 0 #d9ccaa,0 6px 0 #141414,0 9px 10px rgba(0,0,0,.35);transform:translateY(-4px);overflow:hidden}
+.tsp.v .tspin,.tsnx.v .tspin{flex-direction:column}
+.tsh{flex:1;display:grid;place-items:center;min-width:0;min-height:0}.tsh+.tsh{border-left:2px solid rgba(20,20,20,.55)}.tsp.v .tsh+.tsh,.tsnx.v .tsh+.tsh{border-left:0;border-top:2px solid rgba(20,20,20,.55)}
+.tsh svg{width:80%;height:80%}.tsh circle{fill:#141414}
+.tsp.gh{z-index:5}.tsp.gh .tspin{background:transparent;outline:3px dashed var(--gold);box-shadow:none;transform:none;opacity:.9}.tsp.gh .tsh{opacity:.35}
+.tsp.newp .tspin{animation:tsdrop .42s cubic-bezier(.3,1.5,.5,1);box-shadow:0 0 0 4px var(--c1),0 4px 0 #d9ccaa,0 6px 0 #141414,0 9px 10px rgba(0,0,0,.35)}
+@keyframes tsdrop{0%{transform:translateY(-30px) scale(1.18)}60%{transform:translateY(-2px) scale(.97)}100%{transform:translateY(-4px)}}
+@keyframes tspop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:none}}
+.tsfl{position:absolute;border-radius:10px;background:rgba(47,191,113,.55);box-shadow:0 0 18px 6px rgba(47,191,113,.6);pointer-events:none;animation:tsfl .45s forwards}
+@keyframes tsfl{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+.tschip{position:absolute;padding:3px;pointer-events:none;animation:tslift .55s ease-in forwards}
+.tschip i{display:block;width:100%;height:100%;border-radius:calc(var(--cs)*.2);background:linear-gradient(175deg,#fffefa,#f6efdc);outline:2px solid #141414;box-shadow:0 0 18px 6px rgba(47,191,113,.8)}
+@keyframes tslift{0%{transform:translateY(-4px)}40%{transform:translateY(-22px) scale(1.12);opacity:1}100%{transform:translateY(-60px) scale(.6) rotate(18deg);opacity:0}}
+.tscue{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .4s}.tscue.on{opacity:1}
+.tscue i{position:absolute;font:900 30px/1 var(--body);font-style:normal;color:var(--ink);opacity:.65;text-shadow:0 1px 0 var(--card)}
+.tscue .u{left:50%;top:4px;margin-left:-7px;animation:tscu 1.4s ease-in-out infinite}.tscue .d{left:50%;bottom:4px;margin-left:-7px;animation:tscd 1.4s ease-in-out infinite}
+.tscue .l{top:50%;left:4px;margin-top:-14px;animation:tscl 1.4s ease-in-out infinite}.tscue .r{top:50%;right:4px;margin-top:-14px;animation:tscr 1.4s ease-in-out infinite}
+@keyframes tscu{50%{transform:translateY(-6px)}}@keyframes tscd{50%{transform:translateY(6px)}}@keyframes tscl{50%{transform:translateX(-6px)}}@keyframes tscr{50%{transform:translateX(6px)}}
+.tscue b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);border:2px solid var(--ink);font:800 .72rem var(--body);white-space:nowrap;color:var(--ink)}
+.tsnext{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 0}
+.tsnl{font:800 .7rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:right}
+.tsnx{border:0;background:none;padding:0;position:relative;width:92px;height:92px;display:grid;place-items:center}
+.tsnx .tspin{width:84px;height:42px;border-radius:9px;transform:rotate(-6deg) translateY(-4px)}.tsnx.v .tspin{width:42px;height:84px;transform:rotate(6deg) translateY(-4px)}
+.tsnx.tss{width:52px;height:52px;opacity:.6}.tsnx.tss .tspin{width:44px;height:22px;border-radius:6px;transform:none;box-shadow:0 2px 0 #d9ccaa,0 3px 0 #141414}
+.tsrot{position:absolute;right:-6px;top:-2px;width:24px;height:24px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:grid;place-items:center;font:900 .8rem/1 var(--body);color:var(--ink)}
+.tsend{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px auto 0;padding:12px 16px;max-width:320px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-align:center}
+.tsend b{font:900 1.1rem var(--body)}.tsend span{font:600 .85rem/1.3 var(--body);color:var(--mute)}
+.wl.tspr{background:var(--c1)!important}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation:none!important;transition:none!important}.confetti{display:none}}
+
+</style><style>/* level buttons: two per row, to leave room for ads */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+</style>
+
+<link rel="canonical" href="https://kiwisart.com/slide/"><meta property="og:url" content="https://kiwisart.com/slide/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/slide.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tally Slide: Slide the board. Hit every total."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tally Slide – Free Daily Domino Sliding Puzzle"><meta name="twitter:description" content="A new Tally Slide puzzle every day. Swipe to slide every domino, steer the next one in and make rows and columns hit their totals to clear them. Same dominoes for everyone, plus free practice. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/slide.jpg?v=2">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tally Slide", "url": "https://kiwisart.com/slide/", "description": "A new Tally Slide puzzle every day. Swipe to slide every domino, steer the next one in and make rows and columns hit their totals to clear them. Same dominoes for everyone, plus free practice. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/slide.jpg?v=2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Tally Slide", "item": "https://kiwisart.com/slide/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Tally Slide logo: a domino sliding across a board towards a total">
+<svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="132" cy="188" rx="104" ry="8" fill="rgba(20,20,20,.16)"/>
+  <path d="M40 56h180l22 118H18z" fill="#9fb3cc" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M40 48h180l22 118H18z" fill="#e1ebf7" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
+  <g transform="rotate(-3 130 110)">
+    <rect x="44" y="120" width="84" height="40" rx="10" fill="#fffdf6" stroke="#141414" stroke-width="5"/>
+    <line x1="86" y1="124" x2="86" y2="156" stroke="#141414" stroke-width="3.5" opacity=".55"/>
+    <g fill="#141414"><circle cx="58" cy="131" r="5"/><circle cx="72" cy="149" r="5"/><circle cx="58" cy="149" r="5"/><circle cx="72" cy="131" r="5"/><circle cx="100" cy="131" r="5"/><circle cx="114" cy="149" r="5"/></g>
+  </g>
+  <rect x="198" y="18" width="44" height="30" rx="15" fill="#fff" stroke="#141414" stroke-width="5"/>
+  <text x="220" y="41" text-anchor="middle" font-family="Libre Franklin,Arial,sans-serif" font-weight="900" font-size="22" fill="#141414">12</text>
+  <g class="ec1">
+    <path d="M70 84h-36M74 100h-26" stroke="#46bfae" stroke-width="7" stroke-linecap="round"/>
+    <g transform="rotate(-3 150 90)">
+      <rect x="90" y="70" width="96" height="46" rx="12" fill="#fffdf6" stroke="#141414" stroke-width="6"/>
+      <line x1="138" y1="75" x2="138" y2="111" stroke="#141414" stroke-width="4" opacity=".55"/>
+      <g fill="#141414"><circle cx="106" cy="82" r="6"/><circle cx="122" cy="104" r="6"/><circle cx="154" cy="82" r="6"/><circle cx="170" cy="82" r="6"/><circle cx="154" cy="104" r="6"/><circle cx="170" cy="104" r="6"/></g>
+    </g>
+  </g>
+</svg>
+  </div>
+  <p class="umb">Games</p><h1>Tally Slide</h1>
+  <p class="tag">Slide the board. Hit every total.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="wcta" id="wCta" hidden>Today’s trails are ready. Pick a level.</p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
+</section>
+
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand">
+      <svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><rect x="6" y="6" width="88" height="88" rx="14" fill="#fff" stroke="currentColor" stroke-width="5"/><g stroke="#141414" stroke-width="3"><rect x="16" y="20" width="44" height="22" rx="5" fill="#fffdf6"/><line x1="38" y1="20" x2="38" y2="42"/><rect x="62" y="50" width="22" height="34" rx="5" fill="#fffdf6"/></g><g fill="#141414"><circle cx="27" cy="31" r="3.4"/><circle cx="45" cy="26" r="3.2"/><circle cx="53" cy="36" r="3.2"/><circle cx="73" cy="60" r="3.2"/><circle cx="73" cy="74" r="3.2"/></g><path d="M20 66h28m-8-8 8 8-8 8" fill="none" stroke="#46bfae" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><p class="umb">Games</p><h1>Tally Slide</h1><p class="day" id="dayChip"></p></div>
+    </div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar tsbar" id="bar">
+    <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
+    <span class="tsseg" role="group" aria-label="Mode"><button class="btn" id="tsDaily" type="button">Daily</button><button class="btn" id="tsPrac" type="button">Practice</button></span>
+    <button class="btn primary" id="bHint" type="button">Hint</button>
+    <button class="btn reveal" id="bReveal" type="button">Reveal</button>
+  </div>
+  <div class="tsmeters"><div class="tsm">Score<b id="tsS">0</b></div><div class="tsm">Lines<b id="tsL">0</b></div><div class="tsm">Swipes<b id="tsT">0</b></div><div class="tsm" id="tsBw">Best<b id="tsB">0</b></div></div>
+  <p class="status" id="msg" aria-live="polite"></p>
+  <div class="tsstage"><div class="tsbw" id="tsBw2">
+    <div class="tscs" id="tsCs"></div><div class="tsrs" id="tsRs"></div>
+    <div class="tsgut tsgT" id="tsgU"></div><div class="tsgut tsgB" id="tsgD"></div><div class="tsgut tsgL" id="tsgL"></div><div class="tsgut tsgR" id="tsgR"></div>
+    <div class="tsbd"><div class="tsgrid" id="tsGrid"></div><div class="tslay" id="tsLay"></div>
+      <div class="tscue" id="tsCue"><i class="u">˄</i><i class="d">˅</i><i class="l">‹</i><i class="r">›</i><b>Swipe any way</b></div></div>
+  </div></div>
+  <div class="tsnext"><div class="tsnl">Next<br><small>tap to turn</small></div><button class="tsnx" id="tsNx" type="button" aria-label="Next domino. Tap to turn it."></button><span class="tsnx tss" id="tsNx2" aria-hidden="true"></span></div>
+  <div class="tsend" id="tsEnd" hidden><b>No more moves</b><span id="tsEndS"></span><button class="btn primary" id="tsAgain" type="button">New practice game</button></div>
+
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div>
+  <h2 id="howTitle">Tally, sliding</h2>
+  <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}.hi .g{color:var(--ok);font-weight:900}.hi .r{color:var(--bad);font-weight:900}</style>
+  <p class="hi"><b>Goal:</b> make rows and columns hit the totals at their ends. A line that hits its total exactly clears and scores. Next to each total, <span class="g">−6</span> means it still needs 6, <span class="r">+2</span> means it is 2 over.</p>
+  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can.</span></li><li><span class="n">2</span><span>Your next domino slides in behind the swipe. The dashed outline shows where it lands: <b>tap or drag</b> on the board to move it, <b>tap it</b> to turn it.</span></li><li><span class="n">3</span><span>A cleared line can cut a domino in half; the other half stays as a single square. Totals creep up as you go, and the run ends when nothing fits.</span></li></ol>
+  <div class="hk"><span>Dots are 0, 2, 4 or 6</span><span>Two lines at once score 3</span><span>Daily counts once · Practice is free</span></div>
+<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+</div></div>
+
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow">Puzzle complete</div>
+  <h2 id="wTitle">Run over!</h2>
+  <p class="wsent" id="wSent"></p>
+  <div class="big" id="wTime">0:00</div>
+  <span class="badge" id="wBadge">Solved</span>
+  <div class="cstats"><div class="cstat"><b id="wHints">0</b><span>Hints</span></div><div class="cstat"><b id="wMist">0</b><span>Time</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div><div class="cstat"><b id="wStreak">0</b><span>Streak</span></div></div>
+  <div class="lbask" id="gp">
+    <h3>🏆 Get on today's leaderboard</h3>
+    <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div>
+    <p class="lbn" id="postNote"></p>
+  </div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts">
+    <button class="btn primary" id="bShare" type="button">Share</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button>
+    <button class="btn" id="bNext" type="button">Next level</button>
+    <button class="btn" id="bWHome" type="button">Home</button>
+  </div>
+  <div class="ad" id="ad3"></div>
+</div></div>
+
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Leaderboard</div>
+  <div class="lbtabs" id="lbLv"></div>
+  <div class="lbtabs" id="lbRange"><button class="lbt" data-r="1" aria-pressed="true">Today</button><button class="lbt" data-r="7" aria-pressed="false">Last 7 days</button></div>
+  <div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../tally/config.js" onerror="void 0"></script>
+<script src="config.js" onerror="void 0"></script>
+<script>window.SLIDE_BANK={"easy":[163643302,943588983,439869634,1612440133,1184098559,1132827213,1349566580,1704271840,1965850188,1560106042,1066175914,1827514552,1023397255,339985111,1325273948,538028134,132836863,1298262821,1920189189,1435713795,108838150,995880056,1080705288,1835330323,662364091,1668819078,2143607584,1234642393,882904078,1556962412,1950249305,674247493,70145379,1379362902,1412261846,1770790732,925991667,1239061372,937378856,2118277091,296763891,1782463522,1303830592,742175582,283056392,316756904,940634392,1041058212,415048367,1173448396,1491904426,2087580480,1861536989,1637891766,1537679618,1213956246,1620998280,894946722,115611550,234924401,223366432,1001908973,494906686,1298576929,462696598,2075537006,1114222326,1573865440,1729573942,825609667,218121467,779547177,1764752462,88348598,96255647,1216741639,109421992,1637657311,940310285,1311338063,366016610,630167498,1762385542,1600741948,1979846817,803207581,298168953,1648558637,36560198,755702587,349503936,319649362,2063285012,921496646,955787082,379998737,955608168,1838163790,1779480826,1636677197,1011206539,958302786,832293823,1146264637,464686740,2012841142,1146571666,1225432091,15055379,135026372,847827766,345827224,1462491338,393903263,1512207671,473361076,628917981,954201102,304910299,777085320,429394915,1703045527,1310910787,2006760214,1094635150,1257968961,1555800762,853917481,1990073892,577916070,20829646,1582259351,1108180524,1401956519,238656382,390629544,1597967170,1762750314,378540573,15444931,1728327178,646139891,480062165,1935313746,1257396569,2034073248,1044860562,1691637977,1008983837,143144218,546382346,294125839,1922853967,433583998,1894198411,1004931589,1084241452,1061016085,2075569211,1933436269,996806584,2116330728,252497641,59515097,486811794,1258934443,1870368462,255481263,2045147563,248371651,386902278,1228212841,1413705254,1816420797,563298075,2116657564,1633951304,285651692,974935951,1247301722,2138951649,445420301,882180702,848514048,197796995,1274894393,156851024,892709675,506410669,1317812108,373346835,1454094728,1226327942,1568333477,1473700407,1285889845,1161358432,1019282702,425110388,464282871,1968486187,1041725863,424123012,1454963493,1133503479,1595706002,755004097,1502896379,361175563,144552767,1239314376,1574013075,1242051556,1681033939,551339891,1336026354,631228365,1300112908,1859008343,370583175,1570687795,1604756821,1478113786,307330892,1548565301,961780207,1895227805,369094297,457605601,556155602,2013581104,1403663081,989096492,1401618359,882569508,85590476,766663118,1008014512,2040142596,1916633437,1155475903,638490003,22442056,1682981403,758294633,1152703062,589631866,2139671653,1042542936,1560325568,440501864,1171698281,1373720158,1768113765,1844226382,665808829,1173860119,1075763610,2026683603,432938092,1507894941,673204013,401124883,364813555,1578615114,929715194,1116684733,1937141292,1013009989,295898334,1773946054,1519577411,847020053,1242536485,980993539,712579540,622145496,658716283,1447216074,1072361849,325710865,233286071,1775006546,1543800011,1341586683,94059369,839929213,222755544,1950940604,138751374,2070024921,699887107,52092713,113428351,24148812,2019452571,675208501,2056294500,275286676,276903937,711244676,1209555898,891248637,1759755075,1533317500,578481850,1943760020,1832493711,1801758504,1503892705,1057858539,1886783001,813801269,434773763,1481349525,597208584,1556957465,349275314,1521038605,1999512399,369737704,840070935,1957544545,974687900,1290412821,1386464572,387593534,704088444,2126341807,1697744769,2088222326,2127898197,22367366,506888444,905436895,23980399,1372946571,1374129805,1691217777,685781900,1638559534,1510197793,1102537929,1871393173,278577113,107922626,1775527109,2135360806,1409676771,462274936,1738554627,160986187,542501701,2024224534,1549369335,685299929,935122900,2032156602,1974834146,2128669783,1819711982,1135954192,1743550852,89896472,1898859504,839902078,892130177,618716073,1859161000,846200473,1595858419,1768604302,954284126,1743830924,160399636,585498235,2105518136,1023868642,166360070,210964981,1033231927,103665772,354600615,383766878,1463943076,712982981,2015834706,497912576,1964376630,305205835,1932382378,408834652,713739206,767564609,911827989,347094631,1873090244,35031621,1788111850,1327482801]};</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const CFG=window.SLIDE_CONFIG||{};
+const TC=window.TALLY_CONFIG||{};
+const SB_URL=(CFG.url||TC.url||TC.supabaseUrl||(TC.supabase&&TC.supabase.url)||'').replace(/\/$/,'');
+const SB_KEY=CFG.key||TC.key||TC.supabaseKey||TC.anonKey||(TC.supabase&&(TC.supabase.key||TC.supabase.anonKey))||'';
+const TABLE=CFG.lbTable||'slide_scores';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const P0='ktsl1-';
+const PENALTY=5;
+const LV=[
+ {n:'easy',t:'Daily',h:3,min:3,col:'var(--easy)',d:'One scored run · same dominoes for everyone'}];
+const DAY0=Date.UTC(2026,11,6);
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function pid(){let p=null;try{p=localStorage.getItem('hd-pid');}catch(e){}if(p&&p.charAt(0)==='"'){try{p=JSON.parse(p);}catch(e){p=null;}}if(p&&!/^[0-9a-f]{12,}$/.test(p))p=null;if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function puzzle(lv){const b=window.SLIDE_BANK[lv.n];return b[((DAY%b.length)+b.length)%b.length];}
+const key=lv=>P0+DAY+'-'+lv.n;
+
+/* ads + analytics (kiwisart.com only) */
+(function(){
+  const adtest=/[?&]adtest=1/.test(location.search);
+  if(ONSITE&&CFG.ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',CFG.ga);}
+  if(ONSITE&&(CFG.ads||adtest)){
+    const s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.client;
+    s.onerror=()=>document.querySelectorAll('.ad').forEach(a=>a.innerHTML='');
+    document.head.appendChild(s);
+    window.fillAd=function(id){const box=$(id);if(!box||box.dataset.f)return;box.dataset.f=1;
+      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
+      ins.dataset.adClient=CFG.client;ins.dataset.adSlot=CFG.slot;ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+      if(CFG.adsTest||adtest)ins.dataset.adtest='on';
+      box.appendChild(ins);try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};
+  } else window.fillAd=function(){};
+})();
+
+/* ---------- state ---------- */
+let S=null,timerT=null,last=0,busy=false;
+const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
+function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
+function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
+  if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('dateline').textContent='Puzzle #'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const stk=ls.get(P0+'streak',{last:-9,count:0});const sn=(stk.last>=DAY-1)?stk.count:0;$('streak').textContent=sn;$('tStreak').hidden=!(sn>0);
+  const box=$('levels');box.innerHTML='';
+  LV.forEach(lv=>{
+    const s=status(lv);const sv=saved(lv);const best=ls.get(P0+'best-'+lv.n,null);
+    const b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=lv.n;
+    const sub=s==='done'?('Finished in '+fmt(sv.tot)+(sv.hints?' · '+sv.hints+' hint'+(sv.hints>1?'s':''):'')):s==='rev'?'Revealed':(s==='play'&&sv&&sv.secs)?'In progress · '+fmt(sv.secs):lv.d+(best!=null?' · best '+fmt(best):'');
+    b.innerHTML='<span><b></b><small></small></span>'+(s==='done'||s==='rev'?'<span class="tick">✓</span>':'<span class="go">›</span>');
+    b.querySelector('b').textContent=lv.t;b.querySelector('small').textContent=sub;b.onclick=()=>openLevel(lv);box.appendChild(b);
+  });
+  window.fillAd('ad1');
+}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+function goHome(){pause();save();S=null;renderHome();showHome();document.body.classList.remove('win');}
+function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');clearTimeout(say.t);say.t=setTimeout(()=>{updateUI.hold=false;if(S)updateUI();},ms||2000);}
+function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
+function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
+$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
+var armed=0;
+$('bReveal').onclick=function(){
+  if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
+  if(armed){clearTimeout(armed);armed=0;this.textContent='Reveal';this.classList.remove('confirm');
+    pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();track('puzzle_reveal',{level:S.lv.n});toast(S.mine!=null?'Revealed. Tap My board to compare.':'Revealed – see you tomorrow!');return;}
+  this.textContent='Sure?';this.classList.add('confirm');armed=setTimeout(()=>{armed=0;this.textContent='Reveal';this.classList.remove('confirm');},2500);
+};
+$('bBack').onclick=()=>{goHome();};
+$('bHelp').onclick=()=>{pause();openM('mHow');};
+$('bHow').onclick=()=>openM('mHow');
+$('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
+document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+  if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
+
+// Tally Slide engine (shared by game + tests)
+(function(root){
+const DIRS={L:[0,-1],R:[0,1],U:[-1,0],D:[1,0]};
+function rng(seed){let s=seed>>>0||1;return ()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+function newGame(seed,N,cfg){
+  cfg=Object.assign({fixedEdge:1,lo:10,hi:20,ramp:0.3,rampT:1,start:3,nv:4},cfg||{});const R=rng(seed);const lo=cfg.lo||5,hi=cfg.hi||14;
+  const tgt=()=>lo+2*Math.floor(R()*((hi-lo)/2+1));
+  const q=[];for(let i=0;i<400;i++)q.push([2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0)),2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0))]);
+  const tq=[];for(let i=0;i<600;i++)tq.push(tgt());
+  const g={rampT:!!cfg.rampT,ramp:cfg.ramp||0,cap:cfg.cap||30,minN:cfg.minN||1,fixedEdge:!!cfg.fixedEdge,N,pieces:[],nid:0,qi:0,q,tq,ti:0,rows:[],cols:[],score:0,lines:0,turns:0,over:false};
+  for(let i=0;i<N;i++){g.rows.push(tq[g.ti++]);g.cols.push(tq[g.ti++]);}
+  // starting pieces: drop a few by entering
+  const starts=cfg.start||3;let k=0,tries=0;
+  while(k<starts&&tries<50){tries++;const e=['L','R','U','D'][Math.floor(R()*4)],o=Math.floor(R()*4),ln=Math.floor(R()*N);if(!entryCells(g,e,ln,o))continue;
+    if(enter(g,e,ln,o,true)){k++;}}
+  {const sm=sums(g);for(let i=0;i<N;i++){if(sm.rn[i]&&sm.rs[i]>=g.rows[i])g.rows[i]=sm.rs[i]+2+2*Math.floor(R()*3);if(sm.cn[i]&&sm.cs[i]>=g.cols[i])g.cols[i]=sm.cs[i]+2+2*Math.floor(R()*3);}}
+  return g;
+}
+function grid(g){const N=g.N,a=Array.from({length:N},()=>Array(N).fill(-1));g.pieces.forEach(p=>p.c.forEach(([r,c])=>a[r][c]=p.id));return a;}
+function sums(g){const N=g.N,rs=Array(N).fill(0),cs=Array(N).fill(0),rn=Array(N).fill(0),cn=Array(N).fill(0);
+  g.pieces.forEach(p=>p.c.forEach(([r,c],i)=>{rs[r]+=p.v[i];cs[c]+=p.v[i];rn[r]++;cn[c]++;}));return {rs,cs,rn,cn};}
+function slide(g,d){const [dr,dc]=DIRS[d],N=g.N;let any=false,moved=true;
+  while(moved){moved=false;const a=grid(g);
+    const ord=g.pieces.slice().sort((p,q)=>lead(q)-lead(p));
+    function lead(p){return Math.max(...p.c.map(([r,c])=>r*dr+c*dc));}
+    for(const p of ord){const a2=grid(g);
+      if(p.c.every(([r,c])=>{const r2=r+dr,c2=c+dc;return r2>=0&&r2<N&&c2>=0&&c2<N&&(a2[r2][c2]===-1||a2[r2][c2]===p.id);})){p.c=p.c.map(([r,c])=>[r+dr,c+dc]);moved=any=true;}}
+  }return any;}
+// orient o: 0 = across (a then b), 1 = down (a above b), 2 = across flipped, 3 = down flipped
+function shape(o){return o%2===0?[[0,0],[0,1]]:[[0,0],[1,0]];}
+function vals(v,o){return o>=2?[v[1],v[0]]:[v[0],v[1]];}
+// edge e: piece comes in from that side moving inward. lane = row (L/R) or col (U/D) of the shape's first cell.
+function entryCells(g,e,lane,o){const N=g.N,sh=shape(o);
+  const h=Math.max(...sh.map(s=>s[0]))+1,w=Math.max(...sh.map(s=>s[1]))+1;
+  let r0,c0;if(e==='L'){r0=lane;c0=-w;}else if(e==='R'){r0=lane;c0=N;}else if(e==='U'){c0=lane;r0=-h;}else{c0=lane;r0=N;}
+  const cells=sh.map(([r,c])=>[r0+r,c0+c]);
+  // lane must fit across the board
+  if(e==='L'||e==='R'){if(r0<0||r0+h>N)return null;}else{if(c0<0||c0+w>N)return null;}
+  return cells;}
+function enter(g,e,lane,o,init){const N=g.N;let cells=entryCells(g,e,lane,o);if(!cells)return false;
+  const mv={L:[0,1],R:[0,-1],U:[1,0],D:[-1,0]}[e];const a=grid(g);
+  const inB=([r,c])=>r>=0&&r<N&&c>=0&&c<N;
+  const behind=([r,c])=>e==='L'?c<0:e==='R'?c>=N:e==='U'?r<0:r>=N;
+  while(true){const nx=cells.map(([r,c])=>[r+mv[0],c+mv[1]]);
+    if(!nx.every(p=>behind(p)||(inB(p)&&a[p[0]][p[1]]===-1)))break;cells=nx;}
+  if(!cells.every(inB))return false;
+  const v=init?g.q[399-g.pieces.length]:g.q[g.qi];
+  g.pieces.push({id:g.nid++,c:cells,v:vals(v,o)});
+  if(!init)g.qi++;
+  return true;}
+function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
+  for(let i=0;i<N;i++){if(rn[i]>=g.minN&&rs[i]===g.rows[i])cr.push(i);if(cn[i]>=g.minN&&cs[i]===g.cols[i])cc.push(i);}
+  if(!cr.length&&!cc.length)return null;
+  const gone=new Set();cr.forEach(r=>{for(let c=0;c<N;c++)gone.add(r*N+c);});cc.forEach(c=>{for(let r=0;r<N;r++)gone.add(r*N+c);});
+  g.pieces.forEach(p=>{const keep=[],kv=[];p.c.forEach(([r,c],i)=>{if(!gone.has(r*N+c)){keep.push([r,c]);kv.push(p.v[i]);}});p.c=keep;p.v=kv;});
+  g.pieces=g.pieces.filter(p=>p.c.length);
+  const nt=()=>Math.min(g.cap,g.tq[g.ti++%g.tq.length]+2*Math.floor((g.rampT?g.turns:g.lines)*g.ramp/2));cr.forEach(r=>g.rows[r]=nt());cc.forEach(c=>g.cols[c]=nt());
+  {const s2=sums(g);cr.forEach(r=>{if(s2.rn[r]&&s2.rs[r]===g.rows[r])g.rows[r]+=2;});cc.forEach(c=>{if(s2.cn[c]&&s2.cs[c]===g.cols[c])g.cols[c]+=2;});}
+  const n=cr.length+cc.length;g.lines+=n;let tl=0;cr.forEach(r=>tl+=rn[r]);cc.forEach(c=>tl+=cn[c]);const pts=g.tileScore?tl*n:n*(n+1)/2;g.score+=pts;g.lastPts=pts;
+  return {rows:cr,cols:cc,n};}
+function clearLines(g){let all=null;for(let k=0;k<12;k++){const c=clearOnce(g);if(!c)break;
+  if(!all)all={rows:[],cols:[],n:0,chain:0};all.rows.push(...c.rows);all.cols.push(...c.cols);all.n+=c.n;all.chain++;}
+  return all;}
+function clone(g){return JSON.parse(JSON.stringify(g));}
+// one turn: swipe d, then the next domino comes in from edge e at lane with orientation o
+function turn(g,d,e,lane,o){const t=clone(g);slide(t,d);if(!enter(t,e,lane,o))return null;const cl=clearLines(t);t.turns++;t.last=cl;return t;}
+function moves(g){const out=[];const N=g.N;
+  for(const d of 'LRUD'){const t=clone(g);slide(t,d);
+    for(const e of (g.fixedEdge?{L:'R',R:'L',U:'D',D:'U'}[d]:'LRUD'))for(let o=0;o<4;o++){if(g.q[g.qi][0]===g.q[g.qi][1]&&o>=2)continue;for(let ln=0;ln<N;ln++){if(entryCells(t,e,ln,o)&&(()=>{const u=clone(t);return enter(u,e,ln,o);})())out.push([d,e,ln,o]);}}}
+  return out;}
+root.TS={newGame,slide,enter,clearLines,turn,moves,sums,grid,clone,entryCells,shape,vals,rng};
+})(typeof window!=='undefined'?window:globalThis);
+/* ---------- Tally Slide: page ---------- */
+const TS_PIP=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]],TS_XY=[[22,22],[50,22],[78,22],[22,50],[50,50],[78,50],[22,78],[50,78],[78,78]];
+const tsHalf=v=>'<span class="tsh"><svg viewBox="0 0 100 100" aria-hidden="true">'+TS_PIP[v].map(k=>'<circle cx="'+TS_XY[k][0]+'" cy="'+TS_XY[k][1]+'" r="11"/>').join('')+'</svg></span>';
+const TS_OPP={L:'R',R:'L',U:'D',D:'U'},TS_DW={L:'left',R:'right',U:'up',D:'down'};
+let tsMode='daily',PR=null,tsBuilt=false;
+function T(){return tsMode==='practice'?PR:S;}
+function tsInit(o,seed){o.g=TS.newGame(seed,6);o.ori=0;o.lane={L:2,R:2,U:2,D:2};o.side='L';}
+function load(lv){const [st,sv]=baseState(lv);
+  if(sv&&sv.g){st.g=sv.g;st.ori=sv.ori||0;st.lane=sv.lane||{L:2,R:2,U:2,D:2};st.side=sv.side||'L';}else tsInit(st,st.p);
+  tsMode='daily';document.body.classList.remove('tsprac');return st;}
+function saveExtra(){return {g:S.g,ori:S.ori,lane:S.lane,side:S.side};}
+function snapMine(){return null;}
+function viewBoard(){}
+function doReveal(){}
+function tsSave(){if(tsMode==='practice')ls.set(P0+'prac',PR);else save();}
+function tsLoadPR(){PR=ls.get(P0+'prac',null);if(!PR||!PR.g){PR={};tsInit(PR,Math.floor(Math.random()*2e9)+1);ls.set(P0+'prac',PR);}}
+function tsLive(){const o=T();if(!o||!o.g||o.g.over)return false;return tsMode==='practice'||S.st==='play';}
+function tsCs(){const c=$('tsGrid').firstChild;return c?c.offsetWidth:44;}
+function tsFit(o){for(const s of 'UDLR'){const across=(s==='L'||s==='R');const h=o.ori%2===1?2:1,w=o.ori%2===0?2:1;const max=6-(across?h:w);if(o.lane[s]>max)o.lane[s]=max;}}
+function tsDistinct(g){const seen=new Set(),out=[];for(const m of TS.moves(g)){const t=TS.turn(g,...m);const k=JSON.stringify(t.pieces.map(x=>[x.c,x.v]).sort());if(!seen.has(k)){seen.add(k);out.push(m);}}return out;}
+function build(){
+  if(!tsBuilt){tsBuilt=true;const gr=$('tsGrid');for(let i=0;i<36;i++){const d=document.createElement('div');d.className='tsc';gr.appendChild(d);}
+    for(const s of 'UDLR'){const el=$('tsg'+s);for(let i=0;i<6;i++){const b=document.createElement('button');b.className='tsga';b.type='button';b.dataset.s=s;b.dataset.i=i;
+      b.setAttribute('aria-label','Bring the next domino in from the '+{U:'top',D:'bottom',L:'left',R:'right'}[s]+', lane '+(i+1));
+      b.innerHTML='<i>'+{U:'▼',D:'▲',L:'▶',R:'◀'}[s]+'</i>';b.onclick=()=>{const o=T();if(busy||!tsLive())return;o.side=s;o.lane[s]=i;tsFit(o);tsSave();tsRender();};el.appendChild(b);}}
+    tsBind();}
+  $('tsLay').innerHTML='';tsRender();tsCue();}
+function tsPiece(p,cls){const e=document.createElement('div');const vert=p.c.length===2&&p.c[0][1]===p.c[1][1];
+  const r=Math.min(...p.c.map(x=>x[0])),c=Math.min(...p.c.map(x=>x[1]));const W=tsCs();
+  e.className='tsp'+(vert?' v':'')+(cls?' '+cls:'');e.style.left=c*W+'px';e.style.top=r*W+'px';
+  e.style.width=(p.c.length===2&&!vert?2:1)*W+'px';e.style.height=(vert?2:1)*W+'px';
+  const idx=p.c.map((x,i)=>i).sort((a,b)=>(p.c[a][0]-p.c[b][0])||(p.c[a][1]-p.c[b][1]));
+  e.innerHTML='<div class="tspin">'+idx.map(i=>tsHalf(p.v[i])).join('')+'</div>';e.dataset.id=p.id;return e;}
+function tsGhost(){const o=T();if(!tsLive())return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,o.lane[o.side],o.ori))return null;return t.pieces[n];}
+function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,lay=$('tsLay'),W=tsCs();
+  const have={};lay.querySelectorAll('.tsp:not(.gh)').forEach(e=>have[e.dataset.id]=e);const keep=new Set();
+  g.pieces.forEach(p=>{let e=have[p.id];const ne=tsPiece(p,anim&&anim.newId===p.id?'newp':'');
+    if(e&&e.dataset.n===String(p.c.length)){e.style.left=ne.style.left;e.style.top=ne.style.top;}
+    else{if(e)e.remove();e=ne;e.dataset.n=p.c.length;
+      if(anim&&anim.newId===p.id&&anim.from){const [fr,fc]=anim.from;e.style.left=fc*W+'px';e.style.top=fr*W+'px';lay.appendChild(e);void e.offsetWidth;e.style.left=ne.style.left;e.style.top=ne.style.top;setTimeout(()=>e.classList.remove('newp'),900);}
+      else lay.appendChild(e);}
+    keep.add(String(p.id));});
+  lay.querySelectorAll('.tsp').forEach(e=>{if(e.classList.contains('gh')||!keep.has(e.dataset.id))e.remove();});
+  const gp=(busy||gShow)?null:tsGhost();if(gp)lay.appendChild(tsPiece(gp,'gh'));
+  const sm=TS.sums(g);
+  const tot=(el,arr,sum,fresh)=>{el.innerHTML='';arr.forEach((t,i)=>{const s=document.createElement('span');const d=sum[i]-t;s.className=fresh&&fresh.includes(i)?'tsnew':'';
+    s.innerHTML='<em class="'+(d>0?'tsup':'tsdn')+'">'+(d>0?'+'+d:'−'+(-d))+'</em><b>'+t+'</b>';
+    s.onclick=()=>say((el.id==='tsRs'?'Row ':'Column ')+(i+1)+': '+sum[i]+' so far, total '+t+(d>0?', '+d+' over.':', needs '+(-d)+'.'),2600);el.appendChild(s);});};
+  tot($('tsCs'),g.cols,sm.cs,anim&&anim.cl&&anim.cl.cols);tot($('tsRs'),g.rows,sm.rs,anim&&anim.cl&&anim.cl.rows);
+  document.querySelectorAll('.tsga').forEach(b=>b.classList.toggle('on',tsLive()&&b.dataset.s===o.side&&+b.dataset.i===o.lane[o.side]));
+  const v=g.q[g.qi]||[0,0],vv=TS.vals(v,o.ori);const nx=$('tsNx');nx.className='tsnx'+(o.ori%2?' v':'');nx.innerHTML='<div class="tspin">'+tsHalf(vv[0])+tsHalf(vv[1])+'</div><span class="tsrot">↻</span>';
+  const v2=g.q[g.qi+1]||[0,0];$('tsNx2').innerHTML='<div class="tspin">'+tsHalf(v2[0])+tsHalf(v2[1])+'</div>';
+  $('tsS').textContent=g.score;$('tsL').textContent=g.lines;$('tsT').textContent=g.turns;
+  const best=ls.get(P0+'bestscore',0);$('tsB').textContent=tsMode==='daily'?Math.max(best,S.st==='done'?S.g.score:0):best;
+  $('tsEnd').hidden=!(tsMode==='practice'&&g.over);if(tsMode==='practice'&&g.over)$('tsEndS').textContent='Score '+g.score+' · '+g.lines+' lines in '+g.turns+' swipes. Practice is not scored.';
+  if(!busy)setMsg(tsMsg(gp));}
+function tsMsg(gp){const o=T();
+  if(tsMode==='daily'&&S.st!=='play')return 'Today’s run is done: score '+S.g.score+'. New dominoes tomorrow. Try Practice!';
+  if(o.g.over)return 'No more moves.';
+  return gp?'Tap the board to move the dashed domino. Tap it to turn. Then swipe.':'No room there. Tap the board to move it, or turn it.';}
+function tsCue(){const on=tsLive()&&T().g.turns<1;$('tsCue').classList.toggle('on',on);}
+function tsSwipe(d){if(busy||!tsLive())return;const o=T();const s=TS_OPP[d];$('tsCue').classList.remove('on');
+  let ln=o.lane[s];const ok=l=>{if(l<0||l>5)return false;const t=TS.clone(o.g);TS.slide(t,d);return TS.entryCells(t,s,l,o.ori)&&TS.enter(t,s,l,o.ori);};
+  if(!ok(ln)){let f=-1;for(let k=1;k<6&&f<0;k++){if(ok(ln-k))f=ln-k;else if(ok(ln+k))f=ln+k;}if(f<0){say('No room for the domino from that side. Try another swipe or turn it.',2200);return;}ln=f;}
+  o.side=s;o.lane[s]=ln;if(tsMode==='daily')startPlay();
+  const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);const np=t.pieces[n];
+  const r0=Math.min(...np.c.map(x=>x[0])),c0=Math.min(...np.c.map(x=>x[1]));const from={L:[r0,-2],R:[r0,6],U:[-2,c0],D:[6,c0]}[s];
+  const cl=TS.clearLines(t);t.turns++;
+  const show=TS.clone(o.g);TS.slide(show,d);show.pieces.push(JSON.parse(JSON.stringify(np)));show.qi++;
+  busy=true;tsRender({newId:np.id,from},show);
+  setTimeout(()=>{if(cl){tsFlash(cl,show);say(cl.chain>1?'Chain! '+cl.n+' lines':cl.n>1?cl.n+' lines at once!':'Line cleared!',1600,'ok');}
+    setTimeout(()=>{o.g=t;o.ori=0;tsFit(o);const opts=tsDistinct(o.g);
+      if(!opts.length){o.g.over=true;}
+      busy=false;tsSave();tsRender({cl});
+      if(o.g.over){tsEnd();return;}
+      // every spot left clears nothing and leaves no moves: place it and finish
+      if(opts.every(m=>{const u=TS.turn(o.g,...m);return !u.last&&!TS.moves(u).length;})){const [d2,e,l2,or]=opts[0];busy=true;
+        say(opts.length===1?'Only one spot left and it scores nothing. Placing it and finishing.':'Every spot left scores nothing and ends the run. Placing it and finishing.',2400);
+        setTimeout(()=>{busy=false;o.side=e;o.lane[e]=l2;o.ori=or;tsRender();setTimeout(()=>tsSwipe(d2),350);},900);}
+    },cl?420:0);},210);}
+function tsFlash(cl,g){const lay=$('tsLay'),W=tsCs();const cut=new Set();cl.rows.forEach(r=>{for(let c=0;c<6;c++)cut.add(r*6+c);});cl.cols.forEach(c=>{for(let r=0;r<6;r++)cut.add(r*6+c);});
+  g.pieces.forEach(pc=>pc.c.forEach(([r,c])=>{if(!cut.has(r*6+c))return;const k=document.createElement('div');k.className='tschip';k.style.cssText='left:'+c*W+'px;top:'+r*W+'px;width:'+W+'px;height:'+W+'px';k.innerHTML='<i></i>';lay.appendChild(k);setTimeout(()=>k.remove(),600);}));
+  const add=css=>{const f=document.createElement('div');f.className='tsfl';f.style.cssText=css;lay.appendChild(f);setTimeout(()=>f.remove(),500);};
+  cl.rows.forEach(r=>add('left:0;top:'+r*W+'px;width:'+6*W+'px;height:'+W+'px'));cl.cols.forEach(c=>add('top:0;left:'+c*W+'px;height:'+6*W+'px;width:'+W+'px'));}
+function tsEnd(){if(tsMode==='practice'){tsRender();return;}
+  const b=ls.get(P0+'bestscore',0);S.tsNew=S.g.score>b;if(S.tsNew)ls.set(P0+'bestscore',S.g.score);solved();}
+function tsCellAt(x,y){const cells=[...$('tsGrid').children];for(const el of document.elementsFromPoint(x,y)){const i=cells.indexOf(el);if(i>=0)return [Math.floor(i/6),i%6];}return null;}
+function tsAim(cell){const o=T();if(!cell||!tsLive())return false;const [r,c]=cell;const n=(o.side==='L'||o.side==='R')?r:c;const span=(o.side==='L'||o.side==='R')?(o.ori%2?2:1):(o.ori%2?1:2);
+  const ln=Math.max(0,Math.min(6-span,n-(span===2&&n===5?1:0)));if(o.lane[o.side]===ln)return false;o.lane[o.side]=ln;tsSave();tsRender();return true;}
+function tsOnGhost(cell){const gp=tsGhost();return !!(cell&&gp&&gp.c.some(([r,c])=>r===cell[0]&&c===cell[1]));}
+function tsTurn(){const o=T();if(busy||!tsLive())return;const v=o.g.q[o.g.qi];o.ori=(o.ori+1)%4;if(v[0]===v[1]&&o.ori>=2)o.ori=0;tsFit(o);tsSave();tsRender();}
+function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
+  bw.addEventListener('pointerdown',e=>{if(e.target.closest('.tsga')||busy)return;t0=[e.clientX,e.clientY];gm=tsOnGhost(tsCellAt(e.clientX,e.clientY));gmv=false;if(gm)try{bw.setPointerCapture(e.pointerId);}catch(_){}});
+  bw.addEventListener('pointermove',e=>{if(t0&&gm&&tsAim(tsCellAt(e.clientX,e.clientY)))gmv=true;});
+  bw.addEventListener('pointerup',e=>{if(!t0)return;const dx=e.clientX-t0[0],dy=e.clientY-t0[1];t0=null;const far=Math.max(Math.abs(dx),Math.abs(dy))>=24;
+    if(gm){gm=false;if(!gmv&&!far)tsTurn();return;}
+    if(!far){if(e.target.closest('.tscs,.tsrs'))return;tsAim(tsCellAt(e.clientX,e.clientY));return;}
+    tsSwipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'));});
+  bw.addEventListener('pointercancel',()=>{t0=null;gm=false;});
+  $('tsNx').onclick=tsTurn;
+  $('tsDaily').onclick=()=>tsSetMode('daily');$('tsPrac').onclick=()=>tsSetMode('practice');
+  $('tsAgain').onclick=()=>{if(busy)return;PR={};tsInit(PR,Math.floor(Math.random()*2e9)+1);tsSave();$('tsLay').innerHTML='';tsRender();tsCue();};
+  document.addEventListener('keydown',e=>{if(document.body.classList.contains('welcoming')||document.querySelector('.modal.on')||e.metaKey||e.ctrlKey||e.altKey)return;
+    const d={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(d){e.preventDefault();tsSwipe(d);}else if(e.key===' '){e.preventDefault();tsTurn();}});
+  addEventListener('resize',()=>{if(S){$('tsLay').innerHTML='';tsRender();}});}
+function tsSetMode(m){if(busy||!S)return;tsMode=m;document.body.classList.toggle('tsprac',m==='practice');
+  $('tsDaily').classList.toggle('on',m==='daily');$('tsPrac').classList.toggle('on',m==='practice');
+  if(m==='practice'){pause();tsLoadPR();$('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Practice</span>new dominoes';}
+  else{$('dayChip').innerHTML='<span class="lvtag" style="background:'+S.lv.col+'">'+S.lv.t+'</span>#'+(DAY+1);if(S.st==='play'&&S.started)resume();}
+  $('tsLay').innerHTML='';updateUI();tsCue();}
+function doHint(){const o=T();if(busy||!tsLive())return false;let bs=-1e9,bm=null;
+  for(const m of TS.moves(o.g)){const t=TS.turn(o.g,...m);const sm=TS.sums(t);let p=0;for(let i=0;i<6;i++){const a=t.rows[i]-sm.rs[i],b=t.cols[i]-sm.cs[i];p+=a<0?-a*3:a;p+=b<0?-b*3:b;}
+    const sc=(t.score-o.g.score)*1000-p-t.pieces.reduce((a,x)=>a+x.c.length,0)*2;if(sc>bs){bs=sc;bm=m;}}
+  if(!bm)return false;const [d,e,ln,or]=bm;o.side=e;o.lane[e]=ln;o.ori=or;tsSave();tsRender();say('Try this spot and turn, then swipe '+TS_DW[d]+'.',3200);return tsMode==='daily';}
+{const bh=$('bHint').onclick;$('bHint').onclick=()=>{if(tsMode==='practice'){doHint();return;}bh();};}
+function updateUI(){hintMeter();if(tsMode==='practice'){$('hintMeter').textContent='Practice';$('bHint').disabled=!tsLive();}
+  $('tsDaily').classList.toggle('on',tsMode==='daily');$('tsPrac').classList.toggle('on',tsMode==='practice');if(!busy)tsRender();}
+function duScore(){return Math.max(0,999-((S&&S.g&&S.g.score)||0));}
+function winMist(){return fmt(S.tot);}
+function winSent(){return S.g.lines+' lines in '+S.g.turns+' swipes. Same dominoes for everyone today.';}
+function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} · ${S.g.lines} lines · ${S.g.turns} swipes\n⏱ ${fmt(S.tot)} · 💡 ${S.hints}\nCan you beat me? https://kiwisart.com/slide/`;}
+{const sw=showWin;showWin=function(a){if(tsMode==='practice')return;const r=sw(a);
+  const best=ls.get(P0+'bestscore',0),nb=S.tsNew!=null?S.tsNew:false;$('wTime').textContent=S.g.score+(S.g.score===1?' point':' points');$('wBest').textContent=best;
+  const bd=$('wBadge');bd.className='badge'+(nb?' nb':'');bd.textContent=nb?'New best':'Run over';return r;};}
+{const rh=renderHome;renderHome=function(){rh();const box=$('levels');const sv=saved(LV[0]);const d=box.querySelector('[data-lv=easy] small');
+  if(d&&sv&&sv.st==='done'&&sv.g)d.textContent='Score '+sv.g.score+' · '+sv.g.lines+' lines · new run tomorrow';
+  const b=document.createElement('button');b.type='button';b.className='wl tspr';b.innerHTML='<span><b>Practice</b><small>New dominoes every game · not scored</small></span><span class="go">›</span>';
+  b.onclick=()=>{openLevel(LV[0]);tsSetMode('practice');};box.appendChild(b);};}
+window.__ts={get o(){return T();},swipe:tsSwipe,mode:()=>tsMode,setMode:tsSetMode,distinct:tsDistinct,busy:()=>busy};
+
+/* ---------- timer ---------- */
+function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
+function resume(){if(!S||S.st!=='play'||timerT)return;last=performance.now();timerT=setInterval(()=>{tick();if(Math.floor(S.secs)%5===0)save();},250);}
+function pause(){if(timerT){tick();clearInterval(timerT);timerT=null;save();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(S&&S.st==='play'&&S.started&&!document.body.classList.contains('welcoming')&&!document.querySelector('.modal.on'))resume();});
+
+/* ---------- open / solve ---------- */
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#6cc36c','#f6c344','#ef6a6a','#b57bee','#5aa9ee','#ee7aa9'];
+  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}
+function openLevel(lv){
+  S=load(lv);busy=false;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+lv.col+'">'+lv.t+'</span>#'+(DAY+1);
+  $('gTime').textContent=fmt(S.st==='done'?S.tot:S.secs+S.bruises*PENALTY);
+  showGame();document.body.classList.remove('win');updateUI.hold=false;build();updateUI();window.fillAd('ad2');if(S.st==='play')startPlay();
+  if(S.st==='done')setTimeout(()=>showWin(true),150);
+  track('select_level',{level:lv.n});
+}
+function solved(){
+  pause();S.st='done';S.tot=Math.round((S.secs+S.bruises*PENALTY)*10)/10;S.typed='';save();build();updateUI();
+  const best=ls.get(P0+'best-'+S.lv.n,null);S.newBest=(best==null||S.tot<best);if(S.newBest)ls.set(P0+'best-'+S.lv.n,Math.floor(S.tot));
+  const stk=ls.get(P0+'streak',{last:-9,count:0});
+  if(stk.last!==DAY){stk.count=(stk.last===DAY-1)?stk.count+1:1;stk.last=DAY;ls.set(P0+'streak',stk);}
+  track('puzzle_complete',{level:S.lv.n,secs:Math.floor(S.tot),hints:S.hints,mistakes:S.bruises});
+  document.body.classList.add('win');$('gTime').textContent=fmt(S.tot);confetti();
+  setTimeout(()=>showWin(false),900);
+}
+function showWin(){
+  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();
+  const b=ls.get(P0+'best-'+S.lv.n,null);$('wBest').textContent=b==null?'–':fmt(b);
+  const bd=$('wBadge');bd.className='badge'+(S.newBest?' nb':'');bd.textContent=S.newBest?'New best':'Solved';
+  const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
+  const posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
+  const lbOn=!!(SB_URL&&SB_KEY);
+  $('gp').style.display=posted?'none':'flex';showPosted(posted);$('bPost').disabled=!lbOn;$('nm').disabled=!lbOn;
+  $('postNote').textContent=lbOn?'Your name is shared with your time.':'Posting opens on kiwisart.com.';$('nm').value=getName();
+  const idx=LV.indexOf(S.lv);let nxt=null;for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play'){nxt=c;break;}}
+  $('bNext').style.display=nxt?'':'none';$('bNext').onclick=()=>{closeM('mWin');pause();save();openLevel(nxt);};
+  window.fillAd('ad3');openM('mWin');
+  /* once a name is saved, post automatically */
+  if(!posted&&lbOn&&S.st==='done'&&getName()){$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}
+}
+$('bWHome').onclick=()=>{closeM('mWin');goHome();};
+$('bLbOpen').onclick=()=>{openLb(S?S.lv.n:'easy',1);};
+$('mWin').addEventListener('click',e=>{if(e.target===$('mWin'))closeM('mWin');});
+$('bShare').onclick=async()=>{
+  const txt=shareText();
+  track('share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard');}catch(e){toast('Could not copy');}
+};
+
+/* ---------- leaderboard ---------- */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+/* ---------- shared leaderboard name (same plain-text 'hd-name' as Tally, Split, Balance, Peel) ---------- */
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,putts,secs,hints&level=eq.${lvn}&day=eq.${DAY}&order=putts.asc,secs.asc,hints.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
+$('bPost').onclick=async function(){
+  const name=cleanName($('nm').value);
+  if(!name){toast('Type a name first');return;}
+  if(S.st!=='done')return;setName(name);this.disabled=true;
+  try{
+    const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
+      body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pid:pid(),putts:duScore()})});
+    if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+S.lv.n,true);$('gp').style.display='none';track('post_score',{level:S.lv.n});showPosted(true);findRank(S.lv.n,name);}
+    else{let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}toast(why?'Could not post: '+why:'Could not post right now');this.disabled=false;}
+  }catch(e){toast('Offline – try again later');this.disabled=false;}
+};
+let lbLv='easy',lbR=1;
+function openLb(lvn,range){
+  lbLv=lvn||lbLv;lbR=range||lbR;$('lbLv').innerHTML='';
+  LV.forEach(l=>{const t=document.createElement('button');t.type='button';t.className='lbt';t.setAttribute('aria-pressed',l.n===lbLv?'true':'false');t.textContent=l.t;t.onclick=()=>openLb(l.n,lbR);$('lbLv').appendChild(t);});
+  document.querySelectorAll('#lbRange .lbt').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.r===lbR?'true':'false'));
+  openM('mLb');loadLb();
+}
+document.querySelectorAll('#lbRange .lbt').forEach(t=>t.onclick=()=>openLb(lbLv,+t.dataset.r));
+async function loadLb(){
+  const body=$('lbBody');
+  const note=t=>{body.innerHTML='';const p=document.createElement('p');p.className='lbn';p.style.textAlign='center';p.textContent=t;body.appendChild(p);};
+  if(!(SB_URL&&SB_KEY)){note('The leaderboard goes live on kiwisart.com once the scores table is set up. Finish a puzzle there to post your time.');return;}
+  note('Loading…');
+  try{
+    const q=`${TABLE}?select=name,putts,secs,hints,day&level=eq.${lbLv}&day=gte.${DAY-lbR+1}&day=lte.${DAY}&order=putts.asc,secs.asc,hints.asc&limit=20`;
+    const r=await sb(q);if(!r.ok)throw 0;const rows=await r.json();
+    if(!rows.length){note('No scores yet – be the first!');return;}
+    const ul=document.createElement('ul');ul.className='lbl';const my=getName();
+    rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
+      const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=(999-row.putts)+' pts';sc.appendChild(b);const tm=document.createElement('small');tm.textContent=fmt(row.secs);sc.appendChild(tm);
+      if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
+      li.append(rk,nm,sc);ul.appendChild(li);});
+    body.innerHTML='';body.appendChild(ul);
+  }catch(e){note('Could not load the leaderboard.');}
+}
+$('bLb').onclick=()=>openLb('easy',1);
+$('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
+
+window.addEventListener('beforeunload',()=>{pause();});
+/* duel:start — shared challenge links (kiwisart games): finish, send a link, a friend plays the same puzzle and tries to beat you */
+const DU_GHOST=false;/* ghosts off until more players */
+const DU_T='game_runs',DU_G=String(TABLE).replace(/_scores$/,''),DU_NAME=(document.title.split(' · ')[0]||DU_G).trim();
+const duOn=()=>{try{return !!(SB_URL&&SB_KEY);}catch(e){return false;}};
+const duPen=(()=>{try{return /PENALTY/.test(String(solved));}catch(e){return false;}})();
+const duEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const duKey=(lv,k)=>P0+k+'-'+DAY+'-'+lv.n;
+const duMine=()=>ls.get('du-mycodes',[]);
+const duGet=lv=>ls.get(duKey(lv,'duel'),null);
+function duCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';const a=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of a)s+=c[x%c.length];return s;}
+function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(duPen?(S.bruises||0)*PENALTY:0);}
+const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
+const duH=n=>n+' hint'+(n===1?'':'s');
+const duScoreFn=(typeof duScore==='function')?duScore:null;
+const duP=n=>'score '+(999-n);
+const duTgt=d=>d.secs==null?'not finished yet':(d.putts!=null?duP(d.putts)+' · ':'')+fmt(d.secs)+(d.hints?' · '+duH(d.hints):'');
+(function(){const st=document.createElement('style');st.textContent=`
+.durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}
+.durace .who{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.durace .who small{font-weight:600;color:var(--mute,#777)}
+.durace .dutk{position:relative;height:12px;border-radius:8px;background:var(--line,#e6e6e6);margin:8px 0 4px;overflow:visible}
+.durace .dufill,.durace .dumark{display:block;padding:0;margin:0;border:0;box-shadow:none;background-image:none;min-width:0;font-style:normal}
+.durace .dutk .dufill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--ok,#6cc36c);transition:width .25s linear}
+.durace .dutk .dufill.over{background:var(--bad,#ef6a6a)}
+.durace .dutk .dumark{position:absolute;top:-5px;width:3px;height:22px;border-radius:2px;background:var(--ink,#222)}
+.durace .dutk .dumark:after{content:'👻';position:absolute;top:-17px;left:-7px;font-size:13px}
+.durace .dutk.du-f .dumark:after{content:'🎯'}
+.durace p{margin:2px 0 0;color:var(--mute,#666);font-weight:600}
+#bDuelHome{background:#ffd23f!important;color:#141414!important;border-color:#141414!important;grid-column:1/-1;justify-content:center;min-height:0;padding:9px 14px!important}#bDuelHome b{font-size:.95rem}
+.duraces{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;font:700 .78rem/1.3 var(--body);color:var(--mute,#666);text-align:left}.duraces p{margin:0;padding:6px 10px;border-radius:12px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd)}.duraces b{color:var(--ink,#222)}
+.durace .stand{margin-top:4px;font-weight:700;color:var(--ink,#222)}
+.dumenu{position:fixed;inset:0;z-index:80;background:rgba(10,20,35,.45);display:grid;place-items:center;padding:16px}
+.dusheet{width:min(100%,420px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:20px;text-align:center}
+.dusheet h2{margin:0 0 6px;font-size:1.25rem}.dusheet>p{margin:0 0 12px;color:var(--mute,#666);font-size:.9rem;line-height:1.4}
+.durow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--line,#e3e3e3);text-align:left}
+.durow span{display:flex;flex-direction:column}.durow small{color:var(--mute,#777);font-weight:600}.durow .btn{flex:none;min-height:36px;padding:4px 14px}
+.dusheet>.btn{margin-top:12px}
+.dughost{display:block;margin:6px auto 0;padding:7px 14px;font-size:13px}
+.ducard{margin:10px 0 4px;text-align:center}
+.ducard .res{font-weight:800;margin:0 0 8px}
+.ducard .rep{margin:4px 0 0;font-size:13px;color:var(--mute,#666)}
+.duban{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:#fff6d8;border:1.5px solid #f2c94c;color:#3a2f00;text-align:left}
+.duban b{flex:1 1 60%}.duban small{flex:1 1 100%;font-weight:600}.duban .btn{padding:6px 14px}
+`;document.head.appendChild(st);})();
+/* race-first challenges: send the link before playing; everyone who finishes posts a run with vs=race code */
+const DU_R='game_races',duRaces=()=>ls.get('du-myraces',[]),duRaceGet=lv=>ls.get(duKey(lv,'race'),null),duStandC={};
+async function duFetchRace(code){const r=await sb(`${DU_R}?select=code,day,level,name&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]?{...j[0],race:1,secs:null,hints:0}:null;}
+async function duStand(code,force){const c=duStandC[code];if(c&&!force&&Date.now()-c.t<20000)return c.rows;
+  try{const r=await sb(`${DU_T}?select=code,name,secs,hints,putts&game=eq.${DU_G}&vs=eq.${code}&order=secs.asc,hints.asc&limit=30`);if(!r.ok)throw 0;const rows=await r.json();duStandC[code]={t:Date.now(),rows};return rows;}
+  catch(e){return c?c.rows:null;}}
+/* who's ahead in a race, from this player's side */
+function duStandTxt(d,rows,myCode){if(!rows)return '';const host=d.host?null:d.name;const me=rows.find(x=>x.code===myCode);
+  const others=rows.filter(x=>x.code!==myCode);const by=(a,b)=>(a.putts!=null&&b.putts!=null&&a.putts!==b.putts)?a.putts-b.putts:(a.secs-b.secs||a.hints-b.hints);
+  const all=rows.slice().sort(by),lead=all[0];
+  const list=all.slice(0,4).map((x,k)=>(k===0?'🏆 ':'')+(x.code===myCode?'You':duEsc(x.name))+' '+duTgt(x)).join(' · ');
+  const hostIn=!host||rows.some(x=>x.name===host&&x.code!==myCode);
+  if(!me){return others.length?list:(d.host?'Waiting for your friends to play.':'');}
+  if(!others.length)return d.host?'Your time is in. Waiting for your friends to play.':`Your time is in. ${duEsc(host)} hasn’t finished yet.`;
+  const win=lead.code===myCode;
+  return list+(!hostIn?` · ${duEsc(host)} hasn’t finished yet`:'');}
+async function duFetch(code){const r=await sb(`${DU_T}?select=code,day,level,name,secs,hints,putts&game=eq.${DU_G}&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
+async function duUpload(name){if(!S||S.st!=='done'||!duOn())return null;const lv=S.lv,have=ls.get(duKey(lv,'run'),null);if(have)return have;
+  const d=duGet(lv),code=duCode(),body={game:DU_G,code,day:DAY,level:lv.n,name,secs:duSecs(),hints:S.hints||0,vs:d&&d.code||null,pid:pid()};if(duScoreFn)body.putts=duScoreFn();
+  try{const r=await sb(DU_T,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
+  ls.set(duKey(lv,'run'),code);const m=duMine();m.push(code);ls.set('du-mycodes',m.slice(-80));return code;}
+function duAuto(){const n=getName();if(n&&S&&S.st==='done')duUpload(n).then(()=>{const d=duGet(S.lv);if(d&&d.race)duStand(d.code,true).then(()=>{duCard();duRace();});duCard();});}
+function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name);
+  if(d.race){if(S.st==='rev')return 'You revealed this one, so you’re out of the race.';if(S.st!=='done')return '';const c=duStandC[d.code];return c?duStandTxt(d,c.rows,ls.get(duKey(S.lv,'run'),null)):'Checking the race…';}
+  if(S.st==='rev')return `${nm} wins: ${duTgt(d)}. You revealed this one.`;
+  if(S.st!=='done')return '';const me=duSecs(),h=S.hints||0,mp=duScoreFn?duScoreFn():null;
+  if(mp!=null&&d.putts!=null&&mp!==d.putts)return mp<d.putts?`🏆 You win: ${duP(mp)} vs ${duP(d.putts)}.`:`${nm} wins: ${duP(d.putts)} vs your ${duP(mp)}.`;
+  if(me<d.secs)return `🏆 You win: ${fmt(me)} vs ${fmt(d.secs)}.`;
+  if(me>d.secs)return `${nm} wins: ${fmt(d.secs)} vs your ${fmt(me)}.`;
+  if(h!==d.hints)return h<d.hints?`🏆 Same time; you used fewer hints (${h} vs ${d.hints}).`:`Same time; ${nm} used fewer hints (${d.hints} vs ${h}).`;
+  return `Dead heat: ${fmt(me)}, ${duH(h)} each!`;}
+function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
+function duRace(){const box=duBox();if(!box)return;let html='';
+  if(S&&!document.body.classList.contains('welcoming')){const d=duGet(S.lv);
+    if(d&&d.race){const c=duStandC[d.code];if(!c||Date.now()-c.t>20000)duStand(d.code);
+      const line=S.st==='play'?(duScoreFn?'Best score':'Fastest time')+' wins. Your friends race the same puzzle.':duResult();
+      html=`<div class="durace"><div class="who"><span>🎯 ${d.host?'Your race':duEsc(d.name)+'’s race'}</span><small>${DU_NAME} ${S.lv.t}</small></div><p>${line}</p>${S.st==='play'&&c?'<p class="stand">'+duStandTxt(d,c.rows,null)+'</p>':''}</div>`;}
+    else if(d){const line=S.st==='play'?(d.putts!=null?'Score more to win.':'Finish faster to win.'):duResult();
+      html=`<div class="durace"><div class="who"><span>🎯 ${duEsc(d.name)}’s challenge</span><small>${duTgt(d)}</small></div><p>${line}</p></div>`;}}
+  if(box.innerHTML!==html)box.innerHTML=html;}
+setInterval(duRace,500);
+async function duPick(lv){if(!duOn())return false;
+  try{const r=await sb(`${DU_T}?select=code,name,secs,hints&game=eq.${DU_G}&day=eq.${DAY}&level=eq.${lv.n}&order=created_at.desc&limit=300`);if(!r.ok)throw 0;
+    const mine=duMine(),rows=(await r.json()).filter(x=>!mine.includes(x.code));
+    if(!rows.length){toast('No ghosts yet for '+lv.t+'. Finish and you’ll be one!');return false;}
+    rows.sort((a,b)=>a.secs-b.secs||a.hints-b.hints);const lo=Math.floor(rows.length/3),hi=Math.max(lo+1,Math.ceil(rows.length*2/3));
+    const g=rows[lo+Math.floor(Math.random()*(hi-lo))]||rows[0];
+    ls.set(duKey(lv,'duel'),{code:g.code,name:g.name,secs:+g.secs,hints:+g.hints||0,ghost:1});
+    if(S&&S.lv===lv)say(`Racing ${g.name}'s ghost: ${fmt(g.secs)}.`,2400);duRace();return true;}
+  catch(e){toast('Could not find a ghost right now');return false;}}
+function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)return;let c=$('duCard');
+  if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
+  const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duReplies"></div>':'');
+  const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
+async function duShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
+  if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the challenge right now');return;}
+  const url=location.origin+location.pathname+'?challenge='+code,mp=duScoreFn?duScoreFn():null,txt=`🎯 I solved ${DU_NAME} ${S.lv.t} #${DAY+1} in ${mp!=null?duP(mp)+', ':''}${fmt(duSecs())}${S.hints?' with '+duH(S.hints):''}. Can you beat me?\n${url}`;
+  track('challenge_share',{level:S.lv.n});
+  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast('Challenge link copied');}catch(e){toast(url);}}
+async function duRaceSend(lv){let name=getName();if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name)return;if(!getName())setName(name);
+  let rc=duRaceGet(lv);if(!rc){const code=duCode();
+    try{const r=await sb(DU_R,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify({game:DU_G,code,day:DAY,level:lv.n,name,pid:pid()})});if(!r.ok)throw 0;}catch(e){toast('Could not create the challenge right now');return;}
+    rc={code,name};ls.set(duKey(lv,'race'),rc);const m=duRaces();m.push(code);ls.set('du-myraces',m.slice(-80));}
+  if(!duGet(lv))ls.set(duKey(lv,'duel'),{code:rc.code,name:rc.name,race:1,host:1,secs:null});
+  const url=location.origin+location.pathname+'?challenge='+rc.code,txt=`🎯 Race me at ${DU_NAME} ${lv.t} #${DAY+1}! Same puzzle, ${duScoreFn?'best score':'fastest time'} wins.\n${url}`;
+  track('challenge_share',{level:lv.n,race:1});let sent=false;
+  try{if(navigator.share){await navigator.share({text:txt});sent=true;}}catch(e){if(e&&e.name==='AbortError'){openLevel(lv);return;}}
+  if(!sent){try{await navigator.clipboard.writeText(txt);toast('Challenge link copied. Now play '+lv.t+'!');}catch(e){toast(url);}}
+  openLevel(lv);}
+async function duReplies(){const box=$('duReplies'),code=S&&ls.get(duKey(S.lv,'run'),null);if(!box||!code)return;
+  try{const r=await sb(`${DU_T}?select=name,secs,hints,putts&game=eq.${DU_G}&vs=eq.${code}&order=secs.asc,hints.asc&limit=20`);if(!r.ok)return;const rows=await r.json();if(!rows.length)return;
+    const me=duSecs(),h=S.hints||0,mp=duScoreFn?duScoreFn():null;
+    const cmp=x=>{if(mp!=null&&x.putts!=null&&x.putts!==mp)return x.putts<mp?'(beat you)':'(you won)';return x.secs<me||(x.secs===me&&x.hints<h)?'(beat you)':x.secs>me||x.hints>h?'(you won)':'(tie)';};
+    box.innerHTML='<p class="rep">Took your challenge:</p>'+rows.map(x=>`<p class="rep">${duEsc(x.name)}: ${duTgt(x)} ${cmp(x)}</p>`).join('');}catch(e){}}
+const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAuto();};
+{const bp=$('bPost');if(bp)bp.addEventListener('click',()=>setTimeout(duAuto,1500));}
+// incoming challenge link (old ?duel= links still work)
+let duIn=null;
+async function duLink(){const q=new URLSearchParams(location.search),code=q.get('challenge')||q.get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
+  try{duIn=await duFetch(code);}catch(e){duIn=null;}if(!duIn){try{duIn=await duFetchRace(code);}catch(e){duIn=null;}}if(duIn)renderHome();}
+function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  ls.set(duKey(lv,'duel'),duIn.race?{code:duIn.code,name:duIn.name,race:1,secs:null}:{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0,putts:duIn.putts==null?null:+duIn.putts});duIn=null;openLevel(lv);}
+function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
+  const rows=LV.map(lv=>{const st=status(lv),sv=saved(lv),rc=duRaceGet(lv);
+    const sub=st==='done'?'You: '+fmt(sv&&sv.tot||0)+' · they try to beat it':st==='rev'?'Revealed today':rc?'Race sent · '+(st==='play'?'keep playing':'play it now'):'Send now, then you both play';
+    const act=st==='rev'?'<button class="btn" type="button" disabled>Revealed</button>':`<button class="btn primary" type="button" data-dsend="${lv.n}">${rc&&st!=='done'?'Send again':'Send'}</button>`;
+    return `<div class="durow"><span><b>${lv.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Challenge a friend"><h2>🎯 Challenge a friend</h2><p>Pick a level and send the link. You both play the same puzzle. ${duScoreFn?'Best score':'Fastest time'} wins.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  document.body.appendChild(m);track('challenge_menu',{});
+  m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;
+    const lv=LV.find(l=>l.n===t.dataset.dsend);if(!lv)return;m.remove();
+    if(status(lv)==='done'){openLevel(lv);if(S&&S.st==='done')duShare();}else duRaceSend(lv);};}
+async function duFromHome(){if(!DU_GHOST){duMenu();return;}const lv=LV.find(l=>status(l)==='new')||LV.find(l=>status(l)==='play');
+  if(!lv){const dn=[...LV].reverse().find(l=>status(l)==='done');if(dn){toast('Tap 🎯 Challenge a friend');openLevel(dn);}else toast('All revealed today. Come back tomorrow!');return;}
+  if(DU_GHOST&&!duGet(lv)){const ok=await duPick(lv);if(!ok)return;}openLevel(lv);if(!DU_GHOST)toast('Finish it, then tap 🎯 Challenge a friend');}
+/* home: how today's races are going */
+function duHomeRaces(box){const items=LV.map(lv=>({lv,d:duGet(lv)})).filter(x=>x.d&&x.d.race);if(!items.length)return;
+  const w=document.createElement('div');w.className='duraces';w.id='duRaces';box.appendChild(w);
+  const draw=()=>{w.innerHTML=items.map(({lv,d})=>{const c=duStandC[d.code],st=status(lv);
+      const txt=c?duStandTxt(d,c.rows,ls.get(duKey(lv,'run'),null)):'…';
+      return `<p><b>🎯 ${lv.t} race${d.host?'':' with '+duEsc(d.name)}:</b> ${txt||(st==='done'?'':'Not played yet')}</p>`;}).join('');};
+  draw();items.forEach(({d})=>duStand(d.code).then(()=>{if(document.body.contains(w))draw();}));}
+const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
+  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';
+    const any=LV.some(l=>status(l)==='new'||status(l)==='play');
+    c.innerHTML='<b>🎯 Challenge a friend</b>';c.onclick=duMenu;box.appendChild(c);duHomeRaces(box);}
+  let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
+  bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t}: ${duTgt(duIn)}`;
+  if(duIn.day!==DAY)bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
+  else if(duMine().includes(duIn.code)||duRaces().includes(duIn.code))bn.innerHTML=`<b>🎯 That’s your own challenge link.</b><small>Send it to a friend.</small>`;
+  else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>🎯 ${nm}: ${sc}</b><small>You already ${st==='done'?'finished '+lv.t+' in '+fmt(sv&&sv.tot||0):'revealed '+lv.t} today.</small>`;}
+  else{bn.innerHTML=`<b>🎯 ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${duIn.race?lv.t+' · same puzzle, '+(duScoreFn?'best score':'fastest time')+' wins':sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
+  box.before(bn);};
+window.addEventListener('load',duLink);
+/* duel:end */
+/* howfirst:start — show How to play automatically only to someone new to this game (no saved progress, never shown before) */
+{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
+const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* howfirst:end */
+renderHome();
+if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
+window.__game={get S(){return S;},LV,DAY,openLevel};
+})();
+</script>
+<script src="/names.js"></script>
+<script src="/daily5.js" defer></script>
+<script src="/games/app.js"></script>
+</body></html>

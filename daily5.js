@@ -1,8 +1,8 @@
-/* Daily 5 (kiwisart.com): Tally, Split, Sixes, LineUp and Infill.
+/* Daily 5 (kiwisart.com): Tally, Split, Sixes, LineUp and Tally Slide.
    Any level counts, but only a solved puzzle (not a revealed one). One streak for finishing all five each day.
    Used by the games hub (KD5.card) and by the five game pages (a small "next game" bar). Progress lives in this browser. */
 (function(){
-  const G=[{g:'tally',t:'Tally'},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'},{g:'lineup',t:'LineUp',pre:'kln1'},{g:'infill',t:'Infill',pre:'kif1'}];
+  const G=[{g:'tally',t:'Tally'},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'},{g:'lineup',t:'LineUp',pre:'kln1'},{g:'slide',t:'Tally Slide',n:'Slide',pre:'ktsl1'}];
   const LV=['easy','medium','hard','insane'],EM={easy:'🟩',medium:'🟨',hard:'🟧',insane:'🟥'};
   const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
   const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
@@ -17,7 +17,7 @@
       else{const s=get(`${x.pre}-${D}-${l}`);ok=!!(s&&s.st==='done');}
       if(ok)out.push(l);}
     return out;}
-  function state(){const D=day(),rows=G.map(x=>{const lv=solved(x);return {g:x.g,t:x.t,href:'/'+x.g+'/',lv,done:lv.length>0};});
+  function state(){const D=day(),rows=G.map(x=>{const lv=solved(x);return {g:x.g,t:x.t,n:x.n||x.t,href:'/'+x.g+'/',lv,done:lv.length>0};});
     const n=rows.filter(r=>r.done).length,all=n===G.length;
     // streak: consecutive days with all five solved
     const s=get('ka-d5')||{last:-1e9,n:0,best:0};
@@ -25,10 +25,10 @@
     const streak=s.last>=D-1?s.n:0;
     return {day:D,rows,n,all,streak,best:s.best||0,next:rows.find(r=>!r.done)||null};}
   // e.g. "🟩🟨⬜⬜ Tally": one square per level (Easy, Medium, Hard, Insane), coloured when solved today
-  const ICO={tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',infill:'🔤'};
+  const ICO={tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️'};
   function shareText(st){const n=new Date(),dt=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const head=st.all?`✅ All 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`:`${st.n} of 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`;
-    return `🥝 Kiwi Daily 5 · ${dt}\n${head}\n\n`+st.rows.map(r=>LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join('')+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
+    return `🥝 Kiwi Daily 5 · ${dt}\n${head}\n\n`+st.rows.map(r=>(r.g==='slide'?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
       '\n\n🟩 Easy 🟨 Medium 🟧 Hard 🟥 Insane\nCan you do all five? https://kiwisart.com/daily5/';}
   function toast(t){const d=document.createElement('div');d.className='d5toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
   async function share(st){const txt=shareText(st);try{if(window.gtag)gtag('event','daily5_share',{streak:st.streak});}catch(e){}
@@ -71,7 +71,7 @@
   function art(g){const f=document.querySelector(`a.game.${g} .art .fig`);if(!f)return '';const c=f.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return c.outerHTML;}
   let celebrated=false;
   function card(box,opt){if(!box)return;addCss();const st=state(),o=opt||{};
-    const tiles=st.rows.map(r=>{const nx=st.next&&st.next.g===r.g;return `<a class="d5t ${r.g}${r.done?' done':''}${nx?' nx':''}" href="${r.href}" aria-label="${esc(r.t)}${r.done?', solved today':nx?', play next':''}"><div class="art">${art(r.g)}</div><span class="nm">${esc(r.t)}</span>${r.done?'<b class="ck" aria-hidden="true">✓</b>':''}${nx?'<em class="nxt">NEXT</em>':''}</a>`;}).join('');
+    const tiles=st.rows.map(r=>{const nx=st.next&&st.next.g===r.g;return `<a class="d5t ${r.g}${r.done?' done':''}${nx?' nx':''}" href="${r.href}" aria-label="${esc(r.t)}${r.done?', solved today':nx?', play next':''}"><div class="art">${art(r.g)}</div><span class="nm">${esc(r.n)}</span>${r.done?'<b class="ck" aria-hidden="true">✓</b>':''}${nx?'<em class="nxt">NEXT</em>':''}</a>`;}).join('');
     const prog=st.rows.map(r=>`<i${r.done?' class="on"':''}></i>`).join('');
     const stk=`<div class="d5st${st.streak?'':' zero'}" title="Days in a row with all five solved"><span class="fl">🔥</span><span>${st.streak}<small> day${st.streak===1?'':'s'}</small></span></div>`;
     const foot=st.all?`<span>All five done! ${o.others?`+ ${o.others} more today`:'See you tomorrow.'}</span><button class="btn" type="button" id="d5Share">Share ↗</button>`
