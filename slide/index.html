@@ -519,7 +519,11 @@ function tsLive(){const o=T();if(!o||!o.g||o.g.over)return false;return tsMode==
 function tsCs(){const c=$('tsGrid').firstChild;return c?c.offsetWidth:44;}
 function tsTgt(o){if(!o.tgt)o.tgt=[(o.lane&&o.lane.L)||2,(o.lane&&o.lane.U)||2];return o.tgt;}
 /* the lane a domino uses when it comes in from side s: through the picked row (from left/right) or column (from top/bottom) */
-function tsLane(o,s){const t=tsTgt(o),across=(s==='L'||s==='R'),n=across?t[0]:t[1],span=across?(o.ori%2?2:1):(o.ori%2?1:2);return Math.max(0,Math.min(6-span,n-(span===2&&n===5?1:0)));}
+function tsLane(o,s){const t=tsTgt(o),across=(s==='L'||s==='R'),n=across?t[0]:t[1],span=across?(o.ori%2?2:1):(o.ori%2?1:2);
+  const cl=l=>Math.max(0,Math.min(6-span,l)),c=[...new Set(span===2?[cl(n),cl(n-1)]:[cl(n)])];
+  /* a domino two squares wide can sit either way round the tapped square: use the one that fits */
+  if(c.length>1&&o.g&&!o.g.over){for(const l of c){const g=TS.clone(o.g);TS.slide(g,TS_OPP[s]);if(TS.entryCells(g,s,l,o.ori)&&TS.enter(g,s,l,o.ori))return l;}}
+  return c[0];}
 function tsFit(o){for(const s of 'UDLR'){const across=(s==='L'||s==='R');const h=o.ori%2===1?2:1,w=o.ori%2===0?2:1;const max=6-(across?h:w);if(o.lane[s]>max)o.lane[s]=max;}}
 function tsDistinct(g){const seen=new Set(),out=[];for(const m of TS.moves(g)){const t=TS.turn(g,...m);const k=JSON.stringify(t.pieces.map(x=>[x.c,x.v]).sort());if(!seen.has(k)){seen.add(k);out.push(m);}}return out;}
 function build(){
