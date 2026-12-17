@@ -129,7 +129,7 @@ body.tsprac .tsbar .meter{visibility:hidden}
 .tsgrid{display:grid;grid-template-columns:repeat(6,var(--cs));grid-auto-rows:var(--cs)}
 .tsc{border-radius:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--tile) 80%,#000 6%),var(--tile));box-shadow:inset 0 3px 4px rgba(20,40,70,.22),inset 0 0 0 2px var(--card)}
 .tslay{position:absolute;inset:6px;pointer-events:none;overflow:visible}
-.tsp{position:absolute;left:0;top:0;padding:3px;transition:transform .2s cubic-bezier(.22,.9,.3,1.08);will-change:transform;backface-visibility:hidden}
+.tsp{position:absolute;left:0;top:0;padding:3px;transition:transform .2s cubic-bezier(.33,0,.2,1),opacity .16s;will-change:transform;backface-visibility:hidden}
 .tsp.gh,.tsp.fut{transition:none;will-change:auto}
 .tspin{display:flex;width:100%;height:100%;border-radius:calc(var(--cs)*.2);background:linear-gradient(175deg,#fffefa 0%,#f6efdc 100%);outline:2px solid #141414;box-shadow:0 4px 0 #d9ccaa,0 6px 0 #141414,0 9px 10px rgba(0,0,0,.35);transform:translateY(-4px);overflow:hidden}
 .tsp.v .tspin,.tsnx.v .tspin{flex-direction:column}
@@ -182,7 +182,7 @@ body.tsprac #duRace,body.tsprac #duCard{display:none!important}
 .tscombo[hidden]{display:none}
 .tsbd.tsshake{animation:tsshk .35s}
 @keyframes tsshk{20%{transform:translateX(-4px) rotate(-.5deg)}40%{transform:translateX(4px) rotate(.5deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-@media (prefers-reduced-motion:reduce){.tsbit,.tspop,.tsbd.h4,.tsbd.tsshake{animation:none!important}.tspop{opacity:0}}
+
 
 /* landing squash, gravity bounce, ghost pop, total tick */
 .tspin.land{animation:tsland .24s ease-out}
@@ -193,10 +193,39 @@ body.tsprac #duRace,body.tsprac #duCard{display:none!important}
 @keyframes tsghp{0%{transform:scale(.82);opacity:.2}100%{transform:scale(1);opacity:.9}}
 .tsrs .tstick em,.tscs .tstick em{animation:tstk .35s ease-out}
 @keyframes tstk{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.tsp{transition-duration:60ms!important}.tspin.land,.tspin.landb,.tsp.gh.pop .tspin,.tstick em{animation:none!important}}
+
 
 /* no pull-to-refresh or rubber-band while playing */
 html,body{overscroll-behavior-y:contain}
+
+/* tray: the next domino slides in from the queue */
+.tsnx.arrive .tspin{animation:tsarr .34s cubic-bezier(.3,1.3,.5,1)}
+.tsnx.v.arrive .tspin{animation:tsarrv .34s cubic-bezier(.3,1.3,.5,1)}
+@keyframes tsarr{0%{transform:translate(58px,4px) scale(.55) rotate(-6deg);opacity:.4}100%{transform:rotate(-6deg) translateY(-4px)}}
+@keyframes tsarrv{0%{transform:translate(58px,4px) scale(.55) rotate(6deg);opacity:.4}100%{transform:rotate(6deg) translateY(-4px)}}
+.tsfly{pointer-events:none;border-radius:9px;box-shadow:0 10px 18px rgba(0,0,0,.3)!important;outline:2px solid #141414}
+
+/* Motion is how this game shows what happened, so it keeps its own movement even where the site-wide
+   reduce-motion rule switches transitions and animations off. Only the board shake and the pulsing glow stay off there. */
+#tsLay .tsp{transition-property:transform,opacity!important;transition-duration:var(--d,200ms),160ms!important;transition-delay:var(--dl,0ms),var(--dl,0ms)!important;transition-timing-function:var(--ease,cubic-bezier(.33,0,.2,1)),ease!important}
+#tsLay .tsp.gh,#tsLay .tsp.fut{transition:none!important}
+.tsfly{transition:left .2s cubic-bezier(.4,0,.2,1),top .2s cubic-bezier(.4,0,.2,1),width .2s,height .2s,opacity .12s .16s!important}
+#tsLay .tsp .tspin.land{animation:tsland .24s ease-out!important}
+#tsLay .tsp .tspin.landb{animation:tslandb .36s ease-out!important}
+#tsLay .tsp.newp .tspin{animation:tsdrop .42s cubic-bezier(.3,1.5,.5,1)!important}
+#tsLay .tsp.gh.pop .tspin{animation:tsghp .22s ease-out!important}
+#tsBw2 .tsnx.arrive .tspin,.tsnext .tsnx.arrive .tspin{animation:tsarr .34s cubic-bezier(.3,1.3,.5,1)!important}
+.tsnext .tsnx.v.arrive .tspin{animation:tsarrv .34s cubic-bezier(.3,1.3,.5,1)!important}
+#tsLay .tsbit{animation:tsbit .7s cubic-bezier(.2,.7,.4,1) forwards!important}
+#tsLay .tspop{animation:tspopup 1.15s ease-out forwards!important}
+#tsLay .tschip{animation:tslift .55s ease-in forwards!important}
+#tsLay .tsfl{animation:tsfl .45s forwards!important}
+#tsCue.tscue{transition:opacity .4s!important}
+#tsCue i.u{animation:tscu 1.4s ease-in-out infinite!important}#tsCue i.d{animation:tscd 1.4s ease-in-out infinite!important}#tsCue i.l{animation:tscl 1.4s ease-in-out infinite!important}#tsCue i.r{animation:tscr 1.4s ease-in-out infinite!important}
+#tsRs .tstick em,#tsCs .tstick em{animation:tstk .35s ease-out!important}
+#tsRs .tsnew b,#tsCs .tsnew b{animation:tspop .5s!important}
+#tsBw2 .tsbd{transition:box-shadow .3s!important}
+@media (prefers-reduced-motion:reduce){.tsbd.tsshake,.tsbd.h4{animation:none!important}}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -590,10 +619,19 @@ function tsPiece(p,cls){const e=document.createElement('div');const vert=p.c.len
   const idx=p.c.map((x,i)=>i).sort((a,b)=>(p.c[a][0]-p.c[b][0])||(p.c[a][1]-p.c[b][1]));
   e.innerHTML='<div class="tspin">'+idx.map(i=>tsHalf(p.v[i])).join('')+'</div>';e.dataset.id=p.id;return e;}
 /* move a piece on the GPU; time follows distance, then it settles with a little squash */
-function tsMove(e,to,dist,fall){const d=Math.round(Math.min(420,fall?200+dist*55:160+dist*50));
-  e.style.transitionDuration=d+'ms';e.style.transitionTimingFunction=fall?'cubic-bezier(.5,0,.85,.4)':'cubic-bezier(.33,0,.2,1)';
+let tsEndAt=0;
+function tsMove(e,to,dist,fall,delay){const d=Math.round(Math.min(390,fall?200+dist*50:160+dist*45)),dl=delay||0;tsEndAt=Math.max(tsEndAt,dl+d);
+  e.style.setProperty('--d',d+'ms');e.style.setProperty('--dl',dl+'ms');e.style.setProperty('--ease',fall?'cubic-bezier(.5,0,.85,.4)':'cubic-bezier(.33,0,.2,1)');
   e.style.transform=to.style.transform;e.dataset.r=to.dataset.r;e.dataset.c=to.dataset.c;
-  const pin=e.querySelector('.tspin');clearTimeout(e._lt);e._lt=setTimeout(()=>{if(!pin)return;pin.classList.remove('land','landb');void pin.offsetWidth;pin.classList.add(fall?'landb':'land');},Math.max(0,d-30));}
+  const pin=e.querySelector('.tspin');clearTimeout(e._lt);e._lt=setTimeout(()=>{if(!pin)return;pin.classList.remove('land','landb');void pin.offsetWidth;pin.classList.add(fall?'landb':'land');},Math.max(0,dl+d-30));}
+/* the Next domino lifts out of its tray and flies to the edge it comes in from */
+function tsFly(s,np){const src=$('tsNx').querySelector('.tspin');if(!src)return 0;
+  const a=src.getBoundingClientRect(),gr=$('tsGrid').getBoundingClientRect(),W=gr.width/6;
+  const r0=Math.min(...np.c.map(x=>x[0])),c0=Math.min(...np.c.map(x=>x[1])),vert=np.c.length===2&&np.c[0][1]===np.c[1][1],w=(vert?1:2)*W,h=(vert?2:1)*W;
+  const tx={L:gr.left-w*0.6,R:gr.right-w*0.4,U:gr.left+c0*W,D:gr.left+c0*W}[s],ty={L:gr.top+r0*W,R:gr.top+r0*W,U:gr.top-h*0.6,D:gr.bottom-h*0.4}[s];
+  const f=src.cloneNode(true);f.className='tspin tsfly';f.style.cssText='position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;margin:0;z-index:60;transform:none';
+  if(vert!==(a.height>a.width))f.style.flexDirection=vert?'column':'row';document.body.appendChild(f);void f.offsetWidth;
+  f.style.left=tx+'px';f.style.top=ty+'px';f.style.width=w+'px';f.style.height=h+'px';f.style.opacity='0';setTimeout(()=>f.remove(),340);return 150;}
 function tsGhost(){const o=T();if(!tsLive())return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
 function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,lay=$('tsLay'),W=tsCs();
   const have={};lay.querySelectorAll('.tsp:not(.gh)').forEach(e=>have[e.dataset.id]=e);const keep=new Set();
@@ -602,8 +640,8 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,
       if(dr||dc){tsMove(e,ne,Math.abs(dr)+Math.abs(dc),anim&&anim.fall);}else if(e.style.transform!==ne.style.transform)e.style.transform=ne.style.transform;}
     else{if(e)e.remove();e=ne;e.dataset.n=p.c.length;
       if(anim&&anim.newId===p.id&&anim.from){const [fr,fc]=anim.from;const fin=ne.style.transform,dist=Math.abs(+ne.dataset.r-fr)+Math.abs(+ne.dataset.c-fc);
-        e.style.transition='none';e.style.transform='translate3d('+fc*W+'px,'+fr*W+'px,0)';lay.appendChild(e);void e.offsetWidth;e.style.transition='';
-        tsMove(e,{style:{transform:fin},dataset:ne.dataset},dist,false);e.classList.add('newp');setTimeout(()=>e.classList.remove('newp'),1100);}
+        e.style.opacity='0';e.style.transform='translate3d('+fc*W+'px,'+fr*W+'px,0)';lay.appendChild(e);void e.offsetWidth;e.style.opacity='1';
+        tsMove(e,{style:{transform:fin},dataset:ne.dataset},dist,false,anim.delay||0);e.classList.add('newp');setTimeout(()=>e.classList.remove('newp'),1300);}
       else lay.appendChild(e);}
     keep.add(String(p.id));});
   lay.querySelectorAll('.tsp').forEach(e=>{if(e.classList.contains('gh')||e.classList.contains('fut')||!keep.has(e.dataset.id))e.remove();});
@@ -637,7 +675,8 @@ function tsSwipe(d){if(busy||!tsLive())return;const o=T();const s=TS_OPP[d];$('t
   const r0=Math.min(...np.c.map(x=>x[0])),c0=Math.min(...np.c.map(x=>x[1]));const from={L:[r0,-2],R:[r0,6],U:[-2,c0],D:[6,c0]}[s];
   const cl=TS.clearLines(t);t.turns++;
   const show=TS.clone(o.g);TS.slide(show,d);show.pieces.push(JSON.parse(JSON.stringify(np)));show.qi++;
-  busy=true;tsRender({newId:np.id,from},show);
+  busy=true;const fly=tsFly(s,np);tsEndAt=0;tsRender({newId:np.id,from,delay:fly},show);const wait=Math.max(300,tsEndAt)+40;
+  {const nx=$('tsNx');nx.classList.remove('arrive');void nx.offsetWidth;nx.classList.add('arrive');}
   setTimeout(()=>{if(cl){tsFlash(cl.passes[0],show);tsPop(cl);say(cl.combo>1?'Combo x'+cl.combo+'! +'+cl.pts:cl.chain>1?'Chain! '+cl.n+' lines · +'+cl.pts:cl.n>1?cl.n+' lines at once! +'+cl.pts:'Line cleared! +'+cl.pts,1800,'ok');}
     else if(o.g.combo)say('Combo over.',1200);
     setTimeout(()=>{o.g=t;{const nv=o.g.q[o.g.qi];if(nv&&nv[0]===nv[1]&&o.ori>=2)o.ori-=2;}const opts=tsDistinct(o.g);
@@ -648,7 +687,7 @@ function tsSwipe(d){if(busy||!tsLive())return;const o=T();const s=TS_OPP[d];$('t
       if(opts.every(m=>{const u=TS.turn(o.g,...m);return !u.last&&!TS.moves(u).length;})){const [d2,e,l2,or]=opts[0];busy=true;
         say(opts.length===1?'Only one spot left and it scores nothing. Placing it and finishing.':'Every spot left scores nothing and ends the run. Placing it and finishing.',2400);
         setTimeout(()=>{busy=false;o.side=e;const tg=tsTgt(o);if(e==='L'||e==='R')tg[0]=l2;else tg[1]=l2;o.ori=or;tsRender();setTimeout(()=>tsSwipe(d2),350);},900);}
-    },cl?500:0);},430);}
+    },cl?520:0);},wait);}
 function tsFlash(cl,g){const lay=$('tsLay'),W=tsCs();const cut=new Set();cl.rows.forEach(r=>{for(let c=0;c<6;c++)cut.add(r*6+c);});cl.cols.forEach(c=>{for(let r=0;r<6;r++)cut.add(r*6+c);});
   g.pieces.forEach(pc=>pc.c.forEach(([r,c])=>{if(!cut.has(r*6+c))return;tsBurst(c*W+W/2,r*W+W/2,5);const k=document.createElement('div');k.className='tschip';k.style.cssText='left:'+c*W+'px;top:'+r*W+'px;width:'+W+'px;height:'+W+'px';k.innerHTML='<i></i>';lay.appendChild(k);setTimeout(()=>k.remove(),600);}));
   const add=css=>{const f=document.createElement('div');f.className='tsfl';f.style.cssText=css;lay.appendChild(f);setTimeout(()=>f.remove(),500);};
