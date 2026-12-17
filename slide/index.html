@@ -594,7 +594,7 @@ function tsMove(e,to,dist,fall){const d=Math.round(Math.min(320,fall?170+dist*45
 function tsGhost(){const o=T();if(!tsLive())return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
 function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,lay=$('tsLay'),W=tsCs();
   const have={};lay.querySelectorAll('.tsp:not(.gh)').forEach(e=>have[e.dataset.id]=e);const keep=new Set();
-  g.pieces.forEach(p=>{let e=have[p.id];const ne=tsPiece(p,anim&&anim.newId===p.id?'newp':'');
+  g.pieces.forEach(p=>{if(!p.c||!p.c.length)return;let e=have[p.id];const ne=tsPiece(p,anim&&anim.newId===p.id?'newp':'');
     if(e&&e.dataset.n===String(p.c.length)){const dr=+ne.dataset.r-(+e.dataset.r),dc=+ne.dataset.c-(+e.dataset.c);
       if(dr||dc){tsMove(e,ne,Math.abs(dr)+Math.abs(dc),anim&&anim.fall);}else if(e.style.transform!==ne.style.transform)e.style.transform=ne.style.transform;}
     else{if(e)e.remove();e=ne;e.dataset.n=p.c.length;
@@ -629,7 +629,7 @@ function tsCue(){const on=tsLive()&&T().g.turns<1;$('tsCue').classList.toggle('o
 function tsSwipe(d){if(busy||!tsLive())return;const o=T();const s=TS_OPP[d];$('tsCue').classList.remove('on');
   const ln=tsLane(o,s);{const t=TS.clone(o.g);TS.slide(t,d);if(!(TS.entryCells(t,s,ln,o.ori)&&TS.enter(t,s,ln,o.ori))){o.side=s;tsRender();say('No room for it in that '+((s==='L'||s==='R')?'row':'column')+'. Tap another spot or turn it.',2400);return;}}
   o.side=s;if(tsMode==='daily')startPlay();
-  const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);const np=t.pieces[n];window.__ts.lastNew=np.c.map(x=>x.slice());
+  const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);const np=JSON.parse(JSON.stringify(t.pieces[n]));/* copy: the clear below can cut the real one */window.__ts.lastNew=np.c.map(x=>x.slice());
   const r0=Math.min(...np.c.map(x=>x[0])),c0=Math.min(...np.c.map(x=>x[1]));const from={L:[r0,-2],R:[r0,6],U:[-2,c0],D:[6,c0]}[s];
   const cl=TS.clearLines(t);t.turns++;
   const show=TS.clone(o.g);TS.slide(show,d);show.pieces.push(JSON.parse(JSON.stringify(np)));show.qi++;
