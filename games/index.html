@@ -1896,17 +1896,19 @@ Object.keys(SEL).forEach(t=>{const codes=[...new Set(items.filter(i=>i.t===t).ma
     .then(r=>r.ok?r.json():[]).then(j=>{res[t]=Array.isArray(j)?j:[];draw();}).catch(()=>{});});
 /* the full screen, opened from the You sheet or /games/#challenges */
 function open(g){only=(g&&MAP[g]!==undefined)||g==='tally'||g==='split'||g==='sticky'?g:'';const old=document.getElementById('kaChal');if(old)old.remove();try{if(window.gtag)gtag('event','challenges_open',{n:items.length});}catch(e){}
-  const m=document.createElement('div');m.id='kaChal';m.className='chsheet';
-  m.innerHTML='<div class="chin" role="dialog" aria-modal="true" aria-labelledby="kaChalT"><div class="chhd"><b id="kaChalT">🎯 Your challenges</b><small>Races and challenges from the last 7 days</small><button class="chx" type="button" aria-label="Close">✕</button></div><div class="chfl" id="chFl"></div><div class="chlist" id="chalList"></div>'+(items.length?'<p class="chft">Send a new one from any game’s home screen: tap 🎯 Challenge a friend.</p>':'')+'</div>';
+  const y=document.getElementById('kaYou');if(y)y.remove();
+  const m=document.createElement('div');m.id='kaChal';m.className='kaYou chsub';
+  m.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="kaChalT"><div class="hd"><button class="bk" type="button" aria-label="Back to You">‹</button><div><b id="kaChalT">🎯 Your challenges</b><small>Races and challenges from the last 7 days</small></div><button class="x" type="button" aria-label="Close">✕</button></div><div class="chfl" id="chFl"></div><div class="chlist" id="chalList"></div>'+(items.length?'<p class="chft">Send a new one from any game’s home screen: tap 🎯 Challenge a friend.</p>':'')+'</div>';
   document.body.appendChild(m);document.body.style.overflow='hidden';list=document.getElementById('chalList');draw();
   const close=()=>{m.remove();document.body.style.overflow='';if(/^#challenges/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);};
-  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.chx'))close();});
+  m.addEventListener('click',e=>{if(e.target.closest('.bk')){close();if(window.kaOpenYou)window.kaOpenYou();return;}if(e.target===m||e.target.closest('.x'))close();});
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});}
 const turn=items.filter(it=>it.day===DAY&&!it.done&&!it.mine).length;
 window.kaChal={open,total:items.length,turn};
 const hc=()=>{const m=/^#challenges(?:=([a-z]+))?$/.exec(location.hash);if(m){const y=document.getElementById('kaYou');if(y)y.remove();open(m[1]||'');}};addEventListener('hashchange',hc);hc();
 })();</script>
-<style>.chsheet{position:fixed;inset:0;z-index:300;background:rgba(10,20,35,.55);display:flex;align-items:flex-end;justify-content:center}
+<style>.chsub .sh{min-height:70vh}.chsub .bk{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);font:900 1.4rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.chsub .chlist{margin-top:8px}
+.chsheet{position:fixed;inset:0;z-index:300;background:rgba(10,20,35,.55);display:flex;align-items:flex-end;justify-content:center}
 .chin{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--bg,#e6f2fd);border:2px solid #141414;border-bottom:0;border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.3)}
 .chhd{position:relative;padding:2px 40px 6px 4px}.chhd b{display:block;font:900 1.3rem var(--body)}.chhd small{font:700 .78rem var(--body);opacity:.7}
 .chx{position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);font:900 .9rem var(--body)}

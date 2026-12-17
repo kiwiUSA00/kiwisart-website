@@ -43,7 +43,7 @@
     for (let i = 0; i < pool.length && out.length < n; i++) out.push(pool[(start + i) % pool.length]); return out; }
 
   /* ---------- game pages: "More games" pill ---------- */
-  function morePill(){ if (onHub) return;
+  function morePill(){ if (onHub || /[?&]from=you\b/.test(location.search)) return;
     const a = document.querySelector('a#bMore, a.hubBtn.hubLink[aria-label="More games"]'); if (!a || a.classList.contains('kaMorePill')) return;
     const three = rotation(3);
     a.classList.add('kaMorePill');
@@ -75,20 +75,22 @@
   function acctButton(){ if (!onHub || document.getElementById('kaAcct')) return;
     const share = document.querySelector('.kaShare'); if (!share) return;
     const b = document.createElement('button'); b.type = 'button'; b.id = 'kaAcct'; b.className = 'kaAcct'; b.setAttribute('aria-label', 'You: your name and player code'); b.title = 'You';
-    b.innerHTML = initial(); b.onclick = openYou; share.parentNode.insertBefore(b, share); }
+    b.innerHTML = initial(); b.onclick = openYou; share.parentNode.insertBefore(b, share);
+    const hy = () => { if (location.hash === '#you') { history.replaceState(null, '', location.pathname + location.search); openYou(); } }; addEventListener('hashchange', hy); hy(); }
   function stats(){ let d5 = { streak: 0, best: 0 }; try { if (window.KD5) d5 = KD5.state(); } catch(e){}
     const played = document.querySelectorAll('a.game .lvls i.done').length ? [...document.querySelectorAll('a.game')].filter(a => a.querySelector('.lvls i.done')).length : 0;
     const sent = (ls.get('du-mycodes') || []).length;
     return { d5: d5.streak || 0, best: d5.best || 0, played, sent }; }
   function chalTxt(){ const c = window.kaChal; if (!c || !c.total) return 'Race a friend on any game: same puzzle, best result wins.';
     return c.turn ? `${c.turn} waiting on you.` : `${c.total} from the last 7 days, with results.`; }
+  window.kaOpenYou = function(){ openYou(); };
   function openYou(){ track('you_open'); const old = document.getElementById('kaYou'); if (old) old.remove();
     const name = String(ls.get('hd-name') || ''), s = stats();
     const m = document.createElement('div'); m.id = 'kaYou'; m.className = 'kaYou';
     m.innerHTML = `<div class="sh" role="dialog" aria-modal="true" aria-labelledby="kaYouT">
   <div class="hd"><div class="av">${initial()}</div><div><b id="kaYouT">${name ? esc(name) : 'You'}</b><small>${name ? 'Your player name' : 'Pick a name to get started'}</small></div><button class="x" type="button" aria-label="Close">✕</button></div>
   <div class="bx"><h4>Your streaks</h4><div class="st"><div><b>🔥 ${s.d5}</b><span>Daily 5 streak</span></div><div><b>${s.best}</b><span>Best streak</span></div><div><b>${s.played}</b><span>Played today</span></div></div>${s.sent ? `<p>You’ve sent ${s.sent} challenge${s.sent === 1 ? '' : 's'}.</p>` : ''}</div>
-  <div class="bx" id="kaMine"><h4>✏️ Your puzzles &amp; games</h4><p>${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? 'Games with friends and the puzzles you sent, all in one place.' : 'Make a puzzle for a friend, or play one in turns.'} <a href="/make/${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? '#mine' : ''}" style="color:inherit;font-weight:800">${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? 'Open ›' : 'Make or play ›'}</a></p><p id="kaMineN" hidden></p></div>
+  <div class="bx" id="kaMine"><h4>✏️ Your puzzles &amp; games</h4><p>${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? 'Games with friends and the puzzles you sent, all in one place.' : 'Make a puzzle for a friend, or play one in turns.'} <a href="/make/?from=you${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? '#mine' : ''}" style="color:inherit;font-weight:800">${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? 'Open ›' : 'Make or play ›'}</a></p><p id="kaMineN" hidden></p></div>
   <div class="bx" id="kaChalB"><h4>🎯 Your challenges</h4><p>${chalTxt()} <a href="/games/#challenges" id="kaChalO" style="color:inherit;font-weight:800">${(window.kaChal&&window.kaChal.total)?'Open ›':'See how ›'}</a></p></div>
   <div class="bx"><h4>Your name</h4><form class="row" id="kaNameF"><input id="kaNameI" maxlength="16" placeholder="Your name" autocomplete="nickname" value="${esc(name)}"><button class="bt" type="submit">Save</button></form>
     <p>Friends see it on your challenges. Your scores are saved under this name too, for leaderboards later.</p><p class="msg" id="kaNameM"></p></div>
@@ -98,7 +100,7 @@
     document.body.appendChild(m); document.body.style.overflow = 'hidden';
     const close = () => { m.remove(); document.body.style.overflow = ''; const b = document.getElementById('kaAcct'); if (b) b.innerHTML = initial(); };
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.x')) close(); });
-    { const o = document.getElementById('kaChalO'); if (o && window.kaChal) o.addEventListener('click', e => { e.preventDefault(); close(); track('you_challenges'); window.kaChal.open(); }); }
+    { const o = document.getElementById('kaChalO'); if (o && window.kaChal) o.addEventListener('click', e => { e.preventDefault(); track('you_challenges'); window.kaChal.open(); }); }
     document.addEventListener('keydown', function k(e){ if (e.key === 'Escape'){ close(); document.removeEventListener('keydown', k); } });
     if (localStorage.getItem('ka-vs')) { try { let pid = localStorage.getItem('hd-pid') || ''; if (pid.charAt(0) === '"') pid = JSON.parse(pid);
       const K = 'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
