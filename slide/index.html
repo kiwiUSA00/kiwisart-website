@@ -133,7 +133,7 @@ body.tsprac .tsbar .meter{visibility:hidden}
 .tspin{display:flex;width:100%;height:100%;border-radius:calc(var(--cs)*.2);background:linear-gradient(175deg,#fffefa 0%,#f6efdc 100%);outline:2px solid #141414;box-shadow:0 4px 0 #d9ccaa,0 6px 0 #141414,0 9px 10px rgba(0,0,0,.35);transform:translateY(-4px);overflow:hidden}
 .tsp.v .tspin,.tsnx.v .tspin{flex-direction:column}
 .tsh{flex:1;display:grid;place-items:center;min-width:0;min-height:0}.tsh+.tsh{border-left:2px solid rgba(20,20,20,.55)}.tsp.v .tsh+.tsh,.tsnx.v .tsh+.tsh{border-left:0;border-top:2px solid rgba(20,20,20,.55)}
-.tsh svg{width:80%;height:80%}.tsh circle{fill:#141414}
+.tsh svg{width:80%;height:80%}
 .tsp.gh{z-index:5}.tsp.gh .tspin{background:transparent;outline:3px dashed var(--gold);box-shadow:none;transform:none;opacity:.9}.tsp.gh .tsh{opacity:.35}
 .tsp.newp .tspin{animation:tsdrop .42s cubic-bezier(.3,1.5,.5,1);box-shadow:0 0 0 4px var(--c1),0 4px 0 #d9ccaa,0 6px 0 #141414,0 9px 10px rgba(0,0,0,.35)}
 @keyframes tsdrop{0%{transform:translateY(-30px) scale(1.18)}60%{transform:translateY(-2px) scale(.97)}100%{transform:translateY(-4px)}}
@@ -161,6 +161,27 @@ body.tsprac .tsbar .meter{visibility:hidden}
 
 /* practice is not a race: hide the race and challenge cards */
 body.tsprac #duRace,body.tsprac #duCard{display:none!important}
+
+/* future positions while aiming */
+.tsp.fut{z-index:1;pointer-events:none}.tsp.fut .tspin{background:transparent;outline:2px dashed color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:none;transform:none}.tsp.fut .tsh{opacity:0}
+/* clear effects */
+.tsbit{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;z-index:8;animation:tsbit .7s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes tsbit{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.tspop{position:absolute;transform:translate(-50%,-50%);z-index:9;pointer-events:none;font:900 1.5rem/1 var(--body);color:var(--ok);text-shadow:0 2px 0 var(--card),0 0 10px var(--card);text-align:center;animation:tspopup 1.15s ease-out forwards;white-space:nowrap}
+.tspop small{display:block;font:900 .7rem/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.tspop.big{font-size:2.1rem;color:#f0761c}
+@keyframes tspopup{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-110%) scale(1)}100%{opacity:0;transform:translate(-50%,-150%) scale(.95)}}
+/* combo heat */
+.tsbd{transition:box-shadow .3s}
+.tsbd.h2{box-shadow:0 0 0 4px #f2b705,0 0 22px 4px rgba(242,183,5,.55),0 9px 0 #9fb3cc,0 22px 26px rgba(20,40,70,.35)}
+.tsbd.h3{box-shadow:0 0 0 4px #f0761c,0 0 28px 8px rgba(240,118,28,.6),0 9px 0 #9fb3cc,0 22px 26px rgba(20,40,70,.35)}
+.tsbd.h4{box-shadow:0 0 0 5px #ff4d6d,0 0 34px 12px rgba(255,77,109,.6),0 9px 0 #9fb3cc,0 22px 26px rgba(20,40,70,.35);animation:tsglow 1.2s ease-in-out infinite}
+@keyframes tsglow{50%{box-shadow:0 0 0 5px #ff4d6d,0 0 44px 16px rgba(255,77,109,.75),0 9px 0 #9fb3cc,0 22px 26px rgba(20,40,70,.35)}}
+.tscombo{position:absolute;right:-8px;top:-14px;z-index:10;padding:3px 9px;border-radius:999px;background:#141414;color:#fff;font:900 .8rem/1.2 var(--body);box-shadow:0 2px 0 rgba(0,0,0,.3);animation:tspop .4s}
+.tscombo[hidden]{display:none}
+.tsbd.tsshake{animation:tsshk .35s}
+@keyframes tsshk{20%{transform:translateX(-4px) rotate(-.5deg)}40%{transform:translateX(4px) rotate(.5deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.tsbit,.tspop,.tsbd.h4,.tsbd.tsshake{animation:none!important}.tspop{opacity:0}}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -301,8 +322,8 @@ body.tsprac #duRace,body.tsprac #duCard{display:none!important}
   <h2 id="howTitle">Tally, sliding</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}.hi .g{color:var(--ok);font-weight:900}.hi .r{color:var(--bad);font-weight:900}</style>
   <p class="hi"><b>Goal:</b> make rows and columns hit the totals at their ends. A line that hits its total exactly clears and scores. Next to each total, <span class="g">−6</span> means it still needs 6, <span class="r">+2</span> means it is 2 over.</p>
-  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can.</span></li><li><span class="n">2</span><span>Your next domino slides in behind the swipe. <b>Tap the square</b> where you want it: the dashed outline jumps there and the message says which way to swipe. <b>Tap the outline</b> to turn it.</span></li><li><span class="n">3</span><span>A cleared line can cut a domino in half; the other half stays as a single square. Totals creep up as you go, and the run ends when nothing fits.</span></li></ol>
-  <div class="hk"><span>Dots are 0, 2, 4 or 6</span><span>Two lines at once score 3</span><span>Daily counts once · Practice is free</span><span>Swipe slowly to preview where it lands</span></div>
+  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can.</span></li><li><span class="n">2</span><span>Your next domino slides in behind the swipe. <b>Tap the square</b> where you want it: the dashed outline jumps there and the message says which way to swipe. <b>Tap the outline</b> to turn it.</span></li><li><span class="n">3</span><span>A cleared row drops everything above it down; a cleared column closes the gap from the right. A cut domino keeps its other half. Clear lines on back-to-back swipes for a <b>combo</b>: x2, x3, x4… Totals creep up, and the run ends when nothing fits.</span></li></ol>
+  <div class="hk"><span>Dots are 0, 2, 4 or 6</span><span>Combos multiply your points</span><span>Daily counts once · Practice is free</span><span>Swipe slowly to preview where it lands</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
 
@@ -486,12 +507,19 @@ function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
   const gone=new Set();cr.forEach(r=>{for(let c=0;c<N;c++)gone.add(r*N+c);});cc.forEach(c=>{for(let r=0;r<N;r++)gone.add(r*N+c);});
   g.pieces.forEach(p=>{const keep=[],kv=[];p.c.forEach(([r,c],i)=>{if(!gone.has(r*N+c)){keep.push([r,c]);kv.push(p.v[i]);}});p.c=keep;p.v=kv;});
   g.pieces=g.pieces.filter(p=>p.c.length);
-  const nt=()=>Math.min(g.cap,g.tq[g.ti++%g.tq.length]+2*Math.floor((g.rampT?g.turns:g.lines)*g.ramp/2));cr.forEach(r=>g.rows[r]=nt());cc.forEach(c=>g.cols[c]=nt());
-  {const s2=sums(g);cr.forEach(r=>{if(s2.rn[r]&&s2.rs[r]===g.rows[r])g.rows[r]+=2;});cc.forEach(c=>{if(s2.cn[c]&&s2.cs[c]===g.cols[c])g.cols[c]+=2;});}
-  const n=cr.length+cc.length;g.lines+=n;let tl=0;cr.forEach(r=>tl+=rn[r]);cc.forEach(c=>tl+=cn[c]);const pts=g.tileScore?tl*n:n*(n+1)/2;g.score+=pts;g.lastPts=pts;
-  return {rows:cr,cols:cc,n};}
+  // collapse: rows above a cleared row drop down, columns right of a cleared column close in to the left
+  const dr=r=>cr.filter(x=>x>r).length,dc=c=>cc.filter(x=>x<c).length;
+  g.pieces.forEach(p=>{p.c=p.c.map(([r,c])=>[r+dr(r),c-dc(c)]);});
+  // totals travel with their lines; the emptied slots (top rows, right columns) get new totals
+  const nt=()=>Math.min(g.cap,g.tq[g.ti++%g.tq.length]+2*Math.floor((g.rampT?g.turns:g.lines)*g.ramp/2));
+  const keepR=g.rows.filter((t,i)=>!cr.includes(i)),keepC=g.cols.filter((t,i)=>!cc.includes(i));
+  const newR=cr.map(()=>nt()),newC=cc.map(()=>nt());g.rows=newR.concat(keepR);g.cols=keepC.concat(newC);
+  const n=cr.length+cc.length;g.lines+=n;
+  return {rows:cr,cols:cc,n,base:n*(n+1)/2};}
+// clears repeat while collapses set off more lines; a swipe that clears anything grows the combo, one that clears nothing resets it
 function clearLines(g){let all=null;for(let k=0;k<12;k++){const c=clearOnce(g);if(!c)break;
-  if(!all)all={rows:[],cols:[],n:0,chain:0};all.rows.push(...c.rows);all.cols.push(...c.cols);all.n+=c.n;all.chain++;}
+  if(!all)all={rows:[],cols:[],passes:[],n:0,chain:0,base:0};all.passes.push({rows:c.rows,cols:c.cols});all.rows.push(...c.rows);all.cols.push(...c.cols);all.n+=c.n;all.base+=c.base;all.chain++;}
+  if(all){g.combo=(g.combo||0)+1;all.combo=g.combo;all.pts=all.base*g.combo;g.score+=all.pts;g.lastPts=all.pts;}else g.combo=0;
   return all;}
 function clone(g){return JSON.parse(JSON.stringify(g));}
 // one turn: swipe d, then the next domino comes in from edge e at lane with orientation o
@@ -504,7 +532,8 @@ root.TS={newGame,slide,enter,clearLines,turn,moves,sums,grid,clone,entryCells,sh
 })(typeof window!=='undefined'?window:globalThis);
 /* ---------- Tally Slide: page ---------- */
 const TS_PIP=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]],TS_XY=[[22,22],[50,22],[78,22],[22,50],[50,50],[78,50],[22,78],[50,78],[78,78]];
-const tsHalf=v=>'<span class="tsh"><svg viewBox="0 0 100 100" aria-hidden="true">'+TS_PIP[v].map(k=>'<circle cx="'+TS_XY[k][0]+'" cy="'+TS_XY[k][1]+'" r="11"/>').join('')+'</svg></span>';
+const TS_COL={2:'#0f9e8a',4:'#f0761c',6:'#7b4fe0'};
+const tsHalf=v=>'<span class="tsh"><svg viewBox="0 0 100 100" aria-hidden="true">'+TS_PIP[v].map(k=>'<circle cx="'+TS_XY[k][0]+'" cy="'+TS_XY[k][1]+'" r="11" fill="'+(TS_COL[v]||'#141414')+'"/>').join('')+'</svg></span>';
 const TS_OPP={L:'R',R:'L',U:'D',D:'U'},TS_DW={L:'left',R:'right',U:'up',D:'down'};
 let tsMode='daily',PR=null,tsBuilt=false;
 function T(){return tsMode==='practice'?PR:S;}
@@ -525,7 +554,9 @@ function tsTgt(o){if(!o.tgt)o.tgt=[(o.lane&&o.lane.L)||2,(o.lane&&o.lane.U)||2];
 function tsLane(o,s){const t=tsTgt(o),across=(s==='L'||s==='R'),n=across?t[0]:t[1],span=across?(o.ori%2?2:1):(o.ori%2?1:2);
   const cl=l=>Math.max(0,Math.min(6-span,l)),c=[...new Set(span===2?[cl(n),cl(n-1)]:[cl(n)])];
   /* a domino two squares wide can sit either way round the tapped square: use the one that fits */
-  if(c.length>1&&o.g&&!o.g.over){for(const l of c){const g=TS.clone(o.g);TS.slide(g,TS_OPP[s]);if(TS.entryCells(g,s,l,o.ori)&&TS.enter(g,s,l,o.ori))return l;}}
+  if(c.length>1&&o.g&&!o.g.over){let fit=null;
+    for(const l of c){const g=TS.clone(o.g);TS.slide(g,TS_OPP[s]);const k=g.pieces.length;if(TS.entryCells(g,s,l,o.ori)&&TS.enter(g,s,l,o.ori)){if(g.pieces[k].c.some(([r,cc])=>r===t[0]&&cc===t[1]))return l;if(fit==null)fit=l;}}
+    if(fit!=null)return fit;}
   return c[0];}
 function tsFit(o){for(const s of 'UDLR'){const across=(s==='L'||s==='R');const h=o.ori%2===1?2:1,w=o.ori%2===0?2:1;const max=6-(across?h:w);if(o.lane[s]>max)o.lane[s]=max;}}
 function tsDistinct(g){const seen=new Set(),out=[];for(const m of TS.moves(g)){const t=TS.turn(g,...m);const k=JSON.stringify(t.pieces.map(x=>[x.c,x.v]).sort());if(!seen.has(k)){seen.add(k);out.push(m);}}return out;}
@@ -551,13 +582,17 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,
       if(anim&&anim.newId===p.id&&anim.from){const [fr,fc]=anim.from;e.style.left=fc*W+'px';e.style.top=fr*W+'px';lay.appendChild(e);void e.offsetWidth;e.style.left=ne.style.left;e.style.top=ne.style.top;setTimeout(()=>e.classList.remove('newp'),900);}
       else lay.appendChild(e);}
     keep.add(String(p.id));});
-  lay.querySelectorAll('.tsp').forEach(e=>{if(e.classList.contains('gh')||!keep.has(e.dataset.id))e.remove();});
-  const gp=(busy||gShow)?null:tsGhost();if(gp)lay.appendChild(tsPiece(gp,'gh'));
+  lay.querySelectorAll('.tsp').forEach(e=>{if(e.classList.contains('gh')||e.classList.contains('fut')||!keep.has(e.dataset.id))e.remove();});
+  const gp=(busy||gShow)?null:tsGhost();
+  if(gp){const fut=TS.clone(o.g);TS.slide(fut,TS_OPP[o.side]);const now={};o.g.pieces.forEach(p=>now[p.id]=JSON.stringify(p.c));
+    fut.pieces.forEach(p=>{if(now[p.id]!==JSON.stringify(p.c)){const f=tsPiece(p,'fut');f.removeAttribute('data-id');lay.appendChild(f);}});
+    lay.appendChild(tsPiece(gp,'gh'));}
   const sm=TS.sums(g);
   const tot=(el,arr,sum,fresh)=>{el.innerHTML='';arr.forEach((t,i)=>{const s=document.createElement('span');const d=sum[i]-t;s.className=fresh&&fresh.includes(i)?'tsnew':'';
     s.innerHTML='<em class="'+(d>0?'tsup':'tsdn')+'">'+(d>0?'+'+d:'−'+(-d))+'</em><b>'+t+'</b>';
     s.onclick=()=>say((el.id==='tsRs'?'Row ':'Column ')+(i+1)+': '+sum[i]+' so far, total '+t+(d>0?', '+d+' over.':', needs '+(-d)+'.'),2600);el.appendChild(s);});};
-  tot($('tsCs'),g.cols,sm.cs,anim&&anim.cl&&anim.cl.cols);tot($('tsRs'),g.rows,sm.rs,anim&&anim.cl&&anim.cl.rows);
+  const fr=anim&&anim.cl?anim.cl.rows.length:0,fc=anim&&anim.cl?anim.cl.cols.length:0;tot($('tsCs'),g.cols,sm.cs,fc?[...Array(fc)].map((x,i)=>5-i):null);tot($('tsRs'),g.rows,sm.rs,fr?[...Array(fr)].map((x,i)=>i):null);
+  tsHeat(g.combo||0);
   document.querySelectorAll('.tsga').forEach(b=>b.classList.toggle('on',tsLive()&&b.dataset.s===o.side&&+b.dataset.i===tsLane(o,o.side)));
   const v=g.q[g.qi]||[0,0],vv=TS.vals(v,o.ori);const nx=$('tsNx');nx.className='tsnx'+(o.ori%2?' v':'');nx.innerHTML='<div class="tspin">'+tsHalf(vv[0])+tsHalf(vv[1])+'</div><span class="tsrot">↻</span>';
   const v2=g.q[g.qi+1]||[0,0];$('tsNx2').innerHTML='<div class="tspin">'+tsHalf(v2[0])+tsHalf(v2[1])+'</div>';
@@ -578,7 +613,8 @@ function tsSwipe(d){if(busy||!tsLive())return;const o=T();const s=TS_OPP[d];$('t
   const cl=TS.clearLines(t);t.turns++;
   const show=TS.clone(o.g);TS.slide(show,d);show.pieces.push(JSON.parse(JSON.stringify(np)));show.qi++;
   busy=true;tsRender({newId:np.id,from},show);
-  setTimeout(()=>{if(cl){tsFlash(cl,show);say(cl.chain>1?'Chain! '+cl.n+' lines':cl.n>1?cl.n+' lines at once!':'Line cleared!',1600,'ok');}
+  setTimeout(()=>{if(cl){tsFlash(cl.passes[0],show);tsPop(cl);say(cl.combo>1?'Combo x'+cl.combo+'! +'+cl.pts:cl.chain>1?'Chain! '+cl.n+' lines · +'+cl.pts:cl.n>1?cl.n+' lines at once! +'+cl.pts:'Line cleared! +'+cl.pts,1800,'ok');}
+    else if(o.g.combo)say('Combo over.',1200);
     setTimeout(()=>{o.g=t;{const nv=o.g.q[o.g.qi];if(nv&&nv[0]===nv[1]&&o.ori>=2)o.ori-=2;}const opts=tsDistinct(o.g);
       if(!opts.length){o.g.over=true;}
       busy=false;tsSave();tsRender({cl});
@@ -587,11 +623,20 @@ function tsSwipe(d){if(busy||!tsLive())return;const o=T();const s=TS_OPP[d];$('t
       if(opts.every(m=>{const u=TS.turn(o.g,...m);return !u.last&&!TS.moves(u).length;})){const [d2,e,l2,or]=opts[0];busy=true;
         say(opts.length===1?'Only one spot left and it scores nothing. Placing it and finishing.':'Every spot left scores nothing and ends the run. Placing it and finishing.',2400);
         setTimeout(()=>{busy=false;o.side=e;const tg=tsTgt(o);if(e==='L'||e==='R')tg[0]=l2;else tg[1]=l2;o.ori=or;tsRender();setTimeout(()=>tsSwipe(d2),350);},900);}
-    },cl?420:0);},210);}
+    },cl?460:0);},210);}
 function tsFlash(cl,g){const lay=$('tsLay'),W=tsCs();const cut=new Set();cl.rows.forEach(r=>{for(let c=0;c<6;c++)cut.add(r*6+c);});cl.cols.forEach(c=>{for(let r=0;r<6;r++)cut.add(r*6+c);});
-  g.pieces.forEach(pc=>pc.c.forEach(([r,c])=>{if(!cut.has(r*6+c))return;const k=document.createElement('div');k.className='tschip';k.style.cssText='left:'+c*W+'px;top:'+r*W+'px;width:'+W+'px;height:'+W+'px';k.innerHTML='<i></i>';lay.appendChild(k);setTimeout(()=>k.remove(),600);}));
+  g.pieces.forEach(pc=>pc.c.forEach(([r,c])=>{if(!cut.has(r*6+c))return;tsBurst(c*W+W/2,r*W+W/2,5);const k=document.createElement('div');k.className='tschip';k.style.cssText='left:'+c*W+'px;top:'+r*W+'px;width:'+W+'px;height:'+W+'px';k.innerHTML='<i></i>';lay.appendChild(k);setTimeout(()=>k.remove(),600);}));
   const add=css=>{const f=document.createElement('div');f.className='tsfl';f.style.cssText=css;lay.appendChild(f);setTimeout(()=>f.remove(),500);};
   cl.rows.forEach(r=>add('left:0;top:'+r*W+'px;width:'+6*W+'px;height:'+W+'px'));cl.cols.forEach(c=>add('top:0;left:'+c*W+'px;height:'+6*W+'px;width:'+W+'px'));}
+function tsBurst(x,y,n){const lay=$('tsLay');const cols=['#0f9e8a','#f0761c','#7b4fe0','#f2b705','#ff6b6b'];
+  for(let i=0;i<n;i++){const d=document.createElement('i');d.className='tsbit';const a=Math.random()*Math.PI*2,r=28+Math.random()*46;
+    d.style.cssText='left:'+x+'px;top:'+y+'px;background:'+cols[i%cols.length]+';--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r-18).toFixed(0)+'px';lay.appendChild(d);setTimeout(()=>d.remove(),750);}}
+function tsPop(cl){const lay=$('tsLay'),W=tsCs();const p=document.createElement('div');p.className='tspop'+(cl.combo>1?' big':'');
+  p.innerHTML=(cl.combo>1?'<small>Combo x'+cl.combo+'</small>':cl.n>1?'<small>'+(['','','Double','Triple','Quad'][cl.n]||cl.n+' lines')+'</small>':'')+'+'+cl.pts;
+  const r=cl.passes[0].rows[0],c=cl.passes[0].cols[0];p.style.left=(c!=null?c*W+W/2:3*W)+'px';p.style.top=(r!=null?r*W+W/2:3*W)+'px';lay.appendChild(p);setTimeout(()=>p.remove(),1200);
+  if(cl.combo>1){const b=$('tsBw2').querySelector('.tsbd');b.classList.remove('tsshake');void b.offsetWidth;b.classList.add('tsshake');}}
+function tsHeat(n){const b=$('tsBw2').querySelector('.tsbd');if(!b)return;b.classList.remove('h2','h3','h4');if(n>=2)b.classList.add('h'+Math.min(4,n));
+  let m=b.querySelector('.tscombo');if(!m){m=document.createElement('span');m.className='tscombo';b.appendChild(m);}m.hidden=n<2;m.textContent='🔥 x'+n;}
 function tsEnd(){if(tsMode==='practice'){tsRender();return;}
   const b=ls.get(P0+'bestscore',0);S.tsNew=S.g.score>b;if(S.tsNew)ls.set(P0+'bestscore',S.g.score);solved();}
 function tsCellAt(x,y){const cells=[...$('tsGrid').children];for(const el of document.elementsFromPoint(x,y)){const i=cells.indexOf(el);if(i>=0)return [Math.floor(i/6),i%6];}return null;}
@@ -640,7 +685,7 @@ function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} ·
   if(d&&sv&&sv.st==='done'&&sv.g)d.textContent='Score '+sv.g.score+' · '+sv.g.lines+' lines · new run tomorrow';
   const b=document.createElement('button');b.type='button';b.className='wl tspr';b.innerHTML='<span><b>Practice</b><small>New dominoes every game · not scored</small></span><span class="go">›</span>';
   b.onclick=()=>{openLevel(LV[0]);tsSetMode('practice');};box.appendChild(b);};}
-window.__ts={aim(m){const o=T();o.side=m[1];const t=tsTgt(o);if(m[1]==='L'||m[1]==='R')t[0]=m[2];else t[1]=m[2];o.ori=m[3];},lane:s=>tsLane(T(),s),get o(){return T();},swipe:tsSwipe,mode:()=>tsMode,setMode:tsSetMode,distinct:tsDistinct,busy:()=>busy};
+window.__ts={tap(cell){return tsAim(cell);},side:()=>T().side,ghost:()=>{const g=tsGhost();return g?g.c:null;},aim(m){const o=T();o.side=m[1];const t=tsTgt(o);if(m[1]==='L'||m[1]==='R')t[0]=m[2];else t[1]=m[2];o.ori=m[3];},lane:s=>tsLane(T(),s),get o(){return T();},swipe:tsSwipe,mode:()=>tsMode,setMode:tsSetMode,distinct:tsDistinct,busy:()=>busy};
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
