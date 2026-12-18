@@ -132,8 +132,8 @@ body:not(.welcoming) .welcome{display:none}
 @media (prefers-color-scheme:dark){.od.fx .oin,.od.fx .oh{background:#c5cfdc}}
 .od.drag{opacity:.25}.od.pop .oin{box-shadow:0 0 0 5px #2fbf71,0 0 20px 8px rgba(47,191,113,.75);animation:opop .5s}
 @keyframes opop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:none}}
-.osum{position:absolute;width:var(--cs);height:var(--cs);display:grid;place-items:center;z-index:99;pointer-events:none;isolation:isolate;font:900 calc(var(--cs)*.3)/1 var(--body);color:#141414}
-.osum::before{content:"";position:absolute;z-index:-1;width:calc(var(--cs)*.56);height:calc(var(--cs)*.56);border-radius:50%;background:#f2b300;border:2.5px solid #141414;box-shadow:0 2px 0 #141414}
+.osum{position:absolute;width:var(--cs);height:var(--cs);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;pointer-events:none;isolation:isolate;font:900 calc(var(--cs)*.3)/1 var(--body);color:#141414}
+.osum::before{content:"";position:absolute;z-index:-1;width:calc(var(--cs)*.56);height:calc(var(--cs)*.56);border-radius:50%;background:#2fbf71;border:2.5px solid #141414;box-shadow:0 2px 0 #141414}
 .otrayh{display:flex;justify-content:center;gap:14px;align-items:baseline;margin:4px 0 0;font:800 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .otray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:calc(var(--tw)/4 + 2px) 0 calc(var(--tw)/4 + 12px);--tw:76px}
 .ot{position:relative;width:var(--tw);height:calc(var(--tw)/2);padding:0;border:0;background:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .12s}
@@ -152,6 +152,14 @@ body:not(.welcoming) .welcome{display:none}
 .obar #bHint{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .obar #bHint small{font-size:.66rem;font-weight:700;opacity:.85}
 @media (max-width:340px){.obar{gap:4px}.obar .btn{padding:4px 8px;font-size:.72rem}}
+
+/* stacked squares: the sum and its two numbers; ×2 until both halves are there */
+.osum::before{width:calc(var(--cs)*.66);height:calc(var(--cs)*.66)}
+.osum b{font:900 calc(var(--cs)*.28)/1 var(--body)}.osum small{font:800 calc(var(--cs)*.15)/1.05 var(--body)}
+.ox2{position:absolute;width:var(--cs);height:var(--cs);z-index:99;pointer-events:none;display:flex;align-items:flex-start;justify-content:flex-end;padding:1px}
+.ox2 i{font:900 .58rem/1 var(--body);font-style:normal;color:#141414;background:#f2b300;border:1.5px solid #141414;border-radius:999px;padding:2px 4px;white-space:nowrap}
+/* row/column: what's still needed, like Tally Slide */
+.ors small,.ocs small{font:800 .66rem var(--body);color:var(--ok)}.ors .hi small,.ocs .hi small{color:var(--bad)}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -290,7 +298,7 @@ body:not(.welcoming) .welcome{display:none}
   <h2 id="howTitle">Tally, stacked</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}</style>
   <p class="hi"><b>Goal:</b> like Tally, place every domino so each row and column adds up to the number at its end.</p>
-  <ol class="hs"><li><span class="n">1</span><span>Pick a domino from the tray, then tap a cell to drop it in. Tap it again to spin. You can drag too.</span></li><li><span class="n">2</span><span>The twist: on a <b>◎ ringed square</b>, two dominoes overlap, half on half. That square counts <b>both</b> numbers.</span></li><li><span class="n">3</span><span>Every other square holds one half. Grey dominoes are already in place.</span></li></ol>
+  <ol class="hs"><li><span class="n">1</span><span>Pick a domino from the tray, then tap a cell to drop it in. Tap it again to spin. You can drag too.</span></li><li><span class="n">2</span><span>The twist: on a <b>◎ ringed square</b>, two dominoes overlap, half on half. That square counts <b>both</b> numbers. It’s marked <b>×2</b> until both halves are there, then a green badge shows the sum, like <b>11</b> from 5+6.</span></li><li><span class="n">3</span><span>Every other square holds one half. Grey dominoes are already in place. On Easy, one stacked square is done for you as an example.</span></li><li><span class="n">4</span><span>Next to each total, <b style="color:var(--ok)">−4</b> means that line still needs 4, and <b style="color:var(--bad)">+2</b> means it’s 2 over.</span></li></ol>
   <div class="hk"><span>Use every domino</span><span>Drag off the board to take one back</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
@@ -432,10 +440,13 @@ function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('b
 const OPIP=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]],OXY=[[22,22],[50,22],[78,22],[22,50],[50,50],[78,50],[22,78],[50,78],[78,78]];
 function oHalf(v){return '<span class="oh"><svg viewBox="0 0 100 100" aria-hidden="true">'+OPIP[v].map(k=>'<circle cx="'+OXY[k][0]+'" cy="'+OXY[k][1]+'" r="11"/>').join('')+'</svg></span>';}
 let oB=null,oDragS=null,oArmT=null;
-function oFixed(i){return S.p.lock.includes(i)||(S.hl||[]).includes(i);}
+function oFixed(i){return S.p.lock.includes(i)||(S.hl||[]).includes(i)||(S.ex||[]).includes(i);}
 function oOri(i,r){const [x,y]=S.p.doms[i];return r<2?{va:x,vb:y,v:r&1}:{va:y,vb:x,v:r&1};}
 function load(lv){const [st,sv]=baseState(lv);const p=st.p;
   st.at=sv&&sv.at?sv.at:p.sol.map((d,i)=>p.lock.includes(i)?{...d}:null);st.z=sv&&sv.z?sv.z:p.lock.slice();st.rot=sv&&sv.rot?sv.rot:p.sol.map(()=>Math.random()<.5?0:2);
+  st.ex=sv?(sv.ex||[]):[];
+  if(!sv&&lv.n==='easy'&&p.stk.length){const c=p.stk[0],two=p.sol.map((d,i)=>(d.a===c||d.b===c)?i:-1).filter(i=>i>=0&&!p.lock.includes(i));
+    if(two.length){st.ex=two;two.forEach(i=>{st.at[i]={...p.sol[i]};if(!st.z.includes(i))st.z.push(i);});}}
   st.hl=sv&&sv.hl||[];st.sel=null;st.flip=0;st.dr=null;
   // keep the draw order in step with what's on the board (a piece missing from it would count but not show)
   st.z=st.z.filter((i,k,a)=>st.at[i]&&a.indexOf(i)===k);st.at.forEach((d,i)=>{if(d&&!st.z.includes(i))st.z.push(i);});st.mv=sv&&sv.mv||0;
@@ -445,7 +456,7 @@ function load(lv){const [st,sv]=baseState(lv);const p=st.p;
 
 /* ===== Tally's way of placing: pick → tap a cell → the domino floats there, pivoting on that square;
    keep tapping it to spin it round the pivot (even past the edge); it sets itself down 1.5s after you stop ===== */
-function saveExtra(){return {at:S.at.map((d,k)=>d||(S.dr&&S.dr.i===k&&S.dr.snap)||null),z:S.dr&&S.dr.snap&&!S.z.includes(S.dr.i)?S.z.concat([S.dr.i]):S.z,rot:S.rot,hl:S.hl,mv:S.mv,ord:S.ord};}
+function saveExtra(){return {at:S.at.map((d,k)=>d||(S.dr&&S.dr.i===k&&S.dr.snap)||null),z:S.dr&&S.dr.snap&&!S.z.includes(S.dr.i)?S.z.concat([S.dr.i]):S.z,rot:S.rot,hl:S.hl,ex:S.ex,mv:S.mv,ord:S.ord};}
 function snapMine(){const at=S.at.map(d=>d&&{...d});if(S.dr&&S.dr.snap)at[S.dr.i]={...S.dr.snap};return {at,z:S.z.slice()};}
 function viewBoard(){}
 function doReveal(){oDrop();}
@@ -524,13 +535,16 @@ function render(){if(!oB)return;const p=S.p,n=p.n,cw=oB.cw,sh=oShown(),play=S.st
   // the upper piece on a double square sits a little raised so both pieces read
   const seen=new Array(p.N).fill(0);sh.z.forEach(i=>{const d=sh.at[i];if(!d)return;const up=[d.a,d.b].some(c=>p.cap[c]>1&&seen[c]>0);seen[d.a]++;seen[d.b]++;
     if(up&&sh.dr!==i){const el=oB.lay.querySelector('.od[data-i="'+i+'"]');if(el)el.classList.add('up');}});
+  p.stk.forEach(c=>{if(cnt[c]<2){const x=document.createElement('span');x.className='ox2';x.innerHTML='<i>'+(cnt[c]?'+1':'×2')+'</i>';x.style.left=(c%n)*cw+'px';x.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(x);}});
   p.stk.forEach(c=>{if(cnt[c]===1){const r=document.createElement('span');r.className='oring';r.style.left=(c%n)*cw+'px';r.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(r);}});
   p.stk.forEach(c=>{oB.cells[c].classList.toggle('two',cnt[c]===2);if(cnt[c]===2){let s=0;sh.at.forEach(d=>{if(d){if(d.a===c)s+=d.va;if(d.b===c)s+=d.vb;}});
-    const b=document.createElement('span');b.className='osum';b.textContent=s;b.style.left=(c%n)*cw+'px';b.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(b);}});
+    const hv=[];sh.at.forEach(d=>{if(d){if(d.a===c)hv.push(d.va);if(d.b===c)hv.push(d.vb);}});
+    const b=document.createElement('span');b.className='osum';b.innerHTML='<b>'+s+'</b><small>'+hv.join('+')+'</small>';b.setAttribute('aria-label','Stacked square: '+hv.join(' plus ')+' makes '+s);b.style.left=(c%n)*cw+'px';b.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(b);}});
   const sm=oSums(sh.at);
   const cls=(v,f,need,t)=>(v>t||(f===need&&v!==t))?'over':(f===need?'ok':'');
-  oB.rs.forEach((e,k)=>{const c=cls(sm.r[k],sm.rf[k],sm.need[k],p.rows[k]);e.firstChild.textContent=p.rows[k];e.lastChild.textContent=c!=='ok'&&sm.r[k]?sm.r[k]:'';e.className=c;});
-  oB.cs.forEach((e,k)=>{const c=cls(sm.c[k],sm.cf[k],sm.cneed[k],p.cols[k]);e.firstChild.textContent=p.cols[k];e.lastChild.textContent=c!=='ok'&&sm.c[k]?sm.c[k]:'';e.className=c;});
+  const togo=(v,t)=>v<t?'\u2212'+(t-v):v>t?'+'+(v-t):'';
+  oB.rs.forEach((e,k)=>{const c=cls(sm.r[k],sm.rf[k],sm.need[k],p.rows[k]);e.firstChild.textContent=p.rows[k];e.lastChild.textContent=c!=='ok'&&sm.r[k]?togo(sm.r[k],p.rows[k]):'';e.className=c+(c==='over'?' hi':'');});
+  oB.cs.forEach((e,k)=>{const c=cls(sm.c[k],sm.cf[k],sm.cneed[k],p.cols[k]);e.firstChild.textContent=p.cols[k];e.lastChild.textContent=c!=='ok'&&sm.c[k]?togo(sm.c[k],p.cols[k]):'';e.className=c+(c==='over'?' hi':'');});
   // tray
   const tr=$('oTray');tr.innerHTML='';let left=0;
   if(play)S.ord.forEach(i=>{if(S.at[i]||(S.dr&&S.dr.i===i))return;left++;const o=oOri(i,oTrayRot(i));const b=document.createElement('button');b.type='button';b.className='ot'+(o.v?' v':'');b.dataset.i=i;
