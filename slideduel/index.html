@@ -261,6 +261,8 @@ body.tsfriend.tswait .tsnext{opacity:.45;pointer-events:none}
 
 /* Play a friend replaces Challenge a friend in Tally Duel (old challenge links still open) */
 #bDuelHome,#bDuel,#duReplies{display:none!important}
+
+.frdot{display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;margin-left:4px;padding:0 4px;border-radius:999px;background:#ffd23f;color:#141414;font:900 .72rem var(--body)}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -375,7 +377,7 @@ body.tsfriend.tswait .tsnext{opacity:.45;pointer-events:none}
   <main class="play">
   <div class="bar tsbar" id="bar">
     <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
-    <span class="tsseg" role="group" aria-label="Mode"><button class="btn" id="tsDaily" type="button">Daily</button><button class="btn" id="tsPrac" type="button">Practice</button><button class="btn" id="tsFrB" type="button" hidden>Friend</button></span>
+    <span class="tsseg" role="group" aria-label="Mode"><button class="btn" id="tsDaily" type="button">Daily</button><button class="btn" id="tsPrac" type="button">Practice</button><button class="btn" id="tsFrB" type="button">Friend</button></span>
     <button class="btn primary" id="bHint" type="button">Hint</button>
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
@@ -849,7 +851,7 @@ function frAskJoin(){const p=$('tsFrP');p.hidden=false;const nm=frName();
     catch(e){$('frMsg').textContent=e.message;}};}
 function frLeave(){clearTimeout(frPoll);frPoll=null;}
 function tsFrLeave(){frLeave();try{const u=new URL(location.href);if(u.searchParams.has('m')){u.searchParams.delete('m');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}$('tsFrP').hidden=true;}
-function tsFrHead(){const m=FR.m;$('tsFrB').hidden=false;$('tsFrB').onclick=()=>{if(FR&&tsMode!=='friend')tsSetMode('friend');};$('dayChip').innerHTML='<span class="lvtag" style="background:#e0393e">Friend</span>vs '+frEsc(tsFrOpp());}
+function tsFrHead(){const m=FR.m;$('dayChip').innerHTML='<span class="lvtag" style="background:#e0393e">Friend</span>vs '+frEsc(tsFrOpp());}
 
 /* after a swipe finishes on this screen: send my move, or carry on with my friend's next one */
 async function tsFrAfter(bot,cl){const o=FR;o.n++;
@@ -946,6 +948,13 @@ function frNextDraw(){const cur=FR&&FR.m&&FR.m.code;frMineGet(true).then(all=>{c
   const n=all.filter(g=>g.myturn&&g.status==='play'&&g.code!==cur);if(!n.length){el.innerHTML='';return;}
   el.innerHTML='<a class="btn frnext" href="/slideduel/?m='+frEsc(n[0].code)+'">Next: your turn vs '+frEsc(frOppOf(n[0])||'a friend')+' ›</a>'+(n.length>1?'<small class="frmore">+'+(n.length-1)+' more waiting on you</small>':'');});}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('frMine')&&tsMode!=='friend'){frMineL=null;frMineDraw();}});
+
+/* the Friend tab is always there: back to your open duel, or to the home screen with your duels and the Start a duel form */
+function frTab(){if(FR&&FR.m&&tsMode!=='friend'){tsSetMode('friend');return;}if(tsMode==='friend')return;
+  goHome();setTimeout(()=>{const f=$('frForm');if(!f)return;frHomeForm(true);(document.getElementById('frMine')&&!$('frMine').hidden?$('frMine'):f).scrollIntoView({block:'center'});},60);}
+function frTabBadge(){frMineGet().then(l=>{const b=$('tsFrB');if(!b)return;const n=l.filter(g=>g.myturn&&g.status==='play'&&!(FR&&FR.m&&g.code===FR.m.code)).length;
+  b.innerHTML='Friend'+(n?' <span class="frdot">'+n+'</span>':'');b.setAttribute('aria-label',n?'Friend, '+n+' of your turns waiting':'Friend');});}
+{const go=()=>{const b=$('tsFrB');if(!b){setTimeout(go,60);return;}b.onclick=frTab;frTabBadge();};setTimeout(go,0);}
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
