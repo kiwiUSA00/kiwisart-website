@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T19:46:36.976Z",
+ "updated": "2026-12-18T00:42:26.554Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -291,6 +291,23 @@
    ],
    "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
    "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-20/2/",
+   "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "ppa:10025558-1797783300-1797785100@www.prospectpark.org",
+   "title": "Once Upon a Snowflake",
+   "start": "2026-12-20T16:15:00",
+   "end": "2026-12-20T16:45:00",
+   "allDay": false,
+   "location": "Prospect Park",
+   "summary": "Prospect Park Alliance invites you to enjoy Once Upon a Snowflake, a special holiday ice-skating performance at the LeFrak Center at Lakeside on Sunday, December 20, from 4:15–4:45 pm. Featuring talented LeFrak Center…",
+   "tags": [
+    "Lakeside",
+    "Performing Arts"
+   ],
+   "image": "https://www.prospectpark.org/wp-content/uploads/2026/12/RS4936_03-08-14_LeFrak-Center_c.-Martin-Seck_014-1-scaled.jpg",
+   "url": "https://www.prospectpark.org/event/once-upon-a-snowflake/",
    "source": "ppa",
    "canceled": false
   },
@@ -1117,6 +1134,20 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
    "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2027-01-13/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "bp:85729-1799863200-1799870400@www.brooklynbp.nyc.gov",
+   "title": "ULURP - Public Hearing",
+   "start": "2027-01-13T18:00:00",
+   "end": "2027-01-13T20:00:00",
+   "allDay": false,
+   "location": "Brooklyn Borough Hall, 209 Joralemon St., Brooklyn, NY, 11201",
+   "summary": "The following agenda items will be heard: 1) 1900 Shore Parkway Rezoning A zoning map amendment from R4 and C3 to M1-1 to facilitate a new four-story industrial development and last mile facility is being sought by 1900…",
+   "tags": [],
+   "image": null,
+   "url": "https://www.brooklynbp.nyc.gov/event/ulurp-pulbic-hearing/",
+   "source": "bp",
    "canceled": false
   },
   {
