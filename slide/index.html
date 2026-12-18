@@ -226,6 +226,10 @@ html,body{overscroll-behavior-y:contain}
 #tsRs .tsnew b,#tsCs .tsnew b{animation:tspop .5s!important}
 #tsBw2 .tsbd{transition:box-shadow .3s!important}
 @media (prefers-reduced-motion:reduce){.tsbd.tsshake,.tsbd.h4{animation:none!important}}
+
+/* Start over: practice only */
+#tsRestart{display:none}body.tsprac #tsRestart{display:inline-flex}
+#tsRestart.arm{background:#ffd23f!important;color:#141414!important}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -343,6 +347,7 @@ html,body{overscroll-behavior-y:contain}
   <div class="bar tsbar" id="bar">
     <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
     <span class="tsseg" role="group" aria-label="Mode"><button class="btn" id="tsDaily" type="button">Daily</button><button class="btn" id="tsPrac" type="button">Practice</button></span>
+    <button class="btn" id="tsRestart" type="button">↺ Start over</button>
     <button class="btn primary" id="bHint" type="button">Hint</button>
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
@@ -590,7 +595,8 @@ function snapMine(){return null;}
 function viewBoard(){}
 function doReveal(){}
 function tsSave(){if(tsMode==='practice')ls.set(P0+'prac',PR);else save();}
-function tsLoadPR(){PR=ls.get(P0+'prac',null);if(!PR||!PR.g){PR={};tsInit(PR,Math.floor(Math.random()*2e9)+1);ls.set(P0+'prac',PR);}}
+function tsNewPR(seed){PR={seed};tsInit(PR,seed);}
+function tsLoadPR(){PR=ls.get(P0+'prac',null);if(!PR||!PR.g){tsNewPR(Math.floor(Math.random()*2e9)+1);ls.set(P0+'prac',PR);}}
 function tsLive(){const o=T();if(!o||!o.g||o.g.over)return false;return tsMode==='practice'||S.st==='play';}
 function tsCs(){const c=$('tsGrid').firstChild;return c?c.offsetWidth:44;}
 function tsTgt(o){if(!o.tgt)o.tgt=[(o.lane&&o.lane.L)||2,(o.lane&&o.lane.U)||2];return o.tgt;}
@@ -718,7 +724,11 @@ function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
   bw.addEventListener('pointercancel',()=>{t0=null;gm=false;});
   $('tsNx').onclick=tsTurn;
   $('tsDaily').onclick=()=>tsSetMode('daily');$('tsPrac').onclick=()=>tsSetMode('practice');
-  $('tsAgain').onclick=()=>{if(busy)return;PR={};tsInit(PR,Math.floor(Math.random()*2e9)+1);tsSave();$('tsLay').innerHTML='';tsRender();tsCue();};
+  $('tsAgain').onclick=()=>{if(busy)return;tsNewPR(Math.floor(Math.random()*2e9)+1);tsSave();$('tsLay').innerHTML='';tsRender();tsCue();};
+  /* practice: start the same dominoes again (tap twice, so a stray tap can't wipe a run) */
+  {let arm=0;const rb=$('tsRestart');rb.onclick=()=>{if(busy||tsMode!=='practice'||!PR)return;
+    if(Date.now()-arm>3000){arm=Date.now();rb.textContent='Tap again to restart';rb.classList.add('arm');setTimeout(()=>{if(Date.now()-arm>=2900){rb.textContent='↺ Start over';rb.classList.remove('arm');}},3000);return;}
+    arm=0;rb.textContent='↺ Start over';rb.classList.remove('arm');tsNewPR(PR.seed||Math.floor(Math.random()*2e9)+1);tsSave();$('tsLay').innerHTML='';tsRender();tsCue();say('Same dominoes, fresh board.',1600);};}
   document.addEventListener('keydown',e=>{if(document.body.classList.contains('welcoming')||document.querySelector('.modal.on')||e.metaKey||e.ctrlKey||e.altKey)return;
     const d={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(d){e.preventDefault();tsSwipe(d);}else if(e.key===' '){e.preventDefault();tsTurn();}});
   /* phones report a resize when the address bar slides in or out; only redraw if the squares really changed size */
