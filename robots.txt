@@ -57,6 +57,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /twofold/
 Allow: /slide/
 Allow: /slideduel/
 Allow: /glint/
@@ -118,6 +119,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /twofold/
 Allow: /slide/
 Allow: /slideduel/
 Allow: /glint/
@@ -194,6 +196,7 @@ Allow: /line/
 Allow: /tray/
 Allow: /drop/
 Allow: /chomp/
+Allow: /twofold/
 Allow: /slide/
 Allow: /slideduel/
 Allow: /glint/
