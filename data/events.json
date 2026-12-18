@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:44:39.909Z",
+ "updated": "2026-12-18T22:06:17.731Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -820,6 +820,23 @@
    "canceled": false
   },
   {
+   "id": "permits:987316",
+   "title": "Down to Earth Park Slope Farmers Market",
+   "start": "2027-01-03T06:00:00",
+   "end": "2027-01-03T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "4 Street between 5 Avenue and Dead End",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
    "id": "ppa:10024664-1798970400-1798983000@www.prospectpark.org",
    "title": "Birdwatching: First Sunday Outings",
    "start": "2027-01-03T10:00:00",
@@ -1592,6 +1609,20 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
    "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit-2/2027-02-08/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "bp:85741-1802196000-1802203200@www.brooklynbp.nyc.gov",
+   "title": "ULURP PUBLIC Hearing",
+   "start": "2027-02-09T18:00:00",
+   "end": "2027-02-09T20:00:00",
+   "allDay": false,
+   "location": "",
+   "summary": "",
+   "tags": [],
+   "image": null,
+   "url": "https://www.brooklynbp.nyc.gov/event/ulurp-public-hearing-3/",
+   "source": "bp",
    "canceled": false
   },
   {
