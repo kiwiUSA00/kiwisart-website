@@ -867,7 +867,7 @@ function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(d
 const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
 const duH=n=>n+' hint'+(n===1?'':'s');
 const duScoreFn=(typeof duScore==='function')?duScore:null;
-const duP=n=>'score '+(999-n);
+const duP=n=>(999-n)+' pts';
 const duTgt=d=>d.secs==null?'not finished yet':(d.putts!=null?duP(d.putts)+' · ':'')+fmt(d.secs)+(d.hints?' · '+duH(d.hints):'');
 (function(){const st=document.createElement('style');st.textContent=`
 .durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}
@@ -924,15 +924,15 @@ function duResult(){const d=S&&duGet(S.lv);if(!d)return '';const nm=duEsc(d.name
   if(S.st==='rev')return `${nm} wins: ${duTgt(d)}. You revealed this one.`;
   if(S.st!=='done')return '';const me=duSecs(),h=S.hints||0,mp=duScoreFn?duScoreFn():null;
   if(mp!=null&&d.putts!=null&&mp!==d.putts)return mp<d.putts?`🏆 You win: ${duP(mp)} vs ${duP(d.putts)}.`:`${nm} wins: ${duP(d.putts)} vs your ${duP(mp)}.`;
-  if(me<d.secs)return `🏆 You win: ${fmt(me)} vs ${fmt(d.secs)}.`;
-  if(me>d.secs)return `${nm} wins: ${fmt(d.secs)} vs your ${fmt(me)}.`;
+  if(me<d.secs)return `🏆 You win: same ${duP(mp)}, and you were faster (${fmt(me)} vs ${fmt(d.secs)}).`;
+  if(me>d.secs)return `${nm} wins: same ${duP(mp)}, ${nm} was faster (${fmt(d.secs)} vs ${fmt(me)}).`;
   if(h!==d.hints)return h<d.hints?`🏆 Same time; you used fewer hints (${h} vs ${d.hints}).`:`Same time; ${nm} used fewer hints (${d.hints} vs ${h}).`;
   return `Dead heat: ${fmt(me)}, ${duH(h)} each!`;}
 function duBox(){let b=$('duRace');if(!b){const bar=$('bar');if(!bar)return null;b=document.createElement('div');b.id='duRace';bar.after(b);}return b;}
 function duRace(){const box=duBox();if(!box)return;let html='';
   if(S&&!document.body.classList.contains('welcoming')){const d=duGet(S.lv);
     if(d&&d.race){const c=duStandC[d.code];if(!c||Date.now()-c.t>20000)duStand(d.code);
-      const line=S.st==='play'?(duScoreFn?'Best score':'Fastest time')+' wins. Your friends race the same puzzle.':duResult();
+      const line=S.st==='play'?'Most points wins, faster time breaks a tie. Your friends race the same puzzle.':duResult();
       html=`<div class="durace"><div class="who"><span>🎯 ${d.host?'Your race':duEsc(d.name)+'’s race'}</span><small>${DU_NAME} ${S.lv.t}</small></div><p>${line}</p>${S.st==='play'&&c?'<p class="stand">'+duStandTxt(d,c.rows,null)+'</p>':''}</div>`;}
     else if(d){const line=S.st==='play'?(d.putts!=null?'Score more to win.':'Finish faster to win.'):duResult();
       html=`<div class="durace"><div class="who"><span>🎯 ${duEsc(d.name)}’s challenge</span><small>${duTgt(d)}</small></div><p>${line}</p></div>`;}}
@@ -953,7 +953,7 @@ function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)retur
   const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
 async function duShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
   if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the challenge right now');return;}
-  const url=location.origin+location.pathname+'?challenge='+code,mp=duScoreFn?duScoreFn():null,txt=`🎯 I solved ${DU_NAME} ${S.lv.t} #${DAY+1} in ${mp!=null?duP(mp)+', ':''}${fmt(duSecs())}${S.hints?' with '+duH(S.hints):''}. Can you beat me?\n${url}`;
+  const url=location.origin+location.pathname+'?challenge='+code,mp=duScoreFn?duScoreFn():null,txt=`🎯 I scored ${duP(mp)} in ${fmt(duSecs())} on ${DU_NAME} ${S.lv.t} #${DAY+1}. Can you beat me?\n${url}`;
   track('challenge_share',{level:S.lv.n});
   try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
   try{await navigator.clipboard.writeText(txt);toast('Challenge link copied');}catch(e){toast(url);}}
@@ -962,7 +962,7 @@ async function duRaceSend(lv){let name=getName();if(!name&&window.kaAskName)name
     try{const r=await sb(DU_R,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify({game:DU_G,code,day:DAY,level:lv.n,name,pid:pid()})});if(!r.ok)throw 0;}catch(e){toast('Could not create the challenge right now');return;}
     rc={code,name};ls.set(duKey(lv,'race'),rc);const m=duRaces();m.push(code);ls.set('du-myraces',m.slice(-80));}
   if(!duGet(lv))ls.set(duKey(lv,'duel'),{code:rc.code,name:rc.name,race:1,host:1,secs:null});
-  const url=location.origin+location.pathname+'?challenge='+rc.code,txt=`🎯 Race me at ${DU_NAME} ${lv.t} #${DAY+1}! Same puzzle, ${duScoreFn?'best score':'fastest time'} wins.\n${url}`;
+  const url=location.origin+location.pathname+'?challenge='+rc.code,txt=`🎯 Race me at ${DU_NAME} ${lv.t} #${DAY+1}! Same puzzle, most points wins.\n${url}`;
   track('challenge_share',{level:lv.n,race:1});let sent=false;
   try{if(navigator.share){await navigator.share({text:txt});sent=true;}}catch(e){if(e&&e.name==='AbortError'){openLevel(lv);return;}}
   if(!sent){try{await navigator.clipboard.writeText(txt);toast('Challenge link copied. Now play '+lv.t+'!');}catch(e){toast(url);}}
@@ -982,10 +982,10 @@ function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   ls.set(duKey(lv,'duel'),duIn.race?{code:duIn.code,name:duIn.name,race:1,secs:null}:{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0,putts:duIn.putts==null?null:+duIn.putts});duIn=null;openLevel(lv);}
 function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
   const rows=LV.map(lv=>{const st=status(lv),sv=saved(lv),rc=duRaceGet(lv);
-    const sub=st==='done'?'You: '+fmt(sv&&sv.tot||0)+' · they try to beat it':st==='rev'?'Revealed today':rc?'Race sent · '+(st==='play'?'keep playing':'play it now'):'Send now, then you both play';
+    const sub=st==='done'?'You: '+((sv&&sv.g&&sv.g.score)||0)+' pts · '+fmt(sv&&sv.tot||0)+' · they try to beat it':st==='rev'?'Revealed today':rc?'Race sent · '+(st==='play'?'keep playing':'play it now'):'Send now, then you both play';
     const act=st==='rev'?'<button class="btn" type="button" disabled>Revealed</button>':`<button class="btn primary" type="button" data-dsend="${lv.n}">${rc&&st!=='done'?'Send again':'Send'}</button>`;
     return `<div class="durow"><span><b>${lv.t}</b><small>${sub}</small></span>${act}</div>`;}).join('');
-  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Challenge a friend"><h2>🎯 Challenge a friend</h2><p>Pick a level and send the link. You both play the same puzzle. ${duScoreFn?'Best score':'Fastest time'} wins.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
+  m.innerHTML=`<div class="dusheet" role="dialog" aria-label="Challenge a friend"><h2>🎯 Challenge a friend</h2><p>Pick a level and send the link. You both play the same puzzle. Most points wins. Faster time breaks a tie.</p>${rows}<button class="btn" type="button" data-dclose="1">Close</button></div>`;
   document.body.appendChild(m);track('challenge_menu',{});
   m.onclick=e=>{const t=e.target.closest('button');if(e.target===m||(t&&t.dataset.dclose)){m.remove();return;}if(!t||t.disabled)return;
     const lv=LV.find(l=>l.n===t.dataset.dsend);if(!lv)return;m.remove();
@@ -1009,7 +1009,7 @@ const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const b
   if(duIn.day!==DAY)bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
   else if(duMine().includes(duIn.code)||duRaces().includes(duIn.code))bn.innerHTML=`<b>🎯 That’s your own challenge link.</b><small>Send it to a friend.</small>`;
   else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>🎯 ${nm}: ${sc}</b><small>You already ${st==='done'?'finished '+lv.t+' in '+fmt(sv&&sv.tot||0):'revealed '+lv.t} today.</small>`;}
-  else{bn.innerHTML=`<b>🎯 ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${duIn.race?lv.t+' · same puzzle, '+(duScoreFn?'best score':'fastest time')+' wins':sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
+  else{bn.innerHTML=`<b>🎯 ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${duIn.race?lv.t+' · same puzzle, most points wins':sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}
   box.before(bn);};
 window.addEventListener('load',duLink);
 /* duel:end */

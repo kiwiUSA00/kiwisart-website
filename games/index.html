@@ -1895,6 +1895,10 @@ keys.forEach(k=>{let m;
   else if((m=/^kstk3-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))){const sv=get(k),day=+m[1];if(!sv||!sv.race||!sv.race.code||day<DAY-6)return;
     items.push({g:'sticky',day,lv:m[2],t:'sticky_runs',code:sv.race.code,race:true,host:!!(sv.race.host||sv.race.name===me),name:sv.race.name,mine:sv.runCode,done:sv.st==='done'});}});
 items.sort((a,b)=>b.day-a.day||(a.done-b.done));
+/* rows the player removed (this device only), kept 30 days' worth */
+const HID='ka-ch-hidden';let hidden=(()=>{const h=get(HID);return Array.isArray(h)?h:[];})();
+const hkey=it=>it.g+':'+it.code+':'+it.day;const setHid=()=>{try{localStorage.setItem(HID,JSON.stringify(hidden.slice(-120)));}catch(e){}};
+const shown=()=>items.filter(it=>!hidden.includes(hkey(it)));
 const card=g=>document.querySelector('a.game.'+g);
 const title=g=>{const c=card(g);return c?c.querySelector('h2').textContent:g;};
 const lvName=it=>it.g==='slide'?'Daily':it.g==='sticky'?STK[it.lv]:LVT[it.lv];
@@ -1908,16 +1912,23 @@ function line(it){const rows=(res[it.t]||[]).filter(r=>r.vs===it.code);if(it.hos
   const key=r=>r.balls!=null?[r.balls,r.secs]:r.putts!=null?[r.putts,r.secs]:[r.secs,r.hints||0];
   const by=(a,b)=>{const x=key(a),y=key(b);return x[0]-y[0]||x[1]-y[1];};
   const opp=it.host?'your friends':esc(it.name||'your friend');
-  if(!my){if(it.done)return {t:'Your result is on its way…',c:''};return it.day===DAY?{t:'Your turn · '+(others.length?others.length+' already played':'nobody has played yet'),c:'turn'}:{t:'You didn’t play this one',c:''};}
-  if(!others.length)return {t:'Your run is in. Waiting for '+opp+'.',c:'wait'};
+  if(!my){if(it.done)return {t:'Your result is on its way…',c:''};if(res[it.t]&&it.day<=DAY-2&&!others.length)return {t:'No one joined',c:'stale'};return it.day===DAY?{t:'Your turn · '+(others.length?others.length+' already played':'nobody has played yet'),c:'turn'}:{t:'You didn’t play this one',c:''};}
+  if(!others.length)return res[it.t]&&it.day<=DAY-2?{t:'No one joined',c:'stale'}:{t:'Your run is in. Waiting for '+opp+'.',c:'wait'};
   const all=rows.slice().sort(by),lead=all[0],won=mine(lead);
-  const list=all.slice(0,3).map((r,i)=>(mine(r)?'You':esc(r.name))+(score?' '+['1st','2nd','3rd'][i]:' '+fmt(r.secs))).join(' · ');
+  const pts=r=>r.putts!=null&&(it.g==='slide'||it.g==='slideduel')?(999-r.putts)+' pts '+fmt(r.secs):r.putts!=null?r.putts+' putt'+(r.putts===1?'':'s')+' '+fmt(r.secs):null;
+  const list=all.slice(0,3).map((r,i)=>(mine(r)?'You':esc(r.name))+' '+(pts(r)||(score?['1st','2nd','3rd'][i]:fmt(r.secs)))).join(' · ');
   return {t:(won?'🏆 You won':'🏆 '+esc(lead.name)+' won')+' · '+list,c:won?'won':''};}
 let only='';
-function draw(){if(!list||!document.body.contains(list))return;const L=only?items.filter(i=>i.g===only):items;
+function draw(){if(!list||!document.body.contains(list))return;const S0=shown(),L0=only?S0.filter(i=>i.g===only):S0;
+  const L=L0.map(it=>[it,line(it)]).sort((a,b)=>(a[1].c==='stale')-(b[1].c==='stale')).map(x=>x[0]);
   const fl=document.getElementById('chFl');if(fl)fl.innerHTML=only?'<span>Only '+esc(title(only))+'</span><button type="button" id="chAll">Show all games</button>':'';const ab=document.getElementById('chAll');if(ab)ab.onclick=()=>{only='';draw();};
   list.innerHTML=L.length?'':'<p class="chnone">No challenges in the last 7 days'+(only?' for '+esc(title(only)):'')+'.<br>Open any game and tap <b>🎯 Challenge a friend</b>.</p>';list.innerHTML+=L.slice(0,30).map(it=>{const l=line(it),c=card(it.g);
-  return `<a class="chrow ${l.c}" href="${c?c.getAttribute('href'):'/'+it.g+'/'}">${art(it.g)}<span class="chtx"><b>${esc(title(it.g))} · ${esc(lvName(it))}${it.race?' race':''}${it.host?'':' with '+esc(it.name||'a friend')}</b><small>${l.t}</small><i>${when(it.day)}</i></span><span class="chgo">›</span></a>`;}).join('');}
+  return `<div class="chwrap"><a class="chrow ${l.c}" href="${c?c.getAttribute('href'):'/'+it.g+'/'}">${art(it.g)}<span class="chtx"><b>${esc(title(it.g))} · ${esc(lvName(it))}${it.race?' race':''}${it.host?'':' with '+esc(it.name||'a friend')}</b><small>${l.t}</small><i>${when(it.day)}</i></span><span class="chgo">›</span></a><button class="chx" type="button" data-k="${esc(hkey(it))}" aria-label="Remove this challenge from the list">✕</button></div>`;}).join('');
+  list.querySelectorAll('.chx').forEach(b=>b.onclick=e=>{e.preventDefault();const k=b.dataset.k;hidden.push(k);setHid();draw();undo(k);});}
+/* a few seconds to change your mind */
+function undo(k){let u=document.getElementById('chUndo');if(u)u.remove();u=document.createElement('div');u.id='chUndo';u.className='chundo';u.setAttribute('role','status');
+  u.innerHTML='<span>Removed from your list.</span><button type="button">Undo</button>';const m=document.getElementById('kaChal');(m||document.body).appendChild(u);
+  u.querySelector('button').onclick=()=>{hidden=hidden.filter(x=>x!==k);setHid();u.remove();draw();};setTimeout(()=>{if(u.isConnected)u.remove();},5000);}
 const U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
 const SEL={game_runs:'code,name,secs,hints,putts,vs',split_runs:'code,name,secs,hints,vs',sticky_runs:'code,name,balls,secs,vs'};
 Object.keys(SEL).forEach(t=>{const codes=[...new Set(items.filter(i=>i.t===t).map(i=>i.code))];if(!codes.length)return;
@@ -1932,8 +1943,8 @@ function open(g){only=(g&&MAP[g]!==undefined)||g==='tally'||g==='split'||g==='st
   const close=()=>{m.remove();document.body.style.overflow='';if(/^#challenges/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);};
   m.addEventListener('click',e=>{if(e.target.closest('.bk')){close();if(window.kaOpenYou)window.kaOpenYou();return;}if(e.target===m||e.target.closest('.x'))close();});
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});}
-const turn=items.filter(it=>it.day===DAY&&!it.done&&!it.mine).length;
-window.kaChal={open,total:items.length,turn};
+const turn=shown().filter(it=>it.day===DAY&&!it.done&&!it.mine).length;
+window.kaChal={open,total:shown().length,turn};
 const hc=()=>{const m=/^#challenges(?:=([a-z]+))?$/.exec(location.hash);if(m){const y=document.getElementById('kaYou');if(y)y.remove();open(m[1]||'');}};addEventListener('hashchange',hc);hc();
 })();</script>
 <style>.chsub .sh{min-height:100%}.chsub .bk{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);font:900 1.4rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.chsub .chlist{margin-top:8px}
@@ -1949,6 +1960,12 @@ const hc=()=>{const m=/^#challenges(?:=([a-z]+))?$/.exec(location.hash);if(m){co
 .chrow .chart .fig{width:120%!important;transform:none!important}.chrow .chart svg{animation:none!important}
 .chtx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.chtx b{font:900 .9rem var(--body)}.chtx small{font:700 .8rem var(--body);opacity:.85}.chtx i{font:700 .66rem var(--body);font-style:normal;opacity:.6;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
 .chgo{font:900 1.3rem var(--body);opacity:.6}
+.chwrap{position:relative}.chwrap .chrow{padding-right:44px}
+.chx{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:inherit;font:900 .95rem var(--body);opacity:.55;cursor:pointer}
+.chx:hover,.chx:focus-visible{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
+.chrow.stale{opacity:.55;box-shadow:none}
+.chundo{position:fixed;left:50%;width:max-content;max-width:calc(100vw - 32px);white-space:nowrap;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:14px;background:#141414;color:#fff;font:700 .9rem var(--body);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.chundo button{flex:none;border:0;border-radius:10px;padding:8px 12px;min-height:40px;background:#ffd23f;color:#141414;font:900 .9rem var(--body);cursor:pointer}
 .chrow.turn{background:#fff6d8;color:#3a2f00}.chrow.won{background:#e3f8ea;color:#0d3b1f}
 @media (prefers-color-scheme:dark){.chrow.turn{background:#4a3d0a;color:#fff3c4}.chrow.won{background:#123d24;color:#d7f7e3}}</style>
 <script>(function(){/* Tally family row: Tally, Tally Rally (friend duel), Tally Stack, Tally Slide, Tally Duel */
