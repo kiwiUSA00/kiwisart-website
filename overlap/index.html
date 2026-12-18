@@ -351,10 +351,10 @@ const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
 const P0='kov1-';
 const PENALTY=5;
 const LV=[
- {n:'easy',  t:'Easy',  h:1,col:'var(--easy)',  d:'4×4 · 2 overlaps'},
- {n:'medium',t:'Medium',h:2,col:'var(--med)',   d:'5×5 · 3 overlaps'},
- {n:'hard',  t:'Hard',  h:2,col:'var(--hard)',  d:'6×6 · 4 overlaps'},
- {n:'insane',t:'Insane',h:3,col:'var(--insane)',d:'6×6 · 6 overlaps'}];
+ {n:'easy',  t:'Easy',  h:1,min:5,col:'var(--easy)',  d:'4×4 · 2 overlaps'},
+ {n:'medium',t:'Medium',h:2,min:8,col:'var(--med)',   d:'5×5 · 3 overlaps'},
+ {n:'hard',  t:'Hard',  h:2,min:12,col:'var(--hard)',  d:'6×6 · 4 overlaps'},
+ {n:'insane',t:'Insane',h:3,min:15,col:'var(--insane)',d:'6×6 · 6 overlaps'}];
 const DAY0=Date.UTC(2026,11,6);
 function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
 const DAY=dayIdx();
