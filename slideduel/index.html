@@ -109,7 +109,7 @@ body.tsprac .tsbar .meter{visibility:hidden}
 .tsmeters{display:flex;gap:6px;justify-content:center;margin:8px auto 0;max-width:420px}
 .tsm{flex:1;max-width:96px;background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:3px 6px;text-align:center;font:700 .62rem var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .tsm b{display:block;font:900 1.1rem/1.1 var(--body);color:var(--ink);letter-spacing:0}
-#msg{text-align:center}
+#msg{text-align:center;min-height:3.9em;display:flex;align-items:center;justify-content:center}
 .tsstage{perspective:820px;perspective-origin:50% 0%;display:flex;justify-content:center;margin-top:2px}
 .tsbw{--cs:min(46px,10.4vw);--g:22px;display:grid;grid-template-columns:auto var(--g) auto var(--g);grid-template-rows:auto var(--g) auto 34px;touch-action:none;user-select:none;-webkit-user-select:none;transform:rotateX(20deg);transform-origin:50% 100%;transform-style:flat;-webkit-transform-style:flat}
 .tscs{grid-row:1;grid-column:3;display:grid;grid-template-columns:repeat(6,var(--cs));padding:0 6px}
@@ -370,7 +370,7 @@ body.tsbt .tsnext{opacity:.55}
   <h2 id="howTitle">Slide, head to head</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}.hi .g{color:var(--ok);font-weight:900}.hi .r{color:var(--bad);font-weight:900}</style>
   <p class="hi"><b>Goal:</b> score more than the bot. You take turns on one board. A row or column that hits the total at its end clears, and the points go to <b>whoever made the swipe</b>. Next to each total, <span class="g">−6</span> means it still needs 6, <span class="r">+2</span> means it is 2 over.</p>
-  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can. Your dominoes have a <b style="color:#0f9e8a">teal</b> edge, the bot’s a <b style="color:#e0393e">red</b> one, but anyone can use any domino.</span></li><li><span class="n">2</span><span><b>Tap a row</b>: the next domino comes in from off the board along that row, from the nearer side, and every domino on the board slides the same way. It stops at the first domino or the far edge; the dashed outline shows where. <b>Tap again</b> to drop it. To send it along a column, swipe up or down (or tap an arrow above or below the board). Tap the <b>Next</b> domino to turn it. Then the bot plays the domino after.</span></li><li><span class="n">3</span><span>Watch what you leave behind: a line one short of its total is a gift for the bot. Clear lines on your turns in a row for a <b>combo</b>. 10 dominoes each, then the higher score wins.</span></li></ol>
+  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can. Your dominoes have a <b style="color:#0f9e8a">teal</b> edge, the bot’s a <b style="color:#e0393e">red</b> one, but anyone can use any domino.</span></li><li><span class="n">2</span><span><b>Tap a square</b>: the next domino slides in from off the board <b>lengthwise</b>: lying flat it comes along that row, standing up it comes along that column, from whichever end lands it on your square. Every domino on the board slides the same way. The dashed outline shows where it stops; <b>tap again</b> to drop it. Tap the <b>Next</b> domino to turn it (flat or standing). Then the bot plays the domino after.</span></li><li><span class="n">3</span><span>Watch what you leave behind: a line one short of its total is a gift for the bot. Clear lines on your turns in a row for a <b>combo</b>. 10 dominoes each, then the higher score wins.</span></li></ol>
   <div class="hk"><span>Rookie · Sharp · Shark</span><span>Same dominoes for everyone today</span><span>Practice is free</span><span>On a computer: click twice, arrow keys swipe, space turns</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
@@ -617,7 +617,7 @@ function build(){
   if(!tsBuilt){tsBuilt=true;const gr=$('tsGrid');for(let i=0;i<36;i++){const d=document.createElement('div');d.className='tsc';gr.appendChild(d);}
     for(const s of 'UDLR'){const el=$('tsg'+s);for(let i=0;i<6;i++){const b=document.createElement('button');b.className='tsga';b.type='button';b.dataset.s=s;b.dataset.i=i;
       b.setAttribute('aria-label','Bring the next domino in from the '+{U:'top',D:'bottom',L:'left',R:'right'}[s]+', lane '+(i+1));
-      b.innerHTML='<i>'+{U:'▼',D:'▲',L:'▶',R:'◀'}[s]+'</i>';b.onclick=()=>{const o=T();if(busy||!tsMine())return;o.side=s;const t=tsTgt(o);if(s==='L'||s==='R')t[0]=i;else t[1]=i;tsSave();tsRender();};el.appendChild(b);}}
+      b.innerHTML='<i>'+{U:'▼',D:'▲',L:'▶',R:'◀'}[s]+'</i>';b.onclick=()=>{const o=T();if(busy||!tsMine())return;o.side=s;o.blocked=false;o.aimed=null;const t=tsTgt(o);if(s==='L'||s==='R')t[0]=i;else t[1]=i;tsSave();tsRender();};el.appendChild(b);}}
     tsBind();if(matchMedia('(hover:hover) and (pointer:fine)').matches){const sm=document.querySelector('.tsnl small');if(sm)sm.textContent='click or space to turn';}}
   $('tsLay').innerHTML='';tsRender();tsCue();tsResume();}
 /* the bot moves second: if the page opens on its turn, let it play */
@@ -637,7 +637,7 @@ function tsMove(e,to,dist,fall,delay){const d=Math.round(Math.min(390,fall?200+d
   const pin=e.querySelector('.tspin');clearTimeout(e._lt);e._lt=setTimeout(()=>{if(!pin)return;pin.classList.remove('land','landb');void pin.offsetWidth;pin.classList.add(fall?'landb':'land');},Math.max(0,dl+d-30));}
 /* the Next domino lifts out of its tray and flies to the edge it comes in from */
 function tsFly(){return 0;}
-function tsGhost(){const o=T();if(!tsLive())return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
+function tsGhost(){const o=T();if(!tsLive()||o.blocked)return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
 function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,lay=$('tsLay'),W=tsCs();
   const have={};lay.querySelectorAll('.tsp:not(.gh)').forEach(e=>have[e.dataset.id]=e);const keep=new Set();
   g.pieces.forEach(p=>{if(!p.c||!p.c.length)return;let e=have[p.id];const ne=tsPiece(p,anim&&anim.newId===p.id?'newp':'');
@@ -671,9 +671,9 @@ function tsMsg(gp){const o=T();
   if(o.g.over)return 'Game over: you '+o.g.sc[0]+', bot '+o.g.sc[1]+'.';
   if(tsBot)return TS_BOT[tsLvl()]+' bot is playing…';
   const pc=matchMedia('(hover:hover) and (pointer:fine)').matches,dir={L:'right →',R:'← left',U:'down ↓',D:'up ↑'}[o.side],key={L:'→',R:'←',U:'↓',D:'↑'}[o.side];
-  return gp?(pc?'Your turn. Click a row: it comes in from the nearer side and the board shifts with it. Click again to drop it (or press '+key+'). Space turns it.':'Your turn. Tap a row: it comes in from the nearer side and the board shifts with it. Tap again to drop it. Tap Next to turn it.'):'No room there. Pick another square, or turn it.';}
+  return gp?(pc?'Your turn. Click a square: it slides in lengthwise and the board shifts with it. Click again to drop it. Space turns it.':'Your turn. Tap a square: it slides in lengthwise and the board shifts with it. Tap again to drop it. Tap Next to turn it.'):'No room there. Pick another square, or turn it.';}
 function tsCue(){const on=tsMine()&&T().g.turns<1;$('tsCue').classList.toggle('on',on);}
-function tsSwipe(d,bot){if(busy||!tsLive()||(tsBot&&!bot))return;const o=T();o.tap=null;const who=bot?1:0;const s=TS_OPP[d];$('tsCue').classList.remove('on');
+function tsSwipe(d,bot){if(busy||!tsLive()||(tsBot&&!bot))return;const o=T();o.tap=null;o.aimed=null;o.blocked=false;const who=bot?1:0;const s=TS_OPP[d];$('tsCue').classList.remove('on');
   const ln=tsLane(o,s);{const t=TS.clone(o.g);TS.slide(t,d);if(!(TS.entryCells(t,s,ln,o.ori)&&TS.enter(t,s,ln,o.ori))){o.side=s;tsRender();say('No room for it in that '+((s==='L'||s==='R')?'row':'column')+'. Tap another spot or turn it.',2400);return;}}
   o.side=s;if(tsMode==='daily')startPlay();
   const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);t.pieces[n].w=who;const np=JSON.parse(JSON.stringify(t.pieces[n]));/* copy: the clear below can cut the real one */window.__ts.lastNew=np.c.map(x=>x.slice());
@@ -699,7 +699,7 @@ function tsBotPick(g,lv){const R=TS.rng(((g.turns+1)*7919+g.q[g.qi][0]*31+g.q[g.
   if(lv==='hard')for(const o of sc.slice(0,10)){const t=o.t;if(!t)continue;t.cmb[1]=t.combo;let rep=0;if(t.turns<TS_TOTAL)for(const m2 of TS.moves(t)){const [b]=gain(t,m2,0);if(b>rep)rep=b;}o.v-=rep*90;}
   sc.sort((x,y)=>y.v-x.v);return sc[0].m;}
 function tsBotGo(){const o=T();if(!tsLive())return;tsBot=true;busy=true;document.body.classList.add('tsbt');tsRender();setMsg(TS_BOT[tsLvl()]+' bot is thinking…');
-  o.mine={side:o.side,tgt:tsTgt(o).slice(),ori:o.ori};
+  o.mine={side:o.side,tgt:tsTgt(o).slice(),ori:o.ori};o.blocked=false;
   setTimeout(()=>{const m=tsBotPick(o.g,tsLvl());if(!m){o.g.over=true;tsBot=false;busy=false;document.body.classList.remove('tsbt');tsSave();tsEnd();return;}
     const [d,e,ln,or]=m;o.side=e;const tg=tsTgt(o);if(e==='L'||e==='R')tg[0]=ln;else tg[1]=ln;o.ori=or;busy=false;tsRender();setMsg(TS_BOT[tsLvl()]+' bot drops it here.');busy=true;
     setTimeout(()=>{busy=false;document.body.classList.remove('tsbt');tsSwipe(d,true);},750);},500);}
@@ -722,11 +722,11 @@ function tsEnd(){const g=T().g;const r=g.sc[0]>g.sc[1]?'win':g.sc[0]<g.sc[1]?'lo
 function tsCellAt(x,y){const cells=[...$('tsGrid').children];for(const el of document.elementsFromPoint(x,y)){const i=cells.indexOf(el);if(i>=0)return [Math.floor(i/6),i%6];}return null;}
 function tsCovers(o,s,cell){const k=o.side;o.side=s;const gp=tsGhost();o.side=k;return !!(gp&&gp.c.some(([r,c])=>r===cell[0]&&c===cell[1]));}
 /* tap where you want it: aim through that square and pick the side whose swipe actually lands the domino on it */
-function tsAim(cell,keepSide){const o=T();if(!cell||!tsMine())return false;const t=tsTgt(o),b0=JSON.stringify([o.side,tsLane(o,o.side)]);t[0]=cell[0];t[1]=cell[1];
-  if(!keepSide){/* one rule: tapping a square picks its ROW; the domino comes in along that row from the nearer side (columns 0-2 from the left, 3-5 from the right) and every domino on the board slides the same way. If that side is blocked it uses the other side. Columns are reached by swiping up or down, or with the arrows above and below the board. */const fits=s=>{const k=o.side;o.side=s;const gp=tsGhost();o.side=k;return !!gp;};const order=cell[1]<=2?['L','R']:['R','L'];const hit=order.find(fits);o.tap=null;if(hit){o.side=hit;if(!tsCovers(o,hit,cell)){o.tap=cell.join();say('It slides along this row as far as it can: the dashed outline shows where it stops. Tap again to drop it.',2600);}}else say('That row is blocked from both sides. Pick another row, or swipe up or down.',2400);}
+function tsAim(cell,keepSide){const o=T();if(!cell||!tsMine())return false;const t=tsTgt(o),b0=JSON.stringify([o.side,tsLane(o,o.side)]);t[0]=cell[0];t[1]=cell[1];if(!keepSide)o.aimed=cell.slice();
+  if(!keepSide){/* one rule: a domino always slides in lengthwise. Lying flat it comes along the tapped square's ROW (from the left or right); standing up it comes along its COLUMN (from the top or bottom). Of those two ends it uses the one that lands it on the square (the nearer one if both do); if neither does, it slides in from the nearer end as far as it can. The board always shifts the same way. */const up=o.ori%2===1,[r0,c0]=cell,order=up?(r0<=2?['U','D']:['D','U']):(c0<=2?['L','R']:['R','L']);const fits=s=>{const k=o.side;o.side=s;const gp=tsGhost();o.side=k;return !!gp;};o.blocked=false;let hit=order.find(s=>tsCovers(o,s,cell)),far=false;if(!hit){hit=order.find(fits);far=!!hit;}o.tap=null;if(hit){o.side=hit;if(far){o.tap=cell.join();say('It slides along this '+(up?'column':'row')+' as far as it can: the dashed outline shows where it stops. Tap again to drop it.',2600);}}else{o.blocked=true;say(up?'That column is blocked from both ends. Pick another square, or turn it.':'That row is blocked from both sides. Pick another square, or turn it.',2400);}}
   const ch=JSON.stringify([o.side,tsLane(o,o.side)])!==b0;tsSave();tsRender();return ch;}
 function tsOnGhost(cell){const gp=tsGhost(),o=T();if(cell&&o&&o.tap===cell.join()&&gp)return true;return !!(cell&&gp&&gp.c.some(([r,c])=>r===cell[0]&&c===cell[1]));}
-function tsTurn(){const o=T();if(busy||!tsMine())return;const v=o.g.q[o.g.qi];o.ori=(o.ori+1)%4;if(v[0]===v[1]&&o.ori>=2)o.ori=0;tsFit(o);tsSave();tsRender();}
+function tsTurn(){const o=T();if(busy||!tsMine())return;const v=o.g.q[o.g.qi];o.ori=(o.ori+1)%4;if(v[0]===v[1]&&o.ori>=2)o.ori=0;tsFit(o);if(o.aimed)tsAim(o.aimed);else{tsSave();tsRender();}}
 function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
   bw.addEventListener('pointerdown',e=>{if(e.target.closest('.tsga')||busy)return;t0=[e.clientX,e.clientY];gm=tsOnGhost(tsCellAt(e.clientX,e.clientY));gmv=false;if(gm)try{bw.setPointerCapture(e.pointerId);}catch(_){}});
   bw.addEventListener('pointermove',e=>{if(!t0)return;if(gm){if(tsAim(tsCellAt(e.clientX,e.clientY),true))gmv=true;return;}
