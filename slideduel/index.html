@@ -240,8 +240,11 @@ body.tsfriend #duRace,body.tsfriend #duCard,body.tsfriend .kaDuRow{display:none!
 .frrow{display:flex;align-items:center;gap:8px;width:100%;max-width:320px}.frrow span{font:800 .85rem var(--body);white-space:nowrap}
 .frrow input{flex:1;min-width:0;font:700 16px var(--body);padding:9px 10px;border:2px solid var(--ink,#141414);border-radius:10px;background:var(--bg,#fff);color:inherit}
 .frmsg{font:700 .85rem var(--body);color:#d6343a}
-.frform{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;border:2px solid var(--ink,#141414);border-radius:16px;background:#e9e1ff;color:#141414;box-shadow:var(--shadow)}
-#frNm0{width:100%;min-width:0;font:700 16px var(--body);padding:7px 10px;border:2px solid #141414;border-radius:10px;background:#fff;color:#141414}
+.frcard{display:flex;flex-direction:column;border:2px solid var(--ink,#141414);border-radius:16px;background:#b9a2ff;color:#141414;box-shadow:var(--shadow);overflow:hidden}
+.frcard.open{grid-column:1/-1}
+.frcard .wl.frrowb{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;margin:0;width:100%;flex:1}
+.frform{display:flex;align-items:center;gap:8px;padding:0 10px 10px}
+#frNm0{flex:1;width:auto;min-width:0;font:700 16px var(--body);padding:7px 10px;border:2px solid #141414;border-radius:10px;background:#fff;color:#141414}
 .frpulse{animation:frpulse .9s ease-out 2}@keyframes frpulse{0%{box-shadow:0 0 0 0 rgba(185,162,255,.9)}100%{box-shadow:0 0 0 14px rgba(185,162,255,0)}}
 @media (prefers-reduced-motion:reduce){.frpulse{animation:none}}
 .frform[hidden]{display:none}
@@ -266,7 +269,7 @@ body.tsfriend.tswait .tsnext{opacity:.45;pointer-events:none}
 #bDuelHome,#bDuel,#duReplies{display:none!important}
 
 .frdot{display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;margin-left:4px;padding:0 4px;border-radius:999px;background:#ffd23f;color:#141414;font:900 .72rem var(--body)}
-.frform .btn{min-height:38px;padding:6px 10px;font-size:.85rem;width:100%;background:#141414!important;color:#fff!important;border-color:#141414!important}
+.frform .btn{flex:none;min-height:40px;padding:6px 14px;font-size:.9rem;background:#141414!important;color:#fff!important;border-color:#141414!important}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -916,11 +919,12 @@ async function frStart(btn){const nm=frName();if(!nm){frHomeForm(true);return;}i
   try{const code=await frRpc('vs_duel_create',{p_pid:frPid(),p_name:nm,p_seed:Math.floor(Math.random()*2e9)+1});
     try{history.replaceState(null,'',location.pathname+'?m='+code);}catch(e){}frLsS('ka-vs','1');FR=null;$('tsLay').innerHTML='';await tsFrOpen(code);}
   catch(e){say(e.message,3000);if(btn)btn.disabled=false;}}
-function frHomeForm(show){const f=$('frForm');if(!f)return;f.hidden=!show;if(show){const i=$('frNm0');i.value=frName();i.focus();}}
-function tsFrHomeRow(box){const b=document.createElement('button');b.type='button';b.className='wl frrowb';
-  b.innerHTML='<span><b>🆚 Play a friend</b><small>Take turns from anywhere · same board · most points wins</small></span><span class="go">›</span>';box.appendChild(b);
+function frHomeForm(show){const f=$('frForm');if(!f)return;f.hidden=!show;const c=$('frCard');if(c)c.classList.toggle('open',!!show);if(show){const i=$('frNm0');i.value=frName();i.focus();}}
+function tsFrHomeRow(box){const card=document.createElement('div');card.className='frcard';card.id='frCard';box.appendChild(card);
+  const b=document.createElement('button');b.type='button';b.className='wl frrowb';
+  b.innerHTML='<span><b>🆚 Play a friend</b><small>Take turns from anywhere · same board · most points wins</small></span><span class="go">›</span>';card.appendChild(b);
   const f=document.createElement('div');f.className='frform';f.id='frForm';f.hidden=true;
-  f.innerHTML='<input id="frNm0" maxlength="16" autocomplete="nickname" placeholder="Your name" aria-label="Your name, so your friend knows who you are"><button class="btn primary" id="frGo" type="button">⚔️ Start a duel</button>';box.appendChild(f);
+  f.innerHTML='<input id="frNm0" maxlength="16" autocomplete="nickname" placeholder="Your name" aria-label="Your name, so your friend knows who you are"><button class="btn primary" id="frGo" type="button">⚔️ Start</button>';card.appendChild(f);
   const l=document.createElement('div');l.className='frmine';l.id='frMine';l.hidden=true;box.appendChild(l);frMineDraw();
   b.onclick=()=>{if(frName())frStart(b);else frHomeForm(true);};
   $('frGo').onclick=()=>{const n=($('frNm0').value||'').trim().slice(0,16);if(!n){$('frNm0').focus();return;}frLsS('hd-name',JSON.stringify(n));frHomeForm(false);frStart($('frGo'));};}
@@ -957,7 +961,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('frMine
 function frTab(){if(FR&&FR.m&&tsMode!=='friend'){tsSetMode('friend');return;}if(tsMode==='friend')return;
   goHome();setTimeout(frShowRow,60);}
 /* point at Play a friend: the name form only when we don't know the player's name yet */
-function frShowRow(){const b=document.querySelector('.wl.frrowb');if(!b)return;if(!frName())frHomeForm(true);
+function frShowRow(){const b=$('frCard');if(!b)return;if(!frName())frHomeForm(true);
   b.scrollIntoView({block:'center'});b.classList.remove('frpulse');void b.offsetWidth;b.classList.add('frpulse');}
 function frTabBadge(){frMineGet().then(l=>{const b=$('tsFrB');if(!b)return;const n=l.filter(g=>g.myturn&&g.status==='play'&&!(FR&&FR.m&&g.code===FR.m.code)).length;
   b.innerHTML='Friend'+(n?' <span class="frdot">'+n+'</span>':'');b.setAttribute('aria-label',n?'Friend, '+n+' of your turns waiting':'Friend');});}
