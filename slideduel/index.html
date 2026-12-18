@@ -244,6 +244,19 @@ body.tsfriend #duRace,body.tsfriend #duCard,body.tsfriend .kaDuRow{display:none!
 .frform[hidden]{display:none}
 body.tsfriend #gTime{visibility:hidden}
 body.tsfriend.tswait .tsnext{opacity:.45;pointer-events:none}
+
+/* your duels list (home) and the Next button (friend panel) */
+.frmine{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.frmine[hidden]{display:none}
+.frmine h4{margin:4px 2px 0;font:900 .9rem var(--body);text-align:left}
+.frmine .frlink{font:800 .8rem var(--body);color:inherit;opacity:.75;text-align:center;padding:4px}
+.frg{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;border:2px solid var(--ink,#141414);border-radius:14px;background:var(--card);color:inherit;text-decoration:none;box-shadow:var(--shadow)}
+.frg span{display:flex;flex-direction:column;min-width:0;text-align:left}.frg b{font:900 .95rem var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frg small{font:600 .78rem var(--body);opacity:.7}.frg i{font:800 .78rem var(--body);font-style:normal;white-space:nowrap;opacity:.75}
+.frturn{background:#ffd23f;color:#141414!important;opacity:1!important;padding:3px 8px;border-radius:999px}
+.frmine h4 .frturn{font-size:.75rem}
+.frnext{background:#ffd23f!important;color:#141414!important;text-decoration:none;display:inline-flex;align-items:center}
+.frmore{display:block;font:700 .78rem var(--body);opacity:.7;margin-top:4px}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -877,8 +890,9 @@ function tsFrPanel(){const p=$('tsFrP');document.body.classList.toggle('tswait',
   else if(!m.joined){const sent=frLsG('vs-sent-'+m.code);h='<b>'+(sent?'👋 Waiting for your friend':'📨 Invite a friend')+'</b><span>'+(sent?'Send the link again if they missed it.':'Send this link. Whoever opens it first plays you. You can make your first move now.')+'</span><button class="btn primary" id="frInv" type="button">'+(sent?'👋 Nudge your friend':'📨 Send the link')+'</button>';}
   else if(their){h='<b>'+frEsc(opp)+'’s turn</b><span>Last move '+frAgo(m.updated)+'.'+(stale?' It has been over a day: you can skip their turn.':' You can skip their turn if it stalls for a day.')+'</span><button class="btn primary" id="frInv" type="button">👋 Nudge '+frEsc(opp)+'</button>'+(stale?'<button class="btn" id="frSkip" type="button">⏭ Skip their turn</button>':'');}
   else h='<b>Your turn vs '+frEsc(opp)+'</b><span>'+(m.moves&&m.moves.length?'Score '+FR.g.sc[0]+'–'+FR.g.sc[1]+'. ':'')+'Most points after 20 dominoes wins.</span>';
-  h+='<a class="frlink" href="/make/#mine">Your games ›</a>';
+  h+='<div id="frNext"></div><a class="frlink" href="/make/#mine">Your games ›</a>';
   p.innerHTML=h;
+  if(m.me>0&&(done||their))frNextDraw();
   const inv=$('frInv');if(inv)inv.onclick=()=>frInvite();
   const sk=$('frSkip');if(sk)sk.onclick=async()=>{sk.disabled=true;try{const nm=await frRpc('vs_duel_skip',{p_code:m.code,p_pid:frPid(),p_ver:m.ver});frTake(nm);frPing();}catch(e){say(e.message,2600);sk.disabled=false;}};
   const re=$('frRe');if(re)re.onclick=()=>frStart(re);}
@@ -897,17 +911,37 @@ function tsFrHomeRow(box){const b=document.createElement('button');b.type='butto
   b.innerHTML='<span><b>🆚 Play a friend</b><small>Take turns from anywhere · same board · most points wins</small></span><span class="go">›</span>';box.appendChild(b);
   const f=document.createElement('div');f.className='frform';f.id='frForm';f.hidden=true;
   f.innerHTML='<label class="frrow"><span>Your name</span><input id="frNm0" maxlength="16" autocomplete="nickname"></label><button class="btn primary" id="frGo" type="button">⚔️ Start a duel</button>';box.appendChild(f);
+  const l=document.createElement('div');l.className='frmine';l.id='frMine';l.hidden=true;box.appendChild(l);frMineDraw();
   b.onclick=()=>{if(frName())frStart(b);else frHomeForm(true);};
   $('frGo').onclick=()=>{const n=($('frNm0').value||'').trim().slice(0,16);if(!n){$('frNm0').focus();return;}frLsS('hd-name',JSON.stringify(n));frHomeForm(false);frStart($('frGo'));};}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tsMode==='friend'&&FR&&FR.m&&!busy&&!tsBot){clearTimeout(frPoll);frPoll=setTimeout(()=>frWatch(),10);
   frRpc('vs_get',{p_code:FR.m.code,p_pid:frPid()}).then(nm=>{if(nm&&nm.ver!==FR.m.ver&&!busy&&!tsBot)frTake(nm);}).catch(()=>{});}});
 /* a link with ?m=CODE opens that duel */
 {const code=new URLSearchParams(location.search).get('m');if(code&&/^[A-Za-z0-9]{4,10}$/.test(code)){const go=()=>{if(typeof S!=='undefined'&&typeof openLevel==='function'){tsFrOpen(code.toUpperCase());}else setTimeout(go,60);};setTimeout(go,0);}}
-window.__ts.fr=()=>FR;window.__ts.frn=()=>({n:FR&&FR.n,turn:FR&&FR.m&&FR.m.turn,me:FR&&FR.m&&FR.m.me,mv:FR&&FR.m&&(FR.m.moves||[]).length,sc:FR&&FR.g&&FR.g.sc,over:FR&&FR.g&&FR.g.over,status:FR&&FR.m&&FR.m.status,code:FR&&FR.m&&FR.m.code,pieces:FR&&FR.g&&FR.g.pieces.length});
+window.__ts.fr=()=>FR;window.__ts.frBuild=frBuild;window.__ts.frApply=frApply;window.__ts.frOpen=c=>{frLeave();frQueue=[];const go=()=>{if(busy||tsBot){setTimeout(go,120);return;}frPlaying=false;frLeave();tsFrOpen(c);};go();};window.__ts.frn=()=>({n:FR&&FR.n,turn:FR&&FR.m&&FR.m.turn,me:FR&&FR.m&&FR.m.me,mv:FR&&FR.m&&(FR.m.moves||[]).length,sc:FR&&FR.g&&FR.g.sc,over:FR&&FR.g&&FR.g.over,status:FR&&FR.m&&FR.m.status,code:FR&&FR.m&&FR.m.code,pieces:FR&&FR.g&&FR.g.pieces.length});
 
 /* /slideduel/#friend (from the hub and the Make page): show the Play a friend form, name filled in, one tap to start */
 if(location.hash==='#friend'&&!/[?&]m=/.test(location.search)){let n=0;const go=()=>{const f=document.getElementById('frForm');if(!f){if(++n<40)setTimeout(go,100);return;}
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}frHomeForm(true);f.scrollIntoView({block:'center'});};setTimeout(go,0);}
+
+/* ---------- your other duels: the list on the home screen (A) and "Next: your turn vs …" after you move (B) ---------- */
+let frMineL=null,frMineT=0,frMineP=null;
+function frMineGet(force){if(!frLsG('ka-vs'))return Promise.resolve([]);if(!force&&frMineL&&Date.now()-frMineT<20000)return Promise.resolve(frMineL);
+  if(frMineP)return frMineP;
+  frMineP=frRpc('vs_mine',{p_pid:frPid()}).then(l=>{frMineL=(Array.isArray(l)?l:[]).filter(g=>g.game==='duel');frMineT=Date.now();return frMineL;}).catch(()=>frMineL||[]).finally(()=>{frMineP=null;});return frMineP;}
+function frOppOf(g){return ((g.me===1?g.n2:g.n1)||'').slice(0,12);}
+function frMineRow(g){const ms=g.me===1?g.s1:g.s2,os=g.me===1?g.s2:g.s1,opp=frOppOf(g);
+  const st=g.myturn?'<i class="frturn">Your turn</i>':!opp?'<i>📨 Invite</i>':'<i>Their turn</i>';
+  return '<a class="frg'+(g.myturn?' my':'')+'" href="/slideduel/?m='+frEsc(g.code)+'"><span><b>⚔️ vs '+frEsc(opp||'(no one yet)')+'</b><small>'+ms+'–'+os+' · '+frAgo(g.updated_at)+'</small></span>'+st+'</a>';}
+function frMineDraw(){const box=$('frMine');if(!box)return;
+  frMineGet().then(all=>{const box=$('frMine');if(!box)return;const open=all.filter(g=>g.status==='play');if(!open.length){box.hidden=true;return;}
+    const mt=open.filter(g=>g.myturn).length,show=open.slice(0,5);
+    box.innerHTML='<h4>Your duels'+(mt?' · <span class="frturn">'+mt+' waiting on you</span>':'')+'</h4>'+show.map(frMineRow).join('')+
+      '<a class="frlink" href="/make/#mine">All your games ›</a>';box.hidden=false;});}
+function frNextDraw(){const cur=FR&&FR.m&&FR.m.code;frMineGet(true).then(all=>{const el=$('frNext');if(!el||!FR||!FR.m||FR.m.code!==cur)return;
+  const n=all.filter(g=>g.myturn&&g.status==='play'&&g.code!==cur);if(!n.length){el.innerHTML='';return;}
+  el.innerHTML='<a class="btn frnext" href="/slideduel/?m='+frEsc(n[0].code)+'">Next: your turn vs '+frEsc(frOppOf(n[0])||'a friend')+' ›</a>'+(n.length>1?'<small class="frmore">+'+(n.length-1)+' more waiting on you</small>':'');});}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('frMine')&&tsMode!=='friend'){frMineL=null;frMineDraw();}});
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}

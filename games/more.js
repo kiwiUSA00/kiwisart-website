@@ -33,6 +33,7 @@
 .kaYou .bx{background:var(--card,#fff)}
 .kaYou .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.kaYou .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid #141414;font:900 1.3rem var(--body,system-ui);color:#141414;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff)}
 .kaYou .hd b{font:900 1.2rem var(--body,system-ui)}.kaYou .hd small{display:block;opacity:.7;font-weight:700}.kaYou .x{margin-left:auto;border:0;background:none;color:inherit;font-size:1.3rem;cursor:pointer}
+.kaYou .kaYt{display:flex;flex-direction:column;gap:6px;margin-top:8px}.kaYou .kaYt a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 10px;border:2px solid currentColor;border-radius:12px;color:inherit;text-decoration:none;font:800 .9rem var(--body,system-ui)}.kaYou .kaYt small{display:block;font:600 .75rem var(--body,system-ui);opacity:.7}.kaYou .kaYt i{font-style:normal;white-space:nowrap;background:#ffd23f;color:#141414;border-radius:999px;padding:3px 8px;font:800 .75rem var(--body,system-ui)}
 .kaYou .bx{border:2px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;padding:12px;margin:0 0 10px}.kaYou h4{margin:0 0 6px;font:900 .8rem var(--body,system-ui);letter-spacing:.04em;text-transform:uppercase;opacity:.7}
 .kaYou .row{display:flex;gap:8px}.kaYou input{flex:1;min-width:0;padding:10px 12px;border:2px solid #141414;border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:#141414}
 .kaYou .bt{flex:none;padding:8px 14px;border-radius:12px;border:2px solid #141414;background:#141414;color:#fff;font:900 .88rem var(--body,system-ui);cursor:pointer}
@@ -111,7 +112,14 @@
       if (pid) fetch('https://azdlmhgpjdasrcuoboia.supabase.co/rest/v1/rpc/vs_mine', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pid: pid }) })
         .then(r => r.ok ? r.json() : []).then(l => { const e = document.getElementById('kaMineN'); if (!e || !Array.isArray(l) || !l.length) return;
           const t = l.filter(g => g.myturn).length, a = l.filter(g => g.status === 'play').length;
-          e.hidden = false; e.innerHTML = (t ? `<b>🆚 ${t} game${t === 1 ? '' : 's'} waiting on you.</b> ` : '') + `${a} game${a === 1 ? '' : 's'} in play, ${l.length - a} finished.`; }).catch(() => {});
+          e.hidden = false; e.innerHTML = (t ? `<b>🆚 ${t} game${t === 1 ? '' : 's'} waiting on you.</b> ` : '') + `${a} game${a === 1 ? '' : 's'} in play, ${l.length - a} finished.`;
+          /* the top 3 games waiting on you, each opens its game */
+          const NM = { duel: ['⚔️', 'Tally Duel', '/slideduel/?m='], showdown: ['🔠', 'LineUp Showdown', '/make/?m='], rally: ['🎲', 'Tally Rally', '/make/?m='], volley: ['🏓', 'LineUp Volley', '/make/?m='] };
+          const ws = l.filter(g => g.myturn).slice(0, 3); if (!ws.length) return;
+          const box = document.createElement('div'); box.className = 'kaYt';
+          box.innerHTML = ws.map(g => { const n = NM[g.game] || ['🆚', 'Game', '/make/?m='], opp = esc((g.me === 1 ? g.n2 : g.n1) || 'a friend'), ms = g.me === 1 ? g.s1 : g.s2, os = g.me === 1 ? g.s2 : g.s1;
+            return `<a href="${n[2]}${encodeURIComponent(g.code)}"><span>${n[0]} vs ${opp}<small>${n[1]} · ${ms}–${os}</small></span><i>Your turn ›</i></a>`; }).join('');
+          e.after(box); }).catch(() => {});
     } catch(e){} }
     const P = window.kaPlayer;
     if (P && name) P.me().then(r => { const c = document.getElementById('kaCode'); if (!c) return;
