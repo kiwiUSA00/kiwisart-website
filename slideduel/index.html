@@ -576,7 +576,7 @@ function clone(g){return JSON.parse(JSON.stringify(g));}
 function turn(g,d,e,lane,o){const t=clone(g);slide(t,d);if(!enter(t,e,lane,o))return null;const cl=clearLines(t);t.turns++;t.last=cl;return t;}
 function moves(g){const out=[];const N=g.N;
   for(const d of 'LRUD'){const t=clone(g);slide(t,d);
-    for(const e of (g.fixedEdge?{L:'R',R:'L',U:'D',D:'U'}[d]:'LRUD'))for(let o=0;o<4;o++){if(g.q[g.qi][0]===g.q[g.qi][1]&&o>=2)continue;for(let ln=0;ln<N;ln++){if(entryCells(t,e,ln,o)&&(()=>{const u=clone(t);return enter(u,e,ln,o);})())out.push([d,e,ln,o]);}}}
+    for(const e of (g.fixedEdge?{L:'R',R:'L',U:'D',D:'U'}[d]:'LRUD'))for(let o=0;o<4;o++){if(g.q[g.qi][0]===g.q[g.qi][1]&&o>=2)continue;/* dominoes always slide in lengthwise: flat along rows, standing along columns */if((o%2===1)!==(e==='U'||e==='D'))continue;for(let ln=0;ln<N;ln++){if(entryCells(t,e,ln,o)&&(()=>{const u=clone(t);return enter(u,e,ln,o);})())out.push([d,e,ln,o]);}}}
   return out;}
 root.TS={newGame,slide,enter,clearLines,turn,moves,sums,grid,clone,entryCells,shape,vals,rng};
 })(typeof window!=='undefined'?window:globalThis);
@@ -617,7 +617,7 @@ function build(){
   if(!tsBuilt){tsBuilt=true;const gr=$('tsGrid');for(let i=0;i<36;i++){const d=document.createElement('div');d.className='tsc';gr.appendChild(d);}
     for(const s of 'UDLR'){const el=$('tsg'+s);for(let i=0;i<6;i++){const b=document.createElement('button');b.className='tsga';b.type='button';b.dataset.s=s;b.dataset.i=i;
       b.setAttribute('aria-label','Bring the next domino in from the '+{U:'top',D:'bottom',L:'left',R:'right'}[s]+', lane '+(i+1));
-      b.innerHTML='<i>'+{U:'▼',D:'▲',L:'▶',R:'◀'}[s]+'</i>';b.onclick=()=>{const o=T();if(busy||!tsMine())return;o.side=s;o.blocked=false;o.aimed=null;const t=tsTgt(o);if(s==='L'||s==='R')t[0]=i;else t[1]=i;tsSave();tsRender();};el.appendChild(b);}}
+      b.innerHTML='<i>'+{U:'▼',D:'▲',L:'▶',R:'◀'}[s]+'</i>';b.onclick=()=>{const o=T();if(busy||!tsMine())return;o.side=s;tsLen(o);o.blocked=false;o.aimed=null;const t=tsTgt(o);if(s==='L'||s==='R')t[0]=i;else t[1]=i;tsSave();tsRender();};el.appendChild(b);}}
     tsBind();if(matchMedia('(hover:hover) and (pointer:fine)').matches){const sm=document.querySelector('.tsnl small');if(sm)sm.textContent='click or space to turn';}}
   $('tsLay').innerHTML='';tsRender();tsCue();tsResume();}
 /* the bot moves second: if the page opens on its turn, let it play */
@@ -673,10 +673,10 @@ function tsMsg(gp){const o=T();
   const pc=matchMedia('(hover:hover) and (pointer:fine)').matches,dir={L:'right →',R:'← left',U:'down ↓',D:'up ↑'}[o.side],key={L:'→',R:'←',U:'↓',D:'↑'}[o.side];
   return gp?(pc?'Your turn. Click a square: it slides in lengthwise and the board shifts with it. Click again to drop it. Space turns it.':'Your turn. Tap a square: it slides in lengthwise and the board shifts with it. Tap again to drop it. Tap Next to turn it.'):'No room there. Pick another square, or turn it.';}
 function tsCue(){const on=tsMine()&&T().g.turns<1;$('tsCue').classList.toggle('on',on);}
-function tsSwipe(d,bot){if(busy||!tsLive()||(tsBot&&!bot))return;const o=T();o.tap=null;o.aimed=null;o.blocked=false;const who=bot?1:0;const s=TS_OPP[d];$('tsCue').classList.remove('on');
+function tsSwipe(d,bot){if(busy||!tsLive()||(tsBot&&!bot))return;const o=T();o.tap=null;o.aimed=null;o.blocked=false;const who=bot?1:0;const s=TS_OPP[d];if(!bot){o.side=s;tsLen(o);}$('tsCue').classList.remove('on');
   const ln=tsLane(o,s);{const t=TS.clone(o.g);TS.slide(t,d);if(!(TS.entryCells(t,s,ln,o.ori)&&TS.enter(t,s,ln,o.ori))){o.side=s;tsRender();say('No room for it in that '+((s==='L'||s==='R')?'row':'column')+'. Tap another spot or turn it.',2400);return;}}
   o.side=s;if(tsMode==='daily')startPlay();
-  const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);t.pieces[n].w=who;const np=JSON.parse(JSON.stringify(t.pieces[n]));/* copy: the clear below can cut the real one */window.__ts.lastNew=np.c.map(x=>x.slice());
+  const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);t.pieces[n].w=who;const np=JSON.parse(JSON.stringify(t.pieces[n]));/* copy: the clear below can cut the real one */window.__ts.lastNew=np.c.map(x=>x.slice());window.__ts.lastSide=s;(window.__ts.log=window.__ts.log||[]).push([s,np.c.map(x=>x.slice())]);
   const r0=Math.min(...np.c.map(x=>x[0])),c0=Math.min(...np.c.map(x=>x[1]));const from={L:[r0,-3],R:[r0,7],U:[-3,c0],D:[7,c0]}[s];
   t.combo=t.cmb[who];const cl=TS.clearLines(t);t.turns++;t.cmb[who]=t.combo;if(cl){t.sc[who]+=cl.pts;cl.who=who;}
   const show=TS.clone(o.g);TS.slide(show,d);show.pieces.push(JSON.parse(JSON.stringify(np)));show.qi++;
@@ -726,11 +726,13 @@ function tsAim(cell,keepSide){const o=T();if(!cell||!tsMine())return false;const
   if(!keepSide){/* one rule: a domino always slides in lengthwise. Lying flat it comes along the tapped square's ROW (from the left or right); standing up it comes along its COLUMN (from the top or bottom). Of those two ends it uses the one that lands it on the square (the nearer one if both do); if neither does, it slides in from the nearer end as far as it can. The board always shifts the same way. */const up=o.ori%2===1,[r0,c0]=cell,order=up?(r0<=2?['U','D']:['D','U']):(c0<=2?['L','R']:['R','L']);const fits=s=>{const k=o.side;o.side=s;const gp=tsGhost();o.side=k;return !!gp;};o.blocked=false;let hit=order.find(s=>tsCovers(o,s,cell)),far=false;if(!hit){hit=order.find(fits);far=!!hit;}o.tap=null;if(hit){o.side=hit;if(far){o.tap=cell.join();say('It slides along this '+(up?'column':'row')+' as far as it can: the dashed outline shows where it stops. Tap again to drop it.',2600);}}else{o.blocked=true;say(up?'That column is blocked from both ends. Pick another square, or turn it.':'That row is blocked from both sides. Pick another square, or turn it.',2400);}}
   const ch=JSON.stringify([o.side,tsLane(o,o.side)])!==b0;tsSave();tsRender();return ch;}
 function tsOnGhost(cell){const gp=tsGhost(),o=T();if(cell&&o&&o.tap===cell.join()&&gp)return true;return !!(cell&&gp&&gp.c.some(([r,c])=>r===cell[0]&&c===cell[1]));}
-function tsTurn(){const o=T();if(busy||!tsMine())return;const v=o.g.q[o.g.qi];o.ori=(o.ori+1)%4;if(v[0]===v[1]&&o.ori>=2)o.ori=0;tsFit(o);if(o.aimed)tsAim(o.aimed);else{tsSave();tsRender();}}
+/* a domino always slides in lengthwise: if the edge changes axis, the Next domino turns a quarter to match */
+function tsLen(o){const up=o.ori%2===1,want=(o.side==='U'||o.side==='D');if(up===want)return;const v=o.g.q[o.g.qi]||[0,1];o.ori=v[0]===v[1]?(o.ori?0:1):(o.ori+1)%4;tsFit(o);}
+function tsTurn(){const o=T();if(busy||!tsMine())return;const v=o.g.q[o.g.qi];o.ori=(o.ori+1)%4;if(v[0]===v[1]&&o.ori>=2)o.ori=0;tsFit(o);tsAim((o.aimed||tsTgt(o)).slice());}
 function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
   bw.addEventListener('pointerdown',e=>{if(e.target.closest('.tsga')||busy)return;t0=[e.clientX,e.clientY];gm=tsOnGhost(tsCellAt(e.clientX,e.clientY));gmv=false;if(gm)try{bw.setPointerCapture(e.pointerId);}catch(_){}});
   bw.addEventListener('pointermove',e=>{if(!t0)return;if(gm){if(tsAim(tsCellAt(e.clientX,e.clientY),true))gmv=true;return;}
-    const dx=e.clientX-t0[0],dy=e.clientY-t0[1];if(Math.max(Math.abs(dx),Math.abs(dy))<24||busy||!tsMine())return;const d=Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'),o=T();if(o.side!==TS_OPP[d]){o.side=TS_OPP[d];tsRender();}});
+    const dx=e.clientX-t0[0],dy=e.clientY-t0[1];if(Math.max(Math.abs(dx),Math.abs(dy))<24||busy||!tsMine())return;const d=Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'),o=T();if(o.side!==TS_OPP[d]||o.blocked){o.side=TS_OPP[d];o.blocked=false;o.aimed=null;tsLen(o);tsRender();}});
   bw.addEventListener('pointerup',e=>{if(!t0)return;const dx=e.clientX-t0[0],dy=e.clientY-t0[1];t0=null;const far=Math.max(Math.abs(dx),Math.abs(dy))>=24;
     if(gm){gm=false;if(!gmv&&!far){const o=T();tsSwipe(TS_OPP[o.side]);}return;}
     if(!far){if(e.target.closest('.tscs,.tsrs'))return;tsAim(tsCellAt(e.clientX,e.clientY));return;}
