@@ -160,6 +160,13 @@ body:not(.welcoming) .welcome{display:none}
 .ox2 i{font:900 .58rem/1 var(--body);font-style:normal;color:#141414;background:#f2b300;border:1.5px solid #141414;border-radius:999px;padding:2px 4px;white-space:nowrap}
 /* row/column: what's still needed, like Tally Slide */
 .ors small,.ocs small{font:800 .66rem var(--body);color:var(--ok)}.ors .hi small,.ocs .hi small{color:var(--bad)}
+
+/* after Reveal: right / wrong on My board, missed ones on the answer */
+.od.okd .oin{outline:3.5px solid #2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.45)}
+.od.badd .oin{outline:3.5px solid #e0393e;box-shadow:0 0 0 3px rgba(224,57,62,.45)}
+.od.badd .oin::after{content:"✕";position:absolute;right:3px;top:1px;font:900 .7rem/1 var(--body);color:#e0393e}
+.od.badd .oin{position:relative}
+.od.missd .oin{outline:3.5px solid #f2b300;box-shadow:0 0 0 3px rgba(242,179,0,.5)}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -462,6 +469,10 @@ function viewBoard(){}
 function doReveal(){oDrop();}
 function oShown(){if(S.st==='rev'&&!S.viewMine)return {at:S.p.sol,z:S.p.sol.map((_,i)=>i)};if(S.st==='rev'&&S.mine)return S.mine;
   if(S.dr){const at=S.at.slice();at[S.dr.i]=oCells(S.dr);return {at,z:S.z.concat([S.dr.i]),dr:S.dr.i};}return {at:S.at,z:S.z};}
+/* after a reveal: was the player's domino i where the answer has it? (same squares, same number on each) */
+function oRight(d,i){const q=S.p.sol[i];if(!d||!q)return false;const m=x=>{const o={};o[x.a]=x.va;o[x.b]=x.a===x.b?x.va:x.vb;return o;};const A=m(d),B=m(q);return Object.keys(B).every(k=>A[k]===B[k])&&Object.keys(A).length===Object.keys(B).length;}
+function oGiven(i){return S.p.lock.includes(i)||(S.ex||[]).includes(i)||(S.hl||[]).includes(i);}
+function oRevStats(){const at=S.mine&&S.mine.at;if(!at)return null;let ok=0,bad=0,none=0;S.p.sol.forEach((_,i)=>{if(oGiven(i))return;const d=at[i];if(!d)none++;else if(oRight(d,i))ok++;else bad++;});return {ok,bad,none,tot:ok+bad+none};}
 function oCount(at,skip){const c=new Array(S.p.N).fill(0);at.forEach((d,i)=>{if(d&&i!==skip){c[d.a]++;c[d.b]++;}});return c;}
 function oSums(at){const n=S.p.n,r=new Array(n).fill(0),c=new Array(n).fill(0),rf=new Array(n).fill(0),cf=new Array(n).fill(0),need=new Array(n).fill(0),cneed=new Array(n).fill(0);
   S.p.cap.forEach((k,x)=>{need[Math.floor(x/n)]+=k;cneed[x%n]+=k;});
@@ -531,11 +542,12 @@ function render(){if(!oB)return;const p=S.p,n=p.n,cw=oB.cw,sh=oShown(),play=S.st
     el.className='od'+(fx?' fx':'')+(play&&!fx&&!fl?' live':'')+(fl?' float':'');el.dataset.i=i;el.style.zIndex=fl?60:2+zi;
     const first=d.a<d.b?d.va:d.vb,second=d.a<d.b?d.vb:d.va;el.innerHTML='<span class="oin">'+oHalf(first)+oHalf(second)+'</span>';
     if(fl){const P=oCells(S.dr).P;el.querySelectorAll('.oh')[P===Math.min(d.a,d.b)?0:1].classList.add('pivot');}
+    if(S.st==='rev'&&S.mine&&!oGiven(i)){if(S.viewMine)el.classList.add(oRight(d,i)?'okd':'badd');else if(!oRight(S.mine.at[i],i))el.classList.add('missd');}
     oPos(el,d,cw);oB.lay.appendChild(el);});
   // the upper piece on a double square sits a little raised so both pieces read
   const seen=new Array(p.N).fill(0);sh.z.forEach(i=>{const d=sh.at[i];if(!d)return;const up=[d.a,d.b].some(c=>p.cap[c]>1&&seen[c]>0);seen[d.a]++;seen[d.b]++;
     if(up&&sh.dr!==i){const el=oB.lay.querySelector('.od[data-i="'+i+'"]');if(el)el.classList.add('up');}});
-  p.stk.forEach(c=>{if(cnt[c]<2){const x=document.createElement('span');x.className='ox2';x.innerHTML='<i>'+(cnt[c]?'+1':'×2')+'</i>';x.style.left=(c%n)*cw+'px';x.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(x);}});
+  p.stk.forEach(c=>{if(play&&cnt[c]<2){const x=document.createElement('span');x.className='ox2';x.innerHTML='<i>'+(cnt[c]?'+1':'×2')+'</i>';x.style.left=(c%n)*cw+'px';x.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(x);}});
   p.stk.forEach(c=>{if(cnt[c]===1){const r=document.createElement('span');r.className='oring';r.style.left=(c%n)*cw+'px';r.style.top=Math.floor(c/n)*cw+'px';oB.lay.appendChild(r);}});
   p.stk.forEach(c=>{oB.cells[c].classList.toggle('two',cnt[c]===2);if(cnt[c]===2){let s=0;sh.at.forEach(d=>{if(d){if(d.a===c)s+=d.va;if(d.b===c)s+=d.vb;}});
     const hv=[];sh.at.forEach(d=>{if(d){if(d.a===c)hv.push(d.va);if(d.b===c)hv.push(d.vb);}});
@@ -605,7 +617,8 @@ function hintMeter(){$('hintMeter').innerHTML='Hints <b>'+S.hints+'</b>';const h
   if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';
   const c=$('oClr');if(c){c.hidden=S.st!=='play';c.disabled=!S.at||!S.at.some((d,i)=>d&&!oFixed(i));}}
 function updateUI(){hintMeter();
-  if(S.st==='rev'){setMsg(S.viewMine?'Your board when you revealed.':'The answer.'+(S.mine?' Tap My board to compare.':''));return;}
+  if(S.st==='rev'){const r=oRevStats();const sc=r&&r.tot?'You had '+r.ok+' of '+r.tot+' right'+(r.bad?', '+r.bad+' in the wrong place':'')+(r.none?', '+r.none+' not placed':'')+'. ':'';
+    setMsg(S.viewMine?sc+'Green = right, red = wrong.':'The answer. '+(S.mine?sc+'Gold edges show the ones you missed. Tap My board to compare.':''));return;}
   if(S.st!=='play'){setMsg('');return;}
   const tot=S.at.length,placed=S.at.filter(d=>d).length;
   setMsg(S.dr?'Keep tapping to spin it around that square, even past the edge. It sets itself down when you stop.':
