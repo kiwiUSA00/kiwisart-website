@@ -147,6 +147,11 @@ body:not(.welcoming) .welcome{display:none}
 .oring::after{content:"";position:absolute;inset:5px;border-radius:50%;border:3.5px dashed #f2b300;box-shadow:0 0 0 2px rgba(20,20,20,.55),inset 0 0 0 2px rgba(20,20,20,.55);animation:oringp 1.6s ease-in-out infinite}
 @keyframes oringp{50%{transform:scale(.88)}}
 #msg{text-align:center}
+
+/* Place a domino (was Hint) */
+.obar #bHint{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.obar #bHint small{font-size:.66rem;font-weight:700;opacity:.85}
+@media (max-width:340px){.obar{gap:4px}.obar .btn{padding:4px 8px;font-size:.72rem}}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -268,7 +273,7 @@ body:not(.welcoming) .welcome{display:none}
   <div class="bar obar" id="bar">
     <div class="meter"><span class="om">Time <b id="gTime">0:00</b></span><span class="om" id="hintMeter">Hints <b>0</b></span></div>
     <button class="btn" id="oClr" type="button">Clear</button>
-    <button class="btn primary" id="bHint" type="button">Hint</button>
+    <button class="btn primary" id="bHint" type="button">Place a domino</button>
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
   <div class="ovw" id="oWrap"></div>
@@ -581,7 +586,7 @@ function doHint(){const p=S.p;oDrop();const k=p.sol.findIndex((d,i)=>!oFixed(i)&
   S.at.forEach((x,i)=>{if(!x||i===k||oFixed(i))return;const ok=x.a===p.sol[i].a&&x.b===p.sol[i].b&&x.va===p.sol[i].va;if(!ok&&[x.a,x.b].some(c=>c===d.a||c===d.b))S.at[i]=null;});
   S.at[k]={...d};S.z=S.z.filter(x=>x!==k&&S.at[x]);S.z.push(k);S.hl.push(k);if(S.sel===k)S.sel=null;save();render();
   const el=oB.lay.querySelector('.od[data-i="'+k+'"]');if(el)el.classList.add('pop');say('That domino is now locked in place.',2400);oCheck();return true;}
-function hintMeter(){$('hintMeter').innerHTML='Hints <b>'+S.hints+'</b>';const hl=S.lv.h-S.hints;$('bHint').textContent=hl>0?'Hint · '+hl:'No hints';
+function hintMeter(){$('hintMeter').innerHTML='Hints <b>'+S.hints+'</b>';const hl=S.lv.h-S.hints;$('bHint').innerHTML=hl>0?'<span>Place a domino</span><small>'+hl+' left</small>':'<span>No more help</span>';$('bHint').setAttribute('aria-label',hl>0?'Place a domino, '+hl+' left':'No more help');
   $('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
   if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';
   const c=$('oClr');if(c){c.hidden=S.st!=='play';c.disabled=!S.at||!S.at.some((d,i)=>d&&!oFixed(i));}}
