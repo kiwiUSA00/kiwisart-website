@@ -245,7 +245,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
   <a class="pk" href="?g=lineup" data-g="lineup"><span class="pkart w" aria-hidden="true"><i>S</i><i class="g">A</i><i>M</i><i class="y">✨</i></span><span class="pktx"><b>LineUp</b><small>Hide a word in every row, plus a secret name on the diagonal.</small></span><span class="go">Make ›</span></a>
   <p class="pknote">Your friend gets a link. You see who solves it, and how fast.</p>
   <h2 class="pkh" id="vsH" style="margin-top:26px">Play a friend <span style="font:700 .8rem var(--body);color:var(--mute)">· take turns</span></h2>
-  <a class="pk" href="#" data-vs="rally"><span class="pkart r" aria-hidden="true">🎲</span><span class="pktx"><b>Tally Rally</b><small>Take turns placing dominoes. Finish a row or column exactly to score its total.</small></span><span class="go">Play ›</span></a>
+  <a class="pk" href="/slideduel/#friend"><span class="pkart r" aria-hidden="true">⚔️</span><span class="pktx"><b>Tally Duel</b><small>Take turns sliding dominoes onto one board. Every line you finish scores for you.</small></span><span class="go">Play ›</span></a>
   <a class="pk" href="#" data-vs="showdown"><span class="pkart r" aria-hidden="true">🔠</span><span class="pktx"><b>LineUp Showdown</b><small>Five hidden words, one board. Take turns guessing rows and claim the green squares.</small></span><span class="go">Play ›</span></a>
   <div class="panel" id="vsStart" hidden><label class="f" for="vsNm">Your name</label><input class="t" id="vsNm" maxlength="16" autocomplete="nickname" placeholder="So your friend knows it’s you">
    <div class="row" style="margin-top:10px"><button class="btn gold" id="vsGoBtn" type="button">Start</button><button class="btn" id="vsCancel" type="button">Cancel</button></div><p class="msg" id="vsStartMsg"></p></div>
@@ -330,7 +330,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
  <section id="mineView" hidden>
   <div class="mkq" aria-label="Start something new">
    <div><span class="eyebrow">✏️ Make a puzzle</span><span class="row"><a class="btn" href="?g=tally">🎲 Tally</a><a class="btn" href="?g=lineup">🔠 LineUp</a></span></div>
-   <div><span class="eyebrow">🆚 Play a friend</span><span class="row"><a class="btn" href="?vs=rally">🎲 Rally</a><a class="btn" href="?vs=showdown">🔠 Showdown</a></span></div>
+   <div><span class="eyebrow">🆚 Play a friend</span><span class="row"><a class="btn" href="/slideduel/#friend">⚔️ Duel</a><a class="btn" href="?vs=showdown">🔠 Showdown</a></span></div>
   </div>
   <p class="msg" id="mineMsg"></p>
   <h3 class="eyebrow" style="margin:6px 0 8px">🆚 Your games</h3>
@@ -969,8 +969,8 @@ $('bTell').onclick=()=>{const who=P.from?P.from+'’s':'your',hint=P.hints?' wit
 
 /* ================= PLAY A FRIEND: Tally Rally + LineUp Volley ================= */
 let VS=null, VSMAKE=null, VSPOLL=null, VSMINE=[];
-const VG={rally:'Tally Rally',volley:'LineUp Volley',showdown:'LineUp Showdown'};
-const VEM={rally:'🎲',volley:'🏓',showdown:'🔠'};
+const VG={rally:'Tally Rally',volley:'LineUp Volley',showdown:'LineUp Showdown',duel:'Tally Duel'};
+const VEM={rally:'🎲',volley:'🏓',showdown:'🔠',duel:'⚔️'};
 const PUSH_FN=SB.url+'/functions/v1/vs-push';
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function randTiling(n){const cells=new Array(n*n).fill(-1),pairs=[];
@@ -1009,13 +1009,13 @@ $('vsGoBtn').onclick=async()=>{const nm=$('vsNm').value.replace(/[<>]/g,'').trim
 async function loadVsMine(){if(!myPid())return;try{const l=await rpc('vs_mine',{p_pid:myPid()});VSMINE=Array.isArray(l)?l:[];}catch(e){return;}drawVsMine();}
 function vsRow(g){const me=g.me,on=g.n1||'Friend',tw=g.n2||'(waiting for a friend)',opp=me===1?tw:on,ms=me===1?g.s1:g.s2,os=me===1?g.s2:g.s1;
   const st=g.status==='done'?(ms>os?'🏆 You won':ms<os?'You lost':'Tie'):g.myturn?'<span class="turnpill">Your turn</span>':!g.n2?(lsG('vs-sent-'+g.code)?'👋 Nudge':'📨 Invite'):'Their turn';
-  return '<a class="vgm" href="?m='+g.code+'"><span>'+(VEM[g.game]||'')+' vs '+esc(opp)+' <small>'+VG[g.game]+' · '+ms+'–'+os+' · '+ago(g.updated_at)+'</small></span><span>'+st+'</span></a>';}
+  return '<a class="vgm" href="'+(g.game==='duel'?'/slideduel/?m=':'?m=')+g.code+'"><span>'+(VEM[g.game]||'')+' vs '+esc(opp)+' <small>'+VG[g.game]+' · '+ms+'–'+os+' · '+ago(g.updated_at)+'</small></span><span>'+st+'</span></a>';}
 function drawVsMine(){mineBarUpdate();const box=$('vsList');if(!VSMINE.length){box.innerHTML='';return;}
   const mt=VSMINE.filter(g=>g.myturn),show=(mt.length?mt:VSMINE).slice(0,3);
   box.innerHTML='<h3 class="eyebrow" style="margin:16px 0 8px">'+(mt.length?'Your turn':'Your games')+'</h3>'+show.map(vsRow).join('')+
     (VSMINE.length>show.length?'<a class="lbnote" href="#mine" style="display:block;text-align:right;color:inherit;font-weight:800">All your games ('+VSMINE.length+') ›</a>':'');}
 function drawMineGames(){const box=$('mineGames');if(!box)return;
-  if(!VSMINE.length){box.innerHTML='<p class="lbnote">No games yet. Start a <a href="?vs=rally" style="color:inherit;font-weight:800">Tally Rally</a> or a <a href="?vs=showdown" style="color:inherit;font-weight:800">LineUp Showdown</a> with a friend.</p>';return;}
+  if(!VSMINE.length){box.innerHTML='<p class="lbnote">No games yet. Start a <a href="/slideduel/#friend" style="color:inherit;font-weight:800">Tally Duel</a> or a <a href="?vs=showdown" style="color:inherit;font-weight:800">LineUp Showdown</a> with a friend.</p>';return;}
   const turn=VSMINE.filter(g=>g.myturn),wait=VSMINE.filter(g=>g.status==='play'&&!g.myturn),done=VSMINE.filter(g=>g.status==='done').slice(0,10);
   const grp=(t,l)=>l.length?'<p class="lbnote" style="margin:8px 0 6px;font-weight:800">'+t+'</p>'+l.map(vsRow).join(''):'';
   const row=g=>'<div class="vgr" data-code="'+g.code+'">'+vsRow(g)+'<div class="acts">'+(g.status==='done'?'<button class="btn gold" type="button" data-act="again">🔁 Play again</button>':'')+'<button class="btn del" type="button" data-act="del">🗑 Delete</button></div></div>';
@@ -1033,6 +1033,8 @@ $('mineGames').addEventListener('click',async e=>{const b=e.target.closest('[dat
 
 /* --- open / render a match --- */
 async function openMatch(code,quiet){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+  /* Tally Duel games live on the Tally Duel page */
+  try{const q=await rpc('vs_get',{p_code:code,p_pid:myPid()});if(q&&q.game==='duel'){location.replace('/slideduel/?m='+code);return;}}catch(e){}
   try{history.replaceState(null,'',location.pathname+'?m='+code);}catch(e){}
   ['picker','make','mineView','play'].forEach(id=>$(id).hidden=true);mTrayShow(false);$('vsView').hidden=false;$('tagline').hidden=true;$('mineBar').hidden=true;
   if(!quiet){$('vsMsg').className='msg';$('vsMsg').textContent='Loading the game…';window.scrollTo(0,0);}

@@ -1992,7 +1992,7 @@ function kDuel(A){
     draw();it.forEach(({d})=>stand(d.code).then(()=>{if(document.body.contains(w))draw();}));}
   function home(){const box=A.homeBox();if(!box)return;let b=$('bDuelHome');if(b)b.remove();
     box.querySelectorAll('.wlx').forEach(e=>e.remove());
-    [['/make/?g=tally','mk','✏️ Make a Tally','Build one for a friend'],['/make/?vs=rally','vs','🆚 Play a friend','Tally Rally · take turns']].forEach(([h,k,t,sm])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;
+    [['/make/?g=tally','mk','✏️ Make a Tally','Build one for a friend'],['/slideduel/#friend','vs','🆚 Play a friend','Tally Duel · take turns']].forEach(([h,k,t,sm])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;
       a.innerHTML='<span>'+t+'<small>'+sm+'</small></span><span class="go">›</span>';a.onclick=ev=>ev.stopPropagation();box.appendChild(a);});
     let bn=$('duBan');if(bn)bn.remove();if(!inc)return;const lv=A.levels.find(l=>l.n===inc.level);if(!lv)return;
     bn=document.createElement('div');bn.id='duBan';bn.className='duban';const s=A.status(lv.n),nm=esc(inc.name),sc=inc.race?lv.t:`${lv.t} in ${fmt(inc.secs)}${inc.hints?' · '+H(inc.hints):''}`;

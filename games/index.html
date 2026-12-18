@@ -64,7 +64,7 @@ html body .shelfsec+.shelfsec{margin-top:10px!important}
 .tcard .btn{flex:none;min-height:30px;padding:2px 12px;font-size:.8rem}
 .mine .tcard .hot{background:#2f7fd8}
 section.mine:not(.on){display:none!important}
-.tcard .hot{position:absolute;top:8px;left:8px;z-index:2;background:#141414;color:#fff;font:800 .68rem var(--body);padding:3px 8px;border-radius:999px}
+.tcard .hot{position:absolute;top:8px;left:8px;z-index:2;background:#141414;color:#fff;font:800 .68rem var(--body);padding:3px 8px;border-radius:999px}.hot.yt{background:#ffd23f;color:#141414}
 .tcard .art{position:relative}
 @media(max-width:760px){.trow{gap:12px;margin-left:-2px;margin-right:-2px}.trow .tcard{flex-basis:44%}.trow .tcard .tb{padding:9px 9px}.trow .tcard .btn{padding:2px 10px}}
 @media(max-width:340px){.tcard .tb b{font-size:.92rem}.tcard .btn{padding:2px 9px}}
@@ -171,16 +171,19 @@ section.mine:not(.on){display:none!important}
   <div class="mkh"><a class="mkhd" id="mkMain" href="/make/"><small>Make &amp; send</small><b>✏️ Make a puzzle</b><span id="mkLine">Build one. Your friend tries to solve it.</span></a>
     <span class="mkps"><a href="/make/?g=tally">🎲 Tally</a><a href="/make/?g=lineup">🔠 LineUp</a></span><span class="mkbadge" id="mkBadge" hidden></span></div>
   <div class="mkh"><a class="mkhd" href="/make/#vs"><small>Play together</small><b>🆚 Play a friend</b><span>Take turns from anywhere. Most points wins.</span></a>
-    <span class="mkps"><a href="/make/?vs=rally" id="mkRally">🎲 Rally</a><a href="/make/?vs=showdown" id="mkShow">🔠 Showdown</a></span></div>
+    <span class="mkps"><a href="/slideduel/#friend" id="mkDuel">⚔️ Duel</a><a href="/make/?vs=showdown" id="mkShow">🔠 Showdown</a></span></div>
 </div>
 <script>
-/* "Your turn" on the Make a Puzzle card for Tally Rally / LineUp Volley games */
+/* "Your turn" on the Play a friend card (Tally Duel, LineUp Showdown, old Tally Rally games) and on the Tally Duel cards */
 (function(){try{if(!localStorage.getItem('ka-vs'))return;var p=localStorage.getItem('hd-pid')||'';if(p.charAt(0)==='"')p=JSON.parse(p);if(!p)return;
  var U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
  fetch(U+'/rest/v1/rpc/vs_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:p})})
  .then(function(r){return r.ok?r.json():[];}).then(function(l){var t=(l||[]).filter(function(g){return g.myturn;});if(!t.length)return;
-  [['rally','mkRally','🎲 Rally'],['showdown','mkShow','🔠 Showdown']].forEach(function(x){var g=t.filter(function(m){return m.game===x[0];});if(!g.length)return;
-   var a=document.getElementById(x[1]);a.textContent=x[2]+' · your turn'+(g.length>1?' ('+g.length+')':'');a.classList.add('turn');a.href=g.length===1?'/make/?m='+g[0].code:'/make/#vs';});}).catch(function(){});}catch(e){}})();
+  [['duel','mkDuel','⚔️ Duel'],['showdown','mkShow','🔠 Showdown'],['rally','mkDuel','🎲 Rally']].forEach(function(x){var g=t.filter(function(m){return m.game===x[0];});if(!g.length)return;
+   var a=document.getElementById(x[1]);if(!a||a.classList.contains('turn'))return;a.textContent=x[2]+' · your turn'+(g.length>1?' ('+g.length+')':'');a.classList.add('turn');a.href=g.length===1?(x[0]==='duel'?'/slideduel/?m=':'/make/?m=')+g[0].code:'/make/#mine';});
+  /* Tally Duel cards on the hub show "Your turn" too */
+  var d=t.filter(function(m){return m.game==='duel';});if(d.length){var h=d.length===1?'/slideduel/?m='+d[0].code:'/make/#mine';
+   var mark=function(){document.querySelectorAll('a.game.slideduel,a.tcard.slideduel').forEach(function(a){a.href=h;var b=a.querySelector('.hot');if(!b){b=document.createElement('span');b.className='hot';(a.querySelector('.art')||a).appendChild(b);}b.textContent='⚔️ Your turn'+(d.length>1?' ('+d.length+')':'');b.classList.add('yt');});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();}}).catch(function(){});}catch(e){}})();
 </script>
 <script>
 /* "N new" on the Make a Puzzle card when friends have solved this player's puzzles */
@@ -280,7 +283,7 @@ section.mine:not(.on){display:none!important}
   <div class="trow" id="trendRow"></div>
   </section>
   <section class="shelfsec fam" aria-labelledby="secFam">
-  <div class="shelfh"><h2 id="secFam"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="3" fill="#fff" stroke="#141414" stroke-width="2.2"/><line x1="12" y1="8" x2="12" y2="16" stroke="#141414" stroke-width="2"/><circle cx="7" cy="12" r="1.4" fill="#141414"/><circle cx="15.5" cy="10.5" r="1.3" fill="#141414"/><circle cx="17.5" cy="13.5" r="1.3" fill="#141414"/></svg></i>The Tally family</h2><span>Five ways · swipe →</span></div>
+  <div class="shelfh"><h2 id="secFam"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="3" fill="#fff" stroke="#141414" stroke-width="2.2"/><line x1="12" y1="8" x2="12" y2="16" stroke="#141414" stroke-width="2"/><circle cx="7" cy="12" r="1.4" fill="#141414"/><circle cx="15.5" cy="10.5" r="1.3" fill="#141414"/><circle cx="17.5" cy="13.5" r="1.3" fill="#141414"/></svg></i>The Tally family</h2><span>Four ways · swipe →</span></div>
   <div class="trow" id="famRow"></div>
   </section>
   <div class="lbstripw" hidden style="display:none"><button class="lbstrip" id="lbStrip" type="button" hidden><span><b>🏆 Today’s leaders</b><span class="who" id="lbWho"></span></span><span class="go">See all ›</span></button></div>
@@ -1949,11 +1952,11 @@ const hc=()=>{const m=/^#challenges(?:=([a-z]+))?$/.exec(location.hash);if(m){co
 .chrow.turn{background:#fff6d8;color:#3a2f00}.chrow.won{background:#e3f8ea;color:#0d3b1f}
 @media (prefers-color-scheme:dark){.chrow.turn{background:#4a3d0a;color:#fff3c4}.chrow.won{background:#123d24;color:#d7f7e3}}</style>
 <script>(function(){/* Tally family row: Tally, Tally Rally (friend duel), Tally Stack, Tally Slide, Tally Duel */
-const F=[['tally','Tally','Place dominoes. Make it add up.'],['rally','Tally Rally','Duel a friend on your own Tally.'],['overlap','Tally Stack','Stack the dominoes. Make it add up.'],['slide','Tally Slide','Slide the board. Hit every total.'],['slideduel','Tally Duel','Slide the board. Beat the bot.']],row=document.getElementById('famRow');if(!row)return;
+const F=[['tally','Tally','Place dominoes. Make it add up.'],['overlap','Tally Stack','Stack the dominoes. Make it add up.'],['slide','Tally Slide','Slide the board. Hit every total.'],['slideduel','Tally Duel','Beat the bot, or duel a friend.']],row=document.getElementById('famRow');if(!row)return;
 F.forEach(([g,name,tag])=>{const src=document.querySelector('a.game.'+(g==='rally'?'tally':g));if(!src)return;
   const a=document.createElement('a');a.className='tcard '+(g==='rally'?'tally rally':g);a.href=g==='rally'?'/make/?vs=rally':src.getAttribute('href');
   const art=src.querySelector('.art').cloneNode(true);art.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-  const hot=document.createElement('span');hot.className='hot';hot.textContent=g==='slideduel'?'New · vs a bot':g==='slide'?'New':g==='rally'?'🎲 Vs a friend':'Tally';art.appendChild(hot);
+  const hot=document.createElement('span');hot.className='hot';hot.textContent=g==='slideduel'?'New · bot or friend':g==='slide'?'New':g==='rally'?'🎲 Vs a friend':'Tally';art.appendChild(hot);
   const tb=document.createElement('div');tb.className='tb';const b=document.createElement('b');b.textContent=name;const sm=document.createElement('small');sm.className='ftag';sm.textContent=tag;
   const p=document.createElement('span');p.className='btn';p.textContent=g==='rally'?'Make':'Play';tb.append(b,p);a.title=tag;a.append(art,tb);
   a.addEventListener('click',()=>{try{if(window.gtag)gtag('event','select_game',{game:name,from:'tally_family'});}catch(e){}});

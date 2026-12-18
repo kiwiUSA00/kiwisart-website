@@ -232,6 +232,18 @@ html,body{overscroll-behavior-y:contain}
 .tsyou b{color:#0f9e8a}.tsbot b{color:#e0393e}
 body.tsbt .tsp.gh .tspin{outline-color:#e0393e}
 body.tsbt .tsnext{opacity:.55}
+/* Tally Duel: play a friend */
+body.tsfriend #duRace,body.tsfriend #duCard,body.tsfriend .kaDuRow{display:none!important}
+.tsfr{margin:10px auto 0;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px 14px;background:var(--card);border:2px solid var(--ink,#141414);border-radius:16px;box-shadow:var(--shadow)}
+.tsfr b{font:900 1.05rem var(--body)}.tsfr>span{font:600 .86rem/1.35 var(--body);opacity:.8}
+.tsfr .btn{min-height:44px}.tsfr .frlink{font:800 .8rem var(--body);color:inherit;opacity:.7;margin-top:2px}
+.frrow{display:flex;align-items:center;gap:8px;width:100%;max-width:320px}.frrow span{font:800 .85rem var(--body);white-space:nowrap}
+.frrow input{flex:1;min-width:0;font:700 16px var(--body);padding:9px 10px;border:2px solid var(--ink,#141414);border-radius:10px;background:var(--bg,#fff);color:inherit}
+.frmsg{font:700 .85rem var(--body);color:#d6343a}
+.frform{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;margin-top:6px;border:2px dashed currentColor;border-radius:14px}
+.frform[hidden]{display:none}
+body.tsfriend #gTime{visibility:hidden}
+body.tsfriend.tswait .tsnext{opacity:.45;pointer-events:none}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -346,7 +358,7 @@ body.tsbt .tsnext{opacity:.55}
   <main class="play">
   <div class="bar tsbar" id="bar">
     <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
-    <span class="tsseg" role="group" aria-label="Mode"><button class="btn" id="tsDaily" type="button">Daily</button><button class="btn" id="tsPrac" type="button">Practice</button></span>
+    <span class="tsseg" role="group" aria-label="Mode"><button class="btn" id="tsDaily" type="button">Daily</button><button class="btn" id="tsPrac" type="button">Practice</button><button class="btn" id="tsFrB" type="button" hidden>Friend</button></span>
     <button class="btn primary" id="bHint" type="button">Hint</button>
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
@@ -359,6 +371,7 @@ body.tsbt .tsnext{opacity:.55}
       <div class="tscue" id="tsCue"><i class="u">˄</i><i class="d">˅</i><i class="l">‹</i><i class="r">›</i><b>Swipe any way</b></div></div>
   </div></div>
   <div class="tsnext"><div class="tsnl">Next<br><small>tap to turn</small></div><button class="tsnx" id="tsNx" type="button" aria-label="Next domino. Tap to turn it."></button><span class="tsnx tss" id="tsNx2" aria-hidden="true"></span></div>
+  <div class="tsfr" id="tsFrP" hidden></div>
   <div class="tsend" id="tsEnd" hidden><b>Duel over</b><span id="tsEndS"></span><button class="btn primary" id="tsAgain" type="button">New practice duel</button></div>
 
   <div class="ad" id="ad2"></div>
@@ -586,10 +599,10 @@ const TS_PIP=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]],TS_XY=[[
 const TS_COL={2:'#0f9e8a',4:'#f0761c',6:'#7b4fe0'};
 const tsHalf=v=>'<span class="tsh"><svg viewBox="0 0 100 100" aria-hidden="true">'+TS_PIP[v].map(k=>'<circle cx="'+TS_XY[k][0]+'" cy="'+TS_XY[k][1]+'" r="11" fill="'+(TS_COL[v]||'#141414')+'"/>').join('')+'</svg></span>';
 const TS_OPP={L:'R',R:'L',U:'D',D:'U'},TS_DW={L:'left',R:'right',U:'up',D:'down'};
-let tsMode='daily',PR=null,tsBuilt=false;
-function T(){return tsMode==='practice'?PR:S;}
+let tsMode='daily',PR=null,FR=null,tsBuilt=false;
+function T(){return tsMode==='practice'?PR:tsMode==='friend'?FR:S;}
 function tsInit(o,seed){o.g=TS.newGame(seed,6);o.g.sc=[0,0];o.g.cmb=[0,0];o.ori=0;o.lane={L:2,R:2,U:2,D:2};o.side='L';}
-function tsLvl(){return tsMode==='practice'?'medium':S.lv.n;}
+function tsLvl(){return tsMode==='practice'||tsMode==='friend'?'medium':S.lv.n;}
 function load(lv){const [st,sv]=baseState(lv);
   if(sv&&sv.g){st.g=sv.g;st.ori=sv.ori||0;st.lane=sv.lane||{L:2,R:2,U:2,D:2};st.side=sv.side||'L';}else tsInit(st,st.p);
   tsMode='daily';document.body.classList.remove('tsprac');return st;}
@@ -597,10 +610,10 @@ function saveExtra(){return {g:S.g,ori:S.ori,lane:S.lane,side:S.side};}
 function snapMine(){return null;}
 function viewBoard(){}
 function doReveal(){}
-function tsSave(){if(tsMode==='practice')ls.set(P0+'prac',PR);else save();}
+function tsSave(){if(tsMode==='friend')return;if(tsMode==='practice')ls.set(P0+'prac',PR);else save();}
 function tsLoadPR(){PR=ls.get(P0+'prac',null);if(!PR||!PR.g){PR={};tsInit(PR,Math.floor(Math.random()*2e9)+1);ls.set(P0+'prac',PR);}}
-function tsLive(){const o=T();if(!o||!o.g||o.g.over)return false;return tsMode==='practice'||S.st==='play';}
-function tsMine(){return tsLive()&&!tsBot;}
+function tsLive(){const o=T();if(!o||!o.g||o.g.over)return false;if(tsMode==='friend')return !!(FR.m&&(FR.m.status==='play'||(typeof frPlaying!=='undefined'&&frPlaying))&&FR.m.me>0);return tsMode==='practice'||S.st==='play';}
+function tsMine(){return tsLive()&&!tsBot&&(tsMode!=='friend'||tsFrMyTurn());}
 function tsCs(){const c=$('tsGrid').firstChild;return c?c.offsetWidth:44;}
 function tsTgt(o){if(!o.tgt)o.tgt=[(o.lane&&o.lane.L)||2,(o.lane&&o.lane.U)||2];return o.tgt;}
 /* the lane a domino uses when it comes in from side s: through the picked row (from left/right) or column (from top/bottom) */
@@ -621,7 +634,7 @@ function build(){
     tsBind();if(matchMedia('(hover:hover) and (pointer:fine)').matches){const sm=document.querySelector('.tsnl small');if(sm)sm.textContent='click or space to turn';}}
   $('tsLay').innerHTML='';tsRender();tsCue();tsResume();}
 /* the bot moves second: if the page opens on its turn, let it play */
-function tsResume(){const o=T();if(o&&o.g&&tsLive()&&!tsBot&&!busy&&o.g.turns%2===1)setTimeout(()=>{if(!tsBot&&!busy&&o.g.turns%2===1)tsBotGo();},600);}
+function tsResume(){if(tsMode==='friend')return;const o=T();if(o&&o.g&&tsLive()&&!tsBot&&!busy&&o.g.turns%2===1)setTimeout(()=>{if(!tsBot&&!busy&&o.g.turns%2===1)tsBotGo();},600);}
 function tsPiece(p,cls){const e=document.createElement('div');const vert=p.c.length===2&&p.c[0][1]===p.c[1][1];
   const r=Math.min(...p.c.map(x=>x[0])),c=Math.min(...p.c.map(x=>x[1]));const W=tsCs();
   e.className='tsp'+(vert?' v':'')+(cls?' '+cls:'')+((cls==='gh'||cls==='fut')?'':p.w===0?' ow0':p.w===1?' ow1':'');e.dataset.r=r;e.dataset.c=c;
@@ -637,7 +650,7 @@ function tsMove(e,to,dist,fall,delay){const d=Math.round(Math.min(390,fall?200+d
   const pin=e.querySelector('.tspin');clearTimeout(e._lt);e._lt=setTimeout(()=>{if(!pin)return;pin.classList.remove('land','landb');void pin.offsetWidth;pin.classList.add(fall?'landb':'land');},Math.max(0,dl+d-30));}
 /* the Next domino lifts out of its tray and flies to the edge it comes in from */
 function tsFly(){return 0;}
-function tsGhost(){const o=T();if(!tsLive()||o.blocked)return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
+function tsGhost(){const o=T();if(!tsLive()||o.blocked||(tsMode==='friend'&&!tsBot&&!tsFrMyTurn()))return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
 function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,lay=$('tsLay'),W=tsCs();
   const have={};lay.querySelectorAll('.tsp:not(.gh)').forEach(e=>have[e.dataset.id]=e);const keep=new Set();
   g.pieces.forEach(p=>{if(!p.c||!p.c.length)return;let e=have[p.id];const ne=tsPiece(p,anim&&anim.newId===p.id?'newp':'');
@@ -663,18 +676,20 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,
   document.querySelectorAll('.tsga').forEach(b=>b.classList.toggle('on',tsLive()&&b.dataset.s===o.side&&+b.dataset.i===tsLane(o,o.side)));
   const v=g.q[g.qi]||[0,0],vv=TS.vals(v,o.ori);const nx=$('tsNx');nx.className='tsnx'+(o.ori%2?' v':'');nx.innerHTML='<div class="tspin">'+tsHalf(vv[0])+tsHalf(vv[1])+'</div><span class="tsrot">↻</span>';
   const v2=g.q[g.qi+1]||[0,0];$('tsNx2').innerHTML='<div class="tspin">'+tsHalf(v2[0])+tsHalf(v2[1])+'</div>';
-  $('tsS').textContent=g.sc[0];$('tsL').textContent=g.sc[1];$('tsT').textContent=Math.max(0,TS_TOTAL-g.turns);$('tsB').textContent=ls.get(P0+'wins',0);
+  $('tsS').textContent=g.sc[0];$('tsL').textContent=g.sc[1];$('tsT').textContent=Math.max(0,TS_TOTAL-g.turns);$('tsB').textContent=tsMode==='friend'?tsFrWins():ls.get(P0+'wins',0);
+  {const lb=document.querySelector('.tsbot'),wb=$('tsBw');if(lb)lb.firstChild.textContent=tsMode==='friend'?tsFrOpp():'Bot';if(wb)wb.firstChild.textContent=tsMode==='friend'?'Friend wins':'Wins';}
   $('tsEnd').hidden=!(tsMode==='practice'&&g.over);if(tsMode==='practice'&&g.over)$('tsEndS').textContent='You '+g.sc[0]+' · Bot '+g.sc[1]+'. Practice is not scored.';
   if(!busy)setMsg(tsMsg(gp));}
 function tsMsg(gp){const o=T();
   if(tsMode==='daily'&&S.st!=='play')return 'Today’s duel is done: you '+S.g.sc[0]+', bot '+S.g.sc[1]+'. Try another level or Practice!';
+  if(tsMode==='friend'){const fm=tsFrMsg();if(fm)return fm;}
   if(o.g.over)return 'Game over: you '+o.g.sc[0]+', bot '+o.g.sc[1]+'.';
   if(tsBot)return TS_BOT[tsLvl()]+' bot is playing…';
   const pc=matchMedia('(hover:hover) and (pointer:fine)').matches,dir={L:'right →',R:'← left',U:'down ↓',D:'up ↑'}[o.side],key={L:'→',R:'←',U:'↓',D:'↑'}[o.side];
   return gp?(pc?'Your turn. Click a square: it slides in lengthwise and the board shifts with it. Click again to drop it. Space turns it.':'Your turn. Tap a square: it slides in lengthwise and the board shifts with it. Tap again to drop it. Tap Next to turn it.'):'No room there. Pick another square, or turn it.';}
 function tsCue(){const on=tsMine()&&T().g.turns<1;$('tsCue').classList.toggle('on',on);}
-function tsSwipe(d,bot){if(busy||!tsLive()||(tsBot&&!bot))return;const o=T();o.tap=null;o.aimed=null;o.blocked=false;const who=bot?1:0;const s=TS_OPP[d];if(!bot){o.side=s;tsLen(o);}$('tsCue').classList.remove('on');
-  const ln=tsLane(o,s);{const t=TS.clone(o.g);TS.slide(t,d);if(!(TS.entryCells(t,s,ln,o.ori)&&TS.enter(t,s,ln,o.ori))){o.side=s;tsRender();say('No room for it in that '+((s==='L'||s==='R')?'row':'column')+'. Tap another spot or turn it.',2400);return;}}
+function tsSwipe(d,bot,fl){if(busy||!tsLive()||(tsBot&&!bot)||(!bot&&tsMode==='friend'&&!tsFrMyTurn()))return;const o=T();o.tap=null;o.aimed=null;o.blocked=false;const who=bot?1:0;const s=TS_OPP[d];if(!bot){o.side=s;tsLen(o);}$('tsCue').classList.remove('on');
+  const ln=fl!=null?fl:tsLane(o,s);o.lastMv=[d,s,ln,o.ori];{const t=TS.clone(o.g);TS.slide(t,d);if(!(TS.entryCells(t,s,ln,o.ori)&&TS.enter(t,s,ln,o.ori))){o.side=s;tsRender();say('No room for it in that '+((s==='L'||s==='R')?'row':'column')+'. Tap another spot or turn it.',2400);return;}}
   o.side=s;if(tsMode==='daily')startPlay();
   const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);t.pieces[n].w=who;const np=JSON.parse(JSON.stringify(t.pieces[n]));/* copy: the clear below can cut the real one */window.__ts.lastNew=np.c.map(x=>x.slice());window.__ts.lastSide=s;(window.__ts.log=window.__ts.log||[]).push([s,np.c.map(x=>x.slice())]);
   const r0=Math.min(...np.c.map(x=>x[0])),c0=Math.min(...np.c.map(x=>x[1]));const from={L:[r0,-3],R:[r0,7],U:[-3,c0],D:[7,c0]}[s];
@@ -682,10 +697,11 @@ function tsSwipe(d,bot){if(busy||!tsLive()||(tsBot&&!bot))return;const o=T();o.t
   const show=TS.clone(o.g);TS.slide(show,d);show.pieces.push(JSON.parse(JSON.stringify(np)));show.qi++;
   busy=true;const fly=tsFly(s,np);tsEndAt=0;tsRender({newId:np.id,from,delay:fly},show);const wait=Math.max(300,tsEndAt)+40;
   {const nx=$('tsNx');nx.classList.remove('arrive');void nx.offsetWidth;nx.classList.add('arrive');}
-  setTimeout(()=>{if(cl){const nm=who?'Bot':'You';tsFlash(cl.passes[0],show);tsPop(cl);say(nm+': '+(cl.combo>1?'combo x'+cl.combo+'! +'+cl.pts:cl.chain>1?'chain! '+cl.n+' lines · +'+cl.pts:cl.n>1?cl.n+' lines at once! +'+cl.pts:'line cleared! +'+cl.pts),1800,who?'bad':'ok');}
+  setTimeout(()=>{if(cl){const nm=who?(tsMode==='friend'?tsFrOpp():'Bot'):'You';tsFlash(cl.passes[0],show);tsPop(cl);say(nm+': '+(cl.combo>1?'combo x'+cl.combo+'! +'+cl.pts:cl.chain>1?'chain! '+cl.n+' lines · +'+cl.pts:cl.n>1?cl.n+' lines at once! +'+cl.pts:'line cleared! +'+cl.pts),1800,who?'bad':'ok');}
     setTimeout(()=>{o.g=t;if(bot&&o.mine){o.side=o.mine.side;o.tgt=o.mine.tgt;o.ori=o.mine.ori;}{const nv=o.g.q[o.g.qi];if(nv&&nv[0]===nv[1]&&o.ori>=2)o.ori-=2;}
       if(o.g.turns>=TS_TOTAL||!TS.moves(o.g).length)o.g.over=true;
       tsBot=false;busy=false;tsSave();tsRender({cl,fall:!!cl});
+      if(tsMode==='friend'){tsFrAfter(bot,cl);return;}
       if(o.g.over){tsEnd();return;}
       if(!bot)tsBotGo();
     },cl?520:0);},wait);}
@@ -747,8 +763,9 @@ function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
   let lastW=0;addEventListener('resize',()=>{if(!S||busy)return;const w=tsCs();if(Math.abs(w-lastW)<0.5)return;lastW=w;$('tsLay').innerHTML='';tsRender();});setTimeout(()=>{lastW=tsCs();},0);
   /* keep swipes on the board from scrolling or pulling the page to refresh */
   bw.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();},{passive:false});}
-function tsSetMode(m){if(busy||!S)return;tsMode=m;document.body.classList.toggle('tsprac',m==='practice');
-  $('tsDaily').classList.toggle('on',m==='daily');$('tsPrac').classList.toggle('on',m==='practice');
+function tsSetMode(m){if(busy||!S)return;if(m!=='friend'&&tsMode==='friend')tsFrLeave();tsMode=m;document.body.classList.toggle('tsprac',m==='practice');document.body.classList.toggle('tsfriend',m==='friend');
+  $('tsDaily').classList.toggle('on',m==='daily');$('tsPrac').classList.toggle('on',m==='practice');$('tsFrB').classList.toggle('on',m==='friend');
+  if(m==='friend'){pause();tsFrHead();$('tsLay').innerHTML='';updateUI();tsCue();return;}
   if(m==='practice'){pause();tsLoadPR();$('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Practice</span>vs Sharp bot';}
   else{$('dayChip').innerHTML='<span class="lvtag" style="background:'+S.lv.col+'">'+S.lv.t+'</span>#'+(DAY+1);if(S.st==='play'&&S.started)resume();}
   $('tsLay').innerHTML='';updateUI();tsCue();tsResume();}
@@ -757,23 +774,140 @@ function doHint(){const o=T();if(busy||!tsLive())return false;let bs=-1e9,bm=nul
     const sc=(t.score-o.g.score)*1000-p-t.pieces.reduce((a,x)=>a+x.c.length,0)*2;if(sc>bs){bs=sc;bm=m;}}
   if(!bm)return false;const [d,e,ln,or]=bm;o.side=e;const tg=tsTgt(o);if(e==='L'||e==='R')tg[0]=ln;else tg[1]=ln;o.ori=or;tsSave();tsRender();say('Try this spot and turn, then swipe '+TS_DW[d]+'.',3200);return tsMode==='daily';}
 {const bh=$('bHint').onclick;$('bHint').onclick=()=>{if(tsMode==='practice'){doHint();return;}bh();};}
-function updateUI(){hintMeter();if(tsMode==='practice'){$('hintMeter').textContent='Practice';$('bHint').disabled=!tsLive();}
-  $('tsDaily').classList.toggle('on',tsMode==='daily');$('tsPrac').classList.toggle('on',tsMode==='practice');if(!busy)tsRender();}
+function updateUI(){hintMeter();if(tsMode==='practice'){$('hintMeter').textContent='Practice';$('bHint').disabled=!tsLive();}if(tsMode==='friend'){$('hintMeter').textContent='vs a friend';}
+  $('tsDaily').classList.toggle('on',tsMode==='daily');$('tsPrac').classList.toggle('on',tsMode==='practice');$('tsFrB').classList.toggle('on',tsMode==='friend');if(!busy)tsRender();if(tsMode==='friend')tsFrPanel();}
 function duScore(){return Math.max(0,999-((S&&S.g&&S.g.sc&&S.g.sc[0])||0));}
 function winMist(){return fmt(S.tot);}
 function winSent(){return 'You '+S.g.sc[0]+' · '+TS_BOT[S.lv.n]+' bot '+S.g.sc[1]+'. Same dominoes for everyone today.';}
 function shareText(){const r=S.g.sc[0]>S.g.sc[1]?'🏆 Won':S.g.sc[0]<S.g.sc[1]?'Lost':'Drew';return `Tally Duel ⚔️ #${DAY+1} · ${S.lv.t}\n${r} ${S.g.sc[0]}–${S.g.sc[1]} vs the ${TS_BOT[S.lv.n]} bot\n⏱ ${fmt(S.tot)}\nCan you beat it? https://kiwisart.com/slideduel/`;}
 /* no confetti unless you beat the bot */
 {const cf=confetti;confetti=function(){if(S&&S.tsRes&&S.tsRes!=='win')return;return cf.apply(this,arguments);};}
-{const sw=showWin;showWin=function(a){if(tsMode==='practice')return;const r=sw(a);const res=S.g.sc[0]>S.g.sc[1]?'win':S.g.sc[0]<S.g.sc[1]?'lose':'draw';
+{const sw=showWin;showWin=function(a){if(tsMode==='practice'||tsMode==='friend')return;const r=sw(a);const res=S.g.sc[0]>S.g.sc[1]?'win':S.g.sc[0]<S.g.sc[1]?'lose':'draw';
   $('wTitle').textContent=res==='win'?'You win!':res==='lose'?'Bot wins':'A draw';$('wEyebrow').textContent='Duel over';{const lb=$('wBest').nextElementSibling;if(lb)lb.textContent='Wins';}
   {const gp=$('gp');if(gp)gp.style.display=res==='win'?'':'none';}$('wTime').textContent=S.g.sc[0]+'–'+S.g.sc[1];$('wBest').textContent=ls.get(P0+'wins',0);
   const bd=$('wBadge');bd.className='badge'+(res==='win'?' nb':'');bd.textContent=res==='win'?'Beat the '+TS_BOT[S.lv.n]+' bot':res==='lose'?TS_BOT[S.lv.n]+' bot won':'Level';return r;};}
 {const rh=renderHome;renderHome=function(){rh();const box=$('levels');LV.forEach(l=>{const sv=saved(l);const d=box.querySelector('[data-lv='+l.n+'] small');
   if(d&&sv&&sv.st==='done'&&sv.g&&sv.g.sc)d.textContent=(sv.g.sc[0]>sv.g.sc[1]?'Won ':sv.g.sc[0]<sv.g.sc[1]?'Lost ':'Drew ')+sv.g.sc[0]+'–'+sv.g.sc[1]+' · new duel tomorrow';});
   const b=document.createElement('button');b.type='button';b.className='wl tspr';b.innerHTML='<span><b>Practice</b><small>New dominoes · Sharp bot · not scored</small></span><span class="go">›</span>';
-  b.onclick=()=>{openLevel(LV[1]);tsSetMode('practice');};box.appendChild(b);};}
+  b.onclick=()=>{openLevel(LV[1]);tsSetMode('practice');};box.appendChild(b);tsFrHomeRow(box);};}
 window.__ts={bot:()=>tsBot,pick:(g,lv)=>tsBotPick(g,lv),tap(cell){return tsAim(cell);},side:()=>T().side,ghost:()=>{const g=tsGhost();return g?g.c:null;},aim(m){const o=T();o.side=m[1];const t=tsTgt(o);if(m[1]==='L'||m[1]==='R')t[0]=m[2];else t[1]=m[2];o.ori=m[3];},lane:s=>tsLane(T(),s),get o(){return T();},swipe:tsSwipe,mode:()=>tsMode,setMode:tsSetMode,distinct:tsDistinct,busy:()=>busy};
+/* ---------- Tally Duel: play a friend (turns taken at a distance, through the vs_matches server) ----------
+   The server keeps the seed and the list of moves; each browser rebuilds the board by replaying them with the same engine.
+   You are always "0" on your screen and your friend "1"; on the server you are seat m.me (1 or 2). */
+const FR_POLL=4000,FR_SKIP_H=24;let frPoll=null,frBusy=false,frPlaying=false;
+function frLsG(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function frLsS(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function frPid(){let p=frLsG('hd-pid');if(p&&p.charAt(0)==='"'){try{p=JSON.parse(p);}catch(e){p=null;}}
+  if(!p||!/^[0-9a-f]{12,}$/.test(p)){p=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');frLsS('hd-pid',p);}return p;}
+function frName(){let v=frLsG('hd-name');if(v&&v.charAt(0)==='"'){try{v=JSON.parse(v);}catch(e){v=null;}}return (v||'').trim();}
+function frRpc(fn,body){return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign(sbHeaders(),{Authorization:'Bearer '+SB_KEY}),body:JSON.stringify(body)})
+  .then(r=>r.json().then(j=>{if(!r.ok)throw new Error((j&&j.message)||'Something went wrong');return j;}));}
+function frPing(){if(!FR||!FR.m)return;fetch(SB_URL+'/functions/v1/vs-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'ping',code:FR.m.code,pid:frPid()})}).catch(()=>{});}
+const frEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tsFrOpp(){const m=FR&&FR.m;if(!m)return 'Friend';const n=m.me===2?m.n1:m.n2;return (n||'Friend').slice(0,12);}
+function tsFrMyTurn(){const m=FR&&FR.m;return !!(m&&m.status==='play'&&m.me>0&&m.turn===m.me);}
+function tsFrWins(){return +(frLsG('ksdu1-frwins')||0);}
+function frUrl(){return 'https://kiwisart.com/play/duel/?m='+FR.m.code;}
+
+/* one move on the engine, exactly as a swipe does it (who: 0 = you, 1 = your friend) */
+function frApply(g,mv,who){if(mv.skip){const t=TS.clone(g);t.qi++;t.turns++;t.cmb[who]=0;return t;}
+  const [d,e,ln,ori]=mv.m;const t=TS.clone(g);TS.slide(t,d);const n=t.pieces.length;if(!TS.enter(t,e,ln,ori))return null;t.pieces[n].w=who;
+  t.combo=t.cmb[who];const cl=TS.clearLines(t);t.turns++;t.cmb[who]=t.combo;if(cl)t.sc[who]+=cl.pts;return t;}
+function frOver(g){return g.turns>=TS_TOTAL||!TS.moves(g).length;}
+/* build the board from the seed and every move so far */
+function frBuild(m){const o={ori:0,lane:{L:2,R:2,U:2,D:2},side:'L'};tsInit(o,m.seed);o.m=m;o.n=0;
+  for(const mv of m.moves||[]){const t=frApply(o.g,mv,mv.by===m.me?0:1);if(!t)break;o.g=t;o.n++;}
+  if(frOver(o.g)||m.status==='done')o.g.over=true;return o;}
+
+/* open a match from ?m=CODE */
+async function tsFrOpen(code){let m;try{m=await frRpc('vs_get',{p_code:code,p_pid:frPid()});}catch(e){say('Could not load that duel. Check your connection.',3000);return;}
+  if(!m||m.game!=='duel'){say('That duel link does not work any more.',3000);return;}
+  if(m.me===0&&!m.joined){openLevel(LV[1]);FR=frBuild(m);tsSetMode('friend');frAskJoin();return;}
+  openLevel(LV[1]);FR=frBuild(m);if(m.me>0)frLsS('ka-vs','1');tsSetMode('friend');frWatch();}
+function frAskJoin(){const p=$('tsFrP');p.hidden=false;const nm=frName();
+  p.innerHTML='<b>'+frEsc(FR.m.n1||'A friend')+' wants a Tally Duel!</b><span>Take turns on one board. Every line you finish scores for you.</span>'+
+    '<label class="frrow"><span>Your name</span><input id="frNm" maxlength="16" autocomplete="nickname" value="'+frEsc(nm)+'"></label><button class="btn primary" id="frJoin" type="button">⚔️ Join the duel</button><span class="frmsg" id="frMsg"></span>';
+  $('frJoin').onclick=async()=>{const n=($('frNm').value||'').trim().slice(0,16);if(!n){$('frNm').focus();return;}frLsS('hd-name',JSON.stringify(n));
+    try{const m=await frRpc('vs_join',{p_code:FR.m.code,p_pid:frPid(),p_name:n});FR=frBuild(m);frLsS('ka-vs','1');frPing();$('tsLay').innerHTML='';tsRender();tsFrPanel();frWatch();}
+    catch(e){$('frMsg').textContent=e.message;}};}
+function frLeave(){clearTimeout(frPoll);frPoll=null;}
+function tsFrLeave(){frLeave();try{const u=new URL(location.href);if(u.searchParams.has('m')){u.searchParams.delete('m');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}$('tsFrP').hidden=true;}
+function tsFrHead(){const m=FR.m;$('tsFrB').hidden=false;$('tsFrB').onclick=()=>{if(FR&&tsMode!=='friend')tsSetMode('friend');};$('dayChip').innerHTML='<span class="lvtag" style="background:#e0393e">Friend</span>vs '+frEsc(tsFrOpp());}
+
+/* after a swipe finishes on this screen: send my move, or carry on with my friend's next one */
+async function tsFrAfter(bot,cl){const o=FR;o.n++;
+  if(frOver(o.g))o.g.over=true;
+  if(bot){tsRender();if(frQueue.length){setTimeout(frPlayNext,350);return;}frPlaying=false;frSettle();return;}
+  const m=o.m,s=m.me===1?[o.g.sc[0],o.g.sc[1]]:[o.g.sc[1],o.g.sc[0]];frBusy=true;tsFrPanel();
+  try{const nm=await frRpc('vs_duel_move',{p_code:m.code,p_pid:frPid(),p_ver:m.ver,p_move:o.lastMv,p_pts:cl?cl.pts:0,p_s1:s[0],p_s2:s[1],p_done:!!o.g.over});o.m=nm;frBusy=false;frPing();}
+  catch(e){frBusy=false;say(e.message+'. Reloading the duel…',2600);setTimeout(()=>tsFrOpen(m.code),1200);return;}
+  frSettle();}
+function frSettle(){const o=FR;if(o.g.over||o.m.status==='done')frDone();tsRender();tsFrPanel();tsCue();frWatch();}
+function frDone(){const g=FR.g;g.over=true;if(FR.ended)return;FR.ended=true;const me=g.sc[0],th=g.sc[1];
+  if(me>th){const k='ksdu1-frw-'+FR.m.code;if(!frLsG(k)){frLsS(k,'1');frLsS('ksdu1-frwins',String(tsFrWins()+1));}try{confetti();}catch(e){}}
+  say(me>th?'You beat '+tsFrOpp()+' '+me+'–'+th+'!':me<th?tsFrOpp()+' wins '+th+'–'+me+'.':'A draw, '+me+' each.',4000,me<th?'bad':'ok');}
+
+/* poll the server while it's my friend's turn; play their moves on my board as they arrive */
+let frQueue=[];
+function frWatch(){clearTimeout(frPoll);const m=FR&&FR.m;if(!m||tsMode!=='friend'||m.status==='done'&&FR.n>=(m.moves||[]).length)return;
+  const slow=tsFrMyTurn()&&FR.n>=(m.moves||[]).length;/* on my turn, check now and then in case my turn was skipped */
+  frPoll=setTimeout(async()=>{if(tsMode!=='friend'||!FR)return;if(document.hidden||busy||tsBot){frWatch();return;}
+    try{const nm=await frRpc('vs_get',{p_code:FR.m.code,p_pid:frPid()});if(nm&&nm.ver!==FR.m.ver)frTake(nm);}catch(e){}frWatch();},slow?15000:FR_POLL);}
+function frTake(nm){const o=FR,had=o.n;o.m=Object.assign({},nm);frQueue=(nm.moves||[]).slice(had);tsFrHead();if(frQueue.length)frPlayNext();else{tsRender();tsFrPanel();if(nm.status==='done')frDone();}}
+function frPlayNext(){const o=FR;const mv=frQueue.shift();if(!mv){frPlaying=false;frSettle();return;}frPlaying=true;const who=mv.by===o.m.me?0:1;
+  if(mv.skip){o.g=frApply(o.g,mv,who);o.n++;say(who?tsFrOpp()+'’s turn was skipped.':'Your turn was skipped (24 hours passed).',2600);tsRender();setTimeout(frPlayNext,700);return;}
+  if(who===0){/* a move of mine made on another device */const t=frApply(o.g,mv,0);if(t)o.g=t;o.n++;$('tsLay').innerHTML='';tsRender();setTimeout(frPlayNext,50);return;}
+  const [d,e,ln,ori]=mv.m;o.mine={side:o.side,tgt:tsTgt(o).slice(),ori:o.ori};o.side=e;const tg=tsTgt(o);if(e==='L'||e==='R')tg[0]=ln;else tg[1]=ln;o.ori=ori;o.blocked=false;
+  tsBot=true;tsRender();setMsg(tsFrOpp()+' drops it here.');busy=true;
+  setTimeout(()=>{busy=false;tsSwipe(d,true,ln);},650);}
+
+/* messages and the panel under the board */
+function tsFrMsg(){const m=FR&&FR.m;if(!m)return '';if(m.me===0&&!m.joined)return 'Join to play.';if(m.me===0)return 'This duel is between two other players.';
+  if(FR.g.over||m.status==='done'){const a=FR.g.sc[0],b=FR.g.sc[1];return 'Duel over: you '+a+', '+tsFrOpp()+' '+b+'.';}
+  if(tsBot)return tsFrOpp()+' is playing…';
+  if(frBusy)return 'Sending your move…';
+  if(!tsFrMyTurn())return m.joined?'Waiting for '+tsFrOpp()+' to play…':'Waiting for a friend to join. Send them the link below.';
+  return '';}
+function frAgo(t){const s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);return s<90?'just now':s<5400?Math.round(s/60)+' min ago':s<129600?Math.round(s/3600)+' h ago':Math.round(s/86400)+' days ago';}
+function tsFrPanel(){const p=$('tsFrP');document.body.classList.toggle('tswait',tsMode==='friend'&&!!FR&&!tsFrMyTurn());if(tsMode!=='friend'||!FR||!FR.m){p.hidden=true;return;}const m=FR.m;if(m.me===0&&!m.joined)return;p.hidden=false;
+  const opp=tsFrOpp(),done=FR.g.over||m.status==='done',their=!done&&!tsFrMyTurn()&&m.me>0,stale=their&&m.joined&&(Date.now()-new Date(m.updated).getTime())>FR_SKIP_H*3600e3;
+  let h='';
+  if(m.me===0){h='<b>This duel is full</b><span>'+frEsc(m.n1||'?')+' vs '+frEsc(m.n2||'?')+' · '+m.s1+'–'+m.s2+'</span>';}
+  else if(done){const a=FR.g.sc[0],b=FR.g.sc[1];h='<b>'+(a>b?'🏆 You won':a<b?opp+' won':'A draw')+' · '+a+'–'+b+'</b><span>'+((m.moves||[]).length)+' dominoes played.</span><button class="btn primary" id="frRe" type="button">⚔️ Rematch</button>';}
+  else if(!m.joined){const sent=frLsG('vs-sent-'+m.code);h='<b>'+(sent?'👋 Waiting for your friend':'📨 Invite a friend')+'</b><span>'+(sent?'Send the link again if they missed it.':'Send this link. Whoever opens it first plays you. You can make your first move now.')+'</span><button class="btn primary" id="frInv" type="button">'+(sent?'👋 Nudge your friend':'📨 Send the link')+'</button>';}
+  else if(their){h='<b>'+frEsc(opp)+'’s turn</b><span>Last move '+frAgo(m.updated)+'.'+(stale?' It has been over a day: you can skip their turn.':' You can skip their turn if it stalls for a day.')+'</span><button class="btn primary" id="frInv" type="button">👋 Nudge '+frEsc(opp)+'</button>'+(stale?'<button class="btn" id="frSkip" type="button">⏭ Skip their turn</button>':'');}
+  else h='<b>Your turn vs '+frEsc(opp)+'</b><span>'+(m.moves&&m.moves.length?'Score '+FR.g.sc[0]+'–'+FR.g.sc[1]+'. ':'')+'Most points after 20 dominoes wins.</span>';
+  h+='<a class="frlink" href="/make/#mine">Your games ›</a>';
+  p.innerHTML=h;
+  const inv=$('frInv');if(inv)inv.onclick=()=>frInvite();
+  const sk=$('frSkip');if(sk)sk.onclick=async()=>{sk.disabled=true;try{const nm=await frRpc('vs_duel_skip',{p_code:m.code,p_pid:frPid(),p_ver:m.ver});frTake(nm);frPing();}catch(e){say(e.message,2600);sk.disabled=false;}};
+  const re=$('frRe');if(re)re.onclick=()=>frStart(re);}
+async function frInvite(){const m=FR.m,opp=m.joined?tsFrOpp():'';const text=m.joined?('Your move, '+opp+'! It’s your turn in Tally Duel.'):((frName()||'A friend')+' challenged you to a Tally Duel!');
+  frLsS('vs-sent-'+m.code,'1');
+  try{if(navigator.share){await navigator.share({title:'Tally Duel',text,url:frUrl()});tsFrPanel();return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text+' '+frUrl());say('Link copied. Paste it to your friend.',2400);}catch(e){prompt('Copy this link for your friend:',frUrl());}tsFrPanel();}
+
+/* start a new duel (from the home row, or Rematch) */
+async function frStart(btn){const nm=frName();if(!nm){frHomeForm(true);return;}if(btn)btn.disabled=true;
+  try{const code=await frRpc('vs_duel_create',{p_pid:frPid(),p_name:nm,p_seed:Math.floor(Math.random()*2e9)+1});
+    try{history.replaceState(null,'',location.pathname+'?m='+code);}catch(e){}frLsS('ka-vs','1');FR=null;$('tsLay').innerHTML='';await tsFrOpen(code);}
+  catch(e){say(e.message,3000);if(btn)btn.disabled=false;}}
+function frHomeForm(show){const f=$('frForm');if(!f)return;f.hidden=!show;if(show){const i=$('frNm0');i.value=frName();i.focus();}}
+function tsFrHomeRow(box){const b=document.createElement('button');b.type='button';b.className='wl frrowb';
+  b.innerHTML='<span><b>🆚 Play a friend</b><small>Take turns from anywhere · same board · most points wins</small></span><span class="go">›</span>';box.appendChild(b);
+  const f=document.createElement('div');f.className='frform';f.id='frForm';f.hidden=true;
+  f.innerHTML='<label class="frrow"><span>Your name</span><input id="frNm0" maxlength="16" autocomplete="nickname"></label><button class="btn primary" id="frGo" type="button">⚔️ Start a duel</button>';box.appendChild(f);
+  b.onclick=()=>{if(frName())frStart(b);else frHomeForm(true);};
+  $('frGo').onclick=()=>{const n=($('frNm0').value||'').trim().slice(0,16);if(!n){$('frNm0').focus();return;}frLsS('hd-name',JSON.stringify(n));frHomeForm(false);frStart($('frGo'));};}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tsMode==='friend'&&FR&&FR.m&&!busy&&!tsBot){clearTimeout(frPoll);frPoll=setTimeout(()=>frWatch(),10);
+  frRpc('vs_get',{p_code:FR.m.code,p_pid:frPid()}).then(nm=>{if(nm&&nm.ver!==FR.m.ver&&!busy&&!tsBot)frTake(nm);}).catch(()=>{});}});
+/* a link with ?m=CODE opens that duel */
+{const code=new URLSearchParams(location.search).get('m');if(code&&/^[A-Za-z0-9]{4,10}$/.test(code)){const go=()=>{if(typeof S!=='undefined'&&typeof openLevel==='function'){tsFrOpen(code.toUpperCase());}else setTimeout(go,60);};setTimeout(go,0);}}
+window.__ts.fr=()=>FR;window.__ts.frn=()=>({n:FR&&FR.n,turn:FR&&FR.m&&FR.m.turn,me:FR&&FR.m&&FR.m.me,mv:FR&&FR.m&&(FR.m.moves||[]).length,sc:FR&&FR.g&&FR.g.sc,over:FR&&FR.g&&FR.g.over,status:FR&&FR.m&&FR.m.status,code:FR&&FR.m&&FR.m.code,pieces:FR&&FR.g&&FR.g.pieces.length});
+
+/* /slideduel/#friend (from the hub and the Make page): show the Play a friend form, name filled in, one tap to start */
+if(location.hash==='#friend'&&!/[?&]m=/.test(location.search)){let n=0;const go=()=>{const f=document.getElementById('frForm');if(!f){if(++n<40)setTimeout(go,100);return;}
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}frHomeForm(true);f.scrollIntoView({block:'center'});};setTimeout(go,0);}
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
