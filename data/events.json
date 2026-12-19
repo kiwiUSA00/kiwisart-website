@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:06:17.731Z",
+ "updated": "2026-12-19T05:25:38.520Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -14,25 +14,13 @@
    "home": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx"
   }
  },
- "errors": [],
+ "errors": [
+  "bp: 504 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2026-12-19",
+  "bp: 504 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2026-12-29",
+  "bp: 504 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2027-01-18",
+  "bp: 504 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2027-02-17"
+ ],
  "events": [
-  {
-   "id": "permits:936858",
-   "title": "CHIPS Distribution",
-   "start": "2026-12-18T11:30:00",
-   "end": "2026-12-18T12:30:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Kensington Plaza: Kensington Plaza Church Avenue between Beverly Road and Mcdonald Avenue",
-   "summary": "",
-   "tags": [
-    "Plaza Event"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
   {
    "id": "ppa:10001093-1797667200-1797696000@www.prospectpark.org",
    "title": "Greenmarket at Grand Army Plaza",
