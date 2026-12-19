@@ -351,7 +351,7 @@ html,body{overscroll-behavior-y:contain}
     <button class="btn primary" id="bHint" type="button">Hint</button>
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
-  <div class="tsmeters"><div class="tsm">Score<b id="tsS">0</b></div><div class="tsm">Lines<b id="tsL">0</b></div><div class="tsm">Swipes<b id="tsT">0</b></div><div class="tsm" id="tsBw">Best<b id="tsB">0</b></div></div>
+  <div class="tsmeters"><div class="tsm">Score<b id="tsS">0</b></div><div class="tsm">Lines<b id="tsL">0</b></div><div class="tsm">Left<b id="tsT">60</b></div><div class="tsm" id="tsBw">Best<b id="tsB">0</b></div></div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="tsstage"><div class="tsbw" id="tsBw2">
     <div class="tscs" id="tsCs"></div><div class="tsrs" id="tsRs"></div>
@@ -370,8 +370,8 @@ html,body{overscroll-behavior-y:contain}
   <div class="eyebrow">How to play</div>
   <h2 id="howTitle">Tally, sliding</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}.hi .g{color:var(--ok);font-weight:900}.hi .r{color:var(--bad);font-weight:900}</style>
-  <p class="hi"><b>Goal:</b> make rows and columns hit the totals at their ends. A line that hits its total exactly clears and scores. Next to each total, <span class="g">−6</span> means it still needs 6, <span class="r">+2</span> means it is 2 over.</p>
-  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can.</span></li><li><span class="n">2</span><span><b>Tap a square</b>: the next domino slides in from off the board <b>lengthwise</b>: lying flat it comes along that row, standing up it comes along that column, from whichever end lands it on your square. Every domino on the board slides the same way. The dashed outline shows where it stops; <b>tap again</b> to drop it. Tap the <b>Next</b> domino to turn it (flat or standing).</span></li><li><span class="n">3</span><span>A cleared row drops everything above it down; a cleared column closes the gap from the right. A cut domino keeps its other half. Clear lines on back-to-back swipes for a <b>combo</b>: x2, x3, x4… Totals creep up, and the run ends when nothing fits.</span></li></ol>
+  <p class="hi"><b>Goal:</b> make rows and columns hit the totals at their ends. A line that hits its total exactly clears and <b>scores its total</b> (a 16 line = 16 points). Clear 2 lines at once for double, 3 for triple. Next to each total, <span class="g">−6</span> means it still needs 6, <span class="r">+2</span> means it is 2 over.</p>
+  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can.</span></li><li><span class="n">2</span><span><b>Tap a square</b>: the next domino slides in from off the board <b>lengthwise</b>: lying flat it comes along that row, standing up it comes along that column, from the open end next to your square. Every domino on the board slides the same way. The dashed outline shows where it stops; <b>tap again</b> to drop it. Tap the <b>Next</b> domino to turn it (flat or standing).</span></li><li><span class="n">3</span><span>A cleared row drops everything above it down; a cleared column closes the gap from the right. A cut domino keeps its other half. Clear lines on back-to-back swipes for a <b>combo</b>: x2, x3, x4… Totals stay between 10 and 20. A run is <b>60 dominoes</b> (it ends early if nothing fits).</span></li></ol>
   <div class="hk"><span>Dots are 0, 2, 4 or 6</span><span>Combos multiply your points</span><span>Daily counts once · Practice is free</span><span>On a computer: click twice, arrow keys swipe, space turns</span></div>
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
@@ -509,7 +509,7 @@ function newGame(seed,N,cfg){
   const tgt=()=>lo+2*Math.floor(R()*((hi-lo)/2+1));
   const q=[];for(let i=0;i<400;i++)q.push([2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0)),2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0))]);
   const tq=[];for(let i=0;i<600;i++)tq.push(tgt());
-  const g={rampT:!!cfg.rampT,ramp:cfg.ramp||0,cap:cfg.cap||30,minN:cfg.minN||1,fixedEdge:!!cfg.fixedEdge,N,pieces:[],nid:0,qi:0,q,tq,ti:0,rows:[],cols:[],score:0,lines:0,turns:0,over:false};
+  const g={lim:cfg.lim||0,rampT:!!cfg.rampT,ramp:cfg.ramp||0,cap:cfg.cap||30,minN:cfg.minN||1,fixedEdge:!!cfg.fixedEdge,N,pieces:[],nid:0,qi:0,q,tq,ti:0,rows:[],cols:[],score:0,lines:0,turns:0,over:false};
   for(let i=0;i<N;i++){g.rows.push(tq[g.ti++]);g.cols.push(tq[g.ti++]);}
   // starting pieces: drop a few by entering
   const starts=cfg.start||3;let k=0,tries=0;
@@ -553,6 +553,7 @@ function enter(g,e,lane,o,init){const N=g.N;let cells=entryCells(g,e,lane,o);if(
 function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
   for(let i=0;i<N;i++){if(rn[i]>=g.minN&&rs[i]===g.rows[i])cr.push(i);if(cn[i]>=g.minN&&cs[i]===g.cols[i])cc.push(i);}
   if(!cr.length&&!cc.length)return null;
+  const tot=cr.reduce((a,i)=>a+g.rows[i],0)+cc.reduce((a,i)=>a+g.cols[i],0);
   const gone=new Set();cr.forEach(r=>{for(let c=0;c<N;c++)gone.add(r*N+c);});cc.forEach(c=>{for(let r=0;r<N;r++)gone.add(r*N+c);});
   g.pieces.forEach(p=>{const keep=[],kv=[];p.c.forEach(([r,c],i)=>{if(!gone.has(r*N+c)){keep.push([r,c]);kv.push(p.v[i]);}});p.c=keep;p.v=kv;});
   g.pieces=g.pieces.filter(p=>p.c.length);
@@ -560,11 +561,11 @@ function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
   const dr=r=>cr.filter(x=>x>r).length,dc=c=>cc.filter(x=>x<c).length;
   g.pieces.forEach(p=>{p.c=p.c.map(([r,c])=>[r+dr(r),c-dc(c)]);});
   // totals travel with their lines; the emptied slots (top rows, right columns) get new totals
-  const nt=()=>Math.min(g.cap,g.tq[g.ti++%g.tq.length]+2*Math.floor((g.rampT?g.turns:g.lines)*g.ramp/2));
+  /* totals stay in today's 10-20 range all game (no ramp; Troy, Dec 19) */const nt=()=>Math.min(g.cap,g.tq[g.ti++%g.tq.length]);
   const keepR=g.rows.filter((t,i)=>!cr.includes(i)),keepC=g.cols.filter((t,i)=>!cc.includes(i));
   const newR=cr.map(()=>nt()),newC=cc.map(()=>nt());g.rows=newR.concat(keepR);g.cols=keepC.concat(newC);
   const n=cr.length+cc.length;g.lines+=n;
-  return {rows:cr,cols:cc,n,base:n*(n+1)/2};}
+  /* points: the totals you clear, times the number of lines cleared at once */return {rows:cr,cols:cc,n,base:tot*n};}
 // clears repeat while collapses set off more lines; a swipe that clears anything grows the combo, one that clears nothing resets it
 function clearLines(g){let all=null;for(let k=0;k<12;k++){const c=clearOnce(g);if(!c)break;
   if(!all)all={rows:[],cols:[],passes:[],n:0,chain:0,base:0};all.passes.push({rows:c.rows,cols:c.cols});all.rows.push(...c.rows);all.cols.push(...c.cols);all.n+=c.n;all.base+=c.base;all.chain++;}
@@ -573,7 +574,7 @@ function clearLines(g){let all=null;for(let k=0;k<12;k++){const c=clearOnce(g);i
 function clone(g){return JSON.parse(JSON.stringify(g));}
 // one turn: swipe d, then the next domino comes in from edge e at lane with orientation o
 function turn(g,d,e,lane,o){const t=clone(g);slide(t,d);if(!enter(t,e,lane,o))return null;const cl=clearLines(t);t.turns++;t.last=cl;return t;}
-function moves(g){const out=[];const N=g.N;
+function moves(g){const out=[];const N=g.N;if(g.lim&&g.turns>=g.lim)return out;
   for(const d of 'LRUD'){const t=clone(g);slide(t,d);
     for(const e of (g.fixedEdge?{L:'R',R:'L',U:'D',D:'U'}[d]:'LRUD'))for(let o=0;o<4;o++){if(g.q[g.qi][0]===g.q[g.qi][1]&&o>=2)continue;/* dominoes always slide in lengthwise: flat along rows, standing along columns */if((o%2===1)!==(e==='U'||e==='D'))continue;for(let ln=0;ln<N;ln++){if(entryCells(t,e,ln,o)&&(()=>{const u=clone(t);return enter(u,e,ln,o);})())out.push([d,e,ln,o]);}}}
   return out;}
@@ -586,7 +587,8 @@ const tsHalf=v=>'<span class="tsh"><svg viewBox="0 0 100 100" aria-hidden="true"
 const TS_OPP={L:'R',R:'L',U:'D',D:'U'},TS_DW={L:'left',R:'right',U:'up',D:'down'};
 let tsMode='daily',PR=null,tsBuilt=false;
 function T(){return tsMode==='practice'?PR:S;}
-function tsInit(o,seed){o.g=TS.newGame(seed,6);o.ori=0;o.lane={L:2,R:2,U:2,D:2};o.side='L';}
+/* a run is 60 dominoes (totals no longer rise, so it needs an end) */const TS_LIM=60;
+function tsInit(o,seed){o.g=TS.newGame(seed,6,{lim:TS_LIM});o.ori=0;o.lane={L:2,R:2,U:2,D:2};o.side='L';}
 function load(lv){const [st,sv]=baseState(lv);
   if(sv&&sv.g){st.g=sv.g;st.ori=sv.ori||0;st.lane=sv.lane||{L:2,R:2,U:2,D:2};st.side=sv.side||'L';}else tsInit(st,st.p);
   tsMode='daily';document.body.classList.remove('tsprac');return st;}
@@ -658,13 +660,13 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,
   document.querySelectorAll('.tsga').forEach(b=>b.classList.toggle('on',tsLive()&&b.dataset.s===o.side&&+b.dataset.i===tsLane(o,o.side)));
   const v=g.q[g.qi]||[0,0],vv=TS.vals(v,o.ori);const nx=$('tsNx');nx.className='tsnx'+(o.ori%2?' v':'');nx.innerHTML='<div class="tspin">'+tsHalf(vv[0])+tsHalf(vv[1])+'</div><span class="tsrot">↻</span>';
   const v2=g.q[g.qi+1]||[0,0];$('tsNx2').innerHTML='<div class="tspin">'+tsHalf(v2[0])+tsHalf(v2[1])+'</div>';
-  $('tsS').textContent=g.score;$('tsL').textContent=g.lines;$('tsT').textContent=g.turns;
+  $('tsS').textContent=g.score;$('tsL').textContent=g.lines;$('tsT').textContent=g.lim?Math.max(0,g.lim-g.turns):g.turns;
   const best=ls.get(P0+'bestscore',0);$('tsB').textContent=tsMode==='daily'?Math.max(best,S.st==='done'?S.g.score:0):best;
   $('tsEnd').hidden=!(tsMode==='practice'&&g.over);if(tsMode==='practice'&&g.over)$('tsEndS').textContent='Score '+g.score+' · '+g.lines+' lines in '+g.turns+' swipes. Practice is not scored.';
   if(!busy)setMsg(tsMsg(gp));}
 function tsMsg(gp){const o=T();
   if(tsMode==='daily'&&S.st!=='play')return 'Today’s run is done: score '+S.g.score+'. New dominoes tomorrow. Try Practice!';
-  if(o.g.over)return 'No more moves.';
+  if(o.g.over)return o.g.lim&&o.g.turns>=o.g.lim?'All '+o.g.lim+' dominoes played.':'No more moves.';
   const pc=matchMedia('(hover:hover) and (pointer:fine)').matches,dir={L:'right →',R:'← left',U:'down ↓',D:'up ↑'}[o.side],key={L:'→',R:'←',U:'↓',D:'↑'}[o.side];
   return gp?(pc?'Click a square: it slides in lengthwise and the board shifts with it. Click again to drop it. Space turns it.':'Tap a square: it slides in lengthwise and the board shifts with it. Tap again to drop it. Tap Next to turn it.'):'No room there. Pick another square, or turn it.';}
 function tsCue(){const on=tsLive()&&T().g.turns<1;$('tsCue').classList.toggle('on',on);}
@@ -747,7 +749,7 @@ function doHint(){const o=T();if(busy||!tsLive())return false;let bs=-1e9,bm=nul
 {const bh=$('bHint').onclick;$('bHint').onclick=()=>{if(tsMode==='practice'){doHint();return;}bh();};}
 function updateUI(){hintMeter();if(tsMode==='practice'){$('hintMeter').textContent='Practice';$('bHint').disabled=!tsLive();}
   $('tsDaily').classList.toggle('on',tsMode==='daily');$('tsPrac').classList.toggle('on',tsMode==='practice');if(!busy)tsRender();}
-function duScore(){return Math.max(0,999-((S&&S.g&&S.g.score)||0));}
+function duScore(){return Math.max(0,32000-((S&&S.g&&S.g.score)||0));}
 function winMist(){return fmt(S.tot);}
 function winSent(){return S.g.lines+' lines in '+S.g.turns+' swipes. Same dominoes for everyone today.';}
 function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} · ${S.g.lines} lines · ${S.g.turns} swipes\n⏱ ${fmt(S.tot)}\nCan you beat me? https://kiwisart.com/slide/`;}
@@ -853,7 +855,7 @@ async function loadLb(){
     rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
       const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
       const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
-      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=(999-row.putts)+' pts';sc.appendChild(b);const tm=document.createElement('small');tm.textContent=fmt(row.secs);sc.appendChild(tm);
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=(32000-row.putts)+' pts';sc.appendChild(b);const tm=document.createElement('small');tm.textContent=fmt(row.secs);sc.appendChild(tm);
       if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
       li.append(rk,nm,sc);ul.appendChild(li);});
     body.innerHTML='';body.appendChild(ul);
@@ -877,7 +879,7 @@ function duClock(){if(!S)return 0;if(S.st==='done')return S.tot;return S.secs+(d
 const duSecs=()=>Math.max(S.lv.min||1,Math.round(S.tot));
 const duH=n=>n+' hint'+(n===1?'':'s');
 const duScoreFn=(typeof duScore==='function')?duScore:null;
-const duP=n=>(999-n)+' pts';
+const duP=n=>(32000-n)+' pts';
 const duTgt=d=>d.secs==null?'not finished yet':(d.putts!=null?duP(d.putts)+' · ':'')+fmt(d.secs)+(d.hints?' · '+duH(d.hints):'');
 (function(){const st=document.createElement('style');st.textContent=`
 .durace{margin:6px auto 2px;width:100%;max-width:460px;box-sizing:border-box;padding:8px 12px;border-radius:14px;background:var(--card,#fff);border:1.5px solid var(--line,#ddd);font-size:13px;color:var(--ink,#222)}

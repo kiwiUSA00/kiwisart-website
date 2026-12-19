@@ -1935,7 +1935,7 @@ function line(it){const rows=(res[it.t]||[]).filter(r=>r.vs===it.code);if(it.hos
   if(!my){if(it.done)return {t:'Your result is on its way…',c:''};if(res[it.t]&&it.day<=DAY-2&&!others.length)return {t:'No one joined',c:'stale'};return it.day===DAY?{t:'Your turn · '+(others.length?others.length+' already played':'nobody has played yet'),c:'turn'}:{t:'You didn’t play this one',c:''};}
   if(!others.length)return res[it.t]&&it.day<=DAY-2?{t:'No one joined',c:'stale'}:{t:'Your run is in. Waiting for '+opp+'.',c:'wait'};
   const all=rows.slice().sort(by),lead=all[0],won=mine(lead);
-  const pts=r=>r.putts!=null&&(it.g==='slide'||it.g==='slideduel')?(999-r.putts)+' pts '+fmt(r.secs):r.putts!=null?r.putts+' putt'+(r.putts===1?'':'s')+' '+fmt(r.secs):null;
+  const pts=r=>r.putts!=null&&(it.g==='slide'||it.g==='slideduel')?(32000-r.putts)+' pts '+fmt(r.secs):r.putts!=null?r.putts+' putt'+(r.putts===1?'':'s')+' '+fmt(r.secs):null;
   const list=all.slice(0,3).map((r,i)=>(mine(r)?'You':esc(r.name))+' '+(pts(r)||(score?['1st','2nd','3rd'][i]:fmt(r.secs)))).join(' · ');
   return {t:(won?'🏆 You won':'🏆 '+esc(lead.name)+' won')+' · '+list,c:won?'won':''};}
 let only='';
