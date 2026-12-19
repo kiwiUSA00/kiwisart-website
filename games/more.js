@@ -36,7 +36,7 @@
 .kaYou .kaYt{display:flex;flex-direction:column;gap:6px;margin-top:8px}.kaYou .kaYt a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 10px;border:2px solid currentColor;border-radius:12px;color:inherit;text-decoration:none;font:800 .9rem var(--body,system-ui)}.kaYou .kaYt small{display:block;font:600 .75rem var(--body,system-ui);opacity:.7}.kaYou .kaYt i{font-style:normal;white-space:nowrap;background:#ffd23f;color:#141414;border-radius:999px;padding:3px 8px;font:800 .75rem var(--body,system-ui)}
 .kaYou .bx{border:2px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;padding:12px;margin:0 0 10px}.kaYou h4{margin:0 0 6px;font:900 .8rem var(--body,system-ui);letter-spacing:.04em;text-transform:uppercase;opacity:.7}
 .kaYou .row{display:flex;gap:8px}.kaYou input{flex:1;min-width:0;padding:10px 12px;border:2px solid #141414;border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:#141414}
-.kaYou .bt{flex:none;padding:8px 14px;border-radius:12px;border:2px solid #141414;background:#141414;color:#fff;font:900 .88rem var(--body,system-ui);cursor:pointer}
+.kaYou .bt{flex:none;padding:8px 14px;border-radius:12px;border:2px solid #141414;background:#141414;color:#fff;font:900 .88rem var(--body,system-ui);cursor:pointer}.bt.dice{background:#ffd23f!important;color:#141414!important;border-color:#141414!important;padding:8px 10px}
 .kaYou p{margin:6px 0 0;font-size:.85rem;line-height:1.35;opacity:.8}.kaYou .msg{min-height:1.2em;font-weight:800;opacity:1}.kaYou .ok{color:#1f8a46}.kaYou .er{color:#c0392b}
 .kaYou .code{font:900 1.4rem ui-monospace,Menlo,monospace;letter-spacing:.12em}
 .kaYou .st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.kaYou .st div{border-radius:12px;padding:8px 4px;background:color-mix(in srgb,currentColor 7%,transparent)}.kaYou .st b{display:block;font:900 1.2rem var(--body,system-ui)}.kaYou .st span{font:700 .7rem var(--body,system-ui);opacity:.7}
@@ -97,8 +97,8 @@
   <div class="bx"><h4>Your streaks</h4><div class="st"><div><b>🔥 ${s.d5}</b><span>Daily 5 streak</span></div><div><b>${s.best}</b><span>Best streak</span></div><div><b>${s.played}</b><span>Played today</span></div></div>${s.sent ? `<p>You’ve sent ${s.sent} challenge${s.sent === 1 ? '' : 's'}.</p>` : ''}</div>
   <div class="bx" id="kaMine"><h4>✏️ Your puzzles &amp; games</h4><p>${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? 'Games with friends and the puzzles you sent, all in one place.' : 'Make a puzzle for a friend, or play one in turns.'} <a href="/make/?from=you${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? '#mine' : ''}" style="color:inherit;font-weight:800">${(localStorage.getItem('ka-make-sent')||localStorage.getItem('ka-vs')) ? 'Open ›' : 'Make or play ›'}</a></p><p id="kaMineN" hidden></p></div>
   <div class="bx" id="kaChalB"><h4>🎯 Your challenges</h4><p>${chalTxt()} <a href="/games/#challenges" id="kaChalO" style="color:inherit;font-weight:800">${(window.kaChal&&window.kaChal.total)?'Open ›':'See how ›'}</a></p></div>
-  <div class="bx"><h4>Your name</h4><form class="row" id="kaNameF"><input id="kaNameI" maxlength="16" placeholder="Your name" autocomplete="nickname" value="${esc(name)}"><button class="bt" type="submit">Save</button></form>
-    <p>Friends see it on your challenges. Your scores are saved under this name too, for leaderboards later.</p><p class="msg" id="kaNameM"></p></div>
+  <div class="bx"><h4>Your name</h4><form class="row" id="kaNameF"><input id="kaNameI" maxlength="16" placeholder="Your name" autocomplete="off" value="${esc(name)}"><button class="bt dice" type="button" id="kaNameR" aria-label="Pick a new random name">🎲</button><button class="bt" type="submit">Save</button></form>
+    <p>We picked a fun name for you, so you never have to share personal info. Change it any time, or tap 🎲 for another. Friends see it on your challenges, and your scores are saved under it.</p><p class="msg" id="kaNameM"></p></div>
   <div class="bx"><h4>Your player code</h4><div id="kaCode"><p>${name ? 'Loading…' : 'You get a code after your first solve with a name.'}</p></div>
     <form class="row" id="kaLinkF" style="margin-top:8px"><input id="kaLinkI" maxlength="8" placeholder="Have a code? Link this device" autocomplete="off" autocapitalize="characters"><button class="bt" type="submit">Link</button></form><p class="msg" id="kaLinkM"></p></div>
 </div>`;
@@ -128,9 +128,13 @@
     document.getElementById('kaNameF').onsubmit = async e => { e.preventDefault(); const msg = document.getElementById('kaNameM');
       const v = String(document.getElementById('kaNameI').value || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
       if (!v){ msg.className = 'msg er'; msg.textContent = 'Type a name first.'; return; }
-      if (P && P.free){ try { const ok = await P.free(v); if (ok === false){ msg.className = 'msg er'; msg.textContent = 'That name is taken. Try another, or link your code below.'; return; } } catch(err){} }
+      if (P && P.set){ try { await P.set(v); } catch(err){ msg.className = 'msg er'; msg.textContent = /taken/i.test(err.message) ? 'That name is taken. Try another, or link your code below.' : (err.message || 'Could not save right now.'); return; } }
+      else if (P && P.free){ try { const ok = await P.free(v); if (ok === false){ msg.className = 'msg er'; msg.textContent = 'That name is taken. Try another, or link your code below.'; return; } } catch(err){} }
       ls.set('hd-name', v); msg.className = 'msg ok'; msg.textContent = 'Saved.'; track('you_name');
       const t = document.getElementById('kaYouT'); if (t) t.textContent = v; const av = m.querySelector('.av'); if (av) av.textContent = v.charAt(0).toUpperCase(); };
+    document.getElementById('kaNameR').onclick = async () => { const b = document.getElementById('kaNameR'), i = document.getElementById('kaNameI'); b.disabled = true;
+      try { const n = P && P.suggest ? await P.suggest() : ''; if (n){ i.value = n; const msg = document.getElementById('kaNameM'); msg.className = 'msg'; msg.textContent = 'Like it? Tap Save.'; } } catch(err){} b.disabled = false; track('you_dice'); };
+    if (!name && window.kaEnsureName) window.kaEnsureName().then(n => { const i = document.getElementById('kaNameI'); if (n && i && !i.value){ i.value = n; const t = document.getElementById('kaYouT'); if (t) t.textContent = n; } });
     document.getElementById('kaLinkF').onsubmit = async e => { e.preventDefault(); const msg = document.getElementById('kaLinkM'), code = String(document.getElementById('kaLinkI').value || '').trim().toUpperCase();
       if (!/^[A-Z0-9]{4,8}$/.test(code)){ msg.className = 'msg er'; msg.textContent = 'Codes are letters and numbers.'; return; }
       if (!P){ msg.className = 'msg er'; msg.textContent = 'Linking is not available right now.'; return; }

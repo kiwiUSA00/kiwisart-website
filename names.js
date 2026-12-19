@@ -12,8 +12,25 @@
     lbcss.textContent = 'html.ka-lboff #bLb,html.ka-lboff #bLbOpen,html.ka-lboff #gp,html.ka-lboff #postedNote,html.ka-lboff #mLb,html.ka-lboff #wBoard,html.ka-lboff #lbWrap,html.ka-lboff #lbModal,html.ka-lboff .lbask,html.ka-lboff [data-openboard],html.ka-lboff p.lbn,html.ka-lboff .kaAll{display:none!important}';
     (document.head || document.documentElement).appendChild(lbcss);
   }
-  /* Ask for a name once (for challenge links), since the leaderboard name box may be hidden. Resolves to '' if cancelled. */
+  /* Every player gets a fun random name (FunkyOtter27, CosmicPickle8) on their first visit, so scores post without asking for personal info. Change it in the 👤 You sheet. */
+  function getName(){ try { var v = localStorage.getItem('hd-name') || ''; if (v.charAt(0) === '"') v = JSON.parse(v); return String(v || ''); } catch(e){ return ''; } }
+  function ensurePid(){ var p = pid(); if (p && /^[0-9a-f]{12,}$/.test(p)) return p;
+    try { p = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(function(b){ return b.toString(16).padStart(2,'0'); }).join(''); localStorage.setItem('hd-pid', JSON.stringify(p)); return p; } catch(e){ return ''; } }
+  var namePending = null;
+  window.kaEnsureName = function(){
+    var have = getName(); if (have) return Promise.resolve(have);
+    if (namePending) return namePending;
+    var p = ensurePid(); if (!p) return Promise.resolve('');
+    namePending = rpc('name_new', { p_pid: p }).then(function(n){ n = String(n || '').slice(0,16); if (n && !getName()) { try { localStorage.setItem('hd-name', n); } catch(e){}
+        document.querySelectorAll('#nm,#lbName,#gpName').forEach(function(i){ if (!i.value) i.value = n; });
+        try { window.dispatchEvent(new CustomEvent('ka-name', { detail: n })); } catch(e){} }
+      return getName(); }).catch(function(){ namePending = null; return ''; });
+    return namePending; };
+  setTimeout(function(){ window.kaEnsureName(); }, 400);
+  /* Asked for a name (challenge links): use the player's name; only if that fails (offline) ask. Resolves to '' if cancelled. */
   window.kaAskName = function(){
+    return window.kaEnsureName().then(function(n){ return n || askName(); }); };
+  function askName(){
     return new Promise(function(done){
       var old = document.getElementById('kaAsk'); if (old) old.remove();
       var m = document.createElement('div'); m.id = 'kaAsk';
@@ -30,14 +47,15 @@
       f.onsubmit = function(e){ e.preventDefault(); var v = String(inp.value || '').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16); if (!v){ inp.focus(); return; } close(v); };
       m.addEventListener('click', function(e){ if (e.target === m || (e.target.dataset && e.target.dataset.x)) close(''); });
     });
-  };
+  }
   function cfg(){ var C = window.TALLY_CONFIG || {}; return { url: (C.url || 'https://azdlmhgpjdasrcuoboia.supabase.co').replace(/\/$/, ''), key: C.key || 'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv' }; }
   function pid(){ try { var v = localStorage.getItem('hd-pid') || ''; if (v.charAt(0) === '"') { try { v = JSON.parse(v); } catch(e){} } return String(v); } catch(e){ return ''; } }
   var realFetch = window.fetch.bind(window);
   function rpc(fn, body){ var c = cfg(); return realFetch(c.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error((j && j.message) || 'Something went wrong'); return j; }); }); }
   window.kaPlayer = { me: function(){ return rpc('my_player', { p_pid: pid() }).then(function(a){ return a && a[0] || null; }); },
-    free: function(name){ return rpc('name_free', { p_pid: pid(), p_name: name }); }, link: function(code){ return rpc('link_device', { p_pid: pid(), p_code: code }).then(function(a){ var n = a && a[0] && a[0].name; if (n) { try { localStorage.setItem('hd-name', n); } catch(e){} } return n; }); } };
+    free: function(name){ return rpc('name_free', { p_pid: pid(), p_name: name }); },
+    set: function(name){ return rpc('name_set', { p_pid: ensurePid(), p_name: name }); }, suggest: function(){ return rpc('name_suggest', {}); }, link: function(code){ return rpc('link_device', { p_pid: pid(), p_code: code }).then(function(a){ var n = a && a[0] && a[0].name; if (n) { try { localStorage.setItem('hd-name', n); } catch(e){} } return n; }); } };
 
   var css = '.kaN{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,20,35,.6);padding:16px;font-family:system-ui,-apple-system,sans-serif}'+
     '.kaN .b{width:min(100%,360px);background:#fff;color:#141414;border:2.5px solid #141414;border-radius:20px;padding:18px 16px;box-shadow:0 5px 0 #141414}'+
@@ -154,7 +172,23 @@
     a.addEventListener('click', function(){ try { if (window.gtag) gtag('event', 'challenge_results', { game: g }); } catch(e){} });
     w.appendChild(a); }
   var addT = 0;
-  function watch(){ addShare(); addAll(); addResults(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(function(){ addAll(); addResults(); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
+  /* Name boxes: once the player has a name, show "Playing as FunkyOtter27 · Change" instead of an empty box */
+  function compactNames(){ var n = getName(); if (!n) return;
+    document.querySelectorAll('input[autocomplete="nickname"]').forEach(function(i){
+      if (i.id === 'kaAskIn' || i.dataset.kaNm) return; if (i.closest('#gp,.lbf,#lbForm')) return;
+      i.dataset.kaNm = '1'; if (!i.value) i.value = n; if (i.value !== n) return;
+      var lab = i.closest('label') || (i.id && document.querySelector('label[for="' + i.id + '"]'));
+      var chip = document.createElement('p'); chip.className = 'kaNmChip';
+      chip.innerHTML = 'Playing as <b></b> · <button type="button">Change</button>'; chip.querySelector('b').textContent = n;
+      chip.style.cssText = 'margin:6px 0;font:700 .85rem/1.3 inherit;opacity:.85;text-align:inherit';
+      var bt = chip.querySelector('button'); bt.style.cssText = 'border:0;background:none;padding:2px 4px;font:inherit;font-weight:900;text-decoration:underline;color:inherit;cursor:pointer';
+      var hide = [i]; if (lab && lab !== i) hide = lab.contains(i) ? [lab] : [lab, i];
+      hide.forEach(function(e){ e.dataset.kaWas = e.style.display; e.style.display = 'none'; });
+      (hide[0]).parentNode.insertBefore(chip, hide[0]);
+      bt.onclick = function(){ hide.forEach(function(e){ e.style.display = e.dataset.kaWas || ''; }); chip.remove(); try { i.focus(); i.select(); } catch(e){} };
+    }); }
+  window.addEventListener('ka-name', function(){ setTimeout(compactNames, 0); });
+  function watch(){ addShare(); addAll(); addResults(); compactNames(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(function(){ addAll(); addResults(); compactNames(); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
   /* cross-promotion and the player sheet: load the game catalog, then /games/more.js (after the page itself) */
   function loadMore(){ if (window.__kaMoreLoad) return; window.__kaMoreLoad = true;
