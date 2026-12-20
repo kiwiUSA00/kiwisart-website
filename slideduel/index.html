@@ -549,7 +549,7 @@ function newGame(seed,N,cfg){
   const tgt=()=>lo+2*Math.floor(R()*((hi-lo)/2+1));
   const q=[];for(let i=0;i<400;i++)q.push([2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0)),2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0))]);
   const tq=[];for(let i=0;i<600;i++)tq.push(tgt());
-  const g={x2:cfg.x2||0,lim:cfg.lim||0,rampT:!!cfg.rampT,ramp:cfg.ramp||0,cap:cfg.cap||30,minN:cfg.minN||1,fixedEdge:!!cfg.fixedEdge,N,pieces:[],nid:0,qi:0,q,tq,ti:0,rows:[],cols:[],score:0,lines:0,turns:0,over:false};
+  const g={x2:cfg.x2||0,chainB:cfg.chain||0,held:null,holdUsed:false,lim:cfg.lim||0,rampT:!!cfg.rampT,ramp:cfg.ramp||0,cap:cfg.cap||30,minN:cfg.minN||1,fixedEdge:!!cfg.fixedEdge,N,pieces:[],nid:0,qi:0,q,tq,ti:0,rows:[],cols:[],score:0,lines:0,turns:0,over:false};
   for(let i=0;i<N;i++){g.rows.push(tq[g.ti++]);g.cols.push(tq[g.ti++]);}
   // starting pieces: drop a few by entering
   const starts=cfg.start||3;let k=0,tries=0;
@@ -611,16 +611,19 @@ function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
 // clears repeat while collapses set off more lines; a swipe that clears anything grows the combo, one that clears nothing resets it
 function clearLines(g){let all=null;for(let k=0;k<12;k++){const c=clearOnce(g);if(!c)break;
   if(!all)all={rows:[],cols:[],passes:[],n:0,chain:0,base:0};all.passes.push({rows:c.rows,cols:c.cols});all.rows.push(...c.rows);all.cols.push(...c.cols);all.n+=c.n;all.base+=c.base;all.chain++;}
-  if(all){g.combo=(g.combo||0)+1;all.combo=g.combo;all.pts=all.base*g.combo;g.score+=all.pts;g.lastPts=all.pts;}else g.combo=0;
+  if(all){g.combo=(g.combo||0)+1;all.combo=g.combo;all.pts=all.base*g.combo;/* Levels 8+: a chain (clears set off by other clears) scores ×1.5 */if(g.chainB&&all.chain>1){all.pts=Math.round(all.pts*1.5);all.chainB=1;}g.score+=all.pts;g.lastPts=all.pts;}else g.combo=0;
   return all;}
 function clone(g){return JSON.parse(JSON.stringify(g));}
 // one turn: swipe d, then the next domino comes in from edge e at lane with orientation o
-function turn(g,d,e,lane,o){const t=clone(g);slide(t,d);if(!enter(t,e,lane,o))return null;const cl=clearLines(t);t.turns++;t.last=cl;return t;}
+function turn(g,d,e,lane,o){const t=clone(g);slide(t,d);if(!enter(t,e,lane,o))return null;const cl=clearLines(t);t.turns++;t.holdUsed=false;t.last=cl;return t;}
 function moves(g){const out=[];const N=g.N;if(g.lim&&g.turns>=g.lim)return out;
   for(const d of 'LRUD'){const t=clone(g);slide(t,d);
     for(const e of (g.fixedEdge?{L:'R',R:'L',U:'D',D:'U'}[d]:'LRUD'))for(let o=0;o<4;o++){if(g.q[g.qi][0]===g.q[g.qi][1]&&o>=2)continue;/* dominoes always slide in lengthwise: flat along rows, standing along columns */if((o%2===1)!==(e==='U'||e==='D'))continue;for(let ln=0;ln<N;ln++){if(entryCells(t,e,ln,o)&&(()=>{const u=clone(t);return enter(u,e,ln,o);})())out.push([d,e,ln,o]);}}}
   return out;}
-root.TS={newGame,slide,enter,clearLines,turn,moves,sums,grid,clone,entryCells,shape,vals,rng};
+/* Levels 6+: Hold keeps the Next domino aside (or swaps it with the held one); once per placement */
+function hold(g){if(g.holdUsed||g.over)return false;const v=g.q[g.qi];if(!v)return false;
+  if(g.held==null){g.held=v;g.qi++;}else{const h=g.held;g.held=v;g.q[g.qi]=h;}g.holdUsed=true;return true;}
+root.TS={hold,newGame,slide,enter,clearLines,turn,moves,sums,grid,clone,entryCells,shape,vals,rng};
 })(typeof window!=='undefined'?window:globalThis);
 /* ---------- Tally Duel: page ---------- */
 const TS_TOTAL=20,TS_BOT={easy:'Rookie',medium:'Sharp',hard:'Shark'};let tsBot=false;
