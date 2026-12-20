@@ -54,6 +54,29 @@
 .kaPromo a .a{width:100%;aspect-ratio:13/10;border-radius:12px;border:2px solid var(--ink,#141414);display:grid;place-items:center;overflow:hidden;box-sizing:border-box}
 .kaPromo a .a .kaArt{width:100%}
 .kaPromo a b{font:900 .78rem var(--body,system-ui,sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kaFin{gap:6px!important;row-gap:6px!important;padding-top:14px!important;padding-bottom:14px!important}
+.kaFin>*{margin-top:0!important;margin-bottom:0!important}
+.kaFin h2{font-size:1.3rem!important;line-height:1.1!important}
+.kaFin .eyebrow{font-size:.64rem!important}
+.kaFin .big,.kaFin .cwrap .big{font-size:2.3rem!important;line-height:1!important}
+.kaFin .badge{font-size:.66rem!important;padding:2px 10px!important}
+.kaFin .cwrap{gap:6px!important}
+.kaFin .cstats{gap:6px!important}.kaFin .cstat{padding:5px 4px!important;border-radius:10px!important}
+.kaFin .cstat b{font-size:1.15rem!important;line-height:1.15!important}.kaFin .cstat span{font-size:.56rem!important}
+.kaFin .btn{min-height:38px!important;padding:6px 10px!important;font-size:.88rem!important}
+.kaFin .acts{gap:6px!important;margin:2px 0 0!important}
+.kaFin .kaFinRow,.kaFin .kaNext,.kaFin .kaPromo,.kaFin .acts{width:100%!important;align-self:stretch!important;box-sizing:border-box}
+.kaFin .kaFinRow{margin:0!important;gap:6px}
+.kaFin .kaFinRow button{flex-direction:row;justify-content:center;gap:6px;padding:6px 4px;border-radius:12px;font-size:.8rem;min-height:36px}
+.kaFin .kaFinRow button i{font-size:1rem}
+.kaFin .kaNext{margin:4px 0 0!important}.kaFin .kaNext h4,.kaFin .kaPromo h4{margin:0 0 4px!important;font-size:.64rem!important}
+.kaFin .kaNc{padding:3px 6px 3px 3px;border-radius:12px;gap:6px}.kaFin .kaNc .a{width:32px;height:32px;border-radius:8px}
+.kaFin .kaNc b{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kaFin .kaNc small{font-size:.62rem}
+.kaFin .kaPromo{margin:4px 0 0!important;padding:6px 8px 8px;border-radius:12px}
+.kaFin .kaPromo .kaPg{gap:6px}.kaFin .kaPromo a{gap:2px}
+.kaFin .kaPromo a .a{width:100%;height:40px;aspect-ratio:auto;border-radius:9px}.kaFin .kaPromo a .a .kaArt{width:62%}
+.kaFin .kaPromo a b{font-size:.72rem}
+.kaFin .ducard:empty,.kaFin #duelWrap:empty,.kaFin .lbwrap:empty{display:none!important}
 @media (prefers-color-scheme:dark){.kaFinRow button{border-color:#c8d3e6}.kaPromo a .a{border-color:#c8d3e6}}
 @media (prefers-color-scheme:dark){.kaNc{border-color:#c8d3e6}.kaYou .bt{background:#eef3fa;color:#0f1b2e;border-color:#eef3fa}}`;
   const st = document.createElement('style'); st.id = 'kaMoreCss'; st.textContent = css; document.head.appendChild(st);
