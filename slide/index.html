@@ -293,6 +293,33 @@ body.tslook .tscombo{background:var(--lvC)}
 .tslvm{overflow:hidden}
 .tsrain{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;z-index:61;pointer-events:none;animation:tsrain 2.4s linear forwards}
 @keyframes tsrain{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),105vh) rotate(var(--rt))}}
+
+/* ---------- domino play extras ---------- */
+.tsc.nr{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--lvC,#2fbf71) 70%,transparent),inset 0 3px 4px rgba(20,40,70,.18);background:color-mix(in srgb,var(--lvC,#2fbf71) 16%,var(--tile))}
+.tsc.hot{animation:tshot 1.1s ease-in-out infinite}
+@keyframes tshot{0%,100%{box-shadow:inset 0 0 0 2px var(--lvC,#2fbf71)}50%{box-shadow:inset 0 0 0 3px var(--lvC,#2fbf71),0 0 10px 2px color-mix(in srgb,var(--lvC,#2fbf71) 60%,transparent)}}
+body.tssk-coral .tsp .tspin,body.tssk-coral .tsnx .tspin,body.tssk-coral .tshold .tspin{background:linear-gradient(175deg,#fff1ea,#ffc9b3)}
+body.tssk-sea .tsp .tspin,body.tssk-sea .tsnx .tspin,body.tssk-sea .tshold .tspin{background:linear-gradient(175deg,#ecfffb,#b9ece3)}
+body.tssk-sun .tsp .tspin,body.tssk-sun .tsnx .tspin,body.tssk-sun .tshold .tspin{background:linear-gradient(175deg,#fffbe0,#ffe58a)}
+body.tssk-ruby .tsp .tspin,body.tssk-ruby .tsnx .tspin,body.tssk-ruby .tshold .tspin{background:linear-gradient(175deg,#e5484d,#a81d2a)}
+body.tssk-ruby .tsh circle{fill:#fff}
+body.tssk-gold .tsp .tspin,body.tssk-gold .tsnx .tspin,body.tssk-gold .tshold .tspin{background:linear-gradient(175deg,#fff2a8,#e0a800)}
+body.tssk-gold .tsh circle{fill:#3a2a00}
+body.tssk-violet .tsp .tspin,body.tssk-violet .tsnx .tspin,body.tssk-violet .tshold .tspin{background:linear-gradient(175deg,#a874ff,#6a2fd6)}
+body.tssk-violet .tsh circle{fill:#fff}
+body.tssk-night .tsp .tspin,body.tssk-night .tsnx .tspin,body.tssk-night .tshold .tspin{background:linear-gradient(175deg,#2b2b48,#141428)}
+body.tssk-night .tsh circle{fill:#ffd23f}
+body.tssk-ruby .tsh+.tsh,body.tssk-violet .tsh+.tsh,body.tssk-night .tsh+.tsh{border-color:rgba(255,255,255,.5)!important}
+.tsfx{position:absolute;z-index:8;pointer-events:none;animation:tsfx 1.1s ease-out forwards}
+.tsfx.bubble{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:rgba(143,216,251,.45)}
+.tsfx.spark{width:3px;height:14px;border-radius:2px;background:linear-gradient(#fff,#ffb020)}
+.tsfx.dust{width:5px;height:5px;border-radius:50%;background:#ffd23f;box-shadow:0 0 6px #ffd23f}
+@keyframes tsfx{0%{transform:translate(-50%,-50%) rotate(var(--rt)) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rt)) scale(1);opacity:0}}
+.tspuff{position:absolute;z-index:2;width:12px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none;animation:tspuff .45s ease-out forwards}
+@keyframes tspuff{0%{transform:translate(-50%,0) scale(.4);opacity:.9}100%{transform:translate(calc(-50% + var(--dx)),-4px) scale(1.6);opacity:0}}
+.tsbd.tsshake3{animation:tsshk3 .45s}
+@keyframes tsshk3{0%,100%{transform:none}20%{transform:translate(-5px,2px) rotate(-.6deg)}40%{transform:translate(5px,-2px) rotate(.6deg)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,0)}}
+@media (prefers-reduced-motion:reduce){.tsc.hot,.tsfx,.tspuff,.tsbd.tsshake3{animation:none!important}}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -720,11 +747,11 @@ let tsEndAt=0;
 function tsMove(e,to,dist,fall,delay){const d=Math.round(Math.min(390,fall?200+dist*50:160+dist*45)),dl=delay||0;tsEndAt=Math.max(tsEndAt,dl+d);
   e.style.setProperty('--d',d+'ms');e.style.setProperty('--dl',dl+'ms');e.style.setProperty('--ease',fall?'cubic-bezier(.5,0,.85,.4)':'cubic-bezier(.33,0,.2,1)');
   e.style.transform=to.style.transform;e.dataset.r=to.dataset.r;e.dataset.c=to.dataset.c;
-  const pin=e.querySelector('.tspin');clearTimeout(e._lt);e._lt=setTimeout(()=>{if(!pin)return;pin.classList.remove('land','landb');void pin.offsetWidth;pin.classList.add(fall?'landb':'land');},Math.max(0,dl+d-30));}
+  const pin=e.querySelector('.tspin');clearTimeout(e._lt);e._lt=setTimeout(()=>{if(!pin)return;pin.classList.remove('land','landb');void pin.offsetWidth;pin.classList.add(fall?'landb':'land');tsPuff(e);},Math.max(0,dl+d-30));}
 /* the Next domino lifts out of its tray and flies to the edge it comes in from */
 function tsFly(){return 0;}
 function tsGhost(){const o=T();if(!tsLive()||o.blocked)return null;const t=TS.clone(o.g);TS.slide(t,TS_OPP[o.side]);const n=t.pieces.length;if(!TS.enter(t,o.side,tsLane(o,o.side),o.ori))return null;return t.pieces[n];}
-function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;tsGridN(o.g.N||6);const g=gShow||o.g,lay=$('tsLay'),W=tsCs();
+function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;tsGridN(o.g.N||6);tsSkin();const g=gShow||o.g,lay=$('tsLay'),W=tsCs();
   const have={};lay.querySelectorAll('.tsp:not(.gh)').forEach(e=>have[e.dataset.id]=e);const keep=new Set();
   g.pieces.forEach(p=>{if(!p.c||!p.c.length)return;let e=have[p.id];const ne=tsPiece(p,anim&&anim.newId===p.id?'newp':'');
     if(e&&e.dataset.n===String(p.c.length)){const dr=+ne.dataset.r-(+e.dataset.r),dc=+ne.dataset.c-(+e.dataset.c);
@@ -750,7 +777,7 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;tsGridN(o.g.N||6);c
     s.innerHTML='<em class="'+(d>0?'tsup':'tsdn')+'">'+(d>0?'+'+d:'−'+(-d))+'</em><b>'+t+'</b>';const pk=(el._prev||[])[i];if(pk!=null&&pk!==d+'/'+t)s.classList.add('tstick');
     s.onclick=()=>say((el.id==='tsRs'?'Row ':'Column ')+(i+1)+': '+sum[i]+' so far, total '+t+(d>0?', '+d+' over.':', needs '+(-d)+'.'),2600);el.appendChild(s);});};
   const fr=anim&&anim.cl?anim.cl.rows.length:0,fc=anim&&anim.cl?anim.cl.cols.length:0;tot($('tsCs'),g.cols,sm.cs,fc?[...Array(fc)].map((x,i)=>g.N-1-i):null);tot($('tsRs'),g.rows,sm.rs,fr?[...Array(fr)].map((x,i)=>i):null);
-  tsHeat(g.combo||0);
+  tsHeat(g.combo||0);tsNear(o,g,sm);
   document.querySelectorAll('.tsga').forEach(b=>b.classList.toggle('on',+b.dataset.i<g.N&&tsLive()&&b.dataset.s===o.side&&+b.dataset.i===tsLane(o,o.side)));
   const v=g.q[g.qi]||[0,0],vv=TS.vals(v,o.ori);const nx=$('tsNx');nx.className='tsnx'+(o.ori%2?' v':'');nx.innerHTML='<div class="tspin">'+tsHalf(vv[0])+tsHalf(vv[1])+'</div><span class="tsrot">↻</span>';
   const v2=g.q[g.qi+1]||[0,0];$('tsNx2').innerHTML='<div class="tspin">'+tsHalf(v2[0])+tsHalf(v2[1])+'</div>';
@@ -796,7 +823,7 @@ function tsFlash(cl,g){const lay=$('tsLay'),W=tsCs(),N=g.N||6;const cut=new Set(
 function tsBurst(x,y,n){const lay=$('tsLay');const cols=['#0f9e8a','#f0761c','#7b4fe0','#f2b705','#ff6b6b'];
   for(let i=0;i<n;i++){const d=document.createElement('i');d.className='tsbit';const a=Math.random()*Math.PI*2,r=28+Math.random()*46;
     d.style.cssText='left:'+x+'px;top:'+y+'px;background:'+cols[i%cols.length]+';--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r-18).toFixed(0)+'px';lay.appendChild(d);setTimeout(()=>d.remove(),750);}}
-function tsPop(cl){if(tsMode==='practice'&&tsLv&&PR)tsConfetti(cl,tsLvC(PR.lvl).fx?2:1);const lay=$('tsLay'),W=tsCs();const p=document.createElement('div');p.className='tspop'+(cl.combo>1?' big':'');
+function tsPop(cl){if(tsMode==='practice'&&tsLv&&PR){tsConfetti(cl,tsLvC(PR.lvl).fx?2:1);tsLvFx(cl,PR.lvl);}if(cl.n>=3){const b=$('tsBw2').querySelector('.tsbd');b.classList.remove('tsshake3');void b.offsetWidth;b.classList.add('tsshake3');}const lay=$('tsLay'),W=tsCs();const p=document.createElement('div');p.className='tspop'+(cl.combo>1?' big':'');
   p.innerHTML=(cl.combo>1?'<small>Combo x'+cl.combo+'</small>':cl.n>1?'<small>'+(['','','Double','Triple','Quad'][cl.n]||cl.n+' lines')+'</small>':'')+'+'+cl.pts;
   const r=cl.passes[0].rows[0],c=cl.passes[0].cols[0];p.style.left=(c!=null?c*W+W/2:3*W)+'px';p.style.top=(r!=null?r*W+W/2:3*W)+'px';lay.appendChild(p);setTimeout(()=>p.remove(),1200);
   if(cl.combo>1){const b=$('tsBw2').querySelector('.tsbd');b.classList.remove('tsshake');void b.offsetWidth;b.classList.add('tsshake');}}
@@ -898,7 +925,7 @@ function tsLvEnd(){if(!tsLv||!PR||!PR.g||!PR.g.over||document.querySelector('.ts
   if(stars>prev)p.stars[n]=stars;const up=stars>0&&n===p.top&&n<TS_LVS.length;if(stars>0&&n>=p.top)p.top=Math.min(TS_LVS.length,n+1);ls.set(P0+'lvp',p);
   track('slide_level_end',{level:n,score:sc,stars});
   const nxt=n<TS_LVS.length?tsLvC(n+1):null,need=L.g-sc;
-  const strip=TS_LVS.map((x,i)=>{const k=i+1,s=p.stars[k]||0,lock=k>p.top;return '<button type="button" class="tslvc'+(k===n?' on':'')+(lock?' lock':'')+'" data-l="'+k+'"'+(lock?' disabled':'')+'><b>'+(lock?'🔒':k)+'</b><small>'+(lock?'':'★'.repeat(s)+'☆'.repeat(3-s))+'</small></button>';}).join('');
+  const strip=TS_LVS.map((x,i)=>{const k=i+1,s=p.stars[k]||0,lock=k>p.top&&k!==n;return '<button type="button" class="tslvc'+(k===n?' on':'')+(lock?' lock':'')+'" data-l="'+k+'"'+(lock?' disabled':'')+'><b>'+(lock?'🔒':k)+'</b><small>'+(lock?'':'★'.repeat(s)+'☆'.repeat(3-s))+'</small></button>';}).join('');
   const m=document.createElement('div');m.className='modal on tslvm'+(stars?' win':'');const lk=tsLook(n);m.style.setProperty('--lvA',lk[1]);m.style.setProperty('--lvB',lk[2]);m.style.setProperty('--lvC',lk[3]);
   m.innerHTML='<div class="sheet center"><div class="tslvhd"><small>Level '+n+' · Goal '+L.g+'</small><b>'+lk[0]+'</b></div><h2>'+(stars?(up?'Level up!':(n===TS_LVS.length?'All levels cleared!':'Level cleared!')):'So close!')+'</h2>'
     +'<div class="tslvstars">'+[1,2,3].map(i=>'<span class="'+(i<=stars?'on':'')+'">★</span>').join('')+'</div>'
@@ -929,6 +956,29 @@ function tsEndlessEnd(sc,p){const nb=sc>(p.endBest||0);if(nb)p.endBest=sc;ls.set
   const go=k=>{m.remove();tsStartLevel(k);$('tsLay').innerHTML='';tsSetMode('practice',true);tsCue();};
   m.querySelector('[data-a=again]').onclick=()=>go(TS_LVS.length+1);m.querySelectorAll('.tslvc').forEach(b=>b.onclick=()=>go(+b.dataset.l));
   m.addEventListener('click',e=>{if(e.target===m)m.remove();});document.body.appendChild(m);}
+
+/* ---------- domino play extras (Dec 20 pm) ---------- */
+/* 1. "almost there": a line one domino could clear glows; it pulses if the Next domino would finish it (Levels only) */
+function tsNear(o,g,sm){const gr=$('tsGrid');if(!gr)return;const cells=gr.children,N=g.N;for(const c of cells)c.classList.remove('nr','hot');
+  if(!(tsMode==='practice'&&tsLv)||g.over)return;const v=g.q[g.qi]||[0,0],fin=new Set([v[0],v[1],v[0]+v[1]]);
+  const mark=(i,row)=>{const tot=row?g.rows[i]:g.cols[i],have=row?sm.rs[i]:sm.cs[i],filled=row?sm.rn[i]:sm.cn[i],need=tot-have;
+    if(need<=0||filled>=N)return;const hot=fin.has(need);if(!hot&&need>6)return;for(let k=0;k<N;k++){const el=cells[row?i*N+k:k*N+i];if(el){el.classList.add('nr');if(hot)el.classList.add('hot');}}};
+  for(let i=0;i<N;i++){mark(i,true);mark(i,false);}}
+/* 2. domino skins: each level's own look; Practice uses the newest one you've unlocked */
+const TS_SKIN={2:'coral',4:'sea',5:'sun',8:'ruby',9:'gold',10:'violet',11:'night'};
+function tsSkin(){const b=document.body;let k='';if(tsMode==='practice'){const n=tsLv&&PR&&PR.lvl?PR.lvl:0;
+    if(n)k=TS_SKIN[n]||(n>9?'gold':'');else{const p=tsLvP();for(let i=p.top;i>=1;i--)if(TS_SKIN[i]&&(i<p.top||(p.stars[i]||0)>0)){k=TS_SKIN[i];break;}}}
+  ['coral','sea','sun','ruby','gold','violet','night'].forEach(x=>b.classList.toggle('tssk-'+x,x===k));}
+/* 3. a clear effect per level */
+const TS_FX={4:'bubble',6:'bubble',8:'spark',9:'dust',10:'spark',11:'dust'};
+function tsLvFx(cl,n){const kind=TS_FX[n];if(!kind)return;const lay=$('tsLay'),W=tsCs(),N=tsNN(),cnt=Math.min(40,8+cl.n*6*(cl.combo||1));
+  const spots=[];cl.rows.forEach(r=>{for(let c=0;c<N;c++)spots.push([r,c]);});cl.cols.forEach(c=>{for(let r=0;r<N;r++)spots.push([r,c]);});if(!spots.length)return;
+  for(let i=0;i<cnt;i++){const [r,c]=spots[i%spots.length],d=document.createElement('i');d.className='tsfx '+kind;d.style.left=(c*W+Math.random()*W)+'px';d.style.top=(r*W+Math.random()*W)+'px';
+    d.style.setProperty('--dx',(Math.random()*60-30)+'px');d.style.setProperty('--dy',(kind==='dust'?40+Math.random()*50:-(40+Math.random()*80))+'px');d.style.setProperty('--rt',(Math.random()*360)+'deg');
+    d.style.animationDelay=(Math.random()*.15)+'s';lay.appendChild(d);setTimeout(()=>d.remove(),1300);}}
+/* 4. a puff of dust where a domino lands */
+function tsPuff(e){const lay=$('tsLay');if(!lay||!e.isConnected)return;const r=e.getBoundingClientRect(),lr=lay.getBoundingClientRect();
+  for(let k=0;k<2;k++){const d=document.createElement('i');d.className='tspuff';d.style.left=(r.left-lr.left+(k?r.width-6:6))+'px';d.style.top=(r.bottom-lr.top-6)+'px';d.style.setProperty('--dx',(k?14:-14)+'px');lay.appendChild(d);setTimeout(()=>d.remove(),500);}}
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
