@@ -960,10 +960,12 @@ function tsEndlessEnd(sc,p){const nb=sc>(p.endBest||0);if(nb)p.endBest=sc;ls.set
 /* ---------- domino play extras (Dec 20 pm) ---------- */
 /* 1. "almost there": a line one domino could clear glows; it pulses if the Next domino would finish it (Levels only) */
 function tsNear(o,g,sm){const gr=$('tsGrid');if(!gr)return;const cells=gr.children,N=g.N;for(const c of cells)c.classList.remove('nr','hot');
-  if(!(tsMode==='practice'&&tsLv)||g.over)return;const v=g.q[g.qi]||[0,0],fin=new Set([v[0],v[1],v[0]+v[1]]);
-  const mark=(i,row)=>{const tot=row?g.rows[i]:g.cols[i],have=row?sm.rs[i]:sm.cs[i],filled=row?sm.rn[i]:sm.cn[i],need=tot-have;
-    if(need<=0||filled>=N)return;const hot=fin.has(need);if(!hot&&need>6)return;for(let k=0;k<N;k++){const el=cells[row?i*N+k:k*N+i];if(el){el.classList.add('nr');if(hot)el.classList.add('hot');}}};
-  for(let i=0;i<N;i++){mark(i,true);mark(i,false);}}
+  if(!(tsMode==='practice'&&tsLv)||g.over||busy)return;
+  /* only lines the Next domino can really clear on this move: try every legal spot (cached per board) */
+  const key=g.turns+'|'+g.qi+'|'+JSON.stringify(g.held)+'|'+g.score;if(o._nearK!==key){const rs=new Set(),cs=new Set();
+    for(const m of TS.moves(g)){const t=TS.turn(g,...m);if(t&&t.last&&t.last.passes&&t.last.passes[0]){t.last.passes[0].rows.forEach(r=>rs.add(r));t.last.passes[0].cols.forEach(c=>cs.add(c));}}
+    o._nearK=key;o._near=[[...rs],[...cs]];}
+  const [rs,cs]=o._near;rs.forEach(r=>{for(let k=0;k<N;k++){const el=cells[r*N+k];if(el)el.classList.add('hot');}});cs.forEach(c=>{for(let k=0;k<N;k++){const el=cells[k*N+c];if(el)el.classList.add('hot');}});}
 /* 2. domino skins: each level's own look; Practice uses the newest one you've unlocked */
 const TS_SKIN={2:'coral',4:'sea',5:'sun',8:'ruby',9:'gold',10:'violet',11:'night'};
 function tsSkin(){const b=document.body;let k='';if(tsMode==='practice'){const n=tsLv&&PR&&PR.lvl?PR.lvl:0;
