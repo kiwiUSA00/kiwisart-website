@@ -104,6 +104,7 @@
   function tryNext(){ if (onHub) return;
     const hosts = [];
     const mw = document.querySelector('#mWin.on .sheet'); if (mw) hosts.push(mw);
+    const rv = document.querySelector('.kaRevM .sheet'); if (rv) hosts.push(rv);
     const dn = document.getElementById('done'); if (dn && !dn.hidden && dn.getClientRects().length) hosts.push(dn);
     const lw = document.getElementById('lbWrap'); if (lw && lw.parentElement && lw.parentElement.offsetParent) hosts.push(lw.parentElement);
     hosts.forEach(h => { if (h.id === 'done') h = h.querySelector('.doneCard') || h; if (h.querySelector('.kaNext')) return; const p = picks(); if (!p.length) return;
@@ -114,6 +115,43 @@
       if (acts) h.insertBefore(d, acts.nextSibling); else h.appendChild(d); }); }
 
 
+
+  /* ---------- game pages: card after Reveal (Dec 2026) ----------
+     Base games only showed a toast on Reveal. Now a finish card opens in the same layout:
+     "Next level" (or "Play another game"), "See the board", Home, then Try next + the Tally promo. */
+  let revAt = 0, revShown = '';
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#bReveal')) revAt = Date.now(); }, true);
+  const gameHook = () => window.__game || window.__ripple || window.__tilt || window.__trace || null;
+  const LVN = { easy: 'Easy', medium: 'Medium', hard: 'Hard', insane: 'Insane', expert: 'Expert' };
+  const lvName = l => (l && (l.label || l.name || LVN[l.n] || (l.n ? l.n[0].toUpperCase() + l.n.slice(1) : ''))) || '';
+  function revNext(H){ const cur = H.S.lv, D = H.DAY;
+    const k = Object.keys(localStorage).find(k => k.endsWith('-' + D + '-' + cur.n) && /"st":"rev"/.test(localStorage.getItem(k) || ''));
+    if (!k) return null; const pre = k.slice(0, k.length - (D + '-' + cur.n).length);
+    const idx = H.LV.indexOf(cur);
+    for (let i = 1; i < H.LV.length; i++){ const c = H.LV[(idx + i) % H.LV.length]; let st = 'new';
+      try { const o = JSON.parse(localStorage.getItem(pre + D + '-' + c.n) || 'null'); if (o && o.st) st = o.st; } catch(e){}
+      if (st !== 'done' && st !== 'rev') return c; }
+    return null; }
+  function revCard(){ if (onHub || !revAt || Date.now() - revAt > 4000) return;
+    const H = gameHook(); if (!H || !H.S || H.S.st !== 'rev' || !H.S.lv) return;
+    const key = H.DAY + '-' + H.S.lv.n; if (revShown === key) return; revShown = key; revAt = 0;
+    const nx = revNext(H), me = byId[here];
+    const m = document.createElement('div'); m.className = 'modal on kaRevM';
+    m.innerHTML = `<div class="sheet center"><div class="eyebrow">${esc(lvName(H.S.lv))} · Solution revealed</div>
+      <h2>${nx ? 'Ready for a fresh one?' : 'That’s today’s set'}</h2>
+      <p class="sent">${nx ? 'Take what you just saw into the next level.' : 'New puzzles tomorrow. Try another game meanwhile.'}</p>
+      <div class="acts kaA1">${nx ? `<button class="btn primary" type="button" data-r="next">Next: ${esc(lvName(nx))} →</button>` : ''}<button class="btn" type="button" data-r="board">See the board</button></div>
+      <div class="kaFinRow" style="--n:1"><button type="button" data-r="home"><i>🏠</i>Home</button></div></div>`;
+    const close = () => m.remove();
+    m.addEventListener('click', e => { if (e.target === m) close(); });
+    m.querySelector('[data-r="board"]').onclick = () => { track('rev_board', { from: here }); close(); };
+    m.querySelector('[data-r="home"]').onclick = () => { track('rev_home', { from: here }); close(); const b = document.getElementById('bBack'); if (b) b.click(); else location.href = '/games/'; };
+    const nb = m.querySelector('[data-r="next"]'); if (nb) nb.onclick = () => { track('rev_next', { from: here, to: nx.n }); close(); try { H.openLevel(nx); } catch(e){} };
+    document.body.appendChild(m);
+    const sh = m.querySelector('.sheet'); sh.classList.add('kaFin');
+    const t = document.getElementById('toast'); if (t){ t.classList.remove('on', 'show'); t.textContent = ''; }
+    track('rev_card', { from: here, next: nx ? nx.n : '' }); }
+
   /* ---------- game pages: tidy finish card (Dec 2026) ----------
      One main next-step button, then a compact Share · Challenge · Home row (proxies that click the
      game's own buttons), "Try next", and the ad slot. While ads are off the slot shows our own promo:
@@ -121,6 +159,7 @@
   const vis = el => !!(el && el.getClientRects().length && getComputedStyle(el).display !== 'none');
   function finHosts(){ const out = [];
     const mw = document.querySelector('#mWin.on .sheet'); if (mw) out.push(mw);
+    const rv = document.querySelector('.kaRevM .sheet'); if (rv) out.push(rv);
     document.querySelectorAll('.doneOverlay .doneCard').forEach(d => { if (vis(d)) out.push(d); });
     return out; }
   const TALLY = ['tally', 'overlap', 'slide', 'slideduel'];
@@ -155,6 +194,7 @@
           if (t === 'Share') [120, 700].forEach(ms => setTimeout(() => { const l = String(o.textContent || '').trim(); if (l && !/^share$/i.test(l) && l.length < 30){ b.innerHTML = '<i>✅</i>' + esc(l); setTimeout(() => { b.innerHTML = '<i>' + ic + '</i>' + t; }, 2200); } }, ms)); };
         row.appendChild(b); });
       acts.after(row); }
+    { const fr = h.querySelector('.kaFinRow'); if (fr && acts.nextElementSibling !== fr) acts.after(fr); }
     items.forEach(x => { if (x[2].id !== 'bDuel') x[2].classList.add('kaFinHid'); });
     if (next){ next.classList.add('primary'); if (share) share.classList.remove('primary'); }
     acts.classList.add('kaA1');
@@ -230,6 +270,6 @@
         const t = document.getElementById('kaYouT'); if (t) t.textContent = n; const i = document.getElementById('kaNameI'); if (i) i.value = n; }
       catch(err){ msg.className = 'msg er'; msg.textContent = (err && err.message) || 'That code did not work.'; } }; }
 
-  function tick(){ morePill(); tryNext(); fin(); acctButton(); }
+  function tick(){ morePill(); revCard(); tryNext(); fin(); acctButton(); }
   tick(); setInterval(tick, 700);
 })();

@@ -555,7 +555,7 @@ function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
   if(!cr.length&&!cc.length)return null;
   const tot=cr.reduce((a,i)=>a+g.rows[i],0)+cc.reduce((a,i)=>a+g.cols[i],0);
   const gone=new Set();cr.forEach(r=>{for(let c=0;c<N;c++)gone.add(r*N+c);});cc.forEach(c=>{for(let r=0;r<N;r++)gone.add(r*N+c);});
-  g.pieces.forEach(p=>{const keep=[],kv=[];p.c.forEach(([r,c],i)=>{if(!gone.has(r*N+c)){keep.push([r,c]);kv.push(p.v[i]);}});p.c=keep;p.v=kv;});
+  g.pieces.forEach(p=>{const keep=[],kv=[];p.c.forEach(([r,c],i)=>{if(!gone.has(r*N+c)){keep.push([r,c]);kv.push(p.v[i]);}});if(keep.length&&keep.length<p.c.length&&!p.cut)p.cut=keep.map(x=>x.slice());p.c=keep;p.v=kv;});
   g.pieces=g.pieces.filter(p=>p.c.length);
   // collapse: rows above a cleared row drop down, columns right of a cleared column close in to the left
   const dr=r=>cr.filter(x=>x>r).length,dc=c=>cc.filter(x=>x<c).length;
@@ -640,12 +640,17 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,
   g.pieces.forEach(p=>{if(!p.c||!p.c.length)return;let e=have[p.id];const ne=tsPiece(p,anim&&anim.newId===p.id?'newp':'');
     if(e&&e.dataset.n===String(p.c.length)){const dr=+ne.dataset.r-(+e.dataset.r),dc=+ne.dataset.c-(+e.dataset.c);
       if(dr||dc){tsMove(e,ne,Math.abs(dr)+Math.abs(dc),anim&&anim.fall);}else if(e.style.transform!==ne.style.transform)e.style.transform=ne.style.transform;}
+    else if(e&&anim&&anim.fall&&p.cut){/* a domino cut in half by a clear: its other half slides from where it was */
+      const was=tsPiece(Object.assign({},p,{c:p.cut}),'');e.remove();e=ne;e.dataset.n=p.c.length;const fin=ne.style.transform;
+      e.style.transform=was.style.transform;lay.appendChild(e);void e.offsetWidth;
+      tsMove(e,{style:{transform:fin},dataset:ne.dataset},Math.abs(+ne.dataset.r-(+was.dataset.r))+Math.abs(+ne.dataset.c-(+was.dataset.c)),true);}
     else{if(e)e.remove();e=ne;e.dataset.n=p.c.length;
       if(anim&&anim.newId===p.id&&anim.from){const [fr,fc]=anim.from;const fin=ne.style.transform,dist=Math.abs(+ne.dataset.r-fr)+Math.abs(+ne.dataset.c-fc);
         e.style.transform='translate3d('+fc*W+'px,'+fr*W+'px,0)';lay.appendChild(e);void e.offsetWidth;
         tsMove(e,{style:{transform:fin},dataset:ne.dataset},dist,false,(anim.delay||0)+110);e.classList.add('newp');setTimeout(()=>e.classList.remove('newp'),1300);}
       else lay.appendChild(e);}
     keep.add(String(p.id));});
+  if(anim&&anim.fall)g.pieces.forEach(p=>{delete p.cut;});
   lay.querySelectorAll('.tsp').forEach(e=>{if(e.classList.contains('gh')||e.classList.contains('fut')||!keep.has(e.dataset.id))e.remove();});
   const gp=(busy||gShow)?null:tsGhost();
   if(gp){const fut=TS.clone(o.g);TS.slide(fut,TS_OPP[o.side]);const now={};o.g.pieces.forEach(p=>now[p.id]=JSON.stringify(p.c));
