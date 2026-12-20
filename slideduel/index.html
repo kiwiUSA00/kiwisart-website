@@ -549,7 +549,7 @@ function newGame(seed,N,cfg){
   const tgt=()=>lo+2*Math.floor(R()*((hi-lo)/2+1));
   const q=[];for(let i=0;i<400;i++)q.push([2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0)),2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0))]);
   const tq=[];for(let i=0;i<600;i++)tq.push(tgt());
-  const g={lim:cfg.lim||0,rampT:!!cfg.rampT,ramp:cfg.ramp||0,cap:cfg.cap||30,minN:cfg.minN||1,fixedEdge:!!cfg.fixedEdge,N,pieces:[],nid:0,qi:0,q,tq,ti:0,rows:[],cols:[],score:0,lines:0,turns:0,over:false};
+  const g={x2:cfg.x2||0,lim:cfg.lim||0,rampT:!!cfg.rampT,ramp:cfg.ramp||0,cap:cfg.cap||30,minN:cfg.minN||1,fixedEdge:!!cfg.fixedEdge,N,pieces:[],nid:0,qi:0,q,tq,ti:0,rows:[],cols:[],score:0,lines:0,turns:0,over:false};
   for(let i=0;i<N;i++){g.rows.push(tq[g.ti++]);g.cols.push(tq[g.ti++]);}
   // starting pieces: drop a few by entering
   const starts=cfg.start||3;let k=0,tries=0;
@@ -587,13 +587,15 @@ function enter(g,e,lane,o,init){const N=g.N;let cells=entryCells(g,e,lane,o);if(
     if(!nx.every(p=>behind(p)||(inB(p)&&a[p[0]][p[1]]===-1)))break;cells=nx;}
   if(!cells.every(inB))return false;
   const v=init?g.q[399-g.pieces.length]:g.q[g.qi];
-  g.pieces.push({id:g.nid++,c:cells,v:vals(v,o)});
+  const pc={id:g.nid++,c:cells,v:vals(v,o)};/* Levels: every x2-th domino is a ×2 domino */if(!init&&g.x2&&g.qi%g.x2===g.x2-1)pc.x2=1;g.pieces.push(pc);
   if(!init)g.qi++;
   return true;}
 function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
   for(let i=0;i<N;i++){if(rn[i]>=g.minN&&rs[i]===g.rows[i])cr.push(i);if(cn[i]>=g.minN&&cs[i]===g.cols[i])cc.push(i);}
   if(!cr.length&&!cc.length)return null;
-  const tot=cr.reduce((a,i)=>a+g.rows[i],0)+cc.reduce((a,i)=>a+g.cols[i],0);
+  /* a line holding part of a ×2 domino scores its total twice (Levels only) */
+  const dbl=new Set();g.pieces.forEach(p=>{if(p.x2)p.c.forEach(([r,c])=>{dbl.add('r'+r);dbl.add('c'+c);});});
+  const tot=cr.reduce((a,i)=>a+g.rows[i]*(dbl.has('r'+i)?2:1),0)+cc.reduce((a,i)=>a+g.cols[i]*(dbl.has('c'+i)?2:1),0);
   const gone=new Set();cr.forEach(r=>{for(let c=0;c<N;c++)gone.add(r*N+c);});cc.forEach(c=>{for(let r=0;r<N;r++)gone.add(r*N+c);});
   g.pieces.forEach(p=>{const keep=[],kv=[];p.c.forEach(([r,c],i)=>{if(!gone.has(r*N+c)){keep.push([r,c]);kv.push(p.v[i]);}});if(keep.length&&keep.length<p.c.length&&!p.cut)p.cut=keep.map(x=>x.slice());p.c=keep;p.v=kv;});
   g.pieces=g.pieces.filter(p=>p.c.length);
