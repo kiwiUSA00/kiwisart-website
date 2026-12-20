@@ -40,6 +40,21 @@
 .kaYou p{margin:6px 0 0;font-size:.85rem;line-height:1.35;opacity:.8}.kaYou .msg{min-height:1.2em;font-weight:800;opacity:1}.kaYou .ok{color:#1f8a46}.kaYou .er{color:#c0392b}
 .kaYou .code{font:900 1.4rem ui-monospace,Menlo,monospace;letter-spacing:.12em}
 .kaYou .st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.kaYou .st div{border-radius:12px;padding:8px 4px;background:color-mix(in srgb,currentColor 7%,transparent)}.kaYou .st b{display:block;font:900 1.2rem var(--body,system-ui)}.kaYou .st span{font:700 .7rem var(--body,system-ui);opacity:.7}
+.kaFinRow{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;width:100%;margin:10px 0 2px}
+.kaFinRow button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid var(--ink,#141414);background:var(--card,#fff);color:var(--ink,#141414);font:800 .78rem var(--body,system-ui,sans-serif);cursor:pointer;min-height:0;width:auto}
+.kaFinRow button i{font-style:normal;font-size:1.15rem;line-height:1.1}
+.kaFinHid{display:none!important}
+.kaFin .acts.kaA1{grid-template-columns:1fr!important}.kaFin .acts.kaA1 .btn{width:100%}
+.kaFin #duCard #bDuel{display:none!important}
+.doneCard .mkbtn{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:2px!important;font-size:.85rem!important;text-decoration:underline;text-underline-offset:3px}
+.kaPromo{margin:12px 0 4px;padding:10px;border:2px dashed var(--line,rgba(20,20,20,.25));border-radius:16px;text-align:left;width:100%;box-sizing:border-box}
+.kaPromo h4{margin:0 0 8px;font:900 .74rem var(--body,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.kaPromo .kaPg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kaPromo a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink,#141414);min-width:0}
+.kaPromo a .a{width:100%;aspect-ratio:13/10;border-radius:12px;border:2px solid var(--ink,#141414);display:grid;place-items:center;overflow:hidden;box-sizing:border-box}
+.kaPromo a .a .kaArt{width:100%}
+.kaPromo a b{font:900 .78rem var(--body,system-ui,sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (prefers-color-scheme:dark){.kaFinRow button{border-color:#c8d3e6}.kaPromo a .a{border-color:#c8d3e6}}
 @media (prefers-color-scheme:dark){.kaNc{border-color:#c8d3e6}.kaYou .bt{background:#eef3fa;color:#0f1b2e;border-color:#eef3fa}}`;
   const st = document.createElement('style'); st.id = 'kaMoreCss'; st.textContent = css; document.head.appendChild(st);
   const SEC = {secMake:'Stump a friend', secNum:'Number puzzle', secWord:'Word puzzle', secCards:'Cards & dice', secBrain:'Brain game', secSport:'Sports', secBoard:'Board game'};
@@ -59,7 +74,7 @@
   /* ---------- game pages: "Try next" on the win screen ---------- */
   function picks(){ const me = byId[here], out = [];
     try { if (window.KD5 && KD5.GAMES.includes(here)) { const s = KD5.state(); if (s.next && s.next.g !== here) out.push(byId[s.next.g]); } } catch(e){}
-    const same = G.filter(x => me && x.s === me.s && x.g !== here && !out.includes(x)), other = G.filter(x => (!me || x.s !== me.s) && x.g !== here && !out.includes(x));
+    const fw = me ? me.t.split(' ')[0] : '', same = G.filter(x => me && x.s === me.s && x.g !== here && !out.includes(x) && x.t.split(' ')[0] !== fw), other = G.filter(x => (!me || x.s !== me.s) && x.g !== here && !out.includes(x));
     if (same.length && !out.length) out.push(same[DAY % same.length]);
     if (other.length) while (out.length < 2) { const x = other[(DAY * 7 + out.length) % other.length]; if (out.includes(x)) break; out.push(x); }
     return out.filter(Boolean).slice(0, 2); }
@@ -74,6 +89,58 @@
       d.querySelectorAll('.kaNc').forEach(a => a.addEventListener('click', () => track('try_next', { from: here, to: a.getAttribute('href') })));
       const acts = [...h.children].find(c => c.classList && c.classList.contains('acts'));
       if (acts) h.insertBefore(d, acts.nextSibling); else h.appendChild(d); }); }
+
+
+  /* ---------- game pages: tidy finish card (Dec 2026) ----------
+     One main next-step button, then a compact Share · Challenge · Home row (proxies that click the
+     game's own buttons), "Try next", and the ad slot. While ads are off the slot shows our own promo:
+     the game's family (e.g. the Tally games) or other games from the same shelf. */
+  const vis = el => !!(el && el.getClientRects().length && getComputedStyle(el).display !== 'none');
+  function finHosts(){ const out = [];
+    const mw = document.querySelector('#mWin.on .sheet'); if (mw) out.push(mw);
+    document.querySelectorAll('.doneOverlay .doneCard').forEach(d => { if (vis(d)) out.push(d); });
+    return out; }
+  function family(){ const me = byId[here]; if (!me) return { t: '', list: [] };
+    const w = me.t.split(' ')[0], tn0 = picks().map(x => x.g), fam0 = G.filter(x => x.g !== here && x.t.split(' ')[0] === w), fam = fam0.filter(x => !tn0.includes(x.g));
+    if (fam0.length >= 2 && fam.length) return { t: 'More ' + w, list: fam.slice(0, 3) };
+    const tn = picks().map(x => x.g), same = G.filter(x => x.s === me.s && x.g !== here && !tn.includes(x.g));
+    const list = []; for (let i = 0; i < same.length && list.length < 3; i++) list.push(same[(DAY * 3 + i) % same.length]);
+    return { t: ({secNum:'More number puzzles', secWord:'More word puzzles', secCards:'More cards & dice', secBrain:'More brain games', secSport:'More sports games', secBoard:'More board games'})[me.s] || 'More games', list }; }
+  function promo(h){ if (h.querySelector('.kaPromo')) return;
+    if (document.querySelector('script[src*="adsbygoogle"]')) return;   // real ads are on: leave the slot to them
+    const f = family(); if (!f.list.length) return;
+    const d = document.createElement('div'); d.className = 'kaPromo';
+    d.innerHTML = '<h4>' + esc(f.t) + '</h4><div class="kaPg">' + f.list.map(x => `<a href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}">${x.svg}</i><b>${esc(x.t)}</b></a>`).join('') + '</div>';
+    d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => track('house_promo', { from: here, to: a.getAttribute('href') })));
+    const slot = h.querySelector('.ad,.adslot,.wad,.dad');
+    if (slot && !slot.children.length){ slot.after(d); } else h.appendChild(d); }
+  function finCard(h){ h.classList.add('kaFin');
+    const acts = [...h.querySelectorAll('.acts')].find(a => a.querySelector('button')); if (!acts) { promo(h); return; }
+    const by = sel => h.querySelector(sel);
+    const share = by('#bShare') || acts.querySelector('[data-a="share"]');
+    const home = by('#bWHome');
+    const duel = here === 'slideduel' ? null : (by('#bDuel') || acts.querySelector('[data-a="duel"]'));
+    const next = by('#bNext');
+    const items = [];
+    if (share) items.push(['📤', 'Share', share]);
+    if (duel) items.push(['🎯', 'Challenge', duel]);
+    if (home) items.push(['🏠', 'Home', home]);
+    const sig = items.map(x => x[1]).join(',');
+    let row = h.querySelector('.kaFinRow');
+    if (items.length && (!row || row.dataset.sig !== sig)){
+      if (row) row.remove(); row = document.createElement('div'); row.className = 'kaFinRow'; row.dataset.sig = sig; row.style.setProperty('--n', items.length);
+      items.forEach(([ic, t]) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i>' + ic + '</i>' + t;
+        b.onclick = () => { const o = t === 'Share' ? (by('#bShare') || h.querySelector('[data-a="share"]')) : t === 'Home' ? by('#bWHome') : (by('#bDuel') || h.querySelector('[data-a="duel"]'));
+          track('fin_' + t.toLowerCase(), { from: here }); if (!o) return; o.click();
+          if (t === 'Share') [120, 700].forEach(ms => setTimeout(() => { const l = String(o.textContent || '').trim(); if (l && !/^share$/i.test(l) && l.length < 30){ b.innerHTML = '<i>✅</i>' + esc(l); setTimeout(() => { b.innerHTML = '<i>' + ic + '</i>' + t; }, 2200); } }, ms)); };
+        row.appendChild(b); });
+      acts.after(row); }
+    items.forEach(x => { if (x[2].id !== 'bDuel') x[2].classList.add('kaFinHid'); });
+    if (next){ next.classList.add('primary'); if (share) share.classList.remove('primary'); }
+    acts.classList.add('kaA1');
+    if (![...acts.children].some(vis)) acts.classList.add('kaFinHid'); else acts.classList.remove('kaFinHid');
+    promo(h); }
+  function fin(){ if (onHub) return; finHosts().forEach(h => { try { finCard(h); } catch(e){} }); }
 
   /* ---------- hub: account button and "You" sheet ---------- */
   function initial(){ const n = String(ls.get('hd-name') || '').trim(); return n ? esc(n.charAt(0).toUpperCase()) : '👤'; }
@@ -143,6 +210,6 @@
         const t = document.getElementById('kaYouT'); if (t) t.textContent = n; const i = document.getElementById('kaNameI'); if (i) i.value = n; }
       catch(err){ msg.className = 'msg er'; msg.textContent = (err && err.message) || 'That code did not work.'; } }; }
 
-  function tick(){ morePill(); tryNext(); acctButton(); }
+  function tick(){ morePill(); tryNext(); fin(); acctButton(); }
   tick(); setInterval(tick, 700);
 })();
