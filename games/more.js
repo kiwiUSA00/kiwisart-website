@@ -49,7 +49,7 @@
 .doneCard .mkbtn{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:2px!important;font-size:.85rem!important;text-decoration:underline;text-underline-offset:3px}
 .kaPromo{margin:12px 0 4px;padding:10px;border:2px dashed var(--line,rgba(20,20,20,.25));border-radius:16px;text-align:left;width:100%;box-sizing:border-box}
 .kaPromo h4{margin:0 0 8px;font:900 .74rem var(--body,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-.kaPromo .kaPg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kaPromo .kaPg{display:grid;grid-template-columns:repeat(var(--pn,3),minmax(0,1fr));gap:8px}
 .kaPromo a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink,#141414);min-width:0}
 .kaPromo a .a{width:100%;aspect-ratio:13/10;border-radius:12px;border:2px solid var(--ink,#141414);display:grid;place-items:center;overflow:hidden;box-sizing:border-box}
 .kaPromo a .a .kaArt{width:100%}
@@ -97,7 +97,7 @@
   /* ---------- game pages: "Try next" on the win screen ---------- */
   function picks(){ const me = byId[here], out = [];
     try { if (window.KD5 && KD5.GAMES.includes(here)) { const s = KD5.state(); if (s.next && s.next.g !== here) out.push(byId[s.next.g]); } } catch(e){}
-    const fw = me ? me.t.split(' ')[0] : '', same = G.filter(x => me && x.s === me.s && x.g !== here && !out.includes(x) && x.t.split(' ')[0] !== fw), other = G.filter(x => (!me || x.s !== me.s) && x.g !== here && !out.includes(x));
+    const fw = me ? me.t.split(' ')[0] : '', same = G.filter(x => me && x.s === me.s && x.g !== here && !out.includes(x) && x.t.split(' ')[0] !== fw && !TALLY.includes(x.g)), other = G.filter(x => (!me || x.s !== me.s) && x.g !== here && !out.includes(x) && !TALLY.includes(x.g));
     if (same.length && !out.length) out.push(same[DAY % same.length]);
     if (other.length) while (out.length < 2) { const x = other[(DAY * 7 + out.length) % other.length]; if (out.includes(x)) break; out.push(x); }
     return out.filter(Boolean).slice(0, 2); }
@@ -123,16 +123,13 @@
     const mw = document.querySelector('#mWin.on .sheet'); if (mw) out.push(mw);
     document.querySelectorAll('.doneOverlay .doneCard').forEach(d => { if (vis(d)) out.push(d); });
     return out; }
-  function family(){ const me = byId[here]; if (!me) return { t: '', list: [] };
-    const w = me.t.split(' ')[0], tn0 = picks().map(x => x.g), fam0 = G.filter(x => x.g !== here && x.t.split(' ')[0] === w), fam = fam0.filter(x => !tn0.includes(x.g));
-    if (fam0.length >= 2 && fam.length) return { t: 'More ' + w, list: fam.slice(0, 3) };
-    const tn = picks().map(x => x.g), same = G.filter(x => x.s === me.s && x.g !== here && !tn.includes(x.g));
-    const list = []; for (let i = 0; i < same.length && list.length < 3; i++) list.push(same[(DAY * 3 + i) % same.length]);
-    return { t: ({secNum:'More number puzzles', secWord:'More word puzzles', secCards:'More cards & dice', secBrain:'More brain games', secSport:'More sports games', secBoard:'More board games'})[me.s] || 'More games', list }; }
+  const TALLY = ['tally', 'overlap', 'slide', 'slideduel'];
+  function family(){ const tn = picks().map(x => x && x.g), list = TALLY.filter(g => g !== here && byId[g] && !tn.includes(g)).map(g => byId[g]);
+    return { t: TALLY.includes(here) ? 'More Tally' : 'Try Tally', list }; }
   function promo(h){ if (h.querySelector('.kaPromo')) return;
     if (document.querySelector('script[src*="adsbygoogle"]')) return;   // real ads are on: leave the slot to them
     const f = family(); if (!f.list.length) return;
-    const d = document.createElement('div'); d.className = 'kaPromo';
+    const d = document.createElement('div'); d.className = 'kaPromo'; d.style.setProperty('--pn', f.list.length);
     d.innerHTML = '<h4>' + esc(f.t) + '</h4><div class="kaPg">' + f.list.map(x => `<a href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}">${x.svg}</i><b>${esc(x.t)}</b></a>`).join('') + '</div>';
     d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => track('house_promo', { from: here, to: a.getAttribute('href') })));
     const slot = h.querySelector('.ad,.adslot,.wad,.dad');
