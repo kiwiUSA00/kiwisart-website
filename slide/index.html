@@ -264,6 +264,35 @@ body.tsth-gold .tsbd{background:linear-gradient(160deg,#ffe58a,#f6c344)}
 @media (prefers-color-scheme:dark){body.tsth-gold .tsbd{background:linear-gradient(160deg,#5a4512,#3d300c)}}
 body.tsth-gold #tsLay .tsp .tspin.land,body.tsth-gold #tsLay .tsp .tspin.landb{box-shadow:0 0 0 3px #ffd23f,0 0 16px 4px rgba(255,210,63,.8),0 6px 0 #141414!important}
 .tslvc.end{background:#141414;color:#ffd23f}
+
+/* ---------- Levels look (Dec 20 pm): each level has its own colors ---------- */
+body.tslook .tsbd{background:linear-gradient(160deg,var(--lvA),var(--lvB))!important}
+body.tslook{background:linear-gradient(180deg,color-mix(in srgb,var(--lvA) 45%,var(--bg)) 0%,var(--bg) 70%) fixed}
+@media (prefers-color-scheme:dark){body.tslook .tsbd{background:linear-gradient(160deg,color-mix(in srgb,var(--lvA) 30%,#101a2c),color-mix(in srgb,var(--lvB) 30%,#101a2c))!important}
+  body.tslook{background:linear-gradient(180deg,color-mix(in srgb,var(--lvC) 22%,var(--bg)) 0%,var(--bg) 70%) fixed}}
+body.tslook .tscombo{background:var(--lvC)}
+.tslvbar{max-width:340px;margin:4px auto 2px;padding:0 18px}.tslvbar[hidden]{display:none}
+.tslvtr{position:relative;height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 12%,transparent);border:2px solid var(--ink)}
+.tslvfill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--lvC,#ff8a3d),#ffd23f);transition:width .5s cubic-bezier(.3,1.3,.5,1);width:0}
+.tslvmk{position:absolute;top:50%;transform:translate(-50%,-50%);font:900 .7rem/1 var(--body);color:color-mix(in srgb,var(--ink) 35%,transparent);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:2px 4px;white-space:nowrap}
+.tslvmk:last-child{transform:translate(-75%,-50%)}.tslvmk{width:18px;height:18px;padding:0;display:grid;place-items:center;font-size:.72rem}
+.tslvmk.on{color:#141414;background:#ffd23f;animation:tspop .5s}
+.tslvbar.pulse .tslvtr{animation:tslvp .6s}
+@keyframes tslvp{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.tslvintro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,10,20,.35);animation:tsfade .25s;cursor:pointer}
+.tslvintro.out{opacity:0;transition:opacity .45s}
+.tslvic{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 28px;border-radius:26px;border:3px solid #141414;background:linear-gradient(150deg,var(--lvA),var(--lvB));box-shadow:0 8px 0 #141414;color:#141414;text-align:center;animation:tslvin .55s cubic-bezier(.3,1.4,.5,1);max-width:300px}
+.tslvic small{font:900 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.tslvic b{font:900 2.1rem/1.05 var(--body);letter-spacing:-.02em}
+.tslvic span{font:700 .95rem var(--body)}.tslvic em{font-style:normal;font-weight:900;background:#fff;border:2px solid #141414;border-radius:8px;padding:0 6px}
+.tslvic i{font:800 .82rem var(--body);font-style:normal;background:#141414;color:#fff;border-radius:999px;padding:4px 12px;margin-top:4px}
+@keyframes tslvin{0%{transform:scale(.4) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes tsfade{from{opacity:0}}
+.tslvm .tslvhd{width:100%;box-sizing:border-box;margin:-4px 0 2px;padding:10px 12px;border-radius:16px;border:2px solid #141414;background:linear-gradient(150deg,var(--lvA),var(--lvB));color:#141414}
+.tslvm .tslvhd small{display:block;font:900 .64rem var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.7}.tslvm .tslvhd b{font:900 1.3rem var(--body)}
+.tslvm{overflow:hidden}
+.tsrain{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;z-index:61;pointer-events:none;animation:tsrain 2.4s linear forwards}
+@keyframes tsrain{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),105vh) rotate(var(--rt))}}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -635,6 +664,11 @@ const TS_LVS=[{g:80,u:'The basics'},{g:120,th:'sunset',u:'Sunset colors'},{g:160
   {g:300,x2:5,lim:25,hold:1,n:7,chain:1,th:'sunset',fx:1,u:'Chain bonus: clears set off by other clears score ×1.5'},
   {g:320,x2:5,lim:30,hold:1,n:7,chain:1,lo:10,hi:24,th:'gold',fx:1,u:'Gold board + sparkle landings'},
   {g:400,x2:5,lim:40,hold:1,n:7,chain:1,lo:10,hi:24,th:'gold',fx:1,u:'Master level: 40 dominoes'}];
+const TS_LOOK=[
+  ['Warm Up','#c9f0d4','#a8e3ff','#2fbf71'],['Sunset Strip','#ffc98f','#ff9ec0','#ff6f3d'],['Double Trouble','#ffd6f0','#d9c4ff','#c04fd8'],
+  ['Ocean Drive','#8fd8fb','#9fe6c8','#1a8fd6'],['Big Numbers','#ffe08a','#ffb38a','#f0761c'],['Hold Tight','#b9f3e4','#c8d6ff','#18a59a'],
+  ['Wide Open','#d4f5a3','#9ee9d9','#4caf1f'],['Chain Reaction','#ffb3b3','#ffd18a','#e5484d'],['Golden Hour','#ffe58a','#f6c344','#c98a00'],['Master Run','#e0c8ff','#ffc8e8','#8b3dff']];
+const TS_ENDLOOK=['Endless','#2b2b48','#4a2a6a','#ffd23f'];
 /* after Level 10: Endless (no goal, play until nothing fits) */
 const TS_END={g:0,end:1,x2:5,lim:0,hold:1,n:7,chain:1,lo:10,hi:24,th:'gold',fx:1,u:'Endless'};
 let tsLv=false;
@@ -762,7 +796,7 @@ function tsFlash(cl,g){const lay=$('tsLay'),W=tsCs(),N=g.N||6;const cut=new Set(
 function tsBurst(x,y,n){const lay=$('tsLay');const cols=['#0f9e8a','#f0761c','#7b4fe0','#f2b705','#ff6b6b'];
   for(let i=0;i<n;i++){const d=document.createElement('i');d.className='tsbit';const a=Math.random()*Math.PI*2,r=28+Math.random()*46;
     d.style.cssText='left:'+x+'px;top:'+y+'px;background:'+cols[i%cols.length]+';--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r-18).toFixed(0)+'px';lay.appendChild(d);setTimeout(()=>d.remove(),750);}}
-function tsPop(cl){if(tsMode==='practice'&&tsLv&&PR&&tsLvC(PR.lvl).fx)tsConfetti(cl);const lay=$('tsLay'),W=tsCs();const p=document.createElement('div');p.className='tspop'+(cl.combo>1?' big':'');
+function tsPop(cl){if(tsMode==='practice'&&tsLv&&PR)tsConfetti(cl,tsLvC(PR.lvl).fx?2:1);const lay=$('tsLay'),W=tsCs();const p=document.createElement('div');p.className='tspop'+(cl.combo>1?' big':'');
   p.innerHTML=(cl.combo>1?'<small>Combo x'+cl.combo+'</small>':cl.n>1?'<small>'+(['','','Double','Triple','Quad'][cl.n]||cl.n+' lines')+'</small>':'')+'+'+cl.pts;
   const r=cl.passes[0].rows[0],c=cl.passes[0].cols[0];p.style.left=(c!=null?c*W+W/2:3*W)+'px';p.style.top=(r!=null?r*W+W/2:3*W)+'px';lay.appendChild(p);setTimeout(()=>p.remove(),1200);
   if(cl.combo>1){const b=$('tsBw2').querySelector('.tsbd');b.classList.remove('tsshake');void b.offsetWidth;b.classList.add('tsshake');}}
@@ -802,7 +836,7 @@ function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
   let lastW=0;addEventListener('resize',()=>{if(!S||busy)return;const w=tsCs();if(Math.abs(w-lastW)<0.5)return;lastW=w;$('tsLay').innerHTML='';tsRender();});setTimeout(()=>{lastW=tsCs();},0);
   /* keep swipes on the board from scrolling or pulling the page to refresh */
   bw.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();},{passive:false});}
-function tsSetMode(m,lv){if(busy||!S)return;if(m==='practice')tsLv=!!lv;else tsLv=false;tsMode=m;document.body.classList.toggle('tsprac',m==='practice');document.body.classList.toggle('tslv',tsLv);tsTheme(tsLv&&PR?null:'');
+function tsSetMode(m,lv){if(busy||!S)return;if(m==='practice')tsLv=!!lv;else tsLv=false;{const b=$('tsLvBar');if(b)b.hidden=!tsLv||m!=='practice';}tsMode=m;document.body.classList.toggle('tsprac',m==='practice');document.body.classList.toggle('tslv',tsLv);tsTheme(tsLv&&PR?null:'');
   $('tsDaily').classList.toggle('on',m==='daily');$('tsPrac').classList.toggle('on',m==='practice'&&!tsLv);{const lb=$('tsLvB');if(lb)lb.classList.toggle('on',tsLv);}
   if(m==='practice'){pause();tsLoadPR();if(tsLv)tsTheme(tsLvC(PR.lvl).th||'');else $('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Practice</span>new dominoes';}
   else{$('dayChip').innerHTML='<span class="lvtag" style="background:'+S.lv.col+'">'+S.lv.t+'</span>#'+(DAY+1);if(S.st==='play'&&S.started)resume();}
@@ -831,13 +865,32 @@ function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} ·
 window.__ts={tap(cell){return tsAim(cell);},side:()=>T().side,ghost:()=>{const g=tsGhost();return g?g.c:null;},aim(m){const o=T();o.side=m[1];const t=tsTgt(o);if(m[1]==='L'||m[1]==='R')t[0]=m[2];else t[1]=m[2];o.ori=m[3];},lane:s=>tsLane(T(),s),get o(){return T();},swipe:tsSwipe,mode:()=>tsMode,setMode:tsSetMode,distinct:tsDistinct,busy:()=>busy};
 
 /* ---------- Levels UI ---------- */
-function tsTheme(th){const b=document.body;['sunset','ocean','gold'].forEach(t=>b.classList.toggle('tsth-'+t,th===t));}
-function tsLvRender(o,g){const L=tsLvC(o.lvl);tsTheme(L.th||'');
-  $('dayChip').innerHTML=L.end?'<span class="lvtag" style="background:#f2b705;color:#141414">Endless</span><b class="tslvg">'+g.score+'</b> · best '+(tsLvP().endBest||0):'<span class="lvtag" style="background:#ff8a3d">Level '+o.lvl+'</span><b class="tslvg">'+g.score+'</b> / '+L.g;
+function tsTheme(th){const b=document.body;['sunset','ocean','gold'].forEach(t=>b.classList.toggle('tsth-'+t,th===t));
+  const n=tsLv&&tsMode==='practice'&&PR&&PR.lvl?PR.lvl:0,lk=n?(n>TS_LVS.length?TS_ENDLOOK:TS_LOOK[n-1]):null;b.classList.toggle('tslook',!!lk);
+  if(lk){b.style.setProperty('--lvA',lk[1]);b.style.setProperty('--lvB',lk[2]);b.style.setProperty('--lvC',lk[3]);}}
+const tsLook=n=>n>TS_LVS.length?TS_ENDLOOK:TS_LOOK[n-1];
+/* goal bar: fills toward ★★★, with marks at ★ / ★★ / ★★★ */
+function tsLvBar(o,g){const L=tsLvC(o.lvl);let bar=$('tsLvBar');if(!bar){bar=document.createElement('div');bar.id='tsLvBar';bar.className='tslvbar';
+    bar.innerHTML='<div class="tslvtr"><i class="tslvfill"></i><span class="tslvmk" style="left:62.5%">★</span><span class="tslvmk" style="left:81.25%">★</span><span class="tslvmk" style="left:100%">★</span></div>';
+    $('msg').before(bar);}
+  bar.hidden=!L.g;if(!L.g)return;const top=L.g*1.6,f=Math.min(1,g.score/top);bar.querySelector('.tslvfill').style.width=(f*100)+'%';
+  const st=tsStars(o.lvl,g.score);bar.querySelectorAll('.tslvmk').forEach((m,i)=>m.classList.toggle('on',st>i));
+  if((o._st||0)<st&&g.score>0){bar.classList.remove('pulse');void bar.offsetWidth;bar.classList.add('pulse');if(st>=1)tsBurst2();}o._st=st;}
+/* a burst of confetti over the whole board */
+function tsBurst2(){const lay=$('tsLay'),W=tsCs(),N=tsNN(),cols=['#ff8a3d','#ee7aa9','#46bfae','#ffd23f','#9b6cf2','#4b8df8'];
+  for(let i=0;i<36;i++){const d=document.createElement('i');d.className='tscf';d.style.left=(Math.random()*N*W)+'px';d.style.top=(N*W*0.55)+'px';d.style.background=cols[i%cols.length];
+    d.style.setProperty('--dx',(Math.random()*200-100)+'px');d.style.setProperty('--dy',(-80-Math.random()*160)+'px');d.style.setProperty('--rt',(Math.random()*720-360)+'deg');lay.appendChild(d);setTimeout(()=>d.remove(),1000);}}
+/* level intro splash */
+function tsLvIntro(n){const L=tsLvC(n),lk=tsLook(n);document.querySelectorAll('.tslvintro').forEach(e=>e.remove());const d=document.createElement('div');d.className='tslvintro';
+  d.style.setProperty('--lvA',lk[1]);d.style.setProperty('--lvB',lk[2]);d.style.setProperty('--lvC',lk[3]);
+  d.innerHTML='<div class="tslvic"><small>'+(L.end?'👑 Master':'Level '+n+' of '+TS_LVS.length)+'</small><b>'+lk[0]+'</b>'+(L.end?'<span>Play until nothing fits</span>':'<span>Reach <em>'+L.g+'</em> points · '+(L.lim||20)+' dominoes</span>')+(n>1&&!L.end?'<i>New: '+L.u+'</i>':'')+'</div>';
+  document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1900);setTimeout(()=>d.remove(),2400);d.onclick=()=>d.remove();}
+function tsLvRender(o,g){const L=tsLvC(o.lvl);tsTheme(L.th||'');tsLvBar(o,g);if(!o.introShown&&!g.turns){o.introShown=true;setTimeout(()=>tsLvIntro(o.lvl),150);}
+  $('dayChip').innerHTML=L.end?'<span class="lvtag" style="background:#f2b705;color:#141414">Endless</span><b class="tslvg">'+g.score+'</b> · best '+(tsLvP().endBest||0):'<span class="lvtag" style="background:var(--lvC,#ff8a3d)">'+o.lvl+' · '+tsLook(o.lvl)[0]+'</span><b class="tslvg">'+g.score+'</b> / '+L.g;
   if(L.g&&!o.goalSaid&&g.score>=L.g&&!g.over){o.goalSaid=true;setTimeout(()=>say('🎯 Goal reached! Keep going for ⭐⭐ at '+Math.round(L.g*1.3)+'.',2600,'ok'),900);}}
-function tsConfetti(cl){const lay=$('tsLay'),W=tsCs(),cols=['#ff8a3d','#ee7aa9','#46bfae','#ffd23f','#9b6cf2','#4b8df8'];
+function tsConfetti(cl,amt){amt=amt||2;const lay=$('tsLay'),W=tsCs(),cols=['#ff8a3d','#ee7aa9','#46bfae','#ffd23f','#9b6cf2','#4b8df8'];
   const N=tsNN(),pts=[];cl.rows.forEach(r=>{for(let c=0;c<N;c+=2)pts.push([r,c]);});cl.cols.forEach(c=>{for(let r=0;r<N;r+=2)pts.push([r,c]);});
-  pts.slice(0,18).forEach(([r,c],i)=>{for(let k=0;k<2;k++){const d=document.createElement('i');d.className='tscf';d.style.left=(c*W+W/2)+'px';d.style.top=(r*W+W/2)+'px';
+  pts.slice(0,18).forEach(([r,c],i)=>{for(let k=0;k<amt;k++){const d=document.createElement('i');d.className='tscf';d.style.left=(c*W+W/2)+'px';d.style.top=(r*W+W/2)+'px';
     d.style.background=cols[(i+k)%cols.length];d.style.setProperty('--dx',(Math.random()*120-60)+'px');d.style.setProperty('--dy',(-40-Math.random()*90)+'px');d.style.setProperty('--rt',(Math.random()*540-270)+'deg');
     lay.appendChild(d);setTimeout(()=>d.remove(),1000);}});}
 function tsLvEnd(){if(!tsLv||!PR||!PR.g||!PR.g.over||document.querySelector('.tslvm'))return;
@@ -846,8 +899,8 @@ function tsLvEnd(){if(!tsLv||!PR||!PR.g||!PR.g.over||document.querySelector('.ts
   track('slide_level_end',{level:n,score:sc,stars});
   const nxt=n<TS_LVS.length?tsLvC(n+1):null,need=L.g-sc;
   const strip=TS_LVS.map((x,i)=>{const k=i+1,s=p.stars[k]||0,lock=k>p.top;return '<button type="button" class="tslvc'+(k===n?' on':'')+(lock?' lock':'')+'" data-l="'+k+'"'+(lock?' disabled':'')+'><b>'+(lock?'🔒':k)+'</b><small>'+(lock?'':'★'.repeat(s)+'☆'.repeat(3-s))+'</small></button>';}).join('');
-  const m=document.createElement('div');m.className='modal on tslvm';
-  m.innerHTML='<div class="sheet center"><div class="eyebrow">Level '+n+' · Goal '+L.g+'</div><h2>'+(stars?(up?'Level up!':(n===TS_LVS.length?'All levels cleared!':'Level cleared!')):'So close!')+'</h2>'
+  const m=document.createElement('div');m.className='modal on tslvm'+(stars?' win':'');const lk=tsLook(n);m.style.setProperty('--lvA',lk[1]);m.style.setProperty('--lvB',lk[2]);m.style.setProperty('--lvC',lk[3]);
+  m.innerHTML='<div class="sheet center"><div class="tslvhd"><small>Level '+n+' · Goal '+L.g+'</small><b>'+lk[0]+'</b></div><h2>'+(stars?(up?'Level up!':(n===TS_LVS.length?'All levels cleared!':'Level cleared!')):'So close!')+'</h2>'
     +'<div class="tslvstars">'+[1,2,3].map(i=>'<span class="'+(i<=stars?'on':'')+'">★</span>').join('')+'</div>'
     +'<div class="big">'+sc+'</div><p class="sent">'+(stars?(stars<3?'⭐'.repeat(stars+1)+' at '+Math.round(L.g*(stars===1?1.3:1.6))+' points. Replay to earn it.':'Perfect run!'):need+' more points needed. New dominoes every try.')+'</p>'
     +(stars&&nxt?'<div class="tslvun"><small>'+(up?'Unlocked':'Next')+' · Level '+(n+1)+'</small><b>'+nxt.u+'</b></div>':'')
@@ -857,7 +910,9 @@ function tsLvEnd(){if(!tsLv||!PR||!PR.g||!PR.g.over||document.querySelector('.ts
   const go=k=>{m.remove();tsStartLevel(k);$('tsLay').innerHTML='';tsSetMode('practice',true);tsCue();say(tsLvC(k).end?'Endless: play until nothing fits. Go for your best.':'Level '+k+': reach '+tsLvC(k).g+' points with '+(tsLvC(k).lim||20)+' dominoes.',2600);};
   m.querySelectorAll('[data-a=again]').forEach(b=>b.onclick=()=>go(n));const nb=m.querySelector('[data-a=next]');if(nb)nb.onclick=()=>go(n+1);{const eb=m.querySelector('[data-a=endless]');if(eb)eb.onclick=()=>go(TS_LVS.length+1);}
   m.querySelectorAll('.tslvc:not(.lock)').forEach(b=>b.onclick=()=>go(+b.dataset.l));
-  m.addEventListener('click',e=>{if(e.target===m)m.remove();});document.body.appendChild(m);}
+  m.addEventListener('click',e=>{if(e.target===m)m.remove();});document.body.appendChild(m);if(stars)tsRain(m,stars);}
+function tsRain(m,stars){const cols=['#ff8a3d','#ee7aa9','#46bfae','#ffd23f','#9b6cf2','#4b8df8'];for(let i=0;i<30+stars*20;i++){const d=document.createElement('i');d.className='tsrain';
+  d.style.left=(Math.random()*100)+'%';d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.9)+'s';d.style.setProperty('--rt',(Math.random()*720-360)+'deg');d.style.setProperty('--dx',(Math.random()*80-40)+'px');m.appendChild(d);setTimeout(()=>d.remove(),3200);}}
 window.__tslv={start:(n)=>{tsStartLevel(n);tsSetMode('practice',true);},end:tsLvEnd,stars:tsStars,cfg:TS_LVS};
 
 /* board size: 6×6 normally, 7×7 from Level 7 */
