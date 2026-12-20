@@ -320,6 +320,18 @@ body.tssk-ruby .tsh+.tsh,body.tssk-violet .tsh+.tsh,body.tssk-night .tsh+.tsh{bo
 .tsbd.tsshake3{animation:tsshk3 .45s}
 @keyframes tsshk3{0%,100%{transform:none}20%{transform:translate(-5px,2px) rotate(-.6deg)}40%{transform:translate(5px,-2px) rotate(.6deg)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,0)}}
 @media (prefers-reduced-motion:reduce){.tsc.hot,.tsfx,.tspuff,.tsbd.tsshake3{animation:none!important}}
+
+/* Levels card on the home screen: full width, stands out */
+#levels .tslvh{grid-column:1/-1;background:linear-gradient(120deg,#ff9a3d 0%,#ff6f91 50%,#9b6cf2 100%)!important;color:#141414;position:relative;overflow:hidden;min-height:76px}
+#levels .tslvh:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1.5px,transparent 2px);background-size:16px 16px;pointer-events:none}
+#levels .tslvh>*{position:relative}
+#levels .tslvh b{font-size:1.08rem}#levels .tslvh small{color:#141414;opacity:.85}
+#levels .tslvh em{font-style:normal;font-size:.62rem;letter-spacing:.08em;background:#141414;color:#ffd23f;border-radius:999px;padding:2px 7px;vertical-align:2px}
+.tslvh1{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.tslvdots{display:flex;gap:5px;margin-top:5px}
+.tslvdots i{width:13px;height:13px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.55)}
+.tslvdots i.on{background:var(--c)}.tslvdots i.cur{background:#fff;box-shadow:0 0 0 2px #fff}
+#levels .tslvh .go{background:#141414;color:#fff;border-radius:999px;padding:6px 14px;font-weight:900;font-size:.9rem;min-width:auto}
 /* done card + modals */
 .eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
@@ -887,8 +899,10 @@ function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} ·
   const b=document.createElement('button');b.type='button';b.className='wl tspr';b.innerHTML='<span><b>Practice</b><small>New dominoes every game · not scored</small></span><span class="go">›</span>';
   b.onclick=()=>{openLevel(LV[0]);tsSetMode('practice');};box.appendChild(b);
   const lp=tsLvP(),st=Object.values(lp.stars).reduce((a,x)=>a+x,0),l=document.createElement('button');l.type='button';l.className='wl tslvh';
-  const ms=(lp.stars[TS_LVS.length]||0)>0;l.innerHTML='<span><b>Levels'+(ms?' 👑':'')+'</b><small>'+(ms?'Master · Endless best '+(lp.endBest||0):'Level '+lp.top+' of '+TS_LVS.length)+' · ⭐ '+st+' of '+(TS_LVS.length*3)+'</small></span><span class="go">›</span>';
-  l.onclick=()=>{openLevel(LV[0]);tsSetMode('practice',true);};box.appendChild(l);};}
+  const ms=(lp.stars[TS_LVS.length]||0)>0,fresh=!Object.keys(lp.stars).length;
+  const dots=TS_LOOK.map((x,i)=>{const k=i+1,sv=lp.stars[k]||0;return '<i class="'+(sv?'on':k===lp.top?'cur':'')+'" style="--c:'+x[3]+'"></i>';}).join('');
+  l.innerHTML='<span class="tslvh1"><b>🏆 Levels'+(ms?' 👑':'')+(fresh?' <em>NEW</em>':'')+'</b><small>'+(fresh?'10 levels · stars, colors, domino skins &amp; Endless':ms?'Master · Endless best '+(lp.endBest||0)+' · ⭐ '+st+' of '+(TS_LVS.length*3):'Level '+lp.top+' · '+TS_LOOK[lp.top-1][0]+' · ⭐ '+st+' of '+(TS_LVS.length*3))+'</small><span class="tslvdots">'+dots+'</span></span><span class="go">'+(fresh?'Play':'›')+'</span>';
+  l.onclick=()=>{openLevel(LV[0]);tsSetMode('practice',true);};box.appendChild(l);{const ch=document.getElementById('bDuelHome');if(ch&&ch.parentElement===box)box.appendChild(ch);}};}
 window.__ts={tap(cell){return tsAim(cell);},side:()=>T().side,ghost:()=>{const g=tsGhost();return g?g.c:null;},aim(m){const o=T();o.side=m[1];const t=tsTgt(o);if(m[1]==='L'||m[1]==='R')t[0]=m[2];else t[1]=m[2];o.ori=m[3];},lane:s=>tsLane(T(),s),get o(){return T();},swipe:tsSwipe,mode:()=>tsMode,setMode:tsSetMode,distinct:tsDistinct,busy:()=>busy};
 
 /* ---------- Levels UI ---------- */
