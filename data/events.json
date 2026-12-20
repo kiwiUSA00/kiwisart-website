@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:54:42.164Z",
+ "updated": "2026-12-20T05:12:28.481Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -14,80 +14,57 @@
    "home": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx"
   }
  },
- "errors": [
-  "permits: 503 https://data.cityofnewyork.us/resource/tvpp-9vvx.json?%24where=event_borough%3D%27Brooklyn%27+AND+event_type+in%28%27Street+Festival%27%2C%27Single+Block+Festival%27%2C%27Block+Party%27%2C%27Parade%27%2C%27Farmers+Market%27%2C%27Plaza+Event%27%2C%27Plaza+Partner+Event%27%2C%27Open+Street+Partner+Event%27%29+AND+end_date_time+%3E%3D+%272026-12-19T00%3A00%3A00%27+AND+start_date_time+%3C+%272027-03-01T00%3A00%3A00%27&%24order=start_date_time&%24limit=2000"
- ],
+ "errors": [],
  "events": [
   {
-   "id": "ppa:10001093-1797667200-1797696000@www.prospectpark.org",
-   "title": "Greenmarket at Grand Army Plaza",
-   "start": "2026-12-19T08:00:00",
-   "end": "2026-12-19T16:00:00",
+   "id": "permits:898942",
+   "title": "Carroll Gardens Greenmarket Sunday",
+   "start": "2026-12-20T06:00:00",
+   "end": "2026-12-20T18:00:00",
    "allDay": false,
-   "location": "Prospect Park",
-   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
+   "timesArePermitWindow": true,
+   "location": "Carroll Street between Smith Street and Court Street",
+   "summary": "",
    "tags": [
-    "Food",
-    "Wellness"
+    "Farmers Market"
    ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2026-12-19/",
-   "source": "ppa",
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
-   "id": "ppa:10024617-1797674400-1797681600@www.prospectpark.org",
-   "title": "Introduction to Birdwatching Outings",
-   "start": "2026-12-19T10:00:00",
-   "end": "2026-12-19T12:00:00",
+   "id": "permits:898937",
+   "title": "Cortelyou Greenmarket Sunday",
+   "start": "2026-12-20T06:00:00",
+   "end": "2026-12-20T18:00:00",
    "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Whether you’re new to birding or looking to build your skills, this introductory outing is a great way to explore Prospect Park and learn about the birds that visit throughout the year. Join a member of the Brooklyn Bird…",
+   "timesArePermitWindow": true,
+   "location": "Cortelyou Road between Rugby Road and Argyle Road",
+   "summary": "",
    "tags": [
-    "Audubon Center",
-    "Birdwatching",
-    "Free",
-    "Nature Programs"
+    "Farmers Market"
    ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2025/08/RS21286_DSC_9940-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/introduction-to-birdwatching-outings-3-2/2026-12-19/",
-   "source": "ppa",
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
-   "id": "ppa:10025457-1797683400-1797684300@www.prospectpark.org",
-   "title": "Skate with Santa at Lakeside",
-   "start": "2026-12-19T12:30:00",
-   "end": "2026-12-19T12:45:00",
+   "id": "permits:893705",
+   "title": "Down to Earth Park Slope Farmers Market",
+   "start": "2026-12-20T06:00:00",
+   "end": "2026-12-20T18:00:00",
    "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Celebrate the holiday season with a magical skating experience at the LeFrak Center at Lakeside in Prospect Park! Santa Claus is trading his sleigh for a pair of skates and joining us on the ice for a limited time this…",
+   "timesArePermitWindow": true,
+   "location": "4th Street between Fifth Avenue and Dead End",
+   "summary": "",
    "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
+    "Farmers Market"
    ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-19/1/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025458-1797690600-1797691500@www.prospectpark.org",
-   "title": "Skate with Santa at Lakeside",
-   "start": "2026-12-19T14:30:00",
-   "end": "2026-12-19T14:45:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Celebrate the holiday season with a magical skating experience at the LeFrak Center at Lakeside in Prospect Park! Santa Claus is trading his sleigh for a pair of skates and joining us on the ice for a limited time this…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/IMG_0086-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/skate-with-santa-at-lakeside/2026-12-19/2/",
-   "source": "ppa",
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
@@ -700,6 +677,57 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS6481_Pop-Up-Audubon_2016_Seck11.jpg",
    "url": "https://www.prospectpark.org/event/winter-recess-in-prospect-park-4/2027-01-02/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "permits:989760",
+   "title": "Carroll Gardens Greenmarket Sunday",
+   "start": "2027-01-03T06:00:00",
+   "end": "2027-01-03T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Carroll Street between Smith Street and Court Street",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
+   "id": "permits:991294",
+   "title": "Cortelyou Greenmarket Sunday",
+   "start": "2027-01-03T06:00:00",
+   "end": "2027-01-03T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Cortelyou Road between Rugby Road and Argyle Road",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
+   "id": "permits:987316",
+   "title": "Down to Earth Park Slope Farmers Market",
+   "start": "2027-01-03T06:00:00",
+   "end": "2027-01-03T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "4 Street between 5 Avenue and Dead End",
+   "summary": "",
+   "tags": [
+    "Farmers Market"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
