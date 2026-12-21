@@ -10,7 +10,7 @@ repo=sys.argv[1]; only=sys.argv[2:]
 hub=open(f'{repo}/games/index.html',encoding='utf-8').read()
 # static shelves in hub order: (slug,name,tagline)
 order=[]
-for m in re.finditer(r'<a class="game[^"]*" href="https://kiwisart\.com/([a-z0-9]+)/"[^>]*>[\s\S]*?<h2>([^<]+)</h2>[\s\S]*?<p>([^<]*)</p>',hub):
+for m in re.finditer(r'<a class="game[^"]*" href="https://kiwisart\.com/([a-z0-9]+)/"[^>]*>[\s\S]*?<h[23]>([^<]+)</h[23]>[\s\S]*?<p>([^<]*)</p>',hub):
     slug,name,tag=m.group(1),html.unescape(m.group(2)).strip(),html.unescape(m.group(3)).strip()
     if slug not in [o[0] for o in order]: order.append((slug,name,tag))
 idx={s:i for i,(s,_,_) in enumerate(order)}

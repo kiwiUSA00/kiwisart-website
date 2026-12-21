@@ -24,11 +24,11 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*:not(.art *):not(.hero *){animation:none!important;transition:none!important}}
 .lvls .stk{margin-left:auto;padding:0 5px;flex:none;border-radius:999px;background:rgba(242,183,5,.25);color:var(--ink);font-weight:800}
 .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.head h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .head .btn{flex:none;min-height:32px;padding:3px 14px;font-size:.82rem}
 .body{justify-content:flex-start}
 .game:last-child:nth-child(odd) .body{justify-content:center}
-@media (max-width:360px){.body{padding-left:10px!important;padding-right:10px!important}.head{gap:5px}.head h2{font-size:.98rem!important}.head .btn{min-height:28px;padding:2px 8px;font-size:.74rem}}
+@media (max-width:360px){.body{padding-left:10px!important;padding-right:10px!important}.head{gap:5px}.head h3{font-size:.98rem!important}.head .btn{min-height:28px;padding:2px 8px;font-size:.74rem}}
 .hero p.htag{white-space:nowrap;max-width:none}
 
 /* section identity: accent colour, sticker icon, underline and textured band */
@@ -247,7 +247,7 @@ section.mine:not(.on){display:none!important}
 @keyframes kr{0%,100%{transform:translateY(-7px)}50%{transform:translateY(7px)}}
 .soon .art{background:repeating-linear-gradient(135deg,var(--tile) 0 14px,transparent 14px 28px)}
 .game .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.game h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.game h3{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
 .game p{margin:0;color:var(--mute);font-size:.95rem}
 .lvls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:700 .8rem var(--body);color:var(--mute)}
 .lvls i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--card)}
@@ -282,6 +282,10 @@ section.mine:not(.on){display:none!important}
   <div class="shelfh"><h2 id="secTrend"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.6-6.5-6.2 0-3.6 2.8-5.6 3.6-9.3 2.2 1.4 3 3.5 2.9 5.2 1-.6 1.8-1.8 2-3.4 2.4 2 4.5 4.8 4.5 7.6 0 3.6-2.5 6.1-6.5 6.1z" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></i>Trending</h2><span>What everyone’s playing · swipe →</span></div>
   <div class="trow" id="trendRow"></div>
   </section>
+  <section class="shelfsec trend newsec" aria-labelledby="secNew">
+  <div class="shelfh"><h2 id="secNew"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6 6.4.6-4.8 4.3 1.4 6.3L12 16.4l-5.6 3.3 1.4-6.3L3 9.1l6.4-.6z" fill="#fff" stroke="#141414" stroke-width="2" stroke-linejoin="round"/></svg></i>New games</h2><span>Just added · swipe →</span></div>
+  <div class="trow" id="newRow"></div>
+  </section>
   <section class="shelfsec fam" aria-labelledby="secFam">
   <div class="shelfh"><h2 id="secFam"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="3" fill="#fff" stroke="#141414" stroke-width="2.2"/><line x1="12" y1="8" x2="12" y2="16" stroke="#141414" stroke-width="2"/><circle cx="7" cy="12" r="1.4" fill="#141414"/><circle cx="15.5" cy="10.5" r="1.3" fill="#141414"/><circle cx="17.5" cy="13.5" r="1.3" fill="#141414"/></svg></i>The Tally family</h2><span>Four ways · swipe →</span></div>
   <div class="trow" id="famRow"></div>
@@ -290,6 +294,63 @@ section.mine:not(.on){display:none!important}
   <section class="shelfsec" aria-labelledby="secWord">
   <div class="shelfh"><h2 id="secWord"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="12" y="16.2" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10" fill="#141414">Ab</text></svg></i>Word puzzles</h2><span>Swipe, slide and light up words</span></div>
   <div class="shelf">
+  <a class="game lineup" href="https://kiwisart.com/lineup/" data-path="/lineup/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle"><g class="tl t0"><rect x="38" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="137" fill="#141414">L</text></g><g class="tl t1"><rect x="84" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="137" fill="#141414">I</text></g><g class="tl t2"><rect x="136" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="137" fill="#141414">N</text></g><g class="tl t3"><rect x="182" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="202" y="137" fill="#141414">E</text></g><g class="tl t4"><rect x="38" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="175" fill="#141414">U</text></g><g class="tl t5"><rect x="84" y="150" width="40" height="34" rx="8" fill="#f6c344" stroke="#141414" stroke-width="4"/><text x="104" y="175" fill="#141414">P</text></g><g class="tl t6"><rect x="136" y="150" width="40" height="34" rx="8" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g><g class="tl t7"><rect x="182" y="150" width="40" height="34" rx="8" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g></g>
+  <g class="kw4">
+    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
+    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
+    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
+  </g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>LineUp</h3><span class="btn">Play</span></div>
+      <p>Guess the rows. Never repeat.</p>
+      <div class="lvls" id="lineupLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game infill" href="https://kiwisart.com/infill/" data-path="/infill/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="4" fill="#fff"><rect x="52" y="72" width="36" height="36" rx="7"/><rect x="92" y="72" width="36" height="36" rx="7"/><rect x="132" y="72" width="36" height="36" rx="7"/><rect x="172" y="72" width="36" height="36" rx="7"/><rect x="132" y="112" width="36" height="36" rx="7"/><rect x="132" y="152" width="36" height="36" rx="7"/></g>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="24" text-anchor="middle" fill="#141414"><text x="70" y="99">W</text><text x="150" y="99">R</text><text x="150" y="179">N</text></g>
+  <g class="ec1"><g stroke="#141414" stroke-width="4" fill="#f6e3b4"><rect x="76" y="10" width="40" height="40" rx="9"/><rect x="124" y="4" width="40" height="40" rx="9"/><rect x="172" y="10" width="40" height="40" rx="9"/></g>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#141414"><text x="96" y="40">O</text><text x="144" y="34">D</text><text x="192" y="40">A</text></g></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Infill</h3><span class="btn">Play</span></div>
+      <p>Spot the words. Place every letter.</p>
+      <div class="lvls" id="infillLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game herd" href="https://kiwisart.com/herd/" data-path="/herd/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="92" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="46" y="104" width="50" height="34" rx="9" fill="#f6c344" stroke="#141414" stroke-width="5"/>
+  <g class="hdl1"><rect x="46" y="144" width="50" height="34" rx="9" fill="#8fc1f0" stroke="#141414" stroke-width="5"/></g>
+  <rect x="104" y="104" width="50" height="34" rx="9" fill="#f6c344" stroke="#141414" stroke-width="5"/>
+  <g class="hdl2"><rect x="104" y="144" width="50" height="34" rx="9" fill="#f6c344" stroke="#141414" stroke-width="5"/></g>
+  <rect x="162" y="104" width="50" height="34" rx="9" fill="#f6c344" stroke="#141414" stroke-width="5"/>
+  <rect x="162" y="144" width="50" height="34" rx="9" fill="#8fc1f0" stroke="#141414" stroke-width="5"/>
+  <g class="kw11">
+    <circle cx="130" cy="52" r="36" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="52" r="27" fill="#b6dc74"/>
+    <circle cx="130" cy="52" r="15" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="49" r="3.2" fill="#141414"/><circle cx="136" cy="49" r="3.2" fill="#141414"/></g>
+    <path d="M124 56 Q130 62 136 56" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="115" cy="57" r="4" fill="#f5a04c"/><circle class="cheek" cx="145" cy="57" r="4" fill="#f5a04c"/>
+  </g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Herd</h3><span class="btn">Play</span></div>
+      <p>Swap words. Line up the group.</p>
+      <div class="lvls" id="herdLv"><span></span></div>
+    </div>
+  </a>
   <a class="game twofold" href="https://kiwisart.com/twofold/" data-path="/twofold/">
     <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
   <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
@@ -303,9 +364,40 @@ section.mine:not(.on){display:none!important}
   <path class="tf2" d="M184 153 L130 153 L130 101 L76 101" fill="none" stroke="#e8628a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Twofold</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Twofold</h3><span class="btn">Play</span></div>
       <p>Find the words. Split the themes.</p>
       <div class="lvls" id="twofoldLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game blanks" href="https://kiwisart.com/blanks/" data-path="/blanks/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="#141414">
+    <text x="48" y="150">W</text><text x="212" y="150">D</text></g>
+  <g stroke="#141414" stroke-width="7" stroke-linecap="round"><path d="M28 164h40M76 164h40M144 164h40M192 164h40"/></g>
+  <text x="164" y="150" font-family="system-ui,sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="#141414">R</text>
+  <g class="ec1"><rect x="72" y="30" width="48" height="52" rx="9" fill="#ffe9b0" stroke="#141414" stroke-width="5"/><text x="96" y="70" font-family="system-ui,sans-serif" font-weight="900" font-size="36" text-anchor="middle" fill="#141414">O</text>
+    <path d="M96 92v24M86 106l10 10 10-10" stroke="#e0742b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Blanks</h3><span class="btn">Play</span></div>
+      <p>Read the blanks. Dig for the letters.</p>
+      <div class="lvls" id="blanksLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game strike" href="https://kiwisart.com/strike/" data-path="/strike/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/><g font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle"><g class="skt s0"><rect x="38" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="137" fill="#141414">W</text></g><g class="skt s1"><rect x="84" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="137" fill="#141414">O</text></g><g class="skt s2"><rect x="136" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="137" fill="#141414">N</text></g><g class="skx s3"><rect x="182" y="112" width="40" height="34" rx="8" fill="#141414" stroke="#141414" stroke-width="4"/><text x="202" y="137" fill="#777">Q</text><path class="skl" d="M190 129 h24" stroke="#e0453a" stroke-width="4" stroke-linecap="round" pathLength="1"/></g><g class="skx s4"><rect x="38" y="150" width="40" height="34" rx="8" fill="#141414" stroke="#141414" stroke-width="4"/><text x="58" y="175" fill="#777">Z</text><path class="skl" d="M46 167 h24" stroke="#e0453a" stroke-width="4" stroke-linecap="round" pathLength="1"/></g><g class="skt s5"><rect x="84" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="175" fill="#141414">A</text></g><g class="skt s6"><rect x="136" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="175" fill="#141414">R</text></g><g class="skt s7"><rect x="182" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="202" y="175" fill="#141414">T</text></g></g><g class="kw6">
+    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
+    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
+    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
+  </g></svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Strike</h3><span class="btn">Play</span></div>
+      <p>One strike per line. Leave words.</p>
+      <div class="lvls" id="strikeLv"><span></span></div>
     </div>
   </a>
   <a class="game trace" href="https://kiwisart.com/trace/" data-path="/trace/">
@@ -328,7 +420,7 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Trace</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Trace</h3><span class="btn">Play</span></div>
       <p>Follow the swipe. Name the word.</p>
       <div class="lvls" id="traceLv"><span></span></div>
     </div>
@@ -356,7 +448,7 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>WordLite</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>WordLite</h3><span class="btn">Play</span></div>
       <p>Light the dark. Find the word.</p>
       <div class="lvls" id="wordliteLv"><span></span></div>
     </div>
@@ -381,43 +473,9 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Tilt</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Tilt</h3><span class="btn">Play</span></div>
       <p>Slide the board. Spell the word.</p>
       <div class="lvls" id="tiltLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game lineup" href="https://kiwisart.com/lineup/" data-path="/lineup/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle"><g class="tl t0"><rect x="38" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="137" fill="#141414">L</text></g><g class="tl t1"><rect x="84" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="137" fill="#141414">I</text></g><g class="tl t2"><rect x="136" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="137" fill="#141414">N</text></g><g class="tl t3"><rect x="182" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="202" y="137" fill="#141414">E</text></g><g class="tl t4"><rect x="38" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="175" fill="#141414">U</text></g><g class="tl t5"><rect x="84" y="150" width="40" height="34" rx="8" fill="#f6c344" stroke="#141414" stroke-width="4"/><text x="104" y="175" fill="#141414">P</text></g><g class="tl t6"><rect x="136" y="150" width="40" height="34" rx="8" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g><g class="tl t7"><rect x="182" y="150" width="40" height="34" rx="8" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g></g>
-  <g class="kw4">
-    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
-    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
-    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
-    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
-    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
-  </g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>LineUp</h2><span class="btn">Play</span></div>
-      <p>Guess the rows. Never repeat.</p>
-      <div class="lvls" id="lineupLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game strike" href="https://kiwisart.com/strike/" data-path="/strike/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/><g font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle"><g class="skt s0"><rect x="38" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="58" y="137" fill="#141414">W</text></g><g class="skt s1"><rect x="84" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="137" fill="#141414">O</text></g><g class="skt s2"><rect x="136" y="112" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="137" fill="#141414">N</text></g><g class="skx s3"><rect x="182" y="112" width="40" height="34" rx="8" fill="#141414" stroke="#141414" stroke-width="4"/><text x="202" y="137" fill="#777">Q</text><path class="skl" d="M190 129 h24" stroke="#e0453a" stroke-width="4" stroke-linecap="round" pathLength="1"/></g><g class="skx s4"><rect x="38" y="150" width="40" height="34" rx="8" fill="#141414" stroke="#141414" stroke-width="4"/><text x="58" y="175" fill="#777">Z</text><path class="skl" d="M46 167 h24" stroke="#e0453a" stroke-width="4" stroke-linecap="round" pathLength="1"/></g><g class="skt s5"><rect x="84" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="104" y="175" fill="#141414">A</text></g><g class="skt s6"><rect x="136" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="156" y="175" fill="#141414">R</text></g><g class="skt s7"><rect x="182" y="150" width="40" height="34" rx="8" fill="#6cc36c" stroke="#141414" stroke-width="4"/><text x="202" y="175" fill="#141414">T</text></g></g><g class="kw6">
-    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
-    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
-    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
-    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
-    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
-  </g></svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Strike</h2><span class="btn">Play</span></div>
-      <p>One strike per line. Leave words.</p>
-      <div class="lvls" id="strikeLv"><span></span></div>
     </div>
   </a>
   <a class="game exitwords" href="https://kiwisart.com/exitwords/" data-path="/exitwords/">
@@ -437,33 +495,9 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Exit Words</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Exit Words</h3><span class="btn">Play</span></div>
       <p>Free the arrows. Spell the word.</p>
       <div class="lvls" id="exitwordsLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game herd" href="https://kiwisart.com/herd/" data-path="/herd/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="188" rx="92" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="46" y="104" width="50" height="34" rx="9" fill="#f6c344" stroke="#141414" stroke-width="5"/>
-  <g class="hdl1"><rect x="46" y="144" width="50" height="34" rx="9" fill="#8fc1f0" stroke="#141414" stroke-width="5"/></g>
-  <rect x="104" y="104" width="50" height="34" rx="9" fill="#f6c344" stroke="#141414" stroke-width="5"/>
-  <g class="hdl2"><rect x="104" y="144" width="50" height="34" rx="9" fill="#f6c344" stroke="#141414" stroke-width="5"/></g>
-  <rect x="162" y="104" width="50" height="34" rx="9" fill="#f6c344" stroke="#141414" stroke-width="5"/>
-  <rect x="162" y="144" width="50" height="34" rx="9" fill="#8fc1f0" stroke="#141414" stroke-width="5"/>
-  <g class="kw11">
-    <circle cx="130" cy="52" r="36" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
-    <circle cx="130" cy="52" r="27" fill="#b6dc74"/>
-    <circle cx="130" cy="52" r="15" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
-    <g class="eyes"><circle cx="124" cy="49" r="3.2" fill="#141414"/><circle cx="136" cy="49" r="3.2" fill="#141414"/></g>
-    <path d="M124 56 Q130 62 136 56" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-    <circle class="cheek" cx="115" cy="57" r="4" fill="#f5a04c"/><circle class="cheek" cx="145" cy="57" r="4" fill="#f5a04c"/>
-  </g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Herd</h2><span class="btn">Play</span></div>
-      <p>Swap words. Line up the group.</p>
-      <div class="lvls" id="herdLv"><span></span></div>
     </div>
   </a>
   <a class="game keypad" href="https://kiwisart.com/keypad/" data-path="/keypad/">
@@ -489,7 +523,7 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Keypad</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Keypad</h3><span class="btn">Play</span></div>
       <p>Read the digits. Find the words.</p>
       <div class="lvls" id="keypadLv"><span></span></div>
     </div>
@@ -520,39 +554,9 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Word Scales</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Word Scales</h3><span class="btn">Play</span></div>
       <p>Weigh the words. Even the scale.</p>
       <div class="lvls" id="wordscalesLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game infill" href="https://kiwisart.com/infill/" data-path="/infill/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g stroke="#141414" stroke-width="4" fill="#fff"><rect x="52" y="72" width="36" height="36" rx="7"/><rect x="92" y="72" width="36" height="36" rx="7"/><rect x="132" y="72" width="36" height="36" rx="7"/><rect x="172" y="72" width="36" height="36" rx="7"/><rect x="132" y="112" width="36" height="36" rx="7"/><rect x="132" y="152" width="36" height="36" rx="7"/></g>
-  <g font-family="system-ui,sans-serif" font-weight="900" font-size="24" text-anchor="middle" fill="#141414"><text x="70" y="99">W</text><text x="150" y="99">R</text><text x="150" y="179">N</text></g>
-  <g class="ec1"><g stroke="#141414" stroke-width="4" fill="#f6e3b4"><rect x="76" y="10" width="40" height="40" rx="9"/><rect x="124" y="4" width="40" height="40" rx="9"/><rect x="172" y="10" width="40" height="40" rx="9"/></g>
-  <g font-family="system-ui,sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#141414"><text x="96" y="40">O</text><text x="144" y="34">D</text><text x="192" y="40">A</text></g></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Infill</h2><span class="btn">Play</span></div>
-      <p>Spot the words. Place every letter.</p>
-      <div class="lvls" id="infillLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game blanks" href="https://kiwisart.com/blanks/" data-path="/blanks/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g font-family="system-ui,sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="#141414">
-    <text x="48" y="150">W</text><text x="212" y="150">D</text></g>
-  <g stroke="#141414" stroke-width="7" stroke-linecap="round"><path d="M28 164h40M76 164h40M144 164h40M192 164h40"/></g>
-  <text x="164" y="150" font-family="system-ui,sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="#141414">R</text>
-  <g class="ec1"><rect x="72" y="30" width="48" height="52" rx="9" fill="#ffe9b0" stroke="#141414" stroke-width="5"/><text x="96" y="70" font-family="system-ui,sans-serif" font-weight="900" font-size="36" text-anchor="middle" fill="#141414">O</text>
-    <path d="M96 92v24M86 106l10 10 10-10" stroke="#e0742b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Blanks</h2><span class="btn">Play</span></div>
-      <p>Read the blanks. Dig for the letters.</p>
-      <div class="lvls" id="blanksLv"><span></span></div>
     </div>
   </a>
   </div>
@@ -567,7 +571,7 @@ section.mine:not(.on){display:none!important}
       <svg viewBox="0 0 260 200" class="wd"><g transform="rotate(-5 130 124)"><rect x="50" y="86" width="160" height="80" rx="20" fill="#fffdf6" stroke="#141414" stroke-width="6"/><line x1="130" y1="94" x2="130" y2="158" stroke="#141414" stroke-width="4" stroke-linecap="round" opacity=".5"/><g class="eyes"><circle cx="84" cy="116" r="8.5" fill="#141414"/><circle cx="110" cy="116" r="8.5" fill="#141414"/><circle cx="86.5" cy="113" r="2.6" fill="#fffdf6"/><circle cx="112.5" cy="113" r="2.6" fill="#fffdf6"/></g><circle class="cheek" cx="74" cy="138" r="7" fill="#f5a04c"/><circle class="cheek" cx="120" cy="138" r="7" fill="#f5a04c"/><path d="M146 124 Q170 152 194 124" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/></g></svg>
     </div></div>
     <div class="body">
-      <div class="head"><h2>Tally</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Tally</h3><span class="btn">Play</span></div>
       <p>Place dominoes. Make it add up.</p>
       <div class="lvls" id="tallyLv"><span></span></div>
     </div>
@@ -598,7 +602,7 @@ section.mine:not(.on){display:none!important}
   <circle cx="134" cy="122" r="30" fill="none" stroke="#f2b300" stroke-width="6" stroke-dasharray="8 6"/>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Tally Stack</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Tally Stack</h3><span class="btn">Play</span></div>
       <p>Stack the dominoes. Make it add up.</p>
       <div class="lvls" id="overlapLv"><span></span></div>
     </div>
@@ -625,7 +629,7 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Tally Slide</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Tally Slide</h3><span class="btn">Play</span></div>
       <p>Slide the board. Hit every total.</p>
       <div class="lvls" id="slideLv"><span></span></div>
     </div>
@@ -650,7 +654,7 @@ section.mine:not(.on){display:none!important}
   <g transform="translate(130 64)"><path d="M-12 -12l24 24M12 -12l-24 24" stroke="#141414" stroke-width="7" stroke-linecap="round"/></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Tally Duel</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Tally Duel</h3><span class="btn">Play</span></div>
       <p>Slide the board. Beat the bot.</p>
       <div class="lvls" id="slideduelLv"><span></span></div>
     </div>
@@ -662,9 +666,25 @@ section.mine:not(.on){display:none!important}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="spk"><g><circle cx="20" cy="30" r="6" fill="#46bfae"/><circle cx="238" cy="20" r="5" fill="#f5a04c"/><circle cx="130" cy="14" r="5" fill="#ee7aa9"/><path d="M232 168 l7 -12 l7 12 z" fill="#46bfae"/><path d="M14 150 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
     </div></div>
     <div class="body">
-      <div class="head"><h2>Split</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Split</h3><span class="btn">Play</span></div>
       <p>Cut the wheel. Match every piece.</p>
       <div class="lvls" id="splitLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game sixes" href="https://kiwisart.com/sixes/" data-path="/sixes/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="50" y="70" width="160" height="110" rx="12" fill="#fff" stroke="#141414" stroke-width="5"/>
+  <path d="M50 125h160M130 70v110" stroke="#141414" stroke-width="5"/>
+  <path d="M90 70v110M170 70v110M50 97h160M50 152h160" stroke="#141414" stroke-width="2" opacity=".35"/>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#141414"><text x="70" y="106">3</text><text x="150" y="162">5</text><text x="190" y="106">1</text></g>
+  <g class="ec1"><g stroke="#141414" stroke-width="4"><rect x="62" y="12" width="40" height="40" rx="9" fill="#ffd23f"/><rect x="110" y="6" width="40" height="40" rx="9" fill="#7cc6fe"/><rect x="158" y="12" width="40" height="40" rx="9" fill="#ff8fa3"/></g>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#141414"><text x="82" y="42">6</text><text x="130" y="36">2</text><text x="178" y="42">4</text></g></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Sixes</h3><span class="btn">Play</span></div>
+      <p>Pick the order. Place every tile.</p>
+      <div class="lvls" id="sixesLv"><span></span></div>
     </div>
   </a>
   <a class="game spokes" href="https://kiwisart.com/spokes/" data-path="/spokes/">
@@ -685,45 +705,9 @@ section.mine:not(.on){display:none!important}
     <circle class="cheek" cx="113" cy="105" r="4" fill="#f5a04c"/><circle class="cheek" cx="147" cy="105" r="4" fill="#f5a04c"/></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Spokes</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Spokes</h3><span class="btn">Play</span></div>
       <p>Place dominoes. Fill every spoke.</p>
       <div class="lvls" id="spokesLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game linkup" href="https://kiwisart.com/linkup/" data-path="/linkup/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="188" rx="104" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g class="dom2"><rect x="14" y="120" width="72" height="40" rx="10" fill="#6cc36c" stroke="#141414" stroke-width="5"/><line x1="50" y1="120" x2="50" y2="160" stroke="#141414" stroke-width="4"/><circle cx="32" cy="140" r="5" fill="#141414"/><circle cx="60" cy="130" r="4.5" fill="#141414"/><circle cx="76" cy="150" r="4.5" fill="#141414"/></g>
-  <g class="dom2 d2b"><rect x="94" y="120" width="72" height="40" rx="10" fill="#f6c344" stroke="#141414" stroke-width="5"/><line x1="130" y1="120" x2="130" y2="160" stroke="#141414" stroke-width="4"/><circle cx="104" cy="130" r="4.5" fill="#141414"/><circle cx="120" cy="150" r="4.5" fill="#141414"/><circle cx="140" cy="130" r="4.5" fill="#141414"/><circle cx="148" cy="140" r="4.5" fill="#141414"/><circle cx="156" cy="150" r="4.5" fill="#141414"/></g>
-  <g class="dom2 d3b"><rect x="174" y="120" width="72" height="40" rx="10" fill="#fffdf6" stroke="#141414" stroke-width="5"/><line x1="210" y1="120" x2="210" y2="160" stroke="#141414" stroke-width="4"/><circle cx="184" cy="130" r="4.5" fill="#141414"/><circle cx="192" cy="140" r="4.5" fill="#141414"/><circle cx="200" cy="150" r="4.5" fill="#141414"/><text x="228" y="149" font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="28" text-anchor="middle" fill="#141414">?</text></g>
-  <g class="kw4">
-    <circle cx="130" cy="62" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
-    <circle cx="130" cy="62" r="30" fill="#b6dc74"/>
-    <circle cx="130" cy="62" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
-    <g class="eyes"><circle cx="124" cy="59" r="3.4" fill="#141414"/><circle cx="136" cy="59" r="3.4" fill="#141414"/></g>
-    <path d="M124 67 Q130 73 136 67" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-    <circle class="cheek" cx="114" cy="68" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="68" r="4" fill="#f5a04c"/>
-  </g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>LinkUp</h2><span class="btn">Play</span></div>
-      <p>Guess the chain. Match the ends.</p>
-      <div class="lvls" id="linkupLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game balance" href="https://kiwisart.com/balance/" data-path="/balance/">
-    <div class="art"><div class="fig bfig" aria-hidden="true">
-<svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="100" ry="9" fill="rgba(20,20,20,.16)"/></svg>
-<svg viewBox="0 0 260 200" aria-hidden="true" class="kl"><g><line x1="48" y1="60" x2="48" y2="104" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="134" r="34" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="48" cy="134" r="24" fill="#b6dc74"/><circle cx="48" cy="134" r="14" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes"><circle cx="42" cy="131" r="3.4" fill="#141414"/><circle cx="54" cy="131" r="3.4" fill="#141414"/><circle cx="43" cy="129.8" r="1.1" fill="#fffdf6"/><circle cx="55" cy="129.8" r="1.1" fill="#fffdf6"/></g><path d="M43 138 Q48 143 53 138" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/><circle class="cheek" cx="33" cy="140" r="4" fill="#f5a04c"/><circle class="cheek" cx="63" cy="140" r="4" fill="#f5a04c"/></g></svg>
-<svg viewBox="0 0 260 200" aria-hidden="true" class="kr"><g><line x1="212" y1="60" x2="212" y2="96" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="212" cy="126" r="34" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="212" cy="126" r="24" fill="#b6dc74"/><circle cx="212" cy="126" r="14" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes e2"><circle cx="206" cy="123" r="3.4" fill="#141414"/><circle cx="218" cy="123" r="3.4" fill="#141414"/><circle cx="207" cy="121.8" r="1.1" fill="#fffdf6"/><circle cx="219" cy="121.8" r="1.1" fill="#fffdf6"/></g><path d="M207 130 Q212 135 217 130" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/><circle class="cheek" cx="197" cy="132" r="4" fill="#f5a04c"/><circle class="cheek" cx="227" cy="132" r="4" fill="#f5a04c"/></g></svg>
-<svg viewBox="0 0 260 200" aria-hidden="true" class="bm"><g><line x1="130" y1="6" x2="130" y2="46" stroke="#141414" stroke-width="5" stroke-linecap="round"/><rect x="22" y="46" width="216" height="18" rx="9" fill="#c78f5a" stroke="#141414" stroke-width="6"/><circle cx="130" cy="55" r="7" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g></svg>
-<svg viewBox="0 0 260 200" aria-hidden="true" class="spk"><g><circle cx="16" cy="24" r="6" fill="#46bfae"/><circle cx="244" cy="22" r="5" fill="#f5a04c"/><circle cx="92" cy="12" r="5" fill="#ee7aa9"/><path d="M236 176 l7 -12 l7 12 z" fill="#a78bea"/><path d="M118 172 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
-
-    </div></div>
-    <div class="body">
-      <div class="head"><h2>Balance</h2><span class="btn">Play</span></div>
-      <p>Hang the weights. Balance the beams.</p>
-      <div class="lvls" id="balanceLv"><span></span></div>
     </div>
   </a>
   <a class="game ripple" href="https://kiwisart.com/ripple/" data-path="/ripple/">
@@ -750,9 +734,45 @@ section.mine:not(.on){display:none!important}
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="22" cy="40" r="6" fill="#46bfae"/><circle cx="240" cy="34" r="5" fill="#f5a04c"/><circle cx="86" cy="18" r="5" fill="#ee7aa9"/><path d="M226 92 l7 -12 l7 12 z" fill="#a78bea"/><path d="M30 96 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
   </div></div></div>
     <div class="body">
-      <div class="head"><h2>Ripple</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Ripple</h3><span class="btn">Play</span></div>
       <p>Drop pebbles. Find the picture.</p>
       <div class="lvls" id="rippleLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game balance" href="https://kiwisart.com/balance/" data-path="/balance/">
+    <div class="art"><div class="fig bfig" aria-hidden="true">
+<svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="100" ry="9" fill="rgba(20,20,20,.16)"/></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="kl"><g><line x1="48" y1="60" x2="48" y2="104" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="134" r="34" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="48" cy="134" r="24" fill="#b6dc74"/><circle cx="48" cy="134" r="14" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes"><circle cx="42" cy="131" r="3.4" fill="#141414"/><circle cx="54" cy="131" r="3.4" fill="#141414"/><circle cx="43" cy="129.8" r="1.1" fill="#fffdf6"/><circle cx="55" cy="129.8" r="1.1" fill="#fffdf6"/></g><path d="M43 138 Q48 143 53 138" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/><circle class="cheek" cx="33" cy="140" r="4" fill="#f5a04c"/><circle class="cheek" cx="63" cy="140" r="4" fill="#f5a04c"/></g></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="kr"><g><line x1="212" y1="60" x2="212" y2="96" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="212" cy="126" r="34" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="212" cy="126" r="24" fill="#b6dc74"/><circle cx="212" cy="126" r="14" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes e2"><circle cx="206" cy="123" r="3.4" fill="#141414"/><circle cx="218" cy="123" r="3.4" fill="#141414"/><circle cx="207" cy="121.8" r="1.1" fill="#fffdf6"/><circle cx="219" cy="121.8" r="1.1" fill="#fffdf6"/></g><path d="M207 130 Q212 135 217 130" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"/><circle class="cheek" cx="197" cy="132" r="4" fill="#f5a04c"/><circle class="cheek" cx="227" cy="132" r="4" fill="#f5a04c"/></g></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="bm"><g><line x1="130" y1="6" x2="130" y2="46" stroke="#141414" stroke-width="5" stroke-linecap="round"/><rect x="22" y="46" width="216" height="18" rx="9" fill="#c78f5a" stroke="#141414" stroke-width="6"/><circle cx="130" cy="55" r="7" fill="#fffdf6" stroke="#141414" stroke-width="4"/></g></svg>
+<svg viewBox="0 0 260 200" aria-hidden="true" class="spk"><g><circle cx="16" cy="24" r="6" fill="#46bfae"/><circle cx="244" cy="22" r="5" fill="#f5a04c"/><circle cx="92" cy="12" r="5" fill="#ee7aa9"/><path d="M236 176 l7 -12 l7 12 z" fill="#a78bea"/><path d="M118 172 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></g></svg>
+
+    </div></div>
+    <div class="body">
+      <div class="head"><h3>Balance</h3><span class="btn">Play</span></div>
+      <p>Hang the weights. Balance the beams.</p>
+      <div class="lvls" id="balanceLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game linkup" href="https://kiwisart.com/linkup/" data-path="/linkup/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="104" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g class="dom2"><rect x="14" y="120" width="72" height="40" rx="10" fill="#6cc36c" stroke="#141414" stroke-width="5"/><line x1="50" y1="120" x2="50" y2="160" stroke="#141414" stroke-width="4"/><circle cx="32" cy="140" r="5" fill="#141414"/><circle cx="60" cy="130" r="4.5" fill="#141414"/><circle cx="76" cy="150" r="4.5" fill="#141414"/></g>
+  <g class="dom2 d2b"><rect x="94" y="120" width="72" height="40" rx="10" fill="#f6c344" stroke="#141414" stroke-width="5"/><line x1="130" y1="120" x2="130" y2="160" stroke="#141414" stroke-width="4"/><circle cx="104" cy="130" r="4.5" fill="#141414"/><circle cx="120" cy="150" r="4.5" fill="#141414"/><circle cx="140" cy="130" r="4.5" fill="#141414"/><circle cx="148" cy="140" r="4.5" fill="#141414"/><circle cx="156" cy="150" r="4.5" fill="#141414"/></g>
+  <g class="dom2 d3b"><rect x="174" y="120" width="72" height="40" rx="10" fill="#fffdf6" stroke="#141414" stroke-width="5"/><line x1="210" y1="120" x2="210" y2="160" stroke="#141414" stroke-width="4"/><circle cx="184" cy="130" r="4.5" fill="#141414"/><circle cx="192" cy="140" r="4.5" fill="#141414"/><circle cx="200" cy="150" r="4.5" fill="#141414"/><text x="228" y="149" font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="28" text-anchor="middle" fill="#141414">?</text></g>
+  <g class="kw4">
+    <circle cx="130" cy="62" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="62" r="30" fill="#b6dc74"/>
+    <circle cx="130" cy="62" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="59" r="3.4" fill="#141414"/><circle cx="136" cy="59" r="3.4" fill="#141414"/></g>
+    <path d="M124 67 Q130 73 136 67" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="114" cy="68" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="68" r="4" fill="#f5a04c"/>
+  </g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>LinkUp</h3><span class="btn">Play</span></div>
+      <p>Guess the chain. Match the ends.</p>
+      <div class="lvls" id="linkupLv"><span></span></div>
     </div>
   </a>
   <a class="game bounce" href="https://kiwisart.com/bounce/" data-path="/bounce/">
@@ -774,7 +794,7 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Bounce</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Bounce</h3><span class="btn">Play</span></div>
       <p>Flip the bumpers. Hit the total.</p>
       <div class="lvls" id="bounceLv"><span></span></div>
     </div>
@@ -801,7 +821,7 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Crease</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Crease</h3><span class="btn">Play</span></div>
       <p>Fold the strip. Hit every total.</p>
       <div class="lvls" id="creaseLv"><span></span></div>
     </div>
@@ -826,9 +846,49 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Rain</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Rain</h3><span class="btn">Play</span></div>
       <p>Build the skyline. Catch the rain.</p>
       <div class="lvls" id="rainLv"><span></span></div>
+    </div>
+  </a>
+  </div>
+  </section>
+  <section class="shelfsec" aria-labelledby="secCards">
+  <div class="shelfh"><h2 id="secCards"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="10" height="14" rx="2" transform="rotate(-10 9 11.5)" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="11" y="9" width="9" height="9" rx="2" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="13.6" cy="11.6" r="1.1" fill="#141414"/><circle cx="17.4" cy="15.4" r="1.1" fill="#141414"/></svg></i>Cards &amp; dice</h2><span>Deal, roll and lay them down</span></div>
+  <div class="shelf">
+  <a class="game tray" href="https://kiwisart.com/tray/" data-path="/tray/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="26" y="140" width="208" height="44" rx="14" fill="#2f9e6b" stroke="#141414" stroke-width="5"/>
+  <rect x="40" y="150" width="34" height="24" rx="6" fill="#1f7a50"/><rect x="82" y="150" width="34" height="24" rx="6" fill="#1f7a50"/><rect x="124" y="150" width="34" height="24" rx="6" fill="#1f7a50"/><rect x="166" y="150" width="34" height="24" rx="6" fill="#1f7a50"/>
+  <g stroke="#141414" stroke-width="4">
+    <rect x="52" y="22" width="56" height="78" rx="9" fill="#fff" transform="rotate(-10 80 61)"/>
+    <rect x="102" y="14" width="56" height="78" rx="9" fill="#fff"/>
+    <rect x="152" y="22" width="56" height="78" rx="9" fill="#fff" transform="rotate(10 180 61)"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="900" fill="#d42a2d" text-anchor="middle">
+    <text x="78" y="70" font-size="30" transform="rotate(-10 80 61)">5♥</text><text x="130" y="62" font-size="30">6♥</text><text x="182" y="70" font-size="30" transform="rotate(10 180 61)">7♥</text>
+  </g>
+  <path class="ec1" d="M130 104v26M120 120l10 10 10-10" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Tray</h3><span class="btn">Play</span></div>
+      <p>Make the melds. Clear the table.</p>
+      <div class="lvls" id="trayLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game strokes" href="https://kiwisart.com/strokes/" data-path="/strokes/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="105" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="4"><rect x="40" y="30" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="40" y="110" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="104" y="30" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="104" y="110" width="56" height="76" rx="9" fill="#fffdf7"/></g>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle"><text x="68" y="80" fill="#141414">7</text><text x="68" y="160" fill="#d0302a">7</text><text x="132" y="80" fill="#d0302a">K</text><text x="132" y="160" fill="#141414">K</text></g>
+  <g class="ec1"><path d="M196 186V40" stroke="#141414" stroke-width="5" stroke-linecap="round"/><path d="M198 42l40 16-40 16z" fill="#e5484a" stroke="#141414" stroke-width="4" stroke-linejoin="round"/></g>
+  <ellipse cx="196" cy="186" rx="20" ry="5" fill="#141414"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Strokes</h3><span class="btn">Play</span></div>
+      <p>Pair every column. Beat par.</p>
+      <div class="lvls" id="strokesLv"><span></span></div>
     </div>
   </a>
   <a class="game shut" href="https://kiwisart.com/shut/" data-path="/shut/">
@@ -843,62 +903,9 @@ section.mine:not(.on){display:none!important}
   <rect x="134" y="18" width="40" height="40" rx="9" fill="#fff" stroke="#141414" stroke-width="4" transform="rotate(8 154 38)"/><g fill="#141414" transform="rotate(8 154 38)"><circle cx="144" cy="28" r="4"/><circle cx="164" cy="48" r="4"/><circle cx="164" cy="28" r="4"/><circle cx="144" cy="48" r="4"/><circle cx="144" cy="38" r="4"/><circle cx="164" cy="38" r="4"/></g></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Shut</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Shut</h3><span class="btn">Play</span></div>
       <p>Read the rolls. Shut the box.</p>
       <div class="lvls" id="shutLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game sixes" href="https://kiwisart.com/sixes/" data-path="/sixes/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="50" y="70" width="160" height="110" rx="12" fill="#fff" stroke="#141414" stroke-width="5"/>
-  <path d="M50 125h160M130 70v110" stroke="#141414" stroke-width="5"/>
-  <path d="M90 70v110M170 70v110M50 97h160M50 152h160" stroke="#141414" stroke-width="2" opacity=".35"/>
-  <g font-family="system-ui,sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#141414"><text x="70" y="106">3</text><text x="150" y="162">5</text><text x="190" y="106">1</text></g>
-  <g class="ec1"><g stroke="#141414" stroke-width="4"><rect x="62" y="12" width="40" height="40" rx="9" fill="#ffd23f"/><rect x="110" y="6" width="40" height="40" rx="9" fill="#7cc6fe"/><rect x="158" y="12" width="40" height="40" rx="9" fill="#ff8fa3"/></g>
-  <g font-family="system-ui,sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#141414"><text x="82" y="42">6</text><text x="130" y="36">2</text><text x="178" y="42">4</text></g></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Sixes</h2><span class="btn">Play</span></div>
-      <p>Pick the order. Place every tile.</p>
-      <div class="lvls" id="sixesLv"><span></span></div>
-    </div>
-  </a>
-  </div>
-  </section>
-  <section class="shelfsec" aria-labelledby="secCards">
-  <div class="shelfh"><h2 id="secCards"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="10" height="14" rx="2" transform="rotate(-10 9 11.5)" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="11" y="9" width="9" height="9" rx="2" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="13.6" cy="11.6" r="1.1" fill="#141414"/><circle cx="17.4" cy="15.4" r="1.1" fill="#141414"/></svg></i>Cards &amp; dice</h2><span>Deal, roll and lay them down</span></div>
-  <div class="shelf">
-  <a class="game eights" href="https://kiwisart.com/eights/" data-path="/eights/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="188" rx="92" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g transform="rotate(-12 92 110)"><rect x="50" y="46" width="84" height="122" rx="12" fill="#fffdf7" stroke="#141414" stroke-width="5"/>
-    <text x="64" y="76" font-family="Arial Black,Arial" font-weight="900" font-size="24" fill="#d0302a">7</text><text x="92" y="126" font-family="Arial" font-size="46" text-anchor="middle" fill="#d0302a">♥</text></g>
-  <g class="ec1"><g transform="rotate(10 168 104)"><rect x="126" y="40" width="84" height="122" rx="12" fill="#ffe48a" stroke="#141414" stroke-width="5"/>
-    <text x="168" y="124" font-family="Arial Black,Arial" font-weight="900" font-size="64" text-anchor="middle" fill="#141414">8</text>
-    <text x="140" y="70" font-family="Arial" font-size="22" fill="#141414">♣</text></g></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Eights</h2><span class="btn">Play</span></div>
-      <p>Plan the run. Play every card.</p>
-      <div class="lvls" id="eightsLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game huddle" href="https://kiwisart.com/huddle/" data-path="/huddle/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g stroke="#141414" stroke-width="5" stroke-linejoin="round">
-    <path d="M30 104 L98 104 L98 172 L30 172 Z" fill="#fffdf6"/><path d="M30 104 L52 84 L120 84 L98 104 Z" fill="#f1ece0"/>
-    <path d="M98 104 L166 104 L166 172 L98 172 Z" fill="#fffdf6"/><path d="M98 104 L120 84 L188 84 L166 104 Z" fill="#f1ece0"/><path d="M166 104 L188 84 L188 152 L166 172 Z" fill="#d9d2c2"/>
-    <g class="hd1"><path d="M98 36 L166 36 L166 104 L98 104 Z" fill="#fffdf6"/><path d="M98 36 L120 16 L188 16 L166 36 Z" fill="#f1ece0"/><path d="M166 36 L188 16 L188 84 L166 104 Z" fill="#d9d2c2"/>
-    <circle cx="132" cy="70" r="9" fill="#d8332a" stroke="none"/><circle cx="154" cy="26" r="5" fill="#141414" stroke="none"/></g>
-  </g>
-  <circle cx="64" cy="138" r="8" fill="#141414"/><circle cx="114" cy="120" r="7" fill="#141414"/><circle cx="150" cy="156" r="7" fill="#141414"/><circle cx="114" cy="156" r="7" fill="#141414"/><circle cx="150" cy="120" r="7" fill="#141414"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Huddle</h2><span class="btn">Play</span></div>
-      <p>Turn every die. Make the sides agree.</p>
-      <div class="lvls" id="huddleLv"><span></span></div>
     </div>
   </a>
   <a class="game stack" href="https://kiwisart.com/stack/" data-path="/stack/">
@@ -910,9 +917,39 @@ section.mine:not(.on){display:none!important}
   <text x="130" y="176" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="20" fill="#fffdf6">VS</text>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Stack</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Stack</h3><span class="btn">Play</span></div>
       <p>Time your cards. Ride the streak.</p>
       <div class="lvls" id="stackLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game eights" href="https://kiwisart.com/eights/" data-path="/eights/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="92" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g transform="rotate(-12 92 110)"><rect x="50" y="46" width="84" height="122" rx="12" fill="#fffdf7" stroke="#141414" stroke-width="5"/>
+    <text x="64" y="76" font-family="Arial Black,Arial" font-weight="900" font-size="24" fill="#d0302a">7</text><text x="92" y="126" font-family="Arial" font-size="46" text-anchor="middle" fill="#d0302a">♥</text></g>
+  <g class="ec1"><g transform="rotate(10 168 104)"><rect x="126" y="40" width="84" height="122" rx="12" fill="#ffe48a" stroke="#141414" stroke-width="5"/>
+    <text x="168" y="124" font-family="Arial Black,Arial" font-weight="900" font-size="64" text-anchor="middle" fill="#141414">8</text>
+    <text x="140" y="70" font-family="Arial" font-size="22" fill="#141414">♣</text></g></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Eights</h3><span class="btn">Play</span></div>
+      <p>Plan the run. Play every card.</p>
+      <div class="lvls" id="eightsLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game zilch" href="https://kiwisart.com/zilch/" data-path="/zilch/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="4"><rect x="24" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="62" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="100" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="138" y="140" width="34" height="34" rx="7" fill="#fff" opacity=".6"/><rect x="176" y="140" width="34" height="34" rx="7" fill="#fff" opacity=".4"/></g>
+  <g fill="#141414"><circle cx="41" cy="157" r="4"/><circle cx="71" cy="149" r="3.5"/><circle cx="87" cy="165" r="3.5"/><circle cx="108" cy="148" r="3.5"/><circle cx="126" cy="166" r="3.5"/><circle cx="117" cy="157" r="3.5"/></g>
+  <g class="ec1"><rect x="70" y="40" width="58" height="58" rx="12" fill="#fff" stroke="#141414" stroke-width="5" transform="rotate(-14 99 69)"/><g fill="#141414" transform="rotate(-14 99 69)"><circle cx="99" cy="69" r="7"/></g>
+  <rect x="136" y="30" width="58" height="58" rx="12" fill="#ffd23f" stroke="#141414" stroke-width="5" transform="rotate(12 165 59)"/><g fill="#141414" transform="rotate(12 165 59)"><circle cx="150" cy="44" r="6"/><circle cx="180" cy="44" r="6"/><circle cx="165" cy="59" r="6"/><circle cx="150" cy="74" r="6"/><circle cx="180" cy="74" r="6"/></g></g>
+  <path d="M96 112c10 14 30 20 50 14" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Zilch</h3><span class="btn">Play</span></div>
+      <p>Read the dice. Bank big.</p>
+      <div class="lvls" id="zilchLv"><span></span></div>
     </div>
   </a>
   <a class="game shoe" href="https://kiwisart.com/shoe/" data-path="/shoe/">
@@ -923,9 +960,60 @@ section.mine:not(.on){display:none!important}
   <g transform="rotate(10 164 96)"><rect x="124" y="30" width="78" height="110" rx="12" fill="#fffdf6" stroke="#141414" stroke-width="5"/><text x="138" y="58" font-family="Archivo Black,Arial Black,sans-serif" font-size="22" fill="#d6382d">A</text><text x="138" y="78" font-size="18" fill="#d6382d">♥</text><circle cx="152" cy="98" r="5" fill="#141414"/><circle cx="174" cy="98" r="5" fill="#141414"/><circle cx="146" cy="110" r="4.5" fill="#f5a04c"/><circle cx="180" cy="110" r="4.5" fill="#f5a04c"/><path d="M152 112 Q163 124 174 112" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Shoe</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Shoe</h3><span class="btn">Play</span></div>
       <p>Read the shoe. Pick your moment.</p>
       <div class="lvls" id="shoeLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game rack" href="https://kiwisart.com/rack/" data-path="/rack/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <path d="M40 150h180l-12 30H52z" fill="#b07a45" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="#141414" stroke-width="5"><rect x="44" y="36" width="44" height="60" rx="9" fill="#fffaf0"/><rect x="94" y="36" width="44" height="60" rx="9" fill="#fffaf0"/><rect x="144" y="36" width="44" height="60" rx="9" fill="#fffaf0"/></g>
+  <g font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle"><text x="66" y="77" fill="#e03131">4</text><text x="116" y="77" fill="#e03131">5</text><text x="166" y="77" fill="#e03131">6</text></g>
+  <g class="ec1"><rect x="192" y="96" width="44" height="60" rx="9" fill="#fffaf0" stroke="#141414" stroke-width="5" transform="rotate(12 214 126)"/><text x="214" y="138" font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle" fill="#e03131" transform="rotate(12 214 126)">7</text></g>
+  <g fill="#3ec46d"><circle cx="66" cy="112" r="5"/><circle cx="116" cy="112" r="5"/><circle cx="166" cy="112" r="5"/></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Rack</h3><span class="btn">Play</span></div>
+      <p>Rework the table. Empty your rack.</p>
+      <div class="lvls" id="rackLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game line" href="https://kiwisart.com/line/" data-path="/line/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="5" fill="#fffdf7">
+    <rect x="22" y="128" width="72" height="40" rx="8"/><rect x="94" y="128" width="72" height="40" rx="8"/>
+  </g>
+  <path d="M58 128v40M130 128v40" stroke="#141414" stroke-width="4"/>
+  <g fill="#141414"><circle cx="40" cy="148" r="5"/><circle cx="76" cy="138" r="5"/><circle cx="76" cy="158" r="5"/><circle cx="112" cy="138" r="5"/><circle cx="112" cy="158" r="5"/><circle cx="148" cy="138" r="5"/><circle cx="148" cy="148" r="5"/><circle cx="148" cy="158" r="5"/></g>
+  <g class="ec1"><rect x="178" y="40" width="72" height="40" rx="8" fill="#ffe1c8" stroke="#141414" stroke-width="5" transform="rotate(-18 214 60)"/>
+    <g transform="rotate(-18 214 60)"><path d="M214 40v40" stroke="#141414" stroke-width="4"/><g fill="#141414"><circle cx="190" cy="50" r="5"/><circle cx="190" cy="60" r="5"/><circle cx="190" cy="70" r="5"/><circle cx="226" cy="50" r="5"/><circle cx="238" cy="70" r="5"/></g></g></g>
+  <path d="M196 98 q-8 18 -22 26" stroke="#e0742b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Line</h3><span class="btn">Play</span></div>
+      <p>Match the ends. Lay them all.</p>
+      <div class="lvls" id="lineLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game topdog" href="https://kiwisart.com/topdog/" data-path="/topdog/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="5" stroke-linejoin="round">
+    <rect x="52" y="62" width="70" height="104" rx="10" fill="#fffdf7" transform="rotate(-16 87 114)"/>
+    <rect x="96" y="54" width="70" height="104" rx="10" fill="#fffdf7"/></g>
+  <g font-family="Arial Black,Arial" font-weight="900" text-anchor="middle" fill="#141414">
+    <text x="74" y="112" font-size="32" transform="rotate(-16 87 114)">K</text><text x="122" y="104" font-size="32" fill="#d0302a">A</text></g>
+  <g class="ec1"><rect x="140" y="62" width="70" height="104" rx="10" fill="#ffd23f" stroke="#141414" stroke-width="5" stroke-linejoin="round" transform="rotate(16 175 114)"/>
+    <text x="176" y="128" font-size="40" font-family="Arial Black,Arial" font-weight="900" text-anchor="middle" fill="#141414" transform="rotate(16 175 114)">2</text></g>
+  <path d="M96 46l12-30 16 18 16-24 16 24 16-18 12 30z" fill="#ffd23f" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Top Dog</h3><span class="btn">Play</span></div>
+      <p>Beat the card. Empty your hand first.</p>
+      <div class="lvls" id="topdogLv"><span></span></div>
     </div>
   </a>
   <a class="game tumble" href="https://kiwisart.com/tumble/" data-path="/tumble/">
@@ -944,56 +1032,9 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Tumble</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Tumble</h3><span class="btn">Play</span></div>
       <p>Tip the dice. Make the hands.</p>
       <div class="lvls" id="tumbleLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game zilch" href="https://kiwisart.com/zilch/" data-path="/zilch/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g stroke="#141414" stroke-width="4"><rect x="24" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="62" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="100" y="140" width="34" height="34" rx="7" fill="#fff"/><rect x="138" y="140" width="34" height="34" rx="7" fill="#fff" opacity=".6"/><rect x="176" y="140" width="34" height="34" rx="7" fill="#fff" opacity=".4"/></g>
-  <g fill="#141414"><circle cx="41" cy="157" r="4"/><circle cx="71" cy="149" r="3.5"/><circle cx="87" cy="165" r="3.5"/><circle cx="108" cy="148" r="3.5"/><circle cx="126" cy="166" r="3.5"/><circle cx="117" cy="157" r="3.5"/></g>
-  <g class="ec1"><rect x="70" y="40" width="58" height="58" rx="12" fill="#fff" stroke="#141414" stroke-width="5" transform="rotate(-14 99 69)"/><g fill="#141414" transform="rotate(-14 99 69)"><circle cx="99" cy="69" r="7"/></g>
-  <rect x="136" y="30" width="58" height="58" rx="12" fill="#ffd23f" stroke="#141414" stroke-width="5" transform="rotate(12 165 59)"/><g fill="#141414" transform="rotate(12 165 59)"><circle cx="150" cy="44" r="6"/><circle cx="180" cy="44" r="6"/><circle cx="165" cy="59" r="6"/><circle cx="150" cy="74" r="6"/><circle cx="180" cy="74" r="6"/></g></g>
-  <path d="M96 112c10 14 30 20 50 14" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Zilch</h2><span class="btn">Play</span></div>
-      <p>Read the dice. Bank big.</p>
-      <div class="lvls" id="zilchLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game topdog" href="https://kiwisart.com/topdog/" data-path="/topdog/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g stroke="#141414" stroke-width="5" stroke-linejoin="round">
-    <rect x="52" y="62" width="70" height="104" rx="10" fill="#fffdf7" transform="rotate(-16 87 114)"/>
-    <rect x="96" y="54" width="70" height="104" rx="10" fill="#fffdf7"/></g>
-  <g font-family="Arial Black,Arial" font-weight="900" text-anchor="middle" fill="#141414">
-    <text x="74" y="112" font-size="32" transform="rotate(-16 87 114)">K</text><text x="122" y="104" font-size="32" fill="#d0302a">A</text></g>
-  <g class="ec1"><rect x="140" y="62" width="70" height="104" rx="10" fill="#ffd23f" stroke="#141414" stroke-width="5" stroke-linejoin="round" transform="rotate(16 175 114)"/>
-    <text x="176" y="128" font-size="40" font-family="Arial Black,Arial" font-weight="900" text-anchor="middle" fill="#141414" transform="rotate(16 175 114)">2</text></g>
-  <path d="M96 46l12-30 16 18 16-24 16 24 16-18 12 30z" fill="#ffd23f" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Top Dog</h2><span class="btn">Play</span></div>
-      <p>Beat the card. Empty your hand first.</p>
-      <div class="lvls" id="topdogLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game strokes" href="https://kiwisart.com/strokes/" data-path="/strokes/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="105" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g stroke="#141414" stroke-width="4"><rect x="40" y="30" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="40" y="110" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="104" y="30" width="56" height="76" rx="9" fill="#fffdf7"/><rect x="104" y="110" width="56" height="76" rx="9" fill="#fffdf7"/></g>
-  <g font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle"><text x="68" y="80" fill="#141414">7</text><text x="68" y="160" fill="#d0302a">7</text><text x="132" y="80" fill="#d0302a">K</text><text x="132" y="160" fill="#141414">K</text></g>
-  <g class="ec1"><path d="M196 186V40" stroke="#141414" stroke-width="5" stroke-linecap="round"/><path d="M198 42l40 16-40 16z" fill="#e5484a" stroke="#141414" stroke-width="4" stroke-linejoin="round"/></g>
-  <ellipse cx="196" cy="186" rx="20" ry="5" fill="#141414"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Strokes</h2><span class="btn">Play</span></div>
-      <p>Pair every column. Beat par.</p>
-      <div class="lvls" id="strokesLv"><span></span></div>
     </div>
   </a>
   <a class="game speed" href="https://kiwisart.com/speed/" data-path="/speed/">
@@ -1005,63 +1046,26 @@ section.mine:not(.on){display:none!important}
   <g class="ec1"><path d="M182 22l8-12 8 12M110 26l8-12 8 12" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Speed</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Speed</h3><span class="btn">Play</span></div>
       <p>Fast hands. Faster eyes.</p>
       <div class="lvls" id="speedLv"><span></span></div>
     </div>
   </a>
-  <a class="game tray" href="https://kiwisart.com/tray/" data-path="/tray/">
+  <a class="game huddle" href="https://kiwisart.com/huddle/" data-path="/huddle/">
     <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="26" y="140" width="208" height="44" rx="14" fill="#2f9e6b" stroke="#141414" stroke-width="5"/>
-  <rect x="40" y="150" width="34" height="24" rx="6" fill="#1f7a50"/><rect x="82" y="150" width="34" height="24" rx="6" fill="#1f7a50"/><rect x="124" y="150" width="34" height="24" rx="6" fill="#1f7a50"/><rect x="166" y="150" width="34" height="24" rx="6" fill="#1f7a50"/>
-  <g stroke="#141414" stroke-width="4">
-    <rect x="52" y="22" width="56" height="78" rx="9" fill="#fff" transform="rotate(-10 80 61)"/>
-    <rect x="102" y="14" width="56" height="78" rx="9" fill="#fff"/>
-    <rect x="152" y="22" width="56" height="78" rx="9" fill="#fff" transform="rotate(10 180 61)"/>
+  <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="5" stroke-linejoin="round">
+    <path d="M30 104 L98 104 L98 172 L30 172 Z" fill="#fffdf6"/><path d="M30 104 L52 84 L120 84 L98 104 Z" fill="#f1ece0"/>
+    <path d="M98 104 L166 104 L166 172 L98 172 Z" fill="#fffdf6"/><path d="M98 104 L120 84 L188 84 L166 104 Z" fill="#f1ece0"/><path d="M166 104 L188 84 L188 152 L166 172 Z" fill="#d9d2c2"/>
+    <g class="hd1"><path d="M98 36 L166 36 L166 104 L98 104 Z" fill="#fffdf6"/><path d="M98 36 L120 16 L188 16 L166 36 Z" fill="#f1ece0"/><path d="M166 36 L188 16 L188 84 L166 104 Z" fill="#d9d2c2"/>
+    <circle cx="132" cy="70" r="9" fill="#d8332a" stroke="none"/><circle cx="154" cy="26" r="5" fill="#141414" stroke="none"/></g>
   </g>
-  <g font-family="system-ui,sans-serif" font-weight="900" fill="#d42a2d" text-anchor="middle">
-    <text x="78" y="70" font-size="30" transform="rotate(-10 80 61)">5♥</text><text x="130" y="62" font-size="30">6♥</text><text x="182" y="70" font-size="30" transform="rotate(10 180 61)">7♥</text>
-  </g>
-  <path class="ec1" d="M130 104v26M120 120l10 10 10-10" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="138" r="8" fill="#141414"/><circle cx="114" cy="120" r="7" fill="#141414"/><circle cx="150" cy="156" r="7" fill="#141414"/><circle cx="114" cy="156" r="7" fill="#141414"/><circle cx="150" cy="120" r="7" fill="#141414"/>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Tray</h2><span class="btn">Play</span></div>
-      <p>Make the melds. Clear the table.</p>
-      <div class="lvls" id="trayLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game rack" href="https://kiwisart.com/rack/" data-path="/rack/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <path d="M40 150h180l-12 30H52z" fill="#b07a45" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
-  <g stroke="#141414" stroke-width="5"><rect x="44" y="36" width="44" height="60" rx="9" fill="#fffaf0"/><rect x="94" y="36" width="44" height="60" rx="9" fill="#fffaf0"/><rect x="144" y="36" width="44" height="60" rx="9" fill="#fffaf0"/></g>
-  <g font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle"><text x="66" y="77" fill="#e03131">4</text><text x="116" y="77" fill="#e03131">5</text><text x="166" y="77" fill="#e03131">6</text></g>
-  <g class="ec1"><rect x="192" y="96" width="44" height="60" rx="9" fill="#fffaf0" stroke="#141414" stroke-width="5" transform="rotate(12 214 126)"/><text x="214" y="138" font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle" fill="#e03131" transform="rotate(12 214 126)">7</text></g>
-  <g fill="#3ec46d"><circle cx="66" cy="112" r="5"/><circle cx="116" cy="112" r="5"/><circle cx="166" cy="112" r="5"/></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Rack</h2><span class="btn">Play</span></div>
-      <p>Rework the table. Empty your rack.</p>
-      <div class="lvls" id="rackLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game line" href="https://kiwisart.com/line/" data-path="/line/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="188" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g stroke="#141414" stroke-width="5" fill="#fffdf7">
-    <rect x="22" y="128" width="72" height="40" rx="8"/><rect x="94" y="128" width="72" height="40" rx="8"/>
-  </g>
-  <path d="M58 128v40M130 128v40" stroke="#141414" stroke-width="4"/>
-  <g fill="#141414"><circle cx="40" cy="148" r="5"/><circle cx="76" cy="138" r="5"/><circle cx="76" cy="158" r="5"/><circle cx="112" cy="138" r="5"/><circle cx="112" cy="158" r="5"/><circle cx="148" cy="138" r="5"/><circle cx="148" cy="148" r="5"/><circle cx="148" cy="158" r="5"/></g>
-  <g class="ec1"><rect x="178" y="40" width="72" height="40" rx="8" fill="#ffe1c8" stroke="#141414" stroke-width="5" transform="rotate(-18 214 60)"/>
-    <g transform="rotate(-18 214 60)"><path d="M214 40v40" stroke="#141414" stroke-width="4"/><g fill="#141414"><circle cx="190" cy="50" r="5"/><circle cx="190" cy="60" r="5"/><circle cx="190" cy="70" r="5"/><circle cx="226" cy="50" r="5"/><circle cx="238" cy="70" r="5"/></g></g></g>
-  <path d="M196 98 q-8 18 -22 26" stroke="#e0742b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Line</h2><span class="btn">Play</span></div>
-      <p>Match the ends. Lay them all.</p>
-      <div class="lvls" id="lineLv"><span></span></div>
+      <div class="head"><h3>Huddle</h3><span class="btn">Play</span></div>
+      <p>Turn every die. Make the sides agree.</p>
+      <div class="lvls" id="huddleLv"><span></span></div>
     </div>
   </a>
   </div>
@@ -1069,6 +1073,24 @@ section.mine:not(.on){display:none!important}
   <section class="shelfsec" aria-labelledby="secBrain">
   <div class="shelfh"><h2 id="secBrain"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2v.8h5v-.8c0-.8.3-1.6 1.1-2.2A6 6 0 0 0 12 3.5z" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9.8 20h4.4" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/></svg></i>Brain games</h2><span>Memory, mazes, 3D and sparks</span></div>
   <div class="shelf">
+  <a class="game chomp" href="https://kiwisart.com/chomp/" data-path="/chomp/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="30" y="28" width="200" height="152" rx="18" fill="#1b2547" stroke="#141414" stroke-width="5"/>
+  <rect x="48" y="44" width="40" height="34" rx="7" fill="#8b6cff" stroke="#141414" stroke-width="3"/><rect x="172" y="126" width="40" height="34" rx="7" fill="#8b6cff" stroke="#141414" stroke-width="3"/>
+  <g fill="#ffe9a8"><circle cx="110" cy="60" r="5"/><circle cx="140" cy="60" r="5"/><circle cx="170" cy="60" r="5"/><circle cx="200" cy="60" r="5"/><circle cx="130" cy="144" r="5"/></g>
+  <g class="ec1"><g transform="translate(58 92)"><path d="M10 12 L14 2 L19 10 M33 10 L38 2 L42 12" stroke="#2f7a16" stroke-width="4" fill="#7bd94a" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="32" rx="25" ry="23" fill="#7bd94a" stroke="#141414" stroke-width="4"/><circle cx="18" cy="26" r="7" fill="#fff"/><circle cx="34" cy="26" r="7" fill="#fff"/><circle cx="20" cy="27" r="3.4" fill="#141414"/><circle cx="36" cy="27" r="3.4" fill="#141414"/>
+    <path d="M11 38 Q26 54 41 38 Z" fill="#7a1f2b" stroke="#141414" stroke-width="2.5"/></g></g>
+  <g transform="translate(140 84)"><path d="M6 44 C6 26 6 4 24 3 C42 4 42 26 42 44 Q37 49 33 44 Q29 50 24 45 Q19 50 15 44 Q11 49 6 44Z" fill="#7fe0ff" stroke="#141414" stroke-width="3.5"/>
+    <ellipse cx="18" cy="20" rx="4" ry="5.4" fill="#141414"/><ellipse cx="30" cy="20" rx="4" ry="5.4" fill="#141414"/><ellipse cx="24" cy="32" rx="3.6" ry="4.4" fill="#141414"/></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Chomp</h3><span class="btn">Play</span></div>
+      <p>Ghosts copy you. Eat every dot.</p>
+      <div class="lvls" id="chompLv"><span></span></div>
+    </div>
+  </a>
   <a class="game glint" href="https://kiwisart.com/glint/" data-path="/glint/">
     <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
   <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
@@ -1088,7 +1110,7 @@ section.mine:not(.on){display:none!important}
   <g class="ec1"><path d="M114 22h32l-4 22h-24z" fill="#9b5de5" stroke="#141414" stroke-width="3" transform="translate(0,0)"/></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Glint</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Glint</h3><span class="btn">Play</span></div>
       <p>See what falls. Plan the cascade.</p>
       <div class="lvls" id="glintLv"><span></span></div>
     </div>
@@ -1109,51 +1131,9 @@ section.mine:not(.on){display:none!important}
     <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
   </g></svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Snapshot</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Snapshot</h3><span class="btn">Play</span></div>
       <p>Look closely. Spot what changed.</p>
       <div class="lvls" id="snapshotLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game unfold" href="https://kiwisart.com/unfold/" data-path="/unfold/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g stroke="#141414" stroke-width="5" stroke-linejoin="round">
-    <g class="ufcube"><path d="M72 112 L102 127 L72 142 L42 127 Z" fill="#f6c344"/><path d="M42 127 L72 142 L72 178 L42 163 Z" fill="#ee7aa9"/><path d="M102 127 L72 142 L72 178 L102 163 Z" fill="#4fa3e8"/></g>
-    <rect class="ufs u1" x="160" y="108" width="24" height="24" fill="#f6c344"/><rect class="ufs u2" x="136" y="132" width="24" height="24" fill="#ee7aa9"/><rect class="ufs u3" x="160" y="132" width="24" height="24" fill="#4fa3e8"/><rect class="ufs u4" x="184" y="132" width="24" height="24" fill="#a78bea"/><rect class="ufs u5" x="208" y="132" width="24" height="24" fill="#6cc36c"/><rect class="ufs u6" x="160" y="156" width="24" height="24" fill="#f5a04c"/>
-    <path d="M112 146 h14 m-6 -6 l6 6 l-6 6" fill="none" stroke-linecap="round"/>
-  </g>
-  <g class="kw8">
-    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
-    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
-    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
-    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
-    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
-  </g></svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Unfold</h2><span class="btn">Play</span></div>
-      <p>Read the cube. Build the net.</p>
-      <div class="lvls" id="unfoldLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game twist" href="https://kiwisart.com/twist/" data-path="/twist/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="80" ry="8" fill="rgba(20,20,20,.16)"/>
-  <g class="twr1"><circle cx="130" cy="136" r="48" fill="#b6dc74" stroke="#141414" stroke-width="5"/><path d="M130 88 V184 M82 136 H178 M96 102 L164 170 M164 102 L96 170" stroke="#141414" stroke-width="3"/></g>
-  <g class="twr2"><circle cx="130" cy="136" r="28" fill="#f6c344" stroke="#141414" stroke-width="5"/><path d="M130 108 V164 M102 136 H158" stroke="#141414" stroke-width="3"/></g>
-  <circle cx="130" cy="136" r="9" fill="#fffdf6" stroke="#141414" stroke-width="4"/>
-  <path d="M190 106 a64 64 0 0 1 6 34" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/><path d="M190 142 l6 11 l7 -11 z" fill="#141414"/>
-  <path d="M70 166 a64 64 0 0 1 -6 -34" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/><path d="M70 130 l-6 -11 l-7 11 z" fill="#141414"/>
-  <g class="kw9">
-    <circle cx="130" cy="48" r="36" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
-    <circle cx="130" cy="48" r="27" fill="#b6dc74"/>
-    <circle cx="130" cy="48" r="15" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
-    <g class="eyes"><circle cx="124" cy="45" r="3.2" fill="#141414"/><circle cx="136" cy="45" r="3.2" fill="#141414"/></g>
-    <path d="M124 52 Q130 58 136 52" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-    <circle class="cheek" cx="115" cy="53" r="4" fill="#f5a04c"/><circle class="cheek" cx="145" cy="53" r="4" fill="#f5a04c"/>
-  </g></svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Twist</h2><span class="btn">Play</span></div>
-      <p>Turn the rings. Hit every spoke.</p>
-      <div class="lvls" id="twistLv"><span></span></div>
     </div>
   </a>
   <a class="game spark" href="https://kiwisart.com/spark/" data-path="/spark/">
@@ -1174,27 +1154,51 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Spark</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Spark</h3><span class="btn">Play</span></div>
       <p>Read the blasts. Find the spark.</p>
       <div class="lvls" id="sparkLv"><span></span></div>
     </div>
   </a>
-  <a class="game chomp" href="https://kiwisart.com/chomp/" data-path="/chomp/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="30" y="28" width="200" height="152" rx="18" fill="#1b2547" stroke="#141414" stroke-width="5"/>
-  <rect x="48" y="44" width="40" height="34" rx="7" fill="#8b6cff" stroke="#141414" stroke-width="3"/><rect x="172" y="126" width="40" height="34" rx="7" fill="#8b6cff" stroke="#141414" stroke-width="3"/>
-  <g fill="#ffe9a8"><circle cx="110" cy="60" r="5"/><circle cx="140" cy="60" r="5"/><circle cx="170" cy="60" r="5"/><circle cx="200" cy="60" r="5"/><circle cx="130" cy="144" r="5"/></g>
-  <g class="ec1"><g transform="translate(58 92)"><path d="M10 12 L14 2 L19 10 M33 10 L38 2 L42 12" stroke="#2f7a16" stroke-width="4" fill="#7bd94a" stroke-linejoin="round"/>
-    <ellipse cx="26" cy="32" rx="25" ry="23" fill="#7bd94a" stroke="#141414" stroke-width="4"/><circle cx="18" cy="26" r="7" fill="#fff"/><circle cx="34" cy="26" r="7" fill="#fff"/><circle cx="20" cy="27" r="3.4" fill="#141414"/><circle cx="36" cy="27" r="3.4" fill="#141414"/>
-    <path d="M11 38 Q26 54 41 38 Z" fill="#7a1f2b" stroke="#141414" stroke-width="2.5"/></g></g>
-  <g transform="translate(140 84)"><path d="M6 44 C6 26 6 4 24 3 C42 4 42 26 42 44 Q37 49 33 44 Q29 50 24 45 Q19 50 15 44 Q11 49 6 44Z" fill="#7fe0ff" stroke="#141414" stroke-width="3.5"/>
-    <ellipse cx="18" cy="20" rx="4" ry="5.4" fill="#141414"/><ellipse cx="30" cy="20" rx="4" ry="5.4" fill="#141414"/><ellipse cx="24" cy="32" rx="3.6" ry="4.4" fill="#141414"/></g>
-</svg></div></div></div>
+  <a class="game twist" href="https://kiwisart.com/twist/" data-path="/twist/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="80" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g class="twr1"><circle cx="130" cy="136" r="48" fill="#b6dc74" stroke="#141414" stroke-width="5"/><path d="M130 88 V184 M82 136 H178 M96 102 L164 170 M164 102 L96 170" stroke="#141414" stroke-width="3"/></g>
+  <g class="twr2"><circle cx="130" cy="136" r="28" fill="#f6c344" stroke="#141414" stroke-width="5"/><path d="M130 108 V164 M102 136 H158" stroke="#141414" stroke-width="3"/></g>
+  <circle cx="130" cy="136" r="9" fill="#fffdf6" stroke="#141414" stroke-width="4"/>
+  <path d="M190 106 a64 64 0 0 1 6 34" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/><path d="M190 142 l6 11 l7 -11 z" fill="#141414"/>
+  <path d="M70 166 a64 64 0 0 1 -6 -34" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/><path d="M70 130 l-6 -11 l-7 11 z" fill="#141414"/>
+  <g class="kw9">
+    <circle cx="130" cy="48" r="36" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="48" r="27" fill="#b6dc74"/>
+    <circle cx="130" cy="48" r="15" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="45" r="3.2" fill="#141414"/><circle cx="136" cy="45" r="3.2" fill="#141414"/></g>
+    <path d="M124 52 Q130 58 136 52" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="115" cy="53" r="4" fill="#f5a04c"/><circle class="cheek" cx="145" cy="53" r="4" fill="#f5a04c"/>
+  </g></svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Chomp</h2><span class="btn">Play</span></div>
-      <p>Ghosts copy you. Eat every dot.</p>
-      <div class="lvls" id="chompLv"><span></span></div>
+      <div class="head"><h3>Twist</h3><span class="btn">Play</span></div>
+      <p>Turn the rings. Hit every spoke.</p>
+      <div class="lvls" id="twistLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game unfold" href="https://kiwisart.com/unfold/" data-path="/unfold/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <g stroke="#141414" stroke-width="5" stroke-linejoin="round">
+    <g class="ufcube"><path d="M72 112 L102 127 L72 142 L42 127 Z" fill="#f6c344"/><path d="M42 127 L72 142 L72 178 L42 163 Z" fill="#ee7aa9"/><path d="M102 127 L72 142 L72 178 L102 163 Z" fill="#4fa3e8"/></g>
+    <rect class="ufs u1" x="160" y="108" width="24" height="24" fill="#f6c344"/><rect class="ufs u2" x="136" y="132" width="24" height="24" fill="#ee7aa9"/><rect class="ufs u3" x="160" y="132" width="24" height="24" fill="#4fa3e8"/><rect class="ufs u4" x="184" y="132" width="24" height="24" fill="#a78bea"/><rect class="ufs u5" x="208" y="132" width="24" height="24" fill="#6cc36c"/><rect class="ufs u6" x="160" y="156" width="24" height="24" fill="#f5a04c"/>
+    <path d="M112 146 h14 m-6 -6 l6 6 l-6 6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="kw8">
+    <circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/>
+    <circle cx="130" cy="58" r="30" fill="#b6dc74"/>
+    <circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+    <g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g>
+    <path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+    <circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/>
+  </g></svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Unfold</h3><span class="btn">Play</span></div>
+      <p>Read the cube. Build the net.</p>
+      <div class="lvls" id="unfoldLv"><span></span></div>
     </div>
   </a>
   </div>
@@ -1221,25 +1225,9 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Sticky</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Sticky</h3><span class="btn">Play</span></div>
       <p>Read the batter. Set the trap.</p>
       <div class="lvls" id="stickyLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game pin" href="https://kiwisart.com/pin/" data-path="/pin/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="104" ry="8" fill="rgba(20,20,20,.16)"/>
-  <ellipse cx="130" cy="128" rx="116" ry="56" fill="#5fae4e" stroke="#141414" stroke-width="5"/>
-  <path d="M40 112c40-26 90-34 170-20M30 136c50-22 120-24 196-4" stroke="#78c266" stroke-width="10" fill="none" opacity=".7"/>
-  <path d="M52 150C92 150 118 98 168 124" stroke="#fff" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
-  <ellipse cx="172" cy="126" rx="13" ry="6" fill="#1d2a17"/>
-  <path d="M172 125V26" stroke="#141414" stroke-width="5"/><path d="M174 28l44 14-44 16z" fill="#ff6b4a" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
-  <circle class="ec1" cx="52" cy="150" r="11" fill="#fff" stroke="#141414" stroke-width="4"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Pin</h2><span class="btn">Play</span></div>
-      <p>Read the green. Build the model.</p>
-      <div class="lvls" id="pinLv"><span></span></div>
     </div>
   </a>
   <a class="game stones" href="https://kiwisart.com/stones/" data-path="/stones/">
@@ -1251,25 +1239,9 @@ section.mine:not(.on){display:none!important}
   <g class="ec1"><ellipse cx="60" cy="150" rx="26" ry="12" fill="#8c9096" stroke="#141414" stroke-width="4"/><rect x="34" y="132" width="52" height="18" fill="#8c9096"/><ellipse cx="60" cy="132" rx="26" ry="12" fill="#b5b9be" stroke="#141414" stroke-width="4"/><path d="M48 132h26c4 0 6-3 6-6" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M44 126h30" stroke="#f2c94c" stroke-width="7" stroke-linecap="round"/></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Stones</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Stones</h3><span class="btn">Play</span></div>
       <p>Read the ice. Own the house.</p>
       <div class="lvls" id="stonesLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game bowls" href="https://kiwisart.com/bowls/" data-path="/bowls/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="104" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="22" y="70" width="216" height="110" rx="22" fill="#6aa851" stroke="#141414" stroke-width="5"/>
-  <path d="M27 100h206M27 140h206" stroke="#5f9a47" stroke-width="20"/>
-  <path d="M60 168C110 160 128 120 176 104" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" opacity=".85"/>
-  <circle cx="190" cy="98" r="11" fill="#fff" stroke="#141414" stroke-width="4"/>
-  <ellipse cx="222" cy="122" rx="15" ry="18" fill="#c9302c" stroke="#141414" stroke-width="4"/>
-  <g transform="translate(88 122) rotate(-12)"><g class="ec1"><ellipse rx="32" ry="38" fill="#e8b923" stroke="#141414" stroke-width="5"/><circle r="13" fill="none" stroke="#141414" stroke-width="5"/><circle r="5" fill="#fff" stroke="#141414" stroke-width="2.5"/><ellipse cx="-10" cy="-16" rx="7" ry="10" fill="#fff" opacity=".45"/></g></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Bowls</h2><span class="btn">Play</span></div>
-      <p>Read the green. Hold the shot.</p>
-      <div class="lvls" id="bowlsLv"><span></span></div>
     </div>
   </a>
   <a class="game slalom" href="https://kiwisart.com/slalom/" data-path="/slalom/">
@@ -1284,9 +1256,41 @@ section.mine:not(.on){display:none!important}
   <g transform="translate(130 128) rotate(-18)"><g class="ec1"><ellipse rx="20" ry="52" fill="#ff7a1a" stroke="#141414" stroke-width="5"/><ellipse cy="4" rx="10" ry="14" fill="#1d2b3a"/><path d="M-62 -6L62 6" stroke="#141414" stroke-width="5" stroke-linecap="round"/><ellipse cx="-62" cy="-6" rx="7" ry="13" fill="#f2c94c" stroke="#141414" stroke-width="3"/><ellipse cx="62" cy="6" rx="7" ry="13" fill="#f2c94c" stroke="#141414" stroke-width="3"/><circle cy="-4" r="11" fill="#d8282a" stroke="#141414" stroke-width="4"/></g></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Slalom</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Slalom</h3><span class="btn">Play</span></div>
       <p>Read the river. Make every gate.</p>
       <div class="lvls" id="slalomLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game bowls" href="https://kiwisart.com/bowls/" data-path="/bowls/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="104" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="22" y="70" width="216" height="110" rx="22" fill="#6aa851" stroke="#141414" stroke-width="5"/>
+  <path d="M27 100h206M27 140h206" stroke="#5f9a47" stroke-width="20"/>
+  <path d="M60 168C110 160 128 120 176 104" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" opacity=".85"/>
+  <circle cx="190" cy="98" r="11" fill="#fff" stroke="#141414" stroke-width="4"/>
+  <ellipse cx="222" cy="122" rx="15" ry="18" fill="#c9302c" stroke="#141414" stroke-width="4"/>
+  <g transform="translate(88 122) rotate(-12)"><g class="ec1"><ellipse rx="32" ry="38" fill="#e8b923" stroke="#141414" stroke-width="5"/><circle r="13" fill="none" stroke="#141414" stroke-width="5"/><circle r="5" fill="#fff" stroke="#141414" stroke-width="2.5"/><ellipse cx="-10" cy="-16" rx="7" ry="10" fill="#fff" opacity=".45"/></g></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Bowls</h3><span class="btn">Play</span></div>
+      <p>Read the green. Hold the shot.</p>
+      <div class="lvls" id="bowlsLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game pin" href="https://kiwisart.com/pin/" data-path="/pin/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="104" ry="8" fill="rgba(20,20,20,.16)"/>
+  <ellipse cx="130" cy="128" rx="116" ry="56" fill="#5fae4e" stroke="#141414" stroke-width="5"/>
+  <path d="M40 112c40-26 90-34 170-20M30 136c50-22 120-24 196-4" stroke="#78c266" stroke-width="10" fill="none" opacity=".7"/>
+  <path d="M52 150C92 150 118 98 168 124" stroke="#fff" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+  <ellipse cx="172" cy="126" rx="13" ry="6" fill="#1d2a17"/>
+  <path d="M172 125V26" stroke="#141414" stroke-width="5"/><path d="M174 28l44 14-44 16z" fill="#ff6b4a" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+  <circle class="ec1" cx="52" cy="150" r="11" fill="#fff" stroke="#141414" stroke-width="4"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Pin</h3><span class="btn">Play</span></div>
+      <p>Read the green. Build the model.</p>
+      <div class="lvls" id="pinLv"><span></span></div>
     </div>
   </a>
   <a class="game posts" href="https://kiwisart.com/posts/" data-path="/posts/">
@@ -1308,7 +1312,7 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Posts</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Posts</h3><span class="btn">Play</span></div>
       <p>Read the conditions. Build the model.</p>
       <div class="lvls" id="postsLv"><span></span></div>
     </div>
@@ -1318,107 +1322,6 @@ section.mine:not(.on){display:none!important}
   <section class="shelfsec" aria-labelledby="secBoard">
   <div class="shelfh"><h2 id="secBoard"><i class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="3.5" y="3.5" width="8.5" height="8.5" rx="1.5" fill="#141414"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.5" fill="#141414"/></svg></i>Board games</h2><span>Classic boards, solo rules</span></div>
   <div class="shelf">
-  <a class="game hop" href="https://kiwisart.com/hop/" data-path="/hop/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <path d="M130 14 155 58H206L181 102 206 146H155L130 186 105 146H54L79 102 54 58H105Z" fill="#e9c98f" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
-  <g fill="#c9a46a"><circle cx="130" cy="44" r="6"/><circle cx="118" cy="66" r="6"/><circle cx="142" cy="66" r="6"/><circle cx="106" cy="122" r="6"/><circle cx="154" cy="122" r="6"/><circle cx="80" cy="66" r="6"/><circle cx="180" cy="66" r="6"/><circle cx="80" cy="138" r="6"/><circle cx="180" cy="138" r="6"/></g>
-  <g stroke="#141414" stroke-width="4"><circle cx="130" cy="102" r="13" fill="#9aa1ab"/><circle cx="118" cy="146" r="13" fill="#3b82f6"/><circle cx="142" cy="146" r="13" fill="#3b82f6"/><circle cx="130" cy="166" r="13" fill="#3b82f6"/></g>
-  <path d="M130 130C112 112 112 92 128 74" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
-  <circle class="ec1" cx="130" cy="58" r="13" fill="#3b82f6" stroke="#141414" stroke-width="4"/><circle cx="125" cy="53" r="4" fill="#fff" opacity=".7"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Hop</h2><span class="btn">Play</span></div>
-      <p>Build the ladder. Cross the star.</p>
-      <div class="lvls" id="hopLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game squeeze" href="https://kiwisart.com/squeeze/" data-path="/squeeze/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="17" y="27" width="226" height="156" rx="14" fill="#6e5634" stroke="#141414" stroke-width="5"/>
-  <g stroke="#141414" stroke-width="2"><rect x="28" y="38" width="68" height="67" fill="#e6d7b5"/><rect x="96" y="38" width="68" height="67" fill="#cdb991"/><rect x="164" y="38" width="68" height="67" fill="#e6d7b5"/>
-  <rect x="28" y="105" width="68" height="67" fill="#cdb991"/><rect x="96" y="105" width="68" height="67" fill="#e6d7b5"/><rect x="164" y="105" width="68" height="67" fill="#cdb991"/></g>
-  <g stroke="#141414" stroke-width="5"><circle cx="62" cy="72" r="24" fill="#1c1c1c"/><circle cx="198" cy="72" r="24" fill="#1c1c1c"/><circle cx="130" cy="139" r="24" fill="#1c1c1c"/></g>
-  <circle class="ec1" cx="130" cy="72" r="24" fill="#fffdf7" stroke="#141414" stroke-width="5"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Squeeze</h2><span class="btn">Play</span></div>
-      <p>Slide in. Squeeze them out.</p>
-      <div class="lvls" id="squeezeLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game pinch" href="https://kiwisart.com/pinch/" data-path="/pinch/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="20" y="40" width="220" height="130" rx="16" fill="#e0b46c" stroke="#141414" stroke-width="5"/>
-  <path d="M40 105H220M75 50V160M130 50V160M185 50V160" stroke="#5a3a1a" stroke-width="3"/>
-  <g stroke="#141414" stroke-width="5"><circle cx="48" cy="105" r="22" fill="#1c1c1c"/><circle cx="212" cy="105" r="22" fill="#1c1c1c"/></g>
-  <g class="ec1" stroke="#141414" stroke-width="5"><circle cx="103" cy="105" r="22" fill="#fffdf7"/><circle cx="157" cy="105" r="22" fill="#fffdf7"/></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Pinch</h2><span class="btn">Play</span></div>
-      <p>Trap the pairs. Clear the white.</p>
-      <div class="lvls" id="pinchLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game flip" href="https://kiwisart.com/flip/" data-path="/flip/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="48" y="24" width="164" height="156" rx="18" fill="#2e9a5f" stroke="#141414" stroke-width="5"/>
-  <path d="M103 24v156M157 24v156M48 76h164M48 128h164" stroke="#1d6d44" stroke-width="3"/>
-  <g stroke="#141414" stroke-width="4">
-    <circle cx="76" cy="50" r="18" fill="#1c1c1c"/><circle cx="130" cy="50" r="18" fill="#fffdf7"/><circle cx="184" cy="50" r="18" fill="#1c1c1c"/>
-    <circle cx="76" cy="102" r="18" fill="#fffdf7"/><circle cx="184" cy="102" r="18" fill="#1c1c1c"/>
-    <circle cx="76" cy="154" r="18" fill="#1c1c1c"/><circle cx="130" cy="154" r="18" fill="#fffdf7"/><circle cx="184" cy="154" r="18" fill="#fffdf7"/>
-  </g>
-  <g class="ec1"><ellipse cx="130" cy="102" rx="18" ry="18" fill="#1c1c1c" stroke="#141414" stroke-width="4"/><path d="M118 96a14 14 0 0 1 12-8" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Flip</h2><span class="btn">Play</span></div>
-      <p>Trap the white. Turn it all black.</p>
-      <div class="lvls" id="flipLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game gammon" href="https://kiwisart.com/gammon/" data-path="/gammon/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="110" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="22" y="56" width="216" height="126" rx="12" fill="#245640" stroke="#141414" stroke-width="4"/>
-  <rect x="124" y="56" width="12" height="126" fill="#5e3a19" stroke="#141414" stroke-width="3"/>
-  <g stroke="#141414" stroke-width="3" stroke-linejoin="round"><path d="M32 60 L46 112 L60 60Z" fill="#f3e2c0"/><path d="M64 60 L78 112 L92 60Z" fill="#c8553d"/><path d="M96 60 L110 112 L118 60Z" fill="#f3e2c0"/><path d="M142 178 L156 126 L170 178Z" fill="#c8553d"/><path d="M174 178 L188 126 L202 178Z" fill="#f3e2c0"/><path d="M206 178 L220 126 L232 178Z" fill="#c8553d"/></g>
-  <g stroke="#141414" stroke-width="4"><circle cx="78" cy="74" r="12" fill="#b44646"/><circle cx="188" cy="164" r="12" fill="#fff"/><circle cx="188" cy="140" r="12" fill="#fff"/><circle cx="220" cy="164" r="12" fill="#fff"/></g>
-  <path d="M60 96 Q110 150 150 150" fill="none" stroke="#ffd23f" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
-  <g class="ec1"><circle cx="46" cy="74" r="12" fill="#fff" stroke="#141414" stroke-width="4"/></g>
-  <g stroke="#141414" stroke-width="4" fill="#fff"><rect x="92" y="8" width="34" height="34" rx="7" transform="rotate(-8 109 25)"/><rect x="136" y="12" width="34" height="34" rx="7" fill="#ffd9d2" transform="rotate(7 153 29)"/></g>
-  <g fill="#141414"><circle cx="101" cy="18" r="3.6"/><circle cx="117" cy="32" r="3.6"/><circle cx="109" cy="25" r="3.6"/><circle cx="145" cy="21" r="3.6"/><circle cx="161" cy="21" r="3.6"/><circle cx="145" cy="37" r="3.6"/><circle cx="161" cy="37" r="3.6"/></g>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Gammon</h2><span class="btn">Play</span></div>
-      <p>Read the rolls. Beat Red home.</p>
-      <div class="lvls" id="gammonLv"><span></span></div>
-    </div>
-  </a>
-  <a class="game wrap" href="https://kiwisart.com/wrap/" data-path="/wrap/">
-    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
-  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
-  <rect x="38" y="14" width="184" height="170" rx="20" fill="#e9e3d2" stroke="#141414" stroke-width="5"/>
-  <g fill="#f7f5ec" stroke="#d7d0c5" stroke-width="3"><rect x="72" y="32" width="38" height="38" rx="8"/><rect x="114" y="32" width="38" height="38" rx="8"/><rect x="156" y="32" width="38" height="38" rx="8"/><rect x="72" y="76" width="38" height="38" rx="8"/><rect x="114" y="76" width="38" height="38" rx="8"/><rect x="156" y="76" width="38" height="38" rx="8"/><rect x="72" y="120" width="38" height="38" rx="8"/><rect x="114" y="120" width="38" height="38" rx="8"/><rect x="156" y="120" width="38" height="38" rx="8"/></g>
-  <g stroke="#141414" stroke-width="3"><rect x="46" y="84" width="20" height="22" rx="5" fill="#c8e36a"/><rect x="200" y="84" width="20" height="22" rx="5" fill="#c8e36a"/></g>
-  <path d="M60 95l-7-5v10z" fill="#141414"/><path d="M206 95l7-5v10z" fill="#141414"/>
-  <circle cx="133" cy="51" r="13" fill="#9a948a" stroke="#141414" stroke-width="3"/>
-  <circle cx="91" cy="139" r="13" fill="#9a948a" stroke="#141414" stroke-width="3"/>
-  <g class="ec1">
-    <rect x="160" y="80" width="30" height="30" rx="7" fill="#315c37" stroke="#141414" stroke-width="3"/><path d="M168 88l14 14M182 88l-14 14" stroke="#c8e36a" stroke-width="5" stroke-linecap="round"/>
-  </g>
-  <rect x="76" y="80" width="30" height="30" rx="7" fill="#315c37" stroke="#141414" stroke-width="3"/><path d="M84 88l14 14M98 88l-14 14" stroke="#c8e36a" stroke-width="5" stroke-linecap="round"/>
-  <rect x="118" y="124" width="30" height="30" rx="7" fill="#315c37" stroke="#141414" stroke-width="3"/><path d="M126 132l14 14M140 132l-14 14" stroke="#c8e36a" stroke-width="5" stroke-linecap="round"/>
-</svg></div></div></div>
-    <div class="body">
-      <div class="head"><h2>Wrap</h2><span class="btn">Play</span></div>
-      <p>Slide the rows. Line them up.</p>
-      <div class="lvls" id="wrapLv"><span></span></div>
-    </div>
-  </a>
   <a class="game drop" href="https://kiwisart.com/drop/" data-path="/drop/">
     <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
   <ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
@@ -1431,7 +1334,7 @@ section.mine:not(.on){display:none!important}
   <g class="ec1"><circle cx="114" cy="36" r="16" fill="#e5383b" stroke="#141414" stroke-width="4"/><path d="M114 8v8M104 12l3 6M124 12l-3 6" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/></g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Drop</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Drop</h3><span class="btn">Play</span></div>
       <p>See their moves. Make four first.</p>
       <div class="lvls" id="dropLv"><span></span></div>
     </div>
@@ -1452,9 +1355,110 @@ section.mine:not(.on){display:none!important}
   </g>
 </svg></div></div></div>
     <div class="body">
-      <div class="head"><h2>Junction</h2><span class="btn">Play</span></div>
+      <div class="head"><h3>Junction</h3><span class="btn">Play</span></div>
       <p>Plan the line. Beat the rival.</p>
       <div class="lvls" id="junctionLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game gammon" href="https://kiwisart.com/gammon/" data-path="/gammon/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="110" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="22" y="56" width="216" height="126" rx="12" fill="#245640" stroke="#141414" stroke-width="4"/>
+  <rect x="124" y="56" width="12" height="126" fill="#5e3a19" stroke="#141414" stroke-width="3"/>
+  <g stroke="#141414" stroke-width="3" stroke-linejoin="round"><path d="M32 60 L46 112 L60 60Z" fill="#f3e2c0"/><path d="M64 60 L78 112 L92 60Z" fill="#c8553d"/><path d="M96 60 L110 112 L118 60Z" fill="#f3e2c0"/><path d="M142 178 L156 126 L170 178Z" fill="#c8553d"/><path d="M174 178 L188 126 L202 178Z" fill="#f3e2c0"/><path d="M206 178 L220 126 L232 178Z" fill="#c8553d"/></g>
+  <g stroke="#141414" stroke-width="4"><circle cx="78" cy="74" r="12" fill="#b44646"/><circle cx="188" cy="164" r="12" fill="#fff"/><circle cx="188" cy="140" r="12" fill="#fff"/><circle cx="220" cy="164" r="12" fill="#fff"/></g>
+  <path d="M60 96 Q110 150 150 150" fill="none" stroke="#ffd23f" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <g class="ec1"><circle cx="46" cy="74" r="12" fill="#fff" stroke="#141414" stroke-width="4"/></g>
+  <g stroke="#141414" stroke-width="4" fill="#fff"><rect x="92" y="8" width="34" height="34" rx="7" transform="rotate(-8 109 25)"/><rect x="136" y="12" width="34" height="34" rx="7" fill="#ffd9d2" transform="rotate(7 153 29)"/></g>
+  <g fill="#141414"><circle cx="101" cy="18" r="3.6"/><circle cx="117" cy="32" r="3.6"/><circle cx="109" cy="25" r="3.6"/><circle cx="145" cy="21" r="3.6"/><circle cx="161" cy="21" r="3.6"/><circle cx="145" cy="37" r="3.6"/><circle cx="161" cy="37" r="3.6"/></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Gammon</h3><span class="btn">Play</span></div>
+      <p>Read the rolls. Beat Red home.</p>
+      <div class="lvls" id="gammonLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game hop" href="https://kiwisart.com/hop/" data-path="/hop/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <path d="M130 14 155 58H206L181 102 206 146H155L130 186 105 146H54L79 102 54 58H105Z" fill="#e9c98f" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#c9a46a"><circle cx="130" cy="44" r="6"/><circle cx="118" cy="66" r="6"/><circle cx="142" cy="66" r="6"/><circle cx="106" cy="122" r="6"/><circle cx="154" cy="122" r="6"/><circle cx="80" cy="66" r="6"/><circle cx="180" cy="66" r="6"/><circle cx="80" cy="138" r="6"/><circle cx="180" cy="138" r="6"/></g>
+  <g stroke="#141414" stroke-width="4"><circle cx="130" cy="102" r="13" fill="#9aa1ab"/><circle cx="118" cy="146" r="13" fill="#3b82f6"/><circle cx="142" cy="146" r="13" fill="#3b82f6"/><circle cx="130" cy="166" r="13" fill="#3b82f6"/></g>
+  <path d="M130 130C112 112 112 92 128 74" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+  <circle class="ec1" cx="130" cy="58" r="13" fill="#3b82f6" stroke="#141414" stroke-width="4"/><circle cx="125" cy="53" r="4" fill="#fff" opacity=".7"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Hop</h3><span class="btn">Play</span></div>
+      <p>Build the ladder. Cross the star.</p>
+      <div class="lvls" id="hopLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game wrap" href="https://kiwisart.com/wrap/" data-path="/wrap/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="38" y="14" width="184" height="170" rx="20" fill="#e9e3d2" stroke="#141414" stroke-width="5"/>
+  <g fill="#f7f5ec" stroke="#d7d0c5" stroke-width="3"><rect x="72" y="32" width="38" height="38" rx="8"/><rect x="114" y="32" width="38" height="38" rx="8"/><rect x="156" y="32" width="38" height="38" rx="8"/><rect x="72" y="76" width="38" height="38" rx="8"/><rect x="114" y="76" width="38" height="38" rx="8"/><rect x="156" y="76" width="38" height="38" rx="8"/><rect x="72" y="120" width="38" height="38" rx="8"/><rect x="114" y="120" width="38" height="38" rx="8"/><rect x="156" y="120" width="38" height="38" rx="8"/></g>
+  <g stroke="#141414" stroke-width="3"><rect x="46" y="84" width="20" height="22" rx="5" fill="#c8e36a"/><rect x="200" y="84" width="20" height="22" rx="5" fill="#c8e36a"/></g>
+  <path d="M60 95l-7-5v10z" fill="#141414"/><path d="M206 95l7-5v10z" fill="#141414"/>
+  <circle cx="133" cy="51" r="13" fill="#9a948a" stroke="#141414" stroke-width="3"/>
+  <circle cx="91" cy="139" r="13" fill="#9a948a" stroke="#141414" stroke-width="3"/>
+  <g class="ec1">
+    <rect x="160" y="80" width="30" height="30" rx="7" fill="#315c37" stroke="#141414" stroke-width="3"/><path d="M168 88l14 14M182 88l-14 14" stroke="#c8e36a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <rect x="76" y="80" width="30" height="30" rx="7" fill="#315c37" stroke="#141414" stroke-width="3"/><path d="M84 88l14 14M98 88l-14 14" stroke="#c8e36a" stroke-width="5" stroke-linecap="round"/>
+  <rect x="118" y="124" width="30" height="30" rx="7" fill="#315c37" stroke="#141414" stroke-width="3"/><path d="M126 132l14 14M140 132l-14 14" stroke="#c8e36a" stroke-width="5" stroke-linecap="round"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Wrap</h3><span class="btn">Play</span></div>
+      <p>Slide the rows. Line them up.</p>
+      <div class="lvls" id="wrapLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game flip" href="https://kiwisart.com/flip/" data-path="/flip/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="96" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="48" y="24" width="164" height="156" rx="18" fill="#2e9a5f" stroke="#141414" stroke-width="5"/>
+  <path d="M103 24v156M157 24v156M48 76h164M48 128h164" stroke="#1d6d44" stroke-width="3"/>
+  <g stroke="#141414" stroke-width="4">
+    <circle cx="76" cy="50" r="18" fill="#1c1c1c"/><circle cx="130" cy="50" r="18" fill="#fffdf7"/><circle cx="184" cy="50" r="18" fill="#1c1c1c"/>
+    <circle cx="76" cy="102" r="18" fill="#fffdf7"/><circle cx="184" cy="102" r="18" fill="#1c1c1c"/>
+    <circle cx="76" cy="154" r="18" fill="#1c1c1c"/><circle cx="130" cy="154" r="18" fill="#fffdf7"/><circle cx="184" cy="154" r="18" fill="#fffdf7"/>
+  </g>
+  <g class="ec1"><ellipse cx="130" cy="102" rx="18" ry="18" fill="#1c1c1c" stroke="#141414" stroke-width="4"/><path d="M118 96a14 14 0 0 1 12-8" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Flip</h3><span class="btn">Play</span></div>
+      <p>Trap the white. Turn it all black.</p>
+      <div class="lvls" id="flipLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game squeeze" href="https://kiwisart.com/squeeze/" data-path="/squeeze/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="17" y="27" width="226" height="156" rx="14" fill="#6e5634" stroke="#141414" stroke-width="5"/>
+  <g stroke="#141414" stroke-width="2"><rect x="28" y="38" width="68" height="67" fill="#e6d7b5"/><rect x="96" y="38" width="68" height="67" fill="#cdb991"/><rect x="164" y="38" width="68" height="67" fill="#e6d7b5"/>
+  <rect x="28" y="105" width="68" height="67" fill="#cdb991"/><rect x="96" y="105" width="68" height="67" fill="#e6d7b5"/><rect x="164" y="105" width="68" height="67" fill="#cdb991"/></g>
+  <g stroke="#141414" stroke-width="5"><circle cx="62" cy="72" r="24" fill="#1c1c1c"/><circle cx="198" cy="72" r="24" fill="#1c1c1c"/><circle cx="130" cy="139" r="24" fill="#1c1c1c"/></g>
+  <circle class="ec1" cx="130" cy="72" r="24" fill="#fffdf7" stroke="#141414" stroke-width="5"/>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Squeeze</h3><span class="btn">Play</span></div>
+      <p>Slide in. Squeeze them out.</p>
+      <div class="lvls" id="squeezeLv"><span></span></div>
+    </div>
+  </a>
+  <a class="game pinch" href="https://kiwisart.com/pinch/" data-path="/pinch/">
+    <div class="art"><div class="fig lfig" aria-hidden="true"><div class="lgS"><svg viewBox="0 0 260 200" aria-hidden="true">
+  <ellipse cx="130" cy="190" rx="100" ry="8" fill="rgba(20,20,20,.16)"/>
+  <rect x="20" y="40" width="220" height="130" rx="16" fill="#e0b46c" stroke="#141414" stroke-width="5"/>
+  <path d="M40 105H220M75 50V160M130 50V160M185 50V160" stroke="#5a3a1a" stroke-width="3"/>
+  <g stroke="#141414" stroke-width="5"><circle cx="48" cy="105" r="22" fill="#1c1c1c"/><circle cx="212" cy="105" r="22" fill="#1c1c1c"/></g>
+  <g class="ec1" stroke="#141414" stroke-width="5"><circle cx="103" cy="105" r="22" fill="#fffdf7"/><circle cx="157" cy="105" r="22" fill="#fffdf7"/></g>
+</svg></div></div></div>
+    <div class="body">
+      <div class="head"><h3>Pinch</h3><span class="btn">Play</span></div>
+      <p>Trap the pairs. Clear the white.</p>
+      <div class="lvls" id="pinchLv"><span></span></div>
     </div>
   </a>
   </div>
@@ -1489,7 +1493,7 @@ footer a{text-underline-offset:2px}
 .art .fig{width:78%}
 .mystery{width:56px;height:56px;border-radius:16px;font-size:1.8rem;border-width:3px}
 .game .body{padding:10px 12px 12px;gap:5px}
-.game h2{font-size:1.08rem}
+.game h3{font-size:1.08rem}
 .game p{font-size:.8rem;line-height:1.35}
 .lvls{font-size:.7rem;gap:4px;flex-wrap:nowrap;white-space:nowrap}
 .lvls i{width:11px;height:11px}
@@ -1552,11 +1556,11 @@ footer{margin-top:20px;padding-bottom:20px}
 .strike .skl{stroke-dasharray:1;animation:skline 3.4s ease-in-out infinite}.strike .s4 .skl{animation-delay:.5s}
 @keyframes skstamp{0%,40%,100%{transform:scale(1)}48%{transform:scale(1.18)}56%{transform:scale(.94)}64%{transform:scale(1)}}
 @keyframes skline{0%,40%{stroke-dashoffset:1}60%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
-.snapshot .head h2{font-size:clamp(.95rem,4.15vw,1.2rem);letter-spacing:-.02em}
-@media (max-width:389px){.game .head h2{font-size:15px;letter-spacing:-.02em}.game .head .btn{padding:3px 10px}}
-.exitwords .head h2{white-space:nowrap}
-@media (max-width:400px){.exitwords .head h2{font-size:13.5px;letter-spacing:-.03em}.exitwords .head .btn{padding:3px 8px}}
-@media (max-width:340px){.head h2{font-size:.84rem!important}.head .btn{padding:2px 7px}}
+.snapshot .head h3{font-size:clamp(.95rem,4.15vw,1.2rem);letter-spacing:-.02em}
+@media (max-width:389px){.game .head h3{font-size:15px;letter-spacing:-.02em}.game .head .btn{padding:3px 10px}}
+.exitwords .head h3{white-space:nowrap}
+@media (max-width:400px){.exitwords .head h3{font-size:13.5px;letter-spacing:-.03em}.exitwords .head .btn{padding:3px 8px}}
+@media (max-width:340px){.head h3{font-size:.84rem!important}.head .btn{padding:2px 7px}}
 .snapshot .art{background:linear-gradient(160deg,#dff3ff,#fff1c9)}
 .snapshot .btn{background:#4fa3e8}
 .twist .art{background:linear-gradient(160deg,#eef0fb,#dcefe6)}
@@ -1605,9 +1609,9 @@ footer{margin-top:20px;padding-bottom:20px}
 .wordscales .kw15 .eyes{transform-box:fill-box;transform-origin:center;animation:nkblink 4.3s infinite}
 .wordscales .wsb1{transform-box:view-box;transform-origin:130px 112px;animation:wsb 3.4s ease-in-out infinite}
 @keyframes wsb{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-.wordscales .head h2{white-space:nowrap;letter-spacing:-.02em}
-@media (max-width:440px){.wordscales .head h2{font-size:15.5px}}
-@media (max-width:340px){.game.wordscales .head h2,.game.exitwords .head h2,.game.snapshot .head h2{font-size:11.5px!important;letter-spacing:-.03em}}
+.wordscales .head h3{white-space:nowrap;letter-spacing:-.02em}
+@media (max-width:440px){.wordscales .head h3{font-size:15.5px}}
+@media (max-width:340px){.game.wordscales .head h3,.game.exitwords .head h3,.game.snapshot .head h3{font-size:11.5px!important;letter-spacing:-.03em}}
 .huddle .art{background:linear-gradient(160deg,#fff4e8,#f3e2cf)}.huddle .btn{background:#f08a6c}
 .huddle .hd1{transform-box:fill-box;transform-origin:50% 100%;animation:hhd 2.6s ease-in-out infinite}@keyframes hhd{0%,60%,100%{transform:none}70%{transform:translateY(-14px) rotate(-12deg)}85%{transform:none}}
 .eights .art{background:linear-gradient(160deg,#e6f6ea,#cdebd6)}.eights .btn{background:#3ec46d}
@@ -1838,7 +1842,7 @@ function init(){
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
     gtag('js', new Date()); gtag('config', CFG.ga);
     const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga); document.head.appendChild(g);
-    document.querySelectorAll('.game[href]').forEach(a => a.addEventListener('click', () => gtag('event', 'select_game', { game: a.querySelector('h2').textContent })));
+    document.querySelectorAll('.game[href]').forEach(a => a.addEventListener('click', () => gtag('event', 'select_game', { game: a.querySelector('h3').textContent })));
   }
   if (!on) return;
   const a = document.createElement('script'); a.async = true; a.crossOrigin = 'anonymous';
@@ -1890,7 +1894,7 @@ list.slice(0,10).forEach(it=>{const src=document.querySelector('a.game.'+it.g);
   const tag=document.createElement('span');tag.className='hot';
   tag.textContent=it.done>=4?'✓ All done':it.open||it.done?'▶ Continue':(it.n>1?`Played ${it.n} days`:'Played');
   art.appendChild(tag);
-  const tb=document.createElement('div');tb.className='tb';const b=document.createElement('b');b.textContent=src.querySelector('h2').textContent;
+  const tb=document.createElement('div');tb.className='tb';const b=document.createElement('b');b.textContent=src.querySelector('h3').textContent;
   const p=document.createElement('span');p.className='btn';p.textContent='Play';tb.append(b,p);a.append(art,tb);
   a.addEventListener('click',()=>{try{if(window.gtag)gtag('event','select_game',{game:b.textContent,from:'mine'});}catch(e){}});
   row.appendChild(a);});
@@ -2001,18 +2005,26 @@ F.forEach(([g,name,tag])=>{const src=document.querySelector('a.game.'+(g==='rall
 if(!row.children.length)row.closest('section').hidden=true;})();</script>
 <style>.fam .tcard .fnm{display:flex;flex-direction:column;min-width:0}.fam .tcard .ftag{font:700 .68rem/1.2 var(--body);opacity:.75;white-space:normal}.fam .rally .art{filter:hue-rotate(-30deg) saturate(1.1)}</style>
 <script>(function(){/* Trending: hard-coded for now. Edit this list to change it. */
-const PIN=['slideduel'],/* always first (Troy, Dec 18); Tally Slide stays out because it is in the Daily 5 */TREND=['slalom','bowls','pin','tally','drop','split','sixes','sticky','rack','lineup','stack','stones','hop','spokes'].filter(g=>!(window.KD5&&KD5.GAMES.includes(g))&&!PIN.includes(g)),NEW=['slideduel','slide','glint','wrap','gammon','slalom','bowls'],row=document.getElementById('trendRow');if(!row)return;
+const PIN=['slideduel'],/* always first (Troy, Dec 18); Tally Slide stays out because it is in the Daily 5 */TREND=['slalom','bowls','pin','tally','drop','split','sixes','sticky','rack','lineup','stack','stones','hop','spokes'].filter(g=>!(window.KD5&&KD5.GAMES.includes(g))&&!PIN.includes(g)),NEW=['twofold','slideduel','slide','glint','wrap','gammon','slalom','bowls'],row=document.getElementById('trendRow');if(!row)return;
 for(let i=TREND.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[TREND[i],TREND[j]]=[TREND[j],TREND[i]];}
 PIN.concat(TREND).forEach((g,i)=>{const src=document.querySelector('a.game.'+g);if(!src)return;
   const a=document.createElement('a');a.className='tcard '+g;a.href=src.getAttribute('href');
   const art=src.querySelector('.art').cloneNode(true);art.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
   const hot=document.createElement('span');hot.className='hot';hot.textContent=NEW.includes(g)?'New':'🔥 Hot';art.appendChild(hot);
-  const tb=document.createElement('div');tb.className='tb';const b=document.createElement('b');b.textContent=src.querySelector('h2').textContent;
+  const tb=document.createElement('div');tb.className='tb';const b=document.createElement('b');b.textContent=src.querySelector('h3').textContent;
   const p=document.createElement('span');p.className='btn';p.textContent='Play';tb.append(b,p);a.append(art,tb);
   a.addEventListener('click',()=>{try{if(window.gtag)gtag('event','select_game',{game:b.textContent,from:'trending'});}catch(e){}});
   row.appendChild(a);});
-if(!row.children.length)row.closest('section').hidden=true;})();</script>
+if(!row.children.length)row.closest('section').hidden=true;
+/* New games shelf (Dec 21): newest first; skips what is pinned in Trending */
+const nrow=document.getElementById('newRow');if(nrow){NEW.filter(g=>!PIN.includes(g)).forEach(g=>{const src=document.querySelector('a.game.'+g);if(!src)return;
+  const a=document.createElement('a');a.className='tcard '+g;a.href=src.getAttribute('href');const art=src.querySelector('.art').cloneNode(true);art.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  const hot=document.createElement('span');hot.className='hot';hot.textContent='New';art.appendChild(hot);const tb=document.createElement('div');tb.className='tb';const b=document.createElement('b');b.textContent=src.querySelector('h3').textContent;
+  const p=document.createElement('span');p.className='btn';p.textContent='Play';tb.append(b,p);a.append(art,tb);
+  a.addEventListener('click',()=>{try{if(window.gtag)gtag('event','select_game',{game:b.textContent,from:'new_shelf'});}catch(e){}});nrow.appendChild(a);});
+  if(!nrow.children.length)nrow.closest('section').hidden=true;}})();</script>
 <style>
+.shelfsec.newsec{--acc:#2fbf71;--band:rgba(47,191,113,.12)}
 /* ---- hub v2: compact header, today card, search, filters, small tiles ---- */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero{display:grid!important;grid-template-columns:86px 1fr auto;grid-template-areas:"logo h1 inst" "logo day inst";align-items:center;column-gap:10px;row-gap:0;text-align:left;padding:10px 4px 2px!important;max-width:860px}
@@ -2049,7 +2061,7 @@ if(!row.children.length)row.closest('section').hidden=true;})();</script>
 .game .art .fig{width:100%}
 .game .body{padding:6px 6px 8px!important;gap:4px;align-items:center;justify-content:flex-start!important}
 .game .head{justify-content:center}.game .head .btn,.game .body>p{display:none}
-.game h2{font-size:.92rem!important;text-align:center}
+.game h3{font-size:.92rem!important;text-align:center}
 .game .lvls{justify-content:center;gap:3px}.game .lvls span{display:none}.game .lvls .stk{display:none}
 .game .lvls i{width:9px;height:9px;border-width:1.5px}
 .game .new{top:6px!important;left:6px!important}
@@ -2060,19 +2072,22 @@ if(!row.children.length)row.closest('section').hidden=true;})();</script>
 .trow{margin-top:8px!important;padding-bottom:6px!important}.trow .tcard .btn{display:none}.trow .tcard .tb{justify-content:center;padding:6px 6px!important}.trow .tcard .tb b{font-size:.9rem!important}.trow .tcard{flex-basis:30%!important}.trow .tcard .art{aspect-ratio:5/4}
 .seeall{display:block;margin:10px auto 0;min-height:40px;padding:0 16px;border:2px solid #141414;border-radius:999px;background:var(--card);color:var(--ink);font:800 .82rem var(--body);cursor:pointer}
 .shelfsec:not(.open) .shelf>.game.more{display:none}
+.shelfsec:not(.filt) .shelf>.game.famdup{display:none}
 .game.hide{display:none!important}
 .shelfsec.empty{display:none}
 .trow .tcard{flex-basis:34%!important}
 @media (min-width:820px){.trow .tcard{flex-basis:calc((100% - 42px)/5)!important}.shelf{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}}
 </style>
 <script>(function(){
-const $=id=>document.getElementById(id),SHOW=1e9,NEW=['slideduel','slide','glint','wrap','gammon','slalom','bowls'];
+const $=id=>document.getElementById(id),SHOW=6,FAM=['tally','overlap','slide','slideduel'],NEW=['twofold','slideduel','slide','glint','wrap','gammon','slalom','bowls'];
 const cards=[...document.querySelectorAll('.shelfsec:not(.trend):not(.fam) a.game')],secs=[...document.querySelectorAll('.shelfsec:not(.trend):not(.fam)')];
 const played=a=>!!a.querySelector('.lvls i.done');
 // see-all per section
-secs.forEach(sec=>{const gs=[...sec.querySelectorAll('a.game')];gs.forEach((g,i)=>{if(i>=SHOW)g.classList.add('more');});
-  if(gs.length>SHOW){const b=document.createElement('button');b.type='button';b.className='seeall';b.textContent='See all';
-    b.onclick=()=>{const o=sec.classList.toggle('open');b.textContent=o?'Show fewer':'See all';};sec.querySelector('.shelf').after(b);}});
+/* each section shows its top 6; the Tally games live in their own shelf, so Number puzzles lists them only when filtering or searching */
+secs.forEach(sec=>{sec.querySelectorAll('a.game').forEach(g=>{if(FAM.includes(g.className.split(' ')[1]))g.classList.add('famdup');});
+  const gs=[...sec.querySelectorAll('a.game:not(.famdup)')];gs.forEach((g,i)=>{if(i>=SHOW)g.classList.add('more');});
+  if(gs.length>SHOW){const b=document.createElement('button');b.type='button';b.className='seeall';const lbl='See all '+gs.length+' ›';b.textContent=lbl;b.setAttribute('aria-expanded','false');
+    b.onclick=()=>{const o=sec.classList.toggle('open');b.textContent=o?'Show fewer':lbl;b.setAttribute('aria-expanded',o);try{if(window.gtag)gtag('event','hub_see_all',{section:sec.getAttribute('aria-labelledby'),open:o});}catch(e){}if(!o)sec.scrollIntoView({block:'start',behavior:'smooth'});};sec.querySelector('.shelf').after(b);}});
 // filters
 const F=[['all','All'],['new','New'],['todo','Not played'],['secNum','Number'],['secWord','Word'],['secCards','Cards & dice'],['secBrain','Brain'],['secSport','Sports'],['secBoard','Board']];
 let f='all',q='';
@@ -2080,11 +2095,11 @@ F.forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.c
 // classic names people search for, so they find our twist on that game
 const ALIAS={"tally":"dominoes,domino puzzle,kakuro,sum puzzle","split":"number wheel,pie puzzle","spokes":"dominoes,domino wheel","linkup":"dominoes,domino chain","balance":"scales,weights,balance puzzle","ripple":"nonogram,picture puzzle","bounce":"pinball,bumpers","crease":"folding puzzle,paper folding","rain":"skyscrapers,trapped rain","sixes":"sudoku,mini sudoku","trace":"swipe words,word swipe","wordlite":"hidden word,word guess","tilt":"sliding puzzle,sliding tiles","lineup":"word guess,word grid","strike":"word grid","exitwords":"arrow puzzle,arrows","herd":"word groups,categories","keypad":"t9,phone keypad","wordscales":"word balance","infill":"crossword,fill-in,criss-cross","blanks":"hangman,fill in the blanks","eights":"crazy eights,card game","huddle":"dice puzzle","stack":"war,war card game","shoe":"blackjack,21,twenty-one","tumble":"dice poker,poker dice,yacht dice","topdog":"president,scum,card duel","strokes":"golf card game,card golf","speed":"spit,card race","tray":"gin rummy,rummy","line":"dominoes,draw dominoes","snapshot":"spot the difference","unfold":"cube net","twist":"rotating rings,combination lock","spark":"minesweeper,logic puzzle","chomp":"maze,maze game","sticky":"cricket","pin":"golf,putting,mini golf","stones":"curling","posts":"rugby,field goal,kicking","squeeze":"tafl,hnefatafl,viking chess","pinch":"pente,gomoku,five in a row","flip":"reversi","gammon":"backgammon,race","wrap":"tic tac toe,sliding puzzle","drop":"four in a row,connect 4 in a row","junction":"train game,railway","hop":"chinese checkers,halma,marbles","rack":"rummy tiles,tile rummy","shut":"shut the box,tric-trac,canoga,dice","zilch":"farkle,10000,ten thousand,greed,hot dice"};
 function apply(){const active=f!=='all'||q;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===f));
-  const trend=document.querySelector('.shelfsec.trend');if(trend)trend.hidden=!!active;const fam=document.querySelector('.shelfsec.fam');if(fam)fam.hidden=!!active||!document.querySelector('#famRow .tcard');
+  document.querySelectorAll('.shelfsec.trend').forEach(t=>{t.hidden=!!active||!t.querySelector('.tcard');});const fam=document.querySelector('.shelfsec.fam');if(fam)fam.hidden=!!active||!document.querySelector('#famRow .tcard');
   let shown=0;secs.forEach(sec=>{const id=sec.getAttribute('aria-labelledby'),title=sec.querySelector('h2').textContent.toLowerCase();let n=0;
     sec.querySelectorAll('a.game').forEach(a=>{const g=[...a.classList].find(c=>c!=='game'&&c!=='more'&&c!=='hide')||'',txt=(a.textContent+' '+title).toLowerCase(),al=(ALIAS[g]||'').split(',').filter(Boolean),hit=q&&!txt.includes(q)?al.find(x=>x.includes(q)||q.includes(x)):null;
       let ok=f==='all'||(f==='new'&&NEW.includes(g))||(f==='todo'&&!played(a))||f===id;if(ok&&q)ok=txt.includes(q)||!!hit;a.classList.toggle('hide',!ok);let tw=a.querySelector('.twTag');if(ok&&hit){if(!tw){tw=document.createElement('span');tw.className='twTag';(a.querySelector('.body')||a).appendChild(tw);}tw.textContent='✨ Our twist on '+hit.replace(/\b\w/g,m=>m.toUpperCase());}else if(tw)tw.remove();if(ok)n++;});
-    sec.classList.toggle('empty',!n);sec.classList.toggle('open',!!active);const b=sec.querySelector('.seeall');if(b)b.hidden=!!active;shown+=n;});
+    sec.classList.toggle('empty',!n);sec.classList.toggle('open',!!active);sec.classList.toggle('filt',!!active);const b=sec.querySelector('.seeall');if(b)b.hidden=!!active;shown+=n;});
   $('noRes').hidden=shown>0;}
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();apply();});
 $('clearQ').onclick=()=>{q='';$('q').value='';f='all';apply();};
@@ -2092,7 +2107,7 @@ $('clearQ').onclick=()=>{q='';$('q').value='';f='all';apply();};
 function today(){if(window.KD5){const d5=KD5.GAMES,others=cards.filter(a=>played(a)&&!d5.includes(a.className.split(' ')[1])).length;KD5.card($('todayCard'),{others});return;}
   const n=cards.filter(played).length,tot=cards.length;let stk=0;document.querySelectorAll('.lvls .stk').forEach(b=>{const v=parseInt(b.textContent.replace(/\D/g,''))||0;if(v>stk)stk=v;});
   const next=cards.find(a=>!played(a));const box=$('todayCard');
-  box.innerHTML=`<div class="ring" style="--p:${n?100:0}" role="img" aria-label="${n} ${n===1?'game':'games'} played today"><b>${n}</b></div><div class="tx"><b>${n?(n===tot?'Every game played today!':'Today: '+n+' played'):'Today’s puzzles are ready'}</b>${stk>1?`<span class="st">🔥 ${stk}-day streak</span>`:''}<span>${next?'Up next: '+next.querySelector('h2').textContent:'Come back tomorrow for new puzzles.'}</span></div>${next?`<a class="btn" href="${next.getAttribute('href')}">Play</a>`:''}`;}
+  box.innerHTML=`<div class="ring" style="--p:${n?100:0}" role="img" aria-label="${n} ${n===1?'game':'games'} played today"><b>${n}</b></div><div class="tx"><b>${n?(n===tot?'Every game played today!':'Today: '+n+' played'):'Today’s puzzles are ready'}</b>${stk>1?`<span class="st">🔥 ${stk}-day streak</span>`:''}<span>${next?'Up next: '+next.querySelector('h3').textContent:'Come back tomorrow for new puzzles.'}</span></div>${next?`<a class="btn" href="${next.getAttribute('href')}">Play</a>`:''}`;}
 today();apply();
 // short date so it fits beside the app button
 try{$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}catch(e){}
@@ -2119,7 +2134,7 @@ async function fetchL(t){if(cache[t])return cache[t];if(!URL_||!KEY)throw new Er
 function rows(L){L=L.filter(x=>x.rk<=25||x.is_me);if(!L.length)return `<div class="lbmsg">No scores yet${tab==='week'?' this week':' today'}.<br>Solve a level and save a leaderboard name to get on the board.</div>`;
   const top=L.filter(x=>x.rk<=3),pod=top.length===3?`<div class="lbpod"><div class="p2"><em>🥈</em>${esc(top[1].name)}<small>${top[1].pts} pts</small></div><div class="p1"><em>🥇</em>${esc(top[0].name)}<small>${top[0].pts} pts</small></div><div class="p3"><em>🥉</em>${esc(top[2].name)}<small>${top[2].pts} pts</small></div></div>`:'';
   let prev=0;return pod+L.map(x=>{const gap=x.rk>prev+1?' gap':'';prev=x.rk;return `<div class="lbrow${x.is_me?' me':''}${gap}"><span class="r">${x.rk}</span><span>${esc(x.name)}${x.is_me?' (you)':''}<small>${x.lv} solve${x.lv===1?'':'s'} · ${x.games} game${x.games===1?'':'s'} · ${fmt(x.secs)}</small></span><span class="pts">${x.pts}<small>pts</small></span></div>`;}).join('');}
-function mine(){const out=[];document.querySelectorAll('main a.game').forEach(a=>{if(a.closest('.trow'))return;const lv=a.querySelector('.lvls');if(!lv)return;const d=lv.querySelectorAll('i.done').length,t=lv.querySelectorAll('i').length;if(d)out.push([a.querySelector('h2').textContent,d,t,a.getAttribute('href')]);});
+function mine(){const out=[];document.querySelectorAll('main a.game').forEach(a=>{if(a.closest('.trow'))return;const lv=a.querySelector('.lvls');if(!lv)return;const d=lv.querySelectorAll('i.done').length,t=lv.querySelectorAll('i').length;if(d)out.push([a.querySelector('h3').textContent,d,t,a.getAttribute('href')]);});
   const seen=new Set(),u=out.filter(x=>!seen.has(x[0])&&seen.add(x[0]));
   if(!u.length)return '<div class="lbmsg">You haven’t finished a level today yet.<br>Pick any game below and play.</div>';
   return '<div class="lbmine">'+u.map(x=>`<div class="lbrow"><span class="r">✓</span><span><a href="${x[3]}">${esc(x[0])}</a><small>${x[1]} of ${x[2]} level${x[2]===1?'':'s'} done today</small></span><span class="pts">${x[1]}/${x[2]}</span></div>`).join('')+'</div>'+(g('hd-name')?'':'<div class="lbmsg">Tip: save a leaderboard name in any game so your levels count here.</div>');}
