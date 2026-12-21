@@ -297,7 +297,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
   <div class="lbask" id="gp"><h3>🏆 Get on today's leaderboard</h3>
     <div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div></div>
   <p class="postedNote" id="postedNote" hidden></p>
-  <div class="acts"><button class="btn primary" id="bShare" type="button">Share</button><button class="btn" id="bNext" type="button">Next bot</button>
+  <div class="acts"><button class="btn primary" id="bShare" type="button">Share</button><button class="btn" id="bSeeBoard" type="button">👀 See the board</button><button class="btn" id="bNext" type="button">Next bot</button>
     <button class="btn" id="bLbOpen" type="button">Leaderboard</button><button class="btn" id="bWAgain" type="button">New duel</button>
     <a class="btn frn" id="bWFriend" href="/make/?vs=showdown">🆚 Now duel a friend</a><button class="btn" id="bWHome" type="button">Home</button></div>
   <div class="ad" id="ad3"></div></div></div><div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
@@ -391,7 +391,7 @@ function firstHow(P0){if(!ls.get(P0+'seenhow',false)){ls.set(P0+'seenhow',true);
 const P0='kld1-',TABLE='lineupduel_scores',N=5;
 const A5=answers(5);
 const LV=[{n:'easy',t:'Rookie',col:'var(--easy)',d:'Guesses a bit at random'},{n:'medium',t:'Sharp',col:'var(--med)',d:'Takes the best score going'},{n:'hard',t:'Shark',col:'var(--hard)',d:'Scores and blocks you'}];
-let D=null,typed=[],busy=false;
+let D=null,typed=[],busy=false,viewRow=-1; /* viewRow: the row whose guesses are shown once the duel is over */
 const gridFor=(lv,mode)=>{const b=BANK.hard,i=mode==='daily'?((DAY*37+11+LV.indexOf(lv)*131)%b.length+b.length)%b.length:Math.floor(Math.random()*b.length);return b[i].w.slice();};
 const keyOf=(lv,mode)=>mode==='daily'?P0+DAY+'-'+lv.n:P0+'prac';
 const lvOf=n=>LV.find(l=>l.n===n)||LV[1];
@@ -435,7 +435,7 @@ function renderHome(){
     b.innerHTML='<span>'+lv.t+'<small>'+sub+'</small></span>'+(sv&&sv.over?'<span class="tick">✓</span>':'<span class="go">›</span>');b.onclick=()=>start(lv,'daily');box.appendChild(b);});
   const b=document.createElement('button');b.type='button';b.className='wl';b.id='bPrac';b.style.background='var(--c5)';b.innerHTML='<span>Practice<small>New grid, Sharp bot</small></span><span class="go">›</span>';b.onclick=()=>start(LV[1],'practice',true);box.appendChild(b);}
 function start(lv,mode,forceNew){const sv=ls.get(keyOf(lv,mode),null);
-  D=sv&&!forceNew&&(mode==='daily'||!sv.over)?sv:fresh(lv,mode);if(mode==='practice'&&forceNew&&sv&&!sv.over&&sv.gs.some(g=>g.length))D=sv;
+  viewRow=-1;D=sv&&!forceNew&&(mode==='daily'||!sv.over)?sv:fresh(lv,mode);if(mode==='practice'&&forceNew&&sv&&!sv.over&&sv.gs.some(g=>g.length))D=sv;
   const f=firstOpen(D.row||0);D.row=f<0?0:f;freshTyped();showGame();build();firstHow(P0);track('duel_start',{level:D.lv,mode});
   if(D.over)setTimeout(showEnd,350);else if(D.turn===2)botTurn();}
 function build(){const g=$('grid');g.innerHTML='';g.style.setProperty('--n',N);
@@ -444,19 +444,19 @@ function build(){const g=$('grid');g.innerHTML='';g.style.setProperty('--n',N);
 function render(){const mine=D.turn===1&&!D.over;
   $('dayChip').textContent=(D.mode==='daily'?'Duel #'+(DAY+1):'Practice')+' · '+lvOf(D.lv).t;
   document.querySelectorAll('#grid .rc').forEach(e=>{const r=+e.dataset.r,c=+e.dataset.c,i=r*N+c,gs=D.gs[r],last=gs[gs.length-1];let ch='',cl='rc';
-    if(D.claim[i]){ch=D.w[r][c];cl+=' own'+D.claim[i];if(mine&&r===D.row)cl+=' selr';}
+    if(D.claim[i]){ch=D.w[r][c];cl+=' own'+D.claim[i];if((mine&&r===D.row)||(D.over&&r===viewRow))cl+=' selr';}
     else if(mine&&r===D.row){ch=typed[c]||'';cl+=' sel'+(colClash(r,c,ch)?' cf':'');}
     else if(last){ch=last.w[c];cl+=' '+grade(last.w,D.w[r])[c];}
     if(D.last&&D.last.r===r&&D.last.by===2&&!mine&&!D.over)cl+=' botlast';
     e.className=cl;e.textContent=ch;});
-  const r=D.over?-1:D.row;
-  if(r>=0)histChips($('hist'),'Row '+(r+1)+(D.gs[r].length?'':' · no guesses yet'),D.gs[r].map(g=>({w:g.w,a:D.w[r],cls:'by'+g.by})));
+  const r=D.over?viewRow:D.row;
+  if(r>=0)histChips($('hist'),'Row '+(r+1)+(D.over?' · '+(D.solved[r]===1?'you':lvOf(D.lv).t)+' solved it':D.gs[r].length?'':' · no guesses yet'),D.gs[r].map(g=>({w:g.w,a:D.w[r],cls:'by'+g.by})));
   paintKb($('kb'),r>=0?kbBest(D.gs[r].map(g=>[g.w,D.w[r]])):{});
-  $('kb').hidden=D.over;$('hist').hidden=D.over;$('kb').classList.toggle('wait',!mine&&!D.over);
+  $('kb').hidden=D.over;$('hist').hidden=D.over&&viewRow<0;$('kb').classList.toggle('wait',!mine&&!D.over);
   $('sMe').textContent=D.sc[0];$('sBot').textContent=D.sc[1];$('botName').textContent=lvOf(D.lv).t;
   $('sbMe').classList.toggle('turn',mine);$('sbBot').classList.toggle('turn',D.turn===2&&!D.over);
   const left=D.solved.filter(x=>!x).length;
-  if(D.over)setMsg('All five rows solved. '+(D.sc[0]>D.sc[1]?'You win!':D.sc[0]<D.sc[1]?lvOf(D.lv).t+' wins.':'A draw.'));
+  if(D.over)setMsg((D.sc[0]>D.sc[1]?'You win':D.sc[0]<D.sc[1]?lvOf(D.lv).t+' wins':'A draw')+': you '+D.sc[0]+', '+lvOf(D.lv).t+' '+D.sc[1]+'. Blue squares are yours, pink are '+lvOf(D.lv).t+'’s. Tap a row to see its guesses.');
   else if(!mine)setMsg(lvOf(D.lv).t+' is thinking…');
   else if(D.last&&D.last.by===2)setMsg(lvOf(D.lv).t+' guessed '+D.last.w.toUpperCase()+' on row '+(D.last.r+1)+': '+(D.last.bonus?'solved it, ':'')+'+'+(D.last.got+D.last.bonus)+'. Your turn.');
   else setMsg('Your turn. Tap a row, type a word. Green squares you find are yours. '+left+' row'+(left===1?'':'s')+' left.');
@@ -464,7 +464,7 @@ function render(){const mine=D.turn===1&&!D.over;
 function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
 function say(t,ms,cls){setMsg(t,cls);clearTimeout(say.t);say.t=setTimeout(render,ms||1600);}
 function shake(){document.querySelectorAll('#grid .rc.sel').forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});}
-function pickRow(r){if(!D||D.over)return;if(D.solved[r]){say('Row '+(r+1)+' is solved.',1200);return;}D.row=r;freshTyped();render();}
+function pickRow(r){if(!D)return;if(D.over){viewRow=r;render();return;}if(D.solved[r]){say('Row '+(r+1)+' is solved.',1200);return;}D.row=r;freshTyped();render();}
 function press(ch){if(!D||D.over||busy||D.turn!==1)return;for(let c=0;c<N;c++)if(!typed[c]){typed[c]=ch;break;}render();}
 function del(){if(!D||D.over||busy||D.turn!==1)return;for(let c=N-1;c>=0;c--)if(typed[c]&&!knownAt(D.row,c)){typed[c]='';break;}render();}
 function enter(){if(!D||D.over||busy||D.turn!==1)return;const w=typed.join(''),r=D.row;
@@ -505,6 +505,7 @@ $('bLb').onclick=()=>{if(D)lbLv=D.lv;openLb();};$('bLbOpen').onclick=()=>{closeM
 $('bHow').onclick=$('bHelp').onclick=()=>openM('mHow');
 $('bBack').onclick=$('bWHome').onclick=()=>{closeM('mWin');save();renderHome();showHome();};
 $('bRes').onclick=showEnd;
+$('bSeeBoard').onclick=()=>{closeM('mWin');if(viewRow<0)viewRow=0;render();window.scrollTo(0,0);};
 $('bNext').onclick=()=>{closeM('mWin');const i=LV.indexOf(lvOf(D.lv));start(LV[i+1],D.mode,D.mode==='practice');};
 $('bAgain').onclick=$('bWAgain').onclick=()=>{closeM('mWin');const lv=lvOf(D.lv);ls.del(keyOf(lv,'practice'));D=null;start(lv,'practice',true);};
 KB={press,del,enter,on:()=>!isHome()&&D&&!D.over};
