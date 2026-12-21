@@ -548,8 +548,13 @@ function newGame(seed,N,cfg){
   const tgt=()=>lo+2*Math.floor(R()*((hi-lo)/2+1));
   const q=[];for(let i=0;i<400;i++)q.push([2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0)),2*(Math.floor(R()*(cfg.nv||4))+(cfg.nv===3?1:0))]);
   const tq=[];for(let i=0;i<600;i++)tq.push(tgt());
+  /* Levels 14+: odd pips (0-6) and any whole-number total; own random stream so the even game is untouched */
+  if(cfg.odd){const R2=rng((seed^0x5bd1e995)>>>0);for(let i=0;i<400;i++)q[i]=[Math.floor(R2()*7),Math.floor(R2()*7)];for(let i=0;i<600;i++)tq[i]=lo+Math.floor(R2()*(hi-lo+1));}
   const g={x2:cfg.x2||0,chainB:cfg.chain||0,held:null,holdUsed:false,lim:cfg.lim||0,rampT:!!cfg.rampT,ramp:cfg.ramp||0,cap:cfg.cap||30,minN:cfg.minN||1,fixedEdge:!!cfg.fixedEdge,N,pieces:[],nid:0,qi:0,q,tq,ti:0,rows:[],cols:[],score:0,lines:0,turns:0,over:false};
   for(let i=0;i<N;i++){g.rows.push(tq[g.ti++]);g.cols.push(tq[g.ti++]);}
+  /* Levels 11+: gems (board squares worth a bonus when a clear runs through them), stones (blockers), ice (frozen dominoes) */
+  if(cfg.gems||cfg.stone||cfg.ice){const R3=rng((seed^0x27d4eb2f)>>>0);g.cq=[];for(let i=0;i<600;i++)g.cq.push(Math.floor(R3()*N*N));g.ci=0;
+    g.gemN=cfg.gems||0;g.gemV=cfg.gemV||30;g.gems=[];g.stoneK=cfg.stone||0;g.iceK=cfg.ice||0;gemFill(g);}
   // starting pieces: drop a few by entering
   const starts=cfg.start||3;let k=0,tries=0;
   while(k<starts&&tries<50){tries++;const e=['L','R','U','D'][Math.floor(R()*4)],o=Math.floor(R()*4),ln=Math.floor(R()*N);if(!entryCells(g,e,ln,o))continue;
@@ -557,6 +562,8 @@ function newGame(seed,N,cfg){
   {const sm=sums(g);for(let i=0;i<N;i++){if(sm.rn[i]&&sm.rs[i]>=g.rows[i])g.rows[i]=sm.rs[i]+2+2*Math.floor(R()*3);if(sm.cn[i]&&sm.cs[i]>=g.cols[i])g.cols[i]=sm.cs[i]+2+2*Math.floor(R()*3);}}
   return g;
 }
+function gemFill(g){const N=g.N;let t=0;while(g.gems.length<g.gemN&&t++<200){const k=g.cq[g.ci++%g.cq.length],r=Math.floor(k/N),c=k%N;if(!g.gems.some(x=>x[0]===r&&x[1]===c))g.gems.push([r,c]);}}
+function stoneAdd(g){const N=g.N,a=grid(g);let t=0;while(t++<200){const k=g.cq[g.ci++%g.cq.length],r=Math.floor(k/N),c=k%N;if(a[r][c]===-1){const p={id:g.nid++,c:[[r,c]],v:[0],st:1};g.pieces.push(p);return p;}}return null;}
 function grid(g){const N=g.N,a=Array.from({length:N},()=>Array(N).fill(-1));g.pieces.forEach(p=>p.c.forEach(([r,c])=>a[r][c]=p.id));return a;}
 function sums(g){const N=g.N,rs=Array(N).fill(0),cs=Array(N).fill(0),rn=Array(N).fill(0),cn=Array(N).fill(0);
   g.pieces.forEach(p=>p.c.forEach(([r,c],i)=>{rs[r]+=p.v[i];cs[c]+=p.v[i];rn[r]++;cn[c]++;}));return {rs,cs,rn,cn};}
@@ -564,7 +571,7 @@ function slide(g,d){const [dr,dc]=DIRS[d],N=g.N;let any=false,moved=true;
   while(moved){moved=false;const a=grid(g);
     const ord=g.pieces.slice().sort((p,q)=>lead(q)-lead(p));
     function lead(p){return Math.max(...p.c.map(([r,c])=>r*dr+c*dc));}
-    for(const p of ord){const a2=grid(g);
+    for(const p of ord){if(p.st||p.ice)continue;/* stones and frozen dominoes stay put */const a2=grid(g);
       if(p.c.every(([r,c])=>{const r2=r+dr,c2=c+dc;return r2>=0&&r2<N&&c2>=0&&c2<N&&(a2[r2][c2]===-1||a2[r2][c2]===p.id);})){p.c=p.c.map(([r,c])=>[r+dr,c+dc]);moved=any=true;}}
   }return any;}
 // orient o: 0 = across (a then b), 1 = down (a above b), 2 = across flipped, 3 = down flipped
@@ -586,7 +593,7 @@ function enter(g,e,lane,o,init){const N=g.N;let cells=entryCells(g,e,lane,o);if(
     if(!nx.every(p=>behind(p)||(inB(p)&&a[p[0]][p[1]]===-1)))break;cells=nx;}
   if(!cells.every(inB))return false;
   const v=init?g.q[399-g.pieces.length]:g.q[g.qi];
-  const pc={id:g.nid++,c:cells,v:vals(v,o)};/* Levels: every x2-th domino is a ×2 domino */if(!init&&g.x2&&g.qi%g.x2===g.x2-1)pc.x2=1;g.pieces.push(pc);
+  const pc={id:g.nid++,c:cells,v:vals(v,o)};/* Levels: every x2-th domino is a ×2 domino */if(!init&&g.x2&&g.qi%g.x2===g.x2-1)pc.x2=1;if(!init&&g.iceK&&g.qi%g.iceK===g.iceK-1)pc.ice=1;g.pieces.push(pc);
   if(!init)g.qi++;
   return true;}
 function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
@@ -596,7 +603,10 @@ function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
   const dbl=new Set();g.pieces.forEach(p=>{if(p.x2)p.c.forEach(([r,c])=>{dbl.add('r'+r);dbl.add('c'+c);});});
   const tot=cr.reduce((a,i)=>a+g.rows[i]*(dbl.has('r'+i)?2:1),0)+cc.reduce((a,i)=>a+g.cols[i]*(dbl.has('c'+i)?2:1),0);
   const gone=new Set();cr.forEach(r=>{for(let c=0;c<N;c++)gone.add(r*N+c);});cc.forEach(c=>{for(let r=0;r<N;r++)gone.add(r*N+c);});
-  g.pieces.forEach(p=>{const keep=[],kv=[];p.c.forEach(([r,c],i)=>{if(!gone.has(r*N+c)){keep.push([r,c]);kv.push(p.v[i]);}});if(keep.length&&keep.length<p.c.length&&!p.cut)p.cut=keep.map(x=>x.slice());p.c=keep;p.v=kv;});
+  /* gems on a cleared line are collected; stones on it are smashed */
+  const gems=g.gems?g.gems.filter(([r,c])=>gone.has(r*N+c)):[];if(gems.length)g.gems=g.gems.filter(x=>!gems.includes(x));
+  const stones=g.pieces.filter(p=>p.st&&gone.has(p.c[0][0]*N+p.c[0][1])).map(p=>p.c[0].slice());
+  g.pieces.forEach(p=>{const keep=[],kv=[];p.c.forEach(([r,c],i)=>{if(!gone.has(r*N+c)){keep.push([r,c]);kv.push(p.v[i]);}});if(keep.length&&keep.length<p.c.length&&!p.cut)p.cut=keep.map(x=>x.slice());if(keep.length<p.c.length&&p.ice){delete p.ice;p.thaw=1;}p.c=keep;p.v=kv;});
   g.pieces=g.pieces.filter(p=>p.c.length);
   // collapse: rows above a cleared row drop down, columns right of a cleared column close in to the left
   const dr=r=>cr.filter(x=>x>r).length,dc=c=>cc.filter(x=>x<c).length;
@@ -605,12 +615,13 @@ function clearOnce(g){const N=g.N,{rs,cs,rn,cn}=sums(g);const cr=[],cc=[];
   /* totals stay in today's 10-20 range all game (no ramp; Troy, Dec 19) */const nt=()=>Math.min(g.cap,g.tq[g.ti++%g.tq.length]);
   const keepR=g.rows.filter((t,i)=>!cr.includes(i)),keepC=g.cols.filter((t,i)=>!cc.includes(i));
   const newR=cr.map(()=>nt()),newC=cc.map(()=>nt());g.rows=newR.concat(keepR);g.cols=keepC.concat(newC);
-  const n=cr.length+cc.length;g.lines+=n;
-  /* points: the totals you clear, times the number of lines cleared at once */return {rows:cr,cols:cc,n,base:tot*n};}
+  const n=cr.length+cc.length;g.lines+=n;if(g.gemN)gemFill(g);
+  /* points: the totals you clear, times the number of lines cleared at once */return {rows:cr,cols:cc,n,base:tot*n,gems,stones};}
 // clears repeat while collapses set off more lines; a swipe that clears anything grows the combo, one that clears nothing resets it
 function clearLines(g){let all=null;for(let k=0;k<12;k++){const c=clearOnce(g);if(!c)break;
-  if(!all)all={rows:[],cols:[],passes:[],n:0,chain:0,base:0};all.passes.push({rows:c.rows,cols:c.cols});all.rows.push(...c.rows);all.cols.push(...c.cols);all.n+=c.n;all.base+=c.base;all.chain++;}
-  if(all){g.combo=(g.combo||0)+1;all.combo=g.combo;all.pts=all.base*g.combo;/* Levels 8+: a chain (clears set off by other clears) scores ×1.5 */if(g.chainB&&all.chain>1){all.pts=Math.round(all.pts*1.5);all.chainB=1;}g.score+=all.pts;g.lastPts=all.pts;}else g.combo=0;
+  if(!all)all={rows:[],cols:[],passes:[],n:0,chain:0,base:0};all.passes.push({rows:c.rows,cols:c.cols,gems:c.gems,stones:c.stones});all.gems=(all.gems||0)+c.gems.length;all.stones=(all.stones||0)+c.stones.length;all.rows.push(...c.rows);all.cols.push(...c.cols);all.n+=c.n;all.base+=c.base;all.chain++;}
+  if(all){g.combo=(g.combo||0)+1;all.combo=g.combo;all.pts=all.base*g.combo;/* Levels 8+: a chain (clears set off by other clears) scores ×1.5 */if(g.chainB&&all.chain>1){all.pts=Math.round(all.pts*1.5);all.chainB=1;}/* gems +gemV each, smashed stones +10 each (flat, after multipliers) */all.bonus=(all.gems||0)*(g.gemV||0)+(all.stones||0)*10;all.pts+=all.bonus;g.score+=all.pts;g.lastPts=all.pts;}else g.combo=0;
+  /* Levels 21+: a new stone every stoneK dominoes */if(g.stoneK){g.newStone=null;if((g.turns+1)%g.stoneK===0){const p=stoneAdd(g);if(p)g.newStone=p.id;}}
   return all;}
 function clone(g){return JSON.parse(JSON.stringify(g));}
 // one turn: swipe d, then the next domino comes in from edge e at lane with orientation o
