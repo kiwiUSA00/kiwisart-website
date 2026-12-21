@@ -319,7 +319,7 @@ body.tssk-ruby .tsh+.tsh,body.tssk-violet .tsh+.tsh,body.tssk-night .tsh+.tsh{bo
 @keyframes tspuff{0%{transform:translate(-50%,0) scale(.4);opacity:.9}100%{transform:translate(calc(-50% + var(--dx)),-4px) scale(1.6);opacity:0}}
 .tsbd.tsshake3{animation:tsshk3 .45s}
 @keyframes tsshk3{0%,100%{transform:none}20%{transform:translate(-5px,2px) rotate(-.6deg)}40%{transform:translate(5px,-2px) rotate(.6deg)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,0)}}
-@media (prefers-reduced-motion:reduce){.tsc.hot,.tsfx,.tspuff,.tsbd.tsshake3{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.tsc.hot,.tsbd.tsshake3{animation:none!important}}
 
 /* Levels card on the home screen: full width, stands out */
 #levels .tslvh{grid-column:1/-1;background:linear-gradient(120deg,#ff9a3d 0%,#ff6f91 50%,#9b6cf2 100%)!important;color:#141414;position:relative;overflow:hidden;min-height:76px}
@@ -435,18 +435,6 @@ body.tssk-ruby .tsh+.tsh,body.tssk-violet .tsh+.tsh,body.tssk-night .tsh+.tsh{bo
   <p class="wday" id="dateline" hidden></p>
   <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
 </section>
-<!-- seo-about -->
-<section class="sa" aria-labelledby="saT">
-<style>.sa{max-width:560px;margin:0 auto;padding:8px 24px 48px;color:var(--ink);font:400 15px/1.55 var(--body)}.sa h2{font:900 1.25rem/1.2 var(--body);margin:18px 0 6px;letter-spacing:-.01em}.sa h3{font:800 .78rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}.sa p{margin:0 0 10px}.sa ol{margin:0 0 10px;padding-left:1.3em}.sa li{margin:0 0 4px}.sa ul.sam{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sa ul.sam a{display:block;height:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font:700 .92rem/1.25 var(--body)}.sa ul.sam a span{display:block;margin-top:2px;font:400 .78rem/1.3 var(--body);color:var(--mute)}.sa .sall{margin:12px 0 0}.sa .sall a{color:inherit;font-weight:800}body:not(.welcoming) .sa{display:none}@media (max-width:330px){.sa ul.sam{grid-template-columns:1fr}}</style>
-<h2 id="saT">About Tally Slide</h2>
-<p>A new Tally Slide puzzle every day. Free, no sign-up.</p>
-<h3>How to play</h3>
-<p>Goal: make rows and columns hit the totals at their ends. A line that hits its total exactly clears and scores its total (a 16 line = 16 points). Clear 2 lines at once for double, 3 for triple. Next to each total, −6 means it still needs 6, +2 means it is 2 over.</p>
-<ol><li>Swipe up, down, left or right: every domino slides as far as it can.</li><li>Tap a square: the next domino slides in from off the board lengthwise: lying flat it comes along that row, standing up it comes along that column, from the open end next to your square. Every domino on the board slides the same way. The dashed outline shows where it stops; tap again to drop it. Tap the Next domino to turn it (flat or standing).</li><li>A cleared row drops everything above it down; a cleared column closes the gap from the right. A cut domino keeps its other half. Clear lines on back-to-back swipes for a combo: x2, x3, x4… Totals stay between 10 and 20. A run is 60 dominoes (it ends early if nothing fits).</li></ol>
-<h3>More free daily puzzles</h3><ul class="sam"><li><a href="https://kiwisart.com/slideduel/">Tally Duel<span>Slide the board. Beat the bot.</span></a></li><li><a href="https://kiwisart.com/split/">Split<span>Cut the wheel. Match every piece.</span></a></li><li><a href="https://kiwisart.com/spokes/">Spokes<span>Place dominoes. Fill every spoke.</span></a></li><li><a href="https://kiwisart.com/linkup/">LinkUp<span>Guess the chain. Match the ends.</span></a></li><li><a href="https://kiwisart.com/balance/">Balance<span>Hang the weights. Balance the beams.</span></a></li><li><a href="https://kiwisart.com/ripple/">Ripple<span>Drop pebbles. Find the picture.</span></a></li></ul>
-<p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>
-</section>
-<!-- /seo-about -->
 
 <div class="wrap" id="game">
   <header class="top">
@@ -932,7 +920,7 @@ function tsLvBar(o,g){const L=tsLvC(o.lvl);let bar=$('tsLvBar');if(!bar){bar=doc
 /* a burst of confetti over the whole board */
 function tsBurst2(){const lay=$('tsLay'),W=tsCs(),N=tsNN(),cols=['#ff8a3d','#ee7aa9','#46bfae','#ffd23f','#9b6cf2','#4b8df8'];
   for(let i=0;i<36;i++){const d=document.createElement('i');d.className='tscf';d.style.left=(Math.random()*N*W)+'px';d.style.top=(N*W*0.55)+'px';d.style.background=cols[i%cols.length];
-    d.style.setProperty('--dx',(Math.random()*200-100)+'px');d.style.setProperty('--dy',(-80-Math.random()*160)+'px');d.style.setProperty('--rt',(Math.random()*720-360)+'deg');lay.appendChild(d);setTimeout(()=>d.remove(),1000);}}
+    d.style.setProperty('--dx',(Math.random()*200-100)+'px');d.style.setProperty('--dy',(-80-Math.random()*160)+'px');d.style.setProperty('--rt',(Math.random()*720-360)+'deg');lay.appendChild(d);tsAnim(d);setTimeout(()=>d.remove(),1000);}}
 /* level intro splash */
 function tsLvIntro(n){const L=tsLvC(n),lk=tsLook(n);document.querySelectorAll('.tslvintro').forEach(e=>e.remove());const d=document.createElement('div');d.className='tslvintro';
   d.style.setProperty('--lvA',lk[1]);d.style.setProperty('--lvB',lk[2]);d.style.setProperty('--lvC',lk[3]);
@@ -945,7 +933,7 @@ function tsConfetti(cl,amt){amt=amt||2;const lay=$('tsLay'),W=tsCs(),cols=['#ff8
   const N=tsNN(),pts=[];cl.rows.forEach(r=>{for(let c=0;c<N;c+=2)pts.push([r,c]);});cl.cols.forEach(c=>{for(let r=0;r<N;r+=2)pts.push([r,c]);});
   pts.slice(0,18).forEach(([r,c],i)=>{for(let k=0;k<amt;k++){const d=document.createElement('i');d.className='tscf';d.style.left=(c*W+W/2)+'px';d.style.top=(r*W+W/2)+'px';
     d.style.background=cols[(i+k)%cols.length];d.style.setProperty('--dx',(Math.random()*120-60)+'px');d.style.setProperty('--dy',(-40-Math.random()*90)+'px');d.style.setProperty('--rt',(Math.random()*540-270)+'deg');
-    lay.appendChild(d);setTimeout(()=>d.remove(),1000);}});}
+    lay.appendChild(d);tsAnim(d);setTimeout(()=>d.remove(),1000);}});}
 function tsLvEnd(){if(!tsLv||!PR||!PR.g||!PR.g.over||document.querySelector('.tslvm'))return;
   const n=PR.lvl,L=tsLvC(n),sc=PR.g.score,stars=tsStars(n,sc),p=tsLvP(),prev=p.stars[n]||0;if(L.end){tsEndlessEnd(sc,p);return;}
   if(stars>prev)p.stars[n]=stars;const up=stars>0&&n===p.top&&n<TS_LVS.length;if(stars>0&&n>=p.top)p.top=Math.min(TS_LVS.length,n+1);ls.set(P0+'lvp',p);
@@ -965,8 +953,8 @@ function tsLvEnd(){if(!tsLv||!PR||!PR.g||!PR.g.over||document.querySelector('.ts
   m.querySelectorAll('.tslvc:not(.lock)').forEach(b=>b.onclick=()=>go(+b.dataset.l));
   m.addEventListener('click',e=>{if(e.target===m)m.remove();});document.body.appendChild(m);if(stars)tsRain(m,stars);}
 function tsRain(m,stars){const cols=['#ff8a3d','#ee7aa9','#46bfae','#ffd23f','#9b6cf2','#4b8df8'];for(let i=0;i<30+stars*20;i++){const d=document.createElement('i');d.className='tsrain';
-  d.style.left=(Math.random()*100)+'%';d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.9)+'s';d.style.setProperty('--rt',(Math.random()*720-360)+'deg');d.style.setProperty('--dx',(Math.random()*80-40)+'px');m.appendChild(d);setTimeout(()=>d.remove(),3200);}}
-window.__tslv={start:(n)=>{tsStartLevel(n);tsSetMode('practice',true);},end:tsLvEnd,stars:tsStars,cfg:TS_LVS};
+  d.style.left=(Math.random()*100)+'%';d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.9)+'s';d.style.setProperty('--rt',(Math.random()*720-360)+'deg');d.style.setProperty('--dx',(Math.random()*80-40)+'px');m.appendChild(d);tsAnim(d);setTimeout(()=>d.remove(),3200);}}
+window.__tslv={start:(n)=>{tsStartLevel(n);tsSetMode('practice',true);},end:tsLvEnd,stars:tsStars,cfg:TS_LVS,fx:{confetti:(c,a)=>tsConfetti(c,a),lv:(c,n)=>tsLvFx(c,n),burst:()=>tsBurst2(),puff:e=>tsPuff(e),pop:c=>tsPop(c)}};
 
 /* board size: 6×6 normally, 7×7 from Level 7 */
 function tsGridN(N,force){const gr=$('tsGrid');if(!gr)return;document.querySelectorAll('.tsga').forEach(b=>{b.hidden=+b.dataset.i>=N;});const bw=$('tsBw2');if(bw){bw.style.setProperty('--tn',N);bw.classList.toggle('n7',N===7);}
@@ -1003,10 +991,24 @@ function tsLvFx(cl,n){const kind=TS_FX[n];if(!kind)return;const lay=$('tsLay'),W
   const spots=[];cl.rows.forEach(r=>{for(let c=0;c<N;c++)spots.push([r,c]);});cl.cols.forEach(c=>{for(let r=0;r<N;r++)spots.push([r,c]);});if(!spots.length)return;
   for(let i=0;i<cnt;i++){const [r,c]=spots[i%spots.length],d=document.createElement('i');d.className='tsfx '+kind;d.style.left=(c*W+Math.random()*W)+'px';d.style.top=(r*W+Math.random()*W)+'px';
     d.style.setProperty('--dx',(Math.random()*60-30)+'px');d.style.setProperty('--dy',(kind==='dust'?40+Math.random()*50:-(40+Math.random()*80))+'px');d.style.setProperty('--rt',(Math.random()*360)+'deg');
-    d.style.animationDelay=(Math.random()*.15)+'s';lay.appendChild(d);setTimeout(()=>d.remove(),1300);}}
+    d.style.animationDelay=(Math.random()*.15)+'s';lay.appendChild(d);tsAnim(d);setTimeout(()=>d.remove(),1300);}}
 /* 4. a puff of dust where a domino lands */
 function tsPuff(e){const lay=$('tsLay');if(!lay||!e.isConnected)return;const r=e.getBoundingClientRect(),lr=lay.getBoundingClientRect();
-  for(let k=0;k<2;k++){const d=document.createElement('i');d.className='tspuff';d.style.left=(r.left-lr.left+(k?r.width-6:6))+'px';d.style.top=(r.bottom-lr.top-6)+'px';d.style.setProperty('--dx',(k?14:-14)+'px');lay.appendChild(d);setTimeout(()=>d.remove(),500);}}
+  for(let k=0;k<2;k++){const d=document.createElement('i');d.className='tspuff';d.style.left=(r.left-lr.left+(k?r.width-6:6))+'px';d.style.top=(r.bottom-lr.top-6)+'px';d.style.setProperty('--dx',(k?14:-14)+'px');lay.appendChild(d);tsAnim(d);setTimeout(()=>d.remove(),500);}}
+
+/* effects run with the Web Animations API (not CSS keyframes with variables), so they move the same on iPhone Safari.
+   With Reduce Motion on, they just fade where they are. */
+const tsRM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+function tsAnim(d){if(!d.animate)return;const st=d.style,dx=parseFloat(st.getPropertyValue('--dx'))||0,dy=parseFloat(st.getPropertyValue('--dy'))||0,rt=parseFloat(st.getPropertyValue('--rt'))||0;
+  const c=d.classList,delay=(parseFloat(st.animationDelay)||0)*1000;st.animation='none';
+  if(tsRM()){d.animate([{opacity:1},{opacity:0}],{duration:700,delay,fill:'forwards'});return;}
+  let kf,dur,ease='cubic-bezier(.2,.7,.4,1)';
+  if(c.contains('tscf')){kf=[{transform:'translate(-50%,-50%) rotate(0deg)',opacity:1},{transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+(dy+120)+'px)) rotate('+rt+'deg)',opacity:0}];dur=950;}
+  else if(c.contains('tsfx')){kf=[{transform:'translate(-50%,-50%) rotate('+rt+'deg) scale(.4)',opacity:0},{offset:.15,opacity:1},{transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) rotate('+rt+'deg) scale(1)',opacity:0}];dur=1100;ease='ease-out';}
+  else if(c.contains('tspuff')){kf=[{transform:'translate(-50%,0) scale(.4)',opacity:.9},{transform:'translate(calc(-50% + '+dx+'px),-4px) scale(1.6)',opacity:0}];dur=450;ease='ease-out';}
+  else if(c.contains('tsrain')){kf=[{transform:'translate(0,0) rotate(0deg)'},{transform:'translate('+dx+'px,'+Math.round(innerHeight*1.05)+'px) rotate('+rt+'deg)'}];dur=2400;ease='linear';}
+  else return;
+  d.animate(kf,{duration:dur,delay,easing:ease,fill:'both'});}
 
 /* ---------- timer ---------- */
 function tick(){const now=performance.now();S.secs+=(now-last)/1000;last=now;$('gTime').textContent=fmt(S.secs);}
