@@ -750,7 +750,7 @@ function duHomeRaces(box){const items=LV.map(lv=>({lv,d:duGet(lv)})).filter(x=>x
       return `<p><b>🎯 ${lv.t} race${d.host?'':' with '+duEsc(d.name)}:</b> ${txt||(st==='done'?'':'Not played yet')}</p>`;}).join('');};
   draw();items.forEach(({d})=>duStand(d.code).then(()=>{if(document.body.contains(w))draw();}));}
 const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
-  [['/make/?g=lineup','mk','✏️ Make a LineUp','Build one for a friend'],['/make/?vs=showdown','vs','🆚 Play a friend','LineUp Showdown · take turns']].forEach(([h,k,t,s])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;
+  [['/lineuprun/','mk','🏃 LineUp Run','Endless · how far can you go?'],['/lineupduel/','vs','⚔️ LineUp Duel','Beat the bot'],['/lineup/levels/','mk','⭐ Levels','10 levels · new twists'],['/make/?g=lineup','mk','✏️ Make a LineUp','Build one for a friend'],['/make/?vs=showdown','vs','🆚 Play a friend','LineUp Showdown · take turns']].forEach(([h,k,t,s])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;
     a.innerHTML='<span><b>'+t+'</b><small>'+s+'</small></span><span class="go">›</span>';box.appendChild(a);});
   let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t}: ${duTgt(duIn)}`;

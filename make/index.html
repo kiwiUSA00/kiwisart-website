@@ -241,12 +241,13 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
  <!-- PICK A GAME -->
  <section id="picker" hidden>
   <h2 class="pkh">What do you want to make?</h2>
-  <a class="pk" href="?g=tally" data-g="tally"><span class="pkart t" aria-hidden="true"><b class="d1"><i></i><i></i></b><b class="d2"><i></i><i></i></b></span><span class="pktx"><b>Tally</b><small>Fill a board with dominoes. Every row and column adds up.</small></span><span class="go">Make ›</span></a>
+  <a class="pk" href="?g=tally" data-g="tally"><span class="pkart t" aria-hidden="true"><b class="d1"><i></i><i></i></b><b class="d2"><i></i><i></i></b></span><span class="pktx"><b>Tally</b><small>Hide a secret note in a domino puzzle. Each row they solve unlocks a word.</small></span><span class="go">Make ›</span></a>
   <a class="pk" href="?g=lineup" data-g="lineup"><span class="pkart w" aria-hidden="true"><i>S</i><i class="g">A</i><i>M</i><i class="y">✨</i></span><span class="pktx"><b>LineUp</b><small>Hide a word in every row, plus a secret name on the diagonal.</small></span><span class="go">Make ›</span></a>
-  <p class="pknote">Your friend gets a link. You see who solves it, and how fast.</p>
+  <p class="pknote">Your friend gets a link. You see who solves it, how fast, and what they thought of it.</p>
   <h2 class="pkh" id="vsH" style="margin-top:26px">Play a friend <span style="font:700 .8rem var(--body);color:var(--mute)">· take turns</span></h2>
   <a class="pk" href="/slideduel/#friend"><span class="pkart r" aria-hidden="true">⚔️</span><span class="pktx"><b>Tally Duel</b><small>Take turns sliding dominoes onto one board. Every line you finish scores for you.</small></span><span class="go">Play ›</span></a>
   <a class="pk" href="#" data-vs="showdown"><span class="pkart r" aria-hidden="true">🔠</span><span class="pktx"><b>LineUp Showdown</b><small>Five hidden words, one board. Take turns guessing rows and claim the green squares.</small></span><span class="go">Play ›</span></a>
+  <p class="pknote" style="margin-top:6px">No friend around? <a href="/lineupduel/" style="color:inherit;font-weight:800">🤖 Play LineUp Duel against the bot ›</a></p>
   <div class="panel" id="vsStart" hidden><label class="f" for="vsNm">Your name</label><input class="t" id="vsNm" maxlength="16" autocomplete="nickname" placeholder="So your friend knows it’s you">
    <div class="row" style="margin-top:10px"><button class="btn gold" id="vsGoBtn" type="button">Start</button><button class="btn" id="vsCancel" type="button">Cancel</button></div><p class="msg" id="vsStartMsg"></p></div>
   <div id="vsList"></div>
@@ -356,6 +357,7 @@ input.t{width:100%;border:2px solid var(--ink);border-radius:12px;padding:9px 12
    <p class="dsecret" id="dSecret" hidden></p>
    <p id="dLine" style="margin:0 0 10px"></p>
    <form class="nameRow" id="dNameRow" hidden><input class="t" id="dName" maxlength="16" autocomplete="nickname" placeholder="Your name"><button class="btn primary" type="submit">Add my time</button></form>
+   <div id="dReact" hidden style="margin:0 0 12px"><p style="margin:0 0 6px;font-weight:800" id="dReactT">How was it? Tell them:</p><div class="row" style="justify-content:center;gap:6px" id="dReactB"></div></div>
    <div class="lb" id="dBoard" hidden></div>
    <div class="row" style="justify-content:center"><button class="btn gold" id="bTell" type="button">📨 Tell them</button><a class="btn primary" id="bBack" href="/make/" style="text-decoration:none;display:inline-grid;place-items:center">✏️ Make one back</a></div>
    <p style="margin:12px 0 0"><a id="dOther" href="/make/?g=lineup" style="color:inherit;font-weight:800">Or make a LineUp ›</a> · <a id="dDaily" href="/tally/" style="color:inherit;font-weight:800">Play today’s Tally ›</a></p>
@@ -680,7 +682,7 @@ async function loadMine(){if(!myPid())return MINE;try{const l=await rpc('make_mi
   return MINE;}
 function pzRow(p,seen){const sv=p.solves||[];
   const best=sv.slice().sort((a,b)=>(a.secs+a.hints*30)-(b.secs+b.hints*30))[0];
-  const who=sv.slice(0,3).map(x=>(new Date(x.at).getTime()>seen?'<span class="nw">NEW</span>':'')+esc(x.name)+' '+scoreTxt(x)).join(' · ');
+  const who=sv.slice(0,3).map(x=>(new Date(x.at).getTime()>seen?'<span class="nw">NEW</span>':'')+esc(x.name)+' '+scoreTxt(x)+(x.guesses?' <small>· '+x.guesses+' wrong guess'+(x.guesses>1?'es':'')+'</small>':'')+(x.react?' '+esc(x.react):'')).join(' · ');
   return '<div class="pzr" data-code="'+p.code+'"><a class="pz" href="?c='+p.code+'"><div class="t1"><span>'+(GNAME[p.game]||'Tally')+' · '+p.size+'×'+p.size+' · '+(p.level[0].toUpperCase()+p.level.slice(1))+' ›</span><small>sent '+ago(p.created_at)+'</small></div>'+
     '<div class="t2">'+(sv.length?(sv.length+' solved · best '+esc(best.name)+' '+fmt(best.secs)+'<br>'+who):'No solves yet.')+'</div></a>'+
     '<div class="acts"><button class="btn" type="button" data-act="share">📨 Send again</button><button class="btn del" type="button" data-act="del">🗑 Delete</button></div></div>';}
@@ -911,7 +913,7 @@ P.onChange=st=>{if(!P.done)hideDraw(st,false);$('pLeft').innerHTML=st.left?'Left
   if(!st.left&&st.r.every((v,i)=>v===P.rows[i])&&st.c.every((v,i)=>v===P.cols[i]))pWin();
   else if(!st.left){$('pMsg').className='msg bad';$('pMsg').textContent='Not quite. Drag a domino off the board to try again.';}
   else{$('pMsg').className='msg';$('pMsg').textContent='Every row and column must add up. Drag to move or swap, tap to turn.';}};
-function playIntro(by,note,o,game){P.game=game;P.vs=o.vs||null;$('pIcon').textContent=game==='lineup'?'🔠':'🧩';P.code=o.code||null;P.mine=!!o.mine;P.trial=!!o.trial;P.solves=o.solves||[];P.hints=0;P.rank=0;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);GP=null;
+function playIntro(by,note,o,game){P.game=game;$('dReact').hidden=true;P.vs=o.vs||null;$('pIcon').textContent=game==='lineup'?'🔠':'🧩';P.code=o.code||null;P.mine=!!o.mine;P.trial=!!o.trial;P.solves=o.solves||[];P.hints=0;P.rank=0;P.from=by;P.done=false;P.t0=0;clearInterval(P.tick);GP=null;
   $('make').hidden=true;$('picker').hidden=true;$('mineView').hidden=true;$('play').hidden=false;$('tagline').hidden=true;$('pDone').hidden=true;$('pTime').textContent='0:00';$('dSecret').hidden=true;$('tellMsg').textContent='';$('dSecret').classList.remove('hidebig');P.hide=null;$('pHide').hidden=true;
   $('pTallyArea').hidden=game!=='tally';$('pWordArea').hidden=game!=='lineup';$('pMsg').hidden=game!=='tally';mTrayShow(false);
   $('pFromLine').innerHTML='<b id="pFrom"></b> made this '+GNAME[game]+' puzzle for you.';
@@ -956,10 +958,15 @@ function finish(okMsg){P.done=true;const secs=P.secs;$('dVs').hidden=true;
   const mm=P.game==='lineup'?$('pWMsg'):$('pMsg');mm.className='msg ok';mm.textContent=okMsg;$('pDone').hidden=false;
   setTimeout(()=>{$('pDone').scrollIntoView({behavior:'smooth',block:'center'});},P.game==='lineup'&&GP&&GP.s?900:60);}
 async function postSolve(nm){$('dNameRow').hidden=true;lsS('hd-name',JSON.stringify(nm));
-  try{const g=await rpc('make_solve',{p_code:P.code,p_pid:myPid(),p_name:nm,p_secs:P.secs,p_hints:P.hints});P.solves=(g&&g.solves)||[];
+  try{const g=await rpc('make_solve',{p_code:P.code,p_pid:myPid(),p_name:nm,p_secs:P.secs,p_hints:P.hints,p_guesses:P.game==='lineup'&&GP?Math.round(GP.pen/5):null});P.solves=(g&&g.solves)||[];reactShow();
     P.rank=P.solves.findIndex(x=>x.me)+1;
     $('dBoard').hidden=false;$('dBoard').innerHTML=boardHTML(P.solves,P.rank?('You’re #'+P.rank+' of '+P.solves.length):'Results');}
   catch(e){$('tellMsg').className='msg bad';$('tellMsg').textContent='Couldn’t save your time ('+e.message+').';}}
+const REACTS=[['😎','Too easy'],['😅','Tough one'],['🤯','Brutal'],['❤️','Loved it']];
+function reactShow(){const b=$('dReactB');if(!b||!P.code||P.mine)return;$('dReact').hidden=false;$('dReactT').textContent='How was it? Tell '+(P.from||'them')+':';
+  b.innerHTML=REACTS.map(r=>'<button class="btn" type="button" data-r="'+r[0]+'" style="padding:6px 10px">'+r[0]+' '+r[1]+'</button>').join('');}
+$('dReactB').addEventListener('click',async e=>{const t=e.target.closest('[data-r]');if(!t)return;$('dReactB').querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.toggle('gold',x===t);});
+  try{await rpc('make_react',{p_code:P.code,p_pid:myPid(),p_react:t.dataset.r});$('dReactT').textContent='Sent to '+(P.from||'them')+' '+t.dataset.r;}catch(err){$('dReactB').querySelectorAll('button').forEach(x=>x.disabled=false);$('dReactT').textContent='Couldn’t send that right now.';}});
 $('dNameRow').onsubmit=e=>{e.preventDefault();const v=$('dName').value.replace(/[<>]/g,'').trim().slice(0,16);if(!v){$('dName').focus();return;}postSolve(v);};
 const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
 $('bTell').onclick=()=>{const who=P.from?P.from+'’s':'your',hint=P.hints?' with '+P.hints+' hint'+(P.hints>1?'s':''):'',rk=P.rank&&P.solves.length>1?' ('+ord(P.rank)+' of '+P.solves.length+')':'';
@@ -1006,7 +1013,7 @@ $('vsGoBtn').onclick=async()=>{const nm=$('vsNm').value.replace(/[<>]/g,'').trim
   b.disabled=false;};
 
 /* --- your games list (picker) --- */
-async function loadVsMine(){if(!myPid())return;try{const l=await rpc('vs_mine',{p_pid:myPid()});VSMINE=Array.isArray(l)?l:[];}catch(e){return;}drawVsMine();}
+async function loadVsMine(){if(!myPid())return;try{const l=await rpc('vs_mine',{p_pid:myPid()});VSMINE=Array.isArray(l)?l:[];}catch(e){return;}drawVsMine();if(VSMINE.some(g=>g.status==='done'))loadRec();}
 function vsRow(g){const me=g.me,on=g.n1||'Friend',tw=g.n2||'(waiting for a friend)',opp=me===1?tw:on,ms=me===1?g.s1:g.s2,os=me===1?g.s2:g.s1;
   const st=g.status==='done'?(ms>os?'🏆 You won':ms<os?'You lost':'Tie'):g.myturn?'<span class="turnpill">Your turn</span>':!g.n2?(lsG('vs-sent-'+g.code)?'👋 Nudge':'📨 Invite'):'Their turn';
   return '<a class="vgm" href="'+(g.game==='duel'?'/slideduel/?m=':'?m=')+g.code+'"><span>'+(VEM[g.game]||'')+' vs '+esc(opp)+' <small>'+VG[g.game]+' · '+ms+'–'+os+' · '+ago(g.updated_at)+'</small></span><span>'+st+'</span></a>';}
@@ -1020,7 +1027,11 @@ function drawMineGames(){const box=$('mineGames');if(!box)return;
   const grp=(t,l)=>l.length?'<p class="lbnote" style="margin:8px 0 6px;font-weight:800">'+t+'</p>'+l.map(vsRow).join(''):'';
   const row=g=>'<div class="vgr" data-code="'+g.code+'">'+vsRow(g)+'<div class="acts">'+(g.status==='done'?'<button class="btn gold" type="button" data-act="again">🔁 Play again</button>':'')+'<button class="btn del" type="button" data-act="del">🗑 Delete</button></div></div>';
   const grp2=(t,l)=>l.length?'<p class="lbnote" style="margin:8px 0 6px;font-weight:800">'+t+'</p>'+l.map(row).join(''):'';
-  box.innerHTML=grp2('Your turn',turn)+grp2('Waiting for them',wait)+grp2('Finished',done);}
+  box.innerHTML='<div id="vsRec"></div>'+grp2('Your turn',turn)+grp2('Waiting for them',wait)+grp2('Finished',done);drawRec();}
+let VSREC=null;
+function drawRec(){const b=$('vsRec');if(!b)return;const l=(VSREC||[]).filter(r=>r.name);if(!l.length){b.innerHTML='';return;}
+  b.innerHTML='<p class="lbnote" style="margin:8px 0 6px;font-weight:800">Head to head</p><div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px">'+l.slice(0,6).map(r=>'<span style="border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font:800 .82rem var(--body);background:var(--card)">'+(r.w>r.l?'🏆 ':'')+'You '+r.w+' · '+esc(r.name)+' '+r.l+(r.d?' · '+r.d+' tied':'')+'</span>').join('')+'</div>';}
+async function loadRec(){if(!myPid())return;try{const l=await rpc('vs_records',{p_pid:myPid()});VSREC=Array.isArray(l)?l:[];drawRec();}catch(e){}}
 $('mineGames').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();const r=b.closest('.vgr'),code=r.dataset.code,g=VSMINE.find(x=>x.code===code);if(!g)return;const a=r.querySelector('.acts');
   if(b.dataset.act==='del'){a.innerHTML='<span>Remove this game from your list? Your friend keeps theirs.</span><button class="btn" type="button" data-act="no">No</button><button class="btn del yes" type="button" data-act="yes">Delete</button>';return;}
   if(b.dataset.act==='no'){drawMineGames();return;}

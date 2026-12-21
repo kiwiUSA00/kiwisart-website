@@ -530,7 +530,7 @@ body.tssk-galaxy .tsh+.tsh{border-color:rgba(255,255,255,.5)!important}
       <div class="tscue" id="tsCue"><i class="u">˄</i><i class="d">˅</i><i class="l">‹</i><i class="r">›</i><b>Swipe any way</b></div></div>
   </div></div>
   <div class="tsnext"><div class="tsnl">Next<br><small>tap to turn</small></div><button class="tsnx" id="tsNx" type="button" aria-label="Next domino. Tap to turn it."></button><span class="tsnx tss" id="tsNx2" aria-hidden="true"></span><button class="tshold" id="tsHold" type="button" hidden aria-label="Hold: keep the next domino aside"></button></div>
-  <div class="tsend" id="tsEnd" hidden><b>No more moves</b><span id="tsEndS"></span><button class="btn primary" id="tsAgain" type="button">New practice game</button></div>
+  <div class="tsend" id="tsEnd" hidden><b>No more moves</b><span id="tsEndS"></span><button class="btn primary" id="tsSend" type="button">📨 Send this run</button><button class="btn" id="tsAgain" type="button">New practice game</button></div>
 
   <div class="ad" id="ad2"></div>
   </main>
@@ -939,7 +939,7 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;tsGridN(o.g.N||6);t
   $('tsS').textContent=g.score;$('tsL').textContent=g.lines;$('tsT').textContent=g.lim?Math.max(0,g.lim-g.turns):g.turns;
   const best=ls.get(P0+'bestscore',0);$('tsB').textContent=tsMode==='daily'?Math.max(best,S.st==='done'?S.g.score:0):best;
   {const bl=$('tsBl');if(bl)bl.textContent=tsLv&&tsMode==='practice'?'Goal':'Best';if(tsLv&&tsMode==='practice'&&o.lvl){const L=tsLvC(o.lvl);$('tsB').textContent=L.end?(tsLvP().endBest||0):L.g;if(L.end)$('tsBl').textContent='Best';}}
-  $('tsEnd').hidden=!(tsMode==='practice'&&!tsLv&&g.over);if(tsMode==='practice'&&g.over)$('tsEndS').textContent='Score '+g.score+' · '+g.lines+' lines in '+g.turns+' swipes. Practice is not scored.';
+  $('tsEnd').hidden=!(tsMode==='practice'&&!tsLv&&g.over);if(tsMode==='practice'&&g.over){const ch=PR&&PR.chal;$('tsEndS').textContent=ch?('You '+g.score+' · '+ch.n+' '+ch.s+'. '+(g.score>ch.s?'You win! 🏆':g.score===ch.s?'A tie.':ch.n+' wins.')+' Same dominoes.'):'Score '+g.score+' · '+g.lines+' lines in '+g.turns+' swipes. Send it: your friend gets the same dominoes.';{const sb=$('tsSend');if(sb)sb.textContent=ch?'📨 Send it back':'📨 Send this run';}}
   if(!busy)setMsg(tsMsg(gp));}
 function tsMsg(gp){const o=T();
   if(tsMode==='daily'&&S.st!=='play')return 'Today’s run is done: score '+S.g.score+'. New dominoes tomorrow. Try Practice!';
@@ -1024,6 +1024,12 @@ function tsBind(){let t0=null,gm=false,gmv=false;const bw=$('tsBw2');
   $('tsNx').onclick=tsTurn;{const hb=$('tsHold');if(hb)hb.onclick=tsHoldTap;}
   $('tsDaily').onclick=()=>tsSetMode('daily');$('tsPrac').onclick=()=>tsSetMode('practice');{const lb=$('tsLvB');if(lb)lb.onclick=()=>tsSetMode('practice',true);}
   $('tsAgain').onclick=()=>{if(busy)return;tsNewPR(Math.floor(Math.random()*2e9)+1);tsSave();$('tsLay').innerHTML='';tsRender();tsCue();};
+  /* send this run: a link that deals a friend the same practice dominoes, with your score to beat */
+  $('tsSend').onclick=async()=>{if(!PR||!PR.g||!PR.g.over||tsLv)return;let name=getName();if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(name&&!getName())setName(name);
+    const url=location.origin+location.pathname+'?run='+PR.seed+'&s='+PR.g.score+'&n='+encodeURIComponent(name||'A friend'),txt='↔️ I scored '+PR.g.score+' on this Tally Slide run. Same dominoes for you. Can you beat it?\n'+url;track('run_send');
+    try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(txt);toast('Run link copied');}catch(e){toast(url);}};
+  window.__tsRun=function(seed,ch){if(busy)return;tsSetMode('practice');tsNewPR(seed);PR.chal=ch;tsSave();$('tsLay').innerHTML='';tsRender();tsCue();setMsg('Beat '+ch.n+'’s '+ch.s+'. Same dominoes.');};
   /* practice: start the same dominoes again (tap twice, so a stray tap can't wipe a run) */
   {let arm=0;const rb=$('tsRestart');rb.onclick=()=>{if(busy||tsMode!=='practice'||!PR)return;
     if(Date.now()-arm>3000){arm=Date.now();rb.textContent='Tap again to restart';rb.classList.add('arm');setTimeout(()=>{if(Date.now()-arm>=2900){rb.textContent='↺ Start over';rb.classList.remove('arm');}},3000);return;}
@@ -1463,6 +1469,7 @@ const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.
 /* howfirst:end */
 renderHome();
 if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
+{const q=new URLSearchParams(location.search),rs=parseInt(q.get('run'),10);if(rs>0){const ch={n:cleanName(q.get('n'))||'A friend',s:Math.max(0,parseInt(q.get('s'),10)||0)};try{history.replaceState(null,'',location.pathname);}catch(e){}openLevel(LV[0]);let tries=0;const go=()=>{if(window.__tsRun&&!document.querySelector('.modal.on'))window.__tsRun(rs,ch);else if(tries++<200)setTimeout(go,150);};setTimeout(go,80);}}
 window.__game={get S(){return S;},LV,DAY,openLevel};
 })();
 </script>
