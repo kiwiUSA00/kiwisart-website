@@ -242,7 +242,7 @@
           const t = l.filter(g => g.myturn).length, a = l.filter(g => g.status === 'play').length;
           e.hidden = false; e.innerHTML = (t ? `<b>🆚 ${t} game${t === 1 ? '' : 's'} waiting on you.</b> ` : '') + `${a} game${a === 1 ? '' : 's'} in play, ${l.length - a} finished.`;
           /* the top 3 games waiting on you, each opens its game */
-          const NM = { duel: ['⚔️', 'Tally Duel', '/slideduel/?m='], showdown: ['🔠', 'LineUp Showdown', '/make/?m='], rally: ['🎲', 'Tally Rally', '/make/?m='], volley: ['🏓', 'LineUp Volley', '/make/?m='] };
+          const NM = { duel: ['⚔️', 'Tally Duel', '/slideduel/?m='], showdown: ['🔠', 'LineUp Duel', '/make/?m='], rally: ['🎲', 'Tally Rally', '/make/?m='], volley: ['🏓', 'LineUp Volley', '/make/?m='] };
           const ws = l.filter(g => g.myturn).slice(0, 3); if (!ws.length) return;
           const box = document.createElement('div'); box.className = 'kaYt';
           box.innerHTML = ws.map(g => { const n = NM[g.game] || ['🆚', 'Game', '/make/?m='], opp = esc((g.me === 1 ? g.n2 : g.n1) || 'a friend'), ms = g.me === 1 ? g.s1 : g.s2, os = g.me === 1 ? g.s2 : g.s1;
