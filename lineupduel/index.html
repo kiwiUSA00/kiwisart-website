@@ -396,7 +396,7 @@ const gridFor=(lv,mode)=>{const b=BANK.hard,i=mode==='daily'?((DAY*37+11+LV.inde
 const keyOf=(lv,mode)=>mode==='daily'?P0+DAY+'-'+lv.n:P0+'prac';
 const lvOf=n=>LV.find(l=>l.n===n)||LV[1];
 function fresh(lv,mode){return {lv:lv.n,mode,w:gridFor(lv,mode),gs:[[],[],[],[],[]],claim:new Array(25).fill(0),solved:[0,0,0,0,0],turn:1,sc:[0,0],over:false,row:0,last:null,secs:0};}
-function save(){if(D)ls.set(keyOf(lvOf(D.lv),D.mode),D);}
+function save(){if(D){D.st=D.over?'done':'play';ls.set(keyOf(lvOf(D.lv),D.mode),D);}}
 
 /* rules */
 function apply(by,r,w){const a=D.w[r],m=grade(w,a);let got=0;for(let c=0;c<N;c++)if(m[c]==='g'&&!D.claim[r*N+c]){D.claim[r*N+c]=by;got++;}

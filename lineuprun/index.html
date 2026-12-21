@@ -401,9 +401,10 @@ const dailySeed=()=>90001+DAY*7919;
 const backFor=rows=>Math.max(1,4-Math.floor(rows/4));
 const ptsFor=k=>Math.max(1,7-k)*10;
 let R=null,typed=[],busy=false,timerT=null,CH=null;
-const keyOf=m=>m==='daily'?P0+'d'+DAY:P0+'prac';
+const keyOf=m=>m==='daily'?P0+DAY+'-easy':P0+'prac'; /* hub format: <prefix>-<day>-<level> with st */
+{const o=ls.get(P0+'d'+DAY,null);if(o&&!ls.get(P0+DAY+'-easy',null)){o.st=o.over?'done':'play';ls.set(P0+DAY+'-easy',o);}}
 function fresh(mode,seed){return {mode,seed,done:[],gs:[],bank:START,pts:0,used:0,over:false,secs:0};}
-function save(){if(R)ls.set(keyOf(R.mode),R);}
+function save(){if(R){R.st=R.over?'done':'play';ls.set(keyOf(R.mode),R);}}
 const cur=()=>seqWord(R.seed,R.done.length);
 const locked=()=>R.done.slice(-WIN);
 function clash(c,ch){if(!ch)return false;return locked().some(d=>d.w[c]===ch);}
