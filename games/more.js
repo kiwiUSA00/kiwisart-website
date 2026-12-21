@@ -14,7 +14,7 @@
   const ls = { get(k){ try { let v = localStorage.getItem(k); if (v == null) return null; try { return JSON.parse(v); } catch(e){ return v; } } catch(e){ return null; } },
                set(k, v){ try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch(e){} } };
   const track = (n, p) => { try { if (window.gtag) gtag('event', n, p || {}); } catch(e){} };
-  const css = `
+  let css = `
 .kaMorePill{width:auto!important;height:40px!important;padding:0 12px 0 5px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:7px;font:900 .8rem var(--body,system-ui,sans-serif);white-space:nowrap}
 .kaMorePill .kmI{display:inline-flex}.kaMorePill .kmI i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink,#141414);display:grid;place-items:center;overflow:hidden;margin-left:-9px;box-sizing:border-box}
 .kaMorePill .kmI i:first-child{margin-left:0}.kaMorePill .kmI i .kaArt{width:150%}
@@ -79,6 +79,7 @@
 .kaFin .ducard:empty,.kaFin #duelWrap:empty,.kaFin .lbwrap:empty{display:none!important}
 @media (prefers-color-scheme:dark){.kaFinRow button{border-color:#c8d3e6}.kaPromo a .a{border-color:#c8d3e6}}
 @media (prefers-color-scheme:dark){.kaNc{border-color:#c8d3e6}.kaYou .bt{background:#eef3fa;color:#0f1b2e;border-color:#eef3fa}}`;
+  css += '.sa ul.sam a.kaSamI{display:flex!important;align-items:center;gap:10px;padding:8px 10px!important}.kaSamA{flex:none;width:52px;height:52px;border-radius:12px;border:2px solid var(--ink,#141414);display:grid;place-items:center;overflow:hidden}.kaSamA .kaArt{width:120%}.kaSamT{min-width:0}.sa ul.sam a.kaSamI:active .kaSamA{transform:scale(.94)}';
   const st = document.createElement('style'); st.id = 'kaMoreCss'; st.textContent = css; document.head.appendChild(st);
   const SEC = {secMake:'Stump a friend', secNum:'Number puzzle', secWord:'Word puzzle', secCards:'Cards & dice', secBrain:'Brain game', secSport:'Sports', secBoard:'Board game'};
   // rotate through every game over the days, skipping this one
@@ -270,6 +271,10 @@
         const t = document.getElementById('kaYouT'); if (t) t.textContent = n; const i = document.getElementById('kaNameI'); if (i) i.value = n; }
       catch(err){ msg.className = 'msg er'; msg.textContent = (err && err.message) || 'That code did not work.'; } }; }
 
-  function tick(){ morePill(); revCard(); tryNext(); fin(); acctButton(); }
+  /* game pages: "More free daily puzzles" (below the fold) gets each game's picture (Dec 21) */
+  function samIcons(){ if (onHub) return; document.querySelectorAll('.sa ul.sam a:not(.kaSamI)').forEach(a => { const m = (a.getAttribute('href') || '').match(/kiwisart\.com\/([a-z0-9]+)\/?|^\/([a-z0-9]+)\//); const id = m && (m[1] || m[2]), x = id && byId[id];
+      a.classList.add('kaSamI'); if (!x) return; const box = document.createElement('div'); box.className = 'kaSamT'; while (a.firstChild) box.appendChild(a.firstChild);
+      const ic = document.createElement('span'); ic.className = 'kaSamA'; ic.setAttribute('aria-hidden', 'true'); ic.style.background = x.bg; ic.innerHTML = x.svg; a.appendChild(ic); a.appendChild(box); }); }
+  function tick(){ morePill(); revCard(); tryNext(); fin(); acctButton(); samIcons(); }
   tick(); setInterval(tick, 700);
 })();
