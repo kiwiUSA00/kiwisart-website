@@ -812,6 +812,10 @@ const TS_LVS=[{g:80,u:'The basics'},{g:120,th:'sunset',u:'Sunset colors'},{g:160
   L2({g:540,th:'cosmos',n:8,lim:40,gems:3,odd:1,stone:5,ice:4,lo:12,hi:28,u:'40 dominoes of everything'}),
   L2({g:460,th:'cosmos',n:8,lim:45,gems:3,odd:1,stone:4,ice:3,lo:12,hi:30,u:'45 dominoes, totals to 30'}),
   L2({g:500,th:'cosmos',n:8,lim:50,gems:3,odd:1,stone:4,ice:3,lo:14,hi:30,u:'The Grand Master: 50 dominoes'}));}
+/* bigger boards need bigger totals (Dec 21): a 7- or 8-square line otherwise clears half empty */
+TS_LVS.forEach(L=>{const busy=L.stone||L.ice;/* stones and ice crowd the board: a smaller step */if(L.n===7){const up=(L.lo||10)>=12&&!busy;L.lo=up?16:14;L.hi=up?32:30;}else if(L.n===8){const up=(L.lo||10)>=12;if(busy){L.lo=16;L.hi=up?34:32;}else{L.lo=up?20:18;L.hi=up?38:36;}}});
+TS_LVS[6].u='Bigger board: 7×7, bigger totals (14–30)';TS_LVS[17].u='Bigger totals: 16–32';TS_LVS[40].u='The 8×8 board, totals 18–36';TS_LVS[48].u='45 dominoes, totals to 34';
+/* goals re-tuned for the bigger totals by bot simulation (Dec 21) */{const G2={7:170,8:160,9:210,10:310,13:270,16:300,17:250,18:170,19:240,20:370,23:230,25:260,26:200,27:210,33:300,35:280,36:270,37:230,38:290,41:240,42:290,46:290,28:320,29:280,30:370,39:250,40:300,43:290,44:250,45:310,47:290,48:350,49:210,50:240};for(const k in G2)TS_LVS[k-1].g=G2[k];}
 const TS_CH=[['Starter Set','🎲'],['Gem Quarry','💎'],['Stone Garden','🪨'],['Ice Palace','❄️'],['Cosmos','🪐']];
 const tsCh=n=>Math.min(4,Math.floor((Math.min(n,50)-1)/10));
 const TS_LOOK=[
