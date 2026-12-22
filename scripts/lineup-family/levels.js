@@ -8,7 +8,7 @@ function prog(){let p=ls.get(P0+'p',null);if(!p)return {v:2,top:1,stars:{},best:
   return p;}
 const NN=()=>S.p.w.length,L=()=>LVS[S.lvl];
 const quickFor=c=>(c.gv&&!c.noy)?2:3; /* a "quick row": solved within this many guesses */
-const net=()=>Math.max(1,S.used-(S.back||0));
+const net=()=>S.used?Math.max(1,S.used-(S.back||0)):0;
 function bxOf(r,c){const n=NN();return n===4?(r>>1)*2+(c>>1):n===6?(r>>1)*2+Math.floor(c/3):-1;}
 const isGiven=i=>L().gv&&S.p.g.includes(i);
 const solvedRow=r=>(S.gs[r]||[]).includes(S.p.w[r]);
