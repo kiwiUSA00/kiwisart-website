@@ -602,7 +602,7 @@ const P=(u,o)=>{for(const k in o){const r=u[k].rotation;r.set(o[k][0],o[k][1]||0
 /* body shapes: on the bar, the inrun tuck, flight (lean 0..1), the telemark landing, standing up, and a fall */
 function pose(name,L,t){const p=J3&&J3.p;if(!p)return;const u=p.userData;p.rotation.set(0,0,0);p.position.set(0,0,0);[u.footL,u.footR].forEach(f=>f.rotation.set(0,0,0));u.hips.position.y=u.h*.525;u.spine.position.y=u.h*.55;
   if(name==='bar')P(u,{hipL:[-1.45],hipR:[-1.45],kneeL:[1.5],kneeR:[1.5],spine:[-.5],shL:[-.4,0,-.1],shR:[-.4,0,.1],elL:[-.6],elR:[-.6],head:[.2]});
-  else if(name==='tuck'){P(u,{hipL:[-2.05],hipR:[-2.05],kneeL:[2.3],kneeR:[2.3],spine:[-1.35],shL:[1.5,0,-.15],shR:[1.5,0,.15],elL:[-.1],elR:[-.1],head:[.9]});u.hips.position.y=u.h*.3;u.spine.position.y=u.h*.325;}
+  else if(name==='tuck'){P(u,{hipL:[-2.05],hipR:[-2.05],kneeL:[2.3],kneeR:[2.3],spine:[-1.35],shL:[.25,0,-.1],shR:[.25,0,.1],elL:[-.1],elR:[-.1],head:[.9]});u.hips.position.y=u.h*.3;u.spine.position.y=u.h*.325;}
   else if(name==='fly'){const a=.35+L*.95;p.rotation.x=-a;P(u,{hipL:[.12-.1*L,0,-.1],hipR:[.12-.1*L,0,.1],kneeL:[.05],kneeR:[.05],spine:[-.12-.12*L],shL:[.35,0,-.28],shR:[.35,0,.28],elL:[-.1],elR:[-.1],head:[.75]});u.footL.rotation.set(.85+L*.35,.26,0);u.footR.rotation.set(.85+L*.35,-.26,0);}
   else if(name==='tele')P(u,{hipL:[-.95],hipR:[.25],kneeL:[1.2],kneeR:[1.25],spine:[-.25],shL:[0,0,-1.25],shR:[0,0,1.25],elL:[0],elR:[0],head:[.2]}),u.hips.position.y=u.h*.42,u.spine.position.y=u.h*.445;
   else if(name==='stand')P(u,{hipL:[-.3],hipR:[-.3],kneeL:[.5],kneeR:[.5],spine:[-.1],shL:[-2.6,0,-.4],shR:[-2.6,0,.4],elL:[-.2],elR:[-.2],head:[0]});
