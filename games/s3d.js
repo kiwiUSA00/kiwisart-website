@@ -146,7 +146,7 @@ window.S3D=(function(){
     const head=joint(0,.395);const skull=ball(.062*h,skin);skull.scale.set(.9,1.14,1);head.add(skull);
     const jaw=ball(.046*h,skin,0,-.03*h,-.012*h);jaw.scale.set(.92,.8,.95);head.add(jaw);
     head.add(ball(.011*h,skin,0,-.008*h,-.063*h));[-1,1].forEach(sx=>{const e=ball(.014*h,skin,sx*.057*h,-.004*h,0);e.scale.set(.5,1,.8);head.add(e);head.add(ball(.007*h,std(0x1c1c1c,{roughness:.3}),sx*.022*h,.012*h,-.055*h));});
-    if(o.helmet!=null){const hm=sh(new T.Mesh(new T.SphereGeometry(.074*h,18,12,0,6.3,0,1.75),std(o.helmet,{roughness:.3,metalness:.1})));hm.scale.set(.95,1.1,1.05);hm.position.y=.004*h;head.add(hm);
+    if(o.helmet!=null){const hm=sh(new T.Mesh(new T.SphereGeometry(.074*h,18,12,0,6.3,0,1.75),std(o.helmet,{roughness:.3,metalness:.1})));hm.scale.set(.95,1.1,1.05);hm.position.y=.004*h;head.add(hm);head.userData.helm=hm;
       if(o.goggles!=null){const gg=sh(new T.Mesh(new T.SphereGeometry(.058*h,14,8,0,6.3,1.15,.55),std(o.goggles,{roughness:.15,metalness:.6})));gg.scale.set(1,1,1.12);gg.position.set(0,.002*h,-.008*h);head.add(gg);}}
     else{const hair=sh(new T.Mesh(new T.SphereGeometry(.066*h,16,10,0,6.3,0,1.5),std(o.hair||[0x2b2118,0x5a3d25,0x15120f,0x9c7a45][Math.floor(R()*4)],{roughness:1})));hair.scale.set(.93,1.12,1.03);hair.position.y=.006*h;hair.rotation.x=.3;head.add(hair);}
     if(o.cap!=null){const c=sh(new T.Mesh(new T.SphereGeometry(.068*h,14,10,0,6.3,0,1.45),std(o.cap)));c.scale.set(.95,1.1,1.03);c.position.y=.01*h;head.add(c);}
