@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ski Jump"><meta name="description" content="A daily 3D ski jumping game. Press at the edge to take off, lean into the wind to stay in the air, and let go to land a telemark. Two jumps a day in the same air, so the first one teaches you the second. Free, no sign-up."><meta property="og:title" content="Ski Jump – Free Daily Ski Jumping Game in 3D"><meta property="og:description" content="Time the take-off. Ride the wind. Two jumps a day on the same hill."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Ski Jump, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
+<title>Ski Jump · Free Daily Ski Jumping Game in 3D | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+.wlogo .tiles{animation:bob 2.6s ease-in-out infinite}
+.rgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;width:min(100% - 16px,calc(var(--n) * 60px),max(210px,calc(100dvh - 440px)));margin:2px auto 0}
+.rc{aspect-ratio:1;min-width:0;border:2.5px solid var(--line);border-radius:9px;background:var(--card);display:grid;place-items:center;font:900 calc(min(100vw - 16px,var(--n) * 60px,max(210px,100dvh - 440px)) / var(--n) * .5) var(--body);text-transform:uppercase;color:var(--ink);padding:0;cursor:pointer;transition:background .2s}
+.rc.alt{background:color-mix(in srgb,var(--c5) 16%,var(--card))}
+.rc.sel{border-color:var(--ink);box-shadow:0 2px 0 rgba(20,20,20,.25)}
+.rc.gv{background:color-mix(in srgb,var(--gold) 40%,var(--card));border-color:var(--ink)}
+.rc.cf{color:#e0453a;border-color:#e0453a}
+.rc.g{background:var(--easy);color:#141414;border-color:#141414}
+.rc.y{background:var(--med);color:#141414;border-color:#141414}
+.rc.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card);border-color:transparent}
+.rc.rv{background:var(--c2);color:#141414;border-color:#141414}
+.rhist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px auto 0;min-height:22px;max-width:420px}
+.rhist .hl{font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:2px}
+.hw{display:flex;gap:2px}.hw i{font-style:normal;width:20px;height:22px;border-radius:5px;display:grid;place-items:center;font:900 .72rem var(--body);text-transform:uppercase;color:#141414}
+.hw i.g{background:var(--easy)}.hw i.y{background:var(--med)}.hw i.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card)}
+.rkb{display:grid;gap:6px;width:min(100% - 6px,480px);margin:8px auto 0}
+.kr{display:flex;gap:4px;justify-content:center}
+.ky{flex:1 1 0;max-width:42px;min-height:48px;border:2px solid var(--ink);border-radius:9px;background:var(--card);font:800 .95rem var(--body);text-transform:uppercase;color:var(--ink);padding:0;box-shadow:0 2px 0 rgba(20,20,20,.25)}
+.ky:active{transform:translateY(2px);box-shadow:none}
+.ky.wide{flex:1.6 1 0;max-width:68px;font-size:.78rem}.ky.go{background:var(--ink);color:var(--bg)}
+.ky.g{background:var(--easy);color:#141414}.ky.y{background:var(--med);color:#141414}.ky.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card)}
+.ky:disabled{opacity:.35}
+.mt{display:flex;gap:3px}.mt i{font-style:normal;width:28px;height:28px;border-radius:7px;border:2px solid #141414;background:var(--ivory);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414;text-transform:uppercase}
+.wsent{margin:2px 0 10px;font:800 1.02rem/1.35 var(--body);text-align:center;text-transform:uppercase}
+
+@media (max-height:720px){.ky{min-height:42px}.rkb{gap:5px}.status{min-height:1.4em;margin:4px 0 2px}}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation-iteration-count:1!important}.confetti{display:none}}
+
+.mkbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--gold)!important;color:#141414!important}
+.wmake{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:6px 14px;border-radius:999px;border:2px dashed var(--ink);font:800 .85rem var(--body);color:var(--ink);text-decoration:none}
+.wl.wlx{text-decoration:none;background:var(--card,#fff);color:var(--ink,#141414)}.wl.wlx.mk{background:#fff3c9!important;color:#141414!important;border-color:#141414!important}.wl.wlx.vs{background:#d9e0ff!important;color:#141414!important;border-color:#141414!important}.wl.wlx small,.wl.wlx .go{color:#141414!important;opacity:.8}
+</style><style>/* LineUp family extras */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+.cf1{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:80;pointer-events:none;animation:cfall 2s linear forwards}
+@keyframes cfall{to{top:105vh;transform:rotate(720deg)}}
+.rc.pop{animation:pop .35s ease-out}
+div.rc{cursor:default}
+.rc.ghost{border-style:dashed;background:transparent;opacity:.45}
+.rc.lk{opacity:.92}
+.rc.own1{background:#5aa9ee;color:#141414;border-color:#141414}
+.rc.own2{background:#ee7aa9;color:#141414;border-color:#141414}
+.rc.selr{box-shadow:0 0 0 2px var(--ink)}
+.rc.botlast{box-shadow:0 0 0 3px #ee7aa9}
+.rc.dim{opacity:.45}
+.rkb.wait{opacity:.45;pointer-events:none}
+.hw.by1{box-shadow:0 0 0 2px #5aa9ee;border-radius:6px}
+.hw.by2{box-shadow:0 0 0 2px #ee7aa9;border-radius:6px}
+.bankw{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 6px;font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#bank{display:flex;gap:4px}
+#bank i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:transparent;transition:background .25s,transform .25s}
+#bank i.on{background:var(--gold);transform:scale(1.08)}
+.meter b{font:900 1.15rem/1.1 var(--body);color:var(--ink)}
+.chal{border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:12px 14px;max-width:340px;font:600 .92rem/1.4 var(--body);box-shadow:var(--shadow)}
+.sbd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;width:min(100%,340px);margin:10px auto 4px}
+.sbd .sp{border:2px solid var(--ink);border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 .82rem var(--body);opacity:.6;transition:opacity .2s,transform .2s}
+.sbd .sp b{font:900 1.5rem/1 var(--body)}
+.sbd .sp.me{background:#5aa9ee;color:#141414}.sbd .sp.bot{background:#ee7aa9;color:#141414}
+.sbd .sp.turn{opacity:1;transform:translateY(-2px);box-shadow:0 3px 0 rgba(20,20,20,.3)}
+.sbd .vs{font:900 .8rem var(--body);color:var(--mute)}
+.frn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#d9ccf7!important;color:#141414!important}
+.lvtot{margin:0;font:800 .9rem var(--body)}
+body.lvlook{background:linear-gradient(180deg,color-mix(in srgb,var(--lvA) 22%,var(--bg)),var(--bg) 60%) fixed}
+body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
+.lvbar{height:8px;border-radius:999px;background:var(--tile);overflow:hidden;width:min(100%,340px);margin:4px auto 0;border:1.5px solid var(--ink)}
+.lvbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lvA,#6cc36c),var(--lvB,#f2c94c));transition:width .3s}
+#gClock.low{color:var(--bad)}
+.wstars{font:900 2.6rem/1 var(--body);letter-spacing:.08em;color:var(--gold);text-shadow:0 2px 0 rgba(20,20,20,.25)}
+.wstars.s0{color:var(--line)}
+.inhead{display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:16px;padding:14px 12px;background:linear-gradient(135deg,var(--lvA,#6cc36c),var(--lvB,#f2c94c));color:#141414;width:100%}
+.inhead h2{margin:4px 0 0;font:900 1.8rem/1.1 var(--body)}
+.wnext{margin:0;font:600 .9rem/1.4 var(--body);color:var(--mute)}
+.postedNote{margin:0;font:700 .86rem var(--body);color:var(--ok)}
+.wmiss{margin:0;font:700 .86rem var(--body);color:var(--mute)}
+.bar .btn{white-space:nowrap}
+.quitrow{display:flex;justify-content:center;margin:10px 0 4px}
+.quitrow .btn{padding:6px 16px;font-size:.85rem}
+
+/* juice */
+.rgrid .rc{position:relative}
+.rc.fxw{border-color:var(--ink)}
+.rc.fxflip{animation:fxflip .42s ease-out both}
+@keyframes fxflip{0%{transform:rotateX(90deg) scale(.96)}60%{transform:rotateX(-12deg) scale(1.04)}100%{transform:none}}
+.rc.fxwave{animation:fxwave .5s ease-out both}
+@keyframes fxwave{0%{transform:none}40%{transform:translateY(-9px) scale(1.08)}100%{transform:none}}
+.rc[data-md]::after{content:attr(data-md);position:absolute;top:-8px;right:-8px;font-size:.78rem;line-height:1;filter:drop-shadow(0 1px 0 rgba(20,20,20,.35));pointer-events:none}
+.fxf{position:fixed;z-index:85;transform:translate(-50%,-100%);padding:5px 12px;border-radius:999px;border:2px solid #141414;background:#fffdf6;color:#141414;font:900 .9rem/1.1 var(--body);white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 rgba(20,20,20,.3);animation:fxf 1.4s ease-out forwards}
+.fxf.hot{background:linear-gradient(135deg,#f6c344,#f5a04c)}
+.fxf.ace{background:linear-gradient(135deg,#6cc36c,#b6dc74)}
+@keyframes fxf{0%{opacity:0;transform:translate(-50%,-60%) scale(.7)}15%{opacity:1;transform:translate(-50%,-110%) scale(1.08)}75%{opacity:1;transform:translate(-50%,-170%) scale(1)}100%{opacity:0;transform:translate(-50%,-210%) scale(.96)}}
+.fxp{position:fixed;z-index:84;font-style:normal;font-size:1.05rem;line-height:1;pointer-events:none;transform:translate(-50%,-50%);animation:fxp 1s ease-out forwards}
+@keyframes fxp{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(160deg)}}
+.stk{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;border:2px solid #141414;background:linear-gradient(135deg,#f6c344,#f5a04c);color:#141414;font:900 .78rem/1 var(--body);white-space:nowrap;letter-spacing:0;text-transform:none}
+.stk.s3{background:linear-gradient(135deg,#f5a04c,#ef6a6a)}
+.stk.bump{animation:stkb .45s ease-out}
+@keyframes stkb{0%{transform:scale(.6)}55%{transform:scale(1.25) rotate(-4deg)}100%{transform:none}}
+.gbump{animation:stkb .4s ease-out}
+.gdrop{animation:gdrop .5s ease-out}
+@keyframes gdrop{0%{transform:none}30%{transform:translateY(4px) rotate(5deg);color:var(--bad)}100%{transform:none}}
+/* levels home: worlds */
+.lvw{width:min(340px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px}
+.lvwd{border:2px solid #141414;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 rgba(20,20,20,.28)}
+.lvwh{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;border:0;margin:0;padding:9px 12px;text-align:left;background:linear-gradient(135deg,var(--la),var(--lb));color:#141414;cursor:pointer;font:inherit}
+.lvwh .we{font-size:1.5rem;line-height:1}
+.lvwh .wn{font:900 .98rem/1.15 var(--body);min-width:0}
+.lvwh .wn small{display:block;font:600 .74rem/1.25 var(--body);opacity:.85}
+.lvwh .ws{font:900 .8rem/1 var(--body);white-space:nowrap;padding:4px 8px;border-radius:999px;background:rgba(255,253,246,.75)}
+.lvwd.lock{box-shadow:none;border-color:var(--line)}
+.lvwd.lock .lvwh{background:var(--tile);color:var(--mute)}
+.lvwd.lock .ws{background:transparent}
+.lvg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:9px}
+.lvt{position:relative;border:2px solid #141414;border-radius:12px;padding:7px 0 5px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;cursor:pointer;font:inherit}
+.lvt b{font:900 1.02rem/1 var(--body)}
+.lvt span{font:900 .6rem/1 var(--body);letter-spacing:.02em;color:var(--mute)}
+.lvt.done{background:linear-gradient(135deg,color-mix(in srgb,var(--la) 55%,var(--card)),color-mix(in srgb,var(--lb) 55%,var(--card)));color:#141414}
+.lvt.done span{color:#141414}
+.lvt.s3::after{content:'✓';position:absolute;top:-6px;right:-5px;width:15px;height:15px;border-radius:50%;background:#141414;color:#fff;font:900 .6rem/15px var(--body);text-align:center}
+.lvt.cur{box-shadow:0 0 0 3px var(--la);animation:lvcur 1.6s ease-in-out infinite}
+@keyframes lvcur{50%{transform:translateY(-2px)}}
+.lvt.lock{border-color:var(--line);background:var(--tile);color:var(--mute);cursor:default}
+.lvt.boss b::after{content:' 👑';font-size:.7rem}
+.lvrow{display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,340px);margin:4px auto 0;min-height:24px}
+.lvrow .lvbar{position:relative;flex:1;margin:0;overflow:visible}
+.lvrow .lvbar i{border-radius:999px}
+.lvrow .lvbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
+.wstars span{display:inline-block}
+.wstars span.on{animation:wstar .5s cubic-bezier(.3,1.6,.5,1) both}
+.wstars span.off{color:var(--line);text-shadow:none}
+@keyframes wstar{0%{opacity:0;transform:scale(.2) rotate(-40deg)}100%{opacity:1;transform:none}}
+.inbig{font-size:2.6rem;line-height:1;animation:stkb .6s ease-out}
+.wmed{margin:0;font:800 .88rem/1.4 var(--body);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.rc.fxflip,.rc.fxwave,.fxf,.stk.bump,.gbump,.gdrop,.lvt.cur,.wstars span.on,.inbig{animation:none}}
+.inlv{font:800 .8rem/1 var(--body);color:#141414;opacity:.8}
+</style><style>/* 3D sports games: scene box, overlays and on-screen controls */
+.g3wrap{position:relative;width:min(100% - 16px,420px);margin:4px auto 0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#0b0d14}
+.g3cv{display:block;width:100%;touch-action:none}
+.g3big{position:absolute;left:0;right:0;top:20%;text-align:center;font:900 1.7rem/1.1 var(--body);color:#fff;-webkit-text-stroke:5px #1f7a3a;paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s;padding:0 8px}
+.g3big.on{opacity:1;transform:none}.g3big.no{-webkit-text-stroke-color:#b3261e}.g3big.blue{-webkit-text-stroke-color:#1f4fb8}
+.g3chip{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.9);color:#141414;font:900 .74rem var(--body);pointer-events:none}.g3chip.r{left:auto;right:8px}.g3chip:empty{display:none}
+.g3hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(20,20,20,.62);color:#fff;font:800 .74rem var(--body);pointer-events:none;white-space:nowrap}.g3hint[hidden]{display:none}
+.g3pov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.g3ctl{width:min(100% - 16px,420px);margin:4px auto 0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.g3seg{display:flex;width:100%;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
+.g3seg button{flex:1;padding:8px 2px;border:0;border-right:2px solid var(--ink);background:var(--card);font:800 .86rem var(--body);color:var(--ink);cursor:pointer;min-width:0}
+.g3seg button:last-child{border-right:0}.g3seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}.g3seg button:disabled{opacity:.5}
+.g3row{display:flex;align-items:center;gap:8px;width:100%;font:800 .8rem var(--body);color:var(--ink)}.g3row>span{flex:none;min-width:44px;color:var(--mute);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.g3btn{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font:900 1rem var(--body);padding:10px 14px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 3px 0 rgba(20,20,20,.3)}
+.g3btn:active,.g3btn.down{transform:translateY(2px);box-shadow:none}.g3btn.go{background:#b6dc74;color:#141414}.g3btn.hot{background:#ef6a6a;color:#141414}.g3btn:disabled{opacity:.45}
+.g3pad{display:grid;gap:8px;width:100%}
+.g3frames{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.g3frames i{width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;font:900 .8rem var(--body);font-style:normal;background:var(--card);color:var(--ink)}
+.g3frames i.ok{background:#6cc36c;color:#141414}.g3frames i.no{background:#ef6a6a;color:#141414}.g3frames i.now{box-shadow:0 0 0 3px var(--gold)}
+.g3meter{position:absolute;right:8px;top:36px;bottom:36px;width:14px;border-radius:999px;border:2px solid #141414;background:rgba(255,255,255,.85);overflow:hidden;pointer-events:none}.g3meter i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#6cc36c,#f6c344 60%,#ef6a6a)}
+.bar .meter b{font-variant-numeric:tabular-nums}
+.sprack{position:absolute;right:8px;top:8px;width:74px;height:66px;border-radius:12px;background:rgba(10,12,18,.6);pointer-events:none}
+.sprack i{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);font:800 .5rem/11px var(--body);font-style:normal;text-align:center;color:rgba(255,255,255,.55)}
+.sprack i.up{background:#fffdf6;color:#141414;border-color:#fffdf6}
+.sjwind{display:flex;gap:6px;width:100%;justify-content:center}.sjwind span{flex:1;border:2px solid var(--ink);border-radius:12px;padding:3px 4px;text-align:center;background:var(--card)}
+.sjwind i{display:block;font:800 .6rem var(--body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.sjwind b{font:900 .82rem var(--body);color:var(--ink)}.sjwind b.hd{color:#1f7a45}.sjwind b.tl{color:#b3261e}
+.sjpad{width:100%;min-height:60px;font-size:.92rem;letter-spacing:.03em}
+.sjlean{position:absolute;right:8px;top:34px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;font:900 .56rem var(--body);color:#fff;text-shadow:0 1px 2px #000;text-transform:uppercase;letter-spacing:.06em}.sjlean[hidden]{display:none}
+.sjbar{position:relative;width:16px;flex:1;border-radius:999px;border:2px solid #141414;background:rgba(255,255,255,.85);overflow:hidden}.sjbar i{position:absolute;left:-2px;right:-2px;height:6px;margin-bottom:-3px;background:#141414;border-radius:3px}
+.sjbar u{position:absolute;left:0;right:0;height:20%;background:rgba(60,200,110,.75)}.sjbar u[hidden]{display:none}.sjbar.lift{flex:.6}.sjbar.lift b{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#ef6a6a,#f6c344 55%,#6cc36c)}
+.bihr{position:absolute;left:8px;top:36px;bottom:14px;width:18px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;color:#ff5a5a;font-size:.9rem;text-shadow:0 1px 2px #000}.bihr .sjbar{flex:1}.bihr.red span{animation:stkb .4s infinite}
+.bisight{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #141414;box-shadow:0 0 0 2px rgba(255,255,255,.8),inset 0 0 0 2px rgba(255,255,255,.8);pointer-events:none}.bisight::before,.bisight::after{content:'';position:absolute;background:#141414}.bisight::before{left:50%;top:-8px;bottom:-8px;width:2px;margin-left:-1px}.bisight::after{top:50%;left:-8px;right:-8px;height:2px;margin-top:-1px}.bisight[hidden]{display:none}
+.bilegs i{width:auto;padding:0 7px;font-size:.66rem}
+</style>
+<link rel="canonical" href="https://kiwisart.com/skijump/"><meta property="og:url" content="https://kiwisart.com/skijump/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/skijump.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ski Jump: Time the take-off. Ride the wind."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ski Jump – Free Daily Ski Jumping Game in 3D"><meta name="twitter:description" content="A daily 3D ski jumping game. Press at the edge to take off, lean into the wind to stay in the air, and let go to land a telemark. Two jumps a day in the same air, so the first one teaches you the second. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/skijump.jpg?v=1">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Ski Jump", "url": "https://kiwisart.com/skijump/", "description": "A daily 3D ski jumping game. Press at the edge to take off, lean into the wind to stay in the air, and let go to land a telemark. Two jumps a day in the same air, so the first one teaches you the second. Free, no sign-up.", "genre": ["Sports", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/skijump.jpg?v=1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Ski Jump", "item": "https://kiwisart.com/skijump/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Ski Jump logo"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/><g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M40 110 L120 150 L120 196 L40 196 Z" fill="#eaf3fb"/><path d="M120 162 Q170 176 232 196 L120 196 Z" fill="#cfe2f3"/><path d="M150 118 l46 -16" stroke-width="7" stroke-linecap="round" stroke="#f2b705"/></g><g class="kiwi"><circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="130" cy="58" r="30" fill="#b6dc74"/><circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g><path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/><circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/></g></svg></div>
+  <p class="umb">Games</p><h1>Ski Jump</h1>
+  <p class="tag">Time the take-off. Ride the wind.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
+</section>
+<!-- seo-about -->
+<section class="sa" aria-labelledby="saT"><style>.sa{max-width:560px;margin:0 auto;padding:8px 24px 48px;color:var(--ink);font:400 15px/1.55 var(--body)}.sa h2{font:900 1.25rem/1.2 var(--body);margin:18px 0 6px;letter-spacing:-.01em}.sa h3{font:800 .78rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}.sa p{margin:0 0 10px}.sa ol{margin:0 0 10px;padding-left:1.3em}.sa li{margin:0 0 4px}.sa ul.sam{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sa ul.sam a{display:block;height:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font:700 .92rem/1.25 var(--body)}.sa ul.sam a span{display:block;margin-top:2px;font:400 .78rem/1.3 var(--body);color:var(--mute)}.sa .sall{margin:12px 0 0}.sa .sall a{color:inherit;font-weight:800}body:not(.welcoming) .sa{display:none}@media (max-width:330px){.sa ul.sam{grid-template-columns:1fr}}</style>
+<h2 id="saT">About Ski Jump</h2>
+<p>A daily ski jumping game in 3D. Two jumps a day on the same hill, in the same wind. Free, no sign-up.</p>
+<h3>How to play</h3>
+<p>Goal: Fly as far as you can over two jumps and land them cleanly.</p>
+<ol><li><b>Tap</b> to push off down the inrun</li><li><b>Press and hold</b> right at the edge to take off</li><li>Keep holding and <b>slide up</b> to lean forward. Watch the Lift bar and keep it full</li><li><b>Let go</b> just before the snow to land a telemark</li></ol>
+<h3>More sports games</h3><ul class="sam"><li><a href="https://kiwisart.com/spare/">Spare<span>Read the oil. Pick up the spare.</span></a></li><li><a href="https://kiwisart.com/biathlon/">Biathlon<span>Ski hard. Shoot steady.</span></a></li><li><a href="https://kiwisart.com/posts/">Posts<span>Read the conditions. Kick the goal.</span></a></li><li><a href="https://kiwisart.com/sticky/">Sticky<span>Read the batter. Set the trap.</span></a></li><li><a href="https://kiwisart.com/stones/">Stones<span>Read the ice.</span></a></li><li><a href="https://kiwisart.com/bowls/">Bowls<span>Read the green.</span></a></li><li><a href="https://kiwisart.com/slalom/">Slalom<span>Read the river.</span></a></li></ul>
+<p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>
+</section>
+<!-- /seo-about -->
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand"><svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"><path d="M12 62 L46 78 Q70 90 92 92"/><path d="M58 60 l30 -9" stroke="#f2b705"/></g></svg><div><p class="umb">Games</p><h1>Ski Jump</h1><p class="day" id="dayChip"></p></div></div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar" id="bar"><div class="meter"><b id="gTime">0:00</b><span>Time</span></div><div class="meter"><b id="gJump">1 / 2</b><span>Jump</span></div><div class="meter"><b id="gPts">0</b><span>Points</span></div><div class="meter"><b id="gNeed">0</b><span>Target</span></div><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>
+  <div class="g3wrap" id="g3wrap"><canvas class="g3cv" id="cv" role="img" aria-label="A ski jumping hill seen from behind the jumper. Tap to push off, press and hold at the edge to jump, slide to lean, let go to land."></canvas><div class="g3chip" id="gDist"></div><div class="sjlean" id="lean" hidden><span>Lean</span><div class="sjbar"><u id="leanB" hidden></u><i id="leanI"></i></div><span>Lift</span><div class="sjbar lift"><b id="liftI"></b></div></div><div class="g3big" id="big"></div></div>
+  <p class="status" id="msg" aria-live="polite"></p>
+  <div class="g3ctl" id="ctl"><div class="sjwind" id="wind"></div><button class="g3btn go sjpad" id="pad" type="button">TAP TO GO</button></div>
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div><h2 id="howTitle">Read the air</h2><style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style>
+  <p class="hi"><b>Goal:</b> Fly as far as you can over two jumps and land them cleanly.</p><ol class="hs"><li><span class="n">1</span><span class="e">👆</span><span><b>Tap</b> to push off down the inrun</span></li><li><span class="n">2</span><span class="e">⏱️</span><span><b>Press and hold</b> right at the edge to take off</span></li><li><span class="n">3</span><span class="e">↕️</span><span>Keep holding and <b>slide up</b> to lean forward. Watch the Lift bar and keep it full</span></li><li><span class="n">4</span><span class="e">🎿</span><span><b>Let go</b> just before the snow to land a telemark</span></li></ol>
+  <div class="hk"><span>Head wind: lean further</span><span>Tail wind: lean less</span><span>Too far forward and you stall</span><span>Two jumps, same wind</span><span>Points = distance + style</span><span>Space bar and arrow keys work too</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button></div></div>
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow"></div><h2 id="wTitle"></h2>
+  <div class="big" id="wBig">0</div><span class="badge" id="wBadge"></span>
+  <div class="cstats" id="wStats"></div><p class="wnext" id="wNote" hidden></p>
+  <div class="lbask" id="gp"><h3>🏆 Get on today's leaderboard</h3><div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div></div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts"><button class="btn primary" id="bNext" type="button" hidden>Next level</button><button class="btn" id="bShare" type="button">Share</button><button class="btn" id="bSeeBoard" type="button">👀 Look again</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button><button class="btn" id="bWAgain" type="button" hidden>Practice</button><button class="btn" id="bWHome" type="button">Home</button></div>
+  <div class="ad" id="ad3"></div></div></div>
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Today’s leaderboard</div><div class="lbtabs" id="lbLv"></div><div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="/tally/config.js" onerror="void 0"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=2"></script>
+<script>
+(function(){
+/* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
+'use strict';
+const $=id=>document.getElementById(id);
+const TC=window.TALLY_CONFIG||{};
+const CFG=window.LINEUP_CONFIG||{};
+const SB_URL=(TC.url||'').replace(/\/$/,'');
+const SB_KEY=TC.key||'';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const DAY0=Date.UTC(2026,11,6); /* same day count as every other game: the score guards check it */
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+function pid(){let p=null;try{p=localStorage.getItem('hd-pid');}catch(e){}if(p&&p.charAt(0)==='"'){try{p=JSON.parse(p);}catch(e){p=null;}}if(p&&!/^[0-9a-f]{12,}$/.test(p))p=null;if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+const anyModal=()=>!!document.querySelector('.modal.on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffled(arr,R){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+const newSeed=()=>Math.floor(Math.random()*2e9)+1;
+
+/* words */
+const BANK=window.LINEUP_BANK||{},DICT=window.LINEUP_DICT||{},DIC={},ANSC={};
+function inDict(w){const L=w.length;if(!DIC[L])DIC[L]=new Set((DICT[L]||'').split(' '));return DIC[L].has(w);}
+function answers(L){if(!ANSC[L]){const lv=L===4?['easy','medium']:L===5?['hard']:['insane'];const s=new Set();lv.forEach(n=>(BANK[n]||[]).forEach(p=>p.w.forEach(w=>s.add(w))));ANSC[L]=Array.from(s).sort();}return ANSC[L];}
+function grade(g,a){const n=g.length,r=new Array(n).fill('x'),c={};
+  for(let i=0;i<n;i++){if(g[i]===a[i])r[i]='g';else c[a[i]]=(c[a[i]]||0)+1;}
+  for(let i=0;i<n;i++)if(r[i]!=='g'&&c[g[i]]>0){r[i]='y';c[g[i]]--;}return r;}
+
+/* analytics (kiwisart.com only) */
+(function(){const ga=CFG.ga||TC.ga;if(ONSITE&&ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',ga);}})();
+
+/* keyboard */
+const KBR=['qwertyuiop','asdfghjkl','zxcvbnm'];
+let KB={press(){},del(){},enter(){},on(){return false;}};
+function buildKb(el){el.innerHTML='';
+  KBR.forEach((row,ri)=>{const d=document.createElement('div');d.className='kr';
+    if(ri===2){const b=document.createElement('button');b.type='button';b.className='ky wide go';b.id='bGo';b.textContent='Enter';b.onclick=()=>KB.enter();d.appendChild(b);}
+    row.split('').forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='ky';b.dataset.k=ch;b.textContent=ch;b.onclick=()=>KB.press(ch);d.appendChild(b);});
+    if(ri===2){const b=document.createElement('button');b.type='button';b.className='ky wide';b.textContent='⌫';b.setAttribute('aria-label','Delete');b.onclick=()=>KB.del();d.appendChild(b);}
+    el.appendChild(d);});}
+function paintKb(el,best){el.querySelectorAll('.ky[data-k]').forEach(b=>{const v=best[b.dataset.k];b.className='ky'+(v===3?' g':v===2?' y':v===1?' x':'');});}
+function kbBest(pairs){const best={};pairs.forEach(([g,a])=>{const m=grade(g,a);g.split('').forEach((ch,k)=>{const v={g:3,y:2,x:1}[m[k]];if(!best[ch]||best[ch]<v)best[ch]=v;});});return best;}
+document.addEventListener('keydown',e=>{if(!KB.on()||anyModal()||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  if(e.key==='Enter'){e.preventDefault();KB.enter();}else if(e.key==='Backspace'){e.preventDefault();KB.del();}else if(/^[a-zA-Z]$/.test(e.key))KB.press(e.key.toLowerCase());});
+function histChips(el,label,items){el.innerHTML='';const lab=document.createElement('span');lab.className='hl';lab.textContent=label;el.appendChild(lab);
+  items.forEach(it=>{const m=it.m||grade(it.w,it.a),w=document.createElement('span');w.className='hw'+(it.cls?' '+it.cls:'');it.w.split('').forEach((ch,k)=>{const i=document.createElement('i');i.className=m[k];i.textContent=ch;w.appendChild(i);});el.appendChild(w);});}
+
+/* supabase */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+async function postRow(table,row){if(!SB_URL)return 'off';try{const r=await sb(table,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(row)});if(r.ok||r.status===409)return 'ok';let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}return why||'fail';}catch(e){return 'offline';}}
+async function lbRows(table,q){if(!SB_URL)return null;try{const r=await sb(table+'?'+q);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+function lbTable(rows,cols){if(!rows)return '<p class="lbn" style="text-align:center">Leaderboard isn’t available right now.</p>';if(!rows.length)return '<p class="lbn" style="text-align:center">No scores yet. Be the first.</p>';
+  const me=getName().toLowerCase();return '<ol class="lbl">'+rows.slice(0,50).map((x,i)=>'<li'+(String(x.name).toLowerCase()===me&&me?' class="me"':'')+'><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(x.name)+'</span><span class="sc">'+cols(x)+'</span></li>').join('')+'</ol>';}
+
+/* share */
+async function shareText(txt,copied){track('share');try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast(copied||'Copied');}catch(e){toast('Could not copy');}}
+
+/* confetti */
+function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#f5a04c','#46bfae','#ee7aa9','#a78bea','#f2c94c','#5aa9ee','#6cc36c'];
+  for(let i=0;i<(n||60);i++){const e=document.createElement('i');e.className='cf1';e.style.left=Math.random()*100+'vw';e.style.background=cols[i%cols.length];e.style.animationDelay=Math.random()*.4+'s';e.style.animationDuration=1.4+Math.random()*1.2+'s';e.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(e);setTimeout(()=>e.remove(),3200);}}
+
+/* screens */
+/* juice: flip-reveal, floating labels, bursts. State is always saved before an effect starts, so skipping one loses nothing. */
+const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FX={t:null,fn:null,k:0,fast:false};
+function fxAfter(ms,fn){FX.fn=fn;if(FX.fast||ms<=0){fxFlush();return;}FX.t=setTimeout(fxFlush,ms);}
+function fxFlush(){clearTimeout(FX.t);FX.t=null;FX.k++;const f=FX.fn;FX.fn=null;if(f)f();}
+const fxBusy=()=>!!FX.fn;
+function fxLater(ms,fn){const k=FX.k;if(FX.fast)return;setTimeout(()=>{if(FX.k===k)fn();},ms);}
+function flipRow(cells,word,mask){const st=calm()?0:70;cells.forEach((e,c)=>{e.textContent=word[c];e.className='rc fxw';fxLater(c*st,()=>{e.className='rc '+mask[c]+' fxflip';});});return cells.length*st+(calm()?260:430);}
+function waveRow(cells){if(calm())return;cells.forEach((e,c)=>{e.style.animationDelay=c*55+'ms';e.classList.remove('fxflip');void e.offsetWidth;e.classList.add('fxwave');});setTimeout(()=>cells.forEach(e=>{e.style.animationDelay='';}),900);}
+function floatMsg(t,el,cls){if(!el||FX.fast)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fxf'+(cls?' '+cls:'');d.textContent=t;d.style.left=Math.min(window.innerWidth-70,Math.max(70,r.left+r.width/2))+'px';d.style.top=Math.max(40,r.top-6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
+function burst(el,list,n){if(!el||calm()||FX.fast)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<(n||10);i++){const p=document.createElement('i');p.className='fxp';p.textContent=list[i%list.length];const a=Math.random()*6.283,d=50+Math.random()*80;p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');p.style.animationDelay=Math.random()*.12+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),1300);}}
+function bump(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+const isHome=()=>document.body.classList.contains('welcoming');
+function firstHow(P0){if(!ls.get(P0+'seenhow',false)){ls.set(P0+'seenhow',true);openM('mHow');}}
+
+/* Shared flow for the 3D sports games (after lineup-family/core.js): daily levels on the home screen, one saved
+   state per day and level in the hub's format, the end card, posting a score and the leaderboard.
+   A game sets G = {P0, TABLE, LV:[{n,t,sub,col}], sub(lv,saved), open(lv,practice), fmtScore(putts), share()}. */
+let G=null;
+const keyOf=lv=>G.P0+DAY+'-'+lv;
+const savedOf=lv=>ls.get(keyOf(lv),null);
+function homeTiles(){const box=$('levels');box.innerHTML='';$('dateline').hidden=false;$('dateline').textContent='#'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  G.LV.forEach(L=>{const sv=savedOf(L.n),b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=L.n;const done=sv&&sv.st==='done';
+    b.innerHTML='<span>'+esc(L.t)+'<small>'+esc(G.sub(L,sv)||L.sub)+'</small></span>'+(done?'<span class="tick">✓</span>':'<span class="go">›</span>');b.onclick=()=>{track('level_open',{level:L.n});G.open(L.n,false);};box.appendChild(b);});
+  if(G.practice!==false){const b=document.createElement('button');b.type='button';b.className='wl';b.id='bPrac';b.style.background='var(--c1)';b.innerHTML='<span>Practice<small>New conditions every time</small></span><span class="go">›</span>';b.onclick=()=>G.open('hard',true);box.appendChild(b);}
+  const stk=ls.get(G.P0+'streak',{last:-9,count:0}),on=stk.last>=DAY-1&&stk.count>0;$('tStreak').hidden=!on;$('streak').textContent=stk.count;}
+function dayDone(){const stk=ls.get(G.P0+'streak',{last:-9,count:0});if(stk.last!==DAY)ls.set(G.P0+'streak',{last:DAY,count:stk.last===DAY-1?stk.count+1:1});}
+function goHome3(){closeM('mWin');homeTiles();showHome();}
+/* o: {eyebrow,title,big,badge,stats:[[value,label]],note,level,putts,secs,canPost} */
+let END=null;
+function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').textContent=o.title||'';$('wBig').textContent=o.big;$('wBadge').textContent=o.badge||'';$('wNote').textContent=o.note||'';$('wNote').hidden=!o.note;
+  $('wStats').innerHTML=(o.stats||[]).map(s=>'<div class="cstat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('');
+  const posted=ls.get(G.P0+'posted-'+DAY+'-'+o.level,false);$('gp').style.display=o.canPost&&!posted&&SB_URL?'':'none';$('nm').value=getName();$('postedNote').hidden=!(o.canPost&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
+  $('bWAgain').hidden=!o.again;if(o.again)$('bWAgain').textContent=o.again;const i=G.LV.findIndex(L=>L.n===o.level),nx=o.canPost?G.LV[i+1]:null;$('bNext').hidden=!nx;if(nx){$('bNext').textContent='Next: '+nx.t;$('bNext').onclick=()=>{closeM('mWin');G.open(nx.n,false);};}
+  openM('mWin');}
+function bindShell(){
+  $('bPost').onclick=async function(){const o=END;if(!o)return;const name=cleanName($('nm').value);if(!name){toast('Type a name first');return;}setName(name);this.disabled=true;
+    const r=await postRow(G.TABLE,{day:DAY,level:o.level,name,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))});
+    if(r==='ok'){ls.set(G.P0+'posted-'+DAY+'-'+o.level,true);$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+name+'.';track('post_score');}
+    else toast(r==='offline'?'Offline – try again later':r&&r!=='fail'?'Could not post: '+r:'Could not post right now',2600);this.disabled=false;};
+  let lbLv='easy';const openLb=async lv=>{lbLv=lv||lbLv;openM('mLb');$('lbLv').innerHTML=G.LV.map(L=>'<button type="button" class="'+(L.n===lbLv?'on':'')+'" data-l="'+L.n+'">'+esc(L.t)+'</button>').join('');$('lbLv').querySelectorAll('button').forEach(b=>b.onclick=()=>openLb(b.dataset.l));
+    $('lbBody').innerHTML='<p class="lbn" style="text-align:center">Loading…</p>';const rows=await lbRows(G.TABLE,'select=name,putts,secs&day=eq.'+DAY+'&level=eq.'+lbLv+'&order=putts.asc,secs.asc&limit=50');$('lbBody').innerHTML=lbTable(rows,x=>'<b>'+esc(G.fmtScore(x.putts,lbLv))+'</b>');};
+  $('bLb').onclick=()=>openLb();$('bLbOpen').onclick=()=>{closeM('mWin');openLb(END&&END.level);};
+  $('bHow').onclick=$('bHelp').onclick=()=>openM('mHow');$('bBack').onclick=$('bWHome').onclick=()=>{if(G.leave)G.leave();goHome3();};
+  $('bShare').onclick=()=>shareText(G.share(),'Result copied');$('bWAgain').onclick=()=>{closeM('mWin');if(G.again)G.again();};
+  $('bSeeBoard').onclick=()=>{closeM('mWin');window.scrollTo(0,0);};$('bRes').onclick=()=>{if(END)openM('mWin');};}
+function cvSize(ratio,maxW){const w=Math.max(260,Math.min(document.documentElement.clientWidth-16,maxW||420)-4);return [w,Math.round(w*(ratio||.8))];}
+
+/* Ski Jump: rules and flight physics. Pure functions; the page and the node checks share them.
+   x = metres out from the take-off edge, y = height (0 at the edge). Fixed steps, so a jump always replays the same. */
+const SJ=(function(){
+  function rng(s){s=(s>>>0)||7;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const HILL={easy:{t:'Normal hill',K:70,kl:.0021,v0:23.2,ppm:2,gust:1.2,info:2},medium:{t:'Large hill',K:95,kl:.00318,v0:25.3,ppm:2,gust:2,info:1},hard:{t:'Big air',K:125,kl:.00362,v0:27.2,ppm:1.8,gust:2.8,info:1},insane:{t:'Ski flying',K:185,kl:.00408,v0:29.6,ppm:1.2,gust:3.4,info:0}};
+  /* landing hill: the slope steepens to 35 degrees, holds to the K point, then runs out flat */
+  function hill(K){const N=Math.ceil(K*2.1),ys=[0],b=[];let y=-2.4;for(let x=0;x<=N;x++){const u=x/K,ang=(u<.32?6+29*(u/.32):u<1?35:Math.max(0,35*(1-(u-1)/.62)))*Math.PI/180;b.push(ang);ys[x]=y;y-=Math.tan(ang);}
+    const at=x=>{const i=Math.max(0,Math.min(N-1,Math.floor(x))),f=Math.max(0,Math.min(1,x-i));return ys[i]+(ys[i+1]-ys[i])*f;},slope=x=>b[Math.max(0,Math.min(N,Math.round(x)))];
+    const S=[0];for(let x=1;x<=N;x++)S[x]=S[x-1]+Math.hypot(1,ys[x]-ys[x-1]);const along=x=>{const i=Math.max(0,Math.min(N-1,Math.floor(x)));return S[i]+(S[i+1]-S[i])*(x-i);};
+    let xk=0;while(along(xk)<K&&xk<N)xk+=.25;return {K,N,at,slope,along,xk};}
+  /* the day's air: head wind (+) or tail wind (-) in three stretches of the flight, the same for both jumps */
+  function day(seed,lv){const H=HILL[lv],R=rng(seed*11+{easy:1,medium:2,hard:3,insane:4}[lv]);R();const z=[0,1,2].map(i=>+((R()*2-1)*H.gust+(lv==='easy'?.6:0)).toFixed(1));
+    return {lv,H,wind:z,hill:hill(H.K)};}
+  const windAt=(D,x)=>{const u=Math.max(0,Math.min(.999,x/(D.hill.xk*1.08)))*2,i=Math.min(1,Math.floor(u)),f=u-i,e=f*f*(3-2*f);return D.wind[i]+(D.wind[i+1]-D.wind[i])*e;};
+  const best=w=>Math.max(.42,Math.min(.93,.66+w*.045));                 // the lean that flies best in a head wind of w m/s
+  /* state of one jump. Call step(st, lean, held) every 1/120 s. */
+  function start(D,err){const H=D.H,q=Math.max(0,1-Math.abs(err)/.17),early=err<0?Math.min(1,-err/.3):0;                    // err: seconds early (-) or late (+) at the edge
+    return {x:0,y:0,vx:H.v0*(1-.035*early)*Math.cos(-.19),vy:H.v0*Math.sin(-.19)+.35+2.75*q-(err>0?Math.min(1.4,err*7):0),t:0,q,lean:.5,air:true,sum:0,n:0,stall:0,landed:false,tele:null,rel:null,lift:0,trace:[]};}
+  function step(D,s,lean,held){const dt=1/120;if(!s.air)return s;s.t+=dt;s.lean+=(Math.max(0,Math.min(1,lean))-s.lean)*Math.min(1,dt*9);
+    if(!held&&s.rel==null)s.rel=s.t;                                         // let go: stand up for the landing
+    const w=windAt(D,s.x),L0=best(w),L=s.rel!=null?Math.max(.15,s.lean-(s.t-s.rel)*2.2):s.lean,d=L-L0,rvx=s.vx+w,rvy=s.vy,v2=rvx*rvx+rvy*rvy,v=Math.sqrt(v2);
+    let cl=Math.max(.08,1-(d/.3)*(d/.3)),cd=.42+2.1*d*d+(L<.3?.5:0);if(d>.24){s.stall+=dt;cl*=Math.max(.2,1-(d-.24)*5);}else s.stall=Math.max(0,s.stall-dt*.5);
+    const kl=D.H.kl*cl,kd=.0034*cd;s.vx+=(-kd*v*rvx-kl*v*rvy)*dt;s.vy+=(-9.81-kd*v*rvy+kl*v*rvx)*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.lift=cl;s.L0=L0;if(s.rel==null){s.sum+=Math.abs(d);s.n++;}
+    if((s.trace.length<400)&&Math.round(s.t*120)%6===0)s.trace.push([s.x,s.y,L]);
+    const g=D.hill.at(s.x);if(s.y<=g+.25){s.y=g+.25;s.air=false;s.landed=true;const lead=s.rel==null?-1:s.t-s.rel;s.tele=lead;s.dist=Math.round(D.hill.along(s.x)*2)/2;
+      s.fall=s.stall>.55||(lead<0&&L>.78);s.style=score(s,D);}
+    return s;}
+  function score(s,D){const steady=Math.max(0,1-(s.n?s.sum/s.n:.3)/.22),lead=s.tele,tele=lead<0?0:lead<.12?.35:lead<=.65?1:Math.max(.3,1-(lead-.65)*1.6);
+    const one=s.fall?7.5:Math.min(20,10.5+5.5*steady+3.5*tele+.5*s.q);return Math.round(one*2)/2*3;}
+  const points=(D,s)=>Math.max(0,Math.round((60+(s.dist-D.H.K)*D.H.ppm+s.style)*10)/10);
+  /* a jumper who knows the wind: best possible, for setting the target */
+  function auto(D,slack){let s=start(D,0);slack=slack||0;for(let i=0;i<120*14&&s.air;i++){const g=D.hill.at(s.x),hgt=s.y-g,held=!(hgt<Math.max(2.2,-s.vy*.33));step(D,s,best(windAt(D,s.x))+slack,held);}return s;}
+  function target(D){const a=auto(D,0),mx=points(D,a)*2;return {max:mx,need:Math.round(mx*{easy:.7,medium:.74,hard:.77,insane:.78}[D.lv]),far:a.dist};}
+  return {HILL,hill,day,windAt,best,start,step,points,auto,target,rng};
+})();
+if(typeof module!=='undefined')module.exports=SJ;
+
+/* Ski Jump: the page. Two jumps a day on the same hill in the same air. Tap to go, press and hold at the edge, slide to lean, let go to land. */
+G={P0:'kskj1-',TABLE:'skijump_scores',LV:['easy','medium','hard','insane'].map(n=>({n,t:SJ.HILL[n].t,sub:'K'+SJ.HILL[n].K+' · '+(SJ.HILL[n].info===2?'wind shown':SJ.HILL[n].info===1?'flags only':'read the flags')})),
+  sub:(L,sv)=>sv&&sv.st==='done'?sv.total.toFixed(1)+' pts · '+sv.res.map(r=>r.dist+' m').join(', '):sv&&sv.res&&sv.res.length?'One jump done · '+sv.res[0].dist+' m':'',
+  fmtScore:p=>((5000-p)/10).toFixed(1)+' pts',open:openLevel,again:()=>openLevel('medium',true),leave:()=>{save();},share:()=>shareTxt()};
+let S=null,J3=null,ph='idle',J=null,held=false,leanIn=.5,py0=0,l0=.5,tRun=0,pressAt=null,acc=0,endT=0;
+function save(){if(S&&!S.prac)ls.set(keyOf(S.lv),{st:S.st,res:S.res,total:S.res.reduce((a,r)=>a+r.pts,0)});}
+function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv);S={lv,prac:!!prac,seed,D:SJ.day(seed,lv),res:sv&&sv.res||[],st:sv&&sv.st||'play'};S.T=SJ.target(S.D);
+  $('dayChip').textContent=(prac?'Practice · ':'')+S.D.H.t+(prac?'':' · #'+(DAY+1));showGame();scene();ready();firstHow(G.P0);if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);}
+function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
+function hud(){const n=S.res.length;$('gJump').textContent=Math.min(2,n+(S.st==='play'?1:0))+' / 2';$('gPts').textContent=S.res.reduce((a,r)=>a+r.pts,0).toFixed(1);$('gNeed').textContent=S.T.need;$('bRes').hidden=S.st!=='done';
+  const w=S.D.wind,inf=S.D.H.info;$('wind').innerHTML=['Top','Middle','Landing'].map((t,i)=>'<span><i>'+t+'</i><b class="'+(w[i]>.25?'hd':w[i]<-.25?'tl':'')+'">'+(inf===2?(w[i]>0?'Head ':'Tail ')+Math.abs(w[i]).toFixed(1):inf===1?(Math.abs(w[i])<.4?'Calm':(w[i]>0?'Head':'Tail')+(Math.abs(w[i])>1.6?' strong':'')):'?')+'</b></span>').join('');}
+function ready(){ph=S.st==='play'?'ready':'over';J=null;held=false;hud();pose('bar',0);place(-1);$('pad').textContent=S.st==='play'?'TAP TO GO':'';$('pad').disabled=S.st!=='play';$('lean').hidden=true;$('big').className='g3big';
+  if(S.st==='play')setMsg(S.res.length?'Second jump. Same hill, same air: use what you learned.':'Tap to push off. Press and hold at the edge to jump, slide up to lean forward, let go to land.');camSnap();}
+/* ---------- scene ---------- */
+const HP=x=>S.D.hill.at(x);
+function inrun(s){/* s metres back up the track from the edge -> [y, zBack] */let y=0,z=0;const n=Math.ceil(s*2);for(let i=0;i<n;i++){const u=i/2,a=-.19+(.63+.19)*Math.min(1,u/24)*Math.min(1,u/24)*(3-2*Math.min(1,u/24));y+=Math.sin(a)*.5;z+=Math.cos(a)*.5;}return [y,z];}
+function scene(){const cv=$('cv');if(!window.S3D){setMsg('3D could not load. Check your connection and reload.','warn');return;}const [w,h]=cvSize(.76);
+  if(!J3){J3={st:S3D.stage(cv,{bloom:.12,live:()=>!isHome()&&J3&&ph!=='idle'&&ph!=='over'}),key:''};J3.st.tick=tick;bind();window.addEventListener('resize',()=>{if(J3.st.cam){const [w,h]=cvSize(.76);J3.st.size(w,h);}});}
+  const key=S.lv+'|'+S.seed;if(J3.key!==key){const T=THREE,sc=new T.Scene(),Hl=S.D.hill,K=Hl.K,R=S3D.rng(S.seed+3),snowy=R()<.4;J3.key=key;
+    S3D.atmos(sc,J3.st,{az:-55,el:snowy?40:21,overcast:snowy,at:[0,HP(Hl.xk*.5),-Hl.xk*.5],box:Math.max(60,K*.9),ground:0xdfe8f2,seed:S.seed,fogNear:snowy?90:260,fogFar:snowy?520:1500,sunPower:2.6});S3D.lens(cv.parentNode);
+    const snowM=(rep,rough)=>new T.MeshStandardMaterial({map:S3D.snow(rep,S.seed%9+2),bumpMap:S3D.tex(256,256,(x,W,H)=>{x.fillStyle='#808080';x.fillRect(0,0,W,H);S3D.noise(x,W,H,9000,['rgba(255,255,255,.4)','rgba(0,0,0,.4)'],2,5);},rep.map(v=>v*3)),bumpScale:.5,roughness:rough||.82,metalness:0,envMapIntensity:.7});
+    // landing hill as a ribbon that follows the profile, with wide banks either side
+    const strip=(half,dy,mat,x0,x1)=>{const pos=[],uv=[],idx=[];let n=0;for(let x=x0;x<=x1;x++){const y=HP(x)+dy,hw=typeof half==='function'?half(x):half;pos.push(-hw,y,-x,hw,y,-x);uv.push(0,x/20,1,x/20);if(x>x0){idx.push(n-2,n-1,n,n-1,n+1,n);}n+=2;}
+      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new T.Mesh(g,mat);m.receiveShadow=true;return m;};
+    sc.add(strip(x=>8+Math.min(10,x*.09),0,snowM([3,1],.78),0,Hl.N));sc.add(strip(170,-.45,snowM([28,1],.9),-90,Hl.N));
+    const flatY=HP(Hl.N);sc.add(S3D.flat(600,500,snowM([40,34],.9),0,flatY-.4,-(Hl.N+245)));
+    // distance lines, K line, side boards
+    for(let d=Math.ceil(K*.5/10)*10;d<=K*1.25;d+=10){let x=0;while(Hl.along(x)<d&&x<Hl.N)x+=.5;const hw=8+Math.min(10,x*.09),isK=Math.abs(d-K)<5;const ln=S3D.box(hw*2,.03,isK?.5:.22,S3D.bas(isK?0xd62828:0x1f5fbf),0,HP(x)+.05,-x);ln.rotation.x=Hl.slope(x);ln.castShadow=false;sc.add(ln);const lb=S3D.label(String(d),{px:54,w:3.2,color:isK?'#ff6b6b':'#ffffff'});lb.position.set(hw+2.2,HP(x)+1.6,-x);sc.add(lb);}
+    [-1,1].forEach(s=>{for(let x=4;x<Hl.N-6;x+=6){const hw=8+Math.min(10,x*.09),b=S3D.box(.18,.9,6.2,S3D.std(s*x%12<6?0x1f5fbf:0xf4f4f0,{roughness:.6}),s*(hw+.4),HP(x+3)+.4,-(x+3));b.rotation.x=Hl.slope(x+3);sc.add(b);}});
+    // inrun, tower and start house
+    const tm=S3D.std(0xdfe9f5,{roughness:.35}),steel=S3D.std(0x5d6776,{roughness:.6,metalness:.3});let prev=[0,0];for(let s2=3;s2<=78;s2+=3){const p=inrun(s2),mid=[(p[0]+prev[0])/2,(p[1]+prev[1])/2],a=Math.atan2(p[0]-prev[0],p[1]-prev[1]),len=Math.hypot(p[0]-prev[0],p[1]-prev[1]);
+      const seg=S3D.box(3.2,.5,len+.05,tm,0,mid[0]-.25,mid[1]);seg.rotation.x=-a;sc.add(seg);[-1,1].forEach(q=>{const r=S3D.box(.1,.9,len+.05,steel,q*1.65,mid[0]+.2,mid[1]);r.rotation.x=-a;sc.add(r);const tr=S3D.box(.12,.02,len+.05,S3D.bas(0x8fc0f0),q*.32,mid[0]+.012,mid[1]);tr.rotation.x=-a;tr.castShadow=false;sc.add(tr);});
+      if(s2%12===0){const gh=mid[0]-(HP(0)-6);sc.add(S3D.box(.5,gh+12,.5,steel,-1.4,mid[0]-(gh+12)/2,mid[1]));sc.add(S3D.box(.5,gh+12,.5,steel,1.4,mid[0]-(gh+12)/2,mid[1]));}prev=p;}
+    const top=inrun(78);sc.add(S3D.box(5,3,4,S3D.std(0x9c2f2f,{roughness:.8}),0,top[0]+3.4,top[1]+9));sc.add(S3D.box(5.6,.3,4.6,S3D.std(0x2b2f38),0,top[0]+5,top[1]+9));sc.add(S3D.box(3.4,.4,10,S3D.std(0xcfd6de),0,top[0]+1.5,top[1]+4));
+    sc.add(S3D.box(5,HP(0)*-1+3,4.5,S3D.std(0xcfd6de,{roughness:.9}),0,HP(0)/2-1.2,2.2));
+    // trees, mountains, stands at the outrun, judges' tower
+    for(let i=0;i<110;i++){const x=-70+R()*(Hl.N+60),s=R()<.5?-1:1,off=24+R()*110,t=S3D.tree(7+R()*9,[0x244c33,0x2d5a3c,0x1f4530][i%3],i);t.position.set(s*off,(x<0?HP(0)+.3*-x*.0:HP(Math.max(0,x)))-.5,-x);if(x<0)t.position.y=HP(0)+(-x)*.55-.5;sc.add(t);
+      if(i%3===0){const c=new T.Mesh(new T.CylinderGeometry(0,1.6+R()*2,1.2,7),S3D.std(0xf4f8fd,{roughness:.9}));c.position.set(t.position.x,t.position.y+(7+R()*4),t.position.z);sc.add(c);}}
+    for(let i=0;i<9;i++){const r=160+R()*120,hh=140+R()*190,m=new T.Mesh(new T.CylinderGeometry(0,r,hh,7),S3D.std(0x7d8ea3,{roughness:1,flatShading:true}));const a=-1.2+i*.3+R()*.1,dd=620+R()*260;m.position.set(Math.sin(a)*dd,flatY+hh/2-30,-Hl.N*.6-Math.cos(a)*dd);m.castShadow=false;sc.add(m);
+      const cap=new T.Mesh(new T.CylinderGeometry(0,r*.42,hh*.42,7),S3D.std(0xf6f9fc,{roughness:.9,flatShading:true}));cap.position.set(m.position.x,m.position.y+hh*.29+.5,m.position.z);cap.castShadow=false;sc.add(cap);}
+    const ft=S3D.fans(S.seed+4,false,.3);[-1,1].forEach(s=>{const st=S3D.stand(70,{rows:7,ft,roof:false});st.position.set(s*34,flatY-.4,-(Hl.N-28));st.rotation.y=-s*Math.PI/2;sc.add(st);const b=S3D.boards(70,1.2,S.seed+s);b.position.set(s*27,flatY+.3,-(Hl.N-28));b.rotation.y=-s*Math.PI/2;sc.add(b);});
+    const fin=S3D.boards(46,2.2,S.seed+9);fin.position.set(0,flatY+6,-(Hl.N+18));sc.add(fin);[-23,23].forEach(x=>sc.add(S3D.cyl(.3,.3,7.5,steel,x,flatY+3.4,-(Hl.N+18),8)));
+    sc.add(S3D.box(5,14,5,S3D.std(0x7a5a3a,{roughness:.9}),-(26),HP(Hl.xk*.8)+7,-Hl.xk*.8));sc.add(S3D.box(6,.4,6,S3D.std(0x2b2f38),-26,HP(Hl.xk*.8)+14.2,-Hl.xk*.8));
+    // wind flags beside the three stretches of the flight
+    J3.flags=[.16,.5,.86].map((u,i)=>{const x=u*Hl.xk*1.08,g=new T.Group(),hw=8+Math.min(10,x*.09);g.position.set(hw+3.5,HP(x),-x);g.add(S3D.cyl(.07,.09,6.5,steel,0,3.25,0,8));const f=new T.Mesh(new T.PlaneGeometry(1,.9),S3D.std(0xff5a1f,{side:T.DoubleSide,roughness:.9}));f.position.set(0,6,.5);f.rotation.y=Math.PI/2;const fg=new T.Group();fg.position.set(0,0,0);fg.add(f);g.add(fg);g.userData={fg,f,w:S.D.wind[i]};sc.add(g);return g;});
+    if(snowy){J3.snow=S3D.fall(1400,[-40,0,-60],[40,45,30],{size:.35,opacity:.85});sc.add(J3.snow);}else J3.snow=null;
+    // the jumper
+    const suit=[0xd62828,0x1f5fbf,0xf2b705,0x2f9e5b][S.seed%4],p=S3D.person({h:1.78,suit,helmet:0xf4f4f0,goggles:0x20242c,gloves:0x17191d,boots:0x17191d,seed:S.seed%7+1,num:S.seed%60+1,numCol:'#141414'});
+    [p.userData.footL,p.userData.footR].forEach((f,i)=>{const sk=S3D.box(.115,.025,2.5,S3D.std(i?0xf2b705:0xf2b705,{roughness:.4}),0,-.05,-.55);sk.userData.ski=1;f.add(sk);});
+    const rig=new T.Group();rig.add(p);sc.add(rig);J3.rig=rig;J3.p=p;J3.trail=new T.Group();sc.add(J3.trail);
+    const cam=new T.PerspectiveCamera(42,w/h,.2,2600);J3.st.scene=sc;J3.st.cam=cam;J3.cs={p:[0,0,0],l:[0,0,-1]};J3.top=top;}
+  J3.st.size(w,h);}
+const P=(u,o)=>{for(const k in o){const r=u[k].rotation;r.set(o[k][0],o[k][1]||0,o[k][2]||0);}};
+/* body shapes: on the bar, the inrun tuck, flight (lean 0..1), the telemark landing, standing up, and a fall */
+function pose(name,L,t){const p=J3&&J3.p;if(!p)return;const u=p.userData;p.rotation.set(0,0,0);p.position.set(0,0,0);[u.footL,u.footR].forEach(f=>f.rotation.set(0,0,0));u.hips.position.y=u.h*.525;u.spine.position.y=u.h*.55;
+  if(name==='bar')P(u,{hipL:[-1.45],hipR:[-1.45],kneeL:[1.5],kneeR:[1.5],spine:[-.5],shL:[-.4,0,-.1],shR:[-.4,0,.1],elL:[-.6],elR:[-.6],head:[.2]});
+  else if(name==='tuck'){P(u,{hipL:[-2.05],hipR:[-2.05],kneeL:[2.3],kneeR:[2.3],spine:[-1.35],shL:[1.5,0,-.15],shR:[1.5,0,.15],elL:[-.1],elR:[-.1],head:[.9]});u.hips.position.y=u.h*.3;u.spine.position.y=u.h*.325;}
+  else if(name==='fly'){const a=.35+L*.95;p.rotation.x=-a;P(u,{hipL:[.12-.1*L,0,-.1],hipR:[.12-.1*L,0,.1],kneeL:[.05],kneeR:[.05],spine:[-.12-.12*L],shL:[.35,0,-.28],shR:[.35,0,.28],elL:[-.1],elR:[-.1],head:[.75]});u.footL.rotation.set(.85+L*.35,.26,0);u.footR.rotation.set(.85+L*.35,-.26,0);}
+  else if(name==='tele')P(u,{hipL:[-.95],hipR:[.25],kneeL:[1.2],kneeR:[1.25],spine:[-.25],shL:[0,0,-1.25],shR:[0,0,1.25],elL:[0],elR:[0],head:[.2]}),u.hips.position.y=u.h*.42,u.spine.position.y=u.h*.445;
+  else if(name==='stand')P(u,{hipL:[-.3],hipR:[-.3],kneeL:[.5],kneeR:[.5],spine:[-.1],shL:[-2.6,0,-.4],shR:[-2.6,0,.4],elL:[-.2],elR:[-.2],head:[0]});
+  else if(name==='fall'){p.rotation.set(-1.4,0,(t||0)*5);P(u,{hipL:[-.6,0,-.5],hipR:[.4,0,.5],kneeL:[1.2],kneeR:[.6],spine:[-.4],shL:[-2,0,-1],shR:[1,0,1],elL:[-1],elR:[-1],head:[.3]});}}
+/* where the jumper is: s<0 = on the inrun (metres back from the edge), else flight/landing coordinates */
+function place(s,x,y,ang){const r=J3&&J3.rig;if(!r)return;if(s<0||x==null){const q=inrun(s<0?(ph==='ready'||ph==='over'?70:-s):0),a=-.19+(.82)*Math.min(1,(s<0?(ph==='ready'||ph==='over'?70:-s):0)/24);r.position.set(0,q[0]+.02,q[1]);r.rotation.set(-Math.min(.63,Math.max(-.19,a)),0,0);}else{r.position.set(0,y,-x);r.rotation.set(ang||0,0,0);}J3.st.dirty=true;}
+function camSnap(){if(!J3||!J3.st.cam)return;const r=J3.rig.position,b=inrun(76);J3.cs={p:[2.4,b[0]+2.6,b[1]],l:[0,r.y-1.5,r.z-9]};camSet();}
+function camSet(){const c=J3.st.cam,s=J3.cs;c.position.set(s.p[0],s.p[1],s.p[2]);c.lookAt(s.l[0],s.l[1],s.l[2]);J3.st.dirty=true;}
+function camFollow(tp,tl,dt,rate){const e=1-Math.exp(-dt*rate);for(let i=0;i<3;i++){J3.cs.p[i]+=(tp[i]-J3.cs.p[i])*e;J3.cs.l[i]+=(tl[i]-J3.cs.l[i])*e;}camSet();}
+const RUN=2.7;
+function go(){if(!S||S.st!=='play'||ph!=='ready')return;ph='run';tRun=0;pressAt=null;held=false;leanIn=.5;$('pad').textContent='PRESS AND HOLD AT THE EDGE';setMsg('Wait for the edge…');S3D.clear(J3.trail);track('jump_start',{level:S.lv});}
+function press(y){if(ph==='ready'){go();return;}if(ph==='run'&&pressAt==null){pressAt=tRun;held=true;py0=y;l0=.5;leanIn=.5;}else if(ph==='fly'){held=true;py0=y;l0=leanIn;}}
+function move(y){if(held&&(ph==='fly'||ph==='run'))leanIn=Math.max(0,Math.min(1,l0+(py0-y)/150));}
+function release(){if(ph==='fly'||ph==='run')held=false;}
+function takeoff(){const err=pressAt==null?.3:pressAt-RUN;J=SJ.start(S.D,Math.max(-.6,Math.min(.35,err)));if(pressAt==null)held=false;ph='fly';acc=0;$('lean').hidden=false;$('pad').textContent=held?'SLIDE UP = LEAN · LET GO TO LAND':'TOO LATE!';
+  const q=J.q;$('big').textContent=q>.85?'Perfect take-off!':q>.5?'Good take-off':err<0?'Early':'Late';$('big').className='g3big on'+(q>.5?'':' no');setTimeout(()=>{if(ph==='fly')$('big').className='g3big';},700);}
+function tick(dt,now){if(!S||!J3.rig)return;if(J3.snow)J3.snow.step(dt,-S.D.wind[1]*2,3.2);
+  J3.flags.forEach((g,i)=>{const w=g.userData.w,inf=S.D.H.info,len=inf===0?2.2:1.2+Math.abs(w)*1.3;g.userData.f.scale.x=len;g.userData.f.position.z=(w>=0?1:-1)*len/2;g.userData.fg.rotation.x=Math.sin(now/160+i)*.06*(1+Math.abs(w));});
+  if(ph==='run'){tRun+=dt;const u=Math.min(1,tRun/RUN),s=70*(1-u*u);pose('tuck');if(pressAt!=null){const g=Math.min(1,(tRun-pressAt)/.18);P(J3.p.userData,{hipL:[-2.05+1.6*g],hipR:[-2.05+1.6*g],kneeL:[2.3-2*g],kneeR:[2.3-2*g],spine:[-1.35+.9*g]});J3.p.userData.hips.position.y=J3.p.userData.h*(.3+.225*g);J3.p.userData.spine.position.y=J3.p.userData.h*(.325+.225*g);}
+    ph='run';const q=inrun(s),a=-.19+.82*Math.min(1,s/24);J3.rig.position.set(0,q[0]+.02,q[1]);J3.rig.rotation.set(-Math.min(.63,a),0,0);{const b=inrun(s+7);camFollow([2.2,b[0]+2.5,b[1]],[0,q[0]-.6,q[1]-9],dt,7);}
+    if(pressAt!=null&&pressAt<RUN-.6){pressAt=null;held=false;}                              // far too early: ignored, press again
+    if(tRun>=RUN+.02&&(pressAt!=null||tRun>=RUN+.3))takeoff();return;}
+  if(ph==='fly'){acc+=dt;let n=0;while(acc>=1/120&&J.air&&n++<12){acc-=1/120;SJ.step(S.D,J,leanIn,held);}
+    const L=J.rel!=null?Math.max(.15,J.lean-(J.t-J.rel)*2.2):J.lean,pa=Math.atan2(J.vy,J.vx);
+    if(J.air){pose(J.rel!=null&&J.t-J.rel>.12?'tele':'fly',L);J3.p.rotation.x+=J.rel!=null&&J.t-J.rel>.12?-pa*.5:0;place(0,J.x,J.y,pa*.35);if(Math.round(J.t*30)%2===0){const d=S3D.ball(.09,S3D.bas(0xff5a1f));d.position.set(0,J.y+.9,-J.x);d.castShadow=false;J3.trail.add(d);}
+      camFollow([5.5,J.y+2.6,-J.x+9.5],[0,J.y-1.2,-J.x-9],dt,7);
+      $('leanI').style.bottom=(J.lean*100)+'%';const lf=$('liftI');lf.style.height=Math.round(J.lift*100)+'%';$('gDist').textContent=Math.round(S.D.hill.along(J.x))+' m';
+      const sb=$('leanB');if(S.D.H.info===2){sb.hidden=false;sb.style.bottom=((J.L0||.6)-.1)*100+'%';}else sb.hidden=true;$('pad').textContent=held?'SLIDE UP = LEAN · LET GO TO LAND':J.rel!=null?'LANDING…':'PRESS AND HOLD';}
+    else{ph='out';endT=0;landed();}return;}
+  if(ph==='out'){endT+=dt;const sl=S.D.hill.slope(J.x),v=Math.max(0,22-endT*9);J.x=Math.min(S.D.hill.N-4,J.x+v*dt);J.y=HP(J.x)+.25;if(J.fall){pose('fall',0,endT);place(0,J.x,J.y+.2,0);}else{pose(endT<.9?'tele':'stand');place(0,J.x,J.y,-sl*.9);}
+    camFollow([7.5,J.y+2.2,-J.x-5],[0,J.y+.9,-J.x],dt,3);if(endT>2.6){ph='wait';next();}}}
+function landed(){const pts=SJ.points(S.D,J);J.pts=pts;S.res.push({dist:J.dist,style:J.style,pts,fall:J.fall,q:+J.q.toFixed(2)});if(S.res.length>=2)S.st='done';save();if(S.st==='done'&&!S.prac)dayDone();hud();$('lean').hidden=true;$('gDist').textContent=J.dist+' m';
+  const big=$('big');big.textContent=J.fall?'Fall! '+J.dist+' m':J.dist+' m';big.className='g3big on'+(J.fall?' no':J.dist>=S.D.H.K?'':' blue');if(!J.fall&&J.dist>=S.D.H.K&&!calm())confetti(40);
+  const why=J.fall?(J.stall>.55?'You leaned too far forward and the skis stalled.':'You landed still stretched out. Let go a moment before the snow.'):J.tele<0?'':J.tele<.12?'Late landing prep: let go a little earlier.':J.tele>.65?'You stood up early and lost some flight.':'Clean telemark.';
+  setMsg(J.dist+' m · style '+J.style+' · '+pts.toFixed(1)+' points. '+why,J.fall?'warn':'good');$('pad').textContent='';}
+function next(){$('big').className='g3big';if(S.st==='done'){ph='over';finish(false);}else ready();}
+function finish(quiet){const tot=S.res.reduce((a,r)=>a+r.pts,0),ok=tot>=S.T.need;ph='over';hud();if(!quiet){track('level_done',{level:S.lv,pts:Math.round(tot)});if(ok&&!calm())confetti(70);}
+  const best=ls.get(G.P0+'best-'+S.lv,0);if(!S.prac&&tot>best)ls.set(G.P0+'best-'+S.lv,tot);const w=S.D.wind;
+  endCard({eyebrow:(S.prac?'Practice · ':'')+S.D.H.t+' · #'+(DAY+1),title:ok?(tot>=S.T.max*.9?'Hill record pace!':'On the podium'):'Short of the mark',big:tot.toFixed(1),badge:ok?'Points · target '+S.T.need:'Needed '+S.T.need,
+    stats:S.res.map((r,i)=>[r.dist+' m','Jump '+(i+1)+(r.fall?' (fall)':'')]).concat([[S.T.far+' m','Best possible']]),note:'Wind today: '+['top','middle','landing'].map((t,i)=>t+' '+(Math.abs(w[i])<.3?'calm':(w[i]>0?'head ':'tail ')+Math.abs(w[i]).toFixed(1))).join(', ')+'. Lean further into a head wind, less in a tail wind.',
+    level:S.lv,putts:5000-Math.round(tot*10),secs:30,canPost:!S.prac,again:'Practice hill'});}
+function shareTxt(){const tot=S.res.reduce((a,r)=>a+r.pts,0);return `Ski Jump ⛷️ ${S.prac?'practice':'#'+(DAY+1)} ${S.D.H.t}\n${S.res.map(r=>r.dist+' m'+(r.fall?' 💥':'')).join(' + ')} = ${tot.toFixed(1)} pts${tot>=S.T.need?' ✅':''}\nTime the take-off, ride the wind. https://kiwisart.com/skijump/`;}
+function bind(){const both=[$('cv'),$('pad')];both.forEach(el=>{el.addEventListener('pointerdown',e=>{if(!S||S.st!=='play')return;e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}press(e.clientY);});
+    el.addEventListener('pointermove',e=>{if(held){e.preventDefault();move(e.clientY);}});el.addEventListener('pointerup',e=>release());el.addEventListener('pointercancel',e=>release());});
+  let kd=false;document.addEventListener('keydown',e=>{if(!S||S.st!=='play'||isHome()||anyModal())return;if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!kd){kd=true;press(0);py0=0;}}else if(e.key==='ArrowUp'){e.preventDefault();leanIn=Math.min(1,leanIn+.04);l0=leanIn;py0=0;}else if(e.key==='ArrowDown'){e.preventDefault();leanIn=Math.max(0,leanIn-.04);l0=leanIn;py0=0;}});
+  document.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){kd=false;release();}});}
+bindShell();homeTiles();
+window.__g={get S(){return S;},get J(){return J;},get ph(){return ph;},SJ,press,move,release,go,get tRun(){return tRun;},RUN,open:openLevel,get J3(){return J3;}};
+
+})();
+</script>
+<script src="/games/app.js"></script>
+<script src="/names.js"></script>
+</body></html>
