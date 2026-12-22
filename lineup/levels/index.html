@@ -299,7 +299,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
   <div class="cstats"><div class="cstat"><b id="wUsed">0</b><span>Guesses</span></div><div class="cstat"><b id="wTime">0:00</b><span>Time</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div></div>
   <p class="wnext" id="wNext"></p>
   <div class="acts"><button class="btn primary" id="bNext" type="button">Next level</button><button class="btn" id="bRetry" type="button">Replay</button>
-    <button class="btn" id="bShare" type="button">Share</button><button class="btn" id="bWHome" type="button">All levels</button></div>
+    <button class="btn" id="bShare" type="button">Share</button><button class="btn" id="bSeeBoard" type="button">👀 See the board</button><button class="btn" id="bWHome" type="button">All levels</button></div>
   <div class="ad" id="ad3"></div></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
@@ -397,7 +397,7 @@ const LVS=[null,
  {t:'Beat the Clock',bank:'hard', gv:1,s3:14,s2:19,a:'#ef6a6a',b:'#f5a04c',nw:'Five minutes on the clock.',clock:300},
  {t:'Master',       bank:'insane',gv:0,s3:17,s2:22,a:'#f2b705',b:'#f5a04c',nw:'6×6, no gold letters, 28 guesses.',cap:28}];
 const TOP=LVS.length-1;
-let S=null,typed=[],busy=false,timerT=null;
+let S=null,typed=[],busy=false,timerT=null,viewRow=-1;
 const prog=()=>ls.get(P0+'p',{top:1,stars:{}});
 const NN=()=>S.p.w.length,L=()=>LVS[S.lvl];
 function bxOf(r,c){const n=NN();return n===4?(r>>1)*2+(c>>1):n===6?(r>>1)*2+Math.floor(c/3):-1;}
@@ -422,7 +422,7 @@ function renderHome(){const p=prog(),box=$('lvGrid');box.innerHTML='';let tot=0;
   const run=ls.get(P0+'run',null);$('bResume').hidden=!(run&&run.st==='play'&&run.used>0);if(!$('bResume').hidden)$('bResume').textContent='Resume level '+run.lvl+' ›';}
 function startLevel(i,resume){const run=ls.get(P0+'run',null);
   if(resume&&run&&run.st==='play')S=run;else S=fresh(i);
-  const f=firstOpen(S.row||0);S.row=f<0?0:f;freshTyped();applyLook();showGame();build();
+  viewRow=-1;const f=firstOpen(S.row||0);S.row=f<0?0:f;freshTyped();applyLook();showGame();build();
   if(!resume||!S.used)intro();else tick();track('level_start',{level:S.lvl});}
 function applyLook(){const c=L();document.body.style.setProperty('--lvA',c.a);document.body.style.setProperty('--lvB',c.b);document.body.classList.add('lvlook');}
 function intro(){const c=L();$('inNum').textContent='Level '+S.lvl+' of '+TOP;$('inName').textContent=c.t;$('inNew').textContent=c.nw;$('inGoal').textContent='★★★ in '+c.s3+' guesses or fewer';openM('mIntro');}
@@ -440,22 +440,23 @@ function render(){const n=NN(),c=L(),done=S.st!=='play';
     else if(last){ch=last[cc];cl+=' '+grade(last,S.p.w[r])[cc];}
     else if(isGiven(i)){ch=S.p.w[r][cc];cl+=' gv';}
     if(c.order&&!done&&!solvedRow(r)&&r!==firstOpen(0))cl+=' dim';
+    if(done&&r===viewRow)cl+=' selr';
     e.className=cl;e.textContent=ch;});
-  const r=done?-1:S.row;
-  if(r>=0){let gs=S.gs[r]||[];if(c.fade)gs=gs.slice(-1);histChips($('hist'),'Row '+(r+1)+((S.gs[r]||[]).length?(c.fade&&(S.gs[r]||[]).length>1?' · latest guess only':''):' · no guesses yet'),gs.map(w=>({w,a:S.p.w[r]})));paintKb($('kb'),kbBest(gs.map(w=>[w,S.p.w[r]])));}
-  $('kb').hidden=done;$('hist').hidden=done;
+  const r=done?viewRow:S.row;
+  if(r>=0){let gs=S.gs[r]||[];if(c.fade&&!done)gs=gs.slice(-1);histChips($('hist'),'Row '+(r+1)+(done?(solvedRow(r)?' · solved in '+(S.gs[r]||[]).length:' · not solved'):(S.gs[r]||[]).length?(c.fade&&(S.gs[r]||[]).length>1?' · latest guess only':''):' · no guesses yet'),gs.map(w=>({w,a:S.p.w[r]})));paintKb($('kb'),kbBest(gs.map(w=>[w,S.p.w[r]])));}
+  $('kb').hidden=done;$('hist').hidden=done&&viewRow<0;
   $('gUsed').textContent=S.used+(c.cap?' / '+c.cap:'');$('gStars').textContent=starTxt(starsFor(S.lvl,Math.max(S.used,1)));
   const bar=$('lvFill');const pct=Math.min(100,S.used/(c.cap||c.s2+4)*100);bar.style.width=pct+'%';
   $('gClock').hidden=!c.clock;if(c.clock)$('gClock').textContent='⏱ '+fmt(Math.max(0,c.clock-S.secs));
-  if(S.st==='done')setMsg('Level cleared in '+S.used+' guesses.');
-  else if(S.st==='fail')setMsg(S.why||'Out of guesses.');
+  if(S.st==='done')setMsg('Level cleared in '+S.used+' guesses.'+(viewRow>=0?' Tap a row to see its guesses.':''));
+  else if(S.st==='fail')setMsg((S.why||'Out of guesses.')+(viewRow>=0?' Tap a row to see your guesses.':''));
   else{const nxt=S.used<c.s3?('★★★ if you finish within '+c.s3+' guesses'):S.used<c.s2?('★★ if you finish within '+c.s2+' guesses'):'Finish to earn ★';
     setMsg((c.order?'Top row first. ':c.fade?'Rows forget older guesses. ':'')+nxt+(c.cap?' · '+(c.cap-S.used)+' left':'')+'.');}
   $('bRes').hidden=!done;$('bGive').hidden=done;}
 function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
 function say(t,ms,cls){setMsg(t,cls);clearTimeout(say.t);say.t=setTimeout(render,ms||1600);}
 function shake(){document.querySelectorAll('#grid .rc.sel').forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});}
-function pickRow(r){if(!S||S.st!=='play')return;if(solvedRow(r)){say('Row '+(r+1)+' is solved.',1200);return;}
+function pickRow(r){if(!S)return;if(S.st!=='play'){viewRow=r;render();return;}if(solvedRow(r)){say('Row '+(r+1)+' is solved.',1200);return;}
   if(L().order&&r!==firstOpen(0)){say('Top down: solve row '+(firstOpen(0)+1)+' first.',1500,'warn');return;}S.row=r;freshTyped();render();}
 function press(ch){if(!S||S.st!=='play'||busy)return;const n=NN();for(let c=0;c<n;c++)if(!typed[c]){typed[c]=ch;break;}render();}
 function del(){if(!S||S.st!=='play')return;const n=NN();for(let c=n-1;c>=0;c--)if(typed[c]&&!isGiven(S.row*n+c)){typed[c]='';break;}render();}
@@ -490,6 +491,7 @@ $('bHow').onclick=$('bHelp').onclick=()=>openM('mHow');
 function goHome(){closeM('mWin');clearInterval(timerT);save();document.body.classList.remove('lvlook');renderHome();showHome();}
 $('bBack').onclick=$('bWHome').onclick=goHome;
 $('bRes').onclick=showEnd;
+$('bSeeBoard').onclick=()=>{closeM('mWin');if(viewRow<0)viewRow=0;render();window.scrollTo(0,0);};
 $('bNext').onclick=()=>{closeM('mWin');startLevel(S.lvl+1);};
 $('bRetry').onclick=()=>{closeM('mWin');startLevel(S.lvl);};
 $('bResume').onclick=()=>{const run=ls.get(P0+'run',null);if(run)startLevel(run.lvl,true);};
