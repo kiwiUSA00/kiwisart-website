@@ -391,6 +391,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kiwisart.com/darts/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kiwisart.com/archery/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kiwisart.com/pinround/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>

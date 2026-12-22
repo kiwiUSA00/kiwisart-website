@@ -57,3 +57,33 @@ GAMES['pinround'] = dict(dir='pinround', path='pinround/', name='Pin Round', img
     howtitle='Read the round',
     steps=[('⛳', '<b>Drag on the green</b> to aim. The dashed line is the read for a flat green: straight, and as long as your pace'), ('👆', 'Fine-tune with the <b>Aim</b> and <b>Pace</b> buttons, then press <b>Putt</b>'), ('🔁', 'You putt again <b>from where the ball stops</b>, until it drops. Two putts a hole is par'), ('🧠', 'How quick the greens are, how much the slopes take and how hard the wind pushes are <b>the same on all nine</b>. Learn them early')],
     chips=['Nine greens a day', 'A long first putt on every hole', 'Three-putts are counted', 'Six putts and you pick up', 'The flag shows the wind', 'Beat the target for the round'])
+
+GAMES['darts'] = dict(dir='darts', path='darts/', name='Darts', img='darts.jpg?v=1', kind='Free Daily Darts Game in 3D',
+    seo='Darts – Free Daily Darts Game in 3D', tag='Find the pull. Finish on a double.', og='A new leg every day.',
+    desc='A daily 3D darts game. Count down from 101, 201, 301 or 501 and finish on a double. Your hand sways and every day the darts pull a little one way: read where they land, aim off, and check out in as few darts as you can. Free, no sign-up.',
+    about='A daily leg of darts in 3D: a swaying hand, a hidden pull to work out, and a double to finish. Free, no sign-up.',
+    goal='Get from the start score to exactly zero in as few darts as you can. The last dart must land in a double or the bull.',
+    art='<g stroke="#141414" stroke-width="4"><circle cx="130" cy="150" r="46" fill="#17181b"/><circle cx="130" cy="150" r="33" fill="#e9dcb8"/><circle cx="130" cy="150" r="20" fill="#1d8a4c"/><circle cx="130" cy="150" r="8" fill="#c9262b"/><path d="M196 96 L140 144" stroke-linecap="round" stroke-width="6"/><path d="M196 96 l16 -4 -4 16 z" fill="#f2b705"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4"><circle cx="50" cy="72" r="22" fill="#17181b"/><circle cx="50" cy="72" r="13" fill="#e9dcb8"/><circle cx="50" cy="72" r="5" fill="#c9262b"/></g>',
+    cvlabel='A dartboard seen from the throwing line. Drag to move the sight and press Throw.',
+    bar=bar('<div class="meter"><b id="gRem">0</b><span>Left</span></div><div class="meter"><b id="gDarts">0</b><span>Darts</span></div><div class="meter"><b id="gNeed">0</b><span>Target</span></div>'),
+    overlay='<div class="g3chip" id="gTry"></div><div class="g3chip r" id="gPull"></div><div class="bisight dts" id="sight" hidden></div>',
+    ctl='<div class="dtvis" id="visit"></div><button class="g3btn go sjpad" id="bThrow" type="button">THROW</button>',
+    howtitle='Find the pull',
+    steps=[('🎯', '<b>Drag</b> anywhere on the picture to move the sight. Arrow keys nudge it'), ('🫁', 'Your hand sways and lifts as you breathe. Press <b>Throw</b> when the sight settles and <b>glows green</b>'), ('↘️', 'Every day the darts <b>pull</b> the same way. The white ring shows where the sight was: aim off by the gap'), ('✖️', 'Finish <b>exactly on zero with a double</b> or the bull. Go past, or leave 1, and the visit is <b>bust</b>')],
+    chips=['Three darts a visit', 'Trebles are the thin inner ring', 'Doubles are the thin outer ring', 'Your hand shakes more on a finish', 'The chalkboard keeps the score', 'Beat the target number of darts'])
+
+GAMES['archery'] = dict(dir='archery', path='archery/', name='Archery', img='archery.jpg?v=1', kind='Free Daily Archery Game in 3D',
+    seo='Archery – Free Daily Archery Game in 3D', tag='Draw. Settle. Read the wind.', og='A new wind every day.',
+    desc='A daily 3D archery game. Shoot three ends of three arrows at 30, 50, 70 or 90 metres. Draw the bow, let the sight settle and loose before your arm tires, while a cross wind carries every arrow. Read the flags, aim off and score out of 90. Free, no sign-up.',
+    about='A daily archery round in 3D: nine arrows, a bow arm that tires, and one wind to work out. Free, no sign-up.',
+    goal='Score as many points as you can from nine arrows. The gold centre is worth 10.',
+    art='<g stroke="#141414" stroke-width="4"><circle cx="118" cy="150" r="46" fill="#f4f4f0"/><circle cx="118" cy="150" r="36" fill="#1c1c1c"/><circle cx="118" cy="150" r="26" fill="#3fb4d4"/><circle cx="118" cy="150" r="16" fill="#e23b3b"/><circle cx="118" cy="150" r="7" fill="#ffd83d"/><path d="M206 92 L124 146" stroke-linecap="round" stroke-width="5"/><path d="M206 92 l4 16 M206 92 l-16 2" stroke-linecap="round"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4"><circle cx="50" cy="72" r="22" fill="#f4f4f0"/><circle cx="50" cy="72" r="14" fill="#3fb4d4"/><circle cx="50" cy="72" r="6" fill="#ffd83d"/></g>',
+    cvlabel='An archery field seen from beside the archer. Drag to move the sight, hold the button to draw and let go to loose.',
+    bar=bar('<div class="meter"><b id="gTot">0</b><span>Score</span></div><div class="meter"><b id="gNeed">0</b><span>Target</span></div>'),
+    overlay='<div class="g3chip" id="gEnd"></div><div class="g3chip r" id="gWind"></div><div class="bisight" id="sight" hidden></div>',
+    ctl='<div class="arends" id="ends"></div><button class="g3btn go sjpad" id="bDraw" type="button">HOLD TO DRAW · LET GO TO LOOSE</button>',
+    howtitle='Draw, settle, loose',
+    steps=[('🏹', '<b>Hold</b> the button to draw the bow. The picture zooms in and the sight appears'), ('🎯', '<b>Drag</b> anywhere on the picture to move the sight. Arrow keys nudge it'), ('🟢', 'The sight is wild at first, then <b>settles and glows green</b>. <b>Let go</b> then. Hold too long and your arm starts to shake'), ('🚩', 'The <b>wind</b> carries every arrow sideways. The white ring shows where the sight was: aim off by the gap')],
+    chips=['Three ends of three arrows', 'Gold is 9 and 10', 'X is the inner ten', 'Flags and the windsock show the wind', 'Longer ranges drift further', 'Beat the target score'])
