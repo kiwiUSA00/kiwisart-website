@@ -324,6 +324,9 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 .bihr{position:absolute;left:8px;top:36px;bottom:14px;width:18px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;color:#ff5a5a;font-size:.9rem;text-shadow:0 1px 2px #000}.bihr .sjbar{flex:1}.bihr.red span{animation:stkb .4s infinite}
 .bisight{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #141414;box-shadow:0 0 0 2px rgba(255,255,255,.8),inset 0 0 0 2px rgba(255,255,255,.8);pointer-events:none}.bisight::before,.bisight::after{content:'';position:absolute;background:#141414}.bisight::before{left:50%;top:-8px;bottom:-8px;width:2px;margin-left:-1px}.bisight::after{top:50%;left:-8px;right:-8px;height:2px;margin-top:-1px}.bisight[hidden]{display:none}
 .bilegs i{width:auto;padding:0 7px;font-size:.66rem}
+
+.g3snd{position:absolute;left:6px;bottom:6px;width:34px;height:34px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:15px;line-height:1;padding:0;cursor:pointer;z-index:3}
+.bisight.still{border-color:#1f9d55;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 10px 3px rgba(61,220,132,.9),inset 0 0 0 2px rgba(255,255,255,.8)}
 </style>
 <link rel="canonical" href="https://kiwisart.com/spare/"><meta property="og:url" content="https://kiwisart.com/spare/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/spare.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Spare: Read the oil. Pick up the spare."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Spare – Free Daily Bowling Game in 3D"><meta name="twitter:description" content="A daily 3D bowling game about spares. Every lane has its own hidden oil. Watch where your ball starts to hook, learn the lane, and pick up each leave with one ball. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/spare.jpg?v=1">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Spare", "url": "https://kiwisart.com/spare/", "description": "A daily 3D bowling game about spares. Every lane has its own hidden oil. Watch where your ball starts to hook, learn the lane, and pick up each leave with one ball. Free, no sign-up.", "genre": ["Sports", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/spare.jpg?v=1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Spare", "item": "https://kiwisart.com/spare/"}]}]</script>
@@ -359,7 +362,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
   </header>
   <main class="play">
   <div class="bar" id="bar"><div class="meter"><b id="gTime">0:00</b><span>Time</span></div><div class="meter"><b id="gMade">0 / 0</b><span>Spares</span></div><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>
-  <div class="g3wrap" id="g3wrap"><canvas class="g3cv" id="cv" role="img" aria-label="A bowling lane seen from behind the bowler. Drag the ball to stand, drag the ring to aim, pull back from the ball to roll."></canvas><svg class="g3pov" id="pov" aria-hidden="true"></svg><div class="g3chip" id="leaveName"></div><div class="sprack" id="rack" aria-hidden="true"></div><div class="g3hint" id="swipe">Pull back from the ball, let go to roll</div><div class="g3big" id="big"></div></div>
+  <div class="g3wrap" id="g3wrap"><canvas class="g3cv" id="cv" role="img" aria-label="A bowling lane seen from behind the bowler. Drag the ball to stand, drag the ring to aim, pull back from the ball to roll."></canvas><svg class="g3pov" id="pov" aria-hidden="true"></svg><div class="g3chip" id="leaveName"></div><div class="sprack" id="rack" aria-hidden="true"></div><div class="g3hint" id="swipe">Pull back from the ball, let go to roll</div><div class="g3big" id="big"></div><button class="g3snd" id="bSnd" type="button" aria-label="Sound" title="Sound">🔊</button></div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="g3ctl" id="ctl"><div class="g3frames" id="frames"></div><div class="g3row"><span>Hook</span><div class="g3seg" id="hooks"></div></div><div class="g3row"><span>Stand</span><div class="g3seg"><button type="button" data-mv="x,-1" aria-label="Stand one board left">◀</button><button type="button" data-mv="x,1" aria-label="Stand one board right">▶</button></div><span>Aim</span><div class="g3seg"><button type="button" data-mv="a,-1" aria-label="Aim one board left">◀</button><button type="button" data-mv="a,1" aria-label="Aim one board right">▶</button></div><button class="g3btn go" id="bRoll" type="button" style="padding:7px 12px;font-size:.86rem">Roll</button></div></div>
   <div class="ad" id="ad2"></div>
@@ -488,7 +491,24 @@ function homeTiles(){const box=$('levels');box.innerHTML='';$('dateline').hidden
   if(G.practice!==false){const b=document.createElement('button');b.type='button';b.className='wl';b.id='bPrac';b.style.background='var(--c1)';b.innerHTML='<span>Practice<small>New conditions every time</small></span><span class="go">›</span>';b.onclick=()=>G.open('hard',true);box.appendChild(b);}
   const stk=ls.get(G.P0+'streak',{last:-9,count:0}),on=stk.last>=DAY-1&&stk.count>0;$('tStreak').hidden=!on;$('streak').textContent=stk.count;}
 function dayDone(){const stk=ls.get(G.P0+'streak',{last:-9,count:0});if(stk.last!==DAY)ls.set(G.P0+'streak',{last:DAY,count:stk.last===DAY-1?stk.count+1:1});}
-function goHome3(){closeM('mWin');homeTiles();showHome();}
+/* ---------- sound: small synthesised effects, no files. The on/off choice is remembered. ---------- */
+const SND=(()=>{let ac=null,on=true,master=null,nb=null;try{on=localStorage.getItem('ka-snd')!=='0';}catch(e){}const loops={};
+  const ctx=()=>{if(!on)return null;try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);const n=ac.sampleRate*2;nb=ac.createBuffer(1,n,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;}if(ac.state==='suspended')ac.resume();return ac;}catch(e){return null;}};
+  const env=(g,t,a,d,pk)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,pk),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);};
+  function noise(o){const c=ctx();if(!c)return;try{const t=c.currentTime+(o.at||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;s.loop=true;f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1000,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.2));f.Q.value=o.q||1;env(g,t,o.a||.005,o.d||.2,o.g||.3);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random());s.stop(t+(o.a||.005)+(o.d||.2)+.05);}catch(e){}}
+  function tone(o){const c=ctx();if(!c)return;try{const t=c.currentTime+(o.at||0),s=c.createOscillator(),g=c.createGain();s.type=o.type||'sine';s.frequency.setValueAtTime(o.f,t);if(o.f2)s.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.2));env(g,t,o.a||.004,o.d||.2,o.g||.2);s.connect(g);g.connect(master);s.start(t);s.stop(t+(o.a||.004)+(o.d||.2)+.05);}catch(e){}}
+  /* a held sound (rolling ball, wind): call every frame with what it should be now, or with null to stop it */
+  function loop(name,o){let L=loops[name];if(!o||!on){if(L){try{L.g.gain.setTargetAtTime(0,ac.currentTime,.06);const s=L.s;setTimeout(()=>{try{s.stop();}catch(e){}},350);}catch(e){}delete loops[name];}return;}const c=ctx();if(!c)return;
+    try{if(!L){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;s.loop=true;f.type=o.type||'bandpass';g.gain.value=0;s.connect(f);f.connect(g);g.connect(master);s.start(0,Math.random());L=loops[name]={s,f,g};}
+      L.f.frequency.setTargetAtTime(o.f||500,c.currentTime,.08);L.f.Q.value=o.q||.7;L.g.gain.setTargetAtTime(o.g||0,c.currentTime,.08);}catch(e){}}
+  const stopAll=()=>Object.keys(loops).forEach(k=>loop(k,null));
+  return {noise,tone,loop,stopAll,get on(){return on;},set(v){on=!!v;try{localStorage.setItem('ka-snd',on?'1':'0');}catch(e){}if(!on)stopAll();else ctx();},
+    crowd:(g,d)=>{noise({f:900,q:.5,a:.3,d:d||1.6,g:g||.2});noise({f:2300,q:.8,a:.35,d:(d||1.6)*.8,g:(g||.2)*.5});},
+    chime:()=>{[660,880,1320].forEach((f,i)=>tone({f,at:i*.09,d:.5,g:.15,type:'triangle'}));},
+    clang:at=>{[1180,1870,2640,3310].forEach((f,i)=>tone({f,at,d:.5-i*.08,g:.11/(i+1)+.03}));noise({f:3000,q:2,d:.05,g:.22,at});},
+    thud:g=>{tone({f:120,f2:45,d:.18,g:g||.45});noise({f:300,type:'lowpass',d:.1,g:(g||.45)*.6});}};})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});
+function goHome3(){SND.stopAll();closeM('mWin');homeTiles();showHome();}
 /* o: {eyebrow,title,big,badge,stats:[[value,label]],note,level,putts,secs,canPost} */
 let END=null;
 function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').textContent=o.title||'';$('wBig').textContent=o.big;$('wBadge').textContent=o.badge||'';$('wNote').textContent=o.note||'';$('wNote').hidden=!o.note;
@@ -497,6 +517,7 @@ function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').te
   $('bWAgain').hidden=!o.again;if(o.again)$('bWAgain').textContent=o.again;const i=G.LV.findIndex(L=>L.n===o.level),nx=o.canPost?G.LV[i+1]:null;$('bNext').hidden=!nx;if(nx){$('bNext').textContent='Next: '+nx.t;$('bNext').onclick=()=>{closeM('mWin');G.open(nx.n,false);};}
   openM('mWin');}
 function bindShell(){
+  {const b=$('bSnd');if(b){const show=()=>{b.textContent=SND.on?'🔊':'🔇';b.setAttribute('aria-pressed',SND.on?'true':'false');};show();b.onclick=e=>{e.stopPropagation();SND.set(!SND.on);show();if(SND.on)SND.tone({f:660,d:.12,g:.15});};b.addEventListener('pointerdown',e=>e.stopPropagation());}}
   $('bPost').onclick=async function(){const o=END;if(!o)return;const name=cleanName($('nm').value);if(!name){toast('Type a name first');return;}setName(name);this.disabled=true;
     const r=await postRow(G.TABLE,{day:DAY,level:o.level,name,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))});
     if(r==='ok'){ls.set(G.P0+'posted-'+DAY+'-'+o.level,true);$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+name+'.';track('post_score');}
@@ -580,7 +601,7 @@ function hud(){const n=S.D.leaves.length,i=S.res.length,L=cur(),play=S.st==='pla
   $('leaveName').textContent=play?L.name+' · need '+S.D.cfg.need+' of '+n:'';
   document.querySelectorAll('#hooks button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.h===S.hook?'true':'false');b.disabled=!play||anim;});
   document.querySelectorAll('#ctl [data-mv]').forEach(b=>b.disabled=!play||anim);$('bRoll').disabled=!play||anim;$('swipe').hidden=!play||anim;$('bRes').hidden=S.st!=='done';
-  if(play&&!anim&&!S.said)setMsg(i===0?'Drag the ball to stand and the ring to aim, then pull back. The dashed arc is a standard lane.':'Leave '+(i+1)+': '+L.name+'. Same lane, same oil.');}
+  if(play&&!anim&&!S.said)setMsg(i===0?'Drag the ball to stand and the ring to aim, then pull back. The dashed arc is a standard lane.':(S.note?S.note+' Next: '+L.name+'.':'Leave '+(i+1)+': '+L.name+'. Same lane, same oil.'));}
 function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
 const W=(x,y,h)=>new THREE.Vector3(x,h||0,-y);
 function pinMesh(){const T=THREE,pts=[[0,0],[.028,0],[.03,.02],[.045,.07],[.0605,.115],[.058,.16],[.04,.215],[.026,.26],[.023,.29],[.031,.325],[.032,.35],[.022,.375],[0,.381]].map(p=>new T.Vector2(p[0],p[1]));
@@ -632,9 +653,9 @@ function camSet(){const c=B3.st.cam,s=B3.cs;c.position.set(s.p[0],s.p[1],s.p[2])
 function camTo(to,ms){B3.camT={a:{p:B3.cs.p.slice(),l:B3.cs.l.slice(),f:B3.cs.f},b:to,t0:performance.now(),ms:ms||500};}
 const aimCam=()=>({p:[S.x0+.62,2.45,6.3],l:[S.x0*.5+S.aim*.4+.1,.2,-10],f:40});
 /* the dashed arc: where this ball would go on a standard lane. Today's oil bends it earlier or later. */
-function arcDraw(v){S3D.clear(B3.aimL);if(!S||S.st!=='play')return;const p=SP.arc({x0:S.x0,aim:S.aim,v:v||S.v||7.4,hook:S.hook}),pos=[],idx=[],hw=.022;let d=0,n=0;
-  for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1e-6;d+=l;if(Math.floor(d/.42)%2)continue;const nx=dy/l*hw,ny=-dx/l*hw;pos.push(a[0]-nx,.012,-(a[1]-ny),a[0]+nx,.012,-(a[1]+ny),b[0]-nx,.012,-(b[1]-ny),b[0]+nx,.012,-(b[1]+ny));idx.push(n,n+1,n+2,n+1,n+3,n+2);n+=4;}
-  if(n){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);const m=new THREE.Mesh(g,S3D.bas(0xffffff,{transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide}));m.renderOrder=4;B3.aimL.add(m);}B3.st.dirty=true;}
+function ribbon(p,hw,color,op,dash,y){const pos=[],idx=[];let d=0,n=0;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1e-6;d+=l;if(dash&&Math.floor(d/dash)%2)continue;const nx=dy/l*hw,ny=-dx/l*hw;pos.push(a[0]-nx,y,-(a[1]-ny),a[0]+nx,y,-(a[1]+ny),b[0]-nx,y,-(b[1]-ny),b[0]+nx,y,-(b[1]+ny));idx.push(n,n+1,n+2,n+1,n+3,n+2);n+=4;}
+  if(!n)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);const m=new THREE.Mesh(g,S3D.bas(color,{transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.renderOrder=4;return m;}
+function arcDraw(v){S3D.clear(B3.aimL);if(!S||S.st!=='play')return;const m=ribbon(SP.arc({x0:S.x0,aim:S.aim,v:v||S.v||7.4,hook:S.hook}),.022,0xffffff,.9,.42,.012);if(m)B3.aimL.add(m);B3.st.dirty=true;}
 const kf=(K,f)=>{for(let i=1;i<K.length;i++)if(f<=K[i][0]){const a=K[i-1],b=K[i],t=(f-a[0])/(b[0]-a[0]),e=t*t*(3-2*t);return a[1]+(b[1]-a[1])*e;}return K[K.length-1][1];};
 const _hp=new THREE.Vector3();
 function handPos(){B3.bw.updateMatrixWorld(true);return B3.bw.userData.elR.localToWorld(_hp.set(0,-.172*1.78-SP.RB*.8,0));}
@@ -659,24 +680,25 @@ function tick(dt,now){if(B3.camT){const c=B3.camT,f=Math.min(1,(now-c.t0)/c.ms),
 const _ax=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0),_d=new THREE.Vector3();
 function roll(v){if(!S||S.st!=='play'||anim)return;S.started=true;S.said=true;S.v=v;const L=cur(),T0={x0:S.x0,aim:S.aim,v,hook:S.hook},r=SP.roll(S.D.lane,T0,L.standing,true),i=S.res.length,s0=S;
   S.res.push({made:r.made,n:r.n,left:r.left.map((b,k)=>b?k+1:0).filter(Boolean),T:T0,brk:r.brk,gut:r.gutter});if(S.res.length>=S.D.leaves.length)S.st='done';save();if(S.st==='done'&&!S.prac)dayDone();   // the ball counts from here
-  anim=true;hud();setMsg('…');B3.mark.visible=false;B3.ghost.visible=false;B3.camT=null;S3D.clear(B3.aimL);const t0=performance.now(),fr=r.frames,tr=[],c0=aimCam();let last=-1,rel=null,swT=0;const lp=new THREE.Vector3();
+  anim=true;hud();setMsg('…');B3.mark.visible=false;B3.ghost.visible=false;B3.camT=null;S3D.clear(B3.aimL);const t0=performance.now(),fr=r.frames,tr=[],c0=aimCam();let last=-1,rel=null,swT=0,gutS=0,clk=0;const lp=new THREE.Vector3();
   B3.play=(now,dt)=>{if(S!==s0){B3.play=null;anim=false;return;}const t=now-t0,e=1-Math.exp(-Math.min(.1,dt||.016)*7);
     approach(Math.min(1.3,t/AP*.92));
     if(t<AP){B3.ball.position.copy(handPos());B3.ball.visible=true;const z=B3.bw.position.z,tp=[c0.p[0],c0.p[1]-.25*(t/AP),c0.p[2]-1.3*(t/AP)];for(let k=0;k<3;k++)B3.cs.p[k]+=(tp[k]-B3.cs.p[k])*e;camSet();return;}
-    if(!rel){rel=B3.ball.position.clone();lp.copy(rel);}
+    if(!rel){rel=B3.ball.position.clone();lp.copy(rel);SND.thud(.3);}
     const tr2=t-AP,k=Math.min(fr.length-1,Math.floor(tr2/(1000/60))),F=fr[k],fresh=k!==last;last=k;
     if(fresh){const g=Math.max(0,1-tr2/150),bx=F.b[0],bz=-F.b[1],by=SP.RB-(Math.abs(F.b[0])>SP.HALF?.07:0);B3.ball.position.set(bx+(rel.x-bx)*g,by+(rel.y-by)*g*g,bz+(rel.z-bz)*g);B3.ball.visible=F.b[1]<SP.LEN+1.2;
       _d.copy(B3.ball.position).sub(lp);_d.y=0;const ds=_d.length();if(ds>1e-4){_d.normalize();_ax.crossVectors(_up,_d);B3.ball.rotateOnWorldAxis(_ax,ds/SP.RB);if(S.hook)B3.ball.rotateOnWorldAxis(_d,-S.hook*.06);}lp.copy(B3.ball.position);
-      if(k%3===0&&F.b[1]<SP.LEN)tr.push(W(F.b[0],F.b[1],.008));
-      F.p.forEach((p,j)=>{const m=B3.pins[j],ud=m.userData;if(!L.standing[j])return;m.visible=!!p[3];m.position.x=p[0];m.position.z=-p[1];if(!p[2]){if(!ud.f){const sp=Math.min(1,Math.hypot(p[4]||0,p[5]||0)/4);ud.f=now;ud.a=Math.atan2(p[4]||.01,-(p[5]||.01));ud.sp=sp;ud.spin=(Math.random()-.5)*9*(.3+sp);}
+      if(k%3===0&&F.b[1]<SP.LEN)tr.push(W(F.b[0],F.b[1],.008));{const gut=Math.abs(F.b[0])>SP.HALF,rolling=B3.ball.visible&&!F.b[2];if(gut&&!gutS){gutS=1;SND.thud(.4);}SND.loop('roll',rolling?{f:gut?130:210,q:.5,g:Math.min(.32,ds*2.2),type:'lowpass'}:null);}
+      F.p.forEach((p,j)=>{const m=B3.pins[j],ud=m.userData;if(!L.standing[j])return;m.visible=!!p[3];m.position.x=p[0];m.position.z=-p[1];if(!p[2]){if(!ud.f){const sp=Math.min(1,Math.hypot(p[4]||0,p[5]||0)/4);ud.f=now;ud.a=Math.atan2(p[4]||.01,-(p[5]||.01));ud.sp=sp;if(clk++<8){SND.tone({f:700+Math.random()*900,d:.07,g:.12+.14*sp,type:'square'});SND.noise({f:2600,q:.9,d:.09,g:.2+.25*sp});SND.tone({f:180,f2:90,d:.12,g:.2*sp});}ud.spin=(Math.random()-.5)*9*(.3+sp);}
           const a=now-ud.f,g=Math.min(1,a/(190+130*(1-ud.sp))),tl=g*g*(3-2*g)+(g>=1?Math.sin((a-300)/55)*.09*Math.exp(-(a-300)/260):0);m.rotation.set(0,0,0);m.rotation.y=ud.a+ud.spin*Math.min(1.4,a/900);m.rotation.x=-tl*Math.PI/2;m.position.y=.058*Math.min(1,tl)+ud.sp*.2*Math.sin(Math.PI*Math.min(1,a/430));}});}
     const by=F.b[1],cy=Math.min(by,SP.LEN-3.6),bwx=B3.bw.position.x,tp=[Math.max(F.b[0]*.35+S.x0*.1+.2*(1-Math.min(1,by/6)),B3.cs.p[2]>-.4?bwx+.85:-9),1.15-.25*Math.min(1,by/10),2.4-cy*1.02],tl=[F.b[0]*.5,.15,-(Math.min(by,SP.LEN-.6)+6.5)];
     for(let q=0;q<3;q++){B3.cs.p[q]+=(tp[q]-B3.cs.p[q])*e;B3.cs.l[q]+=(tl[q]-B3.cs.l[q])*e;}B3.cs.f+=(40-10*Math.min(1,by/14)-B3.cs.f)*e;camSet();
     if(k>=fr.length-1&&tr2>fr.length*1000/60+350){if(!swT)swT=now;B3.sweep.position.y=.95-.86*Math.min(1,(now-swT)/260);B3.st.dirty=true;}
-    if(k>=fr.length-1&&tr2>fr.length*1000/60+650){B3.play=null;
-      const res=S.res[i];B3.trails.children.forEach(c=>{c.material.opacity=.22;});if(tr.length>1)B3.trails.add(S3D.line(tr,res.made?0x6cf08a:0xff8a7a,{opacity:.9}));
+    if(k>=fr.length-1&&tr2>fr.length*1000/60+650){B3.play=null;SND.loop('roll',null);
+      const res=S.res[i];if(res.made){SND.chime();SND.crowd(.12,1.1);}B3.trails.children.forEach(c=>{c.material.opacity=.16;});const rp=r.path.filter(q=>q[1]<=SP.LEN+.4&&Math.abs(q[0])<=SP.HALF+.1),rm=ribbon(rp,.02,res.made?0x38d66b:0xff6b5a,.95,0,.01);if(rm)B3.trails.add(rm);while(B3.trails.children.length>3){const o=B3.trails.children[0];B3.trails.remove(o);if(o.geometry)o.geometry.dispose();}
+      let off='';{const ar=SP.arc(T0),ye=Math.min(SP.LEN-.2,rp.length?rp[rp.length-1][1]:0),at=(P,y)=>{let b=P[0];for(const q of P){if(q[1]>y)break;b=q;}return b[0];};if(!res.gut&&ye>10&&ar.length){const dx=at(rp,ye)-at(ar,ye),cm=Math.round(Math.abs(dx)*100);off=cm<3?' It ran true to the dashed line.':' It finished '+cm+' cm '+(dx<0?'left':'right')+' of the dashed line.';}}
       const big=$('big');big.textContent=res.made?'SPARE!':res.gut?'Gutter':res.n?'Left '+res.left.join('-'):'Missed';big.className='g3big on'+(res.made?'':' no');if(res.made&&!calm())confetti(30);
-      const where=res.brk?'The ball began to hook '+res.brk[1].toFixed(1)+' m down the lane.':S.hook?'The ball never found dry boards to hook on.':'';setMsg((res.made?'Spare! ':'')+where,res.made?'good':'');
+      const where=res.brk?'The ball began to hook '+res.brk[1].toFixed(1)+' m down the lane.':S.hook?'The ball never found dry boards to hook on.':'';setMsg((res.made?'Spare! ':'')+where+off,res.made?'good':'');S.note=((res.made?'Spare! ':'')+where+off).trim();
       setTimeout(()=>{if(S!==s0)return;big.className='g3big';anim=false;S.said=false;if(S.st==='done'){place();hud();finish(false);}else{camTo(aimCam(),700);place();hud();}},1400);}};}
 function finish(quiet){const n=S.D.leaves.length,made=S.res.filter(r=>r.made).length,need=S.D.cfg.need,ok=made>=need,st=made===n?3:made>=need+1||(made>=need&&need===n-1)?2:ok?1:0;hud();place();
   const best=ls.get(G.P0+'best-'+S.lv,null);if(!S.prac&&(!best||made>best))ls.set(G.P0+'best-'+S.lv,made);if(!quiet)track('level_done',{level:S.lv,made});

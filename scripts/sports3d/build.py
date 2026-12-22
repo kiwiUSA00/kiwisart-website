@@ -61,7 +61,7 @@ def page(g):
   </header>
   <main class="play">
   {g['bar']}
-  <div class="g3wrap" id="g3wrap"><canvas class="g3cv" id="cv" role="img" aria-label="{e(g['cvlabel'])}"></canvas>{g.get('overlay', '')}<div class="g3big" id="big"></div></div>
+  <div class="g3wrap" id="g3wrap"><canvas class="g3cv" id="cv" role="img" aria-label="{e(g['cvlabel'])}"></canvas>{g.get('overlay', '')}<div class="g3big" id="big"></div><button class="g3snd" id="bSnd" type="button" aria-label="Sound" title="Sound">🔊</button></div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="g3ctl" id="ctl">{g['ctl']}</div>
   <div class="ad" id="ad2"></div>

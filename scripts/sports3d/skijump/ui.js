@@ -9,7 +9,7 @@ function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv
 function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
 function hud(){const n=S.res.length;$('gJump').textContent=Math.min(2,n+(S.st==='play'?1:0))+' / 2';$('gPts').textContent=S.res.reduce((a,r)=>a+r.pts,0).toFixed(1);$('gNeed').textContent=S.T.need;$('bRes').hidden=S.st!=='done';
   const w=S.D.wind,inf=S.D.H.info;$('wind').innerHTML=['Top','Middle','Landing'].map((t,i)=>'<span><i>'+t+'</i><b class="'+(w[i]>.25?'hd':w[i]<-.25?'tl':'')+'">'+(inf===2?(w[i]>0?'Head ':'Tail ')+Math.abs(w[i]).toFixed(1):inf===1?(Math.abs(w[i])<.4?'Calm':(w[i]>0?'Head':'Tail')+(Math.abs(w[i])>1.6?' strong':'')):'?')+'</b></span>').join('');}
-function ready(){ph=S.st==='play'?'ready':'over';J=null;held=false;hud();pose('bar',0);place(-1);$('pad').textContent=S.st==='play'?'TAP TO GO':'';$('pad').disabled=S.st!=='play';$('lean').hidden=true;$('big').className='g3big';
+function ready(){SND.stopAll();ph=S.st==='play'?'ready':'over';J=null;held=false;hud();pose('bar',0);place(-1);$('pad').textContent=S.st==='play'?'TAP TO GO':'';$('pad').disabled=S.st!=='play';$('lean').hidden=true;$('big').className='g3big';
   if(S.st==='play')setMsg(S.res.length?'Second jump. Same hill, same air: use what you learned.':'Tap to push off. Press and hold at the edge to jump, slide up to lean forward, let go to land.');camSnap();}
 /* ---------- scene ---------- */
 const HP=x=>S.D.hill.at(x);
@@ -76,23 +76,23 @@ function go(){if(!S||S.st!=='play'||ph!=='ready')return;ph='run';tRun=0;pressAt=
 function press(y){if(ph==='ready'){go();return;}if(ph==='run'&&pressAt==null){pressAt=tRun;held=true;py0=y;l0=.5;leanIn=.5;}else if(ph==='fly'){held=true;py0=y;l0=leanIn;}}
 function move(y){if(held&&(ph==='fly'||ph==='run'))leanIn=Math.max(0,Math.min(1,l0+(py0-y)/150));}
 function release(){if(ph==='fly'||ph==='run')held=false;}
-function takeoff(){const err=pressAt==null?.3:pressAt-RUN;J=SJ.start(S.D,Math.max(-.6,Math.min(.35,err)));if(pressAt==null)held=false;ph='fly';acc=0;$('lean').hidden=false;$('pad').textContent=held?'SLIDE UP = LEAN · LET GO TO LAND':'TOO LATE!';
+function takeoff(){const err=pressAt==null?.3:pressAt-RUN;J=SJ.start(S.D,Math.max(-.6,Math.min(.35,err)));if(pressAt==null)held=false;ph='fly';acc=0;SND.loop('ski',null);SND.thud(.35);SND.noise({f:500,f2:1800,q:.7,d:.5,g:.3});$('lean').hidden=false;$('pad').textContent=held?'SLIDE UP = LEAN · LET GO TO LAND':'TOO LATE!';
   const q=J.q;$('big').textContent=q>.85?'Perfect take-off!':q>.5?'Good take-off':err<0?'Early':'Late';$('big').className='g3big on'+(q>.5?'':' no');setTimeout(()=>{if(ph==='fly')$('big').className='g3big';},700);}
 function tick(dt,now){if(!S||!J3.rig)return;if(J3.snow)J3.snow.step(dt,-S.D.wind[1]*2,3.2);if(J3.spray&&J3.spray.step(dt))J3.st.dirty=true;
   J3.flags.forEach((g,i)=>{const w=g.userData.w,inf=S.D.H.info,len=inf===0?2.2:1.2+Math.abs(w)*1.3;g.userData.f.scale.x=len;g.userData.f.position.z=(w>=0?1:-1)*len/2;g.userData.fg.rotation.x=Math.sin(now/160+i)*.06*(1+Math.abs(w));});
   if(ph==='run'){tRun+=dt;const u=Math.min(1,tRun/RUN),s=70*(1-u*u);pose('tuck');if(pressAt!=null){const g=Math.min(1,(tRun-pressAt)/.18);P(J3.p.userData,{hipL:[-2.05+1.6*g],hipR:[-2.05+1.6*g],kneeL:[2.3-2*g],kneeR:[2.3-2*g],spine:[-1.35+.9*g]});S3D.level(J3.p);J3.p.userData.hips.position.y=J3.p.userData.h*(.3+.225*g);J3.p.userData.spine.position.y=J3.p.userData.h*(.325+.225*g);}
-    ph='run';const q=inrun(s),a=-.19+.82*Math.min(1,s/24);J3.rig.position.set(0,q[0]+.02,q[1]);J3.rig.rotation.set(-Math.min(.63,a),0,0);shade();fovTo(42+10*u*u,dt);{const b=inrun(s+7);camFollow([2.2,b[0]+2.5,b[1]],[0,q[0]-.6,q[1]-9],dt,7);}
+    ph='run';const q=inrun(s),a=-.19+.82*Math.min(1,s/24);J3.rig.position.set(0,q[0]+.02,q[1]);J3.rig.rotation.set(-Math.min(.63,a),0,0);shade();fovTo(42+10*u*u,dt);SND.loop('wind',{f:300+700*u,q:.6,g:.04+.2*u});SND.loop('ski',{f:1800+1600*u,q:.5,g:.03+.1*u,type:'highpass'});{const b=inrun(s+7);camFollow([2.2,b[0]+2.5,b[1]],[0,q[0]-.6,q[1]-9],dt,7);}
     if(pressAt!=null&&pressAt<RUN-.6){pressAt=null;held=false;}                              // far too early: ignored, press again
     if(tRun>=RUN+.02&&(pressAt!=null||tRun>=RUN+.3))takeoff();return;}
   if(ph==='fly'){acc+=dt;let n=0;while(acc>=1/120&&J.air&&n++<12){acc-=1/120;SJ.step(S.D,J,leanIn,held);}
     const L=J.rel!=null?Math.max(.15,J.lean-(J.t-J.rel)*2.2):J.lean,pa=Math.atan2(J.vy,J.vx);
     if(J.air){pose(J.rel!=null&&J.t-J.rel>.12?'tele':'fly',L);J3.p.rotation.x+=J.rel!=null&&J.t-J.rel>.12?-pa*.5:0;place(0,J.x,J.y,pa*.35);if(Math.round(J.t*30)%2===0){const d=S3D.ball(.05,S3D.bas(0xff5a1f,{transparent:true,opacity:.7}));d.position.set(0,J.y+.9,-J.x);d.castShadow=false;J3.trail.add(d);}
-      camFollow([4.6,J.y+2.2,-J.x+8.2],[0,J.y-1.6,-J.x-10],dt,7);fovTo(54,dt);
+      camFollow([4.6,J.y+2.2,-J.x+8.2],[0,J.y-1.6,-J.x-10],dt,7);fovTo(54,dt);SND.loop('wind',{f:700+900*J.lift,q:.5,g:.16+.14*J.lift});
       $('leanI').style.bottom=(J.lean*100)+'%';const lf=$('liftI');lf.style.height=Math.round(J.lift*100)+'%';$('gDist').textContent=Math.round(S.D.hill.along(J.x))+' m';
       const sb=$('leanB');if(S.D.H.info===2){sb.hidden=false;sb.style.bottom=((J.L0||.6)-.1)*100+'%';}else sb.hidden=true;$('pad').textContent=held?'SLIDE UP = LEAN · LET GO TO LAND':J.rel!=null?'LANDING…':'PRESS AND HOLD';}
-    else{ph='out';endT=0;landed();J3.spray.emit(new THREE.Vector3(0,HP(J.x)+.2,-J.x),new THREE.Vector3(0,3.5,-9),7,J.fall?110:60);}return;}
+    else{ph='out';endT=0;landed();SND.thud(.6);SND.noise({f:2200,q:.5,d:.45,g:.35});if(J.fall)SND.noise({f:600,q:.4,d:.7,g:.4,at:.1});else SND.crowd(J.dist>=S.D.H.K?.3:.16,J.dist>=S.D.H.K?2.4:1.5);J3.spray.emit(new THREE.Vector3(0,HP(J.x)+.2,-J.x),new THREE.Vector3(0,3.5,-9),7,J.fall?110:60);}return;}
   if(ph==='out'){endT+=dt;const sl=S.D.hill.slope(J.x),v=Math.max(0,22-endT*9);J.x=Math.min(S.D.hill.N-4,J.x+v*dt);J.y=HP(J.x)+.25;if(J.fall){pose('fall',0,endT);place(0,J.x,J.y+.2,0);}else{pose(endT<.9?'tele':'stand');place(0,J.x,J.y,-sl*.9);}
-    if(v>3&&Math.random()<.8)J3.spray.emit(new THREE.Vector3((Math.random()-.5)*.5,J.y-.1,-J.x+.6),new THREE.Vector3(0,1.2+v*.08,-v*.35),2.2,J.fall?5:2);fovTo(42,dt);
+    if(v>3&&Math.random()<.8)J3.spray.emit(new THREE.Vector3((Math.random()-.5)*.5,J.y-.1,-J.x+.6),new THREE.Vector3(0,1.2+v*.08,-v*.35),2.2,J.fall?5:2);fovTo(42,dt);SND.loop('wind',null);SND.loop('ski',v>2?{f:1500,q:.5,g:.02+v*.006,type:'highpass'}:null);
     camFollow([7.5,J.y+2.2,-J.x-5],[0,J.y+.9,-J.x],dt,3);if(endT>2.6){ph='wait';next();}}}
 function landed(){const pts=SJ.points(S.D,J);J.pts=pts;S.res.push({dist:J.dist,style:J.style,pts,fall:J.fall,q:+J.q.toFixed(2)});if(S.res.length>=2)S.st='done';save();if(S.st==='done'&&!S.prac)dayDone();hud();$('lean').hidden=true;$('gDist').textContent=J.dist+' m';
   const big=$('big');big.textContent=J.fall?'Fall! '+J.dist+' m':J.dist+' m';big.className='g3big on'+(J.fall?' no':J.dist>=S.D.H.K?'':' blue');if(!J.fall&&J.dist>=S.D.H.K&&!calm())confetti(40);

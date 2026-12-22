@@ -13,13 +13,15 @@ const BI=(function(){
   function ski(D,leg,st,push,dt){const sl=slopeAt(D,leg,st.d),red=st.H>=.985?.62:1,want=Math.max(1.8,(push?10.4*red:5.6)-sl*40+(push?0:Math.max(0,-sl)*30));st.v+=(want-st.v)*Math.min(1,dt*1.6);
     st.H=Math.max(0,Math.min(1,st.H+(push?(.1+Math.max(0,sl)*1.6):-(.1+Math.max(0,-sl)*.7))*dt));st.d+=st.v*dt;st.t+=dt;return st;}
   /* where the sight wanders, for effort H at time t; standing is shakier */
-  function wob(D,H,t,stand){const a=(D.C.wob+H*H*.23)*(stand?1.55:1),f=1.1+H*2.6,p=D.ph;return [a*(Math.sin(t*f*2.1+p[0])*.62+Math.sin(t*f*3.7+p[1])*.38),a*(Math.cos(t*f*1.7+p[2])*.6+Math.sin(t*f*4.3+p[3])*.4)];}
+  /* breathing: the sight lifts as you breathe in, sinks as you breathe out, then rests for a moment. A racing heart shortens the rest. */
+  function breath(D,H,t,stand){const T=2.7-H*1.1,p=((t+.9)%T)/T,move=.66+H*.12,amp=(.05+H*.05)*(stand?1.25:1);return p<move?{y:amp*Math.sin(Math.PI*p/move),still:false,p}:{y:0,still:true,p};}
+  function wob(D,H,t,stand){const a=(D.C.wob+H*H*.23)*(stand?1.55:1)*.8,f=1.1+H*2.6,p=D.ph;return [a*(Math.sin(t*f*2.1+p[0])*.62+Math.sin(t*f*3.7+p[1])*.38),a*(Math.cos(t*f*1.7+p[2])*.6+Math.sin(t*f*4.3+p[3])*.4)+breath(D,H,t,stand).y];}
   const radius=(D,stand)=>D.C.r*(stand?1.35:1);
   /* a shot aimed at (x,y) on the board. Returns {x,y (where it struck), hit (target 0..4 or -1)} */
   function shot(D,x,y,H,t,stand,down){const w=wob(D,H,t,stand),ix=x+w[0]+D.wind*WK,iy=y+w[1],r=radius(D,stand);let hit=-1;for(let i=0;i<5;i++){if(down[i])continue;if(Math.hypot(ix-(i-2)*SPACE,iy)<=r){hit=i;break;}}return {x:ix,y:iy,hit};}
   /* a well-paced race for setting the target: push unless nearly spent, wait at the range until steady */
   function par(D){let T=0,H=0;for(let leg=0;leg<3;leg++){const st={d:0,v:5,H,t:0};while(st.d<D.C.leg)ski(D,leg,st,st.H<(leg<2?.6:.97)||slopeAt(D,leg,st.d)<-.01&&false,1/30);T+=st.t;H=st.H;if(leg<2){const wait=Math.max(0,(H-.3)/.1);T+=wait+5*2.2;H=Math.max(0,H-(wait+11)*.1);}}return T;}
   const need=D=>Math.round(par(D)*{easy:1.3,medium:1.25,hard:1.22,insane:1.2}[D.lv]+D.C.pen*{easy:3,medium:2,hard:2,insane:2}[D.lv]);
-  return {CFG,SPACE,WK,day,slopeAt,heightAt,ski,wob,radius,shot,par,need,rng};
+  return {CFG,SPACE,WK,day,slopeAt,heightAt,ski,wob,breath,radius,shot,par,need,rng};
 })();
 if(typeof module!=='undefined')module.exports=BI;
