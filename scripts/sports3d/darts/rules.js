@@ -33,6 +33,12 @@ const DT=(function(){
   function bot(D,know){let rem=D.C.start,n=0,t=.9;while(rem>0&&n<D.C.max){const v0=rem;for(let i=0;i<3&&rem>0&&n<D.C.max;i++){const s=suggest(rem);t+=TB;const tt=Math.floor(t/TB)*TB+TB*(MOVE+.14)-.5;
         const h=throwAt(D,s.x-(know?D.bias[0]:0),s.y-(know?D.bias[1]:0),tt,n,rem<=170&&fin(rem));n++;const a=apply(rem,h);if(a.bust){rem=v0;break;}rem=a.rem;}}return rem>0?D.C.max:n;}
   const NEED={easy:6,medium:10,hard:15,insane:24};
-  return {CFG,ORDER,R,TB,MOVE,day,score,pos,wob,throwAt,apply,suggest,fin,bot,NEED,rng};
+  /* today's rival: the whole leg is worked out from the day, so everyone faces the same opponent. You throw first.
+     Returns {name, visits:[{d:[{x,y,v,lab}], s (scored), l (left), bust, win}], n (darts to finish, or 0)} */
+  const NAMES=['Mack','Rosa','Dev','Ines','Bram','Suki','Otto','Faye','Jonty','Mila'],SIG={easy:.024,medium:.022,hard:.026,insane:.026};
+  function rival(D){const r=rng(D.seed*977+{easy:11,medium:12,hard:13,insane:14}[D.lv]);r();const name=NAMES[Math.floor(r()*NAMES.length)],g=()=>(r()+r()+r()+r()-2)*.87,sg=SIG[D.lv],visits=[];let rem=D.C.start,n=0;
+    while(rem>0&&visits.length<D.C.max/3){const v0=rem,d=[];let bust=false,win=false;for(let i=0;i<3;i++){const t=suggest(rem),k=fin(rem)?1.15:1,x=t.x+g()*sg*k,y=t.y+g()*sg*k,sc=score(x,y),a=apply(rem,sc);n++;d.push({x,y,v:sc.v,lab:sc.lab});if(a.bust){bust=true;rem=v0;break;}rem=a.rem;if(a.win){win=true;break;}}
+      visits.push({d,s:v0-rem,l:rem,bust,win});}return {name,visits,n:rem===0?n:0};}
+  return {CFG,ORDER,R,TB,MOVE,day,score,pos,wob,throwAt,apply,suggest,fin,bot,rival,NEED,rng};
 })();
 if(typeof module!=='undefined')module.exports=DT;

@@ -18,6 +18,10 @@ const AR=(function(){
     const x=ax+w.x+drift(D,k)+g()*s,y=ay+w.y+g()*s;return Object.assign({x,y,sx:ax+w.x,sy:ay+w.y},score(D,x,y));}
   function bot(D,know){let tot=0,xs=0;for(let k=0;k<N;k++){const s=shot(D,know?-D.wind*.03*Math.pow(D.C.dist/70,1.6):0,0,3.1+k*7.3,1.75,k);tot+=s.v;xs+=s.X?1:0;}return [tot,xs];}
   const NEED={easy:80,medium:78,hard:74,insane:68};
-  return {CFG,N,DRAW,S0,S1,day,drift,score,env,wob,shot,bot,NEED,rng};
+  /* today's rival shoots at the next target: nine arrows worked out from the day. Returns {name, a:[{x,y,v,X}], total, xs} */
+  const NAMES=['Kit','Aroha','Sven','Lucia','Tomas','Yuki','Noor','Hale','Petra','Jude'],SIG={easy:1.15,medium:1.35,hard:1.8,insane:2.45};
+  function rival(D){const r=rng(D.seed*613+{easy:21,medium:22,hard:23,insane:24}[D.lv]);r();const name=NAMES[Math.floor(r()*NAMES.length)],g=()=>(r()+r()+r()+r()-2)*.87,ring=D.C.face/10,a=[];
+    for(let k=0;k<N;k++){const x=g()*SIG[D.lv]*ring*1.6,y=g()*SIG[D.lv]*ring*1.6;a.push(Object.assign({x,y},score(D,x,y)));}return {name,a,total:a.reduce((t,v)=>t+v.v,0),xs:a.filter(v=>v.X).length};}
+  return {CFG,N,DRAW,S0,S1,day,drift,score,env,wob,shot,bot,rival,NEED,rng};
 })();
 if(typeof module!=='undefined')module.exports=AR;
