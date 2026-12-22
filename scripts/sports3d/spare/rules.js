@@ -30,6 +30,9 @@ const SP=(function(){
       const moving=pins.some(p=>p.on&&(p.vx||p.vy));if(b.dead&&!moving){if(++still>60)break;}else still=0;}
     const left=pins.map(p=>p.up),down=pins.map((p,i)=>!!standing[i]&&!p.up);
     return {path,frames,down,left,gutter,brk,made:!left.some(Boolean),n:down.filter(Boolean).length};}
+  /* the line a ball would take on a standard lane (average oil, no dry side): what the dashed arc on the lane shows */
+  const PLAIN={oil:11.5,slick:.075,dry:.225,side:1,burn:0};
+  function arc(T){return roll(PLAIN,T,[0,0,0,0,0,0,0,0,0,0]).path.filter(p=>p[1]<=LEN+.5&&Math.abs(p[0])<=HALF+.1);}
   /* leaves: what is still standing after the first ball */
   const LEAVES={easy:[[7],[10],[1],[3],[2],[6],[4],[1,2],[1,3],[3,6],[2,4],[6,10],[4,7],[5]],
     medium:[[3,10],[2,7],[1,2,4],[1,3,6],[3,6,10],[2,4,7],[1,2,5],[1,3,5],[6,9,10],[4,7,8],[2,5],[3,5],[2,8],[3,9],[5,8],[5,9]],
@@ -44,6 +47,6 @@ const SP=(function(){
     for(const hook of [0,1,-1,2,-2])for(const v of [7.4,6.2,8.6])for(let i=0;i<xs;i++){const x0=-HALF+RB+.03+(i/(xs-1))*(2*(HALF-RB-.03));for(let k=0;k<as;k++){const aim=-HALF+.06+(k/(as-1))*(2*HALF-.12);
         const r=roll(L,{x0,aim,v,hook},standing);const left=r.left.filter(Boolean).length;if(!best||left<best.left){best={x0,aim,v,hook,left};if(!left)return best;}}}
     return best;}
-  return {HALF,LEN,RB,RP,BOARD,PINS,rng,lane,grip,roll,LEAVES,CFG,day,solve};
+  return {HALF,LEN,RB,RP,BOARD,PINS,rng,lane,grip,roll,arc,PLAIN,LEAVES,CFG,day,solve};
 })();
 if(typeof module!=='undefined')module.exports=SP;

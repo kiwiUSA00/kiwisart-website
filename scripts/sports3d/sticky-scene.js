@@ -42,7 +42,22 @@ function ready(p){const u=p.userData,h=u.h,low=Math.hypot(p.position.x,p.positio
   u.spine.rotation.set(low?-.62:-.45,0,0);u.head.rotation.set(low?.55:.4,0,0);
   const hz=low?-.4:-.36,hh=h*(low?hy+.06:hy+.03);S3D.reach(p,'L',_hv.set(-.07,hh,hz),new THREE.Vector3(-.8,-.5,.2));S3D.reach(p,'R',_hv.set(.07,hh,hz),new THREE.Vector3(.8,-.5,.2));}
 function upright(p){const u=p.userData,h=u.h;u.hips.position.set(0,h*.525,0);u.spine.position.set(0,h*.55,0);u.footL.rotation.set(0,0,0);u.footR.rotation.set(0,0,0);u.head.rotation.set(0,0,0);}
-function kPose(p,name,f){if(name==='field'){ready(p);return;}const P=KPOSE[name],u=p.userData;for(const j in P){const r=u[j].rotation,t=P[j],g=f==null?1:f;r.x+=(t[0]-r.x)*g;r.y+=(t[1]-r.y)*g;r.z+=(t[2]-r.z)*g;}ground(p);}
+function keeperPose(p){const u=p.userData,h=u.h;p.rotation.z=0;p.position.y=0;u.hipL.rotation.set(-1.45,0,-.32);u.hipR.rotation.set(-1.45,0,.32);u.kneeL.rotation.set(2.15,0,0);u.kneeR.rotation.set(2.15,0,0);u.spine.rotation.set(-.42,0,0);u.head.rotation.set(.4,0,0);ground(p);
+  const y=u.hips.position.y+h*.1;S3D.reach(p,'L',_hv.set(-.075,y,-.36),new THREE.Vector3(-.8,-.5,.2));S3D.reach(p,'R',_hv.set(.075,y,-.36),new THREE.Vector3(.8,-.5,.2));}
+/* going for the ball: both hands to where it is, jumping for a high one, at full stretch for a wide one. g: 0..1 */
+const _cv=new THREE.Vector3();
+function grab(p,ball,g,side){const u=p.userData,h=u.h;p.rotation.z=-side*1.0*g;p.updateMatrixWorld(true);const v=p.worldToLocal(_cv.copy(ball)),hi=v.y>1.7?Math.min(1,(v.y-1.7)/.5):0,lo=v.y<.7?1:0;
+  p.position.y=hi*.42*Math.sin(Math.min(1,g)*Math.PI*.5);const hx=lo?-.95:-.12-.1*hi,kx=lo?1.7:.2;u.hipL.rotation.set(hx,0,-.15);u.hipR.rotation.set(hx,0,.15);u.kneeL.rotation.set(kx,0,0);u.kneeR.rotation.set(kx,0,0);u.spine.rotation.set(lo?-.6:hi?.12:-.15,0,0);u.head.rotation.set(hi?.7:.3,0,0);ground(p);
+  p.updateMatrixWorld(true);p.worldToLocal(v.copy(ball));const t=Math.min(1,g*1.3),rest=u.hips.position.y+h*.08;v.set(v.x*t,rest+(v.y-rest)*t,-.34+(Math.min(-.15,v.z)+.34)*t);
+  S3D.reach(p,'L',_hv.set(v.x-.06,v.y,v.z),new THREE.Vector3(-.8,-.5,.2));S3D.reach(p,'R',_hv.set(v.x+.06,v.y,v.z),new THREE.Vector3(.8,-.5,.2));}
+/* out for nought: a duck waddles off instead */
+function duck3(){const T=THREE,g=new T.Group(),y=S3D.std(0xffd23a,{roughness:.6}),o=S3D.std(0xf08a1c,{roughness:.6}),b=S3D.ball(.3,y,0,.42,0);b.scale.set(.85,.8,1.15);g.add(b);const tl=S3D.ball(.14,y,0,.55,.33);tl.scale.set(.6,.6,1);g.add(tl);
+  g.add(S3D.ball(.2,y,0,.86,-.2));const bk=new T.Mesh(new T.ConeGeometry(.09,.22,10),o);bk.rotation.x=-Math.PI/2;bk.scale.set(1.3,1,.6);bk.position.set(0,.83,-.44);g.add(S3D.sh(bk));[-1,1].forEach(s=>{g.add(S3D.ball(.035,S3D.std(0x141414,{roughness:.3}),s*.09,.93,-.34));const w=S3D.ball(.2,y,s*.26,.44,.02);w.scale.set(.25,.6,.9);g.add(w);});
+  const foot=s=>{const f=new T.Group();f.position.set(s*.12,.14,0);f.add(S3D.cyl(.025,.025,.14,o,0,-.07,0,6));const p=S3D.box(.16,.03,.22,o,0,-.13,-.06);f.add(p);g.add(f);return f;};g.userData.fl=foot(-1);g.userData.fr=foot(1);g.add(S3D.blob(.4,.5));g.scale.setScalar(1.25);return g;}
+/* got him: arms up and jumping */
+function cheer(p,c,i){const u=p.userData;p.rotation.z=0;p.position.y=Math.abs(Math.sin(c/170+i))*.3;u.hipL.rotation.set(-.1,0,-.1);u.hipR.rotation.set(-.1,0,.1);u.kneeL.rotation.set(.15,0,0);u.kneeR.rotation.set(.15,0,0);u.spine.rotation.set(.1,0,0);u.head.rotation.set(.3,0,0);ground(p);
+  u.shL.rotation.set(-2.8,0,-.35-.2*Math.sin(c/110+i));u.shR.rotation.set(-2.8,0,.35+.2*Math.sin(c/110+i));u.elL.rotation.set(-.25,0,0);u.elR.rotation.set(-.25,0,0);}
+function kPose(p,name,f){if(name==='field'){p.rotation.z=0;p.position.y=0;ready(p);return;}if(name==='keep'){keeperPose(p);return;}const P=KPOSE[name],u=p.userData;for(const j in P){const r=u[j].rotation,t=P[j],g=f==null?1:f;r.x+=(t[0]-r.x)*g;r.y+=(t[1]-r.y)*g;r.z+=(t[2]-r.z)*g;}ground(p);}
 function kRun(p,ph,amp){upright(p);const u=p.userData,s=Math.sin(ph)*amp;u.hipL.rotation.x=-s;u.hipR.rotation.x=s;u.kneeL.rotation.x=Math.max(0,s)*1.3+.2;u.kneeR.rotation.x=Math.max(0,-s)*1.3+.2;u.shL.rotation.x=s*.8;u.shR.rotation.x=-s*.8;u.elL.rotation.x=-1;u.elR.rotation.x=-1;u.spine.rotation.x=-.25;ground(p);}
 function scene3k(){if(K3&&K3.bad)return false;try{return scene3kb();}catch(e){K3={bad:true,ok:false};const cv=$('scv');if(cv){cv.style.display='none';const w=cv.parentNode;w.classList.remove('sk3');const m=$('ov');if(m)m.classList.remove('skmini');['slen','sswipe','sbig'].forEach(i=>{const x=$(i);if(x)x.style.display='none';});}return false;}}
 function scene3kb(){const cv=$('scv');if(!cv)return false;if(!window.S3D){return false;}
@@ -110,10 +125,10 @@ function tickK(dt,now){if(!K3||!K3.ok)return;
   if(K3.moving){let any=false;K3.fd.forEach((p,i)=>{const dx=p.userData.tx-p.position.x,dz=p.userData.tz-p.position.z,d=Math.hypot(dx,dz);if(d>.15){any=true;const s=Math.min(d,(K3.ovUntil?26:16)*dt);p.position.x+=dx/d*s;p.position.z+=dz/d*s;p.rotation.y=Math.atan2(-dx,-dz);kRun(p,now/70+i,.9);}else{kPose(p,'field',.3);p.rotation.y=Math.atan2(p.position.x,p.position.z+9);}});if(!any){K3.moving=false;K3.fd.forEach(p=>kPose(p,'field'));}}
   if(K3.play)K3.play(now);}
 /* one delivery. o: {out,tone,style,len,ang}. mid() commits the ball and returns the dismissal text; done() ends the turn. */
-function play3(o,mid,done){const T=THREE,t0=performance.now(),mir=K3.mir,bw=K3.bowler,bt=K3.batter,ball=K3.ball,s0=S;
+function play3(o,mid,done){const j0=S.j,T=THREE,t0=performance.now(),mir=K3.mir,bw=K3.bowler,bt=K3.batter,ball=K3.ball,s0=S;
   const RUN=620,REL=RUN+170,fl={pace:560,swing:660,spin:880}[o.style],bz=K3.mz==null?ZL[o.len]:K3.mz,ht={short:1.45,good:.85,full:.5,yorker:.14}[o.len];
   const rel=new T.Vector3(.2,2.25,9.7),mx0=K3.mx==null?0:K3.mx,bnc=new T.Vector3(mx0,.08,K3.mz==null?bz:K3.mz),hit=new T.Vector3(mx0*.75+(o.style==='spin'?.24:o.style==='swing'?.1:.02)*mir*(o.tone==='bad'?-1:1),ht,-8.75);
-  const fb=(bz-rel.z)/(hit.z-rel.z),TB=REL+fl*fb,TH=REL+fl;let chaser=null,dis=o.dis||'',stage=0,end=null,T2=0,catcher=null,ext=0;
+  const fb=(bz-rel.z)/(hit.z-rel.z),TB=REL+fl*fb,TH=REL+fl;let chaser=null,dis=o.dis||'',stage=0,end=null,T2=0,catcher=null,ext=0,cside=0,cfoot=null,ext0=0,walk=null;
   K3.mark.visible=false;K3.zones.visible=false;
   const setup=()=>{dis=mid();const R=o.out==='6'?[Math.cos(o.ang)*104,Math.sin(o.ang)*64/.85]:o.out==='4'?[Math.cos(o.ang)*88,Math.sin(o.ang)*50/.85]:[Math.cos(o.ang)*30,-19+Math.sin(o.ang)*18];
     if(o.out==='W'){if(/Bowled|bowled|gate|gap|Yorked/.test(dis)){end=new T.Vector3(0,.4,-10.06);T2=110;ext=900;}
@@ -121,9 +136,11 @@ function play3(o,mid,done){const T=THREE,t0=performance.now(),mir=K3.mir,bw=K3.b
       else if(/Stumped/.test(dis)){end=new T.Vector3(0,.8,K3.keeper.position.z+.3);T2=220;ext=800;catcher=K3.keeper;}
       else{const want=/behind/.test(dis)?null:/slip/.test(dis)?[-7*mir,-15]:/short leg|Bat-pad/.test(dis)?[4*mir,-8]:/fine leg/.test(dis)?[30*mir,-45]:/boundary/.test(dis)?[40*mir,25]:[-10*mir,-14];
         if(!want)catcher=K3.keeper;else{let bd=1e9;K3.fd.forEach(p=>{const d=Math.hypot(p.position.x-want[0],p.position.z-want[1]);if(d<bd){bd=d;catcher=p;}});}
-        end=new T.Vector3(catcher.position.x,1.15,catcher.position.z);T2=Math.min(1300,260+hit.distanceTo(end)*22);ext=700;}}
+        {const kk=(S.balls?S.balls.length:0)+Math.round(Math.abs(catcher.position.x)*3),ry=Math.atan2(catcher.position.x,catcher.position.z+9);cside=kk%2?1:-1;const lat=catcher===K3.keeper?.75:[.95,0,.85][kk%3],hy=catcher===K3.keeper?[.45,1.0,1.5][kk%3]:[.4,1.2,2.45][(kk>>1)%3];cfoot=[catcher.position.x,catcher.position.z];if(!lat)cside=0;
+          end=new T.Vector3(catcher.position.x+Math.cos(ry)*lat*cside,hy,catcher.position.z-Math.sin(ry)*lat*cside);}T2=Math.min(1300,260+hit.distanceTo(end)*22);ext=2000;}}
     else if(o.out==='0'){if(o.tone==='bad'){end=new T.Vector3(.15*mir,.9,K3.keeper.position.z+.35);T2=230;catcher=K3.keeper;}else{end=new T.Vector3(-.4*mir,.05,-6.4);T2=380;}ext=350;}
-    else{const p=fw(R[0],R[1]);end=new T.Vector3(p[0],.08,p[1]);T2=o.out==='6'?1500:o.out==='4'?1300:650;ext=o.out==='1'?250:350;}};
+    else{const p=fw(R[0],R[1]);end=new T.Vector3(p[0],.08,p[1]);T2=o.out==='6'?1500:o.out==='4'?1300:650;ext=o.out==='1'?250:350;}
+    if(o.out==='W'){ext=Math.max(ext,1100);ext0=ext;ext+=S.st==='play'?3900:2300;}};
   const short=o.len==='short',atk=o.out==='4'||o.out==='6',kind=()=>atk||(o.out==='W'&&/Caught on the boundary|Hooked/.test(dis))?(short?'pull':'drive'):o.out==='0'&&o.tone==='good'&&!short&&o.len!=='yorker'&&Math.abs(mx0)>.22?'leave':o.out==='0'&&o.tone==='bad'||(o.out==='W'&&/Edged|slips|behind|Stumped|gate|gap/.test(dis))?'miss':short?'back':'block';
   bt.updateMatrixWorld();const hl=bt.worldToLocal(hit.clone()),KD=kind(),miss=KD==='miss'?(o.out==='W'&&/gate|gap|Yorked|Bowled/.test(dis)?-.2:.17):0;
   const C={drive:meet(BP.drive,hl,false,0),block:meet(BP.block,hl,false,o.out==='W'&&/Bowled|Yorked|LBW/.test(dis)?.16:0),back:meet(BP.back,hl,false,o.out==='W'&&/Bowled|LBW/.test(dis)?.16:0),pull1:meet(BP.pull1,hl,true,0),missd:meet(BP.drive,hl,false,miss)};
@@ -141,6 +158,7 @@ function play3(o,mid,done){const T=THREE,t0=performance.now(),mir=K3.mir,bw=K3.b
     // follow the ball: over the bowler's shoulder in the run-up, behind the ball down the pitch, then after it off the bat
     if(t<REL){const g=Math.min(1,t/RUN);for(let i=0;i<3;i++){K3.cs.p[i]=c0.p[i]+([-.9,2.6,bw.position.z+4.2][i]-c0.p[i])*g*g;K3.cs.l[i]=c0.l[i]+([0,1,-8][i]-c0.l[i])*g*g;}K3.cs.f=c0.f+(30-c0.f)*g*g;camK();}
     else if(t<TH){const b=ball.position;camF([b.x*.4-.75,Math.max(1.45,b.y+.7),Math.max(-3.6,b.z+4.6)],[0,.8,-9.6],30,11);}
+    else if(walk){const w=walk.duck&&K3.duck&&K3.duck.visible?K3.duck.position:bt.position;camF([1.2*mir,2.1,-3.4],[w.x,.8,w.z],36,5);}
     else if(stage===1&&end){const b=ball.position,far=o.out==='4'||o.out==='6'||(o.out==='W'&&catcher&&catcher!==K3.keeper&&hit.distanceTo(end)>9);
       if(far){const dx=end.x-hit.x,dz=end.z-hit.z,dl=Math.hypot(dx,dz)||1;camF([b.x-dx/dl*11,Math.max(3.2,b.y*.6+3.4),b.z-dz/dl*11],[b.x+dx/dl*4,Math.max(.6,b.y*.7),b.z+dz/dl*4],36,5);}
       else camF([-.9*mir,1.7,-4.4],[b.x*.5,Math.max(.5,b.y*.6),Math.min(-8.6,b.z)],27,4);}
@@ -153,19 +171,29 @@ function play3(o,mid,done){const T=THREE,t0=performance.now(),mir=K3.mir,bw=K3.b
       shot((t-REL)/(TH-REL));}
     if(t>=TH&&stage===0){stage=1;setup();
       if(o.out==='W'&&/Bowled|bowled|gate|gap|Yorked|Stumped/.test(dis)){K3.st.dirty=true;}}
-    if(stage===1){const u=(t-TH)/T2,a=Math.min(1,u);if(o.out!=='1'||t-TH<160)shot(1+Math.min(1,(t-TH)/420));
+    if(stage===1){const u=(t-TH)/T2,a=Math.min(1,u);if(!walk&&(o.out!=='1'||t-TH<160))shot(1+Math.min(1,(t-TH)/420));
       const lift=o.out==='6'?26:o.out==='4'?1.2:o.out==='W'&&catcher&&catcher!==K3.keeper?Math.min(9,hit.distanceTo(end)*.16):o.out==='1'?.5:0;
       ball.position.set(hit.x+(end.x-hit.x)*a,hit.y+(end.y-hit.y)*a+Math.sin(a*Math.PI)*lift,hit.z+(end.z-hit.z)*a);
       if(o.out==='W'&&a>=1&&/Bowled|bowled|gate|gap|Yorked|Stumped/.test(dis)){const g=Math.min(1,(t-TH-T2)/380);K3.stumps.children.forEach((c,i)=>{if(i<3){c.rotation.x=-g*(.7+i*.25);c.rotation.z=(i-1)*g*.5;c.position.z=-g*.25;}else{c.position.y=.725+Math.sin(g*Math.PI)*.7;c.position.z=-g*.8;c.rotation.x=g*5;}});}
       if(!chaser&&(o.out==='4'||o.out==='1'||o.out==='6')){let bd=1e9;K3.fd.forEach(p=>{const d=Math.hypot(p.position.x-end.x,p.position.z-end.z);if(d<bd){bd=d;chaser=p;}});}
       if(chaser){const dx=ball.position.x-chaser.position.x,dz=ball.position.z-chaser.position.z,dl=Math.hypot(dx,dz);if(dl>1.2){const sp=Math.min(dl,7.5*dtk);chaser.position.x+=dx/dl*sp;chaser.position.z+=dz/dl*sp;chaser.rotation.y=Math.atan2(-dx,-dz);kRun(chaser,t/75,1);}else kPose(chaser,'field',.3);}
-      if(catcher&&catcher!==K3.keeper&&a<.9){const dx=end.x-catcher.position.x,dz=end.z-catcher.position.z,dl=Math.hypot(dx,dz);if(dl>.5){const sp=Math.min(dl,6*dtk);catcher.position.x+=dx/dl*sp;catcher.position.z+=dz/dl*sp;}}
-      if(catcher&&a>.55){const cu=catcher.userData;cu.shL.rotation.x=cu.shR.rotation.x=-2.2*Math.min(1,(a-.55)/.4);cu.elL.rotation.x=cu.elR.rotation.x=-.3;if(catcher!==K3.keeper){cu.hipL.rotation.x=cu.hipR.rotation.x=-.1;cu.kneeL.rotation.x=cu.kneeR.rotation.x=.1;cu.spine.rotation.x=0;}}
+      if(catcher&&catcher!==K3.keeper&&a<.9&&!cfoot){const dx=end.x-catcher.position.x,dz=end.z-catcher.position.z,dl=Math.hypot(dx,dz);if(dl>.5){const sp=Math.min(dl,6*dtk);catcher.position.x+=dx/dl*sp;catcher.position.z+=dz/dl*sp;}}
+      if(catcher&&a>.45&&a<1)grab(catcher,ball.position,Math.min(1,(a-.45)/.5),cfoot?cside:0);
+      if(a>=1&&o.out==='W'&&t-TH-T2>=ext0){const wk=t-TH-T2-ext0,dx=-.94*mir,dz=-.34,sp=3.0;       // the long walk back, and the next one in
+        if(!walk){walk=[bt.position.x,bt.position.z];walk.duck=!!(S.bs&&S.bs[j0]&&S.bs[j0].r===0);if(walk.duck){if(!K3.duck){K3.duck=duck3();K3.st.scene.add(K3.duck);}K3.duck.visible=true;bt.visible=false;}K3.eye=false;ball.visible=false;bw.position.y=0;kPose(bw,'stand');K3.fd.forEach(p=>kPose(p,'field'));kPose(K3.keeper,'keep');const u=bt.userData;bt.scale.x=1;u.spine.rotation.set(-.08,0,0);u.head.rotation.set(.35,0,0);K3.bat.position.set(.27,.95,-.12);K3.bat.rotation.set(.5,0,0);}
+        if(wk<2200){const d=wk/1000*sp*(walk.duck?.7:1),u=bt.userData;bt.position.set(walk[0]+dx*d,0,walk[1]+dz*d);bt.rotation.set(0,Math.atan2(-dx,-dz),0);kRun(bt,t/120,.5);u.spine.rotation.x=-.2;u.head.rotation.set(-.55,0,0);     // head down, bat under the arm
+          u.shL.rotation.set(.1,0,-.05);u.elL.rotation.set(-1.5,0,0);K3.bat.position.set(-.2,1.2,-.05);K3.bat.rotation.set(1.5,0,0);
+          if(walk.duck){const q=K3.duck;q.position.set(bt.position.x,Math.abs(Math.sin(t/95))*.06,bt.position.z);q.rotation.set(0,Math.atan2(-dx,-dz),Math.sin(t/95)*.22);q.userData.fl.rotation.x=Math.sin(t/95)*.6;q.userData.fr.rotation.x=-Math.sin(t/95)*.6;}}
+        else if(S.st==='play'){if(walk.length<3){walk.push(1);bt.visible=true;if(K3.duck)K3.duck.visible=false;K3.stumps.children.forEach((c,i)=>{c.rotation.set(0,0,i>2?Math.PI/2:0);c.position.y=i>2?.725:.355;c.position.z=0;});}
+          const d=Math.max(0,(3900-wk)/1000*sp);bt.position.set(.3*mir+dx*d,0,-8.9+dz*d);bt.rotation.set(0,Math.atan2(dx,dz),0);kRun(bt,t/120,.5);bt.userData.spine.rotation.x=-.03;bt.userData.head.rotation.x=.1;}}
+      else if(a>=1&&o.out==='W'){const c=t-TH-T2;if(catcher&&(cfoot||catcher===K3.keeper)){const up=Math.min(1,c/260);if(c<260){grab(catcher,ball.position,1,cfoot?cside*(1-up):0);}else{cheer(catcher,c,0);ball.position.set(catcher.position.x,2.2+2.6*Math.sin(Math.PI*Math.min(1,(c-260)/900)),catcher.position.z);}
+          K3.fd.forEach((p,i)=>{if(p===catcher)return;const dx=catcher.position.x-p.position.x,dz=catcher.position.z-p.position.z,dl=Math.hypot(dx,dz);if(dl>34)return;if(dl>2.2){const sp=Math.min(dl-2.2,7*dtk);p.position.x+=dx/dl*sp;p.position.z+=dz/dl*sp;p.rotation.y=Math.atan2(-dx,-dz);kRun(p,t/75+i,1);p.userData.shL.rotation.set(-2.7,0,-.3);p.userData.shR.rotation.set(-2.7,0,.3);}else cheer(p,c,i+1);});}
+        if(c>200){cheer(bw,c,5);if(catcher!==K3.keeper&&c>300)cheer(K3.keeper,c,7);}}
       if(o.out==='1'&&t-TH>=160){const g=Math.min(1,(t-TH-160)/700);bt.position.z=-8.9+2.8*g;bt.rotation.y=Math.PI;bt.scale.x=1;bt.userData.hips.position.x=0;bt.userData.spine.position.x=0;bt.userData.spine.rotation.y=0;K3.bat.position.set(.25,.95,-.2);K3.bat.rotation.set(.9,0,0);kRun(bt,t/80,.9);K3.nb.position.z=10.4-2.6*g;kRun(K3.nb,t/80,.9);}
       const uu=K3.ump.userData;if(a>=1&&o.out==='W'){uu.shR.rotation.x=-3.0*Math.min(1,(t-TH-T2)/300);uu.shR.rotation.z=.1;}
       else if(o.out==='6'&&u>.5){uu.shL.rotation.x=uu.shR.rotation.x=-3.0*Math.min(1,(u-.5)*3);}
       else if(o.out==='4'&&u>.5){uu.shR.rotation.x=-1.5;uu.shR.rotation.z=Math.sin(t/90)*.5+.5;}
-      if(t>=TH+T2+ext){K3.play=null;K3.eye=false;K3.moving=true;K3.nb.position.set(.9,0,10.4);K3.nb.rotation.y=Math.PI;kPose(K3.nb,'stand');if(catcher)kPose(catcher,catcher===K3.keeper?'keep':'field');done();}}};}
+      if(t>=TH+T2+ext){K3.play=null;K3.eye=false;K3.moving=true;K3.nb.position.set(.9,0,10.4);K3.nb.rotation.y=Math.PI;kPose(K3.nb,'stand');if(catcher)kPose(catcher,catcher===K3.keeper?'keep':'field');kPose(K3.keeper,'keep');bw.position.y=0;K3.fd.forEach(p=>{p.position.y=0;p.rotation.z=0;});bt.visible=true;if(K3.duck)K3.duck.visible=false;done();}}};}
 function markAt(e){const hit=S3D.pick(e,$('scv'),K3.st.cam,new THREE.Vector3(0,0,0),new THREE.Vector3(0,1,0));if(!hit)return;K3.mx=Math.max(-1.15,Math.min(1.15,hit.x));K3.mz=Math.max(-9.5,Math.min(1.1,hit.z));const l=lenOf(K3.mz);if(l!==S.l)setLen(l);else{K3.mark.position.set(K3.mx,.05,K3.mz);const ln=$('slen');if(ln)ln.textContent=LN[S.l]+' length · '+lineOf(-K3.mx*K3.mir);K3.st.dirty=true;}}
 function setLen(l){if(!S||S.st!=='play'||anim||l===S.l)return;S.l=l;startPlay();save();segs();render();}
 function bindK(cv){

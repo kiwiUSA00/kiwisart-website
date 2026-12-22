@@ -107,6 +107,9 @@ window.S3D=(function(){
      long (long sleeves and legs, for winter kit), suit (one colour over everything), gloves, helmet, cap, bib. */
   /* keep the soles (and anything fixed to them, like skis) level whatever the legs are doing */
   function level(p){const u=p.userData;u.footL.rotation.x=u.hipL.rotation.x+u.kneeL.rotation.x;u.footR.rotation.x=u.hipR.rotation.x+u.kneeR.rotation.x;}
+  /* stand a figure on the ground for whatever its legs are doing: hip height from the longer leg, soles level */
+  function plant(p,dx,dz){const u=p.userData,h=u.h,e=(H,K)=>(.02+.25*Math.cos(H.rotation.x)+.262*Math.cos(H.rotation.x+K.rotation.x))*Math.cos(H.rotation.z),y=h*Math.max(e(u.hipL,u.kneeL),e(u.hipR,u.kneeR));
+    u.hips.position.set(dx||0,y,dz||0);u.spine.position.set(dx||0,y+h*.025,dz||0);level(p);}
   function person(o){o=o||{};const h=o.h||1.8,g=new T.Group(),R=rng(o.seed||1);
     const skin=std(o.skin||[0xe0b48f,0xc98f63,0x9a6a45,0x6f4a30][Math.floor(R()*4)],{roughness:.62});
     const shirtMap=o.hoops!=null?tex(8,64,(x,W,H)=>{for(let i=0;i<8;i++){x.fillStyle='#'+new T.Color(i%2?o.hoops:(o.shirt||0x2d6cdf)).getHexString();x.fillRect(0,i*H/8,W,H/8+1);}}):null;
@@ -227,5 +230,5 @@ window.S3D=(function(){
     const o=RC.ray.origin,d=RC.ray.direction,den=d.dot(n);if(Math.abs(den)<1e-6)return null;const t=p0.clone().sub(o).dot(n)/den;if(t<0)return null;return o.clone().add(d.clone().multiplyScalar(t));}
   function toScreen(v,cam,cv){const p=v.clone().project(cam),r=cv.getBoundingClientRect();return {x:(p.x+1)/2*r.width,y:(1-p.y)/2*r.height,behind:p.z>1};}
   function clear(g){while(g.children.length){const c=g.children.pop();if(c.geometry)c.geometry.dispose();}}
-  return {T,V,std,lam,bas,rng,tex,sky,noise,grass,turf,snow,wood,dome,atmos,indoor,blob,lens,reach,stage,lights,sh,box,cyl,ball,flat,ring,person,level,tree,fir,mountains,spray,fans,stand,boards,rain,fall,label,glow,line,pick,toScreen,clear};
+  return {T,V,std,lam,bas,rng,tex,sky,noise,grass,turf,snow,wood,dome,atmos,indoor,blob,lens,reach,stage,lights,sh,box,cyl,ball,flat,ring,person,level,plant,tree,fir,mountains,spray,fans,stand,boards,rain,fall,label,glow,line,pick,toScreen,clear};
 })();
