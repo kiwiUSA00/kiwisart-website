@@ -1,0 +1,135 @@
+/* kiwisart.com shared 3D kit for the sports games (needs /stones/three-stones.js, which defines THREE).
+   Lit, shadowed scenes built from code: a renderer that draws on demand, painted textures (grass, snow,
+   wood, crowds, sky with clouds), jointed people, trees, tiered stands, rain and snow, rings, labels and
+   pointer-to-plane picking. No image files. */
+window.S3D=(function(){
+  'use strict';
+  const T=window.THREE;if(!T)return null;
+  const V=(x,y,z)=>new T.Vector3(x,y,z);
+  let ANISO=4;
+  const std=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o||{}));
+  const lam=(c,o)=>std(c,o);
+  const bas=(c,o)=>new T.MeshBasicMaterial(Object.assign({color:c},o||{}));
+  function rng(s){s=s||7;return ()=>(s=(s*16807)%2147483647)/2147483647;}
+  function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=ANISO;
+    if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep[0],rep[1]);}return t;}
+  const sky=stops=>tex(4,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);stops.forEach(([o,c])=>g.addColorStop(o,c));x.fillStyle=g;x.fillRect(0,0,w,h);});
+  /* speckle a canvas so flat colours read as a real surface */
+  function noise(x,W,H,n,cols,size,seed){const R=rng(seed||11);for(let i=0;i<n;i++){x.fillStyle=cols[Math.floor(R()*cols.length)];const s=size*(.5+R());x.fillRect(R()*W,R()*H,s,s*(1+R()*2));}}
+  /* mown grass: stripes along v, with blades and wear */
+  function grass(a,b,stripes,rep,seed){return tex(512,512,(x,W,H)=>{const n=stripes||8;for(let i=0;i<n;i++){x.fillStyle=i%2?a:b;x.fillRect(0,i*H/n,W,H/n+1);}
+      noise(x,W,H,26000,['rgba(20,60,15,.16)','rgba(190,225,120,.13)','rgba(0,0,0,.08)'],1.6,seed);noise(x,W,H,260,['rgba(120,100,50,.10)','rgba(255,255,255,.05)'],9,(seed||3)+5);},rep||[1,1]);}
+  function snow(rep,seed){return tex(512,512,(x,W,H)=>{x.fillStyle='#f4f8fd';x.fillRect(0,0,W,H);noise(x,W,H,9000,['rgba(170,195,225,.20)','rgba(255,255,255,.7)','rgba(140,170,210,.12)'],2,seed||5);noise(x,W,H,90,['rgba(150,180,215,.10)'],34,(seed||5)+3);},rep||[1,1]);}
+  function wood(rep,seed,base){return tex(512,512,(x,W,H)=>{const R=rng(seed||9),n=13;for(let i=0;i<n;i++){const l=58+R()*10;x.fillStyle=`hsl(${33+R()*5} ${48+R()*10}% ${base==null?l:base+R()*8}%)`;x.fillRect(i*W/n,0,W/n+1,H);x.fillStyle='rgba(60,35,10,.35)';x.fillRect(i*W/n,0,1,H);}
+      for(let i=0;i<900;i++){x.strokeStyle=`rgba(90,55,20,${.03+R()*.07})`;x.lineWidth=.6+R();const px=R()*W,py=R()*H;x.beginPath();x.moveTo(px,py);x.bezierCurveTo(px+R()*6-3,py+30,px+R()*6-3,py+60,px+R()*4-2,py+90+R()*80);x.stroke();}},rep||[1,1]);}
+  /* sky dome with a sun and soft clouds; o: {top,mid,low,clouds,sun:[u,v],sunCol,stars} */
+  function dome(o){o=o||{};const t=tex(1024,512,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H*.52);g.addColorStop(0,o.top||'#3d86d8');g.addColorStop(.7,o.mid||'#9ccdf2');g.addColorStop(1,o.low||'#e6f1f7');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle=o.low||'#e6f1f7';x.fillRect(0,H*.52,W,H);
+      const R=rng(o.seed||21);if(o.stars)for(let i=0;i<500;i++){x.fillStyle=`rgba(255,255,255,${.25+R()*.6})`;x.fillRect(R()*W,R()*H*.45,1.4,1.4);}
+      if(o.sun){const sx=o.sun[0]*W,sy=o.sun[1]*H,rg=x.createRadialGradient(sx,sy,2,sx,sy,170);rg.addColorStop(0,'rgba(255,255,245,1)');rg.addColorStop(.08,o.sunCol||'rgba(255,244,200,.95)');rg.addColorStop(.35,'rgba(255,230,170,.28)');rg.addColorStop(1,'rgba(255,230,170,0)');x.fillStyle=rg;x.fillRect(sx-180,sy-180,360,360);}
+      const n=o.clouds==null?14:o.clouds;for(let i=0;i<n;i++){const cx=R()*W,cy=H*(.16+R()*.3),w=70+R()*150;for(let k=0;k<9;k++){const px=cx+(R()-.5)*w,py=cy+(R()-.5)*w*.16,r=w*(.16+R()*.2),cg=x.createRadialGradient(px,py,1,px,py,r);const al=(o.cloudA==null?.55:o.cloudA)*(.5+R()*.5);cg.addColorStop(0,`rgba(${o.cloudC||'255,255,255'},${al})`);cg.addColorStop(1,`rgba(${o.cloudC||'255,255,255'},0)`);x.fillStyle=cg;x.fillRect(px-r,py-r,r*2,r*2);}}});
+    const m=new T.Mesh(new T.SphereGeometry(o.r||700,32,16),new T.MeshBasicMaterial({map:t,side:T.DoubleSide,fog:false,depthWrite:false}));m.rotation.y=o.turn||0;m.renderOrder=-10;return m;}
+  /* renderer: draws only when something changed (dirty) or while live() says an animation is running */
+  function stage(cv,opt){opt=opt||{};const r=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    try{ANISO=Math.min(8,r.capabilities.getMaxAnisotropy()||4);}catch(e){}
+    r.shadowMap.enabled=opt.shadows!==false;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=4;r.toneMappingExposure=opt.exposure||1.05;   // 4 = ACES filmic
+    const st={r,scene:null,cam:null,dirty:true,live:opt.live||(()=>false),tick:opt.tick||null,w:0,h:0,last:performance.now(),stop:false};
+    st.size=(w,h)=>{st.w=w;st.h=h;r.setSize(w,h,true);if(st.cam&&st.cam.isPerspectiveCamera){st.cam.aspect=w/h;st.cam.updateProjectionMatrix();}st.dirty=true;};
+    const loop=now=>{if(st.stop)return;requestAnimationFrame(loop);const dt=Math.min(.05,(now-st.last)/1000);st.last=now;if(document.hidden)return;const on=st.live();if(on&&st.tick)st.tick(dt,now);
+      if((st.dirty||on)&&st.scene&&st.cam){st.dirty=false;r.render(st.scene,st.cam);}};requestAnimationFrame(loop);return st;}
+  /* sun + sky light. o.box = half-size of the area that needs shadows, o.at = its centre */
+  function lights(sc,o){o=o||{};sc.add(new T.HemisphereLight(o.sky||0xdfeeff,o.ground||0x55704a,o.hemi==null?1.25:o.hemi));sc.add(new T.AmbientLight(0xffffff,o.amb==null?.25:o.amb));
+    const d=new T.DirectionalLight(o.sun||0xfff1d6,o.dir==null?2.4:o.dir),at=o.at||[0,0,0],p=o.pos||[-30,45,20];d.position.set(at[0]+p[0],at[1]+p[1],at[2]+p[2]);d.target.position.set(at[0],at[1],at[2]);sc.add(d.target);
+    if(o.shadow!==false){d.castShadow=true;const b=o.box||40,c=d.shadow.camera;c.left=-b;c.right=b;c.top=b;c.bottom=-b;c.near=1;c.far=o.far||260;d.shadow.mapSize.set(o.map||2048,o.map||2048);d.shadow.bias=-.0006;d.shadow.normalBias=.04;}sc.add(d);return d;}
+  const sh=(m,c,r)=>{m.castShadow=c!==false;m.receiveShadow=r!==false;return m;};
+  function box(w,h,d,mat,x,y,z){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x||0,y||0,z||0);return sh(m);}
+  function cyl(r0,r1,h,mat,x,y,z,seg){const m=new T.Mesh(new T.CylinderGeometry(r0,r1,h,seg||16),mat);m.position.set(x||0,y||0,z||0);return sh(m);}
+  function ball(r,mat,x,y,z){const m=new T.Mesh(new T.SphereGeometry(r,24,16),mat);m.position.set(x||0,y||0,z||0);return sh(m);}
+  function flat(w,d,mat,x,y,z){const m=new T.Mesh(new T.PlaneGeometry(w,d),mat);m.rotation.x=-Math.PI/2;m.position.set(x||0,y||0,z||0);m.receiveShadow=true;return m;}
+  function ring(r0,r1,color,o){const m=new T.Mesh(new T.RingGeometry(r0,r1,40),bas(color,Object.assign({side:T.DoubleSide,transparent:true,depthTest:false},o||{})));m.renderOrder=5;return m;}
+  /* A jointed athlete about h tall, feet at y=0, facing -z. Limbs and torso are turned shapes (shoulders, chest,
+     calves), with hands, boots, ears, eyes, hair, a collar and a shirt number. userData holds the joints so games
+     can pose them: hips (whole body), hipL/hipR (thigh), kneeL/kneeR (shin), spine (upper body), shL/shR (upper arm),
+     elL/elR (forearm), head. Options: shirt, hoops (second shirt colour), shorts, socks, boots, skin, hair, num,
+     long (long sleeves and legs, for winter kit), suit (one colour over everything), gloves, helmet, cap, bib. */
+  function person(o){o=o||{};const h=o.h||1.8,g=new T.Group(),R=rng(o.seed||1);
+    const skin=std(o.skin||[0xe0b48f,0xc98f63,0x9a6a45,0x6f4a30][Math.floor(R()*4)],{roughness:.62});
+    const shirtMap=o.hoops!=null?tex(8,64,(x,W,H)=>{for(let i=0;i<8;i++){x.fillStyle='#'+new T.Color(i%2?o.hoops:(o.shirt||0x2d6cdf)).getHexString();x.fillRect(0,i*H/8,W,H/8+1);}}):null;
+    const shirt=std(shirtMap?0xffffff:(o.shirt||0x2d6cdf),{roughness:.88,map:shirtMap}),plain=std(o.shirt||0x2d6cdf,{roughness:.88});
+    const shorts=std(o.suit||o.shorts||0x1b2a44,{roughness:.9}),socks=std(o.suit||o.socks||o.shirt||0x2d6cdf,{roughness:.9}),boots=std(o.boots||0x16181c,{roughness:.45}),glove=o.gloves!=null?std(o.gloves,{roughness:.8}):skin;
+    const body=o.suit!=null?std(o.suit,{roughness:.6}):null;
+    const lathe=(pts,mat,seg)=>sh(new T.Mesh(new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0]*h,p[1]*h)),seg||14),mat));
+    const joint=(x,y,z)=>{const p=new T.Group();p.position.set(x*h,y*h,(z||0)*h);return p;};
+    const hips=joint(0,.525);g.add(hips);
+    const pelvis=lathe([[0,-.055],[.07,-.05],[.092,-.01],[.09,.03],[.082,.06]],body||shorts);pelvis.scale.z=.72;hips.add(pelvis);
+    const leg=sx=>{const hip=joint(sx*.052,-.02);
+      hip.add(lathe([[0,0],[.058,-.005],[.064,-.07],[.056,-.17],[.046,-.245],[0,-.25]],body||(o.long?shorts:skin)));
+      if(!o.long&&!body){const hem=lathe([[.062,0],[.07,-.05],[.074,-.13],[.07,-.135],[.06,-.02]],shorts);hip.add(hem);}
+      const knee=joint(0,-.25);knee.add(ball(.046*h,body||(o.long?shorts:skin)));
+      knee.add(lathe([[0,0],[.044,-.005],[.051,-.075],[.041,-.16],[.031,-.225],[0,-.23]],body||(o.long?shorts:socks)));
+      const foot=new T.Group();foot.position.set(0,-.235*h,0);const up=sh(new T.Mesh(new T.SphereGeometry(.045*h,14,10),boots));up.scale.set(.9,.62,2.05);up.position.set(0,-.012*h,-.045*h);foot.add(up);
+      foot.add(box(.07*h,.012*h,.17*h,std(0xf4f4f0,{roughness:.6}),0,-.036*h,-.045*h));knee.add(foot);hip.add(knee);hips.add(hip);return [hip,knee,foot];};
+    const [hipL,kneeL,footL]=leg(-1),[hipR,kneeR,footR]=leg(1);
+    const spine=joint(0,.55);g.add(spine);
+    const torso=lathe([[0,-.02],[.082,-.015],[.086,.04],[.098,.13],[.112,.21],[.108,.26],[.07,.295],[.036,.31],[0,.31]],body||shirt,18);torso.scale.z=.62;spine.add(torso);
+    if(o.bib!=null){const b=lathe([[.09,.03],[.1,.13],[.114,.21],[.11,.255],[.1,.25],[.09,.04]],std(o.bib,{roughness:.8}),18);b.scale.z=.64;spine.add(b);}
+    const arm=sx=>{const s=joint(sx*.128,.262);s.add(ball(.046*h,body||plain));
+      s.add(lathe([[0,0],[.043,-.01],[.045,-.06],[.036,-.155],[0,-.16]],body||(o.long?plain:skin)));
+      if(!o.long&&!body)s.add(lathe([[.046,.005],[.05,-.04],[.051,-.085],[.046,-.088],[.04,-.01]],plain));
+      const el=joint(0,-.16);el.add(ball(.034*h,body||(o.long?plain:skin)));el.add(lathe([[0,0],[.034,-.005],[.037,-.05],[.027,-.14],[0,-.145]],body||(o.long?plain:skin)));
+      const hd=sh(new T.Mesh(new T.SphereGeometry(.03*h,10,8),glove));hd.scale.set(.75,1.35,1);hd.position.y=-.172*h;el.add(hd);s.add(el);spine.add(s);return [s,el];};
+    const [shL,elL]=arm(-1),[shR,elR]=arm(1);
+    const neck=cyl(.032*h,.038*h,.05*h,skin,0,.325*h,0,10);spine.add(neck);
+    if(!body){const col=sh(new T.Mesh(new T.TorusGeometry(.04*h,.009*h,6,14),std(o.collar||0xffffff)));col.rotation.x=Math.PI/2;col.position.y=.305*h;spine.add(col);}
+    const head=joint(0,.395);const skull=ball(.062*h,skin);skull.scale.set(.9,1.14,1);head.add(skull);
+    const jaw=ball(.046*h,skin,0,-.03*h,-.012*h);jaw.scale.set(.92,.8,.95);head.add(jaw);
+    head.add(ball(.011*h,skin,0,-.008*h,-.063*h));[-1,1].forEach(sx=>{const e=ball(.014*h,skin,sx*.057*h,-.004*h,0);e.scale.set(.5,1,.8);head.add(e);head.add(ball(.007*h,std(0x1c1c1c,{roughness:.3}),sx*.022*h,.012*h,-.055*h));});
+    if(o.helmet!=null){const hm=sh(new T.Mesh(new T.SphereGeometry(.074*h,18,12,0,6.3,0,1.75),std(o.helmet,{roughness:.3,metalness:.1})));hm.scale.set(.95,1.1,1.05);hm.position.y=.004*h;head.add(hm);
+      if(o.goggles!=null){const gg=sh(new T.Mesh(new T.SphereGeometry(.058*h,14,8,0,6.3,1.15,.55),std(o.goggles,{roughness:.15,metalness:.6})));gg.scale.set(1,1,1.12);gg.position.set(0,.002*h,-.008*h);head.add(gg);}}
+    else{const hair=sh(new T.Mesh(new T.SphereGeometry(.066*h,16,10,0,6.3,0,1.5),std(o.hair||[0x2b2118,0x5a3d25,0x15120f,0x9c7a45][Math.floor(R()*4)],{roughness:1})));hair.scale.set(.93,1.12,1.03);hair.position.y=.006*h;hair.rotation.x=.3;head.add(hair);}
+    if(o.cap!=null){const c=sh(new T.Mesh(new T.SphereGeometry(.068*h,14,10,0,6.3,0,1.45),std(o.cap)));c.scale.set(.95,1.1,1.03);c.position.y=.01*h;head.add(c);}
+    spine.add(head);
+    if(o.num!=null){const mk=z=>{const n=new T.Mesh(new T.PlaneGeometry(h*.13,h*.13),bas(0xffffff,{transparent:true,map:tex(64,64,(x)=>{x.clearRect(0,0,64,64);x.font='900 46px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillStyle=o.numCol||'#fff';x.fillText(String(o.num),32,34);})}));n.position.set(0,h*.17,z*h);if(z>0)n.rotation.y=0;else n.rotation.y=Math.PI;spine.add(n);};mk(.071);}
+    g.userData={hips,hipL,hipR,kneeL,kneeR,footL,footR,spine,shL,shR,elL,elR,head,h};return g;}
+  function tree(h,c,seed){const g=new T.Group(),R=rng(seed||3);g.add(cyl(h*.03,h*.055,h*.34,std(0x5b4027,{roughness:1}),0,h*.17,0,7));const m=std(c||0x2a5d34,{roughness:1,flatShading:true});
+    [[.36,.44,.4],[.29,.4,.58],[.22,.36,.75],[.14,.3,.9]].forEach(([r,hh,y])=>{const k=sh(new T.Mesh(new T.CylinderGeometry(0,h*r,h*hh,8),m));k.position.y=h*y;k.rotation.y=R()*3;g.add(k);});return g;}
+  /* one row of seated fans painted on a strip; repeated and offset per tier */
+  function fans(seed,night,mood){const R=rng(seed||7),C=['#c0392b','#f2c94c','#f4f4f0','#2d6cdf','#23272e','#3f9b5b','#e67e22','#7b4fb0','#8a9099','#1e6e7a'],SK=['#f0c9a4','#d9a47a','#a8744f','#6d4a32'];
+    return tex(2048,128,(x,W,H)=>{x.fillStyle=night?'#20242c':'#3b4048';x.fillRect(0,0,W,H);const n=96,w=W/n;for(let i=0;i<n;i++){const cx=i*w+w/2+(R()-.5)*3,up=R()<(mood||.12),bob=(R()-.5)*8;
+        x.fillStyle=C[Math.floor(R()*C.length)];x.globalAlpha=night?.75:1;x.beginPath();if(x.roundRect)x.roundRect(cx-w*.42,58+bob,w*.84,70,7);else x.rect(cx-w*.42,58+bob,w*.84,70);x.fill();
+        if(up){x.lineWidth=5;x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(cx-w*.35,66+bob);x.lineTo(cx-w*.5,24+bob);x.moveTo(cx+w*.35,66+bob);x.lineTo(cx+w*.5,24+bob);x.stroke();}
+        x.fillStyle=SK[Math.floor(R()*SK.length)];x.beginPath();x.arc(cx,44+bob,w*.27,0,7);x.fill();
+        x.fillStyle=['#2b2118','#5a3d25','#111','#c9b27c','#7a7a7a'][Math.floor(R()*5)];x.beginPath();x.arc(cx,40+bob,w*.28,Math.PI,0);x.fill();x.globalAlpha=1;}});}
+  /* a tiered stand w wide: rows of fans on steps, a back wall and a roof. Faces +z. */
+  function stand(w,o){o=o||{};const g=new T.Group(),rows=o.rows||9,rise=o.rise||1.0,run=o.run||1.1,base=o.base||1.2,ft=fans(o.seed,o.night,o.mood),conc=std(o.night?0x3a3f4a:0x8a8f96,{roughness:1});
+    for(let i=0;i<rows;i++){const stp=box(w,rise,run,conc,0,base+rise*(i-.5),-i*run);stp.castShadow=false;g.add(stp);const t=ft.clone();t.needsUpdate=true;t.wrapS=T.RepeatWrapping;t.repeat.set(w/52,1);t.offset.x=(i*.37)%1;
+      const p=new T.Mesh(new T.PlaneGeometry(w,1.25),new T.MeshBasicMaterial({map:t,color:o.tint||(o.night?0x8690a3:0xb9bcc2)}));p.position.set(0,base+rise*i+.62,-i*run+.2);g.add(p);}
+    const top=base+rows*rise;g.add(box(w,top+2.6,.6,std(o.night?0x262b36:0x596069),0,(top+2.6)/2,-rows*run-.3));
+    if(o.roof!==false){const rf=box(w+4,.5,rows*run*.95,std(o.night?0x1b2029:0xc9cdd3,{roughness:.6,metalness:.2}),0,top+3,-rows*run*.5);rf.rotation.x=-.08;g.add(rf);for(let x=-w/2+4;x<=w/2-4;x+=Math.max(14,w/9))g.add(cyl(.22,.22,top+2.8,std(0x30363f),x,(top+2.8)/2,-rows*run-.1,8));}
+    g.add(box(w,base,.5,std(0x1d2430),0,base/2,run*.6));return g;}
+  /* advertising boards: coloured panels with made-up words */
+  function boards(w,h,seed){const R=rng(seed||5),WORDS=['KIWI','TALLY','LINEUP','PLAY DAILY','KIWISART','GAMES','SPLIT','STONES'],C=[['#10367a','#fff'],['#fffdf6','#141414'],['#f2b705','#141414'],['#b3261e','#fff'],['#1f7a45','#fff']];
+    const t=tex(2048,64,(x,W,H)=>{const n=10;for(let i=0;i<n;i++){const c=C[Math.floor(R()*C.length)];x.fillStyle=c[0];x.fillRect(i*W/n,0,W/n,H);x.fillStyle=c[1];x.font='900 34px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(WORDS[Math.floor(R()*WORDS.length)],i*W/n+W/n/2,H/2+2);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(i*W/n,0,2,H);}});
+    return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));}
+  /* rain: short streaks that fall and wrap inside a box; fall(): soft flakes. Call .step(dt, windX, fallSpeed). */
+  function rain(n,mn,mx,o){o=o||{};const pos=new Float32Array(n*6),sz=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],len=o.len||.55;
+    for(let i=0;i<n;i++){const x=mn[0]+Math.random()*sz[0],y=mn[1]+Math.random()*sz[1],z=mn[2]+Math.random()*sz[2];pos.set([x,y,z,x,y-len,z],i*6);}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));const p=new T.LineSegments(g,new T.LineBasicMaterial({color:o.color||0xdfeaff,transparent:true,opacity:o.opacity==null?.45:o.opacity,depthWrite:false}));p.frustumCulled=false;
+    p.step=(dt,vx,vy)=>{const a=g.attributes.position.array,dx=(vx||0)*dt,dy=(vy||18)*dt,sl=(vx||0)/(vy||18)*len;for(let i=0;i<n;i++){const k=i*6;a[k]+=dx;a[k+1]-=dy;if(a[k+1]<mn[1]){a[k+1]=mx[1];a[k]=mn[0]+Math.random()*sz[0];}if(a[k]<mn[0])a[k]+=sz[0];else if(a[k]>mx[0])a[k]-=sz[0];a[k+3]=a[k]-sl;a[k+4]=a[k+1]-len;}g.attributes.position.needsUpdate=true;};return p;}
+  function fall(n,mn,mx,o){o=o||{};const pos=new Float32Array(n*3),sz=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]];
+    for(let i=0;i<n;i++){pos[i*3]=mn[0]+Math.random()*sz[0];pos[i*3+1]=mn[1]+Math.random()*sz[1];pos[i*3+2]=mn[2]+Math.random()*sz[2];}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));const dot=tex(32,32,x=>{const rg=x.createRadialGradient(16,16,1,16,16,15);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,32,32);});
+    const p=new T.Points(g,new T.PointsMaterial({color:o.color||0xffffff,map:dot,size:o.size||.22,transparent:true,opacity:o.opacity==null?.9:o.opacity,depthWrite:false}));p.frustumCulled=false;
+    p.step=(dt,vx,vy)=>{const a=g.attributes.position.array;for(let i=0;i<n;i++){a[i*3]+=((vx||0)+Math.sin(i+a[i*3+1])*.4)*dt;a[i*3+1]-=(vy||2.2)*dt;if(a[i*3+1]<mn[1]){a[i*3+1]=mx[1];a[i*3]=mn[0]+Math.random()*sz[0];}if(a[i*3]<mn[0])a[i*3]+=sz[0];else if(a[i*3]>mx[0])a[i*3]-=sz[0];}g.attributes.position.needsUpdate=true;};return p;}
+  function label(txt,o){o=o||{};const t=tex(256,96,(x,W,H)=>{x.clearRect(0,0,W,H);x.font='900 '+(o.px||52)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=10;x.strokeStyle=o.stroke||'#141414';x.strokeText(txt,W/2,H/2);x.fillStyle=o.color||'#ffffff';x.fillText(txt,W/2,H/2);});
+    const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthTest:false,fog:false,toneMapped:false}));s.scale.set((o.w||2.6),(o.w||2.6)*96/256,1);s.renderOrder=6;return s;}
+  function glow(color,size){const t=tex(64,64,(x)=>{const g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,245,190,.7)');g.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=g;x.fillRect(0,0,64,64);});
+    const s=new T.Sprite(new T.SpriteMaterial({map:t,color:color||0xffffff,transparent:true,depthWrite:false,fog:false}));s.scale.set(size||10,size||10,1);return s;}
+  function line(pts,color,o){const g=new T.BufferGeometry().setFromPoints(pts);const l=new T.Line(g,o&&o.dash?new T.LineDashedMaterial({color,dashSize:o.dash,gapSize:o.gap||o.dash,transparent:true,opacity:o.opacity==null?1:o.opacity}):new T.LineBasicMaterial({color,transparent:true,opacity:o&&o.opacity!=null?o.opacity:1}));if(o&&o.dash)l.computeLineDistances();return l;}
+  /* where a pointer event hits a plane (normal n through point p0); null if it misses */
+  const RC=new T.Raycaster(),NDC=new T.Vector2();
+  function pick(ev,cv,cam,p0,n){const r=cv.getBoundingClientRect();NDC.set((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height*2-1));RC.setFromCamera(NDC,cam);
+    const o=RC.ray.origin,d=RC.ray.direction,den=d.dot(n);if(Math.abs(den)<1e-6)return null;const t=p0.clone().sub(o).dot(n)/den;if(t<0)return null;return o.clone().add(d.clone().multiplyScalar(t));}
+  function toScreen(v,cam,cv){const p=v.clone().project(cam),r=cv.getBoundingClientRect();return {x:(p.x+1)/2*r.width,y:(1-p.y)/2*r.height,behind:p.z>1};}
+  function clear(g){while(g.children.length){const c=g.children.pop();if(c.geometry)c.geometry.dispose();}}
+  return {T,V,std,lam,bas,rng,tex,sky,noise,grass,snow,wood,dome,stage,lights,sh,box,cyl,ball,flat,ring,person,tree,fans,stand,boards,rain,fall,label,glow,line,pick,toScreen,clear};
+})();
