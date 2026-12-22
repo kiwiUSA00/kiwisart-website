@@ -266,7 +266,7 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
   </header>
   <main class="play">
-  <script src="/stones/three-stones.js"></script>
+  <script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=9"></script>
   <div class="bar" id="bar">
     <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
     <button class="btn" id="bHint" type="button">Hint</button>
@@ -662,7 +662,7 @@ function loop(t){requestAnimationFrame(loop);if(!T3||!T3.scene||!T3.cam)return;c
     swingPoles(dt,t);if(T3.frame%3===0)drawMap(run);
     if(phase==='run'&&T3.frame%6===0)hud();}
   if(T3.hint&&performance.now()>hintUntil){T3.lines.remove(T3.hint);T3.hint.geometry.dispose();T3.hint=null;}
-  T3.r.render(T3.scene,T3.cam);}
+  (window.S3D&&S3D.lift?(T3._ls===T3.scene?T3.fx:(T3._ls=T3.scene,T3.fx=S3D.lift(T3.r,T3.scene,{box:30,ground:0x3d5a3a,ahead:16,env:.08,fill:.7,key:1.35}))).render(T3.scene,T3.cam,T3.look||null):T3.r.render(T3.scene,T3.cam));}
 let evI=0;
 function simTick(){if(phase==='run'&&window.__autoPro){const L=S.p.log;T3.ai=T3.ai||0;while(T3.ai<L.length&&L[T3.ai][0]===stk){pendingAct.push(L[T3.ai][1]);T3.ai++;}}
   if(phase==='run'){while(pendingAct.length){const a=pendingAct.shift();runLog.push([stk,a]);SL.act(run,a);}

@@ -257,7 +257,7 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
   </header>
   <main class="play">
-  <script src="/stones/three-stones.js"></script>
+  <script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=9"></script>
   <div class="bar" id="bar">
     <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
     <button class="btn" id="bHint" type="button">Hint</button>
@@ -549,7 +549,7 @@ function sizeCanvas(){const w=Math.min(document.documentElement.clientWidth,460)
 function skyTex(){const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#7fb3e6');g.addColorStop(.6,'#cfe4f5');g.addColorStop(1,'#eef5ea');x.fillStyle=g;x.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function build(){const cv=$('pcv'),[w,h]=sizeCanvas();if(!window.THREE){$('pnote').textContent='3D could not load. Check your connection and reload.';return;}
   if(!T3){const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));T3={r,dirty:true,stones:new Map()};
-    const loop=()=>{requestAnimationFrame(loop);if((T3.dirty||anim)&&T3.scene&&T3.cam){T3.dirty=false;T3.r.render(T3.scene,T3.cam);}};loop();bindInput(cv);}
+    const loop=()=>{requestAnimationFrame(loop);if((T3.dirty||anim)&&T3.scene&&T3.cam){T3.dirty=false;(window.S3D&&S3D.lift?(T3._ls===T3.scene?T3.fx:(T3._ls=T3.scene,T3.fx=S3D.lift(T3.r,T3.scene,{box:26,ground:0x4f7a3a}))).render(T3.scene,T3.cam,T3.look||null):T3.r.render(T3.scene,T3.cam));}};loop();bindInput(cv);}
   T3.r.setSize(w,h,true);T3.w=w;T3.h=h;
   const sc=new THREE.Scene();sc.background=skyTex();sc.fog=new THREE.Fog(0xdbe9e0,90,230);T3.scene=sc;T3.stones=new Map();
   sc.add(new THREE.HemisphereLight(0xffffff,0x4f7a3a,1.5));const dl=new THREE.DirectionalLight(0xfff4e0,1.5);dl.position.set(-25,40,12);sc.add(dl);

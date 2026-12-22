@@ -33,7 +33,7 @@ function laneSet(x){const T=THREE,g=new T.Group(),H=SP.HALF,wood=S3D.wood([1,9],
   g.position.x=x;return g;}
 const BW0=3.05,BW1=.72,AP=1300;
 function scene(){const cv=$('cv');if(!window.S3D){setMsg('3D could not load. Check your connection and reload.','warn');return;}const [w,h]=cvSize(.86);
-  if(!B3){B3={st:S3D.stage(cv,{bloom:.34,exposure:1.05,live:()=>!isHome()&&B3&&(anim||B3.camT)}),key:''};B3.st.tick=tick;bind(cv);window.addEventListener('resize',()=>{if(B3.st.cam){const [w,h]=cvSize(.86);B3.st.size(w,h);}});}
+  if(!B3){B3={st:S3D.stage(cv,{bloom:.34,exposure:1.05,live:()=>!isHome()&&B3&&(anim||B3.camT||B3.rack)}),key:''};B3.st.tick=tick;bind(cv);window.addEventListener('resize',()=>{if(B3.st.cam){const [w,h]=cvSize(.86);B3.st.size(w,h);}});}
   const key=S.lv+'|'+S.seed;if(B3.key!==key){const T=THREE,sc=new T.Scene(),H=SP.HALF;B3.key=key;
     S3D.indoor(sc,B3.st,{at:[0,0,-9],pos:[2,9,7],box:12,intensity:.65,key:1.5,amb:.28,hemi:.42,fogNear:28,fogFar:75});S3D.lens(cv.parentNode);
     sc.add(S3D.flat(60,60,S3D.bas(0x07080b),0,-4,-8));sc.add(S3D.flat(14,10,S3D.std(0x2b2f3a,{roughness:.55,envMapIntensity:.5}),0,-.004,5));
@@ -43,7 +43,7 @@ function scene(){const cv=$('cv');if(!window.S3D){setMsg('3D could not load. Che
     const mask=S3D.box(10.4,1.25,.3,S3D.std(0x14161c,{roughness:.6}),0,1.35,-(SP.LEN-.2));sc.add(mask);const neon=new T.Mesh(new T.PlaneGeometry(10.4,.09),S3D.bas(0x5ad1ff,{toneMapped:false}));neon.position.set(0,.76,-(SP.LEN-.36));sc.add(neon);twin(neon);
     const sign=new T.Mesh(new T.PlaneGeometry(10.2,.9),S3D.bas(0xffffff,{map:S3D.tex(1024,96,(x,W,Hh)=>{x.fillStyle='#10131a';x.fillRect(0,0,W,Hh);x.textAlign='center';x.textBaseline='middle';x.font='900 46px system-ui';['KIWI LANES','★','KIWI LANES','★','KIWI LANES'].forEach((t,i)=>{x.fillStyle=i%2?'#ff5aa8':'#ffd45a';x.fillText(t,W*(i+.5)/5,Hh/2+3);});}),toneMapped:false}));sign.position.set(0,1.42,-(SP.LEN-.36));sc.add(sign);twin(sign);
     sc.add(S3D.box(10.4,.8,1.6,S3D.std(0x0c0d11),0,.4,-(SP.LEN+2.1)));[-1,1].forEach(s=>sc.add(S3D.box(.3,3.6,34,S3D.std(0x23262f,{roughness:.9}),s*5.3,1.7,-6)));
-    for(let z=1;z>-18;z-=3.4){const lp=new T.Mesh(new T.PlaneGeometry(7,.3),S3D.bas(0xfff3d6,{toneMapped:false}));lp.rotation.x=Math.PI/2;lp.position.set(0,3.34,z);sc.add(lp);}
+    for(let z=1;z>-18;z-=3.4){const lp=new T.Mesh(new T.PlaneGeometry(7,.3),S3D.bas(0xfff3d6,{toneMapped:false}));lp.rotation.x=Math.PI/2;lp.position.set(0,3.34,z);sc.add(lp);const l2=twin(lp);l2.material=S3D.bas(0xfff3d6,{toneMapped:false,side:T.DoubleSide,transparent:true,opacity:.5});}
     sc.add(S3D.box(11,.2,36,S3D.std(0x15171d),0,3.45,-6));const deck=new T.PointLight(0xfff6e8,14,9,1.6);deck.position.set(0,1.9,-(SP.LEN-.9));sc.add(deck);
     // score screens over the approach, and ball returns between the lanes
     const scr=S3D.tex(256,128,(x,W,Hh)=>{x.fillStyle='#0b1830';x.fillRect(0,0,W,Hh);x.fillStyle='#ffd45a';x.font='900 22px system-ui';x.fillText('KIWI LANES',14,28);x.strokeStyle='#5ad1ff';x.lineWidth=2;for(let r=0;r<2;r++)for(let c=0;c<10;c++)x.strokeRect(12+c*23.4,44+r*36,23.4,30);x.fillStyle='#fff';x.font='700 15px system-ui';const R=S3D.rng(S.seed%97+3);for(let c=0;c<10;c++){x.fillText(['X','9/','8/','7 2','X','9 -','X','8/','7/','X'][Math.floor(R()*10)],15+c*23.4,64);}});
@@ -86,35 +86,47 @@ function approach(f){const p=B3.bw,u=p.userData,g=Math.min(1,f/.92),sl=Math.max(
   u.shL.rotation.set(-.25*sl,0,-.2-1.0*Math.min(1,f/.5));u.elL.rotation.set(-.25,0,0);}
 /* put the pins, ball, marker and bowler where the current leave and aim say */
 function place(){if(!B3||!B3.st.scene)return;const L=cur(),play=S.st==='play';
-  B3.pins.forEach((p,i)=>{p.visible=play?L.standing[i]:false;p.position.set(SP.PINS[i][0],0,-SP.PINS[i][1]);p.rotation.set(0,0,0);p.userData.f=0;});
+  B3.pins.forEach((p,i)=>{p.visible=play?L.standing[i]:false;p.position.set(SP.PINS[i][0],0,-SP.PINS[i][1]);p.rotation.set(0,0,0);});
+  {const key=S.seed+'|'+S.lv+'|'+S.res.length;if(play&&!anim&&B3.rackKey!==key){B3.rackKey=key;const t0=performance.now();B3.pins.forEach(p=>{p.position.y=.42;});B3.rack=now=>{const f=Math.min(1,(now-t0)/520),y=.42*(1-f*f*(3-2*f));B3.pins.forEach(p=>{p.position.y=y;});twins();B3.st.dirty=true;if(f>=1)B3.rack=null;};}}
   B3.spot.set(S.x0,SP.RB,.25);B3.ghost.visible=play&&!anim;B3.ghost.position.copy(B3.spot);B3.ball.visible=play;B3.mark.visible=play;B3.mark.position.set(S.aim,.006,-4.57);B3.sweep.position.y=.95;
   B3.bw.visible=play;if(play&&!anim){hold();arcDraw(drag&&drag.v);}else if(!play)S3D.clear(B3.aimL);
   if(!anim&&!B3.camT){B3.cs=aimCam();}camSet();}
 function tick(dt,now){if(B3.camT){const c=B3.camT,f=Math.min(1,(now-c.t0)/c.ms),e=f*f*(3-2*f);['p','l'].forEach(k=>{for(let i=0;i<3;i++)B3.cs[k][i]=c.a[k][i]+(c.b[k][i]-c.a[k][i])*e;});B3.cs.f=c.a.f+(c.b.f-c.a.f)*e;camSet();if(f>=1)B3.camT=null;}
-  if(B3.play)B3.play(now,dt);}
+  if(B3.rack)B3.rack(now);if(B3.play)B3.play(now,dt);}
 const _ax=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0),_d=new THREE.Vector3();
 function roll(v){if(!S||S.st!=='play'||anim)return;S.started=true;S.said=true;S.v=v;const L=cur(),T0={x0:S.x0,aim:S.aim,v,hook:S.hook},r=SP.roll(S.D.lane,T0,L.standing,true),i=S.res.length,s0=S;
   S.res.push({made:r.made,n:r.n,left:r.left.map((b,k)=>b?k+1:0).filter(Boolean),T:T0,brk:r.brk,gut:r.gutter});if(S.res.length>=S.D.leaves.length)S.st='done';save();if(S.st==='done'&&!S.prac)dayDone();   // the ball counts from here
-  anim=true;hud();setMsg('…');B3.mark.visible=false;B3.ghost.visible=false;B3.camT=null;S3D.clear(B3.aimL);const t0=performance.now(),fr=r.frames,tr=[],c0=aimCam();let last=-1,rel=null,swT=0,gutS=0,clk=0;const lp=new THREE.Vector3();
-  B3.play=(now,dt)=>{if(S!==s0){B3.play=null;anim=false;return;}const t=now-t0,e=1-Math.exp(-Math.min(.1,dt||.016)*7);
-    approach(Math.min(1.3,t/AP*.92));
-    if(t<AP){B3.ball.position.copy(handPos());B3.ball.visible=true;const z=B3.bw.position.z,tp=[c0.p[0],c0.p[1]-.25*(t/AP),c0.p[2]-1.3*(t/AP)];for(let k=0;k<3;k++)B3.cs.p[k]+=(tp[k]-B3.cs.p[k])*e;camSet();return;}
-    if(!rel){rel=B3.ball.position.clone();lp.copy(rel);SND.thud(.3);}
-    const tr2=t-AP,k=Math.min(fr.length-1,Math.floor(tr2/(1000/60))),F=fr[k],fresh=k!==last;last=k;
-    if(fresh){const g=Math.max(0,1-tr2/150),bx=F.b[0],bz=-F.b[1],by=SP.RB-(Math.abs(F.b[0])>SP.HALF?.07:0);B3.ball.position.set(bx+(rel.x-bx)*g,by+(rel.y-by)*g*g,bz+(rel.z-bz)*g);B3.ball.visible=F.b[1]<SP.LEN+1.2;
-      _d.copy(B3.ball.position).sub(lp);_d.y=0;const ds=_d.length();if(ds>1e-4){_d.normalize();_ax.crossVectors(_up,_d);B3.ball.rotateOnWorldAxis(_ax,ds/SP.RB);if(S.hook)B3.ball.rotateOnWorldAxis(_d,-S.hook*.06);}lp.copy(B3.ball.position);
-      if(k%3===0&&F.b[1]<SP.LEN)tr.push(W(F.b[0],F.b[1],.008));{const gut=Math.abs(F.b[0])>SP.HALF,rolling=B3.ball.visible&&!F.b[2];if(gut&&!gutS){gutS=1;SND.thud(.4);}SND.loop('roll',rolling?{f:gut?130:210,q:.5,g:Math.min(.32,ds*2.2),type:'lowpass'}:null);}
-      F.p.forEach((p,j)=>{const m=B3.pins[j],ud=m.userData;if(!L.standing[j])return;m.visible=!!p[3];m.position.x=p[0];m.position.z=-p[1];if(!p[2]){if(!ud.f){const sp=Math.min(1,Math.hypot(p[4]||0,p[5]||0)/4);ud.f=now;ud.a=Math.atan2(p[4]||.01,-(p[5]||.01));ud.sp=sp;if(clk++<8){SND.tone({f:700+Math.random()*900,d:.07,g:.12+.14*sp,type:'square'});SND.noise({f:2600,q:.9,d:.09,g:.2+.25*sp});SND.tone({f:180,f2:90,d:.12,g:.2*sp});}ud.spin=(Math.random()-.5)*9*(.3+sp);}
-          const a=now-ud.f,g=Math.min(1,a/(190+130*(1-ud.sp))),tl=g*g*(3-2*g)+(g>=1?Math.sin((a-300)/55)*.09*Math.exp(-(a-300)/260):0);m.rotation.set(0,0,0);m.rotation.y=ud.a+ud.spin*Math.min(1.4,a/900);m.rotation.x=-tl*Math.PI/2;m.position.y=.058*Math.min(1,tl)+ud.sp*.2*Math.sin(Math.PI*Math.min(1,a/430));}});}
-    const by=F.b[1],cy=Math.min(by,SP.LEN-3.6),bwx=B3.bw.position.x,tp=[Math.max(F.b[0]*.35+S.x0*.1+.2*(1-Math.min(1,by/6)),B3.cs.p[2]>-.4?bwx+.85:-9),1.15-.25*Math.min(1,by/10),2.4-cy*1.02],tl=[F.b[0]*.5,.15,-(Math.min(by,SP.LEN-.6)+6.5)];
-    for(let q=0;q<3;q++){B3.cs.p[q]+=(tp[q]-B3.cs.p[q])*e;B3.cs.l[q]+=(tl[q]-B3.cs.l[q])*e;}B3.cs.f+=(40-10*Math.min(1,by/14)-B3.cs.f)*e;camSet();
-    if(k>=fr.length-1&&tr2>fr.length*1000/60+350){if(!swT)swT=now;B3.sweep.position.y=.95-.86*Math.min(1,(now-swT)/260);B3.st.dirty=true;}
-    if(k>=fr.length-1&&tr2>fr.length*1000/60+650){B3.play=null;SND.loop('roll',null);
-      const res=S.res[i];if(res.made){SND.chime();SND.crowd(.12,1.1);}B3.trails.children.forEach(c=>{c.material.opacity=.16;});const rp=r.path.filter(q=>q[1]<=SP.LEN+.4&&Math.abs(q[0])<=SP.HALF+.1),rm=ribbon(rp,.02,res.made?0x38d66b:0xff6b5a,.95,0,.01);if(rm)B3.trails.add(rm);while(B3.trails.children.length>3){const o=B3.trails.children[0];B3.trails.remove(o);if(o.geometry)o.geometry.dispose();}
-      let off='';{const ar=SP.arc(T0),ye=Math.min(SP.LEN-.2,rp.length?rp[rp.length-1][1]:0),at=(P,y)=>{let b=P[0];for(const q of P){if(q[1]>y)break;b=q;}return b[0];};if(!res.gut&&ye>10&&ar.length){const dx=at(rp,ye)-at(ar,ye),cm=Math.round(Math.abs(dx)*100);off=cm<3?' It ran true to the dashed line.':' It finished '+cm+' cm '+(dx<0?'left':'right')+' of the dashed line.';}}
-      const big=$('big');big.textContent=res.made?'SPARE!':res.gut?'Gutter':res.n?'Left '+res.left.join('-'):'Missed';big.className='g3big on'+(res.made?'':' no');if(res.made&&!calm())confetti(30);
-      const where=res.brk?'The ball began to hook '+res.brk[1].toFixed(1)+' m down the lane.':S.hook?'The ball never found dry boards to hook on.':'';setMsg((res.made?'Spare! ':'')+where+off,res.made?'good':'');S.note=((res.made?'Spare! ':'')+where+off).trim();
-      setTimeout(()=>{if(S!==s0)return;big.className='g3big';anim=false;S.said=false;if(S.st==='done'){place();hud();finish(false);}else{camTo(aimCam(),700);place();hud();}},1400);}};}
+  anim=true;hud();setMsg('…');B3.mark.visible=false;B3.ghost.visible=false;B3.camT=null;S3D.clear(B3.aimL);const t0=performance.now(),fr=r.frames,c0=aimCam(),N=fr.length,FT=1000/60;let rel=null,gutS=0,clk=0,stage=0,sT=0,kHit=-1,shown=-1;const lp=new THREE.Vector3();
+  // when each pin first goes over, and how it spins: worked out once so the replay shows the same thing
+  const fall=B3.pins.map((m,j)=>{let fk=-1,sp=0,a=0;for(let k=0;k<N;k++){const p=fr[k].p[j];if(L.standing[j]&&!p[2]){fk=k;sp=Math.min(1,Math.hypot(p[4]||0,p[5]||0)/4);a=Math.atan2(p[4]||.01,-(p[5]||.01));break;}}if(fk>=0&&(kHit<0||fk<kHit))kHit=fk;return {fk,sp,a,spin:(Math.random()-.5)*9*(.3+sp),tw:(Math.random()-.5)*1.2};});
+  /* put the ball and pins where frame k says. live: also roll the ball, make the sounds, add to the trail */
+  const show=(k,live,g)=>{const F=fr[k],bx=F.b[0],bz=-F.b[1],by=SP.RB-(Math.abs(F.b[0])>SP.HALF?.07:0);g=g||0;B3.ball.position.set(bx+(rel.x-bx)*g,by+(rel.y-by)*g*g,bz+(rel.z-bz)*g);B3.ball.visible=F.b[1]<SP.LEN+1.2;
+    _d.copy(B3.ball.position).sub(lp);_d.y=0;const ds=_d.length();if(ds>1e-4&&ds<1){_d.normalize();_ax.crossVectors(_up,_d);B3.ball.rotateOnWorldAxis(_ax,ds/SP.RB);if(S.hook)B3.ball.rotateOnWorldAxis(_d,-S.hook*.06);}lp.copy(B3.ball.position);
+    if(live){const gut=Math.abs(F.b[0])>SP.HALF,rolling=B3.ball.visible&&!F.b[2];if(gut&&!gutS){gutS=1;SND.thud(.4);}SND.loop('roll',rolling?{f:gut?130:210,q:.5,g:Math.min(.32,ds*2.2),type:'lowpass'}:null);}
+    F.p.forEach((p,j)=>{const m=B3.pins[j],f=fall[j];if(!L.standing[j])return;m.visible=!!p[3];m.position.set(p[0],0,-p[1]);m.rotation.set(0,0,0);
+      if(f.fk<0||k<f.fk){const mv=Math.hypot(p[4]||0,p[5]||0);if(mv>.02)m.rotation.z=Math.sin(k*.9)*.1*Math.min(1,mv);return;}       // standing: a nudged pin rocks
+      if(live&&k===f.fk&&clk++<8){SND.tone({f:700+Math.random()*900,d:.07,g:.12+.14*f.sp,type:'square'});SND.noise({f:2600,q:.9,d:.09,g:.2+.25*f.sp});SND.tone({f:180,f2:90,d:.12,g:.2*f.sp});}
+      const a=(k-f.fk)*FT,q=Math.min(1,a/(190+130*(1-f.sp))),tl=q*q*(3-2*q)+(q>=1?Math.sin((a-300)/55)*.09*Math.exp(-(a-300)/260):0);
+      m.rotation.y=f.a+f.spin*Math.min(1.4,a/900);m.rotation.x=-tl*Math.PI/2;m.rotation.z=f.tw*f.sp*Math.sin(Math.PI*Math.min(1,a/430));m.position.y=.058*Math.min(1,tl)+f.sp*.24*Math.sin(Math.PI*Math.min(1,a/430));});};
+  const result=()=>{const res=S.res[i];B3.trails.children.forEach(c=>{c.material.opacity=.16;});const rp=r.path.filter(q=>q[1]<=SP.LEN+.4&&Math.abs(q[0])<=SP.HALF+.1),rm=ribbon(rp,.02,res.made?0x38d66b:0xff6b5a,.95,0,.01);if(rm)B3.trails.add(rm);while(B3.trails.children.length>3){const o=B3.trails.children[0];B3.trails.remove(o);if(o.geometry)o.geometry.dispose();}
+    let off='';{const ar=SP.arc(T0),ye=Math.min(SP.LEN-.2,rp.length?rp[rp.length-1][1]:0),at=(P,y)=>{let b=P[0];for(const q of P){if(q[1]>y)break;b=q;}return b[0];};if(!res.gut&&ye>10&&ar.length){const dx=at(rp,ye)-at(ar,ye),cm=Math.round(Math.abs(dx)*100);off=cm<3?' It ran true to the dashed line.':' It finished '+cm+' cm '+(dx<0?'left':'right')+' of the dashed line.';}}
+    if(res.made){SND.chime();SND.crowd(.12,1.1);}const big=$('big');big.textContent=res.made?'SPARE!':res.gut?'Gutter':res.n?'Left '+res.left.join('-'):'Missed';big.className='g3big on'+(res.made?'':' no');if(res.made&&!calm())confetti(30);
+    const where=res.brk?'The ball began to hook '+res.brk[1].toFixed(1)+' m down the lane.':S.hook?'The ball never found dry boards to hook on.':'';setMsg((res.made?'Spare! ':'')+where+off,res.made?'good':'');S.note=((res.made?'Spare! ':'')+where+off).trim();
+    setTimeout(()=>{if(S!==s0)return;big.className='g3big';anim=false;S.said=false;B3.skip=null;if(S.st==='done'){place();hud();finish(false);}else{camTo(aimCam(),700);place();hud();}},1300);};
+  B3.skip=()=>{if(stage===1){stage=2;sT=0;}};
+  B3.play=(now,dt)=>{if(S!==s0){B3.play=null;B3.skip=null;anim=false;SND.loop('roll',null);return;}const t=now-t0,e=1-Math.exp(-Math.min(.1,dt||.016)*7);
+    if(stage===0){approach(Math.min(1.3,t/AP*.92));
+      if(t<AP){B3.ball.position.copy(handPos());B3.ball.visible=true;const tp=[c0.p[0],c0.p[1]-.25*(t/AP),c0.p[2]-1.3*(t/AP)];for(let k=0;k<3;k++)B3.cs.p[k]+=(tp[k]-B3.cs.p[k])*e;camSet();return;}
+      if(!rel){rel=B3.ball.position.clone();lp.copy(rel);SND.thud(.3);}
+      const tr2=t-AP,k=Math.min(N-1,Math.floor(tr2/FT)),F=fr[k];if(k!==shown){shown=k;show(k,true,Math.max(0,1-tr2/150));}
+      const by=F.b[1],cy=Math.min(by,SP.LEN-3.6),bwx=B3.bw.position.x,tp=[Math.max(F.b[0]*.35+S.x0*.1+.2*(1-Math.min(1,by/6)),B3.cs.p[2]>-.4?bwx+.85:-9),1.15-.25*Math.min(1,by/10),2.4-cy*1.02],tl=[F.b[0]*.5,.15,-(Math.min(by,SP.LEN-.6)+6.5)];
+      for(let q=0;q<3;q++){B3.cs.p[q]+=(tp[q]-B3.cs.p[q])*e;B3.cs.l[q]+=(tl[q]-B3.cs.l[q])*e;}B3.cs.f+=(40-10*Math.min(1,by/14)-B3.cs.f)*e;camSet();
+      if(k>=N-1&&tr2>N*FT+250){SND.loop('roll',null);if(kHit>=0&&!calm()){stage=1;sT=now;setMsg('Replay · tap to skip');const sd=fr[kHit].b[0]>0?-1:1;B3.cs={p:[sd*1.75,.5,-(SP.LEN-1.5)],l:[0,.22,-(SP.LEN+.35)],f:30};camSet();}else{stage=2;sT=0;}}return;}
+    if(stage===1){const k=Math.min(N-1,Math.max(0,kHit-14)+Math.floor((now-sT)/FT*.3));show(k,false);B3.cs.p[1]=.5+.12*Math.min(1,(now-sT)/2200);camSet();if(k>=Math.min(N-1,kHit+38)){stage=2;sT=0;}return;}
+    if(stage===2){if(!sT){sT=now;show(N-1,false);B3.cs={p:[0,.95,-(SP.LEN-5.2)],l:[0,.2,-(SP.LEN+.3)],f:32};camSet();}const a=now-sT;                       // the sweep comes down, clears the fallen pins, and lifts
+      B3.sweep.position.y=a<240?.95-.86*(a/240):a<820?.09:.09+.86*Math.min(1,(a-820)/240);const push=a<240?0:Math.min(1,(a-240)/520);B3.sweep.position.z=-(SP.LEN-.5)-push*1.6;
+      B3.pins.forEach((m,j)=>{if(!L.standing[j]||fall[j].fk<0||!m.visible)return;const z0=-fr[N-1].p[j][1];m.position.z=Math.min(z0,B3.sweep.position.z-.12);if(m.position.z<-(SP.LEN+1.3))m.visible=false;});
+      B3.ball.visible=false;camSet();if(a>1080){B3.sweep.position.set(0,.95,-(SP.LEN-.5));B3.play=null;result();}}};}
 function finish(quiet){const n=S.D.leaves.length,made=S.res.filter(r=>r.made).length,need=S.D.cfg.need,ok=made>=need,st=made===n?3:made>=need+1||(made>=need&&need===n-1)?2:ok?1:0;hud();place();
   const best=ls.get(G.P0+'best-'+S.lv,null);if(!S.prac&&(!best||made>best))ls.set(G.P0+'best-'+S.lv,made);if(!quiet)track('level_done',{level:S.lv,made});
   endCard({eyebrow:(S.prac?'Practice':G.LV.find(L=>L.n===S.lv).t)+' · #'+(DAY+1),title:made===n?'Clean sheet!':ok?'Lane read':'Tough lane',big:made+' / '+n,badge:ok?'⭐'.repeat(st)+' Spares':'Needed '+need,
@@ -125,7 +137,7 @@ function pullUI(d){const o=$('pov');if(!d){o.innerHTML='';return;}const r=$('cv'
   o.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);o.innerHTML=`<line x1="${b.x}" y1="${b.y}" x2="${b.x}" y2="${b.y+len}" stroke="${col}" stroke-width="6" stroke-linecap="round"/><circle cx="${b.x}" cy="${b.y+len}" r="17" fill="${col}" stroke="#141414" stroke-width="2"/><text x="${b.x}" y="${b.y+len+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${d.v?d.v.toFixed(1):''}</text>`;}
 const clampX=x=>Math.max(-SP.HALF+SP.RB+.02,Math.min(SP.HALF-SP.RB-.02,Math.round(x/(SP.BOARD/2))*(SP.BOARD/2)));
 function setX(x){S.x0=clampX(x);S.started=true;place();}function setAim(x){S.aim=Math.max(-SP.HALF+.04,Math.min(SP.HALF-.04,Math.round(x/(SP.BOARD/2))*(SP.BOARD/2)));S.started=true;place();}
-function bind(cv){const pl=e=>S3D.pick(e,cv,B3.st.cam,new THREE.Vector3(0,0,0),new THREE.Vector3(0,1,0));
+function bind(cv){cv.addEventListener('pointerdown',()=>{if(B3&&B3.skip&&anim)B3.skip();});const pl=e=>S3D.pick(e,cv,B3.st.cam,new THREE.Vector3(0,0,0),new THREE.Vector3(0,1,0));
   cv.addEventListener('pointerdown',e=>{if(!S||S.st!=='play'||anim)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}const r=cv.getBoundingClientRect(),b=S3D.toScreen(B3.spot,B3.st.cam,cv),px=e.clientX-r.left,py=e.clientY-r.top;
     if(Math.hypot(px-b.x,py-b.y)<Math.max(48,r.width*.15))drag={m:'ball',x0:e.clientX,y0:e.clientY,bx:S.x0,max:Math.min(140,r.height*.4)};else{drag={m:'aim'};const h=pl(e);if(h)setAim(h.x*(4.57/Math.max(1,-h.z))*1+ (h.z<-2?0:0));}});
   cv.addEventListener('pointermove',e=>{if(!drag||!S||S.st!=='play')return;e.preventDefault();
