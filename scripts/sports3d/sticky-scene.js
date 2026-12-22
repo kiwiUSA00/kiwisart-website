@@ -10,7 +10,8 @@ const KPOSE={
   stance:{hipL:[-.4,0,.1],hipR:[-.4,0,-.1],kneeL:[.6,0,0],kneeR:[.6,0,0],spine:[-.38,0,0],shL:[-.75,0,.35],shR:[-.75,0,-.35],elL:[-.9,0,0],elR:[-.9,0,0]}};
 function kPose(p,name,f){const P=KPOSE[name],u=p.userData;for(const j in P){const r=u[j].rotation,t=P[j],g=f==null?1:f;r.x+=(t[0]-r.x)*g;r.y+=(t[1]-r.y)*g;r.z+=(t[2]-r.z)*g;}}
 function kRun(p,ph,amp){const u=p.userData,s=Math.sin(ph)*amp;u.hipL.rotation.x=-s;u.hipR.rotation.x=s;u.kneeL.rotation.x=Math.max(0,s)*1.3+.2;u.kneeR.rotation.x=Math.max(0,-s)*1.3+.2;u.shL.rotation.x=s*.8;u.shR.rotation.x=-s*.8;u.elL.rotation.x=-1;u.elR.rotation.x=-1;u.spine.rotation.x=-.25;}
-function scene3k(){const cv=$('scv');if(!cv)return false;if(!window.S3D){return false;}
+function scene3k(){if(K3&&K3.bad)return false;try{return scene3kb();}catch(e){K3={bad:true,ok:false};const cv=$('scv');if(cv){cv.style.display='none';const w=cv.parentNode;w.classList.remove('sk3');const m=$('ov');if(m)m.classList.remove('skmini');['slen','sswipe','sbig'].forEach(i=>{const x=$(i);if(x)x.style.display='none';});}return false;}}
+function scene3kb(){const cv=$('scv');if(!cv)return false;if(!window.S3D){return false;}
   const key=[S.lv.n,S.p.s,S.prac?1:0].join('|'),[w,h]=kSize();
   if(!K3){K3={st:S3D.stage(cv,{bloom:.18,live:()=>!document.body.classList.contains('welcoming')&&K3&&(anim||K3.moving||K3.camT),tick:tickK})};bindK(cv);
     window.addEventListener('resize',()=>{if(K3&&K3.st.cam){const [w,h]=kSize();K3.st.size(w,h);}});}

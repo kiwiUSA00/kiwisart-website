@@ -4,7 +4,8 @@ const HY=H=>(58-Math.max(8,30-(H-40)/6))/7;          // height in metres where a
 function sizeCv(){const w=Math.max(260,Math.min(document.documentElement.clientWidth-16,400)-4);return [w,Math.round(w*.75)];}
 function spotOf(kk){const a=angOf(kk.a),th=Math.acos(a.hw/2.8)*Math.sign(a.x||0);return {x:Math.sin(th)*kk.d,z:Math.cos(th)*kk.d,sc:2.8/a.hw};}
 function dashRing(r,col,op){const g=new THREE.Group(),n=12;for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.RingGeometry(r*.8,r,5,1,i/n*6.283,6.283/n*.6),S3D.bas(col,{side:THREE.DoubleSide,transparent:true,opacity:op==null?1:op,depthTest:false}));m.renderOrder=5;g.add(m);}return g;}
-function scene3(){const cv=$('pcv');if(!cv)return false;if(!window.S3D){$('pnote3').textContent='3D could not load. Check your connection and reload.';return false;}
+function scene3(){if(P3&&P3.bad)return false;try{return scene3b();}catch(e){P3={bad:true};const cv=$('pcv');if(cv)cv.style.display='none';const n=$('pnote3');if(n)n.textContent='The 3D picture could not start on this device. You can still play: set power, height and curve with the buttons, then Kick.';return false;}}
+function scene3b(){const cv=$('pcv');if(!cv)return false;if(!window.S3D){$('pnote3').textContent='3D could not load. Check your connection and reload.';return false;}
   const k=cur(),kk=S.m.kicks[k],key=[S.lv.n,S.p.s,k,S.m.light,S.m.turf,S.prac?1:0].join('|'),[w,h]=sizeCv();
   if(!P3){P3={st:S3D.stage(cv,{dof:true,bloom:.2,live:()=>!document.body.classList.contains('welcoming')&&P3&&(anim||P3.rainN>0||P3.windy||P3.kickT),tick:tick3})};bind3(cv);
     window.addEventListener('resize',()=>{if(P3&&P3.st.cam){const [w,h]=sizeCv();P3.st.size(w,h);}});}
@@ -68,7 +69,7 @@ function tick3(dt,now){if(!P3||!P3.st.scene)return;const kk=P3.kk,th=kk.dir*Math
       kp.position.lerpVectors(P3.kp0,P3.kpHit,Math.min(1,f/.3));
       u.hipR.rotation.x=f<.3?.9*f/.3:.9-2.5*Math.min(1,(f-.3)/.22)+(f>.52?1.0*Math.min(1,(f-.52)/.6):0);u.kneeR.rotation.x=f<.3?1.3*f/.3:Math.max(0,1.3-3*(f-.3)/.22);
       u.hipL.rotation.x=-.25*g;u.kneeL.rotation.x=.3*g;u.spine.rotation.x=.18*sw;u.shL.rotation.x=-1.1*sw;u.shL.rotation.z=-.5-.5*sw;u.shR.rotation.x=.7*sw;}}}
-function teeBall(){if(!P3)return;if(!P3.kickT&&P3.kp){const u=P3.kp.userData;P3.kp.position.copy(P3.kp0);u.hipR.rotation.x=.1;u.kneeR.rotation.x=0;u.hipL.rotation.x=-.12;u.kneeL.rotation.x=0;u.spine.rotation.x=0;u.shL.rotation.set(0,0,-.18);u.shR.rotation.set(0,0,.18);}P3.ball.position.set(P3.sp.x,.36,P3.sp.z);P3.ball.rotation.set(-.35,0,0);P3.shd.position.set(P3.sp.x,.03,P3.sp.z);P3.shd.material.opacity=.3;P3.shd.scale.setScalar(1);}
+function teeBall(){if(!P3||P3.bad)return;if(!P3.kickT&&P3.kp){const u=P3.kp.userData;P3.kp.position.copy(P3.kp0);u.hipR.rotation.x=.1;u.kneeR.rotation.x=0;u.hipL.rotation.x=-.12;u.kneeL.rotation.x=0;u.spine.rotation.x=0;u.shL.rotation.set(0,0,-.18);u.shR.rotation.set(0,0,.18);}P3.ball.position.set(P3.sp.x,.36,P3.sp.z);P3.ball.rotation.set(-.35,0,0);P3.shd.position.set(P3.sp.x,.03,P3.sp.z);P3.shd.material.opacity=.3;P3.shd.scale.setScalar(1);}
 function drawPitch(){if(!scene3())return;const T=THREE,kk=S.m.kicks[cur()],sp=P3.sp,L=S.m.light;
   const show=S.st==='play'&&!anim&&viewK==null;P3.ring.visible=P3.ringL.visible=show;P3.blur.visible=false;
   if(show){const o=fly(kk,S.m.turf,S.P,S.H,S.C,COACH,cur()),y=o.margin<0||o.low?1.1:HY(S.H),bl=BLUR[L]||0,cx=clamp(o.x+coachJit(S.m,cur()),-13,13)*sp.sc;
@@ -88,7 +89,7 @@ function flightOf(k,P,H,C){const kk=S.m.kicks[k],r=kickOut(S.m,k,P,H,C),sp=spotO
   const apex=(1+H*.05)*(1-hE/12)*(short?1.15:1),cp=clamp(r.cp,-13,13),xe=clamp(r.x,-13,13);
   const at=t=>{const u=t/tE,h=hE*u+apex*4*u*(1-u),xw=(xe-cp)*Math.pow(t,1.2)+cp*(-.6*t+1.6*t*t);return {v:new THREE.Vector3(sp.x*(1-t)+xw*sp.sc,Math.max(.2,h+.2*(1-u)),sp.z*(1-t)),h};};
   return {r,tE,at};}
-function flyBall(F,T,done){if(!P3||!P3.ball){done({v:new THREE.Vector3()},[]);return;}const t0=performance.now()+270,trail=[];P3.kickT=performance.now();{const sp=P3.sp,f=Math.atan2(sp.x,sp.z);P3.kpHit=new THREE.Vector3(sp.x-Math.cos(f)*.32+Math.sin(f)*.28,0,sp.z+Math.sin(f)*.32+Math.cos(f)*.28);}
+function flyBall(F,T,done){if(!P3||!P3.ball||P3.bad){done({v:new THREE.Vector3()},[]);return;}const t0=performance.now()+270,trail=[];P3.kickT=performance.now();{const sp=P3.sp,f=Math.atan2(sp.x,sp.z);P3.kpHit=new THREE.Vector3(sp.x-Math.cos(f)*.32+Math.sin(f)*.28,0,sp.z+Math.sin(f)*.32+Math.cos(f)*.28);}
   const step=now=>{const f=clamp((now-t0)/T,0,1),t=F.tE*(1-Math.pow(1-f,1.35)),p=F.at(t);
     if(now>=t0){trail.push(p.v.clone());P3.ball.position.copy(p.v);P3.ball.rotation.x=-.35-f*26;P3.shd.position.set(p.v.x,.03,p.v.z);P3.shd.material.opacity=.3*(1-Math.min(.85,p.h/7));}
     if(f<1){requestAnimationFrame(step);return;}if(F.tE<1){p.v.y=0;}done(p,trail);};
@@ -126,4 +127,4 @@ function replayKicks(){if(anim||!S.ks.length)return;rpl=[];let k=0;const box=$('
     viewK=k;anim=1;flash=null;stats();cond();drawPitch();teeBall();const x=S.ks[k],F=flightOf(k,x.P,x.H,x.C);
     flyBall(F,850,p=>{rpl.push({v:p.v.clone(),pts:F.r.pts,k});k++;setTimeout(next,350);});};
   next();}
-window.__p3=()=>P3&&P3.ball?S3D.toScreen(P3.ball.position,P3.st.cam,$('pcv')):null;
+window.__p3=()=>P3&&P3.ball&&!P3.bad?S3D.toScreen(P3.ball.position,P3.st.cam,$('pcv')):null;
