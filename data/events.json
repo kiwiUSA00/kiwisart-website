@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:25:38.334Z",
+ "updated": "2026-12-22T19:24:32.451Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -14,9 +14,7 @@
    "home": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx"
   }
  },
- "errors": [
-  "bp: 504 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2026-12-22"
- ],
+ "errors": [],
  "events": [
   {
    "id": "ppa:10025496-1797944400-1797955200@www.prospectpark.org",
