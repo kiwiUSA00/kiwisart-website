@@ -19,7 +19,7 @@ rep('</head>','''<style>.skwrap.sk3{position:relative;border:2px solid var(--ink
 .skbig3{position:absolute;left:0;right:0;top:38%;text-align:center;font:900 1.6rem/1.1 var(--body);color:#fff;-webkit-text-stroke:5px #315C37;paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s;padding:0 8px}.skbig3.on{opacity:1;transform:none}.skbig3.w{-webkit-text-stroke-color:#b3261e}.skbig3.f{-webkit-text-stroke-color:#1f4fb8}
 .skswipe3{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(20,20,20,.62);color:#fff;font:800 .74rem var(--body);pointer-events:none;white-space:nowrap}.skswipe3[hidden]{display:none}
 .sklenrow{font-size:.9em}.sklenrow .skseg button{padding:5px 2px;font-size:.8rem}</style>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=10"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=11"></script>
 </head>''')
 rep('<span>Pick how to <b>bowl</b> (Pace, Swing or Spin) and a <b>length</b>, then Play ball</span>','<span>Pick <b>Pace, Swing or Spin</b>, <b>drag the red marker</b> to where the ball should pitch, then <b>swipe up</b> from the bottom of the picture</span>')
 rep('<span>Read the reaction after each ball</span>','<span>Watch how he plays it, and read the reaction after each ball</span>')

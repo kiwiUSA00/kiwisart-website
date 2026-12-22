@@ -27,6 +27,8 @@ const SND=(()=>{let ac=null,on=true,master=null,nb=null;try{on=localStorage.getI
     clang:at=>{[1180,1870,2640,3310].forEach((f,i)=>tone({f,at,d:.5-i*.08,g:.11/(i+1)+.03}));noise({f:3000,q:2,d:.05,g:.22,at});},
     thud:g=>{tone({f:120,f2:45,d:.18,g:g||.45});noise({f:300,type:'lowpass',d:.1,g:(g||.45)*.6});}};})();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});
+/* these games are drawn in 3D; say so plainly if the browser can't start it */
+function gl3ok(){try{const c=document.createElement('canvas');return !!(window.THREE&&window.S3D&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){return false;}}
 function goHome3(){SND.stopAll();closeM('mWin');homeTiles();showHome();}
 /* o: {eyebrow,title,big,badge,stats:[[value,label]],note,level,putts,secs,canPost} */
 let END=null;
@@ -36,6 +38,7 @@ function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').te
   $('bWAgain').hidden=!o.again;if(o.again)$('bWAgain').textContent=o.again;const i=G.LV.findIndex(L=>L.n===o.level),nx=o.canPost?G.LV[i+1]:null;$('bNext').hidden=!nx;if(nx){$('bNext').textContent='Next: '+nx.t;$('bNext').onclick=()=>{closeM('mWin');G.open(nx.n,false);};}
   openM('mWin');}
 function bindShell(){
+  {const o=G.open;G.open=function(){if(!gl3ok()){toast('This game needs 3D graphics, which this browser could not start. Try another browser or device.',4200);return;}return o.apply(this,arguments);};if(G.again){const a2=G.again;G.again=function(){if(!gl3ok())return;return a2.apply(this,arguments);};}}
   {const b=$('bSnd');if(b){const show=()=>{b.textContent=SND.on?'🔊':'🔇';b.setAttribute('aria-pressed',SND.on?'true':'false');};show();b.onclick=e=>{e.stopPropagation();SND.set(!SND.on);show();if(SND.on)SND.tone({f:660,d:.12,g:.15});};b.addEventListener('pointerdown',e=>e.stopPropagation());}}
   $('bPost').onclick=async function(){const o=END;if(!o)return;const name=cleanName($('nm').value);if(!name){toast('Type a name first');return;}setName(name);this.disabled=true;
     const r=await postRow(G.TABLE,{day:DAY,level:o.level,name,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))});

@@ -4,14 +4,15 @@ G={P0:'kspr1-',TABLE:'spare_scores',LV:[{n:'easy',t:'League night',sub:'5 leaves
   fmtScore:(p,lv)=>{const n=SP.CFG[lv].n;return (n-p)+' of '+n;},open:openLevel,again:()=>openLevel('hard',true),leave:()=>{save();clearInterval(clock);},share:()=>shareTxt()};
 let S=null,B3=null,anim=false,clock=null,drag=null;
 const HOOKS=[[-2,'↶↶','Big hook left'],[-1,'↶','Hook left'],[0,'│','Straight'],[1,'↷','Hook right'],[2,'↷↷','Big hook right']];
-function save(){if(S&&!S.prac)ls.set(keyOf(S.lv),{st:S.st,res:S.res,secs:S.secs,made:S.res.filter(r=>r.made).length,n:S.D.leaves.length,x0:S.x0,aim:S.aim,hook:S.hook});}
+function save(){if(S&&!S.prac)ls.set(keyOf(S.lv),{st:S.st,res:S.res,secs:S.secs,made:S.res.filter(r=>r.made).length,n:S.D.leaves.length,x0:S.x0,aim:S.aim,hook:S.hook,hint:S.hint||0});}
 function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv);
-  S={lv,prac:!!prac,seed,D:SP.day(seed,lv),res:sv&&sv.res||[],secs:sv&&sv.secs||0,st:sv&&sv.st||'play',x0:sv&&sv.x0!=null?sv.x0:.2,aim:sv&&sv.aim!=null?sv.aim:.1,hook:sv&&sv.hook||0};
+  S={lv,prac:!!prac,seed,D:SP.day(seed,lv),res:sv&&sv.res||[],secs:sv&&sv.secs||0,st:sv&&sv.st||'play',x0:sv&&sv.x0!=null?sv.x0:.2,aim:sv&&sv.aim!=null?sv.aim:.1,hook:sv&&sv.hook||0,hint:sv&&sv.hint||0};
   $('dayChip').textContent=prac?'Practice':G.LV.find(L=>L.n===lv).t+' · #'+(DAY+1);showGame();anim=false;scene();hud();firstHow(G.P0);clearInterval(clock);clock=setInterval(()=>{if(S&&S.st==='play'&&S.started&&!document.hidden&&!isHome()&&!anyModal()){S.secs++;$('gTime').textContent=fmt(S.secs);}},1000);
   if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);}
 const cur=()=>S.D.leaves[Math.min(S.res.length,S.D.leaves.length-1)];
 function hud(){const n=S.D.leaves.length,i=S.res.length,L=cur(),play=S.st==='play';$('gTime').textContent=fmt(S.secs);$('gMade').textContent=S.res.filter(r=>r.made).length+' / '+n;
   $('frames').innerHTML=S.D.leaves.map((l,k)=>'<i class="'+(S.res[k]?(S.res[k].made?'ok':'no'):k===i&&play?'now':'')+'" title="'+esc(l.name)+'">'+(S.res[k]?(S.res[k].made?'/':'–'):k+1)+'</i>').join('');
+  if(play&&!S.prac){const hb=document.createElement('button');hb.type='button';hb.className='g3hintb';hb.textContent=S.hint?'💡 used':'💡 Hint';hb.disabled=!!S.hint||anim;hb.title='Show the real line for this aim, once';hb.onclick=()=>{if(S.hint||anim)return;S.hint=1;save();const r=SP.roll(S.D.lane,{x0:S.x0,aim:S.aim,v:S.v||7.4,hook:S.hook},cur().standing),m=ribbon(r.path.filter(q=>q[1]<=SP.LEN+.4&&Math.abs(q[0])<=SP.HALF+.1),.02,0xff9f43,.95,.3,.013);if(m){m.userData.hint=1;B3.trails.add(m);}B3.st.dirty=true;setMsg('Orange is where this ball really goes on today\'s lane. Scores with a hint are not posted.');hud();};$('frames').appendChild(hb);}
   $('rack').innerHTML=SP.PINS.map((p,k)=>'<i style="left:'+(50+p[0]/.3048*17)+'%;top:'+(80-(p[1]-SP.LEN)/.264*24)+'%" class="'+(play&&L.standing[k]?'up':'')+'">'+(k+1)+'</i>').join('');
   $('leaveName').textContent=play?L.name+' · need '+S.D.cfg.need+' of '+n:'';
   document.querySelectorAll('#hooks button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.h===S.hook?'true':'false');b.disabled=!play||anim;});
@@ -148,7 +149,7 @@ function finish(quiet){const n=S.D.leaves.length,made=S.res.filter(r=>r.made).le
   const best=ls.get(G.P0+'best-'+S.lv,null);if(!S.prac&&(!best||made>best))ls.set(G.P0+'best-'+S.lv,made);if(!quiet)track('level_done',{level:S.lv,made});
   endCard({eyebrow:(S.prac?'Practice':G.LV.find(L=>L.n===S.lv).t)+' · #'+(DAY+1),title:made===n?'Clean sheet!':ok?'Lane read':'Tough lane',big:made+' / '+n,badge:ok?'⭐'.repeat(st)+' Spares':'Needed '+need,
     stats:[[fmt(S.secs),'Time'],[S.D.lane.oil.toFixed(1)+' m','Oil length'],[S.D.lane.burn>.05?(S.D.lane.side>0?'Right':'Left')+' side':'Even','Dry side']],note:'The oil ran '+S.D.lane.oil.toFixed(1)+' m'+(S.D.lane.burn>.05?', shorter on the '+(S.D.lane.side>0?'right':'left')+'.':'.')+' Past it the ball grips and hooks.',
-    level:S.lv,putts:n-made,secs:S.secs,canPost:!S.prac,again:'Practice lane'});if(ok&&!quiet&&!calm())confetti(60);}
+    level:S.lv,putts:n-made,secs:S.secs,canPost:!S.prac&&!S.hint,again:'Practice lane'});if(ok&&!quiet&&!calm())confetti(60);}
 function shareTxt(){const n=S.D.leaves.length,made=S.res.filter(r=>r.made).length;return `Spare 🎳 ${S.prac?'practice':'#'+(DAY+1)+' '+G.LV.find(L=>L.n===S.lv).t}\n${S.res.map(r=>r.made?'✅':'❌').join('')} ${made}/${n}\nRead the oil, pick up the spare. https://kiwisart.com/spare/`;}
 function pullUI(d){const o=$('pov');if(!d){o.innerHTML='';return;}const r=$('cv').getBoundingClientRect(),b=S3D.toScreen(B3.spot,B3.st.cam,$('cv')),len=Math.min(d.len,d.max),pc=d.v?(d.v-6)/3:0,col=d.v?`hsl(${Math.round(120-pc*120)} 80% 45%)`:'#888';
   o.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);o.innerHTML=`<line x1="${b.x}" y1="${b.y}" x2="${b.x}" y2="${b.y+len}" stroke="${col}" stroke-width="6" stroke-linecap="round"/><circle cx="${b.x}" cy="${b.y+len}" r="17" fill="${col}" stroke="#141414" stroke-width="2"/><text x="${b.x}" y="${b.y+len+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${d.v?d.v.toFixed(1):''}</text>`;}

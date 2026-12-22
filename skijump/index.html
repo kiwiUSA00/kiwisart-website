@@ -328,6 +328,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 .g3snd{position:absolute;left:6px;bottom:6px;width:34px;height:34px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:15px;line-height:1;padding:0;cursor:pointer;z-index:3}
 .bisight.still{border-color:#1f9d55;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 10px 3px rgba(61,220,132,.9),inset 0 0 0 2px rgba(255,255,255,.8)}
 .bipeep{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2000px rgba(8,10,14,.93),inset 0 0 30px 16px rgba(8,10,14,.9);pointer-events:none}
+.g3hintb{margin-left:6px;height:26px;padding:0 9px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 .72rem var(--body);cursor:pointer}.g3hintb:disabled{opacity:.55}
 </style>
 <link rel="canonical" href="https://kiwisart.com/skijump/"><meta property="og:url" content="https://kiwisart.com/skijump/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/skijump.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ski Jump: Time the take-off. Ride the wind."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ski Jump – Free Daily Ski Jumping Game in 3D"><meta name="twitter:description" content="A daily 3D ski jumping game. Press at the edge to take off, lean into the wind to stay in the air, and let go to land a telemark. Two jumps a day in the same air, so the first one teaches you the second. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/skijump.jpg?v=1">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Ski Jump", "url": "https://kiwisart.com/skijump/", "description": "A daily 3D ski jumping game. Press at the edge to take off, lean into the wind to stay in the air, and let go to land a telemark. Two jumps a day in the same air, so the first one teaches you the second. Free, no sign-up.", "genre": ["Sports", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/skijump.jpg?v=1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Ski Jump", "item": "https://kiwisart.com/skijump/"}]}]</script>
@@ -388,7 +389,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
   <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=10"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=11"></script>
 <script>
 (function(){
 /* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
@@ -509,6 +510,8 @@ const SND=(()=>{let ac=null,on=true,master=null,nb=null;try{on=localStorage.getI
     clang:at=>{[1180,1870,2640,3310].forEach((f,i)=>tone({f,at,d:.5-i*.08,g:.11/(i+1)+.03}));noise({f:3000,q:2,d:.05,g:.22,at});},
     thud:g=>{tone({f:120,f2:45,d:.18,g:g||.45});noise({f:300,type:'lowpass',d:.1,g:(g||.45)*.6});}};})();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});
+/* these games are drawn in 3D; say so plainly if the browser can't start it */
+function gl3ok(){try{const c=document.createElement('canvas');return !!(window.THREE&&window.S3D&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){return false;}}
 function goHome3(){SND.stopAll();closeM('mWin');homeTiles();showHome();}
 /* o: {eyebrow,title,big,badge,stats:[[value,label]],note,level,putts,secs,canPost} */
 let END=null;
@@ -518,6 +521,7 @@ function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').te
   $('bWAgain').hidden=!o.again;if(o.again)$('bWAgain').textContent=o.again;const i=G.LV.findIndex(L=>L.n===o.level),nx=o.canPost?G.LV[i+1]:null;$('bNext').hidden=!nx;if(nx){$('bNext').textContent='Next: '+nx.t;$('bNext').onclick=()=>{closeM('mWin');G.open(nx.n,false);};}
   openM('mWin');}
 function bindShell(){
+  {const o=G.open;G.open=function(){if(!gl3ok()){toast('This game needs 3D graphics, which this browser could not start. Try another browser or device.',4200);return;}return o.apply(this,arguments);};if(G.again){const a2=G.again;G.again=function(){if(!gl3ok())return;return a2.apply(this,arguments);};}}
   {const b=$('bSnd');if(b){const show=()=>{b.textContent=SND.on?'🔊':'🔇';b.setAttribute('aria-pressed',SND.on?'true':'false');};show();b.onclick=e=>{e.stopPropagation();SND.set(!SND.on);show();if(SND.on)SND.tone({f:660,d:.12,g:.15});};b.addEventListener('pointerdown',e=>e.stopPropagation());}}
   $('bPost').onclick=async function(){const o=END;if(!o)return;const name=cleanName($('nm').value);if(!name){toast('Type a name first');return;}setName(name);this.disabled=true;
     const r=await postRow(G.TABLE,{day:DAY,level:o.level,name,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))});

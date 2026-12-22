@@ -328,6 +328,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 .g3snd{position:absolute;left:6px;bottom:6px;width:34px;height:34px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:15px;line-height:1;padding:0;cursor:pointer;z-index:3}
 .bisight.still{border-color:#1f9d55;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 10px 3px rgba(61,220,132,.9),inset 0 0 0 2px rgba(255,255,255,.8)}
 .bipeep{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2000px rgba(8,10,14,.93),inset 0 0 30px 16px rgba(8,10,14,.9);pointer-events:none}
+.g3hintb{margin-left:6px;height:26px;padding:0 9px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 .72rem var(--body);cursor:pointer}.g3hintb:disabled{opacity:.55}
 </style>
 <link rel="canonical" href="https://kiwisart.com/spare/"><meta property="og:url" content="https://kiwisart.com/spare/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/spare.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Spare: Read the oil. Pick up the spare."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Spare – Free Daily Bowling Game in 3D"><meta name="twitter:description" content="A daily 3D bowling game about spares. Every lane has its own hidden oil. Watch where your ball starts to hook, learn the lane, and pick up each leave with one ball. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/spare.jpg?v=1">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Spare", "url": "https://kiwisart.com/spare/", "description": "A daily 3D bowling game about spares. Every lane has its own hidden oil. Watch where your ball starts to hook, learn the lane, and pick up each leave with one ball. Free, no sign-up.", "genre": ["Sports", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/spare.jpg?v=1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Spare", "item": "https://kiwisart.com/spare/"}]}]</script>
@@ -388,7 +389,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
   <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=10"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=11"></script>
 <script>
 (function(){
 /* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
@@ -509,6 +510,8 @@ const SND=(()=>{let ac=null,on=true,master=null,nb=null;try{on=localStorage.getI
     clang:at=>{[1180,1870,2640,3310].forEach((f,i)=>tone({f,at,d:.5-i*.08,g:.11/(i+1)+.03}));noise({f:3000,q:2,d:.05,g:.22,at});},
     thud:g=>{tone({f:120,f2:45,d:.18,g:g||.45});noise({f:300,type:'lowpass',d:.1,g:(g||.45)*.6});}};})();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});
+/* these games are drawn in 3D; say so plainly if the browser can't start it */
+function gl3ok(){try{const c=document.createElement('canvas');return !!(window.THREE&&window.S3D&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){return false;}}
 function goHome3(){SND.stopAll();closeM('mWin');homeTiles();showHome();}
 /* o: {eyebrow,title,big,badge,stats:[[value,label]],note,level,putts,secs,canPost} */
 let END=null;
@@ -518,6 +521,7 @@ function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').te
   $('bWAgain').hidden=!o.again;if(o.again)$('bWAgain').textContent=o.again;const i=G.LV.findIndex(L=>L.n===o.level),nx=o.canPost?G.LV[i+1]:null;$('bNext').hidden=!nx;if(nx){$('bNext').textContent='Next: '+nx.t;$('bNext').onclick=()=>{closeM('mWin');G.open(nx.n,false);};}
   openM('mWin');}
 function bindShell(){
+  {const o=G.open;G.open=function(){if(!gl3ok()){toast('This game needs 3D graphics, which this browser could not start. Try another browser or device.',4200);return;}return o.apply(this,arguments);};if(G.again){const a2=G.again;G.again=function(){if(!gl3ok())return;return a2.apply(this,arguments);};}}
   {const b=$('bSnd');if(b){const show=()=>{b.textContent=SND.on?'🔊':'🔇';b.setAttribute('aria-pressed',SND.on?'true':'false');};show();b.onclick=e=>{e.stopPropagation();SND.set(!SND.on);show();if(SND.on)SND.tone({f:660,d:.12,g:.15});};b.addEventListener('pointerdown',e=>e.stopPropagation());}}
   $('bPost').onclick=async function(){const o=END;if(!o)return;const name=cleanName($('nm').value);if(!name){toast('Type a name first');return;}setName(name);this.disabled=true;
     const r=await postRow(G.TABLE,{day:DAY,level:o.level,name,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))});
@@ -590,14 +594,15 @@ G={P0:'kspr1-',TABLE:'spare_scores',LV:[{n:'easy',t:'League night',sub:'5 leaves
   fmtScore:(p,lv)=>{const n=SP.CFG[lv].n;return (n-p)+' of '+n;},open:openLevel,again:()=>openLevel('hard',true),leave:()=>{save();clearInterval(clock);},share:()=>shareTxt()};
 let S=null,B3=null,anim=false,clock=null,drag=null;
 const HOOKS=[[-2,'↶↶','Big hook left'],[-1,'↶','Hook left'],[0,'│','Straight'],[1,'↷','Hook right'],[2,'↷↷','Big hook right']];
-function save(){if(S&&!S.prac)ls.set(keyOf(S.lv),{st:S.st,res:S.res,secs:S.secs,made:S.res.filter(r=>r.made).length,n:S.D.leaves.length,x0:S.x0,aim:S.aim,hook:S.hook});}
+function save(){if(S&&!S.prac)ls.set(keyOf(S.lv),{st:S.st,res:S.res,secs:S.secs,made:S.res.filter(r=>r.made).length,n:S.D.leaves.length,x0:S.x0,aim:S.aim,hook:S.hook,hint:S.hint||0});}
 function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv);
-  S={lv,prac:!!prac,seed,D:SP.day(seed,lv),res:sv&&sv.res||[],secs:sv&&sv.secs||0,st:sv&&sv.st||'play',x0:sv&&sv.x0!=null?sv.x0:.2,aim:sv&&sv.aim!=null?sv.aim:.1,hook:sv&&sv.hook||0};
+  S={lv,prac:!!prac,seed,D:SP.day(seed,lv),res:sv&&sv.res||[],secs:sv&&sv.secs||0,st:sv&&sv.st||'play',x0:sv&&sv.x0!=null?sv.x0:.2,aim:sv&&sv.aim!=null?sv.aim:.1,hook:sv&&sv.hook||0,hint:sv&&sv.hint||0};
   $('dayChip').textContent=prac?'Practice':G.LV.find(L=>L.n===lv).t+' · #'+(DAY+1);showGame();anim=false;scene();hud();firstHow(G.P0);clearInterval(clock);clock=setInterval(()=>{if(S&&S.st==='play'&&S.started&&!document.hidden&&!isHome()&&!anyModal()){S.secs++;$('gTime').textContent=fmt(S.secs);}},1000);
   if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);}
 const cur=()=>S.D.leaves[Math.min(S.res.length,S.D.leaves.length-1)];
 function hud(){const n=S.D.leaves.length,i=S.res.length,L=cur(),play=S.st==='play';$('gTime').textContent=fmt(S.secs);$('gMade').textContent=S.res.filter(r=>r.made).length+' / '+n;
   $('frames').innerHTML=S.D.leaves.map((l,k)=>'<i class="'+(S.res[k]?(S.res[k].made?'ok':'no'):k===i&&play?'now':'')+'" title="'+esc(l.name)+'">'+(S.res[k]?(S.res[k].made?'/':'–'):k+1)+'</i>').join('');
+  if(play&&!S.prac){const hb=document.createElement('button');hb.type='button';hb.className='g3hintb';hb.textContent=S.hint?'💡 used':'💡 Hint';hb.disabled=!!S.hint||anim;hb.title='Show the real line for this aim, once';hb.onclick=()=>{if(S.hint||anim)return;S.hint=1;save();const r=SP.roll(S.D.lane,{x0:S.x0,aim:S.aim,v:S.v||7.4,hook:S.hook},cur().standing),m=ribbon(r.path.filter(q=>q[1]<=SP.LEN+.4&&Math.abs(q[0])<=SP.HALF+.1),.02,0xff9f43,.95,.3,.013);if(m){m.userData.hint=1;B3.trails.add(m);}B3.st.dirty=true;setMsg('Orange is where this ball really goes on today\'s lane. Scores with a hint are not posted.');hud();};$('frames').appendChild(hb);}
   $('rack').innerHTML=SP.PINS.map((p,k)=>'<i style="left:'+(50+p[0]/.3048*17)+'%;top:'+(80-(p[1]-SP.LEN)/.264*24)+'%" class="'+(play&&L.standing[k]?'up':'')+'">'+(k+1)+'</i>').join('');
   $('leaveName').textContent=play?L.name+' · need '+S.D.cfg.need+' of '+n:'';
   document.querySelectorAll('#hooks button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.h===S.hook?'true':'false');b.disabled=!play||anim;});
@@ -734,7 +739,7 @@ function finish(quiet){const n=S.D.leaves.length,made=S.res.filter(r=>r.made).le
   const best=ls.get(G.P0+'best-'+S.lv,null);if(!S.prac&&(!best||made>best))ls.set(G.P0+'best-'+S.lv,made);if(!quiet)track('level_done',{level:S.lv,made});
   endCard({eyebrow:(S.prac?'Practice':G.LV.find(L=>L.n===S.lv).t)+' · #'+(DAY+1),title:made===n?'Clean sheet!':ok?'Lane read':'Tough lane',big:made+' / '+n,badge:ok?'⭐'.repeat(st)+' Spares':'Needed '+need,
     stats:[[fmt(S.secs),'Time'],[S.D.lane.oil.toFixed(1)+' m','Oil length'],[S.D.lane.burn>.05?(S.D.lane.side>0?'Right':'Left')+' side':'Even','Dry side']],note:'The oil ran '+S.D.lane.oil.toFixed(1)+' m'+(S.D.lane.burn>.05?', shorter on the '+(S.D.lane.side>0?'right':'left')+'.':'.')+' Past it the ball grips and hooks.',
-    level:S.lv,putts:n-made,secs:S.secs,canPost:!S.prac,again:'Practice lane'});if(ok&&!quiet&&!calm())confetti(60);}
+    level:S.lv,putts:n-made,secs:S.secs,canPost:!S.prac&&!S.hint,again:'Practice lane'});if(ok&&!quiet&&!calm())confetti(60);}
 function shareTxt(){const n=S.D.leaves.length,made=S.res.filter(r=>r.made).length;return `Spare 🎳 ${S.prac?'practice':'#'+(DAY+1)+' '+G.LV.find(L=>L.n===S.lv).t}\n${S.res.map(r=>r.made?'✅':'❌').join('')} ${made}/${n}\nRead the oil, pick up the spare. https://kiwisart.com/spare/`;}
 function pullUI(d){const o=$('pov');if(!d){o.innerHTML='';return;}const r=$('cv').getBoundingClientRect(),b=S3D.toScreen(B3.spot,B3.st.cam,$('cv')),len=Math.min(d.len,d.max),pc=d.v?(d.v-6)/3:0,col=d.v?`hsl(${Math.round(120-pc*120)} 80% 45%)`:'#888';
   o.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);o.innerHTML=`<line x1="${b.x}" y1="${b.y}" x2="${b.x}" y2="${b.y+len}" stroke="${col}" stroke-width="6" stroke-linecap="round"/><circle cx="${b.x}" cy="${b.y+len}" r="17" fill="${col}" stroke="#141414" stroke-width="2"/><text x="${b.x}" y="${b.y+len+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${d.v?d.v.toFixed(1):''}</text>`;}

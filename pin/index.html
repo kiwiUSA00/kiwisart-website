@@ -200,6 +200,7 @@ body:not(.welcoming) .welcome{display:none}
 
 <link rel="canonical" href="https://kiwisart.com/pin/"><meta property="og:url" content="https://kiwisart.com/pin/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/pin.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pin: Read the green. Build the model."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pin – Free Daily 3D Putting Puzzle"><meta name="twitter:description" content="A new 3D putting puzzle every day. Every putt comes from a new spot, so you learn how the green really rolls: its speed, its slopes and its grain. Hole three putts in as few as you can. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/pin.jpg?v=2">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pin", "url": "https://kiwisart.com/pin/", "description": "A new 3D putting puzzle every day. Every putt comes from a new spot, so you learn how the green really rolls: its speed, its slopes and its grain. Hole three putts in as few as you can. Free, no sign-up.", "genre": ["Puzzle", "Brain game"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/pin.jpg?v=2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Pin", "item": "https://kiwisart.com/pin/"}]}]</script>
+<style>.psnd{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:14px;line-height:1;padding:0;cursor:pointer;z-index:3}.pviews button{padding-left:8px;padding-right:8px}</style>
 </head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
@@ -247,7 +248,7 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
   </header>
   <main class="play">
-  <script src="three-pin.js"></script>
+  <script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=11"></script>
   <div class="bar" id="bar">
     <div class="meter"><b id="gTime">0:00</b><span id="hintMeter">Hints 0</span></div>
     <button class="btn" id="bHint" type="button">Hint</button>
@@ -256,8 +257,8 @@ body:not(.welcoming) .welcome{display:none}
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="pchips"><span class="pc" id="pMade"></span><span class="pc" id="pPutt"></span><span class="pdots" id="pDots" aria-hidden="true"></span></div>
   <div class="pwrap" id="pwrap">
-    <canvas id="pcv" aria-label="The green. Drag on it to aim."></canvas>
-    <div class="pviews" role="group" aria-label="Camera"><button type="button" data-v="tv" class="on">TV</button><button type="button" data-v="behind">Behind</button><button type="button" data-v="top">Top</button><button type="button" id="pContour" aria-pressed="false">Contours</button></div>
+    <canvas id="pcv" aria-label="The green. Drag on it to aim."></canvas><button class="psnd" id="bSnd" type="button" aria-label="Sound" title="Sound">🔊</button>
+    <div class="pviews" role="group" aria-label="Camera"><button type="button" data-v="tv" class="on">TV</button><button type="button" data-v="behind">Behind</button><button type="button" data-v="top">Top</button><button type="button" data-v="read">Read</button><button type="button" id="pContour" aria-pressed="false">Contours</button></div>
     <span class="preplay" id="pReplay" hidden>Replay · tap to skip</span>
     <p class="pkey"><i class="kd"></i>Flat-green line <i class="ka"></i>Actual roll</p>
   </div>
@@ -464,42 +465,92 @@ function snapMine(){return S.mv.length?S.mv.map(m=>m.slice()):null;}
 function viewBoard(){clearTimeout(tmr);anim=false;watchOn=false;}
 function doReveal(){clearTimeout(tmr);anim=false;watchOn=false;}
 /* ---------- 3D scene ---------- */
+/* ---------- the hole around the green, the golfer, and sound ---------- */
+const SND=(()=>{let ac=null,on=true,master=null,nb=null;try{on=localStorage.getItem('ka-snd')!=='0';}catch(e){}const loops={};
+  const ctx=()=>{if(!on)return null;try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);const n=ac.sampleRate*2;nb=ac.createBuffer(1,n,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;}if(ac.state==='suspended')ac.resume();return ac;}catch(e){return null;}};
+  const env=(g,t,a,d,pk)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,pk),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);};
+  function noise(o){const c=ctx();if(!c)return;try{const t=c.currentTime+(o.at||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;s.loop=true;f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1000,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.2));f.Q.value=o.q||1;env(g,t,o.a||.005,o.d||.2,o.g||.3);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random());s.stop(t+(o.a||.005)+(o.d||.2)+.05);}catch(e){}}
+  function tone(o){const c=ctx();if(!c)return;try{const t=c.currentTime+(o.at||0),s=c.createOscillator(),g=c.createGain();s.type=o.type||'sine';s.frequency.setValueAtTime(o.f,t);if(o.f2)s.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.2));env(g,t,o.a||.004,o.d||.2,o.g||.2);s.connect(g);g.connect(master);s.start(t);s.stop(t+(o.a||.004)+(o.d||.2)+.05);}catch(e){}}
+  /* a held sound (rolling ball, wind): call every frame with what it should be now, or with null to stop it */
+  function loop(name,o){let L=loops[name];if(!o||!on){if(L){try{L.g.gain.setTargetAtTime(0,ac.currentTime,.06);const s=L.s;setTimeout(()=>{try{s.stop();}catch(e){}},350);}catch(e){}delete loops[name];}return;}const c=ctx();if(!c)return;
+    try{if(!L){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;s.loop=true;f.type=o.type||'bandpass';g.gain.value=0;s.connect(f);f.connect(g);g.connect(master);s.start(0,Math.random());L=loops[name]={s,f,g};}
+      L.f.frequency.setTargetAtTime(o.f||500,c.currentTime,.08);L.f.Q.value=o.q||.7;L.g.gain.setTargetAtTime(o.g||0,c.currentTime,.08);}catch(e){}}
+  const stopAll=()=>Object.keys(loops).forEach(k=>loop(k,null));
+  return {noise,tone,loop,stopAll,get on(){return on;},set(v){on=!!v;try{localStorage.setItem('ka-snd',on?'1':'0');}catch(e){}if(!on)stopAll();else ctx();},
+    crowd:(g,d)=>{noise({f:900,q:.5,a:.3,d:d||1.6,g:g||.2});noise({f:2300,q:.8,a:.35,d:(d||1.6)*.8,g:(g||.2)*.5});},
+    chime:()=>{[660,880,1320].forEach((f,i)=>tone({f,at:i*.09,d:.5,g:.15,type:'triangle'}));},
+    clang:at=>{[1180,1870,2640,3310].forEach((f,i)=>tone({f,at,d:.5-i*.08,g:.11/(i+1)+.03}));noise({f:3000,q:2,d:.05,g:.22,at});},
+    thud:g=>{tone({f:120,f2:45,d:.18,g:g||.45});noise({f:300,type:'lowpass',d:.1,g:(g||.45)*.6});}};})();
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});
+function pinWorld(sc){const p=S.p,T=THREE,seed=Math.round(Math.abs(p.px*977+p.py*131+p.rx*53))+3,R=S3D.rng(seed),RM=Math.max(p.rx,p.ry),M=1.26;
+  const az=-150+R()*120;S3D.atmos(sc,{r:T3.r},{az,el:20+R()*8,at:[0,0,0],box:RM*1.7,ground:0x3f7a35,seed,fogNear:600,fogFar:3200,sunPower:2.7,map:2048});
+  // rough: a skirt that leaves the edge of the green at the green's own height and settles to level ground
+  const turf=S3D.tex(256,256,(x,W,H)=>{x.fillStyle='#ffffff';x.fillRect(0,0,W,H);S3D.noise(x,W,H,9000,['rgba(0,0,0,.10)','rgba(255,255,255,.12)','rgba(40,70,20,.10)'],1.6,seed);S3D.noise(x,W,H,160,['rgba(0,0,0,.05)','rgba(255,255,255,.05)'],9,seed+2);},[1,1]);turf.wrapS=turf.wrapT=T.RepeatWrapping;T3.turf=turf;
+  const rim=a=>hgt(p.rx*M*Math.cos(a),p.ry*M*Math.sin(a));let h0=0;for(let i=0;i<32;i++)h0+=rim(i/32*6.283)/32;T3.h0=h0;
+  const FS=[1.24,1.5,2,3,5,9,30],NA=72,pos=[],col=[],uv=[],idx=[],c=new T.Color();
+  for(let i=0;i<=NA;i++){const a=i/NA*6.283,hr=rim(a);FS.forEach((f,j)=>{const t=Math.min(1,(f-1.24)/2.2),e=t*t*(3-2*t),x=p.rx*f*Math.cos(a),y=p.ry*f*Math.sin(a);pos.push(x,hr+(h0-.35-hr)*e-(j?0:.05),-y);uv.push(x/9,y/9);c.setHSL(.29+.02*Math.sin(a*5+j),.42,.24+.05*Math.min(1,t*1.4)+.02*Math.sin(a*9+j*2));col.push(c.r,c.g,c.b);if(i&&j){const A=(i-1)*FS.length+j-1,B=A+1,C=i*FS.length+j-1,D=C+1;idx.push(A,C,B,B,C,D);}});}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  const rough=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,map:turf,roughness:1,side:T.DoubleSide}));rough.receiveShadow=true;sc.add(rough);
+  // bunkers beside the green, and a fairway running away from it
+  const sand=new T.MeshStandardMaterial({color:0xe9d8a8,roughness:1}),lip=new T.MeshStandardMaterial({color:0x2f6b2c,roughness:1});
+  for(let i=0;i<3;i++){const a=R()*6.283,f=1.55+R()*.25,x=p.rx*f*Math.cos(a),y=p.ry*f*Math.sin(a),t=Math.min(1,(f-1.24)/2.2),e=t*t*(3-2*t),yy=rim(a)+(h0-.35-rim(a))*e,w=5+R()*5,d=3.5+R()*3;
+    const b=new T.Mesh(new T.CircleGeometry(1,28),sand);b.rotation.x=-Math.PI/2;b.rotation.z=a+1.57;b.scale.set(w,d,1);b.position.set(x,yy+.08,-y);b.receiveShadow=true;sc.add(b);const l=new T.Mesh(new T.RingGeometry(1,1.12,28),lip);l.rotation.x=-Math.PI/2;l.rotation.z=a+1.57;l.scale.set(w,d,1);l.position.set(x,yy+.1,-y);sc.add(l);}
+  {const a=R()*6.283,fw=new T.Mesh(new T.PlaneGeometry(RM*1.5,RM*9),new T.MeshStandardMaterial({color:0x5fae4e,map:turf,roughness:1}));fw.rotation.x=-Math.PI/2;fw.rotation.z=a;fw.position.set(Math.sin(-a)*RM*6.4,h0-.3,-Math.cos(a)*RM*6.4);fw.receiveShadow=true;sc.add(fw);}
+  for(let i=0;i<46;i++){const a=R()*6.283,rr=RM*(2.7+R()*R()*7),t=S3D.fir(22+R()*26,i,false);t.position.set(Math.cos(a)*rr,h0-.8,Math.sin(a)*rr);sc.add(t);}
+  sc.add(S3D.mountains({seed,r:2600,depth:1500,h:420,a0:-3.15,a1:3.15,n:150,base:h0-60,snow:3,rock:0x5b8f4e,rock2:0x3f7040,wood:0x2f5a33}));}
+/* a golfer over the ball, side-on to the line, with a putter that swings like a pendulum */
+function golfer(){const T=THREE,h=5.9,p=S3D.person({h,shirt:0xf4f4f0,shorts:0x23324a,long:true,boots:0xf4f4f0,cap:0x1f4fb8,seed:5}),u=p.userData;
+  u.hipL.rotation.set(-.42,0,-.12);u.hipR.rotation.set(-.42,0,.12);u.kneeL.rotation.x=.45;u.kneeR.rotation.x=.45;u.spine.rotation.set(-.62,0,0);u.head.rotation.set(-.3,0,0);S3D.plant(p);
+  const piv=new T.Group();piv.position.set(0,2.95,-1.2);const tilt=new T.Group();tilt.rotation.x=.2;piv.add(tilt);const steel=S3D.std(0xcfd6de,{roughness:.3,metalness:.8});
+  tilt.add(S3D.cyl(.035,.03,2.85,steel,0,-1.425,0,8));tilt.add(S3D.cyl(.05,.05,.8,S3D.std(0x20242c,{roughness:.9}),0,-.4,0,8));tilt.add(S3D.box(.42,.09,.12,steel,0,-2.86,-.02));p.add(piv);
+  p.traverse(o=>{if(o.isMesh&&o!==p.children[0])o.castShadow=true;});T3.scene.add(p);T3.golf={p,piv,s:0};}
+const _gv=new THREE.Vector3();
+function golfAt(b,ang,sw){const G=T3.golf;if(!G)return;const tx=Math.cos(ang),tz=-Math.sin(ang),th=Math.atan2(tz,-tx),fx=-tz,fz=tx,B=V(b[0],b[1],0),p=G.p;p.visible=view!=='read';p.rotation.y=th;p.position.set(B.x-fx*1.8,B.y,B.z-fz*1.8);G.piv.rotation.z=sw||0;
+  G.piv.updateMatrix();const tl=G.piv.children[0];tl.updateMatrix();const pt=y=>_gv.set(0,y,0).applyMatrix4(tl.matrix).applyMatrix4(G.piv.matrix).clone();S3D.reach(p,'L',pt(-.22),new THREE.Vector3(-.6,-.6,.5));S3D.reach(p,'R',pt(-.6),new THREE.Vector3(.6,-.6,.5));p.userData.spine.rotation.y=(sw||0)*.25;T3.dirty=true;}
+/* back, through, and on: the ball leaves as the putter reaches it */
+function stroke(b,ang,P,go){if(!T3.golf||view==='top'){SND.tone({f:1500,d:.03,g:.2,type:'triangle'});SND.noise({f:2400,q:1.2,d:.04,g:.2});go();return;}anim=true;const t0=performance.now(),back=Math.min(.42,.13+P*.006),TB=340+P*3,TF=130;let hit=false;
+  const f=()=>{const t=performance.now()-t0;let sw;if(t<TB){const g=t/TB;sw=back*g*g*(3-2*g);}else if(t<TB+TF){sw=back*(1-(t-TB)/TF);}else{const g=Math.min(1,(t-TB-TF)/260);sw=-(back*.9)*(1-(1-g)*(1-g));}
+    golfAt(b,ang,sw);if(!hit&&t>=TB+TF){hit=true;SND.tone({f:1500,d:.03,g:.2,type:'triangle'});SND.noise({f:2400,q:1.2,d:.04,g:.2});go();}if(t<TB+TF+270)requestAnimationFrame(f);};requestAnimationFrame(f);}
+
 function hgt(x,y){return PN.h(S.p,x,y)*VIS;}
 function V(x,y,lift){return new THREE.Vector3(x,hgt(x,y)+(lift||0),-y);}
 function sizeCanvas(){const w=Math.min(document.documentElement.clientWidth,460)-22,h=Math.max(220,Math.min(Math.round(w*0.95),innerHeight-372));return [w,h];}
 function build(){const cv=$('pcv'),[w,h]=sizeCanvas();if(!window.THREE){$('pnote').textContent='3D could not load. Check your connection and reload.';return;}
-  if(!T3){const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));T3={r,dirty:true};
-    const loop=()=>{requestAnimationFrame(loop);if((T3.dirty||anim)&&T3.scene&&T3.cam){T3.dirty=false;T3.r.render(T3.scene,T3.cam);}};loop();bindInput(cv);}
+  if(!T3){let r=null;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});}catch(e){$('pnote').textContent='This game needs 3D graphics, which this browser could not start. Try another browser or device.';return;}r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.02;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;T3={r,dirty:true};{const sb=$('bSnd'),show=()=>{sb.textContent=SND.on?'🔊':'🔇';};show();sb.onclick=e=>{e.stopPropagation();SND.set(!SND.on);show();};sb.addEventListener('pointerdown',e=>e.stopPropagation());}
+    const loop=()=>{requestAnimationFrame(loop);if((T3.dirty||anim)&&T3.scene&&T3.cam){T3.dirty=false;if(T3.flag){const n=performance.now();T3.flag.rotation.y=Math.sin(n/420)*.22+Math.sin(n/170)*.06;}T3.r.render(T3.scene,T3.cam);}};loop();bindInput(cv);}
   T3.r.setSize(w,h,true);T3.w=w;T3.h=h;
-  const sc=new THREE.Scene();sc.background=new THREE.Color(0x2f6b33);T3.scene=sc;
-  sc.add(new THREE.HemisphereLight(0xffffff,0x35502c,1.6));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(-40,60,30);sc.add(dl);
-  T3.cam=new THREE.PerspectiveCamera(42,w/h,0.5,600);
-  greenMesh();flag();T3.lines=new THREE.Group();sc.add(T3.lines);
-  const ball=new THREE.Mesh(new THREE.SphereGeometry(0.2,20,14),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.45}));T3.ball=ball;sc.add(ball);
-  const sh=new THREE.Mesh(new THREE.CircleGeometry(0.26,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28}));sh.rotation.x=-Math.PI/2;T3.shadow=sh;sc.add(sh);
+  const sc=new THREE.Scene();T3.scene=sc;pinWorld(sc);
+  T3.cam=new THREE.PerspectiveCamera(42,w/h,0.5,6000);
+  greenMesh();flag();golfer();T3.lines=new THREE.Group();sc.add(T3.lines);
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(0.2,20,14),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,map:S3D.tex(64,32,(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='rgba(120,130,140,.35)';for(let i=0;i<60;i++){x.beginPath();x.arc((i*37)%W,(i*23)%H,1.6,0,7);x.fill();}x.fillStyle='#c62d22';x.fillRect(0,H*.47,W*.3,H*.06);})}));ball.castShadow=true;T3.ball=ball;T3.bl=null;sc.add(ball);
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(0.26,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.1}));sh.rotation.x=-Math.PI/2;T3.shadow=sh;sc.add(sh);
   const nx=new THREE.Mesh(new THREE.RingGeometry(0.25,0.42,24),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.75,side:THREE.DoubleSide}));nx.rotation.x=-Math.PI/2;T3.next=nx;sc.add(nx);
   const tg=new THREE.Mesh(new THREE.RingGeometry(0.5,0.75,28),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));tg.rotation.x=-Math.PI/2;T3.tgt=tg;sc.add(tg);
   if(T3.pz!==S.p||T3.aimFor!==S.mv.length){resetAim();T3.pz=S.p;T3.aimFor=S.mv.length;}
   render();}
-function setBall(x,y,drop){T3.ball.position.copy(V(x,y,0.2-(drop||0)));T3.shadow.visible=!drop;T3.shadow.position.copy(V(x,y,0.04));}
-function greenMesh(){const p=S.p,M=1.28,n=110,ax=p.rx*M,ay=p.ry*M,pos=[],col=[],idx=[],id=new Map();const c=new THREE.Color();
+function setBall(x,y,drop){if(T3.bl){const dx=x-T3.bl[0],dz=-(y-T3.bl[1]),d=Math.hypot(dx,dz);if(d>1e-4&&d<3)T3.ball.rotateOnWorldAxis(_gv.set(dz/d,0,-dx/d),d/.2);}T3.bl=[x,y];T3.ball.position.copy(V(x,y,0.2-(drop||0)));T3.shadow.visible=!drop;T3.shadow.position.copy(V(x,y,0.04));}
+function greenMesh(){const p=S.p,M=1.28,n=110,ax=p.rx*M,ay=p.ry*M,pos=[],col=[],idx=[],uvs=[],id=new Map();const c=new THREE.Color();
   const ca=Math.cos(p.ga),sa=Math.sin(p.ga),hasGrain=S.lv.n!=='easy';
   for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=-ax+2*ax*i/n,y=-ay+2*ay*j/n,e=(x/p.rx)**2+(y/p.ry)**2;if(e>M*M+0.15)continue;
-    id.set(j*(n+1)+i,pos.length/3);const z=PN.h(p,x,y);pos.push(x,z*VIS,-y);
+    id.set(j*(n+1)+i,pos.length/3);const z=PN.h(p,x,y);pos.push(x,z*VIS,-y);uvs.push(x/7,y/7);
     if(e<=1){const band=Math.floor((-x*sa+y*ca)/4.5)&1;c.setHSL(0.31,0.45,band?0.40:0.45);}else c.setHSL(0.30,0.42,0.30);
-    if(contours){const f=((z*40)%1+1)%1;if(f<0.12)c.offsetHSL(0,0,-0.12);}
+    if(contours){const zz=Math.max(-1,Math.min(1,z*1.5));c.offsetHSL(-.07*zz,0,.11*zz);const f=((z*40)%1+1)%1;if(f<0.1)c.offsetHSL(0,0,-0.17);}
     col.push(c.r,c.g,c.b);}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=id.get(j*(n+1)+i),b=id.get(j*(n+1)+i+1),d=id.get((j+1)*(n+1)+i),e=id.get((j+1)*(n+1)+i+1);if([a,b,d,e].some(v=>v===undefined))continue;idx.push(a,d,b,b,d,e);}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));T3.green=m;T3.scene.add(m);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(idx);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.92,map:T3.turf||null}));m.receiveShadow=true;m.castShadow=true;T3.green=m;T3.scene.add(m);
+  if(contours){const pts=[];for(let x=-p.rx;x<=p.rx;x+=5)for(let y=-p.ry;y<=p.ry;y+=5){if((x/p.rx)**2+(y/p.ry)**2>0.9)continue;const e=.5,gx=(PN.h(p,x+e,y)-PN.h(p,x-e,y))/(2*e),gy=(PN.h(p,x,y+e)-PN.h(p,x,y-e))/(2*e),gm=Math.hypot(gx,gy);if(gm<.004)continue;const L=Math.min(2.1,.5+gm*55),ux=-gx/gm,uy=-gy/gm,tip=[x+ux*L,y+uy*L];
+      pts.push(V(x,y,.14),V(tip[0],tip[1],.14));for(const s of [-1,1])pts.push(V(tip[0],tip[1],.14),V(tip[0]-ux*.6+s*-uy*.38,tip[1]-uy*.6+s*ux*.38,.14));}
+    T3.scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x0d2b6b,transparent:true,opacity:.85})));}
   // grain chevrons along the mowing direction
   if(hasGrain){const pts=[];for(let x=-p.rx;x<=p.rx;x+=7)for(let y=-p.ry;y<=p.ry;y+=7){if((x/p.rx)**2+(y/p.ry)**2>0.8)continue;const L=1.1,W=0.7;
       const tip=[x+L*ca,y+L*sa],l=[x-L*ca-W*sa,y-L*sa+W*ca],r=[x-L*ca+W*sa,y-L*sa-W*ca];for(const q of [l,r]){pts.push(V(q[0],q[1],0.1),V(tip[0],tip[1],0.1));}}
-    const lg=new THREE.BufferGeometry().setFromPoints(pts);T3.scene.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xe8f5d0,transparent:true,opacity:.55})));}}
+    const lg=new THREE.BufferGeometry().setFromPoints(pts);T3.scene.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xe8f5d0,transparent:true,opacity:.32})));}}
 function flag(){const p=S.p,base=V(p.px,p.py,0);const cup=new THREE.Mesh(new THREE.CircleGeometry(p.cup,32),new THREE.MeshBasicMaterial({color:0x1d2a17}));cup.rotation.x=-Math.PI/2;cup.position.copy(base);cup.position.y+=0.05;T3.scene.add(cup);const rim=new THREE.Mesh(new THREE.RingGeometry(p.cup,p.cup+0.06,32),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));rim.rotation.x=-Math.PI/2;rim.position.copy(cup.position);rim.position.y+=0.01;T3.scene.add(rim);
-  const st=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,9,8),new THREE.MeshStandardMaterial({color:0xf4f1e6}));st.position.set(base.x,base.y+4.5,base.z);T3.scene.add(st);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,9,8),new THREE.MeshStandardMaterial({color:0xf4f1e6}));st.position.set(base.x,base.y+4.5,base.z);st.castShadow=true;T3.scene.add(st);
   const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(3.2,-0.9);sh.lineTo(0,-1.9);sh.lineTo(0,0);const fl=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({color:0xff6b4a,side:THREE.DoubleSide}));
-  fl.position.set(base.x+0.08,base.y+9,base.z);T3.scene.add(fl);T3.flag=fl;}
+  fl.position.set(base.x+0.08,base.y+9,base.z);fl.castShadow=true;T3.scene.add(fl);T3.flag=fl;}
 // flat ribbon along a path on the surface; dashed = draw every other segment
 function ribbon(path,color,w,dash,op){const pos=[],idx=[];let k=0;
   for(let i=0;i<path.length-1;i++){if(dash&&Math.floor(i/2)%2)continue;const [x0,y0]=path[i],[x1,y1]=path[i+1],dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L*w,ny=dx/L*w;
@@ -508,7 +559,8 @@ function ribbon(path,color,w,dash,op){const pos=[],idx=[];let k=0;
   return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color,transparent:op<1,opacity:op,side:THREE.DoubleSide,depthWrite:false}));}
 function flatPath(b,a,P){const ang=PN.aimAt(S.p,b)+a*DEG,out=[],n=Math.max(8,Math.round(P/0.7));for(let i=0;i<=n;i++)out.push([b[0]+P*i/n*Math.cos(ang),b[1]+P*i/n*Math.sin(ang)]);return out;}
 function camFor(b){const p=S.p,c=T3.cam,dx=p.px-b[0],dy=p.py-b[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,mid=[(p.px+b[0])/2,(p.py+b[1])/2];
-  if(view==='behind'){const e=V(b[0]-ux*9,b[1]-uy*9,4);c.position.copy(e);c.lookAt(V(b[0]+ux*d*0.6,b[1]+uy*d*0.6,-0.5));}
+  if(view==='behind'){const e=V(b[0]-ux*9+uy*2.6,b[1]-uy*9-ux*2.6,4.4);c.position.copy(e);c.lookAt(V(b[0]+ux*d*0.6,b[1]+uy*d*0.6,-0.5));}
+  else if(view==='read'){const e=V(b[0]-ux*5.5+uy*.9,b[1]-uy*5.5-ux*.9,1.25);c.position.copy(e);c.lookAt(V(p.px,p.py,.4));}
   else if(view==='top'){const R=Math.max(p.rx,p.ry);c.position.copy(V(p.px*0.3,p.py*0.3,R*2.5));c.position.z+=0.01;c.up.set(ux,0,-uy);c.lookAt(V(p.px*0.3,p.py*0.3,0));c.up.set(0,1,0);return;}
   else{const s=-uy,t=ux;const e=V(mid[0]-ux*(d*0.75+9)+s*(d*0.45+5),mid[1]-uy*(d*0.75+9)+t*(d*0.45+5),d*0.45+11);c.position.copy(e);c.lookAt(V(mid[0]+ux*2,mid[1]+uy*2,0));}
   c.up.set(0,1,0);}
@@ -518,11 +570,11 @@ function render(){if(!T3)return;const h=history(),mk=made(h),done=S.st!=='play'|
   // last three putts, faint, for comparison
   if(S.st!=='rev')h.slice(-3).forEach((x,k,arr)=>{const last=k===arr.length-1&&anim===false&&T3.showLast;T3.lines.add(ribbon(x.r.path,0xffd23f,last?0.16:0.11,false,last?0.95:0.4));if(last)T3.lines.add(ribbon(flatPath(x.b,x.a,x.P),0xffffff,0.1,true,0.8));});
   if(S.st==='rev'){S.p.balls.slice(0,3).forEach((bb,i)=>{const [a,P]=S.p.sol[i];const r=PN.roll(S.p,S.p.hm,bb[0],bb[1],PN.aimAt(S.p,bb)+a*DEG,P,true);T3.lines.add(ribbon(r.path,0xffd23f,0.13,false,0.9));T3.lines.add(ribbon(flatPath(bb,a,P),0xffffff,0.09,true,0.7));});
-    setBall(S.p.balls[0][0],S.p.balls[0][1]);T3.tgt.visible=false;T3.next.visible=false;camFor(S.p.balls[0]);}
+    setBall(S.p.balls[0][0],S.p.balls[0][1]);if(T3.golf)T3.golf.p.visible=false;T3.tgt.visible=false;T3.next.visible=false;camFor(S.p.balls[0]);}
   else if(!done){const fp=flatPath(b,aim,pace);T3.lines.add(ribbon(fp,0xffffff,0.13,true,0.95));const e=fp[fp.length-1];T3.tgt.visible=true;T3.tgt.position.copy(V(e[0],e[1],0.13));
     if(ghost&&ghost.k===cur&&ghost.a===aim&&ghost.P===pace)T3.lines.add(ribbon(ghost.path,0xff9f43,0.12,true,0.95));
-    setBall(b[0],b[1]);const nb=spotOf(cur+1);T3.next.visible=true;T3.next.position.copy(V(nb[0],nb[1],0.08));camFor(b);}
-  else{T3.tgt.visible=false;T3.next.visible=false;const l=h[h.length-1];if(l)setBall(l.r.x,l.r.y,l.r.res==='in'?0.55:0);camFor(l?l.b:b);}
+    setBall(b[0],b[1]);golfAt(b,PN.aimAt(S.p,b)+aim*DEG,0);const nb=spotOf(cur+1);T3.next.visible=true;T3.next.position.copy(V(nb[0],nb[1],0.08));camFor(b);}
+  else{if(T3.golf)T3.golf.p.visible=false;T3.tgt.visible=false;T3.next.visible=false;const l=h[h.length-1];if(l)setBall(l.r.x,l.r.y,l.r.res==='in'?0.55:0);camFor(l?l.b:b);}
   T3.dirty=true;updateUI();}
 /* ---------- input ---------- */
 function bindInput(cv){const rc=new THREE.Raycaster(),v2=new THREE.Vector2();let down=false;
@@ -548,18 +600,18 @@ document.querySelectorAll('.pviews [data-v]').forEach(bt=>bt.onclick=()=>{view=b
 $('pContour').onclick=()=>{contours=!contours;$('pContour').setAttribute('aria-pressed',contours);if(S&&T3&&!anim)build();};
 /* ---------- putting ---------- */
 function rollAnim(path,b,after){anim=true;let i=0;const n=path.length,t0=performance.now();setBall(b[0],b[1]);
-  const step=()=>{const k=Math.min(n-1,Math.floor((performance.now()-t0)/1000*40*1.6));const [x,y]=path[k];setBall(x,y);
+  const step=()=>{const k=Math.min(n-1,Math.floor((performance.now()-t0)/1000*40*1.6));const [x,y]=path[k];{const q=path[Math.max(0,k-1)],sp=Math.hypot(x-q[0],y-q[1]);SND.loop('roll',k<n-1&&sp>.004?{f:520+sp*900,q:.6,g:Math.min(.09,sp*.5),type:'bandpass'}:null);}setBall(x,y);
     if(k<n-1){T3.trail&&T3.lines.remove(T3.trail);T3.trail=ribbon(path.slice(0,k+1),0xffd23f,0.16,false,0.95);T3.lines.add(T3.trail);requestAnimationFrame(step);}
     else{T3.trail=null;const [ex,ey]=path[n-1];const holed=Math.hypot(ex-S.p.px,ey-S.p.py)<1e-6;
-      if(holed){const d0=performance.now();const sink=()=>{const f=Math.min(1,(performance.now()-d0)/350);setBall(ex,ey,f*0.55);if(f<1)requestAnimationFrame(sink);else{anim=false;after();}};requestAnimationFrame(sink);}
+      if(holed){SND.tone({f:420,f2:300,d:.09,g:.3});SND.tone({f:520,f2:360,d:.08,g:.22,at:.09});SND.noise({f:900,q:.8,d:.12,g:.2,at:.02});SND.chime();}if(holed){const d0=performance.now();const sink=()=>{const f=Math.min(1,(performance.now()-d0)/350);setBall(ex,ey,f*0.55);if(f<1)requestAnimationFrame(sink);else{anim=false;after();}};requestAnimationFrame(sink);}
       else{anim=false;after();}}};requestAnimationFrame(step);}
 function putt(){if(!S||S.st!=='play'||anim||watchOn||busy)return;const h=history();if(made(h)>=NEED)return;startPlay();
   const i=S.mv.length,b=spotOf(i),a=aim,P=pace,r=PN.roll(S.p,S.p.hm,b[0],b[1],PN.aimAt(S.p,b)+a*DEG,P,true);
   clearLines();T3.lines.add(ribbon(flatPath(b,a,P),0xffffff,0.1,true,0.8));T3.tgt.visible=false;T3.next.visible=false;$('pnote').innerHTML='';updateUI(true);
-  rollAnim(r.path,b,()=>{const fin=()=>{S.mv.push([a,P]);save();const note=explain(b,a,P,r);T3.showLast=true;
+  stroke(b,PN.aimAt(S.p,b)+a*DEG,P,()=>rollAnim(r.path,b,()=>{const fin=()=>{S.mv.push([a,P]);save();const note=explain(b,a,P,r);T3.showLast=true;
     if(made(history())>=NEED){render();$('pnote').innerHTML=note;busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},900);return;}
     resetAim();T3.aimFor=S.mv.length;render();$('pnote').innerHTML=note+'<br><span class="mi">Next putt is from a new spot.</span>';};
-    if(closeShot(r))replay(r.path,r.res==='in',fin);else fin();});}
+    if(closeShot(r))replay(r.path,r.res==='in',fin);else fin();}));}
 $('bPutt').onclick=putt;
 // what happened, in plain words, plus one thing the green did
 function explain(b,a,P,r){const p=S.p,hm=p.hm,a0=PN.aimAt(p,b)+a*DEG;
