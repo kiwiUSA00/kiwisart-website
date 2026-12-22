@@ -12,7 +12,7 @@ def rep(a,b,n=1):
     assert s.count(a)==n,(s.count(a),a[:70]);s=s.replace(a,b)
 shell=open(os.path.join(root,'scripts','sports3d','shell.js'),encoding='utf-8').read()
 snd=shell[shell.index("const SND=(()=>"):shell.index("document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});")]
-rep('<script src="three-pin.js"></script>','<script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=11"></script>')
+rep('<script src="three-pin.js"></script>','<script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=12"></script>')
 rep('<canvas id="pcv" aria-label="The green. Drag on it to aim."></canvas>','<canvas id="pcv" aria-label="The green. Drag on it to aim."></canvas><button class="psnd" id="bSnd" type="button" aria-label="Sound" title="Sound">🔊</button>')
 rep('<button type="button" data-v="top">Top</button>','<button type="button" data-v="top">Top</button><button type="button" data-v="read">Read</button>')
 rep('</head>','<style>.psnd{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:14px;line-height:1;padding:0;cursor:pointer;z-index:3}.pviews button{padding-left:8px;padding-right:8px}</style>\n</head>')
@@ -37,10 +37,10 @@ function pinWorld(sc){const p=S.p,T=THREE,seed=Math.round(Math.abs(p.px*977+p.py
   for(let i=0;i<46;i++){const a=R()*6.283,rr=RM*(2.7+R()*R()*7),t=S3D.fir(22+R()*26,i,false);t.position.set(Math.cos(a)*rr,h0-.8,Math.sin(a)*rr);sc.add(t);}
   sc.add(S3D.mountains({seed,r:2600,depth:1500,h:420,a0:-3.15,a1:3.15,n:150,base:h0-60,snow:3,rock:0x5b8f4e,rock2:0x3f7040,wood:0x2f5a33}));}
 /* a golfer over the ball, side-on to the line, with a putter that swings like a pendulum */
-function golfer(){const T=THREE,h=5.9,p=S3D.person({h,shirt:0xf4f4f0,shorts:0x23324a,long:true,boots:0xf4f4f0,cap:0x1f4fb8,seed:5}),u=p.userData;
+function golfer(){const T=THREE,h=5.9,p=S3D.person({h,shirt:0xd62828,hoops:0xb81f1f,collar:0xffffff,shorts:0x23324a,long:true,sleeves:'short',boots:0xf4f4f0,cap:0xf4f4f0,gloves:null,seed:5}),u=p.userData;
   u.hipL.rotation.set(-.42,0,-.12);u.hipR.rotation.set(-.42,0,.12);u.kneeL.rotation.x=.45;u.kneeR.rotation.x=.45;u.spine.rotation.set(-.62,0,0);u.head.rotation.set(-.3,0,0);S3D.plant(p);
-  const piv=new T.Group();piv.position.set(0,2.95,-1.2);const tilt=new T.Group();tilt.rotation.x=.2;piv.add(tilt);const steel=S3D.std(0xcfd6de,{roughness:.3,metalness:.8});
-  tilt.add(S3D.cyl(.035,.03,2.85,steel,0,-1.425,0,8));tilt.add(S3D.cyl(.05,.05,.8,S3D.std(0x20242c,{roughness:.9}),0,-.4,0,8));tilt.add(S3D.box(.42,.09,.12,steel,0,-2.86,-.02));p.add(piv);
+  const piv=new T.Group();piv.position.set(.27,2.95,-1.2);const tilt=new T.Group();tilt.rotation.x=.2;piv.add(tilt);const steel=S3D.std(0xcfd6de,{roughness:.3,metalness:.8});
+  tilt.add(S3D.cyl(.035,.03,2.85,steel,0,-1.425,0,8));tilt.add(S3D.cyl(.05,.05,.8,S3D.std(0x20242c,{roughness:.9}),0,-.4,0,8));{const hd=new T.Group();hd.position.set(0,-2.86,0);hd.rotation.x=-.2;hd.add(S3D.box(.13,.1,.46,steel,0,0,-.12));hd.add(S3D.box(.012,.085,.4,S3D.std(0x20242c,{roughness:.6}),-.068,0,-.12));hd.add(S3D.box(.1,.012,.02,S3D.std(0xffffff,{roughness:.5}),0,.052,-.12));tilt.add(hd);}p.add(piv);
   p.traverse(o=>{if(o.isMesh&&o!==p.children[0])o.castShadow=true;});T3.scene.add(p);T3.golf={p,piv,s:0};}
 const _gv=new THREE.Vector3();
 function golfAt(b,ang,sw){const G=T3.golf;if(!G)return;const tx=Math.cos(ang),tz=-Math.sin(ang),th=Math.atan2(tz,-tx),fx=-tz,fz=tx,B=V(b[0],b[1],0),p=G.p;p.visible=view!=='read';p.rotation.y=th;p.position.set(B.x-fx*1.8,B.y,B.z-fz*1.8);G.piv.rotation.z=sw||0;
@@ -87,5 +87,15 @@ rep("else{T3.tgt.visible=false;T3.next.visible=false;const l=h[h.length-1];","el
 rep("  rollAnim(r.path,b,()=>{const fin=()=>{S.mv.push([a,P]);save();","  stroke(b,PN.aimAt(S.p,b)+a*DEG,P,()=>rollAnim(r.path,b,()=>{const fin=()=>{S.mv.push([a,P]);save();")
 rep("    if(closeShot(r))replay(r.path,r.res==='in',fin);else fin();});}","    if(closeShot(r))replay(r.path,r.res==='in',fin);else fin();}));}")
 rep("const [x,y]=path[k];setBall(x,y);\n    if(k<n-1){","const [x,y]=path[k];{const q=path[Math.max(0,k-1)],sp=Math.hypot(x-q[0],y-q[1]);SND.loop('roll',k<n-1&&sp>.004?{f:520+sp*900,q:.6,g:Math.min(.09,sp*.5),type:'bandpass'}:null);}setBall(x,y);\n    if(k<n-1){")
-rep("<1e-6;\n      if(holed){const d0=performance.now();","<1e-6;\n      if(holed){SND.tone({f:420,f2:300,d:.09,g:.3});SND.tone({f:520,f2:360,d:.08,g:.22,at:.09});SND.noise({f:900,q:.8,d:.12,g:.2,at:.02});SND.chime();}if(holed){const d0=performance.now();")
+rep("      if(holed){const d0=performance.now();const sink=()=>{const f=Math.min(1,(performance.now()-d0)/350);setBall(ex,ey,f*0.55);if(f<1)requestAnimationFrame(sink);else{anim=false;after();}};requestAnimationFrame(sink);}",
+    "      if(holed){SND.tone({f:420,f2:300,d:.09,g:.3});SND.tone({f:520,f2:360,d:.08,g:.22,at:.09});SND.noise({f:900,q:.8,d:.12,g:.2,at:.02});SND.chime();dropIn(path,ex,ey,()=>{anim=false;after();});}")
+rep("function rollAnim(path,b,after){","/* over the lip and down: the ball keeps its line, falls as it crosses the cup, taps the far wall and settles */\nfunction dropIn(path,ex,ey,done,slow){let q=path[Math.max(0,path.length-2)],k=path.length-2;while(k>0&&Math.hypot(q[0]-ex,q[1]-ey)<.05){k--;q=path[k];}let dx=ex-q[0],dy=ey-q[1];const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;const c=(S.p.cup||.3),x0=ex-dx*c*.9,y0=ey-dy*c*.9,T=(slow?2.2:1)*430,d0=performance.now();\n  const f=()=>{const t=Math.min(1,(performance.now()-d0)/T),fw=t<.55?t/.55:1-.28*Math.sin((t-.55)/.45*Math.PI),s=-c*.9+fw*c*1.25,drop=Math.min(.62,t*t*1.9)-(t>.6?.06*Math.sin((t-.6)/.4*Math.PI):0);setBall(ex+dx*s*.75,ey+dy*s*.75,drop);T3.dirty=true;if(t<1)requestAnimationFrame(f);else{setBall(ex,ey,.58);done();}};requestAnimationFrame(f);}\nfunction rollAnim(path,b,after){")
+rep("if(holed){const d0=performance.now();const sink=()=>{if(T3.skip){end();return;}const f=Math.min(1,(performance.now()-d0)/600);setBall(p.px,p.py,f*0.55);if(f<1)requestAnimationFrame(sink);else setTimeout(end,600);};requestAnimationFrame(sink);}","if(holed){dropIn(path,p.px,p.py,()=>setTimeout(end,500),true);}")
 open(f,'w',encoding='utf-8').write(s);print('pin lifted',len(s))
+
+# link to the nine-hole round from Pin's home
+import sys as _s
+_p=(_s.argv[1] if len(_s.argv)>1 else '.')+'/pin/index.html';_h=open(_p).read()
+_a='<button class="btn" id="bHow" type="button">'
+if '/pin/round/' not in _h:
+    assert _h.count(_a)==1;_h=_h.replace(_a,'<a class="btn" href="/pin/round/" style="text-decoration:none">⛳ Play a 9-hole round</a>'+_a);open(_p,'w').write(_h)

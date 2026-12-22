@@ -79,11 +79,11 @@ function handPos(){B3.bw.updateMatrixWorld(true);return B3.bw.userData.elR.local
 function hold(){const p=B3.bw,u=p.userData,h=u.h;p.position.set(S.x0-.24,0,BW0);p.rotation.y=0;u.hipL.rotation.set(-.14,0,-.05);u.kneeL.rotation.x=.24;u.hipR.rotation.set(-.04,0,.05);u.kneeR.rotation.x=.1;u.spine.rotation.set(-.14,0,0);u.head.rotation.set(.12,0,0);S3D.plant(p);
   S3D.reach(p,'R',new THREE.Vector3(.2,h*.6-.02,-.3),new THREE.Vector3(.8,-.6,.3));S3D.reach(p,'L',new THREE.Vector3(.08,h*.6+.02,-.38),new THREE.Vector3(-.8,-.6,.3));B3.ball.position.set(p.position.x+.2,h*.6+.02,BW0-.33);B3.ball.rotation.set(-1,0,0);}
 /* four steps and a slide: push the ball away, let it swing down and back, then through to the release (f=.92) and up */
-function approach(f){const p=B3.bw,u=p.userData,g=Math.min(1,f/.92),sl=Math.max(0,Math.min(1,(f-.66)/.24)),w=1-sl,s=Math.sin(f/.66*Math.PI*3.5)*.6*w;
+function approach(f){const p=B3.bw,u=p.userData,g=Math.min(1,f/.92),ft=Math.max(0,Math.min(1,(f-1.3)/.5)),fe=ft*ft*(3-2*ft),sl=Math.max(0,Math.min(1,(f-.66)/.24)),w=1-sl,s=Math.sin(f/.66*Math.PI*3.5)*.6*w;
   p.position.set(S.x0-.24,0,BW0+(BW1-BW0)*(g*g*(3-2*g)*.5+g*.5));
   u.hipL.rotation.set(-s-1.15*sl,0,-.05);u.kneeL.rotation.x=(Math.max(0,s)*.9+.22)*w+1.3*sl;u.hipR.rotation.set(s+.8*sl,0,.05-.42*sl);u.kneeR.rotation.x=(Math.max(0,-s)*.9+.22)*w+.5*sl;
-  u.spine.rotation.set(-.16-.62*sl,0,.1*sl);u.head.rotation.set(.12+.5*sl,0,0);S3D.plant(p);
-  u.shR.rotation.set(kf([[0,-.8],[.18,-1.05],[.56,1.35],[.92,-.3],[1.3,-2.5]],f),0,.05);u.elR.rotation.set(f<.18?-1.25*(1-f/.18):f>.95?-.7*Math.min(1,(f-.95)/.3):0,0,0);
+  u.spine.rotation.set(-.16-.62*sl+.34*fe,0,.1*sl+.1*fe);u.head.rotation.set(.12+.5*sl-.3*fe,0,0);u.hipR.rotation.z-=.3*fe;u.hipR.rotation.x+=.25*fe;u.kneeL.rotation.x-=.35*fe;u.hipL.rotation.x+=.3*fe;u.shL.rotation.set(-.2-.5*fe,0,-.5-.6*fe);S3D.plant(p);
+  u.shR.rotation.set(kf([[0,-.8],[.18,-1.05],[.56,1.35],[.92,-.3],[1.3,-2.5],[1.8,-2.95]],f),0,.05);u.elR.rotation.set(f<.18?-1.25*(1-f/.18):f>.95?-.7*Math.min(1,(f-.95)/.3):0,0,0);
   u.shL.rotation.set(-.25*sl,0,-.2-1.0*Math.min(1,f/.5));u.elL.rotation.set(-.25,0,0);}
 /* put the pins, ball, marker and bowler where the current leave and aim say */
 function place(){if(!B3||!B3.st.scene)return;const L=cur(),play=S.st==='play';
@@ -133,7 +133,7 @@ function roll(v){if(!S||S.st!=='play'||anim)return;S.started=true;S.said=true;S.
     setTimeout(()=>{if(S!==s0)return;big.className='g3big';anim=false;S.said=false;B3.skip=null;if(S.st==='done'){place();hud();finish(false);}else{camTo(aimCam(),700);place();hud();}},1300);};
   B3.skip=()=>{if(stage===1){stage=2;sT=0;}};
   B3.play=(now,dt)=>{if(S!==s0){B3.play=null;B3.skip=null;anim=false;SND.loop('roll',null);return;}const t=now-t0,e=1-Math.exp(-Math.min(.1,dt||.016)*7);
-    if(stage===0){approach(Math.min(1.3,t/AP*.92));
+    if(stage===0){approach(Math.min(1.8,t/AP*.92));
       if(t<AP){B3.ball.position.copy(handPos());B3.ball.visible=true;const tp=[c0.p[0],c0.p[1]-.25*(t/AP),c0.p[2]-1.3*(t/AP)];for(let k=0;k<3;k++)B3.cs.p[k]+=(tp[k]-B3.cs.p[k])*e;camSet();return;}
       if(!rel){rel=B3.ball.position.clone();lp.copy(rel);SND.thud(.3);}
       const tr2=t-AP,k=Math.min(N-1,Math.floor(tr2/FT)),F=fr[k];if(k!==shown){shown=k;show(k,true,Math.max(0,1-tr2/150));}B3.st.setSpeed(F.b[2]?0:.35*Math.min(1,v/8));

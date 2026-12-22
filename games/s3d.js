@@ -162,10 +162,10 @@ window.S3D=(function(){
     if(o.bib!=null){const bg=LG([[.09,.03],[.1,.13],[.114,.21],[.11,.255],[.1,.25],[.09,.04]],18);bg.scale(1,1,.64);part(bg,std(o.bib,{roughness:.8}),spine);}
     /* a hand with a palm, four curled fingers and a thumb */
     const handG=sx=>fuse([[new T.SphereGeometry(.026*h,10,8),0,0,0,.55,1.15,1],[new T.CylinderGeometry(.0058*h,.005*h,.036*h,6),0,-.04*h,-.017*h,1,1,1,-.45],[new T.CylinderGeometry(.006*h,.005*h,.04*h,6),0,-.043*h,-.006*h,1,1,1,-.4],[new T.CylinderGeometry(.006*h,.005*h,.038*h,6),0,-.042*h,.006*h,1,1,1,-.4],[new T.CylinderGeometry(.0055*h,.0045*h,.032*h,6),0,-.038*h,.017*h,1,1,1,-.45],[new T.CylinderGeometry(.007*h,.0055*h,.032*h,6),-sx*.006*h,-.012*h,-.03*h,1,1,1,-1.1]],glove);
-    const arm=sx=>{const s=joint(sx*.128,.262),el=joint(0,-.16),armM=body||(o.long?plain:skin),B=.05*h;
+    const arm=sx=>{const s=joint(sx*.128,.262),el=joint(0,-.16),bare=!o.long||o.sleeves==='short',armM=body||(bare?skin:plain),B=.05*h;
       part(new T.SphereGeometry(.043*h,14,10),body||plain,s,{mix:spine,k:.35});
       part(LG([[0,0],[.043,-.01],[.045,-.06],[.036,-.155],[0,-.16]]),armM,s,{dn:el,L:.16*h,b:B});
-      if(!o.long&&!body)part(LG([[.046,.005],[.05,-.04],[.051,-.085],[.046,-.088],[.04,-.01]]),plain,s);
+      if(bare&&!body)part(LG([[.046,.005],[.05,-.04],[.051,-.085],[.046,-.088],[.04,-.01]]),plain,s);
       part(new T.SphereGeometry(.0335*h,12,9),armM,el,{mix:s});
       part(LG([[0,0],[.034,-.005],[.037,-.05],[.027,-.14],[0,-.145]]),armM,el,{up:s,L:.145*h,b:B});
       const hd=handG(sx);hd.position.y=-.168*h;el.add(hd);s.add(el);spine.add(s);[s,el].forEach(fwd);return [s,el];};

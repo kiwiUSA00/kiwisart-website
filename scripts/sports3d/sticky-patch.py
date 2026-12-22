@@ -19,7 +19,7 @@ rep('</head>','''<style>.skwrap.sk3{position:relative;border:2px solid var(--ink
 .skbig3{position:absolute;left:0;right:0;top:38%;text-align:center;font:900 1.6rem/1.1 var(--body);color:#fff;-webkit-text-stroke:5px #315C37;paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s;padding:0 8px}.skbig3.on{opacity:1;transform:none}.skbig3.w{-webkit-text-stroke-color:#b3261e}.skbig3.f{-webkit-text-stroke-color:#1f4fb8}
 .skswipe3{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(20,20,20,.62);color:#fff;font:800 .74rem var(--body);pointer-events:none;white-space:nowrap}.skswipe3[hidden]{display:none}
 .sklenrow{font-size:.9em}.sklenrow .skseg button{padding:5px 2px;font-size:.8rem}</style>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=11"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
 </head>''')
 rep('<span>Pick how to <b>bowl</b> (Pace, Swing or Spin) and a <b>length</b>, then Play ball</span>','<span>Pick <b>Pace, Swing or Spin</b>, <b>drag the red marker</b> to where the ball should pitch, then <b>swipe up</b> from the bottom of the picture</span>')
 rep('<span>Read the reaction after each ball</span>','<span>Watch how he plays it, and read the reaction after each ball</span>')
@@ -27,4 +27,15 @@ rep('<span>Read the reaction after each ball</span>','<span>Watch how he plays i
 rep('<div class="skrow"><span>Bowl</span><div class="skseg" id="segS"></div></div>','<div class="skrow skbowl"><div class="skseg" id="segS"></div><button class="btn go" id="bGo" type="button">Bowl ▶</button></div>')
 rep('<button class="btn go" id="bGo" type="button">Play ball ▶</button>','')
 rep('</head>','<style>.skwrap.sk3{width:min(100% - 10px,480px)}.skctl{gap:5px;width:min(100% - 10px,480px)}.skfdesc{display:none!important}body:has(.skwrap.sk3) .sklenrow{display:none!important}.skrow>span{display:none}.skseg button{padding:7px 2px;font-size:.84rem}.skbowl .btn.go{flex:none;padding:7px 14px;font-size:.9rem;margin:0}.skstats{margin:2px 0!important}.skteam{margin:2px auto!important}.status.skout{min-height:1.3em;margin:3px 0 2px}.skovers{margin-top:2px}#sksafe{position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden}.skbar,.skstats,.skteam{margin-top:2px!important;margin-bottom:2px!important}@media(max-height:660px){.skteam{display:none!important}.skstats{font-size:.8rem}}</style>\n</head>')
+# sound: the same small synthesiser as the other sports games, with an on/off button on the picture
+import os as _os
+_sh=open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'shell.js'),encoding='utf-8').read()
+_snd=_sh[_sh.index("const SND=(()=>"):_sh.index("document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});")]
+rep("function build(){bindSliders();render();}".replace('bindSliders();',''),"function build(){render();}") if False else None
+s=s.replace('<i id="sksafe"></i>','<i id="sksafe"></i>',1)
+rep('<canvas class="skcv" id="scv"','<button class="sksnd" id="bSnd" type="button" aria-label="Sound" title="Sound">🔊</button><canvas class="skcv" id="scv"')
+rep('</head>','<style>.sksnd{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:14px;line-height:1;padding:0;cursor:pointer;z-index:4}</style>\n</head>')
+_k="/* ---------- Sticky: 3D ground."
+assert s.count(_k)==1
+s=s.replace(_k,_snd+"document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});\nsetTimeout(()=>{const b=document.getElementById('bSnd');if(!b)return;const show=()=>{b.textContent=SND.on?'🔊':'🔇';};show();b.onclick=e=>{e.stopPropagation();SND.set(!SND.on);show();};b.addEventListener('pointerdown',e=>e.stopPropagation());},0);\n"+_k)
 open(f,'w',encoding='utf-8').write(s); print('patched',len(s))

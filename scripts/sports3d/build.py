@@ -86,7 +86,7 @@ def page(g):
   <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=11"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
 <script>
 (function(){{
 {rd(LF, 'core.js')}

@@ -9,7 +9,7 @@ for g,opt in OPT.items():
     f=os.path.join(root,g,'index.html');s=open(f,encoding='utf-8').read()
     if 'S3D.lift' in s: print(g,'already lifted');continue
     a='<script src="/stones/three-stones.js">';assert s.count(a)==1,g
-    s=s.replace(a,'<script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=11">')
+    s=s.replace(a,'<script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=12">')
     a='T3.r.render(T3.scene,T3.cam)';assert s.count(a)==1,(g,s.count(a))
     s=s.replace(a,'(window.S3D&&S3D.lift?(T3._ls===T3.scene?T3.fx:(T3._ls=T3.scene,T3.fx=S3D.lift(T3.r,T3.scene,'+opt+'))).render(T3.scene,T3.cam,T3.look||null):T3.r.render(T3.scene,T3.cam))')
     open(f,'w',encoding='utf-8').write(s);print(g,'lifted')
