@@ -75,7 +75,8 @@ function tick3(dt,now){if(!P3||!P3.st.scene)return;
     else{const g=Math.min(1,f),sw=Math.sin(Math.min(1,Math.max(0,(f-.18)/.5))*Math.PI);       // step in, plant the left foot, swing the right leg through
       kp.position.lerpVectors(P3.kp0,P3.kpHit,Math.min(1,f/.3));
       u.hipR.rotation.x=f<.3?.9*f/.3:.9-2.5*Math.min(1,(f-.3)/.22)+(f>.52?1.0*Math.min(1,(f-.52)/.6):0);u.kneeR.rotation.x=f<.3?1.3*f/.3:Math.max(0,1.3-3*(f-.3)/.22);
-      u.hipL.rotation.x=-.25*g;u.kneeL.rotation.x=.3*g;u.spine.rotation.x=.18*sw;u.shL.rotation.x=-1.1*sw;u.shL.rotation.z=-.5-.5*sw;u.shR.rotation.x=.7*sw;}}}
+      u.hipL.rotation.x=-.25*g;u.kneeL.rotation.x=.3*g;u.spine.rotation.x=.18*sw;u.shL.rotation.x=-1.1*sw;u.shL.rotation.z=-.5-.5*sw;u.shR.rotation.x=.7*sw;
+      if(f>.52){const h2=Math.min(1,(f-.52)/.5),hop=Math.sin(Math.PI*h2);kp.position.y=(P3.kpHit.y||0)+.1*hop;u.spine.rotation.x=.18*sw-.22*hop;u.head.rotation.x=.25*hop;u.kneeL.rotation.x=.3*g+.35*hop;}}}}                // he hops through after the strike, eyes following the ball
 function teeBall(){if(!P3||P3.bad||P3.hold||P3.back)return;P3.flagUp=null;if(P3.ar)P3.ar.forEach(r=>{r.userData.shR.rotation.x=0;});if(!P3.kickT&&P3.kp){const u=P3.kp.userData;P3.kp.position.copy(P3.kp0);u.hipR.rotation.x=.1;u.kneeR.rotation.x=0;u.hipL.rotation.x=-.12;u.kneeL.rotation.x=0;u.spine.rotation.x=0;u.shL.rotation.set(0,0,-.18);u.shR.rotation.set(0,0,.18);}P3.ball.position.set(P3.sp.x,.36,P3.sp.z);P3.ball.rotation.set(-.35,0,0);P3.shd.position.set(P3.sp.x,.03,P3.sp.z);P3.shd.material.opacity=.3;P3.shd.scale.setScalar(1);}
 function drawPitch(){if(!scene3())return;const T=THREE,kk=P3.pend?P3.kk:S.m.kicks[cur()],sp=P3.sp,L=S.m.light;
   const show=S.st==='play'&&!anim&&viewK==null&&!P3.pend;P3.ring.visible=P3.ringL.visible=show;P3.blur.visible=false;

@@ -43,9 +43,13 @@ window.S3D=(function(){
       const c=new T.EffectComposer(r);c.setPixelRatio(r.getPixelRatio());c.setSize(st.w||300,st.h||200);c.addPass(new T.RenderPass(st.scene,st.cam));
       if(lvl>=3&&T.GTAOPass&&opt.ao===true){const g=new T.GTAOPass(st.scene,st.cam,st.w,st.h);g.updateGtaoMaterial({radius:opt.aoRadius||.6,distanceExponent:1.4,thickness:1.2,scale:1.25,samples:8});g.blendIntensity=.85;c.addPass(g);}
       if(lvl>=2&&T.BokehPass&&opt.dof){st.bokeh=new T.BokehPass(st.scene,st.cam,{focus:st.focus,aperture:opt.dof===true?.00022:opt.dof,maxblur:.0028});c.addPass(st.bokeh);}else st.bokeh=null;
+      if(lvl>=2&&T.ShaderPass&&opt.speed){st.blur=new T.ShaderPass({uniforms:{tDiffuse:{value:null},amt:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader:'uniform sampler2D tDiffuse;uniform float amt;varying vec2 vUv;void main(){vec2 d=vUv-vec2(.5,.45);float k=amt*smoothstep(.08,.6,length(d));vec4 c=vec4(0.);for(int i=0;i<8;i++){c+=texture2D(tDiffuse,vUv-d*k*float(i)/7.);}gl_FragColor=c/8.;}'});st.blur.enabled=false;c.addPass(st.blur);}else st.blur=null;
       if(T.UnrealBloomPass)c.addPass(new T.UnrealBloomPass(new T.Vector2(st.w||300,st.h||200),opt.bloom==null?.16:opt.bloom,.6,.96));
-      if(T.OutputPass)c.addPass(new T.OutputPass());st.fx=c;st.fxFor=st.scene;st.fxCam=st.cam;}
+      if(T.OutputPass)c.addPass(new T.OutputPass());st.fx=c;st.fxFor=st.scene;st.fxCam=st.cam;if(st.spd)st.setSpeed(st.spd);}
     st.setFocus=d=>{st.focus=d;if(st.bokeh)st.bokeh.uniforms.focus.value=d;};
+    /* streaking toward the edges at speed: v from 0 (none) to about 1 (flat out). Sharp in the middle, where you are looking. */
+    st.setSpeed=v=>{st.spd=v;if(st.blur){const a=Math.max(0,Math.min(.085,v*.085));st.blur.uniforms.amt.value=a;st.blur.enabled=a>.004;}};st.setDof=on=>{if(st.bokeh)st.bokeh.enabled=!!on;};
     st.size=(w,h)=>{st.w=w;st.h=h;r.setSize(w,h,true);if(st.cam&&st.cam.isPerspectiveCamera){st.cam.aspect=w/h;st.cam.updateProjectionMatrix();}if(st.fx)st.fx.setSize(w,h);st.dirty=true;};
     const loop=now=>{if(st.stop)return;requestAnimationFrame(loop);const dt=Math.min(.05,(now-st.last)/1000);st.last=now;if(document.hidden)return;const on=st.live();if(on&&st.tick)st.tick(dt,now);
       if((st.dirty||on)&&st.scene&&st.cam){st.dirty=false;if(wantFx&&(st.fxFor!==st.scene||st.fxCam!==st.cam))buildFx();
