@@ -109,7 +109,7 @@ function aimAt(e){const hit=S3D.pick(e,$('pcv'),P3.st.cam,new THREE.Vector3(0,0,
   const C=clamp(Math.round((hit.x/sp.sc-o0.x-coachJit(S.m,k))/(.11*ce)/5)*5,-50,50);
   if(H!==S.H||C!==S.C){S.H=H;S.C=C;labels();drawPitch();coachLine();}}
 function pullUI(d){const o=$('pov');if(!o)return;if(!d){o.innerHTML='';return;}const r=$('pcv').getBoundingClientRect(),b=S3D.toScreen(P3.ball.position,P3.st.cam,$('pcv'));
-  const dx=d.x-d.x0,dy=d.y-d.y0,len=Math.hypot(dx,dy)||1,m=Math.min(len,d.max),ex=b.x+dx/len*m,ey=b.y+dy/len*m,pc=d.p?(d.p-30)/70:0,col=d.p?`hsl(${Math.round(120-pc*120)} 80% 45%)`:'#888';
+  const dx=d.x-d.x0,dy=d.y-d.y0,len=Math.hypot(dx,dy)||1,m=Math.min(len,d.max),ex=b.x+dx/len*m,ey=b.y+dy/len*m,pc=d.p?Math.min(1,(d.p-30)/70):0,col=d.p>100?'#8a1cc9':d.p?`hsl(${Math.round(120-pc*120)} 80% 45%)`:'#888';
   o.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
   o.innerHTML=`<line x1="${b.x}" y1="${b.y}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity=".9"/><circle cx="${ex}" cy="${ey}" r="15" fill="${col}" stroke="#141414" stroke-width="2"/><text x="${ex}" y="${ey+4}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${d.p||''}</text>`;}
 function bind3(cv){
@@ -119,7 +119,7 @@ function bind3(cv){
     else{drag3={m:'aim'};aimAt(e);}});
   cv.addEventListener('pointermove',e=>{if(!drag3||!S||S.st!=='play')return;e.preventDefault();
     if(drag3.m==='aim'){aimAt(e);return;}
-    drag3.x=e.clientX;drag3.y=e.clientY;const len=Math.hypot(drag3.x-drag3.x0,drag3.y-drag3.y0),p=len<16?0:clamp(Math.round((30+(len-16)/(drag3.max-16)*70)/5)*5,30,100);
+    drag3.x=e.clientX;drag3.y=e.clientY;const len=Math.hypot(drag3.x-drag3.x0,drag3.y-drag3.y0),fr=(len-16)/(drag3.max-16),p=len<16?0:clamp(Math.round((fr<=.8?30+fr/.8*70:100+(fr-.8)/.2*20)/5)*5,30,120);
     if(p!==drag3.p){drag3.p=p;if(p){S.P=p;labels();drawPitch();coachLine();}}pullUI(drag3);});
   const end=(e,cancel)=>{if(!drag3)return;const d=drag3;drag3=null;pullUI(null);if(!S||S.st!=='play')return;
     if(d.m==='pull'){if(!cancel&&d.p>=30)kickNow(false);else if(!cancel)say('Pull back from the ball, then let go to kick.',1800);}else save();};
@@ -127,10 +127,10 @@ function bind3(cv){
   document.addEventListener('keydown',e=>{if(!S||S.st!=='play'||anim||busy||document.body.classList.contains('welcoming')||document.querySelector('.modal.on')||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
     const K={ArrowLeft:['C',-5],ArrowRight:['C',5],ArrowUp:['H',5],ArrowDown:['H',-5],'-':['P',-5],'=':['P',5],'+':['P',5],'[':['P',-5],']':['P',5]}[e.key];
     if(K){e.preventDefault();nudge(K[0],K[1]);}else if(e.key==='Enter'){e.preventDefault();kickNow(false);}});}
-const LIM={P:[30,100],H:[5,95],C:[-50,50]};
+const LIM={P:[30,120],H:[5,95],C:[-50,50]};
 function nudge(k,d){if(!S||S.st!=='play'||anim)return;S[k]=clamp(S[k]+d,LIM[k][0],LIM[k][1]);startPlay();labels();drawPitch();coachLine();save();}
 function bindSliders(){document.querySelectorAll('#ctl [data-k]').forEach(b=>{b.disabled=S.st!=='play';b.onclick=()=>nudge(b.dataset.k,+b.dataset.d);});labels();}
-function labels(){$('vP').textContent=S.P;$('vH').textContent=S.H;$('vC').textContent=S.C===0?'0':Math.abs(S.C)+(S.C<0?' L':' R');}
+function labels(){$('vP').textContent=S.P>100?S.P+' ⚡':S.P;$('vH').textContent=S.H;$('vC').textContent=S.C===0?'0':Math.abs(S.C)+(S.C<0?' L':' R');}
 function replayKicks(){if(anim||!S.ks.length)return;rpl=[];let k=0;const box=$('pcv');box.scrollIntoView({behavior:'smooth',block:'center'});
   const next=()=>{if(k>=S.ks.length){viewK=null;anim=0;setTimeout(()=>{rpl=null;render();},1400);return;}
     viewK=k;anim=1;flash=null;stats();cond();drawPitch();teeBall();const x=S.ks[k],F=flightOf(k,x.P,x.H,x.C);

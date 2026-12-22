@@ -44,9 +44,15 @@ rep('</head>','''<style>.pscv{display:block;width:100%;touch-action:none;cursor:
 rep('<span>Set <b>power</b>, <b>height</b> and <b>curve</b></span>','<span><b>Drag the ring</b> to aim: up for height, sideways for curve</span>')
 rep('<li><span class="n">1</span><span class="e">🎚️</span>','<li><span class="n">1</span><span class="e">👆</span>')
 rep('<span>The dashed ring shows where the <b>coach expects</b> the ball to go. Then Kick</span>','<span>The ring is where the <b>coach expects</b> it to go. <b>Pull back</b> from the ball and let go to kick</span>')
-rep('<ol><li>Set power, height and curve</li><li>The dashed ring shows where the coach expects the ball to go. Then Kick</li>','<ol><li>Drag the ring to aim: up for height, sideways for curve</li><li>The ring is where the coach expects the ball to go. Pull back from the ball and let go to kick</li>')
+rep('<ol><li>Set power, height and curve</li><li>The dashed ring shows where the coach expects the ball to go. Then Kick</li>','<ol><li>Drag the ring to aim: up for height, sideways for curve</li><li>The ring is where the coach expects the ball to go. Pull back from the ball and let go to kick. Past 100 power the ball goes further but wilder</li>')
 rep('<p>A daily rugby kicking deduction puzzle. Free, no sign-up.</p>','<p>A daily rugby kicking game in 3D. Aim, pull back and kick, then learn what the conditions are really doing. Free, no sign-up.</p>')
 import re as _r
 for a,b in [('Set power, height and curve, then Kick.','Drag the ring to aim, then pull back from the ball and let go.')]:
     assert a in s,a; s=s.replace(a,b)
+# over-hit: power can go to 120. Each 5 past 100 adds only 3 power and magnifies all sideways movement by 15%.
+rep("  const Pe=P*(1-mod.turf*turf)-rushHit*9;","  const ov=Math.max(0,P-100)/5,wild=1+.15*ov,Pp=Math.min(P,100)+ov*3;\n  const Pe=Pp*(1-mod.turf*turf)-rushHit*9;")
+rep("  const x=cross*.045*mod.wind*f+C*.11*curveEff+slice;","  const x=(cross*.045*mod.wind*f+C*.11*curveEff+slice)*wild;")
+rep("parts:{wind:cross*.045*(mod.wind)*f,curve:C*.11*curveEff,slice,pe:Pe,need,turfLoss:P*mod.turf*turf,rushLoss:rushHit*9}","parts:{wind:cross*.045*(mod.wind)*f*wild,curve:C*.11*curveEff*wild,slice:slice*wild,pe:Pe,need,turfLoss:Pp*mod.turf*turf,rushLoss:rushHit*9,wild}")
+rep("  for(let P=30;P<=100;P+=5)for(let H=5;H<=95;H+=5){const f0=fly(kk,match.turf,P,H,0,model,k),kc=.11*Math.max(.1,1-model.rain*kk.rain);","  for(let P=30;P<=(model===COACH?100:120);P+=5)for(let H=5;H<=95;H+=5){const f0=fly(kk,match.turf,P,H,0,model,k),kc=.11*Math.max(.1,1-model.rain*kk.rain)*(1+.15*Math.max(0,P-100)/5);")
+rep("const sc=g.pts*100-Math.abs(fl.x-aim)*10-(fl.margin>0?0:50)-Math.abs(fl.margin-8)*.05;","const sc=g.pts*100-Math.abs(fl.x-aim)*10-(fl.margin>0?0:50)-Math.abs(fl.margin-8)*.05-(P>100?30:0);")
 open(f,'w',encoding='utf-8').write(s); print('patched',len(s))
