@@ -241,6 +241,8 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 .postedNote{margin:0;font:700 .86rem var(--body);color:var(--ok)}
 .wmiss{margin:0;font:700 .86rem var(--body);color:var(--mute)}
 .bar .btn{white-space:nowrap}
+.quitrow{display:flex;justify-content:center;margin:10px 0 4px}
+.quitrow .btn{padding:6px 16px;font-size:.85rem}
 </style>
 <link rel="canonical" href="https://kiwisart.com/lineupduel/"><meta property="og:url" content="https://kiwisart.com/lineupduel/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/lineup.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LineUp Duel: Find the greens. Beat the bot."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LineUp Duel – Free Word Duel Game vs a Bot"><meta name="twitter:description" content="Take turns with a bot on one hidden word grid. Every green square you find is yours, and solving a row scores three more. A new duel every day. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/lineup.jpg?v=2">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "LineUp Duel", "url": "https://kiwisart.com/lineupduel/", "description": "Take turns with a bot on one hidden word grid. Every green square you find is yours, and solving a row scores three more. A new duel every day. Free, no sign-up.", "genre": ["Puzzle", "Word puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/lineup.jpg?v=2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "LineUp Duel", "item": "https://kiwisart.com/lineupduel/"}]}]</script>
@@ -282,6 +284,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
   <div class="rgrid" id="grid" role="grid" aria-label="Word grid"></div>
   <div class="rhist" id="hist" aria-label="Guesses for this row"></div>
   <div class="rkb" id="kb" aria-label="Keyboard"></div>
+  <div class="quitrow"><button class="btn reveal" id="bQuit" type="button">Resign</button></div>
   <div class="ad" id="ad2"></div>
   </main>
 </div>
@@ -402,6 +405,9 @@ function save(){if(D){D.st=D.over?'done':'play';ls.set(keyOf(lvOf(D.lv),D.mode),
 function apply(by,r,w){const a=D.w[r],m=grade(w,a);let got=0;for(let c=0;c<N;c++)if(m[c]==='g'&&!D.claim[r*N+c]){D.claim[r*N+c]=by;got++;}
   let bonus=0;if(w===a){D.solved[r]=by;bonus=3;}D.sc[by-1]+=got+bonus;D.gs[r].push({w,by});D.last={by,r,got,bonus,w};
   if(D.solved.every(x=>x))D.over=true;else D.turn=by===1?2:1;return {got,bonus};}
+/* resign: the rest of the board goes to the bot and is revealed */
+function resign(){if(!D||D.over||busy)return;D.rev=[];for(let r=0;r<N;r++){if(D.solved[r])continue;for(let c=0;c<N;c++)if(!D.claim[r*N+c]){D.claim[r*N+c]=2;D.sc[1]++;}D.solved[r]=2;D.sc[1]+=3;D.rev.push(r);}
+  D.over=true;D.resigned=true;D.last=null;viewRow=-1;freshTyped();save();render();finish();}
 const firstOpen=from=>{for(let k=0;k<N;k++){const r=(from+k)%N;if(!D.solved[r])return r;}return -1;};
 function knownAt(r,c){return D.claim[r*N+c]?D.w[r][c]:'';}
 function colClash(r,c,ch){if(!ch)return false;for(let rr=0;rr<N;rr++)if(rr!==r&&knownAt(rr,c)===ch)return true;return false;}
@@ -450,17 +456,17 @@ function render(){const mine=D.turn===1&&!D.over;
     if(D.last&&D.last.r===r&&D.last.by===2&&!mine&&!D.over)cl+=' botlast';
     e.className=cl;e.textContent=ch;});
   const r=D.over?viewRow:D.row;
-  if(r>=0)histChips($('hist'),'Row '+(r+1)+(D.over?' · '+(D.solved[r]===1?'you':lvOf(D.lv).t)+' solved it':D.gs[r].length?'':' · no guesses yet'),D.gs[r].map(g=>({w:g.w,a:D.w[r],cls:'by'+g.by})));
+  if(r>=0)histChips($('hist'),'Row '+(r+1)+(D.over?((D.rev||[]).includes(r)?' · revealed':' · '+(D.solved[r]===1?'you':lvOf(D.lv).t)+' solved it'):D.gs[r].length?'':' · no guesses yet'),D.gs[r].map(g=>({w:g.w,a:D.w[r],cls:'by'+g.by})));
   paintKb($('kb'),r>=0?kbBest(D.gs[r].map(g=>[g.w,D.w[r]])):{});
   $('kb').hidden=D.over;$('hist').hidden=D.over&&viewRow<0;$('kb').classList.toggle('wait',!mine&&!D.over);
   $('sMe').textContent=D.sc[0];$('sBot').textContent=D.sc[1];$('botName').textContent=lvOf(D.lv).t;
   $('sbMe').classList.toggle('turn',mine);$('sbBot').classList.toggle('turn',D.turn===2&&!D.over);
   const left=D.solved.filter(x=>!x).length;
-  if(D.over)setMsg((D.sc[0]>D.sc[1]?'You win':D.sc[0]<D.sc[1]?lvOf(D.lv).t+' wins':'A draw')+': you '+D.sc[0]+', '+lvOf(D.lv).t+' '+D.sc[1]+'. Blue squares are yours, pink are '+lvOf(D.lv).t+'’s. Tap a row to see its guesses.');
+  if(D.over)setMsg((D.resigned?'You resigned':D.sc[0]>D.sc[1]?'You win':D.sc[0]<D.sc[1]?lvOf(D.lv).t+' wins':'A draw')+': you '+D.sc[0]+', '+lvOf(D.lv).t+' '+D.sc[1]+'. Blue squares are yours, pink are '+lvOf(D.lv).t+'’s. Tap a row to see its guesses.');
   else if(!mine)setMsg(lvOf(D.lv).t+' is thinking…');
   else if(D.last&&D.last.by===2)setMsg(lvOf(D.lv).t+' guessed '+D.last.w.toUpperCase()+' on row '+(D.last.r+1)+': '+(D.last.bonus?'solved it, ':'')+'+'+(D.last.got+D.last.bonus)+'. Your turn.');
   else setMsg('Your turn. Tap a row, type a word. Green squares you find are yours. '+left+' row'+(left===1?'':'s')+' left.');
-  $('bRes').hidden=!D.over;$('bAgain').hidden=!(D.over&&D.mode==='practice');}
+  $('bRes').hidden=!D.over;$('bAgain').hidden=!(D.over&&D.mode==='practice');$('bQuit').hidden=D.over;}
 function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
 function say(t,ms,cls){setMsg(t,cls);clearTimeout(say.t);say.t=setTimeout(render,ms||1600);}
 function shake(){document.querySelectorAll('#grid .rc.sel').forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});}
@@ -483,7 +489,7 @@ function finish(){const win=D.sc[0]>D.sc[1];
   const rec=ls.get(P0+'rec',{});const k=D.lv;rec[k]=rec[k]||[0,0,0];rec[k][win?0:D.sc[0]===D.sc[1]?2:1]++;ls.set(P0+'rec',rec);
   track('duel_end',{level:D.lv,mode:D.mode,win:win?1:0});setTimeout(showEnd,900);}
 function showEnd(){const me=D.sc[0],bot=D.sc[1],lv=lvOf(D.lv),win=me>bot,rec=(ls.get(P0+'rec',{})[D.lv])||[0,0,0];
-  $('wEyebrow').textContent=(D.mode==='daily'?'Duel #'+(DAY+1):'Practice')+' · vs '+lv.t;$('wTitle').textContent=win?'You win!':me===bot?'A draw':lv.t+' wins';
+  $('wEyebrow').textContent=(D.mode==='daily'?'Duel #'+(DAY+1):'Practice')+' · vs '+lv.t;$('wTitle').textContent=D.resigned?'You resigned':win?'You win!':me===bot?'A draw':lv.t+' wins';
   $('wBig').textContent=me+'–'+bot;$('wRows').textContent=D.solved.filter(x=>x===1).length;$('wSq').textContent=D.claim.filter(x=>x===1).length;$('wRec').textContent=rec[0]+'–'+rec[1];
   if(win)confetti(70);
   const pk=P0+'posted-'+DAY+'-'+D.lv,posted=ls.get(pk,false);$('gp').style.display=D.mode==='daily'&&!posted&&SB_URL?'':'none';$('nm').value=getName();
@@ -505,13 +511,14 @@ $('bLb').onclick=()=>{if(D)lbLv=D.lv;openLb();};$('bLbOpen').onclick=()=>{closeM
 $('bHow').onclick=$('bHelp').onclick=()=>openM('mHow');
 $('bBack').onclick=$('bWHome').onclick=()=>{closeM('mWin');save();renderHome();showHome();};
 $('bRes').onclick=showEnd;
+$('bQuit').onclick=function(){if(!D||D.over||busy)return;if(this.dataset.arm){delete this.dataset.arm;this.textContent='Resign';resign();}else{this.dataset.arm=1;this.textContent='Tap again';setTimeout(()=>{delete this.dataset.arm;this.textContent='Resign';},2200);}};
 $('bSeeBoard').onclick=()=>{closeM('mWin');if(viewRow<0)viewRow=0;render();window.scrollTo(0,0);};
 $('bNext').onclick=()=>{closeM('mWin');const i=LV.indexOf(lvOf(D.lv));start(LV[i+1],D.mode,D.mode==='practice');};
 $('bAgain').onclick=$('bWAgain').onclick=()=>{closeM('mWin');const lv=lvOf(D.lv);ls.del(keyOf(lv,'practice'));D=null;start(lv,'practice',true);};
 KB={press,del,enter,on:()=>!isHome()&&D&&!D.over};
 setInterval(()=>{if(D&&!D.over&&!document.hidden&&!isHome()&&!anyModal())D.secs=(D.secs||0)+1;},1000);
 renderHome();
-window.__ld={get D(){return D;},cands,botMove,start,LV,pickRow,press,enter,apply,evalGuess};
+window.__ld={resign,get D(){return D;},cands,botMove,start,LV,pickRow,press,enter,apply,evalGuess};
 
 })();
 </script>
