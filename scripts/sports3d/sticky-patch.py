@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""One-off: gives sticky/index.html the 3D ground, the length marker and swipe-to-bowl. Run once on the pre-3D page.
+The engine, puzzle bank, scores and duels are untouched; the old top-down drawing stays as a small field map."""
+import sys, os
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=sys.argv[1] if len(sys.argv)>1 else os.path.join(HERE,'..','..')
+f=os.path.join(ROOT,'sticky/index.html'); s=open(f,encoding='utf-8').read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+i=s.index("$('bGo').onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;startPlay();const k=S.balls.length"); j=s.index("function after(x){",i); s=s[:i]+s[j:]
+rep("function build(){segs();render();}", open(os.path.join(HERE,'sticky-scene.js'),encoding='utf-8').read()+"\nfunction build(){segs();render();}")
+rep("  $('bGo').disabled=S.st!=='play'||!!anim||busy;}\n","  $('bGo').disabled=S.st!=='play'||!!anim||busy;sync3();}\n")
+rep('''<div class="skwrap"><svg class="sksvg" id="ov" viewBox="0 4 200 136" role="img" aria-label="Cricket field from above"></svg></div>''',
+    '''<div class="skwrap sk3"><canvas class="skcv" id="scv" role="img" aria-label="Cricket ground from behind the bowler. Drag on the pitch to set the length, swipe up from the bottom to bowl."></canvas><svg class="sksvg skmini" id="ov" viewBox="0 4 200 136" role="img" aria-label="Field map from above"></svg><div class="sklen3" id="slen"></div><div class="skswipe3" id="sswipe">⬆ Swipe up here to bowl</div><div class="skbig3" id="sbig"></div></div>''')
+rep('<div class="skrow"><span>Length</span><div class="skseg" id="segL"></div></div>','<div class="skrow sklenrow"><span>Length</span><div class="skseg" id="segL"></div></div>')
+rep('</head>','''<style>.skwrap.sk3{position:relative;border:2px solid var(--ink);border-radius:16px;overflow:hidden}.skcv{display:block;width:100%;touch-action:none;background:#cfe4f5}
+.sksvg.skmini{position:absolute;right:5px;top:5px;width:31%;height:auto;pointer-events:none;background:rgba(255,255,255,.55);border-radius:10px;filter:none;overflow:hidden}.skmini .skbig{display:none}
+.sklen3{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:#141414;font:900 .74rem var(--body);pointer-events:none}.sklen3:empty{display:none}
+.skbig3{position:absolute;left:0;right:0;top:38%;text-align:center;font:900 1.6rem/1.1 var(--body);color:#fff;-webkit-text-stroke:5px #315C37;paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s;padding:0 8px}.skbig3.on{opacity:1;transform:none}.skbig3.w{-webkit-text-stroke-color:#b3261e}.skbig3.f{-webkit-text-stroke-color:#1f4fb8}
+.skswipe3{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(20,20,20,.62);color:#fff;font:800 .74rem var(--body);pointer-events:none;white-space:nowrap}.skswipe3[hidden]{display:none}
+.sklenrow{font-size:.9em}.sklenrow .skseg button{padding:5px 2px;font-size:.8rem}</style>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=2"></script>
+</head>''')
+rep('<span>Pick how to <b>bowl</b> (Pace, Swing or Spin) and a <b>length</b>, then Play ball</span>','<span>Pick <b>Pace, Swing or Spin</b>, drag on the pitch to set the <b>length</b>, then <b>swipe up</b> from the bottom of the picture</span>')
+rep('<span>Read the reaction after each ball</span>','<span>Watch how he plays it, and read the reaction after each ball</span>')
+open(f,'w',encoding='utf-8').write(s); print('patched',len(s))

@@ -38,7 +38,7 @@ rep('</head>','''<style>.pscv{display:block;width:100%;touch-action:none;cursor:
 .psstep span{grid-column:1/-1;text-align:center;font:800 .62rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.psstep b{text-align:center;font:900 .95rem var(--body);font-variant-numeric:tabular-nums;color:var(--ink)}
 .psstep button{width:26px;height:28px;border-radius:9px;border:2px solid var(--ink);background:var(--tile);color:var(--ink);font:900 .95rem/1 var(--body);padding:0;cursor:pointer}.psstep button:disabled{opacity:.4}
 .psctl .psstep .btn.go{width:100%;height:34px;padding:0 12px;border-radius:12px;font-size:.9rem}</style>
-<script src="/stones/three-stones.js"></script><script src="/games/s3d.js?v=1"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=2"></script>
 </head>''')
 # words
 rep('<span>Set <b>power</b>, <b>height</b> and <b>curve</b></span>','<span><b>Drag the ring</b> to aim: up for height, sideways for curve</span>')
