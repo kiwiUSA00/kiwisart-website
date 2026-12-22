@@ -75,7 +75,7 @@
 .kaFin .kaPromo{margin:4px 0 0!important;padding:6px 8px 8px;border-radius:12px}
 .kaFin .kaPromo .kaPg{gap:6px}.kaFin .kaPromo a{gap:2px}
 .kaFin .kaPromo a .a{width:100%;height:40px;aspect-ratio:auto;border-radius:9px}.kaFin .kaPromo a .a .kaArt{width:62%}
-.kaFin .kaPromo a b{font-size:.72rem}
+.kaFin .kaPromo a b{font-size:.7rem;white-space:normal;line-height:1.1;text-align:center;overflow:visible}
 .kaFin .ducard:empty,.kaFin #duelWrap:empty,.kaFin .lbwrap:empty{display:none!important}
 @media (prefers-color-scheme:dark){.kaFinRow button{border-color:#c8d3e6}.kaPromo a .a{border-color:#c8d3e6}}
 @media (prefers-color-scheme:dark){.kaNc{border-color:#c8d3e6}.kaYou .bt{background:#eef3fa;color:#0f1b2e;border-color:#eef3fa}}`;
@@ -98,7 +98,7 @@
   /* ---------- game pages: "Try next" on the win screen ---------- */
   function picks(){ const me = byId[here], out = [];
     try { if (window.KD5 && KD5.GAMES.includes(here)) { const s = KD5.state(); if (s.next && s.next.g !== here) out.push(byId[s.next.g]); } } catch(e){}
-    const fw = me ? me.t.split(' ')[0] : '', same = G.filter(x => me && x.s === me.s && x.g !== here && !out.includes(x) && x.t.split(' ')[0] !== fw && !TALLY.includes(x.g)), other = G.filter(x => (!me || x.s !== me.s) && x.g !== here && !out.includes(x) && !TALLY.includes(x.g));
+    const fw = me ? me.t.split(' ')[0] : '', same = G.filter(x => me && x.s === me.s && x.g !== here && !out.includes(x) && x.t.split(' ')[0] !== fw && !FAMG.includes(x.g)), other = G.filter(x => (!me || x.s !== me.s) && x.g !== here && !out.includes(x) && !FAMG.includes(x.g));
     if (same.length && !out.length) out.push(same[DAY % same.length]);
     if (other.length) while (out.length < 2) { const x = other[(DAY * 7 + out.length) % other.length]; if (out.includes(x)) break; out.push(x); }
     return out.filter(Boolean).slice(0, 2); }
@@ -119,7 +119,7 @@
 
   /* ---------- game pages: card after Reveal (Dec 2026) ----------
      Base games only showed a toast on Reveal. Now a finish card opens in the same layout:
-     "Next level" (or "Play another game"), "See the board", Home, then Try next + the Tally promo. */
+     "Next level" (or "Play another game"), "See the board", Home, then Try next + the family promo (Tally and LineUp). */
   let revAt = 0, revShown = '';
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#bReveal')) revAt = Date.now(); }, true);
   const gameHook = () => window.__game || window.__ripple || window.__tilt || window.__trace || null;
@@ -156,21 +156,28 @@
   /* ---------- game pages: tidy finish card (Dec 2026) ----------
      One main next-step button, then a compact Share · Challenge · Home row (proxies that click the
      game's own buttons), "Try next", and the ad slot. While ads are off the slot shows our own promo:
-     the game's family (e.g. the Tally games) or other games from the same shelf. */
+     the Tally and LineUp families (see family()). */
   const vis = el => !!(el && el.getClientRects().length && getComputedStyle(el).display !== 'none');
   function finHosts(){ const out = [];
     const mw = document.querySelector('#mWin.on .sheet'); if (mw) out.push(mw);
     const rv = document.querySelector('.kaRevM .sheet'); if (rv) out.push(rv);
     document.querySelectorAll('.doneOverlay .doneCard').forEach(d => { if (vis(d)) out.push(d); });
     return out; }
-  const TALLY = ['tally', 'overlap', 'slide', 'slideduel'];
-  function family(){ const tn = picks().map(x => x && x.g), list = TALLY.filter(g => g !== here && byId[g] && !tn.includes(g)).map(g => byId[g]);
-    return { t: TALLY.includes(here) ? 'More Tally' : 'Try Tally', list }; }
+  /* Both families share the slot. On a family game: its siblings plus one game from the other family.
+     Anywhere else: two from each, rotating by day so every game gets a turn. */
+  const TALLY = ['tally', 'overlap', 'slide', 'slideduel'], LINEUP = ['lineup', 'lineuprun', 'lineupduel', 'lineup/levels'], FAMG = TALLY.concat(LINEUP);
+  if (byId.lineup && !byId['lineup/levels']) byId['lineup/levels'] = Object.assign({}, byId.lineup, { g: 'lineup/levels', t: 'LineUp Levels', f: 'hue-rotate(70deg)' });   // no card of its own: LineUp's art, tinted
+  const hereF = location.pathname.indexOf('/lineup/levels') === 0 ? 'lineup/levels' : here;
+  function family(){ const tn = picks().map(x => x && x.g), ok = g => g !== hereF && byId[g] && !tn.includes(g);
+    const T = TALLY.filter(ok), L = LINEUP.filter(ok), rot = (a, n) => a.map((_, i) => a[(DAY + i) % a.length]).slice(0, Math.max(0, n));
+    const inT = TALLY.includes(hereF), inL = LINEUP.includes(hereF);
+    const ids = inT ? T.concat(rot(L, 4 - T.length)) : inL ? L.concat(rot(T, 4 - L.length)) : rot(T, 2).concat(rot(L, 2));
+    return { t: inT ? 'More Tally · Try LineUp' : inL ? 'More LineUp · Try Tally' : 'Try Tally and LineUp', list: ids.map(g => byId[g]) }; }
   function promo(h){ if (h.querySelector('.kaPromo')) return;
     if (document.querySelector('script[src*="adsbygoogle"]')) return;   // real ads are on: leave the slot to them
     const f = family(); if (!f.list.length) return;
     const d = document.createElement('div'); d.className = 'kaPromo'; d.style.setProperty('--pn', f.list.length);
-    d.innerHTML = '<h4>' + esc(f.t) + '</h4><div class="kaPg">' + f.list.map(x => `<a href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}">${x.svg}</i><b>${esc(x.t)}</b></a>`).join('') + '</div>';
+    d.innerHTML = '<h4>' + esc(f.t) + '</h4><div class="kaPg">' + f.list.map(x => `<a href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}${x.f ? ';filter:' + x.f : ''}">${x.svg}</i><b>${esc(x.t)}</b></a>`).join('') + '</div>';
     d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => track('house_promo', { from: here, to: a.getAttribute('href') })));
     const slot = h.querySelector('.ad,.adslot,.wad,.dad');
     if (slot && !slot.children.length){ slot.after(d); } else h.appendChild(d); }
