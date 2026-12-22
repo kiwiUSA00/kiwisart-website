@@ -23,4 +23,8 @@ rep('</head>','''<style>.skwrap.sk3{position:relative;border:2px solid var(--ink
 </head>''')
 rep('<span>Pick how to <b>bowl</b> (Pace, Swing or Spin) and a <b>length</b>, then Play ball</span>','<span>Pick <b>Pace, Swing or Spin</b>, <b>drag the red marker</b> to where the ball should pitch, then <b>swipe up</b> from the bottom of the picture</span>')
 rep('<span>Read the reaction after each ball</span>','<span>Watch how he plays it, and read the reaction after each ball</span>')
+# everything on one screen: Play ball sits beside the delivery buttons, the picture is as big as the screen allows
+rep('<div class="skrow"><span>Bowl</span><div class="skseg" id="segS"></div></div>','<div class="skrow skbowl"><div class="skseg" id="segS"></div><button class="btn go" id="bGo" type="button">Bowl ▶</button></div>')
+rep('<button class="btn go" id="bGo" type="button">Play ball ▶</button>','')
+rep('</head>','<style>.skwrap.sk3{width:min(100% - 10px,480px)}.skctl{gap:5px;width:min(100% - 10px,480px)}.skfdesc{display:none!important}body:has(.skwrap.sk3) .sklenrow{display:none!important}.skrow>span{display:none}.skseg button{padding:7px 2px;font-size:.84rem}.skbowl .btn.go{flex:none;padding:7px 14px;font-size:.9rem;margin:0}.skstats{margin:2px 0!important}.skteam{margin:2px auto!important}.status.skout{min-height:1.3em;margin:3px 0 2px}.skovers{margin-top:4px}@media(max-height:660px){.skteam{display:none!important}.skstats{font-size:.8rem}}</style>\n</head>')
 open(f,'w',encoding='utf-8').write(s); print('patched',len(s))

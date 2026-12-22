@@ -105,6 +105,8 @@ window.S3D=(function(){
      can pose them: hips (whole body), hipL/hipR (thigh), kneeL/kneeR (shin), spine (upper body), shL/shR (upper arm),
      elL/elR (forearm), head. Options: shirt, hoops (second shirt colour), shorts, socks, boots, skin, hair, num,
      long (long sleeves and legs, for winter kit), suit (one colour over everything), gloves, helmet, cap, bib. */
+  /* keep the soles (and anything fixed to them, like skis) level whatever the legs are doing */
+  function level(p){const u=p.userData;u.footL.rotation.x=u.hipL.rotation.x+u.kneeL.rotation.x;u.footR.rotation.x=u.hipR.rotation.x+u.kneeR.rotation.x;}
   function person(o){o=o||{};const h=o.h||1.8,g=new T.Group(),R=rng(o.seed||1);
     const skin=std(o.skin||[0xe0b48f,0xc98f63,0x9a6a45,0x6f4a30][Math.floor(R()*4)],{roughness:.62});
     const shirtMap=o.hoops!=null?tex(8,64,(x,W,H)=>{for(let i=0;i<8;i++){x.fillStyle='#'+new T.Color(i%2?o.hoops:(o.shirt||0x2d6cdf)).getHexString();x.fillRect(0,i*H/8,W,H/8+1);}}):null;
@@ -115,13 +117,17 @@ window.S3D=(function(){
     const joint=(x,y,z)=>{const p=new T.Group();p.position.set(x*h,y*h,(z||0)*h);return p;};
     const hips=joint(0,.525);g.add(hips);
     const pelvis=lathe([[0,-.055],[.07,-.05],[.092,-.01],[.09,.03],[.082,.06]],body||shorts);pelvis.scale.z=.72;hips.add(pelvis);
+    /* Leg joints bend the way games write them: a negative hip angle swings the thigh forward and a positive knee angle
+       folds the shin back. (A plain x turn does the opposite for a limb that hangs down, which gave backward knees.) */
+    const _fq=new T.Quaternion(),_fe=new T.Euler();
+    const fwd=j=>{j.updateMatrix=function(){_fq.setFromEuler(_fe.set(-this.rotation.x,this.rotation.y,this.rotation.z,this.rotation.order));this.matrix.compose(this.position,_fq,this.scale);this.matrixWorldNeedsUpdate=true;};};
     const leg=sx=>{const hip=joint(sx*.052,-.02);
       hip.add(lathe([[0,0],[.058,-.005],[.064,-.07],[.056,-.17],[.046,-.245],[0,-.25]],body||(o.long?shorts:skin)));
       if(!o.long&&!body){const hem=lathe([[.062,0],[.07,-.05],[.074,-.13],[.07,-.135],[.06,-.02]],shorts);hip.add(hem);}
       const knee=joint(0,-.25);knee.add(ball(.046*h,body||(o.long?shorts:skin)));
       knee.add(lathe([[0,0],[.044,-.005],[.051,-.075],[.041,-.16],[.031,-.225],[0,-.23]],body||(o.long?shorts:socks)));
       const foot=new T.Group();foot.position.set(0,-.235*h,0);const up=sh(new T.Mesh(new T.SphereGeometry(.045*h,14,10),boots));up.scale.set(.9,.62,2.05);up.position.set(0,-.012*h,-.045*h);foot.add(up);
-      foot.add(box(.07*h,.012*h,.17*h,std(0xf4f4f0,{roughness:.6}),0,-.036*h,-.045*h));knee.add(foot);hip.add(knee);hips.add(hip);return [hip,knee,foot];};
+      foot.add(box(.07*h,.012*h,.17*h,std(0xf4f4f0,{roughness:.6}),0,-.036*h,-.045*h));knee.add(foot);hip.add(knee);hips.add(hip);[hip,knee].forEach(fwd);return [hip,knee,foot];};
     const [hipL,kneeL,footL]=leg(-1),[hipR,kneeR,footR]=leg(1);
     const spine=joint(0,.55);g.add(spine);
     const torso=lathe([[0,-.02],[.082,-.015],[.086,.04],[.098,.13],[.112,.21],[.108,.26],[.07,.295],[.036,.31],[0,.31]],body||shirt,18);torso.scale.z=.62;spine.add(torso);
@@ -193,5 +199,5 @@ window.S3D=(function(){
     const o=RC.ray.origin,d=RC.ray.direction,den=d.dot(n);if(Math.abs(den)<1e-6)return null;const t=p0.clone().sub(o).dot(n)/den;if(t<0)return null;return o.clone().add(d.clone().multiplyScalar(t));}
   function toScreen(v,cam,cv){const p=v.clone().project(cam),r=cv.getBoundingClientRect();return {x:(p.x+1)/2*r.width,y:(1-p.y)/2*r.height,behind:p.z>1};}
   function clear(g){while(g.children.length){const c=g.children.pop();if(c.geometry)c.geometry.dispose();}}
-  return {T,V,std,lam,bas,rng,tex,sky,noise,grass,turf,snow,wood,dome,atmos,indoor,blob,lens,reach,stage,lights,sh,box,cyl,ball,flat,ring,person,tree,fans,stand,boards,rain,fall,label,glow,line,pick,toScreen,clear};
+  return {T,V,std,lam,bas,rng,tex,sky,noise,grass,turf,snow,wood,dome,atmos,indoor,blob,lens,reach,stage,lights,sh,box,cyl,ball,flat,ring,person,level,tree,fans,stand,boards,rain,fall,label,glow,line,pick,toScreen,clear};
 })();

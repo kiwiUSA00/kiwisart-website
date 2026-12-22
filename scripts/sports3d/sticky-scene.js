@@ -3,14 +3,15 @@ let K3=null,kdrag=null;
 const lenOf=z=>z>=-3?'short':z>=-5.9?'good':z>=-8?'full':'yorker',lineOf=xo=>xo>.42?'wide of off':xo>.14?'outside off':xo>-.14?'at the stumps':'down leg';
 const ZL={short:-1.2,good:-4.6,full:-6.9,yorker:-8.9},ZB=[['short',-3,1.2],['good',-5.9,-3],['full',-8,-5.9],['yorker',-9.6,-8]],ZORD=['short','good','full','yorker'];
 function fw(x,y){const Y=y*.85,X=x/86*56;let z;if(Y<-26)z=-10-(-26-Y)/22*44;else if(Y>28)z=10+(Y-28)/20*44;else z=-10+(Y+26)/54*20;return [X,z];}
-function kSize(){const w=Math.max(260,Math.min(document.documentElement.clientWidth-16,400)-4);return [w,Math.round(w*.8)];}
+function kSize(){const w=Math.max(260,Math.min(document.documentElement.clientWidth-10,480)-4),cv=$('scv');let h=Math.round(w*.8);
+  try{const top=cv.getBoundingClientRect().top+window.scrollY,below=($('msg').offsetHeight||22)+document.querySelector('.skctl').offsetHeight+($('overs')?$('overs').offsetHeight:0)+30;h=Math.max(200,Math.min(Math.round(w*1.12),window.innerHeight-top-below));}catch(e){}return [w,h];}     // the picture takes whatever height is left after the controls
 const KPOSE={
   field:{hipL:[-.75,0,.12],hipR:[-.75,0,-.12],kneeL:[1.05,0,0],kneeR:[1.05,0,0],spine:[-.55,0,0],shL:[-.55,0,-.1],shR:[-.55,0,.1],elL:[-.5,0,0],elR:[-.5,0,0]},
   stand:{hipL:[0,0,.04],hipR:[0,0,-.04],kneeL:[0,0,0],kneeR:[0,0,0],spine:[0,0,0],shL:[0,0,-.12],shR:[0,0,.12],elL:[-.15,0,0],elR:[-.15,0,0]},
   keep:{hipL:[-1.5,0,.35],hipR:[-1.5,0,-.35],kneeL:[2.2,0,0],kneeR:[2.2,0,0],spine:[-.5,0,0],shL:[-1.1,0,.2],shR:[-1.1,0,-.2],elL:[-.6,0,0],elR:[-.6,0,0]},
   stance:{hipL:[-.4,0,.1],hipR:[-.4,0,-.1],kneeL:[.6,0,0],kneeR:[.6,0,0],spine:[-.38,0,0],shL:[-.75,0,.35],shR:[-.75,0,-.35],elL:[-.9,0,0],elR:[-.9,0,0]}};
 const BP={
-  stance:{hx:0,hy:-.09,L:[-.45,-.22,.75],R:[-.45,.22,.75],sx:-.5,sy:0,hd:1.15,b:[.06,.74,-.36],rz:.3,rx:0,ry:0},
+  stance:{hx:0,hy:-.06,L:[-.35,-.2,.6],R:[-.35,.2,.6],sx:-.36,sy:0,hd:1.15,b:[.06,.74,-.36],rz:.3,rx:0,ry:0},
   lift:{hx:.02,hy:-.09,L:[-.45,-.22,.75],R:[-.45,.22,.75],sx:-.42,sy:-.2,hd:1.2,b:[.16,1.0,-.3],rz:2.0,rx:0,ry:0},
   drive:{hx:-.34,hy:-.17,L:[-.8,-.52,1.0],R:[-.05,.48,.2],sx:-.55,sy:.45,hd:.85,b:[-.44,.82,-.33],rz:.2,rx:0,ry:0},
   follow:{hx:-.36,hy:-.14,L:[-.75,-.5,.9],R:[-.05,.5,.35],sx:-.2,sy:1.05,hd:.4,b:[-.5,1.48,-.12],rz:-2.5,rx:0,ry:0},
@@ -25,19 +26,23 @@ const _bv=new THREE.Vector3();
 function meet(base,hl,horiz,off){const P=Object.assign({},base),c=(v,a,b)=>Math.max(a,Math.min(b,v));const zs=c(hl.z+.32,-.3,.22);P.hz=zs*.7;
   P.b=horiz?[c(hl.x+.44,-.35,.5),c(hl.y+(off||0),.75,1.6),c(hl.z,-.75,.05)]:[c(hl.x-.42*Math.sin(base.rz),-.8,.3),c(hl.y+.42*Math.cos(base.rz)+(off||0),.62,1.55),c(hl.z+(off?off*.9:0),-.75,.05)];return P;}
 function batMix(A,B,g){const bt=K3.batter,u=bt.userData,m=(a,b)=>a+(b-a)*g,h=u.h;const hz=m(A.hz||0,B.hz||0);g=Math.max(0,Math.min(1,g));g=g*g*(3-2*g);
-  u.hips.position.set(m(A.hx,B.hx),.525*h+m(A.hy,B.hy),hz*(g<1?Math.min(1,g*1.4):1));u.spine.position.set(m(A.hx,B.hx),.55*h+m(A.hy,B.hy),hz*(g<1?Math.min(1,g*1.4):1));
-  u.hipL.rotation.set(m(A.L[0],B.L[0]),0,m(A.L[1],B.L[1]));u.kneeL.rotation.set(m(A.L[2],B.L[2]),0,0);u.hipR.rotation.set(m(A.R[0],B.R[0]),0,m(A.R[1],B.R[1]));u.kneeR.rotation.set(m(A.R[2],B.R[2]),0,0);
+  u.hipL.rotation.set(m(A.L[0],B.L[0]),0,m(A.L[1],B.L[1]));u.kneeL.rotation.set(m(A.L[2],B.L[2]),0,0);u.hipR.rotation.set(m(A.R[0],B.R[0]),0,m(A.R[1],B.R[1]));u.kneeR.rotation.set(m(A.R[2],B.R[2]),0,0);ground(bt,m(A.hx,B.hx),hz*(g<1?Math.min(1,g*1.4):1));
   u.spine.rotation.set(m(A.sx,B.sx),m(A.sy,B.sy),0);if(K3.eye&&K3.ball.visible){bt.updateMatrixWorld();const e=bt.worldToLocal(K3.ball.position.clone()),yaw=Math.atan2(-(e.x-u.spine.position.x),-(e.z-.0001))-m(A.sy,B.sy);u.head.rotation.set(.15+Math.max(-.5,Math.min(.5,(1.6-e.y)*.25)),Math.max(-1.6,Math.min(1.6,yaw)),0);}else u.head.rotation.set(.25,m(A.hd,B.hd)-m(A.sy,B.sy),0);
   const bp=K3.bat;bp.position.set(m(A.b[0],B.b[0]),m(A.b[1],B.b[1]),m(A.b[2],B.b[2]));bp.rotation.set(m(A.rx,B.rx),m(A.ry,B.ry),m(A.rz,B.rz));bp.updateMatrix();
   S3D.reach(bt,'L',_bv.set(0,.12,0).applyMatrix4(bp.matrix),new THREE.Vector3(-.3,-1,-.2));S3D.reach(bt,'R',_bv.set(0,.03,0).applyMatrix4(bp.matrix),new THREE.Vector3(.4,-1,-.1));}
 const _hv=new THREE.Vector3();
+/* put the feet on the ground for whatever the legs are doing: hip height from the longer leg, soles level */
+function ground(p,dx,dz){const u=p.userData,h=u.h,e=(H,K)=>(.02+.25*Math.cos(H.rotation.x)+.262*Math.cos(H.rotation.x+K.rotation.x))*Math.cos(H.rotation.z),y=h*Math.max(e(u.hipL,u.kneeL),e(u.hipR,u.kneeR));
+  u.hips.position.set(dx||0,y,dz||0);u.spine.position.set(dx||0,y+h*.025,dz||0);u.footL.rotation.x=u.hipL.rotation.x+u.kneeL.rotation.x;u.footR.rotation.x=u.hipR.rotation.x+u.kneeR.rotation.x;}
 /* ready to catch: knees bent, weight forward on the toes, head up, hands together in front. Close catchers crouch lower. */
-function ready(p){const u=p.userData,h=u.h,low=Math.hypot(p.position.x,p.position.z+9)<16?1:0;u.hips.position.y=h*(.41-.08*low);u.spine.position.y=h*(.435-.08*low);
-  u.hipL.rotation.set(-1.0-.35*low,0,-.28);u.hipR.rotation.set(-1.0-.35*low,0,.28);u.kneeL.rotation.set(1.25+.45*low,0,0);u.kneeR.rotation.set(1.25+.45*low,0,0);u.spine.rotation.set(-.62-.1*low,0,0);u.head.rotation.set(.55,0,0);
-  S3D.reach(p,'L',_hv.set(-.07,h*(.36-.1*low),-.44),new THREE.Vector3(-.6,-1,.2));S3D.reach(p,'R',_hv.set(.07,h*(.36-.1*low),-.44),new THREE.Vector3(.6,-1,.2));}
-function upright(p){const u=p.userData,h=u.h;u.hips.position.y=h*.525;u.spine.position.y=h*.55;u.head.rotation.set(0,0,0);}
-function kPose(p,name,f){if(name==='field'){ready(p);return;}const P=KPOSE[name],u=p.userData;for(const j in P){const r=u[j].rotation,t=P[j],g=f==null?1:f;r.x+=(t[0]-r.x)*g;r.y+=(t[1]-r.y)*g;r.z+=(t[2]-r.z)*g;}}
-function kRun(p,ph,amp){upright(p);const u=p.userData,s=Math.sin(ph)*amp;u.hipL.rotation.x=-s;u.hipR.rotation.x=s;u.kneeL.rotation.x=Math.max(0,s)*1.3+.2;u.kneeR.rotation.x=Math.max(0,-s)*1.3+.2;u.shL.rotation.x=s*.8;u.shR.rotation.x=-s*.8;u.elL.rotation.x=-1;u.elR.rotation.x=-1;u.spine.rotation.x=-.25;}
+function ready(p){const u=p.userData,h=u.h,low=Math.hypot(p.position.x,p.position.z+9)<16?1:0,hx=low?-1.05:-.7,kx=low?1.8:1.2,hy=.02+.25*Math.cos(hx)+.262*Math.cos(hx+kx);
+  u.hips.position.set(0,h*hy,h*.03);u.spine.position.set(0,h*(hy+.025),h*.03);
+  u.hipL.rotation.set(hx,0,-.3);u.hipR.rotation.set(hx,0,.3);u.kneeL.rotation.set(kx,0,0);u.kneeR.rotation.set(kx,0,0);u.footL.rotation.set(hx+kx,.25,0);u.footR.rotation.set(hx+kx,-.25,0);
+  u.spine.rotation.set(low?-.62:-.45,0,0);u.head.rotation.set(low?.55:.4,0,0);
+  const hz=low?-.4:-.36,hh=h*(low?hy+.06:hy+.03);S3D.reach(p,'L',_hv.set(-.07,hh,hz),new THREE.Vector3(-.8,-.5,.2));S3D.reach(p,'R',_hv.set(.07,hh,hz),new THREE.Vector3(.8,-.5,.2));}
+function upright(p){const u=p.userData,h=u.h;u.hips.position.set(0,h*.525,0);u.spine.position.set(0,h*.55,0);u.footL.rotation.set(0,0,0);u.footR.rotation.set(0,0,0);u.head.rotation.set(0,0,0);}
+function kPose(p,name,f){if(name==='field'){ready(p);return;}const P=KPOSE[name],u=p.userData;for(const j in P){const r=u[j].rotation,t=P[j],g=f==null?1:f;r.x+=(t[0]-r.x)*g;r.y+=(t[1]-r.y)*g;r.z+=(t[2]-r.z)*g;}ground(p);}
+function kRun(p,ph,amp){upright(p);const u=p.userData,s=Math.sin(ph)*amp;u.hipL.rotation.x=-s;u.hipR.rotation.x=s;u.kneeL.rotation.x=Math.max(0,s)*1.3+.2;u.kneeR.rotation.x=Math.max(0,-s)*1.3+.2;u.shL.rotation.x=s*.8;u.shR.rotation.x=-s*.8;u.elL.rotation.x=-1;u.elR.rotation.x=-1;u.spine.rotation.x=-.25;ground(p);}
 function scene3k(){if(K3&&K3.bad)return false;try{return scene3kb();}catch(e){K3={bad:true,ok:false};const cv=$('scv');if(cv){cv.style.display='none';const w=cv.parentNode;w.classList.remove('sk3');const m=$('ov');if(m)m.classList.remove('skmini');['slen','sswipe','sbig'].forEach(i=>{const x=$(i);if(x)x.style.display='none';});}return false;}}
 function scene3kb(){const cv=$('scv');if(!cv)return false;if(!window.S3D){return false;}
   const key=[S.lv.n,S.p.s,S.prac?1:0].join('|'),[w,h]=kSize();

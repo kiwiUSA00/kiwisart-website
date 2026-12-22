@@ -58,7 +58,8 @@ function pose(name,L,t){const p=J3&&J3.p;if(!p)return;const u=p.userData;p.rotat
   else if(name==='fly'){const a=.35+L*.95;p.rotation.x=-a;P(u,{hipL:[.12-.1*L,0,-.1],hipR:[.12-.1*L,0,.1],kneeL:[.05],kneeR:[.05],spine:[-.12-.12*L],shL:[.35,0,-.28],shR:[.35,0,.28],elL:[-.1],elR:[-.1],head:[.75]});u.footL.rotation.set(.85+L*.35,.26,0);u.footR.rotation.set(.85+L*.35,-.26,0);}
   else if(name==='tele')P(u,{hipL:[-.95],hipR:[.25],kneeL:[1.2],kneeR:[1.25],spine:[-.25],shL:[0,0,-1.25],shR:[0,0,1.25],elL:[0],elR:[0],head:[.2]}),u.hips.position.y=u.h*.42,u.spine.position.y=u.h*.445;
   else if(name==='stand')P(u,{hipL:[-.3],hipR:[-.3],kneeL:[.5],kneeR:[.5],spine:[-.1],shL:[-2.6,0,-.4],shR:[-2.6,0,.4],elL:[-.2],elR:[-.2],head:[0]});
-  else if(name==='fall'){p.rotation.set(-1.4,0,(t||0)*5);P(u,{hipL:[-.6,0,-.5],hipR:[.4,0,.5],kneeL:[1.2],kneeR:[.6],spine:[-.4],shL:[-2,0,-1],shR:[1,0,1],elL:[-1],elR:[-1],head:[.3]});}}
+  else if(name==='fall'){p.rotation.set(-1.4,0,(t||0)*5);P(u,{hipL:[-.6,0,-.5],hipR:[.4,0,.5],kneeL:[1.2],kneeR:[.6],spine:[-.4],shL:[-2,0,-1],shR:[1,0,1],elL:[-1],elR:[-1],head:[.3]});}
+  if(name!=='fly'&&name!=='fall')S3D.level(p);}
 /* where the jumper is: s<0 = on the inrun (metres back from the edge), else flight/landing coordinates */
 function place(s,x,y,ang){const r=J3&&J3.rig;if(!r)return;if(s<0||x==null){const q=inrun(s<0?(ph==='ready'||ph==='over'?70:-s):0),a=-.19+(.82)*Math.min(1,(s<0?(ph==='ready'||ph==='over'?70:-s):0)/24);r.position.set(0,q[0]+.02,q[1]);r.rotation.set(-Math.min(.63,Math.max(-.19,a)),0,0);}else{r.position.set(0,y,-x);r.rotation.set(ang||0,0,0);}J3.st.dirty=true;}
 function camSnap(){if(!J3||!J3.st.cam)return;const r=J3.rig.position,b=inrun(76);J3.cs={p:[2.4,b[0]+2.6,b[1]],l:[0,r.y-1.5,r.z-9]};camSet();}
@@ -73,7 +74,7 @@ function takeoff(){const err=pressAt==null?.3:pressAt-RUN;J=SJ.start(S.D,Math.ma
   const q=J.q;$('big').textContent=q>.85?'Perfect take-off!':q>.5?'Good take-off':err<0?'Early':'Late';$('big').className='g3big on'+(q>.5?'':' no');setTimeout(()=>{if(ph==='fly')$('big').className='g3big';},700);}
 function tick(dt,now){if(!S||!J3.rig)return;if(J3.snow)J3.snow.step(dt,-S.D.wind[1]*2,3.2);
   J3.flags.forEach((g,i)=>{const w=g.userData.w,inf=S.D.H.info,len=inf===0?2.2:1.2+Math.abs(w)*1.3;g.userData.f.scale.x=len;g.userData.f.position.z=(w>=0?1:-1)*len/2;g.userData.fg.rotation.x=Math.sin(now/160+i)*.06*(1+Math.abs(w));});
-  if(ph==='run'){tRun+=dt;const u=Math.min(1,tRun/RUN),s=70*(1-u*u);pose('tuck');if(pressAt!=null){const g=Math.min(1,(tRun-pressAt)/.18);P(J3.p.userData,{hipL:[-2.05+1.6*g],hipR:[-2.05+1.6*g],kneeL:[2.3-2*g],kneeR:[2.3-2*g],spine:[-1.35+.9*g]});J3.p.userData.hips.position.y=J3.p.userData.h*(.3+.225*g);J3.p.userData.spine.position.y=J3.p.userData.h*(.325+.225*g);}
+  if(ph==='run'){tRun+=dt;const u=Math.min(1,tRun/RUN),s=70*(1-u*u);pose('tuck');if(pressAt!=null){const g=Math.min(1,(tRun-pressAt)/.18);P(J3.p.userData,{hipL:[-2.05+1.6*g],hipR:[-2.05+1.6*g],kneeL:[2.3-2*g],kneeR:[2.3-2*g],spine:[-1.35+.9*g]});S3D.level(J3.p);J3.p.userData.hips.position.y=J3.p.userData.h*(.3+.225*g);J3.p.userData.spine.position.y=J3.p.userData.h*(.325+.225*g);}
     ph='run';const q=inrun(s),a=-.19+.82*Math.min(1,s/24);J3.rig.position.set(0,q[0]+.02,q[1]);J3.rig.rotation.set(-Math.min(.63,a),0,0);{const b=inrun(s+7);camFollow([2.2,b[0]+2.5,b[1]],[0,q[0]-.6,q[1]-9],dt,7);}
     if(pressAt!=null&&pressAt<RUN-.6){pressAt=null;held=false;}                              // far too early: ignored, press again
     if(tRun>=RUN+.02&&(pressAt!=null||tRun>=RUN+.3))takeoff();return;}
