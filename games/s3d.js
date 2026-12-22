@@ -144,6 +144,14 @@ window.S3D=(function(){
     spine.add(head);
     if(o.num!=null){const mk=z=>{const n=new T.Mesh(new T.PlaneGeometry(h*.13,h*.13),bas(0xffffff,{transparent:true,map:tex(64,64,(x)=>{x.clearRect(0,0,64,64);x.font='900 46px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillStyle=o.numCol||'#fff';x.fillText(String(o.num),32,34);})}));n.position.set(0,h*.17,z*h);if(z>0)n.rotation.y=0;else n.rotation.y=Math.PI;spine.add(n);};mk(.071);}
     g.userData={hips,hipL,hipR,kneeL,kneeR,footL,footR,spine,shL,shR,elL,elR,head,h};return g;}
+  /* Put a hand on a point: two-bone reach for one arm. side 'L' or 'R'; p = target in the person's own space
+     (before the person's position/rotation); hint = which way the elbow should stick out. */
+  const _q1=new T.Quaternion(),_q2=new T.Quaternion(),_m=new T.Matrix4(),DOWN=new T.Vector3(0,-1,0);
+  function reach(person,side,p,hint){const u=person.userData,h=u.h,S=side==='L'?u.shL:u.shR,E=side==='L'?u.elL:u.elR,L1=.16*h,L2=.172*h;
+    u.spine.updateMatrix();_m.copy(u.spine.matrix).invert();const t=p.clone().applyMatrix4(_m).sub(S.position);let d=t.length();const dir=t.clone().normalize();d=Math.max(.06,Math.min(L1+L2-.002,d));
+    const A=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d)))),n=new T.Vector3().crossVectors(dir,hint||new T.Vector3(0,-1,.4)).normalize();if(!isFinite(n.x)||n.lengthSq()<.5)n.set(1,0,0);
+    const up=dir.clone().applyAxisAngle(n,A),el=up.clone().multiplyScalar(L1),fore=dir.clone().multiplyScalar(d).sub(el).normalize();
+    _q1.setFromUnitVectors(DOWN,up);S.quaternion.copy(_q1);_q2.copy(_q1).invert();E.quaternion.setFromUnitVectors(DOWN,fore.applyQuaternion(_q2));}
   function tree(h,c,seed){const g=new T.Group(),R=rng(seed||3);g.add(cyl(h*.03,h*.055,h*.34,std(0x5b4027,{roughness:1}),0,h*.17,0,7));const m=std(c||0x2a5d34,{roughness:1,flatShading:true});
     [[.36,.44,.4],[.29,.4,.58],[.22,.36,.75],[.14,.3,.9]].forEach(([r,hh,y])=>{const k=sh(new T.Mesh(new T.CylinderGeometry(0,h*r,h*hh,8),m));k.position.y=h*y;k.rotation.y=R()*3;g.add(k);});return g;}
   /* one row of seated fans painted on a strip; repeated and offset per tier */
@@ -185,5 +193,5 @@ window.S3D=(function(){
     const o=RC.ray.origin,d=RC.ray.direction,den=d.dot(n);if(Math.abs(den)<1e-6)return null;const t=p0.clone().sub(o).dot(n)/den;if(t<0)return null;return o.clone().add(d.clone().multiplyScalar(t));}
   function toScreen(v,cam,cv){const p=v.clone().project(cam),r=cv.getBoundingClientRect();return {x:(p.x+1)/2*r.width,y:(1-p.y)/2*r.height,behind:p.z>1};}
   function clear(g){while(g.children.length){const c=g.children.pop();if(c.geometry)c.geometry.dispose();}}
-  return {T,V,std,lam,bas,rng,tex,sky,noise,grass,turf,snow,wood,dome,atmos,indoor,blob,lens,stage,lights,sh,box,cyl,ball,flat,ring,person,tree,fans,stand,boards,rain,fall,label,glow,line,pick,toScreen,clear};
+  return {T,V,std,lam,bas,rng,tex,sky,noise,grass,turf,snow,wood,dome,atmos,indoor,blob,lens,reach,stage,lights,sh,box,cyl,ball,flat,ring,person,tree,fans,stand,boards,rain,fall,label,glow,line,pick,toScreen,clear};
 })();

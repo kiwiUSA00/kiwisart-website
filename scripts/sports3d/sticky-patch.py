@@ -11,7 +11,7 @@ i=s.index("$('bGo').onclick=()=>{if(!S||S.st!=='play'||anim||busy)return;startPl
 rep("function build(){segs();render();}", open(os.path.join(HERE,'sticky-scene.js'),encoding='utf-8').read()+"\nfunction build(){segs();render();}")
 rep("  $('bGo').disabled=S.st!=='play'||!!anim||busy;}\n","  $('bGo').disabled=S.st!=='play'||!!anim||busy;sync3();}\n")
 rep('''<div class="skwrap"><svg class="sksvg" id="ov" viewBox="0 4 200 136" role="img" aria-label="Cricket field from above"></svg></div>''',
-    '''<div class="skwrap sk3"><canvas class="skcv" id="scv" role="img" aria-label="Cricket ground from behind the bowler. Drag on the pitch to set the length, swipe up from the bottom to bowl."></canvas><svg class="sksvg skmini" id="ov" viewBox="0 4 200 136" role="img" aria-label="Field map from above"></svg><div class="sklen3" id="slen"></div><div class="skswipe3" id="sswipe">⬆ Swipe up here to bowl</div><div class="skbig3" id="sbig"></div></div>''')
+    '''<div class="skwrap sk3"><canvas class="skcv" id="scv" role="img" aria-label="Cricket ground from behind the bowler. Drag the marker on the pitch to choose where the ball lands, swipe up from the bottom to bowl."></canvas><svg class="sksvg skmini" id="ov" viewBox="0 4 200 136" role="img" aria-label="Field map from above"></svg><div class="sklen3" id="slen"></div><div class="skswipe3" id="sswipe">⬆ Swipe up here to bowl</div><div class="skbig3" id="sbig"></div></div>''')
 rep('<div class="skrow"><span>Length</span><div class="skseg" id="segL"></div></div>','<div class="skrow sklenrow"><span>Length</span><div class="skseg" id="segL"></div></div>')
 rep('</head>','''<style>.skwrap.sk3{position:relative;border:2px solid var(--ink);border-radius:16px;overflow:hidden}.skcv{display:block;width:100%;touch-action:none;background:#cfe4f5}
 .sksvg.skmini{position:absolute;right:5px;top:5px;width:31%;height:auto;pointer-events:none;background:rgba(255,255,255,.55);border-radius:10px;filter:none;overflow:hidden}.skmini .skbig{display:none}
@@ -21,6 +21,6 @@ rep('</head>','''<style>.skwrap.sk3{position:relative;border:2px solid var(--ink
 .sklenrow{font-size:.9em}.sklenrow .skseg button{padding:5px 2px;font-size:.8rem}</style>
 <script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=2"></script>
 </head>''')
-rep('<span>Pick how to <b>bowl</b> (Pace, Swing or Spin) and a <b>length</b>, then Play ball</span>','<span>Pick <b>Pace, Swing or Spin</b>, drag on the pitch to set the <b>length</b>, then <b>swipe up</b> from the bottom of the picture</span>')
+rep('<span>Pick how to <b>bowl</b> (Pace, Swing or Spin) and a <b>length</b>, then Play ball</span>','<span>Pick <b>Pace, Swing or Spin</b>, <b>drag the red marker</b> to where the ball should pitch, then <b>swipe up</b> from the bottom of the picture</span>')
 rep('<span>Read the reaction after each ball</span>','<span>Watch how he plays it, and read the reaction after each ball</span>')
 open(f,'w',encoding='utf-8').write(s); print('patched',len(s))
