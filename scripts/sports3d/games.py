@@ -43,7 +43,7 @@ GAMES['biathlon'] = dict(dir='biathlon', path='biathlon/', name='Biathlon', img=
     steps=[('⛷️', '<b>Hold Push</b> to ski hard. Let go to rest and let your heart rate drop'), ('♥', 'A high heart rate makes the sight <b>shake</b> at the range'), ('🎯', '<b>Drag</b> the sight onto a black target. It lifts as you breathe: press <b>Fire</b> in the pause, when it glows green'), ('🚩', 'The <b>wind</b> pushes every shot the same way. Aim off to allow for it')],
     chips=['Each miss costs penalty seconds', 'Waiting at the range calms the sight but costs time', 'Standing is shakier than lying down', 'In the red, you slow down', 'Beat the target time', 'Space bar and arrow keys work too'])
 
-GAMES['pinround'] = dict(dir='pinround', path='pin/round/', name='Pin Round', img='pin.jpg?v=1', kind='Free Daily Putting Round in 3D',
+GAMES['pinround'] = dict(dir='pinround', path='pinround/', name='Pin Round', img='pin.jpg?v=1', kind='Free Daily Putting Round in 3D',
     seo='Pin Round – Free Daily Putting Round in 3D', tag='Nine greens. One hidden read.', og='A new nine every day.',
     desc='A daily 3D putting round. Nine greens, each starting with a long putt, and you keep putting until it drops. The speed of the greens, the pull of the slopes and the wind stay the same all round, so every putt teaches the next. Free, no sign-up.',
     about='A daily putting round in 3D. Nine greens and one hidden set of conditions. Free, no sign-up.',

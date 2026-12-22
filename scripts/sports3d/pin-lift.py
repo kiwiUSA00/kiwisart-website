@@ -97,5 +97,5 @@ open(f,'w',encoding='utf-8').write(s);print('pin lifted',len(s))
 import sys as _s
 _p=(_s.argv[1] if len(_s.argv)>1 else '.')+'/pin/index.html';_h=open(_p).read()
 _a='<button class="btn" id="bHow" type="button">'
-if '/pin/round/' not in _h:
-    assert _h.count(_a)==1;_h=_h.replace(_a,'<a class="btn" href="/pin/round/" style="text-decoration:none">⛳ Play a 9-hole round</a>'+_a);open(_p,'w').write(_h)
+if '/pinround/' not in _h:
+    assert _h.count(_a)==1;_h=_h.replace(_a,'<a class="btn" href="/pinround/" style="text-decoration:none">⛳ Play a 9-hole round</a>'+_a);open(_p,'w').write(_h)
