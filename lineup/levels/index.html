@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LineUp Levels"><meta name="description" content="Climb ten levels of LineUp. Each level adds one twist to the hidden word grid: fewer clues, a guess budget, a clock, bigger grids. Earn stars for fewer guesses. Free, no sign-up."><meta property="og:title" content="LineUp Levels – Free Word Grid Game with 10 Levels"><meta property="og:description" content="Ten levels. One new twist each. Earn stars for fewer guesses."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LineUp Levels"><meta name="description" content="Climb fifty levels of LineUp across five worlds. Each level adds a twist to the hidden word grid: fewer clues, a guess budget, a clock, greens only, bigger grids. Earn stars for fewer guesses and streaks for quick rows. Free, no sign-up."><meta property="og:title" content="LineUp Levels – Free Word Grid Game with 50 Levels"><meta property="og:description" content="Fifty levels. Five worlds. Earn stars for fewer guesses."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
 <!-- LineUp Levels, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
-<title>LineUp Levels · Free Word Grid Game with 10 Levels | Kiwi’s Art Games</title>
+<title>LineUp Levels · Free Word Grid Game with 50 Levels | Kiwi’s Art Games</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
 <style>
 
@@ -220,13 +220,6 @@ div.rc{cursor:default}
 .sbd .sp.turn{opacity:1;transform:translateY(-2px);box-shadow:0 3px 0 rgba(20,20,20,.3)}
 .sbd .vs{font:900 .8rem var(--body);color:var(--mute)}
 .frn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#d9ccf7!important;color:#141414!important}
-.lvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(340px,calc(100vw - 32px))}
-.lvb{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;border:2px solid #141414;border-radius:14px;padding:7px 10px;background:linear-gradient(135deg,var(--la),var(--lb));color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);min-width:0}
-.lvb .ln{grid-row:1 / 3;width:28px;height:28px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font:900 .85rem var(--body)}
-.lvb .lt{font:800 .88rem/1.15 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lvb .ls{font:800 .72rem/1.2 var(--body);opacity:.8;letter-spacing:.04em}
-.lvb.lock{background:var(--tile);color:var(--mute);box-shadow:none;border-color:var(--line)}
-.lvb.lock .ln{background:transparent;color:inherit}
 .lvtot{margin:0;font:800 .9rem var(--body)}
 body.lvlook{background:linear-gradient(180deg,color-mix(in srgb,var(--lvA) 22%,var(--bg)),var(--bg) 60%) fixed}
 body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
@@ -235,7 +228,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 #gClock.low{color:var(--bad)}
 .wstars{font:900 2.6rem/1 var(--body);letter-spacing:.08em;color:var(--gold);text-shadow:0 2px 0 rgba(20,20,20,.25)}
 .wstars.s0{color:var(--line)}
-.inhead{border-radius:16px;padding:16px 12px;background:linear-gradient(135deg,var(--lvA,#6cc36c),var(--lvB,#f2c94c));color:#141414;width:100%}
+.inhead{display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:16px;padding:14px 12px;background:linear-gradient(135deg,var(--lvA,#6cc36c),var(--lvB,#f2c94c));color:#141414;width:100%}
 .inhead h2{margin:4px 0 0;font:900 1.8rem/1.1 var(--body)}
 .wnext{margin:0;font:600 .9rem/1.4 var(--body);color:var(--mute)}
 .postedNote{margin:0;font:700 .86rem var(--body);color:var(--ok)}
@@ -243,9 +236,65 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 .bar .btn{white-space:nowrap}
 .quitrow{display:flex;justify-content:center;margin:10px 0 4px}
 .quitrow .btn{padding:6px 16px;font-size:.85rem}
+
+/* juice */
+.rgrid .rc{position:relative}
+.rc.fxw{border-color:var(--ink)}
+.rc.fxflip{animation:fxflip .42s ease-out both}
+@keyframes fxflip{0%{transform:rotateX(90deg) scale(.96)}60%{transform:rotateX(-12deg) scale(1.04)}100%{transform:none}}
+.rc.fxwave{animation:fxwave .5s ease-out both}
+@keyframes fxwave{0%{transform:none}40%{transform:translateY(-9px) scale(1.08)}100%{transform:none}}
+.rc[data-md]::after{content:attr(data-md);position:absolute;top:-8px;right:-8px;font-size:.78rem;line-height:1;filter:drop-shadow(0 1px 0 rgba(20,20,20,.35));pointer-events:none}
+.fxf{position:fixed;z-index:85;transform:translate(-50%,-100%);padding:5px 12px;border-radius:999px;border:2px solid #141414;background:#fffdf6;color:#141414;font:900 .9rem/1.1 var(--body);white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 rgba(20,20,20,.3);animation:fxf 1.4s ease-out forwards}
+.fxf.hot{background:linear-gradient(135deg,#f6c344,#f5a04c)}
+.fxf.ace{background:linear-gradient(135deg,#6cc36c,#b6dc74)}
+@keyframes fxf{0%{opacity:0;transform:translate(-50%,-60%) scale(.7)}15%{opacity:1;transform:translate(-50%,-110%) scale(1.08)}75%{opacity:1;transform:translate(-50%,-170%) scale(1)}100%{opacity:0;transform:translate(-50%,-210%) scale(.96)}}
+.fxp{position:fixed;z-index:84;font-style:normal;font-size:1.05rem;line-height:1;pointer-events:none;transform:translate(-50%,-50%);animation:fxp 1s ease-out forwards}
+@keyframes fxp{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(160deg)}}
+.stk{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;border:2px solid #141414;background:linear-gradient(135deg,#f6c344,#f5a04c);color:#141414;font:900 .78rem/1 var(--body);white-space:nowrap;letter-spacing:0;text-transform:none}
+.stk.s3{background:linear-gradient(135deg,#f5a04c,#ef6a6a)}
+.stk.bump{animation:stkb .45s ease-out}
+@keyframes stkb{0%{transform:scale(.6)}55%{transform:scale(1.25) rotate(-4deg)}100%{transform:none}}
+.gbump{animation:stkb .4s ease-out}
+.gdrop{animation:gdrop .5s ease-out}
+@keyframes gdrop{0%{transform:none}30%{transform:translateY(4px) rotate(5deg);color:var(--bad)}100%{transform:none}}
+/* levels home: worlds */
+.lvw{width:min(340px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px}
+.lvwd{border:2px solid #141414;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 rgba(20,20,20,.28)}
+.lvwh{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;border:0;margin:0;padding:9px 12px;text-align:left;background:linear-gradient(135deg,var(--la),var(--lb));color:#141414;cursor:pointer;font:inherit}
+.lvwh .we{font-size:1.5rem;line-height:1}
+.lvwh .wn{font:900 .98rem/1.15 var(--body);min-width:0}
+.lvwh .wn small{display:block;font:600 .74rem/1.25 var(--body);opacity:.85}
+.lvwh .ws{font:900 .8rem/1 var(--body);white-space:nowrap;padding:4px 8px;border-radius:999px;background:rgba(255,253,246,.75)}
+.lvwd.lock{box-shadow:none;border-color:var(--line)}
+.lvwd.lock .lvwh{background:var(--tile);color:var(--mute)}
+.lvwd.lock .ws{background:transparent}
+.lvg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:9px}
+.lvt{position:relative;border:2px solid #141414;border-radius:12px;padding:7px 0 5px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;cursor:pointer;font:inherit}
+.lvt b{font:900 1.02rem/1 var(--body)}
+.lvt span{font:900 .6rem/1 var(--body);letter-spacing:.02em;color:var(--mute)}
+.lvt.done{background:linear-gradient(135deg,color-mix(in srgb,var(--la) 55%,var(--card)),color-mix(in srgb,var(--lb) 55%,var(--card)));color:#141414}
+.lvt.done span{color:#141414}
+.lvt.s3::after{content:'✓';position:absolute;top:-6px;right:-5px;width:15px;height:15px;border-radius:50%;background:#141414;color:#fff;font:900 .6rem/15px var(--body);text-align:center}
+.lvt.cur{box-shadow:0 0 0 3px var(--la);animation:lvcur 1.6s ease-in-out infinite}
+@keyframes lvcur{50%{transform:translateY(-2px)}}
+.lvt.lock{border-color:var(--line);background:var(--tile);color:var(--mute);cursor:default}
+.lvt.boss b::after{content:' 👑';font-size:.7rem}
+.lvrow{display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,340px);margin:4px auto 0;min-height:24px}
+.lvrow .lvbar{position:relative;flex:1;margin:0;overflow:visible}
+.lvrow .lvbar i{border-radius:999px}
+.lvrow .lvbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
+.wstars span{display:inline-block}
+.wstars span.on{animation:wstar .5s cubic-bezier(.3,1.6,.5,1) both}
+.wstars span.off{color:var(--line);text-shadow:none}
+@keyframes wstar{0%{opacity:0;transform:scale(.2) rotate(-40deg)}100%{opacity:1;transform:none}}
+.inbig{font-size:2.6rem;line-height:1;animation:stkb .6s ease-out}
+.wmed{margin:0;font:800 .88rem/1.4 var(--body);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.rc.fxflip,.rc.fxwave,.fxf,.stk.bump,.gbump,.gdrop,.lvt.cur,.wstars span.on,.inbig{animation:none}}
+.inlv{font:800 .8rem/1 var(--body);color:#141414;opacity:.8}
 </style>
-<link rel="canonical" href="https://kiwisart.com/lineup/levels/"><meta property="og:url" content="https://kiwisart.com/lineup/levels/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/lineuplevels.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LineUp Levels: Ten levels. One new twist each."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LineUp Levels – Free Word Grid Game with 10 Levels"><meta name="twitter:description" content="Climb ten levels of LineUp. Each level adds one twist to the hidden word grid: fewer clues, a guess budget, a clock, bigger grids. Earn stars for fewer guesses. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/lineuplevels.jpg?v=1">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "LineUp Levels", "url": "https://kiwisart.com/lineup/levels/", "description": "Climb ten levels of LineUp. Each level adds one twist to the hidden word grid: fewer clues, a guess budget, a clock, bigger grids. Earn stars for fewer guesses. Free, no sign-up.", "genre": ["Puzzle", "Word puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/lineuplevels.jpg?v=1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "LineUp Levels", "item": "https://kiwisart.com/lineup/levels/"}]}]</script>
+<link rel="canonical" href="https://kiwisart.com/lineup/levels/"><meta property="og:url" content="https://kiwisart.com/lineup/levels/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/lineuplevels.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="LineUp Levels: Fifty levels. Five worlds."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LineUp Levels – Free Word Grid Game with 50 Levels"><meta name="twitter:description" content="Climb fifty levels of LineUp across five worlds. Each level adds a twist to the hidden word grid: fewer clues, a guess budget, a clock, greens only, bigger grids. Earn stars for fewer guesses and streaks for quick rows. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/lineuplevels.jpg?v=1">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "LineUp Levels", "url": "https://kiwisart.com/lineup/levels/", "description": "Climb fifty levels of LineUp across five worlds. Each level adds a twist to the hidden word grid: fewer clues, a guess budget, a clock, greens only, bigger grids. Earn stars for fewer guesses and streaks for quick rows. Free, no sign-up.", "genre": ["Puzzle", "Word puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/lineuplevels.jpg?v=1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "LineUp Levels", "item": "https://kiwisart.com/lineup/levels/"}]}]</script>
 </head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
@@ -253,8 +302,8 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
   <div class="wlogo" role="img" aria-label="LineUp Levels logo: a smiling kiwi above letter tiles and three stars"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/><g class="tiles" font-family="'Libre Franklin',system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle" stroke="#141414" stroke-width="4"><rect x="18" y="112" width="40" height="34" rx="8" fill="#6cc36c"/><rect x="64" y="112" width="40" height="34" rx="8" fill="#6cc36c"/><rect x="110" y="112" width="40" height="34" rx="8" fill="#f6c344"/><rect x="156" y="112" width="40" height="34" rx="8" fill="#fffdf6"/><rect x="202" y="112" width="40" height="34" rx="8" fill="#fffdf6"/><rect x="64" y="150" width="40" height="34" rx="8" fill="#f6c344"/><rect x="110" y="150" width="40" height="34" rx="8" fill="#f6c344"/><rect x="156" y="150" width="40" height="34" rx="8" fill="#f6c344"/><g fill="#141414" stroke="none"><text x="38" y="137">L</text><text x="84" y="137">E</text><text x="130" y="137">V</text><text x="176" y="137">E</text><text x="222" y="137">L</text><text x="84" y="175">★</text><text x="130" y="175">★</text><text x="176" y="175">★</text></g></g><g class="kiwi"><circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="130" cy="58" r="30" fill="#b6dc74"/><circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g><path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/><circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/></g></svg>
 <svg viewBox="0 0 260 200" aria-hidden="true" class="sp"><g><circle cx="22" cy="40" r="6" fill="#46bfae"/><circle cx="240" cy="34" r="5" fill="#f5a04c"/><circle cx="62" cy="14" r="5" fill="#ee7aa9"/><path d="M226 80 l7 -12 l7 12 z" fill="#a78bea"/></g></svg></div>
   <p class="umb">Games</p><h1>LineUp Levels</h1>
-  <p class="tag">Ten levels. One new twist each.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
-  <p class="lvtot" id="lvTot"></p><div class="lvg" id="lvGrid"></div><button class="btn primary" id="bResume" type="button" hidden>Resume</button>
+  <p class="tag">Fifty levels. Five worlds.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <p class="lvtot" id="lvTot"></p><div class="lvw" id="lvGrid"></div><button class="btn primary" id="bResume" type="button" hidden>Resume</button>
   <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><a class="btn" href="/lineup/">Daily LineUp</a></div>
   <div class="ad" id="ad1"></div>
   <p class="wday" id="dateline" hidden></p>
@@ -263,10 +312,10 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 <!-- seo-about -->
 <section class="sa" aria-labelledby="saT"><style>.sa{max-width:560px;margin:0 auto;padding:8px 24px 48px;color:var(--ink);font:400 15px/1.55 var(--body)}.sa h2{font:900 1.25rem/1.2 var(--body);margin:18px 0 6px;letter-spacing:-.01em}.sa h3{font:800 .78rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}.sa p{margin:0 0 10px}.sa ol{margin:0 0 10px;padding-left:1.3em}.sa li{margin:0 0 4px}.sa ul.sam{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sa ul.sam a{display:block;height:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font:700 .92rem/1.25 var(--body)}.sa ul.sam a span{display:block;margin-top:2px;font:400 .78rem/1.3 var(--body);color:var(--mute)}.sa .sall{margin:12px 0 0}.sa .sall a{color:inherit;font-weight:800}body:not(.welcoming) .sa{display:none}@media (max-width:330px){.sa ul.sam{grid-template-columns:1fr}}</style>
 <h2 id="saT">About LineUp Levels</h2>
-<p>Ten levels, a new grid on every try. Free, no sign-up.</p>
+<p>Fifty levels in five worlds, with a new grid on every try. Free, no sign-up.</p>
 <h3>How to play</h3>
 <p>Goal: Every row is a hidden word. Solve the grid in as few guesses as you can.</p>
-<ol><li>Tap a row and type a word</li><li>Colours show how close that row is</li><li>No letter twice in a column or box</li><li>Fewer guesses earn more stars</li></ol>
+<ol><li>Tap a row and type a word</li><li>Colours show how close that row is</li><li>No letter twice in a column or box</li><li>Fewer guesses earn more stars</li><li>Two quick rows running wins a guess back</li></ol>
 <h3>More from the LineUp family</h3><ul class="sam"><li><a href="https://kiwisart.com/lineup/">LineUp<span>Guess the rows. Never repeat.</span></a></li><li><a href="https://kiwisart.com/lineuprun/">LineUp Run<span>Solve a row. Earn the next.</span></a></li><li><a href="https://kiwisart.com/lineupduel/">LineUp Duel<span>Find the greens. Beat the bot.</span></a></li><li><a href="https://kiwisart.com/make/?g=lineup">Make a LineUp<span>Build one. Stump a friend.</span></a></li><li><a href="https://kiwisart.com/make/?vs=showdown">LineUp Duel vs a friend<span>Same rules. Take turns from anywhere.</span></a></li></ul>
 <p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>
 </section>
@@ -280,7 +329,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
   <main class="play">
   <div class="bar" id="bar"><div class="meter"><b id="gUsed">0</b><span>Guesses</span></div><div class="meter"><b id="gStars">★★★</b><span>On track for</span></div><div class="meter" ><b id="gClock" hidden></b></div>
     <button class="btn reveal" id="bGive" type="button">Reveal</button><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>
-  <div class="lvbar"><i id="lvFill"></i></div>
+  <div class="lvrow"><div class="lvbar"><i id="lvFill"></i><u id="lvT3"></u><u id="lvT2"></u></div><span class="stk" id="gStreak" hidden></span></div>
   <p class="status" id="msg" aria-live="polite"></p>
   <div class="rgrid" id="grid" role="grid" aria-label="Word grid"></div>
   <div class="rhist" id="hist" aria-label="Guesses for this row"></div>
@@ -291,14 +340,14 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 </div>
 <div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
   <div class="eyebrow">How to play</div><h2 id="howTitle">Climb the ladder</h2><style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style>
-  <p class="hi"><b>Goal:</b> Every row is a hidden word. Solve the grid in as few guesses as you can.</p><ol class="hs"><li><span class="n">1</span><span class="e">👆</span><span>Tap a row and type a word</span></li><li><span class="n">2</span><span class="e">🟩</span><span>Colours show how close that row is</span></li><li><span class="n">3</span><span class="e">🚫</span><span>No letter twice in a column or box</span></li><li><span class="n">4</span><span class="e">⭐</span><span>Fewer guesses earn more stars</span></li></ol>
-  <div class="hk"><span>Gold letters are given</span><span>Red = a repeated letter</span><span>Clear a level to unlock the next</span><span>Every try is a new grid</span></div>
+  <p class="hi"><b>Goal:</b> Every row is a hidden word. Solve the grid in as few guesses as you can.</p><ol class="hs"><li><span class="n">1</span><span class="e">👆</span><span>Tap a row and type a word</span></li><li><span class="n">2</span><span class="e">🟩</span><span>Colours show how close that row is</span></li><li><span class="n">3</span><span class="e">🚫</span><span>No letter twice in a column or box</span></li><li><span class="n">4</span><span class="e">⭐</span><span>Fewer guesses earn more stars</span></li><li><span class="n">5</span><span class="e">🔥</span><span>Two quick rows running wins a guess back</span></li></ol>
+  <div class="hk"><span>Gold letters are given</span><span>Red = a repeated letter</span><span>🎯 Ace = solved on the first guess</span><span>Clear a level to unlock the next</span><span>Every try is a new grid</span></div>
   <button class="btn primary" onclick="closeM('mHow')">Got it</button></div></div>
-<div class="modal" id="mIntro"><div class="sheet center"><div class="inhead"><div class="eyebrow" id="inNum" style="color:#141414">Level 1</div><h2 id="inName">Warm Up</h2></div>
-  <p class="hi" id="inNew" style="font:700 1rem/1.4 var(--body);margin:0"></p><p class="wnext" id="inGoal"></p><button class="btn primary" id="bInGo" type="button">Start</button></div></div>
+<div class="modal" id="mIntro"><div class="sheet center"><div class="inhead"><div class="inbig" id="inBig" aria-hidden="true"></div><div class="eyebrow" id="inNum" style="color:#141414">Level 1</div><h2 id="inName">Warm Up</h2><div class="inlv" id="inLv"></div></div>
+  <p class="hi" id="inNew" style="font:700 1rem/1.4 var(--body);margin:0;text-align:center"></p><div class="hk" id="inChips" style="margin:0"></div><p class="wnext" id="inGoal"></p><button class="btn primary" id="bInGo" type="button">Start</button></div></div>
 <div class="modal" id="mWin"><div class="sheet center">
   <div class="eyebrow" id="wEyebrow">Level</div><h2 id="wTitle">Level cleared</h2>
-  <div class="wstars" id="wStars">★★★</div>
+  <div class="wstars" id="wStars" role="img">★★★</div><p class="wmed" id="wMed" hidden></p>
   <div class="cstats"><div class="cstat"><b id="wUsed">0</b><span>Guesses</span></div><div class="cstat"><b id="wTime">0:00</b><span>Time</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div></div>
   <p class="wnext" id="wNext"></p>
   <div class="acts"><button class="btn primary" id="bNext" type="button">Next level</button><button class="btn" id="bRetry" type="button">Replay</button>
@@ -362,7 +411,7 @@ function kbBest(pairs){const best={};pairs.forEach(([g,a])=>{const m=grade(g,a);
 document.addEventListener('keydown',e=>{if(!KB.on()||anyModal()||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
   if(e.key==='Enter'){e.preventDefault();KB.enter();}else if(e.key==='Backspace'){e.preventDefault();KB.del();}else if(/^[a-zA-Z]$/.test(e.key))KB.press(e.key.toLowerCase());});
 function histChips(el,label,items){el.innerHTML='';const lab=document.createElement('span');lab.className='hl';lab.textContent=label;el.appendChild(lab);
-  items.forEach(it=>{const m=grade(it.w,it.a),w=document.createElement('span');w.className='hw'+(it.cls?' '+it.cls:'');it.w.split('').forEach((ch,k)=>{const i=document.createElement('i');i.className=m[k];i.textContent=ch;w.appendChild(i);});el.appendChild(w);});}
+  items.forEach(it=>{const m=it.m||grade(it.w,it.a),w=document.createElement('span');w.className='hw'+(it.cls?' '+it.cls:'');it.w.split('').forEach((ch,k)=>{const i=document.createElement('i');i.className=m[k];i.textContent=ch;w.appendChild(i);});el.appendChild(w);});}
 
 /* supabase */
 function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
@@ -381,127 +430,248 @@ function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: 
   for(let i=0;i<(n||60);i++){const e=document.createElement('i');e.className='cf1';e.style.left=Math.random()*100+'vw';e.style.background=cols[i%cols.length];e.style.animationDelay=Math.random()*.4+'s';e.style.animationDuration=1.4+Math.random()*1.2+'s';e.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(e);setTimeout(()=>e.remove(),3200);}}
 
 /* screens */
+/* juice: flip-reveal, floating labels, bursts. State is always saved before an effect starts, so skipping one loses nothing. */
+const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FX={t:null,fn:null,k:0,fast:false};
+function fxAfter(ms,fn){FX.fn=fn;if(FX.fast||ms<=0){fxFlush();return;}FX.t=setTimeout(fxFlush,ms);}
+function fxFlush(){clearTimeout(FX.t);FX.t=null;FX.k++;const f=FX.fn;FX.fn=null;if(f)f();}
+const fxBusy=()=>!!FX.fn;
+function fxLater(ms,fn){const k=FX.k;if(FX.fast)return;setTimeout(()=>{if(FX.k===k)fn();},ms);}
+function flipRow(cells,word,mask){const st=calm()?0:70;cells.forEach((e,c)=>{e.textContent=word[c];e.className='rc fxw';fxLater(c*st,()=>{e.className='rc '+mask[c]+' fxflip';});});return cells.length*st+(calm()?260:430);}
+function waveRow(cells){if(calm())return;cells.forEach((e,c)=>{e.style.animationDelay=c*55+'ms';e.classList.remove('fxflip');void e.offsetWidth;e.classList.add('fxwave');});setTimeout(()=>cells.forEach(e=>{e.style.animationDelay='';}),900);}
+function floatMsg(t,el,cls){if(!el||FX.fast)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fxf'+(cls?' '+cls:'');d.textContent=t;d.style.left=Math.min(window.innerWidth-70,Math.max(70,r.left+r.width/2))+'px';d.style.top=Math.max(40,r.top-6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
+function burst(el,list,n){if(!el||calm()||FX.fast)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<(n||10);i++){const p=document.createElement('i');p.className='fxp';p.textContent=list[i%list.length];const a=Math.random()*6.283,d=50+Math.random()*80;p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');p.style.animationDelay=Math.random()*.12+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),1300);}}
+function bump(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
 function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
 const isHome=()=>document.body.classList.contains('welcoming');
 function firstHow(P0){if(!ls.get(P0+'seenhow',false)){ls.set(P0+'seenhow',true);openM('mHow');}}
 
-/* LineUp Levels: a 10-level ladder. Each level adds one twist. Stars for fewer guesses. */
+/* LineUp Levels: 50 levels in 5 worlds. Shared by the simulator (node) and levels.js (browser).
+   b = bank, gv = gold letters on, order = top-down, cap = guess budget (filled in by the simulator), fade = rows keep only the latest guess,
+   noy = greens only (yellow is never shown), blind = keyboard stays blank, clock = seconds. */
+const LV_WORLDS=[
+ {e:'🌱',n:'Warm Up',  a:'#6cc36c',b:'#b6dc74',d:'Small grids. Learn the twists.'},
+ {e:'🌊',n:'Five Wide',a:'#5aa9ee',b:'#a78bea',d:'Five-letter words, five rows.'},
+ {e:'🍀',n:'Greens Only',a:'#ee7aa9',b:'#f5a04c',d:'Yellow is gone. Only green tells you anything.'},
+ {e:'🐝',n:'Six Pack', a:'#46bfae',b:'#6cc36c',d:'Six-letter words, six rows.'},
+ {e:'👑',n:'Master',   a:'#f2b705',b:'#ef6a6a',d:'Two twists at once.'}];
+const LV_DEFS=[null,
+ /* 1 Warm Up */
+ {t:'First Steps',b:'easy',gv:1,nw:'4×4 grid, two gold letters in every row.'},
+ {t:'Two Clues',b:'easy',gv:1,nw:'Solve two quick rows in a row to win a guess back.'},
+ {t:'One Clue',b:'medium',gv:1,nw:'Only one gold letter per row.'},
+ {t:'Top Down',b:'medium',gv:1,order:1,nw:'Solve the rows in order, top to bottom.'},
+ {t:'Small Budget',b:'medium',gv:1,cap:1,nw:'A guess budget for the whole grid.'},
+ {t:'No Clues',b:'medium',gv:0,nw:'No gold letters. The column rule is your only help.'},
+ {t:'Fading Ink',b:'medium',gv:1,fade:1,nw:'Each row only remembers your latest guess.'},
+ {t:'Bare Ladder',b:'medium',gv:0,order:1,nw:'No gold letters, and top to bottom.'},
+ {t:'Quick Four',b:'medium',gv:1,clock:180,nw:'Three minutes on the clock.'},
+ {t:'Graduation',b:'medium',gv:0,cap:1,boss:1,nw:'No gold letters and a guess budget.'},
+ /* 2 Five Wide */
+ {t:'Five Wide',b:'hard',gv:1,nw:'A 5×5 grid of five-letter words.'},
+ {t:'Long Way Down',b:'hard',gv:1,order:1,nw:'Five rows, top to bottom.'},
+ {t:'Tight Budget',b:'hard',gv:1,cap:1,nw:'A guess budget for the whole grid.'},
+ {t:'Bare Grid',b:'hard',gv:0,nw:'No gold letters.'},
+ {t:'Short Memory',b:'hard',gv:1,fade:1,nw:'Each row only remembers your latest guess.'},
+ {t:'Beat the Clock',b:'hard',gv:1,clock:300,nw:'Five minutes on the clock.'},
+ {t:'Straight Down',b:'hard',gv:0,order:1,nw:'No gold letters, top to bottom.'},
+ {t:'Thin Ice',b:'hard',gv:1,fade:1,cap:1,nw:'Fading ink and a guess budget.'},
+ {t:'Cold Start',b:'hard',gv:0,clock:360,nw:'No gold letters, six minutes.'},
+ {t:'Big Five',b:'hard',gv:0,cap:1,boss:1,nw:'No gold letters and a guess budget.'},
+ /* 3 Greens Only */
+ {t:'Greens Only',b:'medium',gv:1,noy:1,nw:'Yellow is never shown. A letter is green or it is blank.'},
+ {t:'No Maybes',b:'hard',gv:1,noy:1,nw:'Greens only, on a 5×5 grid.'},
+ {t:'Green Ladder',b:'hard',gv:1,noy:1,order:1,nw:'Greens only, top to bottom.'},
+ {t:'Green Budget',b:'hard',gv:1,noy:1,cap:1,nw:'Greens only and a guess budget.'},
+ {t:'Blank Keys',b:'hard',gv:1,blind:1,nw:'The keyboard stops colouring. Remember what you tried.'},
+ {t:'Bare Greens',b:'hard',gv:0,noy:1,nw:'Greens only, no gold letters.'},
+ {t:'Keys Off',b:'hard',gv:1,blind:1,order:1,nw:'Blank keyboard, top to bottom.'},
+ {t:'Green Sprint',b:'hard',gv:1,noy:1,clock:360,nw:'Greens only, six minutes.'},
+ {t:'Blind Budget',b:'hard',gv:1,blind:1,cap:1,nw:'Blank keyboard and a guess budget.'},
+ {t:'Emerald',b:'hard',gv:0,noy:1,cap:1,boss:1,nw:'Greens only, no gold letters, and a budget.'},
+ /* 4 Six Pack */
+ {t:'Six Pack',b:'insane',gv:1,nw:'A 6×6 grid of six-letter words.'},
+ {t:'Six Steps Down',b:'insane',gv:1,order:1,nw:'Six rows, top to bottom.'},
+ {t:'Six on a Budget',b:'insane',gv:1,cap:1,nw:'A guess budget for the whole grid.'},
+ {t:'Six, No Clues',b:'insane',gv:0,nw:'No gold letters.'},
+ {t:'Six Fades',b:'insane',gv:1,fade:1,nw:'Each row only remembers your latest guess.'},
+ {t:'Seven Minutes',b:'insane',gv:1,clock:420,nw:'Seven minutes on the clock.'},
+ {t:'Six Greens',b:'insane',gv:1,noy:1,nw:'Greens only.'},
+ {t:'The Long Ladder',b:'insane',gv:0,order:1,nw:'No gold letters, top to bottom.'},
+ {t:'Vanishing Six',b:'insane',gv:1,fade:1,cap:1,nw:'Fading ink and a guess budget.'},
+ {t:'Heavyweight',b:'insane',gv:0,cap:1,boss:1,nw:'No gold letters and a guess budget.'},
+ /* 5 Master */
+ {t:'Fog',b:'hard',gv:0,fade:1,nw:'No gold letters, and rows forget.'},
+ {t:'Dark Keys',b:'insane',gv:1,blind:1,nw:'Six wide with a blank keyboard.'},
+ {t:'Green Fog',b:'hard',gv:1,noy:1,fade:1,nw:'Greens only, and rows forget.'},
+ {t:'Bare Ladder Six',b:'insane',gv:0,order:1,cap:1,nw:'No gold letters, top to bottom, on a budget.'},
+ {t:'Blind Six',b:'insane',gv:1,blind:1,cap:1,nw:'Blank keyboard and a guess budget.'},
+ {t:'Cold Sprint',b:'hard',gv:0,noy:1,clock:420,nw:'Greens only, no gold letters, seven minutes.'},
+ {t:'Fading Fast',b:'insane',gv:1,fade:1,clock:480,nw:'Rows forget, eight minutes.'},
+ {t:'Last Budget',b:'insane',gv:1,noy:1,cap:1,nw:'Greens only and a guess budget.'},
+ {t:'Whiteout',b:'insane',gv:0,fade:1,nw:'No gold letters, and rows forget.'},
+ {t:'Master',b:'insane',gv:0,noy:1,cap:1,boss:1,nw:'Greens only, no gold letters, and a budget.'}];
+if(typeof module!=='undefined')module.exports={LV_DEFS,LV_WORLDS};
+
+/* Star lines and budgets per level: [three stars, two stars, budget]. Set by simulation (see README). */
+const LV_ST=[null,[9,15,0],[9,14,0],[14,19,0],[14,18,0],[14,19,26],[17,24,0],[16,27,0],[17,22,0],[14,19,0],[17,23,28],[14,19,0],[13,19,0],[14,20,26],[17,23,0],[15,22,0],[13,19,0],[16,23,0],[15,23,31],[17,22,0],[17,23,27],[18,25,0],[18,27,0],[18,28,0],[18,27,34],[15,22,0],[29,36,0],[15,22,0],[18,26,0],[15,21,25],[27,37,43],[13,20,0],[13,19,0],[13,19,24],[14,21,0],[13,21,0],[13,20,0],[15,23,0],[14,22,0],[13,21,27],[14,21,25],[21,31,0],[13,22,0],[21,35,0],[14,21,29],[13,21,25],[29,36,0],[14,20,0],[16,25,31],[17,27,0],[26,35,41]];
+
+/* LineUp Levels: 50 levels in 5 worlds (lvdefs.js). Stars for fewer guesses, medals for quick rows, a streak that wins guesses back. */
 const P0='kll1-';
-const LVS=[null,
- {t:'Warm Up',      bank:'easy',  gv:1,s3:9, s2:13,a:'#6cc36c',b:'#b6dc74',nw:'4×4 grid, two gold letters in every row.'},
- {t:'One Clue',     bank:'medium',gv:1,s3:14,s2:19,a:'#f5a04c',b:'#f2c94c',nw:'Only one gold letter per row.'},
- {t:'Top Down',     bank:'medium',gv:1,s3:15,s2:20,a:'#46bfae',b:'#5aa9ee',nw:'Solve the rows in order, top to bottom.',order:1},
- {t:'Five Wide',    bank:'hard',  gv:1,s3:14,s2:19,a:'#5aa9ee',b:'#a78bea',nw:'A 5×5 grid of five-letter words.'},
- {t:'Tight Budget', bank:'hard',  gv:1,s3:14,s2:18,a:'#f2c94c',b:'#f5a04c',nw:'Only 22 guesses for the whole grid.',cap:22},
- {t:'No Clues',     bank:'hard',  gv:0,s3:18,s2:23,a:'#ee7aa9',b:'#a78bea',nw:'No gold letters. The column rule is your only help.'},
- {t:'Fading Ink',   bank:'hard',  gv:1,s3:15,s2:20,a:'#a78bea',b:'#5aa9ee',nw:'Each row only remembers your latest guess.',fade:1},
- {t:'Six Pack',     bank:'insane',gv:1,s3:14,s2:19,a:'#46bfae',b:'#6cc36c',nw:'A 6×6 grid of six-letter words.'},
- {t:'Beat the Clock',bank:'hard', gv:1,s3:14,s2:19,a:'#ef6a6a',b:'#f5a04c',nw:'Five minutes on the clock.',clock:300},
- {t:'Master',       bank:'insane',gv:0,s3:17,s2:22,a:'#f2b705',b:'#f5a04c',nw:'6×6, no gold letters, 28 guesses.',cap:28}];
+const LVS=LV_DEFS.map((d,i)=>{if(!d)return null;const w=LV_WORLDS[Math.floor((i-1)/10)],s=LV_ST[i];return Object.assign({bank:d.b,s3:s[0],s2:s[1],wi:Math.floor((i-1)/10)},d,{ca:w.a,cb:w.b,cap:d.cap?s[2]:0});});
 const TOP=LVS.length-1;
-let S=null,typed=[],busy=false,timerT=null,viewRow=-1;
-const prog=()=>ls.get(P0+'p',{top:1,stars:{}});
+let S=null,typed=[],busy=false,timerT=null,viewRow=-1,openW=-1,lastStars=3;
+function prog(){let p=ls.get(P0+'p',null);if(!p)return {v:2,top:1,stars:{},best:{}};
+  if(p.v!==2){p={v:2,top:Math.max(1,Math.min(10,p.top||1)),stars:{},best:{}};ls.set(P0+'p',p);ls.del&&ls.del(P0+'run');} /* the first ladder had 10 different levels: keep how far you got, not its stars */
+  return p;}
 const NN=()=>S.p.w.length,L=()=>LVS[S.lvl];
+const quickFor=c=>(c.gv&&!c.noy)?2:3; /* a "quick row": solved within this many guesses */
+const net=()=>Math.max(1,S.used-(S.back||0));
 function bxOf(r,c){const n=NN();return n===4?(r>>1)*2+(c>>1):n===6?(r>>1)*2+Math.floor(c/3):-1;}
 const isGiven=i=>L().gv&&S.p.g.includes(i);
 const solvedRow=r=>(S.gs[r]||[]).includes(S.p.w[r]);
 const allSolved=()=>S.p.w.every((_,r)=>solvedRow(r));
 const starsFor=(lvl,used)=>used<=LVS[lvl].s3?3:used<=LVS[lvl].s2?2:1;
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const gr=(g,a)=>{const m=grade(g,a);return L().noy?m.map(x=>x==='y'?'x':x):m;}; /* greens-only levels never show yellow */
 function save(){if(S)ls.set(P0+'run',S);}
-function fresh(lvl){const c=LVS[lvl],b=BANK[c.bank],seed=newSeed(),p=b[Math.floor(rng(seed)()*b.length)];return {lvl,seed,p:{w:p.w.slice(),g:p.g.slice()},gs:{},row:0,used:0,secs:0,st:'play'};}
+function fresh(lvl){const c=LVS[lvl],b=BANK[c.bank],seed=newSeed(),p=b[Math.floor(rng(seed)()*b.length)];return {lvl,seed,p:{w:p.w.slice(),g:p.g.slice()},gs:{},md:{},row:0,used:0,back:0,streak:0,bestStk:0,aces:0,secs:0,st:'play'};}
 function known(){const n=NN(),k={};for(let r=0;r<n;r++)for(let c=0;c<n;c++){const i=r*n+c;if(isGiven(i)||solvedRow(r))k[i]=S.p.w[r][c];}return k;}
 function clashes(r,c,ch){if(!ch)return false;const n=NN(),K=known();for(const i in K){const rr=Math.floor(i/n),cc=i%n;if(rr===r)continue;if(K[i]===ch&&(cc===c||(bxOf(r,c)>=0&&bxOf(rr,cc)===bxOf(r,c))))return true;}return false;}
 function firstOpen(from){const n=NN();if(L().order)from=0;for(let k=0;k<n;k++){const r=(from+k)%n;if(!solvedRow(r))return r;}return -1;}
 function freshTyped(){const n=NN();typed=[];for(let c=0;c<n;c++)typed.push(isGiven(S.row*n+c)?S.p.w[S.row][c]:'');}
+function tags(c){const n=c.bank==='hard'?5:c.bank==='insane'?6:4,t=[n+'×'+n];
+  t.push(c.gv?(c.bank==='easy'?'2 gold letters a row':'1 gold letter a row'):'No gold letters');
+  if(c.order)t.push('Top to bottom');if(c.noy)t.push('Greens only');if(c.blind)t.push('Blank keyboard');if(c.fade)t.push('Fading ink');
+  if(c.cap)t.push('Budget '+c.cap);if(c.clock)t.push('⏱ '+fmt(c.clock));return t;}
 
-function renderHome(){const p=prog(),box=$('lvGrid');box.innerHTML='';let tot=0;
-  for(let i=1;i<=TOP;i++){const c=LVS[i],st=p.stars[i]||0,open=i<=p.top;tot+=st;const b=document.createElement('button');b.type='button';b.className='lvb'+(open?'':' lock')+(st?' done':'');b.dataset.lv=i;
-    b.style.setProperty('--la',c.a);b.style.setProperty('--lb',c.b);
-    b.innerHTML='<span class="ln">'+(open?i:'🔒')+'</span><span class="lt">'+c.t+'</span><span class="ls">'+(st?starTxt(st):open?'Play':'Locked')+'</span>';
-    b.onclick=()=>{if(!open){toast('Clear level '+(i-1)+' first');return;}startLevel(i);};box.appendChild(b);}
-  $('lvTot').textContent='⭐ '+tot+' of '+TOP*3+(p.stars[TOP]?' · 👑 Master':'');
-  const run=ls.get(P0+'run',null);$('bResume').hidden=!(run&&run.st==='play'&&run.used>0);if(!$('bResume').hidden)$('bResume').textContent='Resume level '+run.lvl+' ›';}
+function renderHome(){const p=prog(),box=$('lvGrid');box.innerHTML='';let tot=0;for(let i=1;i<=TOP;i++)tot+=p.stars[i]||0;
+  if(openW===-1)openW=Math.min(LV_WORLDS.length-1,Math.floor((p.top-1)/10));
+  LV_WORLDS.forEach((w,wi)=>{const lo=wi*10+1,open=p.top>=lo;let ws=0,cl=0;for(let i=lo;i<lo+10;i++){ws+=p.stars[i]||0;if(p.stars[i])cl++;}
+    const sec=document.createElement('div');sec.className='lvwd'+(open?'':' lock')+(wi===openW&&open?' open':'');sec.style.setProperty('--la',w.a);sec.style.setProperty('--lb',w.b);
+    const h=document.createElement('button');h.type='button';h.className='lvwh';h.dataset.w=wi;h.setAttribute('aria-expanded',wi===openW&&open?'true':'false');
+    h.innerHTML='<span class="we">'+(open?w.e:'🔒')+'</span><span class="wn">World '+(wi+1)+' · '+w.n+'<small>'+(open?w.d:'Clear level '+(lo-1)+' to open')+'</small></span><span class="ws">'+(open?(cl===10?'✓ ':'')+'★ '+ws+'/30':'Levels '+lo+'–'+(lo+9))+'</span>';
+    h.onclick=()=>{if(!open){toast('Clear level '+(lo-1)+' to open this world');return;}openW=wi===openW?-2:wi;renderHome();};sec.appendChild(h);
+    if(wi===openW&&open){const g=document.createElement('div');g.className='lvg5';
+      for(let i=lo;i<lo+10;i++){const c=LVS[i],st=p.stars[i]||0,ok=i<=p.top,b=document.createElement('button');b.type='button';b.dataset.lv=i;
+        b.className='lvt'+(ok?'':' lock')+(st?' done':'')+(st===3?' s3':'')+(c.boss?' boss':'')+(ok&&!st&&i===p.top?' cur':'');b.title=c.t;b.setAttribute('aria-label','Level '+i+': '+c.t+(st?', '+st+' stars':ok?'':', locked'));
+        b.innerHTML='<b>'+(ok?i:'🔒')+'</b><span>'+(st?starTxt(st):ok?'Play':'·')+'</span>';
+        b.onclick=()=>{if(!ok){toast('Clear level '+(i-1)+' first');return;}startLevel(i);};g.appendChild(b);}
+      sec.appendChild(g);}
+    box.appendChild(sec);});
+  $('lvTot').textContent='⭐ '+tot+' of '+TOP*3+' · Level '+Math.min(p.top,TOP)+' of '+TOP+(p.stars[TOP]?' · 👑 Master':'');
+  const run=ls.get(P0+'run',null);$('bResume').hidden=!(run&&run.st==='play'&&run.used>0&&LVS[run.lvl]&&run.md);if(!$('bResume').hidden)$('bResume').textContent='Resume level '+run.lvl+' ›';}
 function startLevel(i,resume){const run=ls.get(P0+'run',null);
-  if(resume&&run&&run.st==='play')S=run;else S=fresh(i);
-  viewRow=-1;const f=firstOpen(S.row||0);S.row=f<0?0:f;freshTyped();applyLook();showGame();build();
+  if(resume&&run&&run.st==='play'&&LVS[run.lvl]&&run.md)S=run;else S=fresh(i);
+  viewRow=-1;lastStars=3;const f=firstOpen(S.row||0);S.row=f<0?0:f;freshTyped();applyLook();showGame();build();
   if(!resume||!S.used)intro();else tick();track('level_start',{level:S.lvl});}
-function applyLook(){const c=L();document.body.style.setProperty('--lvA',c.a);document.body.style.setProperty('--lvB',c.b);document.body.classList.add('lvlook');}
-function intro(){const c=L();$('inNum').textContent='Level '+S.lvl+' of '+TOP;$('inName').textContent=c.t;$('inNew').textContent=c.nw;$('inGoal').textContent='★★★ in '+c.s3+' guesses or fewer';openM('mIntro');}
+function applyLook(){const c=L();document.body.style.setProperty('--lvA',c.ca);document.body.style.setProperty('--lvB',c.cb);document.body.classList.add('lvlook');}
+function intro(){const c=L(),w=LV_WORLDS[c.wi],p=prog(),firstOfWorld=(S.lvl-1)%10===0&&!p.stars[S.lvl];
+  $('inBig').textContent=c.boss?'👑':w.e;$('inNum').textContent=(firstOfWorld&&S.lvl>1?'New world · ':'World '+(c.wi+1)+' · ')+w.n;$('inLv').textContent='Level '+S.lvl+' of '+TOP;$('inName').textContent=c.t;$('inNew').textContent=c.nw;
+  $('inChips').innerHTML=tags(c).map(t=>'<span>'+esc(t)+'</span>').join('');
+  const q=quickFor(c);$('inGoal').textContent='★★★ in '+c.s3+' guesses or fewer. A row solved in '+(q===2?'1 or 2':'3 or fewer')+' is quick: two quick rows running wins a guess back.';
+  openM('mIntro');if(firstOfWorld&&S.lvl>1){confetti(50);bump($('inBig'),'inbig');}}
 $('bInGo').onclick=()=>{closeM('mIntro');if(!ls.get(P0+'seenhow',false)){ls.set(P0+'seenhow',true);openM('mHow');}tick();};
 function build(){const n=NN(),g=$('grid');g.innerHTML='';g.style.setProperty('--n',n);
   for(let r=0;r<n;r++)for(let c=0;c<n;c++){const e=document.createElement('button');e.type='button';e.className='rc';e.dataset.r=r;e.dataset.c=c;
-    const bi=bxOf(r,c);if(bi>=0&&((bi+(bi>>1))%2===1))e.classList.add('alt');e.onclick=()=>pickRow(r);g.appendChild(e);}
+    const bi=bxOf(r,c);if(bi>=0&&((bi+(bi>>1))%2===1))e.dataset.alt=1;e.onclick=()=>pickRow(r);g.appendChild(e);}
   buildKb($('kb'));render();}
-function render(){const n=NN(),c=L(),done=S.st!=='play';
+function hud(){const c=L(),done=S.st!=='play',u=net(),st=starsFor(S.lvl,u);
   $('dayChip').textContent='Level '+S.lvl+' · '+c.t;
-  document.querySelectorAll('#grid .rc').forEach(e=>{const r=+e.dataset.r,cc=+e.dataset.c,i=r*n+cc;let ch='',cl='rc'+(e.classList.contains('alt')?' alt':'');const gs=S.gs[r]||[],last=gs[gs.length-1];
+  $('gUsed').textContent=u+(c.cap?' / '+c.cap:'');const gs=$('gStars');gs.textContent=starTxt(st);
+  if(st<lastStars)bump(gs,'gdrop');else if(st>lastStars)bump(gs,'gbump');lastStars=st;
+  const scale=c.cap||c.s2+4;$('lvFill').style.width=Math.min(100,u/scale*100)+'%';
+  const t3=$('lvT3'),t2=$('lvT2');t3.style.left=Math.min(100,c.s3/scale*100)+'%';t2.style.left=Math.min(100,c.s2/scale*100)+'%';t3.title='★★★ within '+c.s3;t2.title='★★ within '+c.s2;
+  const sk=$('gStreak'),s=S.streak||0;sk.hidden=!(s>=1&&!done);if(s>=1){const was=sk.dataset.n|0;sk.textContent='🔥 '+s+(S.back?' · −'+S.back:'');sk.className='stk'+(s>=3?' s3':'');if(s>was)bump(sk,'bump');}sk.dataset.n=s;
+  $('gClock').hidden=!c.clock;if(c.clock)$('gClock').textContent='⏱ '+fmt(Math.max(0,c.clock-S.secs));
+  $('bRes').hidden=!done;$('bGive').hidden=done;}
+function render(){const n=NN(),c=L(),done=S.st!=='play';
+  document.querySelectorAll('#grid .rc').forEach(e=>{const r=+e.dataset.r,cc=+e.dataset.c,i=r*n+cc;let ch='',cl='rc'+(e.dataset.alt?' alt':'');const gs=S.gs[r]||[],last=gs[gs.length-1];
     if(solvedRow(r)){ch=S.p.w[r][cc];cl+=' g';}
     else if(done){ch=S.p.w[r][cc];cl+=' rv';}
     else if(r===S.row){ch=typed[cc];cl+=' sel'+(isGiven(i)?' gv':'')+(clashes(r,cc,ch)&&!isGiven(i)?' cf':'');}
-    else if(last){ch=last[cc];cl+=' '+grade(last,S.p.w[r])[cc];}
+    else if(last){ch=last[cc];cl+=' '+gr(last,S.p.w[r])[cc];}
     else if(isGiven(i)){ch=S.p.w[r][cc];cl+=' gv';}
     if(c.order&&!done&&!solvedRow(r)&&r!==firstOpen(0))cl+=' dim';
     if(done&&r===viewRow)cl+=' selr';
-    e.className=cl;e.textContent=ch;});
+    const md=cc===n-1&&solvedRow(r)&&S.md?S.md[r]:'';if(md)e.dataset.md=md==='a'?'🎯':'⚡';else delete e.dataset.md;
+    e.style.animationDelay='';e.className=cl;e.textContent=ch;});
   const r=done?viewRow:S.row;
-  if(r>=0){let gs=S.gs[r]||[];if(c.fade&&!done)gs=gs.slice(-1);histChips($('hist'),'Row '+(r+1)+(done?(solvedRow(r)?' · solved in '+(S.gs[r]||[]).length:' · not solved'):(S.gs[r]||[]).length?(c.fade&&(S.gs[r]||[]).length>1?' · latest guess only':''):' · no guesses yet'),gs.map(w=>({w,a:S.p.w[r]})));paintKb($('kb'),kbBest(gs.map(w=>[w,S.p.w[r]])));}
-  $('kb').hidden=done;$('hist').hidden=done&&viewRow<0;
-  $('gUsed').textContent=S.used+(c.cap?' / '+c.cap:'');$('gStars').textContent=starTxt(starsFor(S.lvl,Math.max(S.used,1)));
-  const bar=$('lvFill');const pct=Math.min(100,S.used/(c.cap||c.s2+4)*100);bar.style.width=pct+'%';
-  $('gClock').hidden=!c.clock;if(c.clock)$('gClock').textContent='⏱ '+fmt(Math.max(0,c.clock-S.secs));
-  if(S.st==='done')setMsg('Level cleared in '+S.used+' guesses.'+(viewRow>=0?' Tap a row to see its guesses.':''));
+  if(r>=0){let gs=S.gs[r]||[];if(c.fade&&!done)gs=gs.slice(-1);histChips($('hist'),'Row '+(r+1)+(done?(solvedRow(r)?' · solved in '+(S.gs[r]||[]).length:' · not solved'):(S.gs[r]||[]).length?(c.fade&&(S.gs[r]||[]).length>1?' · latest guess only':''):' · no guesses yet'),gs.map(w=>({w,a:S.p.w[r],m:gr(w,S.p.w[r])})));
+    const best={};if(!c.blind||done)gs.forEach(w=>{const m=gr(w,S.p.w[r]);w.split('').forEach((ch,k)=>{const v=m[k]==='g'?3:m[k]==='y'?2:c.noy?0:1;if(v&&(!best[ch]||best[ch]<v))best[ch]=v;});});paintKb($('kb'),best);}
+  $('kb').hidden=done;$('hist').hidden=done&&viewRow<0;hud();
+  if(S.st==='done')setMsg('Level cleared in '+net()+' guesses.'+(viewRow>=0?' Tap a row to see its guesses.':''));
   else if(S.st==='fail')setMsg((S.why||'Out of guesses.')+(viewRow>=0?' Tap a row to see your guesses.':''));
-  else{const nxt=S.used<c.s3?('★★★ if you finish within '+c.s3+' guesses'):S.used<c.s2?('★★ if you finish within '+c.s2+' guesses'):'Finish to earn ★';
-    setMsg((c.order?'Top row first. ':c.fade?'Rows forget older guesses. ':'')+nxt+(c.cap?' · '+(c.cap-S.used)+' left':'')+'.');}
-  $('bRes').hidden=!done;$('bGive').hidden=done;}
+  else{const u=net(),nxt=u<c.s3?('★★★ within '+c.s3+' guesses'):u<c.s2?('★★ within '+c.s2+' guesses'):'Finish to earn ★';
+    setMsg((c.order?'Top row first. ':c.fade?'Rows forget older guesses. ':c.noy?'Greens only. ':c.blind?'Keys stay blank. ':'')+nxt+(c.cap?' · '+(c.cap-u)+' left':'')+'.');}}
+function endSoon(ms){const s=S;setTimeout(()=>{if(S===s&&!isHome()&&!anyModal())showEnd();},FX.fast?0:ms);}
 function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
-function say(t,ms,cls){setMsg(t,cls);clearTimeout(say.t);say.t=setTimeout(render,ms||1600);}
+function say(t,ms,cls){setMsg(t,cls);clearTimeout(say.t);say.t=setTimeout(()=>{if(!fxBusy()&&!isHome())render();},ms||1600);}
 function shake(){document.querySelectorAll('#grid .rc.sel').forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});}
-function pickRow(r){if(!S)return;if(S.st!=='play'){viewRow=r;render();return;}if(solvedRow(r)){say('Row '+(r+1)+' is solved.',1200);return;}
+function pickRow(r){if(!S)return;if(fxBusy())fxFlush();if(S.st!=='play'){viewRow=r;render();return;}if(solvedRow(r)){say('Row '+(r+1)+' is solved.',1200);return;}
   if(L().order&&r!==firstOpen(0)){say('Top down: solve row '+(firstOpen(0)+1)+' first.',1500,'warn');return;}S.row=r;freshTyped();render();}
-function press(ch){if(!S||S.st!=='play'||busy)return;const n=NN();for(let c=0;c<n;c++)if(!typed[c]){typed[c]=ch;break;}render();}
-function del(){if(!S||S.st!=='play')return;const n=NN();for(let c=n-1;c>=0;c--)if(typed[c]&&!isGiven(S.row*n+c)){typed[c]='';break;}render();}
-function enter(){if(!S||S.st!=='play'||busy)return;const n=NN(),w=typed.join(''),r=S.row,c=L();
+function press(ch){if(!S||S.st!=='play'||busy)return;if(fxBusy())fxFlush();if(S.st!=='play')return;const n=NN();for(let c=0;c<n;c++)if(!typed[c]){typed[c]=ch;break;}render();}
+function del(){if(!S||S.st!=='play'||busy)return;if(fxBusy())fxFlush();const n=NN();for(let c=n-1;c>=0;c--)if(typed[c]&&!isGiven(S.row*n+c)){typed[c]='';break;}render();}
+function enter(){if(!S||S.st!=='play'||busy)return;if(fxBusy()){fxFlush();return;}const n=NN(),w=typed.join(''),r=S.row,c=L(),ans=S.p.w[r];
   if(w.length<n){say('Fill all '+n+' letters first.',1400,'warn');shake();return;}
   if(!inDict(w)){say('“'+w.toUpperCase()+'” isn’t in the word list.',1700,'warn');shake();return;}
+  if((S.gs[r]||[]).includes(w)){say('You already tried '+w.toUpperCase()+' in this row.',1600,'warn');shake();return;}
+  const cells=[...document.querySelectorAll('#grid .rc')].filter(e=>+e.dataset.r===r),mask=gr(w,ans);
   (S.gs[r]=S.gs[r]||[]).push(w);S.used++;
-  const hit=w===S.p.w[r];if(hit)toast('Row '+(r+1)+' solved');
+  const hit=w===ans;let note='',cls='',fx=null;
+  if(hit){const k=S.gs[r].length,q=quickFor(c);S.md=S.md||{};
+    if(k===1){S.aces=(S.aces||0)+1;S.md[r]='a';}else if(k<=q)S.md[r]='q';
+    if(k<=q){S.streak=(S.streak||0)+1;S.bestStk=Math.max(S.bestStk||0,S.streak);
+      if(S.streak>=2){S.back=(S.back||0)+1;note='🔥 Streak ×'+S.streak+' · guess won back';cls='hot';fx=['🔥','✨','⭐'];}
+      else if(k===1){note='🎯 Ace! First guess';cls='ace';fx=['🎯','✨','⭐'];}
+      else{note='⚡ Quick row';cls='ace';fx=['⚡','✨'];}
+      if(k===1&&S.streak>=2)note='🎯 Ace! '+note;}
+    else{S.streak=0;note='Row '+(r+1)+' solved';}}
   const all=allSolved();
   if(!all&&hit){const f=firstOpen(r);if(f>=0)S.row=f;}
-  if(!all&&c.cap&&S.used>=c.cap){S.st='fail';S.why='Out of guesses. The answers are shown.';}
-  freshTyped();save();render();
-  if(all){busy=true;setTimeout(()=>{busy=false;win();},450);}else if(S.st==='fail')setTimeout(showEnd,900);}
+  if(!all&&c.cap&&net()>=c.cap){S.st='fail';S.why='Out of guesses. The answers are shown.';}
+  const failed=S.st==='fail';freshTyped();save();hud();
+  const ms=flipRow(cells,w,mask);
+  if(hit)fxLater(ms-120,()=>{waveRow(cells);floatMsg(note,cells[Math.floor(n/2)],cls);if(fx)burst(cells[Math.floor(n/2)],fx,S.streak>=2?16:10);});
+  fxAfter(ms+(hit?420:120),()=>{render();
+    if(all){busy=true;const s=S;setTimeout(()=>{busy=false;if(S===s&&S.st==='play')win();},FX.fast?0:350);}
+    else if(failed)endSoon(900);
+    else if(hit&&cls)say(note,1700,'good');});}
 function tick(){clearInterval(timerT);timerT=setInterval(()=>{if(!S||S.st!=='play'||document.hidden||isHome()||anyModal())return;S.secs++;const c=L();
-    if(c.clock){$('gClock').textContent='⏱ '+fmt(Math.max(0,c.clock-S.secs));$('gClock').classList.toggle('low',c.clock-S.secs<=30);if(S.secs>=c.clock){S.st='fail';S.why='Time’s up. The answers are shown.';save();render();setTimeout(showEnd,900);}}
+    if(c.clock){$('gClock').textContent='⏱ '+fmt(Math.max(0,c.clock-S.secs));$('gClock').classList.toggle('low',c.clock-S.secs<=30);if(S.secs>=c.clock){if(fxBusy())fxFlush();if(S.st!=='play')return;S.st='fail';S.why='Time’s up. The answers are shown.';save();render();endSoon(900);}}
     if(S.secs%5===0)save();},1000);}
-function win(){S.st='done';const p=prog(),st=starsFor(S.lvl,S.used),first=!p.stars[S.lvl];S.first=first;
+function win(){S.st='done';const p=prog(),u=net(),st=starsFor(S.lvl,u),first=!p.stars[S.lvl];S.first=first;
   if(!p.stars[S.lvl]||st>p.stars[S.lvl])p.stars[S.lvl]=st;if(S.lvl>=p.top&&S.lvl<TOP)p.top=S.lvl+1;
-  const b=p.best=p.best||{};if(!b[S.lvl]||S.used<b[S.lvl])b[S.lvl]=S.used;ls.set(P0+'p',p);save();render();
-  track('level_done',{level:S.lvl,stars:st});confetti(40+st*25);setTimeout(showEnd,700);}
-function showEnd(){const c=L(),ok=S.st==='done',st=ok?starsFor(S.lvl,S.used):0,p=prog();
-  $('wEyebrow').textContent='Level '+S.lvl+' · '+c.t;$('wTitle').textContent=ok?(st===3?'Perfect!':st===2?'Nicely done':'Level cleared'):'Not this time';
-  $('wStars').textContent=starTxt(st);$('wStars').className='wstars s'+st;
-  $('wUsed').textContent=S.used;$('wTime').textContent=fmt(S.secs);$('wBest').textContent=(p.best&&p.best[S.lvl])||'–';
+  const b=p.best=p.best||{};if(!b[S.lvl]||u<b[S.lvl])b[S.lvl]=u;ls.set(P0+'p',p);save();render();
+  track('level_done',{level:S.lvl,stars:st});const world=S.lvl%10===0&&first;confetti(world?130:40+st*25);
+  if(world)burst($('grid'),[LV_WORLDS[L().wi].e,'⭐','✨'],22);endSoon(700);}
+function showEnd(){const c=L(),ok=S.st==='done',u=net(),st=ok?starsFor(S.lvl,u):0,p=prog(),world=ok&&S.lvl%10===0;
+  $('wEyebrow').textContent='Level '+S.lvl+' · '+c.t;$('wTitle').textContent=ok?(world?(S.lvl===TOP?'Every level cleared!':'World cleared!'):st===3?'Perfect!':st===2?'Nicely done':'Level cleared'):'Not this time';
+  $('wStars').innerHTML=[0,1,2].map(i=>'<span class="'+(i<st?'on':'off')+'" style="animation-delay:'+(.15+i*.26)+'s">★</span>').join('');$('wStars').className='wstars s'+st;$('wStars').setAttribute('aria-label',st+' of 3 stars');
+  $('wUsed').textContent=u;$('wTime').textContent=fmt(S.secs);$('wBest').textContent=(p.best&&p.best[S.lvl])||'–';
+  const m=[];if(S.aces)m.push('🎯 '+S.aces+' ace'+(S.aces>1?'s':''));if((S.bestStk||0)>=2)m.push('🔥 streak of '+S.bestStk);if(S.back)m.push(S.back+' won back');
+  $('wMed').textContent=m.join(' · ');$('wMed').hidden=!m.length;
   const nx=LVS[S.lvl+1];
-  $('wNext').textContent=ok?(nx?(st<3?'★★★ needs '+c.s3+' guesses or fewer. ':'')+'Next: '+nx.t+' — '+nx.nw:'You cleared every level. 👑'):(S.why||'')+' Each try gets a new grid.';
-  $('bNext').hidden=!(ok&&nx);$('bRetry').textContent=ok?'Replay':'Try again';
+  $('wNext').textContent=ok?(nx?(st<3?'★★★ needs '+c.s3+' guesses or fewer. ':'')+(world?'Next world: '+LV_WORLDS[nx.wi].n+'. '+LV_WORLDS[nx.wi].d:'Next: '+nx.t+'. '+nx.nw):'You cleared all '+TOP+' levels. 👑'):(S.why||'')+' Each try gets a new grid.';
+  $('bNext').hidden=!(ok&&nx);$('bNext').textContent=world&&nx?'Next world':'Next level';$('bRetry').textContent=ok?'Replay':'Try again';
   openM('mWin');}
-$('bShare').onclick=()=>{const p=prog();let tot=0;for(let i=1;i<=TOP;i++)tot+=p.stars[i]||0;
-  shareText(`LineUp Levels 🔠 Level ${S.lvl} · ${L().t}\n${S.st==='done'?starTxt(starsFor(S.lvl,S.used))+' in '+S.used+' guesses':'So close…'}\n⭐ ${tot} of ${TOP*3} so far\nHow far can you climb? https://kiwisart.com/lineup/levels/`,'Result copied');};
+$('bShare').onclick=()=>{const p=prog();let tot=0;for(let i=1;i<=TOP;i++)tot+=p.stars[i]||0;const x=[];if(S.aces)x.push('🎯×'+S.aces);if((S.bestStk||0)>=2)x.push('🔥×'+S.bestStk);
+  shareText(`LineUp Levels 🔠 Level ${S.lvl} of ${TOP} · ${L().t}\n${S.st==='done'?starTxt(starsFor(S.lvl,net()))+' in '+net()+' guesses'+(x.length?' · '+x.join(' '):''):'So close…'}\n⭐ ${tot} of ${TOP*3} so far\nHow far can you climb? https://kiwisart.com/lineup/levels/`,'Result copied');};
 $('bHow').onclick=$('bHelp').onclick=()=>openM('mHow');
-function goHome(){closeM('mWin');clearInterval(timerT);save();document.body.classList.remove('lvlook');renderHome();showHome();}
+function goHome(){if(fxBusy())fxFlush();closeM('mWin');clearInterval(timerT);save();document.body.classList.remove('lvlook');openW=-1;renderHome();showHome();}
 $('bBack').onclick=$('bWHome').onclick=goHome;
 $('bRes').onclick=showEnd;
 $('bSeeBoard').onclick=()=>{closeM('mWin');if(viewRow<0)viewRow=0;render();window.scrollTo(0,0);};
 $('bNext').onclick=()=>{closeM('mWin');startLevel(S.lvl+1);};
 $('bRetry').onclick=()=>{closeM('mWin');startLevel(S.lvl);};
 $('bResume').onclick=()=>{const run=ls.get(P0+'run',null);if(run)startLevel(run.lvl,true);};
-$('bGive').onclick=function(){if(!S||S.st!=='play')return;if(this.dataset.arm){delete this.dataset.arm;this.textContent='Reveal';S.st='fail';S.why='Revealed. The answers are shown.';save();render();setTimeout(showEnd,600);}else{this.dataset.arm=1;this.textContent='Tap again';setTimeout(()=>{delete this.dataset.arm;this.textContent='Reveal';},2200);}};
+$('bGive').onclick=function(){if(!S||S.st!=='play')return;if(fxBusy())fxFlush();if(S.st!=='play')return;if(this.dataset.arm){delete this.dataset.arm;this.textContent='Reveal';S.st='fail';S.why='Revealed. The answers are shown.';save();render();endSoon(600);}else{this.dataset.arm=1;this.textContent='Tap again';setTimeout(()=>{delete this.dataset.arm;this.textContent='Reveal';},2200);}};
 KB={press,del,enter,on:()=>!isHome()&&S&&S.st==='play'};
 renderHome();
-window.__ll={get S(){return S;},startLevel,prog,LVS,press,enter,pickRow};
+window.__ll={get S(){return S;},startLevel,prog,LVS,press,enter,del,pickRow,net,FX,goHome};
+
 
 })();
 </script>

@@ -51,7 +51,7 @@ function renderHome(){
 function start(lv,mode,forceNew){const sv=ls.get(keyOf(lv,mode),null);
   viewRow=-1;D=sv&&!forceNew&&(mode==='daily'||!sv.over)?sv:fresh(lv,mode);if(mode==='practice'&&forceNew&&sv&&!sv.over&&sv.gs.some(g=>g.length))D=sv;
   const f=firstOpen(D.row||0);D.row=f<0?0:f;freshTyped();showGame();build();firstHow(P0);track('duel_start',{level:D.lv,mode});
-  if(D.over)setTimeout(showEnd,350);else if(D.turn===2)botTurn();}
+  if(D.over)setTimeout(()=>{if(!isHome()&&!anyModal())showEnd();},350);else if(D.turn===2)botTurn();}
 function build(){const g=$('grid');g.innerHTML='';g.style.setProperty('--n',N);
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const e=document.createElement('button');e.type='button';e.className='rc';e.dataset.r=r;e.dataset.c=c;e.onclick=()=>pickRow(r);g.appendChild(e);}
   buildKb($('kb'));render();}
@@ -95,7 +95,7 @@ function botTurn(){busy=true;render();setTimeout(()=>{const mv=botMove();apply(2
 function finish(){const win=D.sc[0]>D.sc[1];
   if(D.mode==='daily'){const stk=ls.get(P0+'streak',{last:-9,count:0});if(stk.last!==DAY)ls.set(P0+'streak',{last:DAY,count:stk.last===DAY-1?stk.count+1:1});}
   const rec=ls.get(P0+'rec',{});const k=D.lv;rec[k]=rec[k]||[0,0,0];rec[k][win?0:D.sc[0]===D.sc[1]?2:1]++;ls.set(P0+'rec',rec);
-  track('duel_end',{level:D.lv,mode:D.mode,win:win?1:0});setTimeout(showEnd,900);}
+  track('duel_end',{level:D.lv,mode:D.mode,win:win?1:0});setTimeout(()=>{if(!isHome()&&!anyModal())showEnd();},900);}
 function showEnd(){const me=D.sc[0],bot=D.sc[1],lv=lvOf(D.lv),win=me>bot,rec=(ls.get(P0+'rec',{})[D.lv])||[0,0,0];
   $('wEyebrow').textContent=(D.mode==='daily'?'Duel #'+(DAY+1):'Practice')+' · vs '+lv.t;$('wTitle').textContent=D.resigned?'You resigned':win?'You win!':me===bot?'A draw':lv.t+' wins';
   $('wBig').textContent=me+'–'+bot;$('wRows').textContent=D.solved.filter(x=>x===1).length;$('wSq').textContent=D.claim.filter(x=>x===1).length;$('wRec').textContent=rec[0]+'–'+rec[1];

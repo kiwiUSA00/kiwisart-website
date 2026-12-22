@@ -50,7 +50,7 @@ function kbBest(pairs){const best={};pairs.forEach(([g,a])=>{const m=grade(g,a);
 document.addEventListener('keydown',e=>{if(!KB.on()||anyModal()||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
   if(e.key==='Enter'){e.preventDefault();KB.enter();}else if(e.key==='Backspace'){e.preventDefault();KB.del();}else if(/^[a-zA-Z]$/.test(e.key))KB.press(e.key.toLowerCase());});
 function histChips(el,label,items){el.innerHTML='';const lab=document.createElement('span');lab.className='hl';lab.textContent=label;el.appendChild(lab);
-  items.forEach(it=>{const m=grade(it.w,it.a),w=document.createElement('span');w.className='hw'+(it.cls?' '+it.cls:'');it.w.split('').forEach((ch,k)=>{const i=document.createElement('i');i.className=m[k];i.textContent=ch;w.appendChild(i);});el.appendChild(w);});}
+  items.forEach(it=>{const m=it.m||grade(it.w,it.a),w=document.createElement('span');w.className='hw'+(it.cls?' '+it.cls:'');it.w.split('').forEach((ch,k)=>{const i=document.createElement('i');i.className=m[k];i.textContent=ch;w.appendChild(i);});el.appendChild(w);});}
 
 /* supabase */
 function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
@@ -69,6 +69,19 @@ function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: 
   for(let i=0;i<(n||60);i++){const e=document.createElement('i');e.className='cf1';e.style.left=Math.random()*100+'vw';e.style.background=cols[i%cols.length];e.style.animationDelay=Math.random()*.4+'s';e.style.animationDuration=1.4+Math.random()*1.2+'s';e.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(e);setTimeout(()=>e.remove(),3200);}}
 
 /* screens */
+/* juice: flip-reveal, floating labels, bursts. State is always saved before an effect starts, so skipping one loses nothing. */
+const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FX={t:null,fn:null,k:0,fast:false};
+function fxAfter(ms,fn){FX.fn=fn;if(FX.fast||ms<=0){fxFlush();return;}FX.t=setTimeout(fxFlush,ms);}
+function fxFlush(){clearTimeout(FX.t);FX.t=null;FX.k++;const f=FX.fn;FX.fn=null;if(f)f();}
+const fxBusy=()=>!!FX.fn;
+function fxLater(ms,fn){const k=FX.k;if(FX.fast)return;setTimeout(()=>{if(FX.k===k)fn();},ms);}
+function flipRow(cells,word,mask){const st=calm()?0:70;cells.forEach((e,c)=>{e.textContent=word[c];e.className='rc fxw';fxLater(c*st,()=>{e.className='rc '+mask[c]+' fxflip';});});return cells.length*st+(calm()?260:430);}
+function waveRow(cells){if(calm())return;cells.forEach((e,c)=>{e.style.animationDelay=c*55+'ms';e.classList.remove('fxflip');void e.offsetWidth;e.classList.add('fxwave');});setTimeout(()=>cells.forEach(e=>{e.style.animationDelay='';}),900);}
+function floatMsg(t,el,cls){if(!el||FX.fast)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fxf'+(cls?' '+cls:'');d.textContent=t;d.style.left=Math.min(window.innerWidth-70,Math.max(70,r.left+r.width/2))+'px';d.style.top=Math.max(40,r.top-6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
+function burst(el,list,n){if(!el||calm()||FX.fast)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<(n||10);i++){const p=document.createElement('i');p.className='fxp';p.textContent=list[i%list.length];const a=Math.random()*6.283,d=50+Math.random()*80;p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');p.style.animationDelay=Math.random()*.12+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),1300);}}
+function bump(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
 function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
 const isHome=()=>document.body.classList.contains('welcoming');

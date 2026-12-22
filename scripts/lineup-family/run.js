@@ -10,10 +10,11 @@ function seqWord(seed,i){let s=SEQ[seed];if(!s){s=SEQ[seed]={pool:shuffled(A5,rn
 const dailySeed=()=>90001+DAY*7919;
 const backFor=rows=>Math.max(1,4-Math.floor(rows/4));
 const ptsFor=k=>Math.max(1,7-k)*10;
+const QUICK=3,multFor=s=>s>=2?Math.min(3,1+(s-1)*.5):1; /* hot streak: quick rows in a row multiply points, and from the third on win one more guess back */
 let R=null,typed=[],busy=false,timerT=null,CH=null,viewAll=false,viewRow=-1; /* viewAll: after the run, show every row instead of the last four */
 const keyOf=m=>m==='daily'?P0+DAY+'-easy':P0+'prac'; /* hub format: <prefix>-<day>-<level> with st */
 {const o=ls.get(P0+'d'+DAY,null);if(o&&!ls.get(P0+DAY+'-easy',null)){o.st=o.over?'done':'play';ls.set(P0+DAY+'-easy',o);}}
-function fresh(mode,seed){return {mode,seed,done:[],gs:[],bank:START,pts:0,used:0,over:false,secs:0};}
+function fresh(mode,seed){return {mode,seed,done:[],gs:[],bank:START,pts:0,used:0,over:false,secs:0,streak:0,bestStk:0};}
 function save(){if(R){R.st=R.over?'done':'play';ls.set(keyOf(R.mode),R);}}
 const cur=()=>seqWord(R.seed,R.done.length);
 const locked=()=>R.done.slice(-WIN);
@@ -32,7 +33,7 @@ function start(mode){
   else{const sv=ls.get(keyOf(mode),null);
     if(mode==='daily')R=sv&&sv.seed===dailySeed()?sv:fresh('daily',dailySeed());
     else R=sv&&!sv.over?sv:fresh('practice',newSeed());}
-  typed=[];viewAll=false;viewRow=-1;showGame();build();firstHow(P0);if(R.over)setTimeout(showEnd,350);track('run_start',{mode:R.mode});}
+  typed=[];viewAll=false;viewRow=-1;showGame();build();firstHow(P0);if(R.over)setTimeout(()=>{if(!isHome()&&!anyModal())showEnd();},350);track('run_start',{mode:R.mode});}
 const shown=()=>R.over&&viewAll?R.done:locked();
 function build(){const g=$('grid');g.innerHTML='';g.style.setProperty('--n',N);const rows=R.over&&viewAll?R.done.length:WIN;
   for(let r=0;r<=rows;r++)for(let c=0;c<N;c++){const e=document.createElement('div');e.className='rc';e.dataset.r=r;e.dataset.c=c;e.onclick=()=>{if(R.over&&viewAll){viewRow=r;render();}};g.appendChild(e);}
@@ -50,32 +51,38 @@ function render(){const full=R.over&&viewAll,L=shown(),WINR=full?L.length:WIN,of
   else histChips($('hist'),'Row '+(R.done.length+1)+(R.over?' · not solved':R.gs.length?'':' · no guesses yet'),R.gs.map(w=>({w,a:ans})));
   paintKb($('kb'),kbBest(R.gs.map(w=>[w,ans])));
   $('kb').hidden=R.over;$('hist').hidden=R.over&&!full;
-  $('bank').querySelectorAll('i').forEach((d,i)=>d.className=i<R.bank?'on':'');
-  $('gRows').textContent=R.done.length;$('gPts').textContent=R.pts;$('bankN').textContent=R.bank;
-  const b=backFor(R.done.length);
+  hud();
+  const b=backFor(R.done.length),sk=R.streak||0;
   if(R.over)setMsg('Run over. The word was '+ans.toUpperCase()+'.'+(full?' Tap a row to see its guesses.':''));
   else if(R.chal&&!R.used)setMsg('Beat '+R.chal.n+': '+R.chal.r+' rows, '+R.chal.p+' pts. Same words.');
+  else if(sk>=1)setMsg('🔥 Streak '+sk+'. Solve in 3 or fewer for ×'+multFor(sk+1)+' points'+(sk>=2?' and a bonus guess':'')+'.');
   else setMsg('Solve this row to win back '+b+' guess'+(b>1?'es':'')+'. In 3 or fewer: +1 more.');
   $('bEnd').hidden=R.over;$('bAgain').hidden=!(R.over&&R.mode==='practice');$('bRes').hidden=!R.over;}
+function hud(){$('bank').querySelectorAll('i').forEach((d,i)=>d.className=i<R.bank?'on':'');
+  $('gRows').textContent=R.done.length;$('gPts').textContent=R.pts;$('bankN').textContent=R.bank;
+  const sk=$('gStreak'),s=R.streak||0;sk.hidden=!(s>=1&&!R.over);if(s>=1){const was=sk.dataset.n|0;sk.textContent='🔥 '+s+(s>=2?' · ×'+multFor(s):'');sk.className='stk'+(s>=3?' s3':'');if(s>was)bump(sk,'bump');}sk.dataset.n=s;}
 function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
-function say(t,ms,cls){setMsg(t,cls);clearTimeout(say.t);say.t=setTimeout(render,ms||1600);}
+function say(t,ms,cls){setMsg(t,cls);clearTimeout(say.t);say.t=setTimeout(()=>{if(!fxBusy()&&!isHome())render();},ms||1600);}
 function shake(){document.querySelectorAll('#grid .rc.sel').forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});}
-function press(ch){if(!R||R.over||busy||typed.length>=N)return;typed.push(ch);render();}
-function del(){if(!R||R.over||busy)return;typed.pop();render();}
-function enter(){if(!R||R.over||busy)return;const w=typed.join('');
+function press(ch){if(!R||R.over||busy)return;if(fxBusy())fxFlush();if(R.over||typed.length>=N)return;typed.push(ch);render();}
+function del(){if(!R||R.over||busy)return;if(fxBusy())fxFlush();typed.pop();render();}
+function enter(){if(!R||R.over||busy)return;if(fxBusy()){fxFlush();return;}const w=typed.join('');
   if(w.length<N){say('Type all 5 letters first.',1400,'warn');shake();return;}
   if(!inDict(w)){say('“'+w.toUpperCase()+'” isn’t in the word list.',1700,'warn');shake();return;}
   if(R.gs.includes(w)){say('You already tried '+w.toUpperCase()+'.',1500,'warn');shake();return;}
-  const ans=cur();if(!timerT)tick();R.gs.push(w);R.bank--;R.used++;typed=[];
-  if(w===ans){const k=R.gs.length,rows=R.done.length,back=backFor(rows)+(k<=3?1:0),gain=Math.min(CAP,R.bank+back)-R.bank,p=ptsFor(k);
-    busy=true;render();document.querySelectorAll('#grid .rc.sel').forEach((e,c)=>{e.textContent=ans[c];e.className='rc g pop';});
-    toast('+'+p+' pts · +'+gain+' guess'+(gain===1?'':'es'),1300);
-    setTimeout(()=>{R.done.push({w:ans,k,gs:R.gs.slice()});R.gs=[];R.bank+=gain;R.pts+=p;busy=false;save();render();if(R.done.length%4===0)say('Row '+R.done.length+' done. Guesses are getting scarcer.',2200);},520);}
-  else{if(R.bank<=0){R.over=true;save();render();finish();}else{save();render();if(R.bank<=2)say(R.bank+' guess'+(R.bank===1?'':'es')+' left. Make '+(R.bank===1?'it':'them')+' count.',1800,'warn');}}}
+  const ans=cur(),cells=[...document.querySelectorAll('#grid .rc.sel')],mask=grade(w,ans);if(!timerT)tick();R.gs.push(w);R.bank--;R.used++;typed=[];
+  if(w===ans){const k=R.gs.length,rows=R.done.length,quick=k<=QUICK;R.streak=quick?(R.streak||0)+1:0;R.bestStk=Math.max(R.bestStk||0,R.streak);
+    const m=multFor(R.streak),back=backFor(rows)+(quick?1:0)+(R.streak>=3?1:0),gain=Math.min(CAP,R.bank+back)-R.bank,p=Math.round(ptsFor(k)*m);
+    R.done.push({w:ans,k,gs:R.gs.slice()});R.gs=[];R.bank+=gain;R.pts+=p;save();hud();
+    const note=(R.streak>=2?'🔥 ×'+m+' · ':k===1?'🎯 Ace · ':'')+'+'+p+' pts · +'+gain+' guess'+(gain===1?'':'es'),ms=flipRow(cells,w,mask);
+    fxLater(ms-120,()=>{waveRow(cells);floatMsg(note,cells[2],R.streak>=2?'hot':'ace');if(R.streak>=2||k===1)burst(cells[2],R.streak>=2?['🔥','✨','⭐']:['🎯','✨'],R.streak>=3?16:10);});
+    fxAfter(ms+420,()=>{render();if(R.done.length%4===0)say('Row '+R.done.length+' done. Guesses are getting scarcer.',2200);else say(note,1500,'good');});}
+  else{const over=R.bank<=0;if(over)R.over=true;save();hud();
+    fxAfter(flipRow(cells,w,mask)+120,()=>{render();if(over)finish();else if(R.bank<=2)say(R.bank+' guess'+(R.bank===1?'':'es')+' left. Make '+(R.bank===1?'it':'them')+' count.',1800,'warn');});}}
 function tick(){clearInterval(timerT);timerT=setInterval(()=>{if(R&&!R.over&&!document.hidden&&!isHome()&&!anyModal()){R.secs++;if(R.secs%5===0)save();}},1000);}
 function finish(){clearInterval(timerT);timerT=null;const best=ls.get(P0+'best',null);if(!best||R.pts>best.pts)ls.set(P0+'best',{rows:R.done.length,pts:R.pts});
   if(R.mode==='daily'){const stk=ls.get(P0+'streak',{last:-9,count:0});if(stk.last!==DAY){ls.set(P0+'streak',{last:DAY,count:stk.last===DAY-1?stk.count+1:1});}}
-  track('run_end',{mode:R.mode,rows:R.done.length,pts:R.pts});setTimeout(showEnd,900);}
+  track('run_end',{mode:R.mode,rows:R.done.length,pts:R.pts});setTimeout(()=>{if(!isHome()&&!anyModal())showEnd();},650);}
 function showEnd(){const rows=R.done.length,best=ls.get(P0+'best',null);
   $('wEyebrow').textContent=R.mode==='daily'?'Run #'+(DAY+1):R.chal?'Run vs '+R.chal.n:'Practice run';
   let title=rows>=16?'Unstoppable!':rows>=11?'Great run!':rows>=6?'Good run':'Run over';let sent='';
@@ -83,7 +90,7 @@ function showEnd(){const rows=R.done.length,best=ls.get(P0+'best',null);
   else if(rows>=6)confetti(rows>=11?90:40);
   $('wTitle').textContent=title;$('wSent').textContent=sent;$('wSent').hidden=!sent;
   $('wBig').textContent=rows;$('wPts').textContent=R.pts;$('wUsed').textContent=R.used;$('wAvg').textContent=rows?(R.done.reduce((a,d)=>a+d.k,0)/rows).toFixed(1):'–';$('wBest').textContent=best?best.rows:'–';
-  $('wMiss').textContent='Stopped on '+cur().toUpperCase();
+  $('wMiss').textContent='Stopped on '+cur().toUpperCase()+((R.bestStk||0)>=2?' · 🔥 best streak '+R.bestStk:'');
   const posted=ls.get(P0+'posted-'+DAY,false);$('gp').style.display=R.mode==='daily'&&rows>0&&!posted&&SB_URL?'':'none';$('nm').value=getName();
   $('postedNote').hidden=!(R.mode==='daily'&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
   $('bSend').textContent=R.chal?'Send it back':'Send this run';$('bWAgain').hidden=R.mode==='daily';$('bWPrac').hidden=R.mode!=='daily';
@@ -102,14 +109,14 @@ async function openLb(){openM('mLb');$('lbBody').innerHTML='<p class="lbn" style
   $('lbBody').innerHTML=lbTable(rows,x=>'<b>'+(32000-x.putts)+'</b> pts');}
 $('bLb').onclick=openLb;$('bLbOpen').onclick=()=>{closeM('mWin');openLb();};
 $('bHow').onclick=$('bHelp').onclick=()=>openM('mHow');
-$('bBack').onclick=$('bWHome').onclick=()=>{closeM('mWin');save();renderHome();showHome();};
+$('bBack').onclick=$('bWHome').onclick=()=>{if(fxBusy())fxFlush();closeM('mWin');save();renderHome();showHome();};
 $('bRes').onclick=showEnd;
 $('bSeeBoard').onclick=()=>{closeM('mWin');viewAll=true;viewRow=R.done.length;build();window.scrollTo(0,0);};
-$('bEnd').onclick=function(){if(!R||R.over)return;if(this.dataset.arm){delete this.dataset.arm;this.textContent='End run';R.over=true;save();render();finish();}else{this.dataset.arm=1;this.textContent='Tap again';setTimeout(()=>{delete this.dataset.arm;this.textContent='End run';},2200);}};
+$('bEnd').onclick=function(){if(!R||R.over)return;if(fxBusy())fxFlush();if(R.over)return;if(this.dataset.arm){delete this.dataset.arm;this.textContent='End run';R.over=true;save();render();finish();}else{this.dataset.arm=1;this.textContent='Tap again';setTimeout(()=>{delete this.dataset.arm;this.textContent='End run';},2200);}};
 $('bAgain').onclick=$('bWAgain').onclick=()=>{closeM('mWin');ls.del(keyOf('practice'));start('practice');};
 $('bWPrac').onclick=()=>{closeM('mWin');start('practice');};
 KB={press,del,enter,on:()=>!isHome()&&R&&!R.over};
 (function(){const q=new URLSearchParams(location.search),s=parseInt(q.get('run'),10);
   if(s>0){CH={seed:s,p:Math.max(0,parseInt(q.get('p'),10)||0),r:Math.max(0,parseInt(q.get('r'),10)||0),n:cleanName(q.get('n'))||'A friend'};try{history.replaceState(null,'',location.pathname);}catch(e){}}
   renderHome();})();
-window.__lr={get R(){return R;},cur:()=>cur(),seqWord,start,press,enter,del};
+window.__lr={FX,get R(){return R;},cur:()=>cur(),seqWord,start,press,enter,del};

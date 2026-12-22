@@ -29,7 +29,7 @@ CARDS = {
    art=tiles([[('R', G), ('U', G), ('N', G), ('', Y), ('', I)], [('', I), ('', I), ('', I), ('', I), ('', I)]])),
  'lineupduel': dict(kind='Word duel · bot or friend', title='LineUp Duel', tag='Find the greens. Beat the bot.', url='kiwisart.com/lineupduel', pill='🗓️ New duel every day', sticker='⚔️ Word duel', kcol='#2a6fc0', bg='linear-gradient(135deg,#dcecfd 0%,#e6e4fb 55%,#fcdcea 100%)',
    art=tiles([[('D', B), ('U', P), ('E', B), ('L', P), ('', I)], [('', I), ('', B), ('', I), ('', I), ('', P)]])),
- 'lineuplevels': dict(kind='Word grid game · 10 levels', title='LineUp Levels', tag='Ten levels. One new twist each.', url='kiwisart.com/lineup/levels', pill='⭐ Earn up to 30 stars', sticker='🔤 Word game', kcol='#b06a00', bg='linear-gradient(135deg,#fdf0c4 0%,#e2f3d6 55%,#d6e9fb 100%)',
+ 'lineuplevels': dict(kind='Word grid game · 50 levels', title='LineUp Levels', tag='Fifty levels. Five worlds.', url='kiwisart.com/lineup/levels', pill='⭐ Earn up to 150 stars', sticker='🔤 Word game', kcol='#b06a00', bg='linear-gradient(135deg,#fdf0c4 0%,#e2f3d6 55%,#d6e9fb 100%)',
    art=tiles([[('L', G), ('E', G), ('V', Y), ('E', I), ('L', I)], [('★', Y), ('★', Y), ('★', Y)]])),
  'showdown': dict(kind='Play a friend · take turns', title='LineUp Duel', tag='Five hidden words. Guess a row. Claim the greens.', url='kiwisart.com/play', pill='🆚 Your move!', sticker='🔠 Most squares wins', kcol='#7a3fd0', bg='linear-gradient(135deg,#fdebcf 0%,#dfe0fb 55%,#c9ecdf 100%)',
    art=duelgrid(), small=True),

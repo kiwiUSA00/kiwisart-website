@@ -18,7 +18,7 @@ N=len(order)
 # Game families: a family member's "More" list starts with its siblings (Dec 22, 2026).
 FAMILIES=[['tally','overlap','slide','slideduel'],['lineup','lineuprun','lineupduel']]
 # Family pages that have no hub card of their own: (path, name, tagline), shown to members of the family named by the key.
-FAM_EXTRA={'lineup':[('lineup/levels','LineUp Levels','Ten levels. One new twist each.')]}
+FAM_EXTRA={'lineup':[('lineup/levels','LineUp Levels','Fifty levels. Five worlds.')]}
 def related(slug):
     i=idx[slug]; rest=[order[(i+k)%N] for k in range(1,N)]
     fam=next((f for f in FAMILIES if slug in f),None)

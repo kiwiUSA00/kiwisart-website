@@ -28,7 +28,7 @@ HOME_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><
 HUB_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>'
 HOWCSS = '<style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style>'
 SACSS = '<style>.sa{max-width:560px;margin:0 auto;padding:8px 24px 48px;color:var(--ink);font:400 15px/1.55 var(--body)}.sa h2{font:900 1.25rem/1.2 var(--body);margin:18px 0 6px;letter-spacing:-.01em}.sa h3{font:800 .78rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}.sa p{margin:0 0 10px}.sa ol{margin:0 0 10px;padding-left:1.3em}.sa li{margin:0 0 4px}.sa ul.sam{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sa ul.sam a{display:block;height:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font:700 .92rem/1.25 var(--body)}.sa ul.sam a span{display:block;margin-top:2px;font:400 .78rem/1.3 var(--body);color:var(--mute)}.sa .sall{margin:12px 0 0}.sa .sall a{color:inherit;font-weight:800}body:not(.welcoming) .sa{display:none}@media (max-width:330px){.sa ul.sam{grid-template-columns:1fr}}</style>'
-FAMILY = [('lineup/', 'LineUp', 'Guess the rows. Never repeat.'), ('lineuprun/', 'LineUp Run', 'Solve a row. Earn the next.'), ('lineupduel/', 'LineUp Duel', 'Find the greens. Beat the bot.'), ('lineup/levels/', 'LineUp Levels', 'Ten levels. One new twist each.'), ('make/?g=lineup', 'Make a LineUp', 'Build one. Stump a friend.'), ('make/?vs=showdown', 'LineUp Duel vs a friend', 'Same rules. Take turns from anywhere.')]
+FAMILY = [('lineup/', 'LineUp', 'Guess the rows. Never repeat.'), ('lineuprun/', 'LineUp Run', 'Solve a row. Earn the next.'), ('lineupduel/', 'LineUp Duel', 'Find the greens. Beat the bot.'), ('lineup/levels/', 'LineUp Levels', 'Fifty levels. Five worlds.'), ('make/?g=lineup', 'Make a LineUp', 'Build one. Stump a friend.'), ('make/?vs=showdown', 'LineUp Duel vs a friend', 'Same rules. Take turns from anywhere.')]
 
 def how(title, goal, steps, chips, vis=''):
     li = ''.join(f'<li><span class="n">{i + 1}</span><span class="e">{e}</span><span>{t}</span></li>' for i, (e, t) in enumerate(steps))
@@ -103,7 +103,7 @@ def page(g):
 <script>
 (function(){{
 {rd('core.js')}
-{rd(g['js'])}
+{''.join(rd(f) + chr(10) for f in g['js'].split('+'))}
 }})();
 </script>
 <script src="/games/app.js"></script>
@@ -130,10 +130,10 @@ RUN = dict(path='lineuprun/', name='LineUp Run', js='run.js', img='lineuprun.jpg
     home='<div class="chal" id="chalBox" hidden></div><div class="wlevels" id="levels"></div>', homebtn='<button class="btn" id="bLb" type="button">Leaderboard</button>',
     bar='''<div class="bar" id="bar"><div class="meter"><b id="gRows">0</b><span>Rows</span></div><div class="meter"><b id="gPts">0</b><span>Points</span></div>
     <button class="btn" id="bEnd" type="button">End run</button><button class="btn primary" id="bRes" type="button" hidden>Result</button><button class="btn" id="bAgain" type="button" hidden>New run</button></div>
-  <div class="bankw"><span>Guesses</span><div id="bank" aria-hidden="true"></div><b id="bankN">8</b></div>''',
+  <div class="bankw"><span>Guesses</span><div id="bank" aria-hidden="true"></div><b id="bankN">8</b><span class="stk" id="gStreak" hidden></span></div>''',
     howtitle='Keep the run alive',
     steps=[('⌨️', 'Guess the hidden five-letter word'), ('🟩', 'Solve it and you win guesses back'), ('🚫', 'No letter repeats in a column of locked rows'), ('⛽', 'Out of guesses? The run ends')],
-    chips=['Green = right spot', 'Yellow = wrong spot', 'Red = that column already has it', 'Fewer guesses = more points', 'Later rows pay back less'],
+    chips=['Green = right spot', 'Yellow = wrong spot', 'Red = that column already has it', 'Fewer guesses = more points', '🔥 Quick rows in a row multiply points', 'Later rows pay back less'],
     modals='''<div class="modal" id="mWin"><div class="sheet center">
   <div class="eyebrow" id="wEyebrow">Run over</div><h2 id="wTitle">Good run</h2><p class="wsent" id="wSent" hidden></p>
   <div class="big" id="wBig">0</div><span class="badge">Rows solved</span><p class="wmiss" id="wMiss"></p>
@@ -167,24 +167,24 @@ DUEL = dict(path='lineupduel/', name='LineUp Duel', js='duel.js', img='lineupdue
     <a class="btn frn" id="bWFriend" href="/make/?vs=showdown">🆚 Now duel a friend</a><button class="btn" id="bWHome" type="button">Home</button></div>
   <div class="ad" id="ad3"></div></div></div>''' + LB)
 
-LEVELS = dict(path='lineup/levels/', name='LineUp Levels', js='levels.js', img='lineuplevels.jpg?v=1', kind='Free Word Grid Game with 10 Levels',
-    seo='LineUp Levels – Free Word Grid Game with 10 Levels', tag='Ten levels. One new twist each.', og='Earn stars for fewer guesses.',
-    desc='Climb ten levels of LineUp. Each level adds one twist to the hidden word grid: fewer clues, a guess budget, a clock, bigger grids. Earn stars for fewer guesses. Free, no sign-up.',
-    about='Ten levels, a new grid on every try. Free, no sign-up.',
+LEVELS = dict(path='lineup/levels/', name='LineUp Levels', js='lvdefs.js+lvstars.js+levels.js', img='lineuplevels.jpg?v=1', kind='Free Word Grid Game with 50 Levels',
+    seo='LineUp Levels – Free Word Grid Game with 50 Levels', tag='Fifty levels. Five worlds.', og='Earn stars for fewer guesses.',
+    desc='Climb fifty levels of LineUp across five worlds. Each level adds a twist to the hidden word grid: fewer clues, a guess budget, a clock, greens only, bigger grids. Earn stars for fewer guesses and streaks for quick rows. Free, no sign-up.',
+    about='Fifty levels in five worlds, with a new grid on every try. Free, no sign-up.',
     goal='Every row is a hidden word. Solve the grid in as few guesses as you can.',
     logo=logo([[('L', G), ('E', G), ('V', Y), ('E', I), ('L', I)], [('★', Y), ('★', Y), ('★', Y)]], 'LineUp Levels logo: a smiling kiwi above letter tiles and three stars'), mcol=(G, Y, I),
-    home='<p class="lvtot" id="lvTot"></p><div class="lvg" id="lvGrid"></div><button class="btn primary" id="bResume" type="button" hidden>Resume</button>', homebtn='<a class="btn" href="/lineup/">Daily LineUp</a>',
+    home='<p class="lvtot" id="lvTot"></p><div class="lvw" id="lvGrid"></div><button class="btn primary" id="bResume" type="button" hidden>Resume</button>', homebtn='<a class="btn" href="/lineup/">Daily LineUp</a>',
     bar='''<div class="bar" id="bar"><div class="meter"><b id="gUsed">0</b><span>Guesses</span></div><div class="meter"><b id="gStars">★★★</b><span>On track for</span></div><div class="meter" ><b id="gClock" hidden></b></div>
     <button class="btn reveal" id="bGive" type="button">Reveal</button><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>
-  <div class="lvbar"><i id="lvFill"></i></div>''',
+  <div class="lvrow"><div class="lvbar"><i id="lvFill"></i><u id="lvT3"></u><u id="lvT2"></u></div><span class="stk" id="gStreak" hidden></span></div>''',
     howtitle='Climb the ladder',
-    steps=[('👆', 'Tap a row and type a word'), ('🟩', 'Colours show how close that row is'), ('🚫', 'No letter twice in a column or box'), ('⭐', 'Fewer guesses earn more stars')],
-    chips=['Gold letters are given', 'Red = a repeated letter', 'Clear a level to unlock the next', 'Every try is a new grid'],
-    modals='''<div class="modal" id="mIntro"><div class="sheet center"><div class="inhead"><div class="eyebrow" id="inNum" style="color:#141414">Level 1</div><h2 id="inName">Warm Up</h2></div>
-  <p class="hi" id="inNew" style="font:700 1rem/1.4 var(--body);margin:0"></p><p class="wnext" id="inGoal"></p><button class="btn primary" id="bInGo" type="button">Start</button></div></div>
+    steps=[('👆', 'Tap a row and type a word'), ('🟩', 'Colours show how close that row is'), ('🚫', 'No letter twice in a column or box'), ('⭐', 'Fewer guesses earn more stars'), ('🔥', 'Two quick rows running wins a guess back')],
+    chips=['Gold letters are given', 'Red = a repeated letter', '🎯 Ace = solved on the first guess', 'Clear a level to unlock the next', 'Every try is a new grid'],
+    modals='''<div class="modal" id="mIntro"><div class="sheet center"><div class="inhead"><div class="inbig" id="inBig" aria-hidden="true"></div><div class="eyebrow" id="inNum" style="color:#141414">Level 1</div><h2 id="inName">Warm Up</h2><div class="inlv" id="inLv"></div></div>
+  <p class="hi" id="inNew" style="font:700 1rem/1.4 var(--body);margin:0;text-align:center"></p><div class="hk" id="inChips" style="margin:0"></div><p class="wnext" id="inGoal"></p><button class="btn primary" id="bInGo" type="button">Start</button></div></div>
 <div class="modal" id="mWin"><div class="sheet center">
   <div class="eyebrow" id="wEyebrow">Level</div><h2 id="wTitle">Level cleared</h2>
-  <div class="wstars" id="wStars">★★★</div>
+  <div class="wstars" id="wStars" role="img">★★★</div><p class="wmed" id="wMed" hidden></p>
   <div class="cstats"><div class="cstat"><b id="wUsed">0</b><span>Guesses</span></div><div class="cstat"><b id="wTime">0:00</b><span>Time</span></div><div class="cstat"><b id="wBest">–</b><span>Best</span></div></div>
   <p class="wnext" id="wNext"></p>
   <div class="acts"><button class="btn primary" id="bNext" type="button">Next level</button><button class="btn" id="bRetry" type="button">Replay</button>
