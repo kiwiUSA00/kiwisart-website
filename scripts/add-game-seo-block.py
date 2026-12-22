@@ -15,6 +15,17 @@ for m in re.finditer(r'<a class="game[^"]*" href="https://kiwisart\.com/([a-z0-9
     if slug not in [o[0] for o in order]: order.append((slug,name,tag))
 idx={s:i for i,(s,_,_) in enumerate(order)}
 N=len(order)
+# Game families: a family member's "More" list starts with its siblings (Dec 22, 2026).
+FAMILIES=[['tally','overlap','slide','slideduel'],['lineup','lineuprun','lineupduel']]
+# Family pages that have no hub card of their own: (path, name, tagline), shown to members of the family named by the key.
+FAM_EXTRA={'lineup':[('lineup/levels','LineUp Levels','Ten levels. One new twist each.')]}
+def related(slug):
+    i=idx[slug]; rest=[order[(i+k)%N] for k in range(1,N)]
+    fam=next((f for f in FAMILIES if slug in f),None)
+    if not fam: return [r for r in rest if r[0]!=slug][:6]
+    sib=[order[idx[g]] for g in fam if g!=slug and g in idx]+FAM_EXTRA.get(fam[0],[])
+    others=[r for r in rest if r[0]!=slug and r[0] not in fam]
+    return (sib+others)[:max(6,len(sib))]
 def txt(s):
     s=re.sub(r'<(?:br|/p|/li|/div)[^>]*>',' ',s)
     s=re.sub(r'<[^>]+>','',s)
@@ -54,8 +65,7 @@ def block(slug,s):
         if goal: out.append(f'<p>{e(goal)}</p>')
         if steps: out.append('<ol>'+''.join(f'<li>{e(x)}</li>' for x in steps)+'</ol>')
     if slug in idx:
-        i=idx[slug]; rel=[order[(i+k)%N] for k in range(1,N)]
-        rel=[r for r in rel if r[0]!=slug][:6]
+        rel=related(slug)
         out.append('<h3>More free daily puzzles</h3><ul class="sam">'+''.join(
             f'<li><a href="https://kiwisart.com/{r[0]}/">{e(r[1])}<span>{e(r[2])}</span></a></li>' for r in rel)+'</ul>')
         out.append('<p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>')

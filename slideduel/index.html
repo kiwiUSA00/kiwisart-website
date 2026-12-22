@@ -378,7 +378,7 @@ body.tsfriend.tswait .tsnext{opacity:.45;pointer-events:none}
 <h3>How to play</h3>
 <p>Goal: score more than the bot. You take turns on one board. A row or column that hits its target clears and scores that target (a 16 line = 16 points) for whoever made the swipe. Clear 2 lines at once for double, 3 for triple. Each line shows what it still needs: −6 means 6 to go, +2 means 2 over. Tap a number to see its target.</p>
 <ol><li>Swipe up, down, left or right: every domino slides as far as it can. Your dominoes have a teal edge, the bot’s a red one, but anyone can use any domino.</li><li>Tap a square: the next domino slides in from off the board lengthwise: lying flat it comes along that row, standing up it comes along that column, from whichever end lands it on your square. Every domino on the board slides the same way. The dashed outline shows where it stops; tap again to drop it. Tap the Next domino to turn it (flat or standing). Then the bot plays the domino after.</li><li>Watch what you leave behind: a line one short of its total is a gift for the bot. Clear lines on your turns in a row for a combo. 10 dominoes each, then the higher score wins.</li></ol>
-<h3>More free daily puzzles</h3><ul class="sam"><li><a href="https://kiwisart.com/split/">Split<span>Cut the wheel. Match every piece.</span></a></li><li><a href="https://kiwisart.com/sixes/">Sixes<span>Pick the order. Place every tile.</span></a></li><li><a href="https://kiwisart.com/spokes/">Spokes<span>Place dominoes. Fill every spoke.</span></a></li><li><a href="https://kiwisart.com/ripple/">Ripple<span>Drop pebbles. Find the picture.</span></a></li><li><a href="https://kiwisart.com/balance/">Balance<span>Hang the weights. Balance the beams.</span></a></li><li><a href="https://kiwisart.com/linkup/">LinkUp<span>Guess the chain. Match the ends.</span></a></li></ul>
+<h3>More free daily puzzles</h3><ul class="sam"><li><a href="https://kiwisart.com/tally/">Tally<span>Place dominoes. Make it add up.</span></a></li><li><a href="https://kiwisart.com/overlap/">Tally Stack<span>Stack the dominoes. Make it add up.</span></a></li><li><a href="https://kiwisart.com/slide/">Tally Slide<span>Slide the board. Hit every total.</span></a></li><li><a href="https://kiwisart.com/split/">Split<span>Cut the wheel. Match every piece.</span></a></li><li><a href="https://kiwisart.com/sixes/">Sixes<span>Pick the order. Place every tile.</span></a></li><li><a href="https://kiwisart.com/spokes/">Spokes<span>Place dominoes. Fill every spoke.</span></a></li></ul>
 <p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>
 </section>
 <!-- /seo-about -->
@@ -1274,4 +1274,10 @@ window.__game={get S(){return S;},LV,DAY,openLevel};
 </script>
 <script src="/names.js"></script>
 <script src="/games/app.js"></script>
+<!-- famtiles: the other Tally games on the home screen -->
+<style>.wlx{text-decoration:none;background:var(--card,#fff);color:var(--ink,#141414)}.wlx.mk{background:#fff3c9!important;color:#141414!important;border-color:#141414!important}.wlx.vs{background:#d9e0ff!important;color:#141414!important;border-color:#141414!important}</style>
+<script>(function(){const T=[['/tally/','mk','🎲 Tally','The daily domino puzzle'],['/overlap/','mk','🧱 Tally Stack','Dominoes that overlap'],['/slide/','mk','↔️ Tally Slide','Slide the board']],box=document.getElementById('levels');if(!box)return;
+function add(){if(box.querySelector('.wlx'))return;T.forEach(([h,k,t,s])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;a.innerHTML='<span>'+t+'<small>'+s+'</small></span><span class="go">›</span>';a.addEventListener('click',()=>{try{if(window.gtag)gtag('event','select_game',{game:t,from:'family_tile'});}catch(e){}});box.appendChild(a);});}
+add();new MutationObserver(add).observe(box,{childList:true});})();</script>
+<!-- /famtiles -->
 </body></html>

@@ -282,7 +282,7 @@ body:not(.welcoming) .welcome{display:none}
 <h3>How to play</h3>
 <p>Goal: like Tally, place every domino so each row and column adds up to the number at its end.</p>
 <ol><li>Pick a domino from the tray, then tap a cell to drop it in. Tap it again to spin. You can drag too.</li><li>The twist: on a ◎ ringed square, two dominoes overlap, half on half. That square counts both numbers. It’s marked ×2 until both halves are there, then a green badge shows the sum, like 11 from 5+6.</li><li>Every other square holds one half. Grey dominoes are already in place. On Easy, one stacked square is done for you as an example.</li><li>Next to each total, −4 means that line still needs 4, and +2 means it’s 2 over.</li></ol>
-<h3>More free daily puzzles</h3><ul class="sam"><li><a href="https://kiwisart.com/slide/">Tally Slide<span>Slide the board. Hit every total.</span></a></li><li><a href="https://kiwisart.com/slideduel/">Tally Duel<span>Slide the board. Beat the bot.</span></a></li><li><a href="https://kiwisart.com/split/">Split<span>Cut the wheel. Match every piece.</span></a></li><li><a href="https://kiwisart.com/spokes/">Spokes<span>Place dominoes. Fill every spoke.</span></a></li><li><a href="https://kiwisart.com/linkup/">LinkUp<span>Guess the chain. Match the ends.</span></a></li><li><a href="https://kiwisart.com/balance/">Balance<span>Hang the weights. Balance the beams.</span></a></li></ul>
+<h3>More free daily puzzles</h3><ul class="sam"><li><a href="https://kiwisart.com/tally/">Tally<span>Place dominoes. Make it add up.</span></a></li><li><a href="https://kiwisart.com/slide/">Tally Slide<span>Slide the board. Hit every total.</span></a></li><li><a href="https://kiwisart.com/slideduel/">Tally Duel<span>Slide the board. Beat the bot.</span></a></li><li><a href="https://kiwisart.com/split/">Split<span>Cut the wheel. Match every piece.</span></a></li><li><a href="https://kiwisart.com/sixes/">Sixes<span>Pick the order. Place every tile.</span></a></li><li><a href="https://kiwisart.com/spokes/">Spokes<span>Place dominoes. Fill every spoke.</span></a></li></ul>
 <p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>
 </section>
 <!-- /seo-about -->
@@ -916,4 +916,10 @@ window.__game={get S(){return S;},LV,DAY,openLevel};
 </script>
 <script src="/names.js"></script>
 <script src="/games/app.js"></script>
+<!-- famtiles: the other Tally games on the home screen -->
+<style>.wlx{text-decoration:none;background:var(--card,#fff);color:var(--ink,#141414)}.wlx.mk{background:#fff3c9!important;color:#141414!important;border-color:#141414!important}.wlx.vs{background:#d9e0ff!important;color:#141414!important;border-color:#141414!important}</style>
+<script>(function(){const T=[['/tally/','mk','🎲 Tally','The daily domino puzzle'],['/slide/','mk','↔️ Tally Slide','Slide the board'],['/slideduel/','vs','⚔️ Tally Duel','Beat the bot or a friend']],box=document.getElementById('levels');if(!box)return;
+function add(){if(box.querySelector('.wlx'))return;T.forEach(([h,k,t,s])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;a.innerHTML='<span>'+t+'<small>'+s+'</small></span><span class="go">›</span>';a.addEventListener('click',()=>{try{if(window.gtag)gtag('event','select_game',{game:t,from:'family_tile'});}catch(e){}});box.appendChild(a);});}
+add();new MutationObserver(add).observe(box,{childList:true});})();</script>
+<!-- /famtiles -->
 </body></html>
