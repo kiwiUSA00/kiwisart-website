@@ -1,0 +1,16 @@
+/* Drop: generator and checker. Usage: node scripts/banks/drop.js check | fix
+   Rules as in drop/index.html: columns fill from the bottom, four in a row wins. You have K drops; after each one yellow drops in the
+   column on its next card (c). A puzzle has exactly one winning run of drops, and it takes all K. */
+const L=require('./lib.js'),FILE='drop/index.html';
+const start=p=>{const b=[];for(let c=0;c<p.W;c++){b.push([]);for(let r=0;r<p.H;r++)b[c].push(+p.b[c*p.H+r]);}return b;};
+const dH=(b,c)=>{let r=0;while(r<b[c].length&&b[c][r])r++;return r;};
+function four(b,c,r){const p=b[c][r],W=b.length,H=b[0].length;for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let n=1;for(let s=1;s<4;s++){const x=c+dx*s,y=r+dy*s;if(x<0||y<0||x>=W||y>=H||b[x][y]!==p)break;n++;}for(let s=1;s<4;s++){const x=c-dx*s,y=r-dy*s;if(x<0||y<0||x>=W||y>=H||b[x][y]!==p)break;n++;}if(n>=4)return true;}return false;}
+/* every winning run of drops: [[cols...]] */
+function wins(p,cap){const out=[],b=start(p);(function rec(mv){if(out.length>=cap)return;const i=mv.length;for(let c=0;c<p.W;c++){const r=dH(b,c);if(r>=p.H)continue;b[c][r]=1;if(four(b,c,r)){out.push(mv.concat(c));}else if(i+1<p.K&&i<p.c.length){const yc=p.c[i],yr=dH(b,yc);let lose=false;if(yr<p.H){b[yc][yr]=2;lose=four(b,yc,yr);}if(!lose)rec(mv.concat(c));if(yr<p.H)b[yc][yr]=0;}b[c][r]=0;if(out.length>=cap)return;}})([]);return out;}
+const anyFour=b=>{for(let c=0;c<b.length;c++)for(let r=0;r<b[0].length;r++)if(b[c][r]&&four(b,c,r))return true;return false;};
+function make(S,r,pc){const b=[];for(let c=0;c<S.W;c++)b.push(new Array(S.H).fill(0));const n=pc[0]+2*Math.floor(r()*((pc[1]-pc[0])/2+1));let who=1+Math.floor(r()*2);for(let i=0;i<n;i++){let c,g=0;do{c=Math.floor(r()*S.W);}while(g++<20&&dH(b,c)>=S.H-1);const h=dH(b,c);if(h>=S.H)return null;b[c][h]=who;who=3-who;}
+  if(anyFour(b))return null;const c=[];for(let i=0;i<S.K-1;i++)c.push(Math.floor(r()*S.W));const p={W:S.W,H:S.H,K:S.K,b:b.map(col=>col.join('')).join(''),c};const w=wins(p,2);if(w.length!==1||w[0].length!==S.K)return null;p.s=w[0];return p;}
+const mode=process.argv[2]||'check',B=L.read(FILE,'DROP');
+if(mode==='check'){for(const lv of L.LV){const cnt=f=>{const m={};B[lv].forEach(p=>{const v=f(p);m[v]=(m[v]||0)+1;});return JSON.stringify(m);};console.log(lv,B[lv].length,'different',new Set(B[lv].map(p=>JSON.stringify(p))).size,'WxH,K',cnt(p=>p.W+'x'+p.H+','+p.K),'cards',cnt(p=>p.c.length),'pieces',cnt(p=>[...p.b].filter(x=>x!=='0').length),'winning runs',cnt(p=>wins(p,5).length),'win takes',cnt(p=>(wins(p,1)[0]||[]).length),'stored answer wins',cnt(p=>wins(p,50).some(w=>w.join()===p.s.join())));}}
+else{const today=+(process.argv[3]||18);for(const lv of L.LV){const S=B[lv][0],pcs=B[lv].map(p=>[...p.b].filter(x=>x!=='0').length),pc=[Math.min(...pcs),Math.max(...pcs)],r=L.rng(120000+lv.length*37),seen=new Set();let rep=0,tries=0;
+    B[lv].forEach((p,i)=>{const k=p.b+'|'+p.c.join('');if(!seen.has(k)){seen.add(k);return;}if(i<=today)return;let q=null;while(!q){tries++;q=make({W:p.W,H:p.H,K:p.K},r,pc);if(q&&seen.has(q.b+'|'+q.c.join('')))q=null;}seen.add(q.b+'|'+q.c.join(''));B[lv][i]=q;rep++;});console.log(lv,'replaced',rep,'tries',tries,'different now',new Set(B[lv].map(p=>p.b+'|'+p.c.join(''))).size);}L.write(FILE,'DROP',B);}
