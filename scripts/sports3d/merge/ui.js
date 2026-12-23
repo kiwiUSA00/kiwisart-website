@@ -11,7 +11,9 @@ function save(){if(S.prac||S.st!=='play')return;const w=S.w;ls.set(keyOf(S.lv),{
 function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv),D=MG.day(seed,lv);S={lv,prac:!!prac,seed,D,st:sv&&sv.st==='done'?'done':'play',w:MG.start(D),sv};
   if(sv&&sv.st==='play'&&sv.w&&sv.w.b){const w=S.w,q=sv.w;w.b=q.b.map(o=>Object.assign({},o));w.t=q.t;w.score=q.score;w.idx=q.idx;w.last=Math.min(q.last,q.t-.6);w.big=q.big||0;w.merges=q.merges||0;w.id=q.id;}
   ph=S.st==='done'?'over':'play';aim=0;acc=0;warn=0;$('dayChip').textContent=(prac?'Practice · ':'')+D.C.t+(prac?'':' · #'+(DAY+1));showGame();scene();hud();ladder();firstHow(G.P0);
-  if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);else say('You v '+D.rival.name+'. Drag to aim, let go to drop. Same fruit merge.');}
+  if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);else say('You v '+D.rival.name+'. Drag to aim, let go to drop. Same fruit merge.');
+  /* the line of text and the fruit ladder are in place now, so size the picture again to fit what is left of the screen */
+  requestAnimationFrame(()=>{if(S&&X&&X.st.cam&&!isHome()){window.dispatchEvent(new Event('resize'));}});}
 function hud(){const w=S.w,done=S.st==='done'&&S.sv;$('gScore').textContent=num(done?S.sv.score:w.score);$('gNeed').textContent=num(S.D.rival.score);$('gRiv').textContent=S.D.rival.name;$('gDrops').textContent=done?S.sv.drops:w.idx;$('bRes').hidden=S.st==='play';
   const nx=S.st==='play'?S.D.seq[w.idx+1]:-1,box=$('mgNext');box.hidden=nx==null||nx<0;if(nx>=0){box.querySelector('i').style.background=COL[nx];box.querySelector('b').textContent=MG.FRUIT[nx].n;}}
 function ladder(){const big=S.st==='done'&&S.sv?S.sv.big:S.w.big,box=$('mgLad');box.innerHTML=MG.FRUIT.map((f,i)=>{const d=Math.round(9+f.r*13);return '<i class="'+(i<=Math.max(4,big)?'on':'')+'" style="width:'+d+'px;height:'+d+'px;background:'+COL[i]+'" title="'+f.n+'"></i>';}).join('');}

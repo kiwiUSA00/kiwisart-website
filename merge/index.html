@@ -293,7 +293,7 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 @media (prefers-reduced-motion: reduce){.rc.fxflip,.rc.fxwave,.fxf,.stk.bump,.gbump,.gdrop,.lvt.cur,.wstars span.on,.inbig{animation:none}}
 .inlv{font:800 .8rem/1 var(--body);color:#141414;opacity:.8}
 </style><style>/* 3D sports games: scene box, overlays and on-screen controls */
-.g3wrap{position:relative;width:min(100% - 16px,420px);margin:4px auto 0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#0b0d14}
+.g3wrap{position:relative;width:min(100vw - 16px,420px);margin:4px calc((100% - min(100vw - 16px,420px))/2) 0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#0b0d14}
 .g3cv{display:block;width:100%;touch-action:none}
 .g3big{position:absolute;left:0;right:0;top:20%;text-align:center;font:900 1.7rem/1.1 var(--body);color:#fff;-webkit-text-stroke:5px #1f7a3a;paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s;padding:0 8px}
 .g3big.on{opacity:1;transform:none}.g3big.no{-webkit-text-stroke-color:#b3261e}.g3big.blue{-webkit-text-stroke-color:#1f4fb8}
@@ -631,7 +631,9 @@ function save(){if(S.prac||S.st!=='play')return;const w=S.w;ls.set(keyOf(S.lv),{
 function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv),D=MG.day(seed,lv);S={lv,prac:!!prac,seed,D,st:sv&&sv.st==='done'?'done':'play',w:MG.start(D),sv};
   if(sv&&sv.st==='play'&&sv.w&&sv.w.b){const w=S.w,q=sv.w;w.b=q.b.map(o=>Object.assign({},o));w.t=q.t;w.score=q.score;w.idx=q.idx;w.last=Math.min(q.last,q.t-.6);w.big=q.big||0;w.merges=q.merges||0;w.id=q.id;}
   ph=S.st==='done'?'over':'play';aim=0;acc=0;warn=0;$('dayChip').textContent=(prac?'Practice · ':'')+D.C.t+(prac?'':' · #'+(DAY+1));showGame();scene();hud();ladder();firstHow(G.P0);
-  if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);else say('You v '+D.rival.name+'. Drag to aim, let go to drop. Same fruit merge.');}
+  if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);else say('You v '+D.rival.name+'. Drag to aim, let go to drop. Same fruit merge.');
+  /* the line of text and the fruit ladder are in place now, so size the picture again to fit what is left of the screen */
+  requestAnimationFrame(()=>{if(S&&X&&X.st.cam&&!isHome()){window.dispatchEvent(new Event('resize'));}});}
 function hud(){const w=S.w,done=S.st==='done'&&S.sv;$('gScore').textContent=num(done?S.sv.score:w.score);$('gNeed').textContent=num(S.D.rival.score);$('gRiv').textContent=S.D.rival.name;$('gDrops').textContent=done?S.sv.drops:w.idx;$('bRes').hidden=S.st==='play';
   const nx=S.st==='play'?S.D.seq[w.idx+1]:-1,box=$('mgNext');box.hidden=nx==null||nx<0;if(nx>=0){box.querySelector('i').style.background=COL[nx];box.querySelector('b').textContent=MG.FRUIT[nx].n;}}
 function ladder(){const big=S.st==='done'&&S.sv?S.sv.big:S.w.big,box=$('mgLad');box.innerHTML=MG.FRUIT.map((f,i)=>{const d=Math.round(9+f.r*13);return '<i class="'+(i<=Math.max(4,big)?'on':'')+'" style="width:'+d+'px;height:'+d+'px;background:'+COL[i]+'" title="'+f.n+'"></i>';}).join('');}
