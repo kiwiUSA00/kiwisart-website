@@ -6,7 +6,7 @@ let S=null,C3=null,ph='idle',acc=0,stepT=.2,shake=0,cdT=0;
 function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv),D=CO.day(seed,lv);
   S={lv,prac:!!prac,seed,D,st:sv&&sv.st==='done'?'done':'play',g:CO.start(D),secs:0,sv};acc=0;stepT=1/D.C.sps;ph=S.st==='done'?'over':'wait';
   $('dayChip').textContent=(prac?'Practice · ':'')+D.C.t+(prac?'':' · #'+(DAY+1));showGame();hud();scene();firstHow(G.P0);
-  if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);else say('You are the green snake, at the bottom. Swipe to set off: first to '+D.target+' apples beats '+D.name+'.');}
+  if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);else say('You are the green snake, at the bottom. Tap or swipe to set off: first to '+D.target+' apples beats '+D.name+'.');}
 function say(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
 function hud(){const g=S.g,sv=S.sv,done=S.st==='done'&&sv;$('gTime').textContent=fmt(Math.floor(S.secs));$('gYou').textContent=done?sv.a:g.s[0].score;$('gNeed').textContent=done?sv.b:g.s[1].score;$('gRiv').textContent=S.D.name;$('gTar').textContent=S.D.target;$('bRes').hidden=S.st==='play';}
 /* ---------- scene ---------- */
@@ -60,9 +60,13 @@ function shareTxt(){const sv=S.sv,D=S.D;return `Coil 🐍 ${S.prac?'practice':'#
 function turn(d){if(!S||S.st!=='play')return;const s=S.g.s[0];if(ph==='wait'){if(d===3)return;ph='play';acc=0;if(d!==(s.dir+2)%4)s.q=[d];say('First to '+S.D.target+' apples. Rocks, fences and snakes all bite.');SND.tone({f:520,f2:780,d:.1,g:.12});return;}
   if(ph!=='play')return;const last=s.q.length?s.q[s.q.length-1]:s.dir;if(d===last||d===(last+2)%4)return;if(s.q.length<2)s.q.push(d);}
 function bind(cv){let d0=null;
-  cv.addEventListener('pointerdown',e=>{if(!S||S.st!=='play')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}d0={x:e.clientX,y:e.clientY};});
-  cv.addEventListener('pointermove',e=>{if(!d0)return;e.preventDefault();const dx=e.clientX-d0.x,dy=e.clientY-d0.y;if(Math.hypot(dx,dy)<22)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy<0?1:3));d0={x:e.clientX,y:e.clientY};});
-  ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{d0=null;}));
+  cv.addEventListener('pointerdown',e=>{if(!S||S.st!=='play')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}d0={x:e.clientX,y:e.clientY,sw:false};});
+  cv.addEventListener('pointermove',e=>{if(!d0)return;e.preventDefault();const dx=e.clientX-d0.x,dy=e.clientY-d0.y;if(Math.hypot(dx,dy)<22)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy<0?1:3));d0={x:e.clientX,y:e.clientY,sw:true};});
+  /* a tap (no swipe) turns the snake toward where you tapped, as seen from its head */
+  cv.addEventListener('pointerup',e=>{if(d0&&!d0.sw&&S&&S.st==='play')tapTurn(e);d0=null;});cv.addEventListener('pointercancel',()=>{d0=null;});
+  function tapTurn(e){const s=S.g.s[0],r=cv.getBoundingClientRect();let hx=r.width/2,hy=r.height*.8;if(s.cells.length){const q=S3D.toScreen(P(s.cells[0],.4),C3.st.cam,cv);hx=q.x;hy=q.y;}const dx=e.clientX-r.left-hx,dy=e.clientY-r.top-hy,H=dx>0?0:2,V=dy<0?1:3,cur=s.q.length?s.q[s.q.length-1]:s.dir,ok=d=>d!==cur&&d!==(cur+2)%4;
+    let first=Math.abs(dx)>Math.abs(dy)?H:V,second=first===H?V:H;if(ph==='wait'){turn(first===3?(Math.abs(dx)>12?H:1):first);return;}
+    if(ok(first))turn(first);else if(ok(second)&&Math.abs(second===H?dx:dy)>10)turn(second);}
   document.querySelectorAll('#ctl [data-d]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();turn(+b.dataset.d);}));
   document.addEventListener('keydown',e=>{if(!S||S.st!=='play'||isHome()||anyModal()||e.metaKey||e.ctrlKey)return;const d={ArrowRight:0,ArrowUp:1,ArrowLeft:2,ArrowDown:3,d:0,w:1,a:2,s:3}[e.key];if(d!=null){e.preventDefault();turn(d);}});}
 bindShell();homeTiles();
