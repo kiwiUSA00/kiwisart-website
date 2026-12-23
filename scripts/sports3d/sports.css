@@ -63,3 +63,18 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
 /* Merge: next-fruit chip and the fruit ladder */
 .mgnext{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#141414;font:900 .74rem var(--body);pointer-events:none}.mgnext i{width:22px;height:22px;border-radius:50%;border:2px solid #141414;display:block}
 .mgladder{display:flex;gap:3px;justify-content:center;align-items:flex-end;width:100%}.mgladder i{flex:none;border-radius:50%;border:2px solid var(--ink);display:block;opacity:.35}.mgladder i.on{opacity:1}.mgladder i.goal{box-shadow:0 0 0 3px var(--gold)}
+/* Hive: the word being spelled, the progress bar, the found words */
+.hvword{position:absolute;left:8px;right:8px;top:8px;min-height:38px;display:flex;justify-content:center;align-items:center;gap:1px;padding:2px 10px;border-radius:12px;background:rgba(20,14,8,.55);pointer-events:none;font:900 1.45rem/1.2 var(--body);letter-spacing:.04em;color:#fff}
+.hvword b{font-weight:900}.hvword b.c{color:#ffd23f}.hvword i{font:700 .85rem var(--body);font-style:normal;opacity:.7;letter-spacing:0}.hvword:has(i:empty){display:none}
+.hvword.bad{animation:hvshake .4s}@keyframes hvshake{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.hvprog{position:relative;width:100%;height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:visible}.hvprog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f6c344,#f08a1c);transition:width .3s}
+.hvprog b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink)}.hvprog b.on{background:#2ecc71;box-shadow:0 0 0 2px var(--ink)}
+.hvfound{width:100%;height:56px;overflow-y:auto;align-content:flex-start;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font:700 .8rem var(--body);-webkit-overflow-scrolling:touch}
+.hvfound span{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}.hvfound span.pg{background:#ffd23f;color:#141414;font-weight:900}.hvfound span.bn{background:color-mix(in srgb,#7b61ff 22%,transparent)}.hvfound span.ms{opacity:.45;font-style:italic}.hvfound em{color:var(--mute);font-style:normal}
+.hvrow{display:flex;gap:8px;justify-content:center}.hvrow button{padding:5px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 .82rem var(--body);cursor:pointer}.hvrow button:disabled{opacity:.45}
+@media (max-height:680px){.hvfound{height:34px}.hvrow button{padding:3px 12px}}
+.hvfound.all{height:auto;max-height:104px}
+/* Pinball: chips on the picture and the three control buttons */
+.pbmult{position:absolute;left:8px;top:8px;padding:2px 10px;border-radius:999px;background:#9dff8a;color:#141414;font:900 .95rem var(--body);pointer-events:none}.pbmult:empty{display:none}
+.pbfeat{position:absolute;right:52px;left:auto;top:8px;max-width:62%;padding:3px 10px;border-radius:999px;background:rgba(20,20,30,.7);color:#ffd23f;font:800 .7rem var(--body);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbpad{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:8px;width:100%}.pbpad .g3btn{padding:12px 4px;font-size:.95rem}
