@@ -1,15 +1,13 @@
-/* Daily sets (kiwisart.com). Daily 5: Tally, Split, Sixes, LineUp and Tally Slide. Sports 5: five rotating sports.
+/* Daily sets (kiwisart.com). Daily 5: Tally, Split, Sixes, LineUp and Tally Slide. Sports 5: Posts, Pin, Archery, Biathlon, Darts.
    Any level counts, but only a solved puzzle (not a revealed one). One streak for finishing all five each day.
    Used by the games hub (KD5.card) and by the five game pages (a small "next game" bar). Progress lives in this browser. */
 (function(){
   const G=[{g:'tally',t:'Tally'},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'},{g:'lineup',t:'LineUp',pre:'kln1'},{g:'slide',t:'Tally Slide',n:'Slide',pre:'ktsl1'}];
-  /* Sports 5: five of the fourteen sports each day, rotating so every sport gets a turn. Any level counts. */
-  const SP=[{g:'pin',t:'Pin',pre:'kpg1'},{g:'penalty',t:'Penalty',pre:'kpen1'},{g:'spare',t:'Spare',pre:'kspr1'},{g:'darts',t:'Darts',pre:'kdrt1'},{g:'stones',t:'Stones',pre:'kstn1'},{g:'posts',t:'Posts',pre:'kpst2'},{g:'pinround',t:'Pin Round',n:'Round',pre:'kpnr1'},
-    {g:'archery',t:'Archery',pre:'karc1'},{g:'slalom',t:'Slalom',pre:'kslm1'},{g:'break',t:'Break',pre:'kbrk1'},{g:'skijump',t:'Ski Jump',pre:'kskj1'},{g:'sticky',t:'Sticky',pre:'kstk3'},{g:'bowls',t:'Bowls',pre:'kbwl1'},{g:'biathlon',t:'Biathlon',pre:'kbia1'}];
+  /* Sports 5 (Troy's pick, Dec 23 2026): Posts, Pin, Archery, Biathlon, Darts. Any level counts. */
+  const SP=[{g:'posts',t:'Posts',pre:'kpst2'},{g:'pin',t:'Pin',pre:'kpg1'},{g:'archery',t:'Archery',pre:'karc1'},{g:'biathlon',t:'Biathlon',pre:'kbia1'},{g:'darts',t:'Darts',pre:'kdrt1'}];
   SP.forEach(x=>x.any=1);
-  function sports(D){const n=SP.length,o=[];for(let i=0;i<5;i++)o.push(SP[(((D*5+i)%n)+n)%n]);return o;}
   const SETS=[{id:'d5',name:'Daily 5',sub:'today’s set',sk:'ka-d5',lead:'Five quick puzzles, one streak',url:'https://kiwisart.com/daily5/',games:()=>G},
-    {id:'s5',name:'Sports 5',sub:'today’s lineup',sk:'ka-s5',lead:'Five sports, new lineup daily',url:'https://kiwisart.com/games/',games:D=>sports(D)}];
+    {id:'s5',name:'Sports 5',sub:'today’s set',sk:'ka-s5',lead:'Five sports, one streak',url:'https://kiwisart.com/games/',games:()=>SP}];
   const setOf=id=>SETS.find(s=>s.id===id)||SETS[0];
   const LV=['easy','medium','hard','insane'],EM={easy:'🟩',medium:'🟨',hard:'🟧',insane:'🟥'};
   const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
