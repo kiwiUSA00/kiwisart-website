@@ -177,19 +177,18 @@ GAMES['puck'] = dict(dir='puck', path='puck/', name='Puck', img='puck.jpg?v=1', 
     chips=['Bank shots off the side rails beat a set keeper', 'Stay between the puck and your goal', 'The rival gets quicker on harder levels', 'A stuck puck gets nudged'])
 
 GAMES['crossing'] = dict(dir='crossing', path='crossing/', name='Crossing', img='crossing.jpg?v=1', kind='Free Daily Road-Crossing Game in 3D',
-    seo='Crossing – Free Daily Road and River Crossing Game in 3D', tag='Learn the traffic. Hop the gaps.', og='A new rush hour every day.',
-    desc='The classic road-crossing game remade in 3D. Hop a kiwi through lanes of traffic and across a river of logs, with the camera right behind you. The day’s traffic is the same for everyone and repeats, so you can learn its rhythm and beat today’s rival. Free, no sign-up.',
-    about='A daily 3D road and river crossing: learn the traffic, hop the gaps, beat the rival’s time. Free, no sign-up.',
-    goal='Get the kiwi across the set number of times, faster than today’s rival.',
+    seo='Crossing – Free Daily Road and River Crossing Game in 3D', tag='Walk the kiwi home.', og='A new walk home every day.',
+    desc='The classic road-crossing game remade in 3D as one long walk home through New Zealand back country. Hop a kiwi across roads, through mobs of sheep, over a railway, along driftwood and across stepping stones that sink, eating grubs for time off. The day’s course is the same for everyone. Free, no sign-up.',
+    about='A daily 3D walk home for a kiwi: roads, sheep, a railway, rivers and sinking stones, with grubs to eat for time off. Free, no sign-up.',
+    goal='Walk the kiwi all the way home faster than today’s rival. Each grub eaten takes two seconds off.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="52" y="104" width="156" height="28" fill="#34373d"/><rect x="52" y="136" width="156" height="28" fill="#2b86c9"/><rect x="70" y="110" width="40" height="16" rx="5" fill="#d62828"/><rect x="150" y="110" width="40" height="16" rx="5" fill="#f2c311"/><rect x="96" y="142" width="70" height="16" rx="8" fill="#9a6b3c"/><ellipse cx="128" cy="184" rx="17" ry="13" fill="#7a5230"/><circle cx="146" cy="174" r="8" fill="#8a6038"/><path d="M152 176 L176 186" stroke-linecap="round" fill="none"/></g>',
     mart='<g stroke="currentColor" stroke-width="4"><rect x="16" y="52" width="68" height="16" fill="#34373d"/><rect x="28" y="56" width="20" height="8" rx="3" fill="#d62828"/><ellipse cx="48" cy="84" rx="10" ry="8" fill="#7a5230"/><path d="M58 82 L72 88" stroke-linecap="round" fill="none"/></g>',
     cvlabel='A road and a river seen from behind a kiwi. Tap to hop forward, swipe to hop sideways or back.',
-    bar=bar('<div class="meter"><b id="gDone">0</b><span>Across</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div>'),
+    bar=bar('<div class="meter"><b id="gDone">0</b><span>Grubs</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div>'),
     overlay='', ctl='<div class="copad" role="group" aria-label="Hop"><button type="button" data-d="2" aria-label="Left">◀</button><button type="button" data-d="1" aria-label="Forward">▲</button><button type="button" data-d="3" aria-label="Back">▼</button><button type="button" data-d="0" aria-label="Right">▶</button></div>',
-    howtitle='Learn the traffic',
-    steps=[('👆', '<b>Tap</b> to hop forward. <b>Swipe</b> left, right or down to hop that way. The buttons and arrow keys work too'), ('🚗', 'On the road, stay out from under the <b>cars and trucks</b>'), ('🪵', 'On the river, hop onto the <b>logs</b>. They carry you sideways: get off before the edge'), ('🔁', 'The traffic <b>repeats</b>. A mishap costs 3 seconds and sends you back to the start of that crossing')],
-    chips=['The clock starts on your first hop', 'Watch a lane for a few seconds first', 'Trucks are longer than cars', 'Everyone gets the same traffic each day'])
-
+    howtitle='Walk the kiwi home',
+    steps=[('👆', '<b>Tap</b> to hop forward. <b>Swipe</b> left, right or down to hop that way. The buttons and arrow keys work too'), ('🚗', 'Dodge the <b>traffic</b> and the <b>sheep</b>. At the railway, wait when the lights flash'), ('🪵', 'Ride the <b>logs</b> across the river. <b>Stepping stones</b> wobble, then sink'), ('🐛', 'Each <b>grub</b> takes 2 seconds off your time. They sit in awkward places'), ('🚩', 'Every strip of grass is a <b>checkpoint</b>. A mishap costs 3 seconds and sends you back to the last one')],
+    chips=['The clock starts on your first hop', 'A grub is worth a short wait, not a mishap', 'A stone wobbles just before it sinks', 'Everyone gets the same course each day'])
 GAMES['sweep'] = dict(dir='sweep', path='sweep/', name='Sweep', img='sweep.jpg?v=1', kind='Free Daily 3D Minesweeper on a Cube',
     seo='Sweep – Free Daily 3D Minesweeper on a Cube, No Guessing', tag='A minefield on a cube. No guessing.', og='A new cube every day.',
     desc='The classic mine-clearing puzzle wrapped around a 3D cube. Turn the cube, read the numbers round its edges and corners, and clear every safe square faster than today’s rival. Every daily cube can be solved by logic alone: no guessing. Free, no sign-up.',
