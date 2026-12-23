@@ -751,7 +751,7 @@ function cond(){const kk=S.m.kicks[cur()],a=angOf(kk.a);const done=S.st!=='play'
   $('cond').innerHTML=`<em>🏟️ ${ven}</em>`+chips.map(t=>`<span class="${t.startsWith('🔥')?'hot':''}">${t}</span>`).join('');}
 /* ---------- the scene ---------- */
 function coachLine(){const c=$('coach');if(S.st!=='play'){c.textContent='';return;}const kk=S.m.kicks[cur()],o=fly(kk,S.m.turf,S.P,S.H,S.C,COACH,cur()),jx=o.x+coachJit(S.m,cur()),g=grade({...o,x:jx}),bl=BLUR[S.m.light];
-  c.innerHTML=`🧢 Coach expects: <b>${g.res}</b>${o.margin<0?'':o.low?'':Math.abs(jx)<.15?' · dead centre':` · ${Math.abs(jx).toFixed(1)} m ${jx>0?'right':'left'}`}${bl?` <span class="psbl">(bad light: ±${bl} m)</span>`:''}`;}
+  c.innerHTML=`🧢 Coach expects: <b>${g.res}</b>${o.margin<0?'':o.low?'':Math.abs(jx)<.15?' · dead center':` · ${Math.abs(jx).toFixed(1)} m ${jx>0?'right':'left'}`}${bl?` <span class="psbl">(bad light: ±${bl} m)</span>`:''}`;}
 /* ---------- ball flight ---------- */
 function kickNow(auto){if(!S||S.st!=='play'||anim||busy)return;startPlay();const k=S.ks.length,kk=S.m.kicks[k],P=S.P,H=S.H,C=S.C;
   const F=flightOf(k,P,H,C),r=F.r,ex=fly(kk,S.m.turf,P,H,C,COACH,k);anim=1;flash=null;render();$('bGo').disabled=true;

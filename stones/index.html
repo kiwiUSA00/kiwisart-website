@@ -747,14 +747,14 @@ $('bWatch').onclick=()=>{if(!S||S.st!=='rev'||anim)return;watchOn=true;const o=S
 function doHint(){if(anim||watchOn)return false;const th=SN.throwFor(tx,ty,turn,sweep);th.id='gh';const r=SN.play(board(),th,S.p.ice,true);
   ghost={key:aimKey(),path:r.path};render();say('The orange dashes show where this stone would really slide.',3000);return true;}
 /* ---------- text ---------- */
-function lineTxt(x){return Math.abs(x)<0.13?'centre':`${Math.abs(x)} ft ${x>0?'right':'left'}`;}
+function lineTxt(x){return Math.abs(x)<0.13?'center':`${Math.abs(x)} ft ${x>0?'right':'left'}`;}
 function weightTxt(y){const d=y-SN.TEE;return y>SN.BACK+2?'Takeout':y<SN.TEE-6.5?'Guard':Math.abs(d)<0.3?'Draw to tee':`Draw ${Math.abs(d)} ft ${d>0?'deep':'short'}`;}
 const RULETXT={draw:'Red draws to the button',hit:'Red hits your closest stone, else draws'};
 function ruleLine(){const R0=SN.RULES[S.lv.n];return `🔴 ${RULETXT[R0.rule]} · ${R0.sharp?'reads the ice':'plans for normal ice'}`;}
 function updateUI(rolling){hintMeter();const pl=S.st==='play',k=myN(),t=tally();
   $('sStone').textContent=`Stone ${Math.min(k+1,NS)}/${NS}`;$('sPts').textContent=`Score ${t.total}`;
   const o=endNow();$('sDots').innerHTML=Array.from({length:NS},(_,i)=>{const st=o.steps.find(s=>s.who==='me'&&s.k===i);return `<i class="${!st?'':st.star?'m':'c'}"></i>`;}).join('');
-  $('aV').textContent=lineTxt(tx).replace(' ft ','′ ').replace('centre','Centre');$('pV').textContent=weightTxt(ty);
+  $('aV').textContent=lineTxt(tx).replace(' ft ','′ ').replace('center','Center');$('pV').textContent=weightTxt(ty);
   $('bTurn').textContent=turn>0?'Curl ↱ right':'Curl ↰ left';$('bSweep').textContent=sweep?'🧹 Sweep: on':'🧹 Sweep: off';$('bSweep').setAttribute('aria-pressed',!!sweep);
   const busyNow=anim||watchOn||rolling===true;['aL','aR','pD','pU','bTurn','bSweep'].forEach(id=>$(id).disabled=!pl||busyNow||k>=NS);
   $('bThrow').disabled=!pl||busyNow||k>=NS;$('bThrow').style.display=S.st==='rev'?'none':'';$('bWatch').style.display=S.st==='rev'?'':'none';$('bWatch').disabled=busyNow;

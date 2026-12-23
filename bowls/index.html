@@ -752,14 +752,14 @@ $('bWatch').onclick=()=>{if(!S||S.st!=='rev'||anim)return;watchOn=true;const o=B
 function doHint(){if(anim||watchOn)return false;const th=thr([tx,ty,turn]);th.id='gh';const r=BW.play(board(),th,S.p.ice,true);
   ghost={key:aimKey(),path:r.path};render();say('The orange dashes show where this bowl would really run.',3000);return true;}
 /* ---------- text ---------- */
-function lineTxt(x){return Math.abs(x)<0.13?'centre':`${Math.abs(x)} ft ${x>0?'right':'left'}`;}
+function lineTxt(x){return Math.abs(x)<0.13?'center':`${Math.abs(x)} ft ${x>0?'right':'left'}`;}
 function weightTxt(y){const d=y-JY();return y>=BW.DRIVE?'Drive':Math.abs(d)<0.3?'Draw to jack':`Draw ${f1(d)} ft ${d>0?'long':'short'}`;}
 const RULETXT={draw:'Red draws to the jack',hit:'Red drives at your shot bowl when you hold, else draws'};
 function ruleLine(){const R0=BW.RULES[S.lv.n];return `🔴 ${RULETXT[R0.rule]} · ${R0.sharp?'reads the green':'plans for a normal green'}`;}
 function updateUI(rolling){hintMeter();const pl=S.st==='play',k=myN(),t=tally();
   $('sStone').textContent=`Bowl ${Math.min(k+1,NS)}/${NS}`;$('sPts').textContent=`Score ${t.total}`;
   const o=endNow();$('sDots').innerHTML=Array.from({length:NS},(_,i)=>{const st=o.steps.find(s=>s.who==='me'&&s.k===i);return `<i class="${!st?'':st.star?'m':'c'}"></i>`;}).join('');
-  $('aV').textContent=lineTxt(tx).replace(' ft ','′ ').replace('centre','Centre');$('pV').textContent=weightTxt(ty);
+  $('aV').textContent=lineTxt(tx).replace(' ft ','′ ').replace('center','Center');$('pV').textContent=weightTxt(ty);
   $('bTurn').innerHTML=turn>0?'Forehand · bends ←':'Backhand · bends →';
   const busyNow=anim||watchOn||rolling===true;['aL','aR','pD','pU','bTurn'].forEach(id=>$(id).disabled=!pl||busyNow||k>=NS);
   $('bThrow').disabled=!pl||busyNow||k>=NS;$('bThrow').style.display=S.st==='rev'?'none':'';$('bWatch').style.display=S.st==='rev'?'':'none';$('bWatch').disabled=busyNow;

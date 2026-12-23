@@ -123,7 +123,7 @@ G, Y, I, B, P = '#6cc36c', '#f6c344', '#fffdf6', '#5aa9ee', '#ee7aa9'
 
 RUN = dict(path='lineuprun/', name='LineUp Run', js='run.js', img='lineuprun.jpg?v=1', kind='Free Endless Word Guessing Game',
     seo='LineUp Run – Free Endless Word Guessing Game', tag='Solve a row. Earn the next.', og='One daily run, the same words for everyone.',
-    desc='An endless word run. Guess each five-letter row with colour clues, win guesses back when you solve it, and never repeat a letter in a column. One daily run. Free, no sign-up.',
+    desc='An endless word run. Guess each five-letter row with color clues, win guesses back when you solve it, and never repeat a letter in a column. One daily run. Free, no sign-up.',
     about='One run a day, the same words for everyone. Free, no sign-up.',
     goal='Solve as many rows as you can before your guesses run out.',
     logo=logo([[('R', G), ('U', G), ('N', G), ('', Y), ('', I)], [('', I), ('', I), ('', I), ('', I), ('', I)]], 'LineUp Run logo: a smiling kiwi above rows of letter tiles'), mcol=(G, G, Y),
@@ -178,7 +178,7 @@ LEVELS = dict(path='lineup/levels/', name='LineUp Levels', js='lvdefs.js+lvstars
     <button class="btn reveal" id="bGive" type="button">Reveal</button><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>
   <div class="lvrow"><div class="lvbar"><i id="lvFill"></i><u id="lvT3"></u><u id="lvT2"></u></div><span class="stk" id="gStreak" hidden></span></div>''',
     howtitle='Climb the ladder',
-    steps=[('👆', 'Tap a row and type a word'), ('🟩', 'Colours show how close that row is'), ('🚫', 'No letter twice in a column or box'), ('⭐', 'Fewer guesses earn more stars'), ('🔥', 'Two quick rows running wins a guess back')],
+    steps=[('👆', 'Tap a row and type a word'), ('🟩', 'Colors show how close that row is'), ('🚫', 'No letter twice in a column or box'), ('⭐', 'Fewer guesses earn more stars'), ('🔥', 'Two quick rows running wins a guess back')],
     chips=['Gold letters are given', 'Red = a repeated letter', '🎯 Ace = solved on the first guess', 'Clear a level to unlock the next', 'Every try is a new grid'],
     modals='''<div class="modal" id="mIntro"><div class="sheet center"><div class="inhead"><div class="inbig" id="inBig" aria-hidden="true"></div><div class="eyebrow" id="inNum" style="color:#141414">Level 1</div><h2 id="inName">Warm Up</h2><div class="inlv" id="inLv"></div></div>
   <p class="hi" id="inNew" style="font:700 1rem/1.4 var(--body);margin:0;text-align:center"></p><div class="hk" id="inChips" style="margin:0"></div><p class="wnext" id="inGoal"></p><button class="btn primary" id="bInGo" type="button">Start</button></div></div>

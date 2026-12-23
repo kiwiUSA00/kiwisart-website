@@ -236,7 +236,7 @@ body:not(.welcoming) .welcome{display:none}
 <h2 id="saT">About Spokes</h2>
 <p>A new domino puzzle every day. Free, no sign-up.</p>
 <h3>How to play</h3>
-<p>Goal: Fill the wheel with dominoes so every spoke (centre to edge) and every ring (around) adds up to its number.</p>
+<p>Goal: Fill the wheel with dominoes so every spoke (center to edge) and every ring (around) adds up to its number.</p>
 <ol><li>Pick a domino from the tray</li><li>Tap two cells side by side to place it</li><li>Make every spoke and ring hit its number</li></ol>
 <h3>More free daily puzzles</h3><ul class="sam"><li><a href="https://kiwisart.com/linkup/">LinkUp<span>Guess the chain. Match the ends.</span></a></li><li><a href="https://kiwisart.com/balance/">Balance<span>Hang the weights. Balance the beams.</span></a></li><li><a href="https://kiwisart.com/ripple/">Ripple<span>Drop pebbles. Find the picture.</span></a></li><li><a href="https://kiwisart.com/bounce/">Bounce<span>Flip the bumpers. Hit the total.</span></a></li><li><a href="https://kiwisart.com/crease/">Crease<span>Fold the strip. Hit every total.</span></a></li><li><a href="https://kiwisart.com/rain/">Rain<span>Build the skyline. Catch the rain.</span></a></li></ul>
 <p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>
@@ -260,7 +260,7 @@ body:not(.welcoming) .welcome{display:none}
     <button class="btn reveal" id="bReveal" type="button">Reveal</button>
   </div>
   <p class="status" id="msg" aria-live="polite"></p>
-  <div class="kw"><svg id="ksv" viewBox="-112 -112 224 224" role="application" aria-label="Wheel. Pick a domino, then tap two neighbouring empty cells."></svg></div>
+  <div class="kw"><svg id="ksv" viewBox="-112 -112 224 224" role="application" aria-label="Wheel. Pick a domino, then tap two neighboring empty cells."></svg></div>
   <div class="tray" id="tray" aria-label="Dominoes"></div>
   <div class="ktools"><button class="btn" id="bFlip" type="button">Flip ⇄</button><button class="btn" id="bClr" type="button">Clear</button></div>
 
@@ -276,9 +276,9 @@ body:not(.welcoming) .welcome{display:none}
     <span class="arrow">→</span>
     <div class="mt"><i style="background:#6cc36c">6</i></div>
   </div>
-  <p style="text-align:center;font-weight:800;color:var(--mute)">Each domino covers two neighbouring cells.</p>
+  <p style="text-align:center;font-weight:800;color:var(--mute)">Each domino covers two neighboring cells.</p>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}</style><style>.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style>
-  <p class="hi"><b>Goal:</b> Fill the wheel with dominoes so every spoke (centre to edge) and every ring (around) adds up to its number.</p>
+  <p class="hi"><b>Goal:</b> Fill the wheel with dominoes so every spoke (center to edge) and every ring (around) adds up to its number.</p>
   <ol class="hs"><li><span class="n">1</span><span class="e">🎲</span><span>Pick a domino from the tray</span></li><li><span class="n">2</span><span class="e">👆</span><span>Tap two cells side by side to place it</span></li><li><span class="n">3</span><span class="e">🎯</span><span>Make every spoke and ring hit its number</span></li></ol>
   <div class="hk"><span>Flip swaps a domino’s ends</span><span>Tap a placed domino to take it back</span><span>💡 Hint places one</span></div>
   <button class="btn primary" onclick="closeM('mHow')">Got it</button>
@@ -492,7 +492,7 @@ function updateUI(){hintMeter();const play=S.st==='play';$('bUndo').disabled=!pl
   if(!play){setMsg('');return;}
   const left=S.tray.length-S.pl.length;
   if(!left){setMsg('Every domino is placed, but not every spoke and ring adds up yet.','warn');return;}
-  setMsg(pend>=0?'Now tap a neighbouring empty cell for the second number.':(sel>=0?'Tap two neighbouring empty cells to place '+(flip?S.tray[sel][1]+'|'+S.tray[sel][0]:S.tray[sel][0]+'|'+S.tray[sel][1])+'. '+left+' to go.':'Pick a domino.'));}
+  setMsg(pend>=0?'Now tap a neighboring empty cell for the second number.':(sel>=0?'Tap two neighboring empty cells to place '+(flip?S.tray[sel][1]+'|'+S.tray[sel][0]:S.tray[sel][0]+'|'+S.tray[sel][1])+'. '+left+' to go.':'Pick a domino.'));}
 function winMist(){return S.moves;}
 function winSent(){return S.p.R+' rings · '+S.p.K+' spokes';}
 function shareText(){return `Spokes 🎡 #${DAY+1} ${S.lv.t}\n⏱ ${fmt(S.tot)} · 💡 ${S.hints} · 🁢 ${S.moves} moves\n${'🟩'.repeat(S.p.K)}\nThink you can beat me at Spokes? https://kiwisart.com/spokes/`;}

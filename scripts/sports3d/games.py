@@ -75,9 +75,9 @@ GAMES['darts'] = dict(dir='darts', path='darts/', name='Darts', img='darts.jpg?v
 
 GAMES['archery'] = dict(dir='archery', path='archery/', name='Archery', img='archery.jpg?v=1', kind='Free Daily Archery Game in 3D',
     seo='Archery – Free Daily Archery Game in 3D', tag='Draw. Settle. Read the wind.', og='A new wind every day.',
-    desc='A daily 3D archery game. Shoot three ends of three arrows at 30, 50, 70 or 90 metres. Draw the bow, let the sight settle and loose before your arm tires, while a cross wind carries every arrow. Read the flags, aim off and score out of 90. Free, no sign-up.',
+    desc='A daily 3D archery game. Shoot three ends of three arrows at 30, 50, 70 or 90 meters. Draw the bow, let the sight settle and loose before your arm tires, while a cross wind carries every arrow. Read the flags, aim off and score out of 90. Free, no sign-up.',
     about='A daily archery round in 3D: nine arrows, a bow arm that tires, and one wind to work out. Free, no sign-up.',
-    goal='Outscore today’s rival over nine arrows each. The gold centre is worth 10.',
+    goal='Outscore today’s rival over nine arrows each. The gold center is worth 10.',
     art='<g stroke="#141414" stroke-width="4"><circle cx="118" cy="150" r="46" fill="#f4f4f0"/><circle cx="118" cy="150" r="36" fill="#1c1c1c"/><circle cx="118" cy="150" r="26" fill="#3fb4d4"/><circle cx="118" cy="150" r="16" fill="#e23b3b"/><circle cx="118" cy="150" r="7" fill="#ffd83d"/><path d="M206 92 L124 146" stroke-linecap="round" stroke-width="5"/><path d="M206 92 l4 16 M206 92 l-16 2" stroke-linecap="round"/></g>',
     mart='<g stroke="currentColor" stroke-width="4"><circle cx="50" cy="72" r="22" fill="#f4f4f0"/><circle cx="50" cy="72" r="14" fill="#3fb4d4"/><circle cx="50" cy="72" r="6" fill="#ffd83d"/></g>',
     cvlabel='An archery field seen from beside the archer. Drag to move the sight, hold the button to draw and let go to loose.',
@@ -214,5 +214,5 @@ GAMES['tiles'] = dict(dir='tiles', path='tiles/', name='Tiles', img='tiles.jpg?v
     bar=bar('<div class="meter"><b id="gDone">0</b><span>Pairs left</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div>'),
     overlay='', ctl='<div class="copad swpad" role="group" aria-label="Tools"><button type="button" id="bUndo">↩ Undo</button><button type="button" id="bHint">💡 Hint</button><button type="button" id="bShuf">🔀 Shuffle</button></div>',
     howtitle='Clear the stack',
-    steps=[('👆', '<b>Tap two tiles that match</b>: same number, same colour and shape'), ('🔓', 'A tile is <b>free</b> when nothing sits on it and its left or right side is open. Blocked tiles look darker'), ('🔄', '<b>Drag</b> to look round the stack and see how the layers sit'), ('💡', 'Undo is free. A hint costs 5 seconds and a shuffle 10')],
+    steps=[('👆', '<b>Tap two tiles that match</b>: same number, same color and shape'), ('🔓', 'A tile is <b>free</b> when nothing sits on it and its left or right side is open. Blocked tiles look darker'), ('🔄', '<b>Drag</b> to look round the stack and see how the layers sit'), ('💡', 'Undo is free. A hint costs 5 seconds and a shuffle 10')],
     chips=['Every deal can be cleared', 'Clear the top and the long rows first', 'The clock starts on your first tap', 'Darker tiles are blocked'])

@@ -663,7 +663,7 @@ document.addEventListener('pointerup', e => {
   // taps
   if (d.src === 'tray'){ sel = sel === d.v ? 0 : d.v; render(); setStatus(sel ? `Weight ${sel} picked. Tap an empty hook to hang it.` : 'Pick a weight, then tap a hook.'); return; }
   if (d.src === 'slot'){
-    if (fixed[d.s]){ setStatus('Grey weights are fixed in place.'); return; }
+    if (fixed[d.s]){ setStatus('Gray weights are fixed in place.'); return; }
     beginTimer(); snapshot();
     if (sel){ const v = sel; placeValue(v, d.s); sel = 0; afterMove(`Weight ${v} hung; weight ${d.v} went back to the basket.`); }
     else { S.cur[d.s] = 0; afterMove(`Weight ${d.v} is back in the basket.`); }

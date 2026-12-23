@@ -831,7 +831,7 @@ $('wFill').onclick=wFill;
 $('wClear').onclick=()=>{for(let r=0;r<W.n;r++)for(let c=0;c<W.n;c++)if(!isDiag(r,c))W.rows[r][c]='';W.sel=0;wUnlock();wIdeasClear();wRender();};
 document.querySelectorAll('#segWSize button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segWSize button').forEach(x=>x.setAttribute('aria-pressed',x===b));W.n=+b.dataset.n;$('wSecret').value=$('wSecret').value.slice(0,W.n);wReset();});
 const GIVW={easy:2,normal:1,hard:0},HINTW={4:2,5:3};
-const LVNOTEW={easy:'Two letters in each row start in place.',normal:'One letter in each row starts in place.',hard:'No letters start in place. Colour clues only.'};
+const LVNOTEW={easy:'Two letters in each row start in place.',normal:'One letter in each row starts in place.',hard:'No letters start in place. Color clues only.'};
 function wCheckIt(){const n=W.n;W.order=[];for(let r=0;r<n;r++)W.order.push([...Array(n).keys()].filter(c=>!isDiag(r,c)).sort(()=>Math.random()-.5));
   wSetLevel(W.level||'normal');wRender();
   $('wMsg').className='msg ok';$('wMsg').textContent='✓ Ready to send.';$('wKb').hidden=true;$('wSugg').innerHTML='';
@@ -1083,7 +1083,7 @@ function vsRender(){const g=VS;if(!g)return;const me=g.me;if(me)lsS('ka-vs','1')
   $('vsRally').hidden=g.game!=='rally';$('vsVolley').hidden=g.game!=='volley';$('vsShow').hidden=g.game!=='showdown';
   if(g.game==='rally')rallyRender();else if(g.game==='showdown')showRender();else volleyRender();
   vsEndRender();vsNotifyRender();
-  $('vsHow').textContent=g.game==='showdown'?'How it works: there are five hidden words, one per row, and no letter repeats in a column. On your turn, tap a row and guess a word. Everyone sees the colours: green = right letter, right spot; yellow = in that row’s word elsewhere. Each new green square becomes yours (+1), and solving a whole row adds +3. Most points when every row is solved wins.':g.game==='rally'?'How it works: on your turn, place one domino. Rows and columns can’t go over their number, and a full line must hit it exactly. You score the pips you place, plus the line’s number when you finish a row or column. Two passes in a row end the game; dominoes left in your hand count against you.':
+  $('vsHow').textContent=g.game==='showdown'?'How it works: there are five hidden words, one per row, and no letter repeats in a column. On your turn, tap a row and guess a word. Everyone sees the colors: green = right letter, right spot; yellow = in that row’s word elsewhere. Each new green square becomes yours (+1), and solving a whole row adds +3. Most points when every row is solved wins.':g.game==='rally'?'How it works: on your turn, place one domino. Rows and columns can’t go over their number, and a full line must hit it exactly. You score the pips you place, plus the line’s number when you finish a row or column. Two passes in a row end the game; dominoes left in your hand count against you.':
     'How it works: make a LineUp for your friend and solve theirs. In each volley, the quicker solver (each hint adds 30 seconds) wins the point. First to 3 points, or the most after 5 volleys.';}
 async function vsInvite(){const g=VS,url=vsLink(g.code),nm=savedName()||'A friend',em=VEM[g.game]||'🎲';
   const joined=g.joined,o=vsName(vsOpp());

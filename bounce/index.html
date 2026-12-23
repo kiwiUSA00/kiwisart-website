@@ -485,7 +485,7 @@ function updateUI(){hintMeter();const play=S.st==='play';
   if(S.st==='rev'&&S.viewMine){setMsg('Your bumpers when you revealed. Red ones were the wrong way.');return;}
   if(S.st==='rev'){setMsg('Revealed: launch path shown.'+(S.mine?' Tap My board to compare.':''));if(!trail){trail=simulate();trail.ok=true;render();}return;}
   if(!play){if(!trail){trail=simulate();trail.ok=true;render();}setMsg('');return;}
-  if(!S.ln)setMsg(`Tap blue bumpers to flip them. Purple deflectors bounce the ball off their coloured side only. Collect exactly ${S.p.t} and drop into the ⛳.`);
+  if(!S.ln)setMsg(`Tap blue bumpers to flip them. Purple deflectors bounce the ball off their colored side only. Collect exactly ${S.p.t} and drop into the ⛳.`);
   else if(!trail)setMsg('Launch again when you’re ready.');}
 function winMist(){return S.ln;}
 function winSent(){return S.ln===1?'First launch: hole in one!':'Sunk it in '+S.ln+' launches.';}

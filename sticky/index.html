@@ -577,7 +577,7 @@ function clueFor(b,field,style,pr,out,c1,c2,c3,len,k,tough){const sk=b[style];le
   const strength=tough?(c1<.75?1:c1<.95?2:3):(c1<.6?1:c1<.9?2:3);
   if(strength===1&&c2<.25)lvl=clamp(lvl+(c3<.5?-1:1),0,2);   // weak clues can mislead a little
   const T=[[['Looked a little uneasy.','Not quite sure of that one.'],['Played and missed.','Beaten outside off.','Late on that shot.','Nearly edged it.'],[`Completely deceived by the ${SN[style]}!`,`All at sea against ${SN[style]}.`]],
-           [['Fair enough.','Nothing in it.'],['Solid enough in defence.','Watchful.'],[`Reads the ${SN[style]}, but has to work at it.`]],
+           [['Fair enough.','Nothing in it.'],['Solid enough in defense.','Watchful.'],[`Reads the ${SN[style]}, but has to work at it.`]],
            [['Looked settled.','Untroubled.'],['Picked the length early.','Comfortably defended.','Right behind the line.'],[`Totally at home against ${SN[style]}.`,`Owns the ${SN[style]} bowling.`]]];
   const txt=[pickOf(T[lvl][strength-1],c3)];let tone=lvl===0?'bad':lvl===2?'good':'mid';
   const fit=fieldFit(b,field,style,pr),NEAR={slips:'Edged, just short of the slips.',legtrap:'Fended the short one, just over short leg.',closein:'Bat-pad, just out of reach.',bait:'Took the bait: lofted it, just over the deep fielder.',sweeper:'Getting restless. Wants to break free.'};
