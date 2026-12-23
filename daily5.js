@@ -1,8 +1,16 @@
-/* Daily 5 (kiwisart.com): Tally, Split, Sixes, LineUp and Tally Slide.
+/* Daily sets (kiwisart.com). Daily 5: Tally, Split, Sixes, LineUp and Tally Slide. Sports 5: five rotating sports.
    Any level counts, but only a solved puzzle (not a revealed one). One streak for finishing all five each day.
    Used by the games hub (KD5.card) and by the five game pages (a small "next game" bar). Progress lives in this browser. */
 (function(){
   const G=[{g:'tally',t:'Tally'},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'},{g:'lineup',t:'LineUp',pre:'kln1'},{g:'slide',t:'Tally Slide',n:'Slide',pre:'ktsl1'}];
+  /* Sports 5: five of the fourteen sports each day, rotating so every sport gets a turn. Any level counts. */
+  const SP=[{g:'pin',t:'Pin',pre:'kpg1'},{g:'penalty',t:'Penalty',pre:'kpen1'},{g:'spare',t:'Spare',pre:'kspr1'},{g:'darts',t:'Darts',pre:'kdrt1'},{g:'stones',t:'Stones',pre:'kstn1'},{g:'posts',t:'Posts',pre:'kpst2'},{g:'pinround',t:'Pin Round',n:'Round',pre:'kpnr1'},
+    {g:'archery',t:'Archery',pre:'karc1'},{g:'slalom',t:'Slalom',pre:'kslm1'},{g:'break',t:'Break',pre:'kbrk1'},{g:'skijump',t:'Ski Jump',pre:'kskj1'},{g:'sticky',t:'Sticky',pre:'kstk3'},{g:'bowls',t:'Bowls',pre:'kbwl1'},{g:'biathlon',t:'Biathlon',pre:'kbia1'}];
+  SP.forEach(x=>x.any=1);
+  function sports(D){const n=SP.length,o=[];for(let i=0;i<5;i++)o.push(SP[(((D*5+i)%n)+n)%n]);return o;}
+  const SETS=[{id:'d5',name:'Daily 5',sub:'today’s set',sk:'ka-d5',lead:'Five quick puzzles, one streak',url:'https://kiwisart.com/daily5/',games:()=>G},
+    {id:'s5',name:'Sports 5',sub:'today’s lineup',sk:'ka-s5',lead:'Five sports, new lineup daily',url:'https://kiwisart.com/games/',games:D=>sports(D)}];
+  const setOf=id=>SETS.find(s=>s.id===id)||SETS[0];
   const LV=['easy','medium','hard','insane'],EM={easy:'🟩',medium:'🟨',hard:'🟧',insane:'🟥'};
   const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
   const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
@@ -11,27 +19,29 @@
   function ymd(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;}
   // levels of one game solved today (revealed puzzles don't count)
   function solved(x){const D=day(),out=[];
+    if(x.any){const p=`${x.pre}-${D}-`;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(p)===0){const v=get(k);if(v&&v.st==='done')out.push(k.slice(p.length));}}}catch(e){}return out;}
     for(const l of LV){let ok=false;
       if(x.g==='tally'){const k=`${ymd()}:${l}-0`,t=(get('hd-times')||{})[k],r=(get('hd-run')||{})[k];ok=!!((t&&t.best)||(r&&r.solved));}
       else if(x.g==='split'){const s=get(`ks1-${D}-${l}`);ok=!!(s&&s.done&&!s.done.revealed);}
       else{const s=get(`${x.pre}-${D}-${l}`);ok=!!(s&&s.st==='done');}
       if(ok)out.push(l);}
     return out;}
-  function state(){const D=day(),rows=G.map(x=>{const lv=solved(x);return {g:x.g,t:x.t,n:x.n||x.t,href:'/'+x.g+'/',lv,done:lv.length>0};});
-    const n=rows.filter(r=>r.done).length,all=n===G.length;
+  function state(id){const D=day(),S=setOf(id),rows=S.games(D).map(x=>{const lv=solved(x);return {g:x.g,t:x.t,n:x.n||x.t,href:'/'+x.g+'/',lv,done:lv.length>0};});
+    const n=rows.filter(r=>r.done).length,all=n===rows.length;
     // streak: consecutive days with all five solved
-    const s=get('ka-d5')||{last:-1e9,n:0,best:0};
-    if(all&&s.last!==D){s.n=s.last===D-1?s.n+1:1;s.best=Math.max(s.best||0,s.n);s.last=D;put('ka-d5',s);}
+    const s=get(S.sk)||{last:-1e9,n:0,best:0};
+    if(all&&s.last!==D){s.n=s.last===D-1?s.n+1:1;s.best=Math.max(s.best||0,s.n);s.last=D;put(S.sk,s);}
     const streak=s.last>=D-1?s.n:0;
-    return {day:D,rows,n,all,streak,best:s.best||0,next:rows.find(r=>!r.done)||null};}
+    return {id:S.id,set:S,day:D,rows,n,all,streak,best:s.best||0,next:rows.find(r=>!r.done)||null};}
   // e.g. "🟩🟨⬜⬜ Tally": one square per level (Easy, Medium, Hard, Insane), coloured when solved today
-  const ICO={tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️'};
+  const ICO={tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿'};
   function shareText(st){const n=new Date(),dt=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const head=st.all?`✅ All 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`:`${st.n} of 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`;
-    return `🥝 Kiwi Daily 5 · ${dt}\n${head}\n\n`+st.rows.map(r=>(r.g==='slide'?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
-      '\n\n🟩 Easy 🟨 Medium 🟧 Hard 🟥 Insane\nCan you do all five? https://kiwisart.com/daily5/';}
+    const sp=st.id!=='d5';
+    return `🥝 Kiwi ${st.set.name} · ${dt}\n${head}\n\n`+st.rows.map(r=>(sp||r.g==='slide'?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
+      (sp?'\n\n':'\n\n🟩 Easy 🟨 Medium 🟧 Hard 🟥 Insane\n')+'Can you do all five? '+st.set.url;}
   function toast(t){const d=document.createElement('div');d.className='d5toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
-  async function share(st){const txt=shareText(st);try{if(window.gtag)gtag('event','daily5_share',{streak:st.streak});}catch(e){}
+  async function share(st){const txt=shareText(st);try{if(window.gtag)gtag('event','daily5_share',{streak:st.streak,set:st.id});}catch(e){}
     try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
     try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it anywhere!');}catch(e){toast('Could not copy');}}
   const css=`.d5{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:14px 12px 12px;border:2px solid #141414;border-radius:20px;box-shadow:var(--shadow,0 4px 0 #141414);color:#fff;
@@ -65,34 +75,48 @@
 .d5bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 0 rgba(20,20,20,.3)}.d5bar .dots{letter-spacing:1px}
 .d5bar a,.d5bar button{flex:none;border:2px solid #141414;border-radius:999px;padding:6px 12px;font:900 .82rem var(--body,system-ui);background:#fff;color:#141414;text-decoration:none;cursor:pointer}
 .d5bar .x{background:transparent;border:0;color:#fff;padding:4px 8px;font-size:1rem}
-.d5toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:1001}`;
+.d5toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:1001}
+.d5tabs{display:flex;gap:6px;margin:-4px 0 0}
+.d5tab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:4px 10px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:rgba(20,20,20,.22);color:#fff;font:900 .86rem var(--body,system-ui);cursor:pointer}
+.d5tab i{font:900 .7rem var(--body,system-ui);font-style:normal;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.28)}
+.d5tab.on{background:#fff;color:#141414;border-color:#141414;box-shadow:0 3px 0 #141414}.d5tab.on i{background:#141414;color:#fff}
+.d5tab.ok i{background:#2ecc71;color:#0d3b1f}
+.d5.s5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#12b886 0%,#1c9cf0 55%,#5b5bf0 100%)}
+.d5f .btn.sm{padding:4px 12px;background:transparent;color:#fff;border-color:rgba(255,255,255,.7);box-shadow:none}
+.d5bar.s5{background:linear-gradient(135deg,#12b886,#1c9cf0 55%,#5b5bf0)}`;
   function addCss(){if(document.getElementById('d5css'))return;const s=document.createElement('style');s.id='d5css';s.textContent=css;document.head.appendChild(s);}
   // the hub card: each tile wears its game's own artwork from the hub
   function art(g){const f=document.querySelector(`a.game.${g} .art .fig`);if(!f)return '';const c=f.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return c.outerHTML;}
-  let celebrated=false;
-  function card(box,opt){if(!box)return;addCss();const st=state(),o=opt||{};
-    const tiles=st.rows.map(r=>{const nx=st.next&&st.next.g===r.g;return `<a class="d5t ${r.g}${r.done?' done':''}${nx?' nx':''}" href="${r.href}" aria-label="${esc(r.t)}${r.done?', solved today':nx?', play next':''}"><div class="art">${art(r.g)}</div><span class="nm">${esc(r.n)}</span>${r.done?'<b class="ck" aria-hidden="true">✓</b>':''}${nx?'<em class="nxt">NEXT</em>':''}</a>`;}).join('');
+  const celebrated={};
+  /* which set the hub card shows: the one you picked this visit, else the first one not finished today */
+  function pickSet(){let id=null;try{id=sessionStorage.getItem('ka-set');}catch(e){}if(id&&SETS.some(s=>s.id===id))return id;const open=SETS.find(s=>!state(s.id).all);return (open||SETS[0]).id;}
+  function card(box,opt,force){if(!box)return;addCss();const o=opt||{},id=force||pickSet(),st=state(id),S=st.set;
+    const tabs=SETS.map(x=>{const t=x.id===id?st:state(x.id);return `<button type="button" role="tab" aria-selected="${x.id===id}" class="d5tab${x.id===id?' on':''}${t.all?' ok':''}" data-set="${x.id}">${esc(x.name)}<i>${t.all?'✓':t.n+'/5'}</i></button>`;}).join('');
+    const tiles=st.rows.map(r=>{const nx=st.next&&st.next.g===r.g;return `<a class="d5t ${r.g}${r.done?' done':''}${nx?' nx':''}" href="${r.href}" aria-label="${esc(r.t)}${r.done?', done today':nx?', play next':''}"><div class="art">${art(r.g)}</div><span class="nm">${esc(r.n)}</span>${r.done?'<b class="ck" aria-hidden="true">✓</b>':''}${nx?'<em class="nxt">NEXT</em>':''}</a>`;}).join('');
     const prog=st.rows.map(r=>`<i${r.done?' class="on"':''}></i>`).join('');
-    const stk=`<div class="d5st${st.streak?'':' zero'}" title="Days in a row with all five solved"><span class="fl">🔥</span><span>${st.streak}<small> day${st.streak===1?'':'s'}</small></span></div>`;
-    const foot=st.all?`<span>All five done! ${o.others?`+ ${o.others} more today`:'See you tomorrow.'}</span><button class="btn" type="button" id="d5Share">Share ↗</button>`
-      :`<span>${st.n?`${st.n} of 5 done`:'Five quick puzzles, one streak'}${o.others?` · + ${o.others} more`:''}</span><a class="btn" href="${st.next.href}">${st.n?'Next':'Play'}: ${esc(st.next.t)} ›</a>`;
-    box.innerHTML=`<div class="d5${st.all?' all':''}"><div class="d5top"><div class="d5ttl"><b>Daily 5</b><span>#${st.day+1} · today’s set</span></div>${stk}</div><div class="d5prog" aria-hidden="true">${prog}</div><div class="d5g">${tiles}</div><div class="d5f">${foot}</div></div>`;
-    const b=document.getElementById('d5Share');if(b)b.onclick=()=>share(state());
-    // a little confetti the first time the hub sees all five done today
-    const seen=get('ka-d5-cel');if(st.all&&!celebrated&&seen!==st.day){celebrated=true;put('ka-d5-cel',st.day);const d=box.querySelector('.d5'),cols=['#ffd23f','#fff','#ff5f7e','#7b61ff','#2ecc71'];
+    const stk=`<div class="d5st${st.streak?'':' zero'}" title="Days in a row with all five done"><span class="fl">🔥</span><span>${st.streak}<small> day${st.streak===1?'':'s'}</small></span></div>`;
+    const other=SETS.find(x=>x.id!==id&&!state(x.id).all);
+    const foot=st.all?`<span>All five done!${other?'':o.others?` + ${o.others} more today`:' See you tomorrow.'}</span><button class="btn sm" type="button" id="d5Share">Share ↗</button>${other?`<button class="btn" type="button" data-set="${other.id}">Next: ${esc(other.name)} ›</button>`:''}`
+      :`<span>${st.n?`${st.n} of 5 done`:S.lead}${o.others&&id==='d5'?` · + ${o.others} more`:''}</span><a class="btn" href="${st.next.href}">${st.n?'Next':'Play'}: ${esc(st.next.t)} ›</a>`;
+    box.innerHTML=`<div class="d5 ${id}${st.all?' all':''}"><div class="d5tabs" role="tablist" aria-label="Today’s sets">${tabs}</div><div class="d5top"><div class="d5ttl"><b>${esc(S.name)}</b><span>#${st.day+1} · ${S.sub}</span></div>${stk}</div><div class="d5prog" aria-hidden="true">${prog}</div><div class="d5g">${tiles}</div><div class="d5f">${foot}</div></div>`;
+    box.setAttribute('aria-label',S.name);
+    const b=document.getElementById('d5Share');if(b)b.onclick=()=>share(state(id));
+    box.querySelectorAll('[data-set]').forEach(t=>t.onclick=()=>{const v=t.getAttribute('data-set');try{sessionStorage.setItem('ka-set',v);}catch(e){}try{if(window.gtag)gtag('event','hub_set',{set:v});}catch(e){}card(box,o);});
+    // a little confetti the first time the hub sees a set finished today
+    const ck='ka-'+id+'-cel',seen=get(ck);if(st.all&&!celebrated[id]&&seen!==st.day){celebrated[id]=true;put(ck,st.day);const d=box.querySelector('.d5'),cols=['#ffd23f','#fff','#ff5f7e','#7b61ff','#2ecc71'];
       for(let k=0;k<22;k++){const c=document.createElement('i');c.className='cf';c.style.left=(4+Math.random()*92)+'%';c.style.background=cols[k%cols.length];c.style.animationDelay=(Math.random()*0.6)+'s';d.appendChild(c);}}}
-  // the bar on the five game pages: appears once this game is solved today
-  function bar(){const me=location.pathname.split('/')[1];if(!G.some(x=>x.g===me))return;addCss();
-    let shown=false,closed=false,sig='';const mine=()=>solved(G.find(x=>x.g===me)).length>0;const was=mine();
-    function draw(){const st=state(),s=st.n+'|'+st.all;if(closed||!mine()){const e=document.getElementById('d5Bar');if(e)e.remove();return;}
+  // the bar on a game page that is in one of today's sets: appears once this game is done today, and points at the next one
+  function bar(){const me=location.pathname.split('/')[1],D=day(),S=SETS.find(x=>x.games(D).some(y=>y.g===me));if(!S)return;addCss();const X=S.games(D).find(y=>y.g===me);
+    let shown=false,closed=false,sig='';const mine=()=>solved(X).length>0;const was=mine();
+    function draw(){const st=state(S.id),s=st.n+'|'+st.all;if(closed||!mine()){const e=document.getElementById('d5Bar');if(e)e.remove();return;}
       if(!shown&&was&&st.all)return;/* finished earlier: don't nag on a revisit */
       if(s===sig&&document.getElementById('d5Bar'))return;sig=s;shown=true;let e=document.getElementById('d5Bar');
-      if(!e){e=document.createElement('div');e.id='d5Bar';e.className='d5bar';e.setAttribute('role','status');document.body.appendChild(e);}
+      if(!e){e=document.createElement('div');e.id='d5Bar';e.className='d5bar '+S.id;e.setAttribute('role','status');document.body.appendChild(e);}
       const dots=st.rows.map(r=>r.done?'●':'○').join('');
-      e.innerHTML=st.all?`<span class="t">Daily 5 done!${st.streak>1?' 🔥 '+st.streak:''}</span><button type="button" class="sh">Share</button><button type="button" class="x" aria-label="Close">✕</button>`
-        :`<span class="t">Daily 5 <span class="dots">${dots}</span></span><a href="${st.next.href}">Next: ${esc(st.next.t)} ›</a><button type="button" class="x" aria-label="Close">✕</button>`;
-      e.querySelector('.x').onclick=()=>{closed=true;e.remove();};const sh=e.querySelector('.sh');if(sh)sh.onclick=()=>share(state());}
+      e.innerHTML=st.all?`<span class="t">${esc(S.name)} done!${st.streak>1?' 🔥 '+st.streak:''}</span><button type="button" class="sh">Share</button><button type="button" class="x" aria-label="Close">✕</button>`
+        :`<span class="t">${esc(S.name)} <span class="dots">${dots}</span></span><a href="${st.next.href}">Next: ${esc(st.next.t)} ›</a><button type="button" class="x" aria-label="Close">✕</button>`;
+      e.querySelector('.x').onclick=()=>{closed=true;e.remove();};const sh=e.querySelector('.sh');if(sh)sh.onclick=()=>share(state(S.id));}
     draw();setInterval(draw,1500);}
-  window.KD5={state,card,bar,shareText,GAMES:G.map(x=>x.g)};
+  window.KD5={state,card,bar,shareText,SETS,GAMES:G.map(x=>x.g)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bar);else bar();
 })();

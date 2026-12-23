@@ -97,6 +97,7 @@ def page(g):
 </script>
 <script src="/games/app.js"></script>
 <script src="/names.js"></script>
+<script src="/daily5.js" defer></script>
 </body></html>
 '''
 GAMES = {}
