@@ -51,3 +51,6 @@ function bindShell(){
   $('bShare').onclick=()=>shareText(G.share(),'Result copied');$('bWAgain').onclick=()=>{closeM('mWin');if(G.again)G.again();};
   $('bSeeBoard').onclick=()=>{closeM('mWin');window.scrollTo(0,0);};$('bRes').onclick=()=>{if(END)openM('mWin');};}
 function cvSize(ratio,maxW){const w=Math.max(260,Math.min(document.documentElement.clientWidth-16,maxW||420)-4);return [w,Math.round(w*(ratio||.8))];}
+
+/* size the picture to fit one screen: w is the page width, the height is ratio r0 of it, up to r1 where the screen allows */
+function sizeCv(r0,r1){const w=Math.max(260,Math.min(document.documentElement.clientWidth-16,420)-4),cv=$('cv');let h=Math.round(w*r0);try{const top=cv.getBoundingClientRect().top+window.scrollY,below=($('msg').offsetHeight||22)+$('ctl').offsetHeight+26;h=Math.max(210,Math.min(Math.round(w*r1),Math.min(window.innerHeight,window.visualViewport?window.visualViewport.height:1e9)-top-below));}catch(e){}return [w,h];}
