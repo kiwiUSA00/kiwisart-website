@@ -1,4 +1,4 @@
-/* Tiles: the page. Ivory tiles stacked on a felt table. Tap two free tiles that match. Drag to look round the stack. */
+/* Tiles: the page. Ivory tiles stacked on a felt table. Tap two free tiles that match. Drag to look around the stack. */
 G={P0:'ktiles1-',TABLE:'tiles_scores',LV:['easy','medium','hard','insane'].map((n,i)=>({n,t:TL.CFG[n].t,sub:['Two layers · each tile has one partner','Three layers · each tile has one partner','Four layers · four of each tile','Four layers · four of each · 160 tiles'][i]})),
   sub:(L,sv)=>sv&&sv.st==='done'?(sv.res==='w'?'Won · ':'Lost · ')+fmtT(sv.p/10):sv&&sv.st==='play'?'In progress':'',fmtScore:p=>fmtT(p/10),open:openLevel,again:()=>openLevel('medium',true),leave:()=>{ph='idle';SND.stopAll();},share:()=>shareTxt()};
 let S=null,X=null,ph='idle',sel=-1,fx=[],hintT=0;

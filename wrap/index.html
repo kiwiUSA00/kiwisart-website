@@ -245,7 +245,7 @@ body:not(.welcoming) .welcome{display:none}
 <p>A new sliding tic-tac-toe puzzle every day. Free, no sign-up.</p>
 <h3>How to play</h3>
 <p>Goal: get your X's in a straight line (across, down or diagonal) in exactly the moves shown. Tic-tac-toe where the board moves.</p>
-<ol><li>Tap an arrow to slide that row or column one square. The piece pushed off the end wraps round to the other side</li><li>Everything in the line moves, including the gray blockers. A line can't pass through a blocker</li><li>Some days you get a spare X: tap an empty square to place it. That counts as a move too</li></ol>
+<ol><li>Tap an arrow to slide that row or column one square. The piece pushed off the end wraps around to the other side</li><li>Everything in the line moves, including the gray blockers. A line can't pass through a blocker</li><li>Some days you get a spare X: tap an empty square to place it. That counts as a move too</li></ol>
 <h3>More free daily puzzles</h3><ul class="sam"><li><a href="https://kiwisart.com/drop/">Drop<span>See their moves. Make four first.</span></a></li><li><a href="https://kiwisart.com/junction/">Junction<span>Plan the line. Beat the rival.</span></a></li><li><a href="https://kiwisart.com/twofold/">Twofold<span>Find the words. Split the themes.</span></a></li><li><a href="https://kiwisart.com/trace/">Trace<span>Follow the swipe. Name the word.</span></a></li><li><a href="https://kiwisart.com/wordlite/">WordLite<span>Light the dark. Find the word.</span></a></li><li><a href="https://kiwisart.com/tilt/">Tilt<span>Slide the board. Spell the word.</span></a></li></ul>
 <p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>
 </section>
@@ -480,7 +480,7 @@ function render(){const p=S.p,st=WR.state(p,S.mv),play=S.st==='play'&&!anim&&!st
   const pl=S.st==='play';$('wrUndo').disabled=!pl||anim||!S.mv.length;$('wrReset').disabled=!pl||anim||!S.mv.length;$('wrUndo').classList.toggle('pulse',pl&&!anim&&st.res==='out');
   $('wrWatch').style.display=S.st==='rev'?'':'none';$('wrUndo').style.display=$('wrReset').style.display=S.st==='rev'?'none':'';$('wrWatch').disabled=anim;
   return st;}
-// slide the pieces in a row/column one square, the end piece wraps round to the other side
+// slide the pieces in a row/column one square, the end piece wraps around to the other side
 function animate(m,then){const n=S.p.n,[k,i]=m,els=cellsEl();if(k===4){const e=els[i];then();const e2=cellsEl()[i];e2.classList.add('pop');setTimeout(()=>e2.classList.remove('pop'),400);return;}
   const idx=[];for(let j=0;j<n;j++)idx.push(k<2?i*n+j:j*n+i);
   const dx=k===0?-1:k===1?1:0,dy=k===2?-1:k===3?1:0;anim=true;

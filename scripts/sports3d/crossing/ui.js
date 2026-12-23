@@ -1,5 +1,5 @@
 /* Crossing: the page. Tap to hop forward, swipe to hop sideways or back. The camera follows behind the kiwi. */
-G={P0:'kcross1-',TABLE:'crossing_scores',LV:['easy','medium','hard','insane'].map((n,i)=>({n,t:CR.CFG[n].t,sub:['Roads, a mob of sheep, stepping stones','Adds a river and a railway','Longer · faster · two railways','Everything, at speed'][i]})),
+G={P0:'kcross1-',TABLE:'crossing_scores',LV:['easy','medium','hard','insane'].map((n,i)=>({n,t:CR.CFG[n].t,sub:['Roads, a mob of sheep, stepping stones','Adds a river and a railroad','Longer · faster · two railroads','Everything, at speed'][i]})),
   sub:(L,sv)=>sv&&sv.st==='done'?(sv.res==='w'?'Won · ':'Lost · ')+(sv.p/10).toFixed(1)+' s':'',fmtScore:p=>(p/10).toFixed(1)+' s',open:openLevel,again:()=>openLevel('medium',true),leave:()=>{ph='idle';SND.stopAll();},share:()=>shareTxt()};
 let S=null,X3=null,ph='idle',vis={x:4,z:0,y:0,from:null,t:1,face:0},dead=null,run=false;
 function say(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
@@ -118,7 +118,7 @@ function hop(d){if(!S||S.st!=='play'||ph!=='play'||dead||vis.t<.75)return;const 
   if(r.die){const tx=from[0]+(d===0?1:d===2?-1:0),tz=from[1]-(d===1?1:d===3?-1:0);die(r.die,tx,tz,yOf(D.rows[Math.max(0,Math.min(D.top,row0+(d===1?1:d===3?-1:0)))].k)*.3);return;}
   if(r.ate){X3.peck=.35;SND.tone({f:880,d:.05,g:.14});SND.tone({f:1320,d:.08,g:.14,at:.05});const big=$('big');big.textContent='−'+CR.GRUB*r.ate+' s';big.className='g3big on';setTimeout(()=>{big.className='g3big';},700);say('Grub! '+CR.GRUB+' seconds off. '+(D.grubs.length-g.got.length)+' still out there.','good');hud();}
   if(r.win){SND.tone({f:660,d:.08,g:.15});SND.tone({f:990,d:.1,g:.15,at:.08});const big=$('big');big.textContent='Home!';big.className='g3big on';setTimeout(()=>{big.className='g3big';},900);vis.from=from;vis.t=0;end();return;}
-  if(r.cp){SND.tone({f:600,d:.06,g:.1,at:.02});if(!r.ate)say('Checkpoint '+g.cp.n+' of '+D.cps+'. '+({road:'A road',sheep:'A mob of sheep',rail:'The railway',river:'The river',stones:'Stepping stones: they sink'}[D.rows[g.row+1].k])+' next.','good');}
+  if(r.cp){SND.tone({f:600,d:.06,g:.1,at:.02});if(!r.ate)say('Checkpoint '+g.cp.n+' of '+D.cps+'. '+({road:'A road',sheep:'A mob of sheep',rail:'The railroad',river:'The river',stones:'Stepping stones: they sink'}[D.rows[g.row+1].k])+' next.','good');}
   vis.from=from;vis.t=0;}
 function end(){const t=total(),res=t<S.D.rival.time?'w':'l';S.st='done';S.sv={st:'done',p:Math.max(1,Math.round(t*10)),deaths:S.g.deaths,grubs:S.g.got.length,res};if(!S.prac){ls.set(keyOf(S.lv),S.sv);dayDone();}ph='over';SND.chime();if(res==='w'){SND.crowd(.25,2);if(!calm())confetti(70);}hud();const s1=S;setTimeout(()=>{if(S===s1&&!isHome())finish(false);},1200);}
 function finish(quiet){const sv=S.sv,D=S.D,R=D.rival;$('big').className='g3big';hud();if(!quiet)track('level_done',{level:S.lv,res:sv.res,secs:Math.round(sv.p/10)});

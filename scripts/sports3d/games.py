@@ -26,7 +26,7 @@ GAMES['skijump'] = dict(dir='skijump', path='skijump/', name='Ski Jump', img='sk
     overlay='<div class="g3chip" id="gDist"></div><div class="sjlean" id="lean" hidden><span>Lean</span><div class="sjbar"><u id="leanB" hidden></u><i id="leanI"></i></div><span>Lift</span><div class="sjbar lift"><b id="liftI"></b></div></div>',
     ctl='<div class="sjwind" id="wind"></div><button class="g3btn go sjpad" id="pad" type="button">TAP TO GO</button>',
     howtitle='Read the air',
-    steps=[('👆', '<b>Tap</b> to push off down the inrun'), ('⏱️', '<b>Press and hold</b> right at the edge to take off'), ('↕️', 'Keep holding and <b>slide up</b> to lean forward. Watch the Lift bar and keep it full'), ('🎿', '<b>Let go</b> just before the snow to land a telemark')],
+    steps=[('👆', '<b>Tap</b> to push off down the ramp'), ('⏱️', '<b>Press and hold</b> right at the edge to take off'), ('↕️', 'Keep holding and <b>slide up</b> to lean forward. Watch the Lift bar and keep it full'), ('🎿', '<b>Let go</b> just before the snow to land a telemark')],
     chips=['Head wind: lean further', 'Tail wind: lean less', 'Too far forward and you stall', 'Two jumps, same wind', 'Points = distance + style', 'Space bar and arrow keys work too'])
 GAMES['biathlon'] = dict(dir='biathlon', path='biathlon/', name='Biathlon', img='biathlon.jpg?v=1', kind='Free Daily Biathlon Game in 3D',
     seo='Biathlon – Free Daily Biathlon Game in 3D', tag='Ski hard. Shoot steady.', og='A new course and wind every day.',
@@ -47,7 +47,7 @@ GAMES['pinround'] = dict(dir='pinround', path='pinround/', name='Pin Round', img
     seo='Pin Round – Free Daily Putting Round in 3D', tag='Nine greens. One hidden read.', og='A new nine every day.',
     desc='A daily 3D putting round. Nine greens, each starting with a long putt, and you keep putting until it drops. The speed of the greens, the pull of the slopes and the wind stay the same all round, so every putt teaches the next. Free, no sign-up.',
     about='A daily putting round in 3D. Nine greens and one hidden set of conditions. Free, no sign-up.',
-    goal='Get round nine greens in as few putts as you can. Two putts a hole is par.',
+    goal='Play nine greens in as few putts as you can. Two putts a hole is par.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><ellipse cx="130" cy="170" rx="92" ry="24" fill="#7ac36c"/><path d="M150 170 V96" stroke-linecap="round"/><path d="M150 98 l38 12 -38 12 z" fill="#ff6b4a"/><circle cx="96" cy="170" r="9" fill="#fffdf6"/></g>',
     mart='<g stroke="currentColor" stroke-width="4" stroke-linejoin="round"><ellipse cx="50" cy="80" rx="38" ry="10" fill="#7ac36c"/><path d="M58 80 V48" stroke-linecap="round"/><path d="M58 49 l18 6 -18 6 z" fill="#ff6b4a"/><circle cx="36" cy="80" r="5" fill="#fffdf6"/></g>',
     cvlabel='A putting green. Drag on the green to aim and set the pace, then press Putt.',
@@ -70,8 +70,8 @@ GAMES['darts'] = dict(dir='darts', path='darts/', name='Darts', img='darts.jpg?v
     overlay='<div class="g3chip" id="gTry"></div><div class="g3chip r" id="gPull"></div><div class="bisight dts" id="sight" hidden></div>',
     ctl='<div class="dtvis" id="visit"></div><button class="g3btn go sjpad" id="bThrow" type="button">THROW</button>',
     howtitle='Find the pull',
-    steps=[('🎯', '<b>Drag</b> anywhere on the picture to move the sight. Arrow keys nudge it'), ('🫁', 'Your hand sways and lifts as you breathe. Press <b>Throw</b> when the sight settles and <b>glows green</b>'), ('↘️', 'Every day the darts <b>pull</b> the same way. The white ring shows where the sight was: aim off by the gap'), ('✖️', 'Finish <b>exactly on zero with a double</b> or the bull. Go past, or leave 1, and the visit is <b>bust</b>')],
-    chips=['You throw first', 'Everyone faces the same rival each day', 'Three darts a visit', 'Trebles are the thin inner ring', 'Doubles are the thin outer ring', 'Your hand shakes more on a finish', 'The chalkboard keeps the score', 'Beat the target number of darts'])
+    steps=[('🎯', '<b>Drag</b> anywhere on the picture to move the sight. Arrow keys nudge it'), ('🫁', 'Your hand sways and lifts as you breathe. Press <b>Throw</b> when the sight settles and <b>glows green</b>'), ('↘️', 'Every day the darts <b>pull</b> the same way. The white ring shows where the sight was: aim off by the gap'), ('✖️', 'Finish <b>exactly on zero with a double</b> or the bull. Go past, or leave 1, and the turn is <b>bust</b>')],
+    chips=['You throw first', 'Everyone faces the same rival each day', 'Three darts a turn', 'Triples are the thin inner ring', 'Doubles are the thin outer ring', 'Your hand shakes more on a finish', 'The chalkboard keeps the score', 'Beat the target number of darts'])
 
 GAMES['archery'] = dict(dir='archery', path='archery/', name='Archery', img='archery.jpg?v=1', kind='Free Daily Archery Game in 3D',
     seo='Archery – Free Daily Archery Game in 3D', tag='Draw. Settle. Read the wind.', og='A new wind every day.',
@@ -100,14 +100,14 @@ GAMES['break'] = dict(dir='break', path='break/', name='Break', img='break.jpg?v
     overlay='<div class="prviews brviews" id="views" role="group" aria-label="Camera"><button type="button" data-v="top" class="on">Top</button><button type="button" data-v="over">Over</button><button type="button" data-v="cue">Cue</button><button type="button" id="bFollow" aria-pressed="true">Follow</button></div>',
     ctl='<div class="brballs" id="balls"></div><div class="g3row"><span>Aim</span><div class="g3seg"><button type="button" data-a="2" aria-label="Turn the cue left">◀◀</button><button type="button" data-a="0.2" aria-label="Turn the cue a little left">◀</button><button type="button" data-a="-0.2" aria-label="Turn the cue a little right">▶</button><button type="button" data-a="-2" aria-label="Turn the cue right">▶▶</button></div></div><div class="g3row"><span>Power</span><input type="range" id="pw" min="0" max="100" value="38" aria-label="Power"><em id="pwTxt">Medium</em><button class="g3btn go" id="bShoot" type="button">Shoot</button></div>',
     howtitle='Plan the pot',
-    steps=[('🎱', '<b>Drag on the table</b> to point the cue. The white line shows where the cue ball goes; the yellow line shows where the ball it hits will go'), ('👆', 'Use the <b>Aim</b> buttons for fine turns, set the <b>Power</b>, then press <b>Shoot</b>'), ('1️⃣', 'The cue ball must hit the <b>lowest number first</b>. Any ball that drops after that counts'), ('⚠️', 'Hit the wrong ball, miss everything or pot the cue ball and it is a <b>foul</b>: one extra shot')],
+    steps=[('🎱', '<b>Drag on the table</b> to point the cue. The white line shows where the cue ball goes; the yellow line shows where the ball it hits will go'), ('👆', 'Use the <b>Aim</b> buttons for fine turns, set the <b>Power</b>, then press <b>Shoot</b>'), ('1️⃣', 'The cue ball must hit the <b>lowest number first</b>. Any ball that drops after that counts'), ('⚠️', 'Hit the wrong ball, miss everything or sink the cue ball and it is a <b>foul</b>: one extra shot')],
     chips=['Fewer shots than the rival wins', 'Everyone gets the same table each day', 'Over and Cue views look down the shot', 'Follow rides behind the cue ball', 'The faint lines show where the balls really went', 'The cloth is faster some days', 'A red line means the wrong ball', 'Arrow keys and space work too'])
 
 GAMES['penalty'] = dict(dir='penalty', path='penalty/', name='Penalty', img='penalty.jpg?v=1', kind='Free Daily Penalty Shootout in 3D',
     seo='Penalty – Free Daily Penalty Shootout in 3D', tag='Pick your corner. Read the run-up.', og='A new shootout every day.',
     desc='A daily 3D penalty shootout. Take five kicks against a keeper who learns where you like to shoot, then go in goal and read the run-up to make the save. Sudden death if it is level. Free, no sign-up.',
     about='A daily penalty shootout in 3D against today’s rival: take a kick, then keep goal. Free, no sign-up.',
-    goal='Score more than today’s rival over five kicks each. If it is level, it goes to sudden death.',
+    goal='Score more than today’s rival over five kicks each. If it is tied, it goes to sudden death.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M56 190 V118 H204 V190" fill="none" stroke-width="7" stroke="#fafafa"/><path d="M56 190 V118 H204 V190" fill="none"/><path d="M70 130 H190 M70 146 H190 M70 162 H190 M70 178 H190 M88 122 V190 M112 122 V190 M136 122 V190 M160 122 V190 M184 122 V190" stroke-width="1.5" opacity=".45"/><circle cx="176" cy="140" r="13" fill="#fffdf6"/><path d="M176 132 l6 5 -2 8 h-8 l-2 -8 z" fill="#141414" stroke-width="1"/></g>',
     mart='<g stroke="currentColor" stroke-width="4"><path d="M18 88 V56 H82 V88" fill="none"/><circle cx="62" cy="70" r="8" fill="#fffdf6"/></g>',
     cvlabel='A football goal seen from behind the penalty spot. Drag to aim and press Shoot. When the rival shoots, tap the goal where you want to dive.',
@@ -115,7 +115,7 @@ GAMES['penalty'] = dict(dir='penalty', path='penalty/', name='Penalty', img='pen
     overlay='<div class="g3chip" id="gKick"></div><div class="bisight" id="sight" hidden></div>',
     ctl='<div class="pkdots" id="dots"></div><button class="g3btn go sjpad" id="bShoot" type="button">SHOOT</button>',
     howtitle='Kick, then keep',
-    steps=[('⚽', '<b>Your kick:</b> drag anywhere on the picture to move the sight, then press <b>Shoot</b> when it settles and glows green'), ('🧤', 'Their keeper <b>learns</b>. Shoot the same way twice and he will be waiting. Corners beat him but are easier to miss'), ('👀', '<b>Their kick:</b> watch the run-up. He usually runs across the ball toward the side he is aiming at'), ('👆', '<b>Tap the goal</b> where you want to dive, before the ball gets there')],
+    steps=[('⚽', '<b>Your kick:</b> drag anywhere on the picture to move the sight, then press <b>Shoot</b> when it settles and glows green'), ('🧤', 'Their goalkeeper <b>learns</b>. Shoot the same way twice and he will be waiting. Corners beat him but are easier to miss'), ('👀', '<b>Their kick:</b> watch the run-up. He usually runs across the ball toward the side he is aiming at'), ('👆', '<b>Tap the goal</b> where you want to dive, before the ball gets there')],
     chips=['Five kicks each', 'Sudden death if level', 'Your nerves grow late on', 'Run-ups can bluff on harder levels', 'Everyone faces the same rival each day', 'Arrow keys and space work for your kick'])
 
 GAMES['labyrinth'] = dict(dir='labyrinth', path='labyrinth/', name='Labyrinth', img='labyrinth.jpg?v=1', kind='Free Daily Tilting Maze in 3D',
@@ -178,8 +178,8 @@ GAMES['puck'] = dict(dir='puck', path='puck/', name='Puck', img='puck.jpg?v=1', 
 
 GAMES['crossing'] = dict(dir='crossing', path='crossing/', name='Crossing', img='crossing.jpg?v=1', kind='Free Daily Road-Crossing Game in 3D',
     seo='Crossing – Free Daily Road and River Crossing Game in 3D', tag='Walk the kiwi home.', og='A new walk home every day.',
-    desc='The classic road-crossing game remade in 3D as one long walk home through New Zealand back country. Hop a kiwi across roads, through mobs of sheep, over a railway, along driftwood and across stepping stones that sink, eating grubs for time off. The day’s course is the same for everyone. Free, no sign-up.',
-    about='A daily 3D walk home for a kiwi: roads, sheep, a railway, rivers and sinking stones, with grubs to eat for time off. Free, no sign-up.',
+    desc='The classic road-crossing game remade in 3D as one long walk home through New Zealand back country. Hop a kiwi across roads, through mobs of sheep, over a railroad, along driftwood and across stepping stones that sink, eating grubs for time off. The day’s course is the same for everyone. Free, no sign-up.',
+    about='A daily 3D walk home for a kiwi: roads, sheep, a railroad, rivers and sinking stones, with grubs to eat for time off. Free, no sign-up.',
     goal='Walk the kiwi all the way home faster than today’s rival. Each grub eaten takes two seconds off.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="52" y="104" width="156" height="28" fill="#34373d"/><rect x="52" y="136" width="156" height="28" fill="#2b86c9"/><rect x="70" y="110" width="40" height="16" rx="5" fill="#d62828"/><rect x="150" y="110" width="40" height="16" rx="5" fill="#f2c311"/><rect x="96" y="142" width="70" height="16" rx="8" fill="#9a6b3c"/><ellipse cx="128" cy="184" rx="17" ry="13" fill="#7a5230"/><circle cx="146" cy="174" r="8" fill="#8a6038"/><path d="M152 176 L176 186" stroke-linecap="round" fill="none"/></g>',
     mart='<g stroke="currentColor" stroke-width="4"><rect x="16" y="52" width="68" height="16" fill="#34373d"/><rect x="28" y="56" width="20" height="8" rx="3" fill="#d62828"/><ellipse cx="48" cy="84" rx="10" ry="8" fill="#7a5230"/><path d="M58 82 L72 88" stroke-linecap="round" fill="none"/></g>',
@@ -187,7 +187,7 @@ GAMES['crossing'] = dict(dir='crossing', path='crossing/', name='Crossing', img=
     bar=bar('<div class="meter"><b id="gDone">0</b><span>Grubs</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div>'),
     overlay='', ctl='<div class="copad" role="group" aria-label="Hop"><button type="button" data-d="2" aria-label="Left">◀</button><button type="button" data-d="1" aria-label="Forward">▲</button><button type="button" data-d="3" aria-label="Back">▼</button><button type="button" data-d="0" aria-label="Right">▶</button></div>',
     howtitle='Walk the kiwi home',
-    steps=[('👆', '<b>Tap</b> to hop forward. <b>Swipe</b> left, right or down to hop that way. The buttons and arrow keys work too'), ('🚗', 'Dodge the <b>traffic</b> and the <b>sheep</b>. At the railway, wait when the lights flash'), ('🪵', 'Ride the <b>logs</b> across the river. <b>Stepping stones</b> wobble, then sink'), ('🐛', 'Each <b>grub</b> takes 2 seconds off your time. They sit in awkward places'), ('🚩', 'Every strip of grass is a <b>checkpoint</b>. A mishap costs 3 seconds and sends you back to the last one')],
+    steps=[('👆', '<b>Tap</b> to hop forward. <b>Swipe</b> left, right or down to hop that way. The buttons and arrow keys work too'), ('🚗', 'Dodge the <b>traffic</b> and the <b>sheep</b>. At the railroad, wait when the lights flash'), ('🪵', 'Ride the <b>logs</b> across the river. <b>Stepping stones</b> wobble, then sink'), ('🐛', 'Each <b>grub</b> takes 2 seconds off your time. They sit in awkward places'), ('🚩', 'Every strip of grass is a <b>checkpoint</b>. A mishap costs 3 seconds and sends you back to the last one')],
     chips=['The clock starts on your first hop', 'A grub is worth a short wait, not a mishap', 'A stone wobbles just before it sinks', 'Everyone gets the same course each day'])
 GAMES['sweep'] = dict(dir='sweep', path='sweep/', name='Sweep', img='sweep.jpg?v=1', kind='Free Daily 3D Minesweeper on a Cube',
     seo='Sweep – Free Daily 3D Minesweeper on a Cube, No Guessing', tag='A minefield on a cube. No guessing.', og='A new cube every day.',
@@ -200,7 +200,7 @@ GAMES['sweep'] = dict(dir='sweep', path='sweep/', name='Sweep', img='sweep.jpg?v
     bar=bar('<div class="meter"><b id="gDone">0</b><span>Mines left</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div>'),
     overlay='', ctl='<div class="copad swpad" role="group" aria-label="Tools"><button type="button" id="bDig" class="on">⛏ Dig</button><button type="button" id="bFlag">🚩 Flag</button><button type="button" id="bZoom">🔍 Zoom</button></div>',
     howtitle='Clear the cube',
-    steps=[('🔄', '<b>Drag</b> to turn the cube. <b>Tap</b> a square to dig it'), ('🔢', 'A number counts the mines in the squares touching it, <b>round the edges and corners too</b>'), ('🚩', '<b>Hold</b> a square to flag a mine, or switch to Flag. Tap a number with all its flags placed to open the rest round it'), ('💥', 'A mine costs you <b>10 seconds</b>, then you carry on. You never need to guess')],
+    steps=[('🔄', '<b>Drag</b> to turn the cube. <b>Tap</b> a square to dig it'), ('🔢', 'A number counts the mines in the squares touching it, <b>around the edges and corners too</b>'), ('🚩', '<b>Hold</b> a square to flag a mine, or switch to Flag. Tap a number with all its flags placed to open the rest around it'), ('💥', 'A mine costs you <b>10 seconds</b>, then you carry on. You never need to guess')],
     chips=['Every cube can be solved by logic', 'Corner squares touch only 7 others', 'The clock starts on your first tap', 'Zoom in for the big cubes'])
 
 GAMES['tiles'] = dict(dir='tiles', path='tiles/', name='Tiles', img='tiles.jpg?v=1', kind='Free Daily 3D Tile-Matching Solitaire',
@@ -210,9 +210,9 @@ GAMES['tiles'] = dict(dir='tiles', path='tiles/', name='Tiles', img='tiles.jpg?v
     goal='Clear every tile from the table by matching free tiles in pairs, faster than today’s rival.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="62" y="112" width="60" height="78" rx="9" fill="#2f8f5b"/><rect x="62" y="104" width="60" height="78" rx="9" fill="#f6f0dc"/><rect x="138" y="112" width="60" height="78" rx="9" fill="#2f8f5b"/><rect x="138" y="104" width="60" height="78" rx="9" fill="#f6f0dc"/><rect x="100" y="84" width="60" height="78" rx="9" fill="#2f8f5b"/><rect x="100" y="76" width="60" height="78" rx="9" fill="#f6f0dc"/><circle cx="130" cy="115" r="15" fill="#c0392b"/></g>',
     mart='<g stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="30" y="30" width="40" height="52" rx="7" fill="#2f8f5b"/><rect x="30" y="24" width="40" height="52" rx="7" fill="#f6f0dc"/><circle cx="50" cy="50" r="10" fill="#c0392b"/></g>',
-    cvlabel='Tiles stacked on a table. Tap two matching free tiles to remove them. Drag to look round the stack.',
+    cvlabel='Tiles stacked on a table. Tap two matching free tiles to remove them. Drag to look around the stack.',
     bar=bar('<div class="meter"><b id="gDone">0</b><span>Pairs left</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div>'),
     overlay='', ctl='<div class="copad swpad" role="group" aria-label="Tools"><button type="button" id="bUndo">↩ Undo</button><button type="button" id="bHint">💡 Hint</button><button type="button" id="bShuf">🔀 Shuffle</button></div>',
     howtitle='Clear the stack',
-    steps=[('👆', '<b>Tap two tiles that match</b>: same number, same color and shape'), ('🔓', 'A tile is <b>free</b> when nothing sits on it and its left or right side is open. Blocked tiles look darker'), ('🔄', '<b>Drag</b> to look round the stack and see how the layers sit'), ('💡', 'Undo is free. A hint costs 5 seconds and a shuffle 10')],
+    steps=[('👆', '<b>Tap two tiles that match</b>: same number, same color and shape'), ('🔓', 'A tile is <b>free</b> when nothing sits on it and its left or right side is open. Blocked tiles look darker'), ('🔄', '<b>Drag</b> to look around the stack and see how the layers sit'), ('💡', 'Undo is free. A hint costs 5 seconds and a shuffle 10')],
     chips=['Every deal can be cleared', 'Clear the top and the long rows first', 'The clock starts on your first tap', 'Darker tiles are blocked'])

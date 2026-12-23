@@ -1,4 +1,4 @@
-/* Crossing: rules. One long walk home for a kiwi: roads, mobs of sheep, a railway, rivers of driftwood and stepping stones that sink.
+/* Crossing: rules. One long walk home for a kiwi: roads, mobs of sheep, a railroad, rivers of driftwood and stepping stones that sink.
    The day's traffic is the same for everyone and repeats, so its rhythm can be learned. Every strip of grass is a checkpoint.
    Grubs sit in awkward places: each one eaten takes time off.
    Units are cells: x across (0..W), rows counted up from the start. A lane's things sit at ((off + dir*speed*t) mod P) - pad. */
