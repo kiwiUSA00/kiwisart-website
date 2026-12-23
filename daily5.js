@@ -1,4 +1,4 @@
-/* Daily sets (kiwisart.com). Daily 5: Tally, Split, Sixes, LineUp and Tally Slide. Sports 5: Posts, Pin, Archery, Biathlon, Darts.
+/* Daily sets (kiwisart.com): Word 5, Puzzle 5, Sports 5, Cards 5, Brain 5. Five games each, one streak per set.
    Any level counts, but only a solved puzzle (not a revealed one). One streak for finishing all five each day.
    Used by the games hub (KD5.card) and by the five game pages (a small "next game" bar). Progress lives in this browser. */
 (function(){
@@ -9,11 +9,17 @@
   /* Sports 5 (Troy's pick, Dec 23 2026): Posts, Pin, Archery, Biathlon, Darts. Any level counts. */
   const SP=[{g:'posts',t:'Posts',pre:'kpst2'},{g:'pin',t:'Pin',pre:'kpg1'},{g:'archery',t:'Archery',pre:'karc1'},{g:'biathlon',t:'Biathlon',pre:'kbia1'},{g:'darts',t:'Darts',pre:'kdrt1'}];
   SP.forEach(x=>x.any=1);
+  /* Cards 5 (cards and dice) and Brain 5, added Dec 23 2026. Claude's pick of games; Troy can swap any of them. */
+  const CD=[{g:'deal',t:'Deal',pre:'kdeal1',any:1},{g:'eights',t:'Eights',pre:'kei1'},{g:'rack',t:'Rack',pre:'krk1'},{g:'shut',t:'Shut',pre:'kshu1'},{g:'zilch',t:'Zilch',pre:'kzl1'}];
+  const BR=[{g:'crowns',t:'Crowns',pre:'kcrown1'},{g:'jam',t:'Jam',pre:'kjam1'},{g:'sweep',t:'Sweep',pre:'ksweep1'},{g:'tiles',t:'Tiles',pre:'ktiles1'},{g:'merge',t:'Merge',pre:'kmerge1'}];
+  BR.forEach(x=>x.any=1);
   /* each set can point at its family's levels ladder: lv() returns the level the player is on */
   const top=k=>{const p=get(k)||{};let t=Math.max(1,p.top||1);const st=p.stars||{};while(t<50&&(st[t]||0)>0)t++;return Math.min(50,t);};
   const SETS=[{id:'w5',name:'Word 5',tab:'Word',sk:'ka-w5',lead:'Five word games, one streak',games:()=>W,lv:{t:'LineUp Levels',href:'/lineup/levels/',n:()=>top('kll1-p')}},
     {id:'d5',name:'Puzzle 5',tab:'Puzzle',sk:'ka-d5',lead:'Five number puzzles, one streak',games:()=>G,lv:{t:'Slide Levels',href:'/slide/#levels',n:()=>top('ktsl1-lvp')}},
-    {id:'s5',name:'Sports 5',tab:'Sports',sk:'ka-s5',lead:'Five sports, one streak',games:()=>SP}];
+    {id:'s5',name:'Sports 5',tab:'Sports',sk:'ka-s5',lead:'Five sports, one streak',games:()=>SP},
+    {id:'c5',name:'Cards 5',tab:'Cards',sk:'ka-c5',lead:'Five card and dice games, one streak',games:()=>CD},
+    {id:'b5',name:'Brain 5',tab:'Brain',sk:'ka-b5',lead:'Five brain games, one streak',games:()=>BR}];
   SETS.forEach(x=>{x.sub='today’s set';x.url='https://kiwisart.com/games/';});
   const setOf=id=>SETS.find(s=>s.id===id)||SETS[0];
   const LV=['easy','medium','hard','insane'],EM={easy:'🟩',medium:'🟨',hard:'🟧',insane:'🟥'};
@@ -39,11 +45,11 @@
     const streak=s.last>=D-1?s.n:0;
     return {id:S.id,set:S,day:D,rows,n,all,streak,best:s.best||0,next:rows.find(r=>!r.done)||null};}
   // e.g. "🟩🟨⬜⬜ Tally": one square per level (Easy, Medium, Hard, Insane), coloured when solved today
-  const ICO={slideduel:'🆚',lineupduel:'🆚',lineuprun:'🏃',infill:'🧩',twofold:'🧵',tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿'};
+  const ICO={slideduel:'🆚',lineupduel:'🆚',lineuprun:'🏃',infill:'🧩',twofold:'🧵',tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿',deal:'🃏',eights:'🎴',rack:'🀄',shut:'🎲',zilch:'🎲',crowns:'👑',jam:'🚗',sweep:'💣',tiles:'🀄',merge:'🍉'};
   function shareText(st){const n=new Date(),dt=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const head=st.all?`✅ All 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`:`${st.n} of 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`;
-    const sp=st.id==='s5';
-    return `🥝 Kiwi ${st.set.name} · ${dt}\n${head}\n\n`+st.rows.map(r=>(sp||/slide|duel|run|twofold/.test(r.g)?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
+    const sp=st.set.games(st.day).every(x=>x.any);/* sets where any level counts show ticks, not level squares */
+    return `🥝 Kiwi ${st.set.name} · ${dt}\n${head}\n\n`+st.rows.map(r=>(sp||/slide|duel|run|twofold|deal/.test(r.g)?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
       (sp?'\n\n':'\n\n🟩 Easy 🟨 Medium 🟧 Hard 🟥 Insane\n')+'Can you do all five? '+st.set.url;}
   function toast(t){const d=document.createElement('div');d.className='d5toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
   async function share(st){const txt=shareText(st);try{if(window.gtag)gtag('event','daily5_share',{streak:st.streak,set:st.id});}catch(e){}
@@ -91,6 +97,11 @@
 .d5.w5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#7b61ff 0%,#c653e0 52%,#ff5f7e 100%)}
 .d5bar.w5{background:linear-gradient(135deg,#7b61ff,#c653e0 52%,#ff5f7e)}
 .d5tab{padding:4px 6px;gap:5px;font-size:.82rem}
+.d5tab{flex-direction:column;gap:1px;min-height:46px;padding:4px 2px;font-size:.8rem;min-width:0}.d5tab i{font-size:.64rem;padding:0 7px}
+.d5.c5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#e0263c 0%,#b3261e 45%,#3d2a6b 100%)}
+.d5bar.c5{background:linear-gradient(135deg,#e0263c,#b3261e 45%,#3d2a6b)}
+.d5.b5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#2f7de1 0%,#3a56d8 50%,#16a3a3 100%)}
+.d5bar.b5{background:linear-gradient(135deg,#2f7de1,#3a56d8 50%,#16a3a3)}
 .d5.s5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#12b886 0%,#1c9cf0 55%,#5b5bf0 100%)}
 .d5f .btn.sm{padding:4px 12px;background:transparent;color:#fff;border-color:rgba(255,255,255,.7);box-shadow:none}
 .d5bar.s5{background:linear-gradient(135deg,#12b886,#1c9cf0 55%,#5b5bf0)}`;
