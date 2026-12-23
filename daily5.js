@@ -2,12 +2,19 @@
    Any level counts, but only a solved puzzle (not a revealed one). One streak for finishing all five each day.
    Used by the games hub (KD5.card) and by the five game pages (a small "next game" bar). Progress lives in this browser. */
 (function(){
-  const G=[{g:'tally',t:'Tally'},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'},{g:'lineup',t:'LineUp',pre:'kln1'},{g:'slide',t:'Tally Slide',n:'Slide',pre:'ktsl1'}];
+  /* Puzzle 5 (was the Daily 5; keeps its streak): the Tally family first, with Slide (levels) and Duel in it */
+  const G=[{g:'tally',t:'Tally'},{g:'slide',t:'Tally Slide',n:'Slide',pre:'ktsl1'},{g:'slideduel',t:'Tally Duel',n:'Duel',pre:'ksdu1',any:1},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'}];
+  /* Word 5: the LineUp family (LineUp, Run, Duel) plus Infill and Twofold */
+  const W=[{g:'lineup',t:'LineUp',pre:'kln1'},{g:'lineuprun',t:'LineUp Run',n:'Run',pre:'klr1',any:1},{g:'lineupduel',t:'LineUp Duel',n:'Duel',pre:'kld1',any:1},{g:'infill',t:'Infill',pre:'kif1'},{g:'twofold',t:'Twofold',pre:'ktf1'}];
   /* Sports 5 (Troy's pick, Dec 23 2026): Posts, Pin, Archery, Biathlon, Darts. Any level counts. */
   const SP=[{g:'posts',t:'Posts',pre:'kpst2'},{g:'pin',t:'Pin',pre:'kpg1'},{g:'archery',t:'Archery',pre:'karc1'},{g:'biathlon',t:'Biathlon',pre:'kbia1'},{g:'darts',t:'Darts',pre:'kdrt1'}];
   SP.forEach(x=>x.any=1);
-  const SETS=[{id:'d5',name:'Daily 5',sub:'today’s set',sk:'ka-d5',lead:'Five quick puzzles, one streak',url:'https://kiwisart.com/daily5/',games:()=>G},
-    {id:'s5',name:'Sports 5',sub:'today’s set',sk:'ka-s5',lead:'Five sports, one streak',url:'https://kiwisart.com/games/',games:()=>SP}];
+  /* each set can point at its family's levels ladder: lv() returns the level the player is on */
+  const top=k=>{const p=get(k)||{};let t=Math.max(1,p.top||1);const st=p.stars||{};while(t<50&&(st[t]||0)>0)t++;return Math.min(50,t);};
+  const SETS=[{id:'w5',name:'Word 5',tab:'Word',sk:'ka-w5',lead:'Five word games, one streak',games:()=>W,lv:{t:'LineUp Levels',href:'/lineup/levels/',n:()=>top('kll1-p')}},
+    {id:'d5',name:'Puzzle 5',tab:'Puzzle',sk:'ka-d5',lead:'Five number puzzles, one streak',games:()=>G,lv:{t:'Slide Levels',href:'/slide/#levels',n:()=>top('ktsl1-lvp')}},
+    {id:'s5',name:'Sports 5',tab:'Sports',sk:'ka-s5',lead:'Five sports, one streak',games:()=>SP}];
+  SETS.forEach(x=>{x.sub='today’s set';x.url='https://kiwisart.com/games/';});
   const setOf=id=>SETS.find(s=>s.id===id)||SETS[0];
   const LV=['easy','medium','hard','insane'],EM={easy:'🟩',medium:'🟨',hard:'🟧',insane:'🟥'};
   const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
@@ -32,11 +39,11 @@
     const streak=s.last>=D-1?s.n:0;
     return {id:S.id,set:S,day:D,rows,n,all,streak,best:s.best||0,next:rows.find(r=>!r.done)||null};}
   // e.g. "🟩🟨⬜⬜ Tally": one square per level (Easy, Medium, Hard, Insane), coloured when solved today
-  const ICO={tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿'};
+  const ICO={slideduel:'🆚',lineupduel:'🆚',lineuprun:'🏃',infill:'🧩',twofold:'🧵',tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿'};
   function shareText(st){const n=new Date(),dt=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const head=st.all?`✅ All 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`:`${st.n} of 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`;
-    const sp=st.id!=='d5';
-    return `🥝 Kiwi ${st.set.name} · ${dt}\n${head}\n\n`+st.rows.map(r=>(sp||r.g==='slide'?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
+    const sp=st.id==='s5';
+    return `🥝 Kiwi ${st.set.name} · ${dt}\n${head}\n\n`+st.rows.map(r=>(sp||/slide|duel|run|twofold/.test(r.g)?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
       (sp?'\n\n':'\n\n🟩 Easy 🟨 Medium 🟧 Hard 🟥 Insane\n')+'Can you do all five? '+st.set.url;}
   function toast(t){const d=document.createElement('div');d.className='d5toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
   async function share(st){const txt=shareText(st);try{if(window.gtag)gtag('event','daily5_share',{streak:st.streak,set:st.id});}catch(e){}
@@ -79,6 +86,11 @@
 .d5tab i{font:900 .7rem var(--body,system-ui);font-style:normal;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.28)}
 .d5tab.on{background:#fff;color:#141414;border-color:#141414;box-shadow:0 3px 0 #141414}.d5tab.on i{background:#141414;color:#fff}
 .d5tab.ok i{background:#2ecc71;color:#0d3b1f}
+.d5lv{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;border-radius:14px;background:rgba(20,20,20,.3);border:2px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:800 .8rem var(--body,system-ui)}
+.d5lv b{font-weight:900;white-space:nowrap}.d5lv span{flex:1;min-width:0;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.d5lv em{flex:none;font-style:normal;font-weight:900;padding:4px 10px;border-radius:99px;background:#ffd23f;color:#141414;border:2px solid #141414}
+.d5.w5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#7b61ff 0%,#c653e0 52%,#ff5f7e 100%)}
+.d5bar.w5{background:linear-gradient(135deg,#7b61ff,#c653e0 52%,#ff5f7e)}
+.d5tab{padding:4px 6px;gap:5px;font-size:.82rem}
 .d5.s5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#12b886 0%,#1c9cf0 55%,#5b5bf0 100%)}
 .d5f .btn.sm{padding:4px 12px;background:transparent;color:#fff;border-color:rgba(255,255,255,.7);box-shadow:none}
 .d5bar.s5{background:linear-gradient(135deg,#12b886,#1c9cf0 55%,#5b5bf0)}`;
@@ -89,14 +101,15 @@
   /* which set the hub card shows: the one you picked this visit, else the first one not finished today */
   function pickSet(){let id=null;try{id=sessionStorage.getItem('ka-set');}catch(e){}if(id&&SETS.some(s=>s.id===id))return id;const open=SETS.find(s=>!state(s.id).all);return (open||SETS[0]).id;}
   function card(box,opt,force){if(!box)return;addCss();const o=opt||{},id=force||pickSet(),st=state(id),S=st.set;
-    const tabs=SETS.map(x=>{const t=x.id===id?st:state(x.id);return `<button type="button" role="tab" aria-selected="${x.id===id}" class="d5tab${x.id===id?' on':''}${t.all?' ok':''}" data-set="${x.id}">${esc(x.name)}<i>${t.all?'✓':t.n+'/5'}</i></button>`;}).join('');
+    const tabs=SETS.map(x=>{const t=x.id===id?st:state(x.id);return `<button type="button" role="tab" aria-selected="${x.id===id}" class="d5tab${x.id===id?' on':''}${t.all?' ok':''}" data-set="${x.id}" aria-label="${esc(x.name)}">${esc(x.tab)}<i>${t.all?'✓':t.n+'/5'}</i></button>`;}).join('');
     const tiles=st.rows.map(r=>{const nx=st.next&&st.next.g===r.g;return `<a class="d5t ${r.g}${r.done?' done':''}${nx?' nx':''}" href="${r.href}" aria-label="${esc(r.t)}${r.done?', done today':nx?', play next':''}"><div class="art">${art(r.g)}</div><span class="nm">${esc(r.n)}</span>${r.done?'<b class="ck" aria-hidden="true">✓</b>':''}${nx?'<em class="nxt">NEXT</em>':''}</a>`;}).join('');
     const prog=st.rows.map(r=>`<i${r.done?' class="on"':''}></i>`).join('');
     const stk=`<div class="d5st${st.streak?'':' zero'}" title="Days in a row with all five done"><span class="fl">🔥</span><span>${st.streak}<small> day${st.streak===1?'':'s'}</small></span></div>`;
     const other=SETS.find(x=>x.id!==id&&!state(x.id).all);
     const foot=st.all?`<span>All five done!${other?'':o.others?` + ${o.others} more today`:' See you tomorrow.'}</span><button class="btn sm" type="button" id="d5Share">Share ↗</button>${other?`<button class="btn" type="button" data-set="${other.id}">Next: ${esc(other.name)} ›</button>`:''}`
       :`<span>${st.n?`${st.n} of 5 done`:S.lead}${o.others&&id==='d5'?` · + ${o.others} more`:''}</span><a class="btn" href="${st.next.href}">${st.n?'Next':'Play'}: ${esc(st.next.t)} ›</a>`;
-    box.innerHTML=`<div class="d5 ${id}${st.all?' all':''}"><div class="d5tabs" role="tablist" aria-label="Today’s sets">${tabs}</div><div class="d5top"><div class="d5ttl"><b>${esc(S.name)}</b><span>#${st.day+1} · ${S.sub}</span></div>${stk}</div><div class="d5prog" aria-hidden="true">${prog}</div><div class="d5g">${tiles}</div><div class="d5f">${foot}</div></div>`;
+    const L=S.lv,ln=L?L.n():0,lvl=L?`<a class="d5lv" href="${L.href}"><b>⭐ ${esc(L.t)}</b><span>${ln>1?'Level '+ln+' of 50':'50 levels'}</span><em>${ln>1?'Continue':'Start'} ›</em></a>`:'';
+    box.innerHTML=`<div class="d5 ${id}${st.all?' all':''}"><div class="d5tabs" role="tablist" aria-label="Today’s sets">${tabs}</div><div class="d5top"><div class="d5ttl"><b>${esc(S.name)}</b><span>#${st.day+1} · ${S.sub}</span></div>${stk}</div><div class="d5prog" aria-hidden="true">${prog}</div><div class="d5g">${tiles}</div>${lvl}<div class="d5f">${foot}</div></div>`;
     box.setAttribute('aria-label',S.name);
     const b=document.getElementById('d5Share');if(b)b.onclick=()=>share(state(id));
     box.querySelectorAll('[data-set]').forEach(t=>t.onclick=()=>{const v=t.getAttribute('data-set');try{sessionStorage.setItem('ka-set',v);}catch(e){}try{if(window.gtag)gtag('event','hub_set',{set:v});}catch(e){}card(box,o);});
