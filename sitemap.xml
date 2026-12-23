@@ -433,6 +433,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kiwisart.com/wordfall/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kiwisart.com/pinball/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>

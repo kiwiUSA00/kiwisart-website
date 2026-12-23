@@ -69,7 +69,7 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
 .hvword.bad{animation:hvshake .4s}@keyframes hvshake{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .hvprog{position:relative;width:100%;height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:visible}.hvprog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f6c344,#f08a1c);transition:width .3s}
 .hvprog b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink)}.hvprog b.on{background:#2ecc71;box-shadow:0 0 0 2px var(--ink)}
-.hvfound{width:100%;height:56px;overflow-y:auto;align-content:flex-start;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font:700 .8rem var(--body);-webkit-overflow-scrolling:touch}
+.wfwords,.hvfound{width:100%;height:56px;overflow-y:auto;align-content:flex-start;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font:700 .8rem var(--body);-webkit-overflow-scrolling:touch}
 .hvfound span{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}.hvfound span.pg{background:#ffd23f;color:#141414;font-weight:900}.hvfound span.bn{background:color-mix(in srgb,#7b61ff 22%,transparent)}.hvfound span.ms{opacity:.45;font-style:italic}.hvfound em{color:var(--mute);font-style:normal}
 .hvrow{display:flex;gap:8px;justify-content:center}.hvrow button{padding:5px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 .82rem var(--body);cursor:pointer}.hvrow button:disabled{opacity:.45}
 @media (max-height:680px){.hvfound{height:34px}.hvrow button{padding:3px 12px}}
@@ -78,3 +78,9 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
 .pbmult{position:absolute;left:8px;top:8px;padding:2px 10px;border-radius:999px;background:#9dff8a;color:#141414;font:900 .95rem var(--body);pointer-events:none}.pbmult:empty{display:none}
 .pbfeat{position:absolute;right:52px;left:auto;top:8px;max-width:62%;padding:3px 10px;border-radius:999px;background:rgba(20,20,30,.7);color:#ffd23f;font:800 .7rem var(--body);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbpad{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:8px;width:100%}.pbpad .g3btn{padding:12px 4px;font-size:.95rem}
+/* Wordfall: next and held letters on the picture, the four buttons, the words made */
+.wfchip{position:absolute;top:8px;display:flex;align-items:center;gap:5px;padding:3px 6px 3px 9px;border-radius:12px;background:rgba(20,14,8,.62);color:#fff;font:800 .68rem var(--body);pointer-events:none;letter-spacing:.04em;text-transform:uppercase}.wfchip:empty{display:none}
+.wfchip b{width:26px;height:26px;border-radius:7px;background:#efd3a0;color:#2b1d0e;display:grid;place-items:center;font:900 1rem Georgia,serif;border:2px solid #6e4619}.wfchip b.v{color:#b3261e}.wfchip b.s{width:20px;height:20px;font-size:.78rem;opacity:.8}.wfchip b.e{opacity:.4}
+#wfNext{left:8px}#wfHold{right:52px}
+.wfpad{display:grid;grid-template-columns:1fr 1.15fr 1.5fr 1fr;gap:7px;width:100%}.wfpad .g3btn{padding:11px 2px;font-size:.95rem;touch-action:manipulation}
+.wfwords span.pg,.hvfound span.pg{background:#ffd23f;color:#141414;font-weight:900}.wfwords span{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}.wfwords em{color:var(--mute);font-style:normal}.wfwords{height:30px;overflow:hidden}
