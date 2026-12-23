@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:24:32.451Z",
+ "updated": "2026-12-23T01:27:27.003Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -700,6 +700,23 @@
    "canceled": false
   },
   {
+   "id": "permits:994626",
+   "title": "Epifani Parade",
+   "start": "2027-01-06T11:00:00",
+   "end": "2027-01-06T12:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "8401 Ridge Boulevard",
+   "summary": "",
+   "tags": [
+    "Parade"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
+   "canceled": false
+  },
+  {
    "id": "ppa:10019494-1799316000-1799334000@www.prospectpark.org",
    "title": "Sexual Health Mobile Medical Unit",
    "start": "2027-01-07T10:00:00",
@@ -854,6 +871,23 @@
    "image": "https://www.prospectpark.org/wp-content/uploads/2026/11/FHA-Third-Life-Banner-scaled.jpg",
    "url": "https://www.prospectpark.org/event/third-life-ikebana-exhibit/2027-01-10/",
    "source": "ppa",
+   "canceled": false
+  },
+  {
+   "id": "permits:991209",
+   "title": "Three Kings Day Parade",
+   "start": "2027-01-10T14:00:00",
+   "end": "2027-01-10T18:00:00",
+   "allDay": false,
+   "timesArePermitWindow": true,
+   "location": "Meeker Avenue between Graham Avenue and Humboldt Street",
+   "summary": "",
+   "tags": [
+    "Parade"
+   ],
+   "image": null,
+   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
+   "source": "permits",
    "canceled": false
   },
   {
