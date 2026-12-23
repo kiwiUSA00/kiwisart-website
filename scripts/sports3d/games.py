@@ -117,3 +117,18 @@ GAMES['penalty'] = dict(dir='penalty', path='penalty/', name='Penalty', img='pen
     howtitle='Kick, then keep',
     steps=[('⚽', '<b>Your kick:</b> drag anywhere on the picture to move the sight, then press <b>Shoot</b> when it settles and glows green'), ('🧤', 'Their keeper <b>learns</b>. Shoot the same way twice and he will be waiting. Corners beat him but are easier to miss'), ('👀', '<b>Their kick:</b> watch the run-up. He usually runs across the ball toward the side he is aiming at'), ('👆', '<b>Tap the goal</b> where you want to dive, before the ball gets there')],
     chips=['Five kicks each', 'Sudden death if level', 'Your nerves grow late on', 'Run-ups can bluff on harder levels', 'Everyone faces the same rival each day', 'Arrow keys and space work for your kick'])
+
+GAMES['labyrinth'] = dict(dir='labyrinth', path='labyrinth/', name='Labyrinth', img='labyrinth.jpg?v=1', kind='Free Daily Tilting Maze in 3D',
+    seo='Labyrinth – Free Daily Tilting Ball Maze in 3D', tag='Tilt the board. Mind the holes.', og='A new maze every day.',
+    desc='A daily 3D wooden labyrinth. Tilt the board to roll a steel ball through the maze and past the holes to the finish, racing the ghost ball of today’s rival. Drag to tilt or tilt your phone. Free, no sign-up.',
+    about='A daily wooden tilting maze in 3D: roll the steel ball to the finish without dropping it down a hole, faster than today’s rival. Free, no sign-up.',
+    goal='Roll the ball from the start to the green ring faster than today’s rival, whose ghost ball races you in blue.',
+    art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="58" y="100" width="144" height="92" rx="8" fill="#e8cfa0"/><path d="M58 130 H130 M100 160 H202 M160 100 V136 M100 160 V192" stroke-width="6" stroke-linecap="round"/><circle cx="178" cy="178" r="8" fill="#141414"/><circle cx="82" cy="116" r="9" fill="#dfe3e8"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4"><rect x="18" y="52" width="64" height="40" rx="6" fill="#e8cfa0"/><path d="M18 68 H52 M40 80 H82" stroke-width="5"/><circle cx="30" cy="60" r="5" fill="#dfe3e8"/></g>',
+    cvlabel='A wooden maze board seen from above. Drag anywhere to tilt the board and roll the ball.',
+    bar=bar('<div class="meter"><b id="gFalls">0</b><span>Falls</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div>'),
+    overlay='<div class="g3chip" id="gCp"></div><div class="lbpad" id="pad" hidden><i id="padDot"></i></div>',
+    ctl='<p class="prcond">Drag anywhere on the board to tilt it. Let go and it levels.</p><button class="g3btn" id="bTilt" type="button" aria-pressed="false" hidden>Use phone tilt</button>',
+    howtitle='Tilt and roll',
+    steps=[('👆', '<b>Drag anywhere</b> on the board: the board tilts the way you drag and the ball rolls downhill. Let go to level it'), ('📱', 'Or press <b>Use phone tilt</b> and tip the phone itself'), ('🕳️', 'Drop down a <b>hole</b> and you lose 3 seconds and go back to your last <b>blue checkpoint</b>'), ('🏁', 'Reach the <b>green ring</b> before the blue ghost ball of today’s rival')],
+    chips=['The clock starts when you first tilt', 'Small tilts give you control', 'Holes beside the route need a steady hand', 'Arrow keys work too', 'Everyone gets the same maze each day', 'Harder boards have no painted route'])
