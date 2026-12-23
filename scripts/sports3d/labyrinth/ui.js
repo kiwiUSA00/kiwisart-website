@@ -1,8 +1,8 @@
-/* Labyrinth: the page. Drag anywhere to tilt the board (or tilt the phone), and roll the steel ball to the finish. */
+/* Labyrinth: the page. Drag anywhere to tilt the board, and roll the steel ball to the finish. (Tilting the phone itself was tried and removed: too twitchy.) */
 G={P0:'klab1-',TABLE:'labyrinth_scores',LV:['easy','medium','hard','insane'].map((n,i)=>({n,t:LB.CFG[n].t,sub:['A few holes · route painted on','More holes · route painted on','No painted route','Holes everywhere'][i]})),
   sub:(L,sv)=>sv&&sv.st==='done'?(sv.res==='w'?'Won · ':sv.res==='l'?'Lost · ':'')+(sv.p/10).toFixed(1)+' s':sv&&sv.st==='play'?'In progress':'',fmtScore:p=>(p/10).toFixed(1)+' s',open:openLevel,again:()=>openLevel('medium',true),leave:()=>{save();ph='idle';SND.stopAll();},share:()=>shareTxt()};
 const SC=.05,MT=.2,BH=.9;                                      // metres per cell, most tilt (radians), height of the board
-let S=null,L3=null,ph='idle',tgt=[0,0],tilt=[0,0],keys={},dev=null,drop=null,lastSave=0;
+let S=null,L3=null,ph='idle',tgt=[0,0],tilt=[0,0],keys={},drop=null,lastSave=0;
 const total=()=>S.t+S.falls*LB.PEN,resOf=()=>total()<S.D.rival.time?'w':'l';
 function save(){if(!S||S.prac)return;if(S.st==='done')ls.set(keyOf(S.lv),{st:'done',p:Math.round(total()*10),falls:S.falls,res:resOf()});else if(S.t>0)ls.set(keyOf(S.lv),{st:'play',t:+S.t.toFixed(1),falls:S.falls,cp:S.cp});}
 function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv),D=LB.day(seed,lv),mid=sv&&sv.st==='play';
@@ -11,7 +11,7 @@ function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv
   $('dayChip').textContent=(prac?'Practice · ':'')+D.cf.t+(prac?'':' · #'+(DAY+1));showGame();hud();scene();firstHow(G.P0);
   if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);else say(mid?'Back at your last checkpoint. The clock is still running from where you left it.':'You v '+D.rival.name+'. Drag anywhere to tilt the board. The clock starts when you do.');}
 function say(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
-function hud(){const D=S.D,play=S.st==='play';$('gTime').textContent=total().toFixed(1);$('gFalls').textContent=S.falls;$('gNeed').textContent=D.rival.time.toFixed(1);$('gRiv').textContent=D.rival.name;$('bRes').hidden=play;$('gCp').textContent=play?(S.cp?'Checkpoint '+S.cp+' of '+D.cps.length:'Start'):'';const b=$('bTilt');b.hidden=!('DeviceOrientationEvent' in window)||!play;b.setAttribute('aria-pressed',dev?'true':'false');b.textContent=dev?'Phone tilt: on':'Use phone tilt';}
+function hud(){const D=S.D,play=S.st==='play';$('gTime').textContent=total().toFixed(1);$('gFalls').textContent=S.falls;$('gNeed').textContent=D.rival.time.toFixed(1);$('gRiv').textContent=D.rival.name;$('bRes').hidden=play;$('gCp').textContent=play?(S.cp?'Checkpoint '+S.cp+' of '+D.cps.length:'Start'):'';}
 /* ---------- scene ---------- */
 function sizeCanvas(){const w=Math.max(260,Math.min(document.documentElement.clientWidth-16,420)-4),cv=$('cv');let h=Math.round(w*1.15);try{const top=cv.getBoundingClientRect().top+window.scrollY,below=($('msg').offsetHeight||22)+$('ctl').offsetHeight+26;h=Math.max(230,Math.min(Math.round(w*1.3),Math.min(window.innerHeight,window.visualViewport?window.visualViewport.height:1e9)-top-below));}catch(e){}return [w,h];}
 function scene(){const cv=$('cv');if(!window.S3D){say('3D could not load. Check your connection and reload.','warn');return;}const [w,h]=sizeCanvas();
@@ -44,7 +44,7 @@ function camSet(){const c=L3.st.cam,D=S.D,a=c.aspect||1,hh=D.R*SC/2+.058,hw=D.C*
 function put(){const b=S.b,m=L3.ball;m.position.set(b.x,LB.RAD,-b.y);m.visible=true;m.scale.setScalar(1);L3.sh.position.set(b.x+.05,.004,-b.y+.05);L3.sh.visible=true;const q=LB.ghost(S.D,S.t);L3.ghost.position.set(q[0],LB.RAD,-q[1]);}
 const _q=new THREE.Quaternion(),_ax=new THREE.Vector3();
 function tick(dt,now){if(!S||!L3.st.cam)return;dt=Math.min(dt,.05);
-  let tx=tgt[0],ty=tgt[1];if(keys.ArrowLeft)tx-=1;if(keys.ArrowRight)tx+=1;if(keys.ArrowUp)ty+=1;if(keys.ArrowDown)ty-=1;if(dev&&dev.v){tx+=dev.v[0];ty+=dev.v[1];}tx=Math.max(-1,Math.min(1,tx));ty=Math.max(-1,Math.min(1,ty));if(ph!=='play'){tx=0;ty=0;}
+  let tx=tgt[0],ty=tgt[1];if(keys.ArrowLeft)tx-=1;if(keys.ArrowRight)tx+=1;if(keys.ArrowUp)ty+=1;if(keys.ArrowDown)ty-=1;tx=Math.max(-1,Math.min(1,tx));ty=Math.max(-1,Math.min(1,ty));if(ph!=='play'){tx=0;ty=0;}
   const e=1-Math.exp(-dt*11);tilt[0]+=(tx-tilt[0])*e;tilt[1]+=(ty-tilt[1])*e;L3.B.rotation.set(-tilt[1]*MT,0,-tilt[0]*MT);L3.knobs[0].rotation.y=0;L3.knobs[0].rotation.z=-tilt[0]*2.2;L3.knobs[1].rotation.x=-tilt[1]*2.2;L3.ring.material.opacity=.7+.3*Math.sin(now/220);
   if(ph==='play'){if(!S.run&&(Math.abs(tx)>.04||Math.abs(ty)>.04)){S.run=true;say('Go! Keep clear of the holes. Blue rings are checkpoints.');}
     if(S.run){S.t+=dt;const b=S.b,x0=b.x,y0=b.y,r=LB.step(S.D,b,tilt[0],tilt[1],dt),dx=b.x-x0,dy=b.y-y0,d=Math.hypot(dx,dy),sp=Math.hypot(b.vx,b.vy);
@@ -64,9 +64,6 @@ function bind(cv){let d0=null;const R0=62;
   cv.addEventListener('pointerdown',e=>{if(!S||S.st!=='play')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}d0={x:e.clientX,y:e.clientY};$('pad').hidden=false;const r=cv.getBoundingClientRect();$('pad').style.left=(e.clientX-r.left)+'px';$('pad').style.top=(e.clientY-r.top)+'px';$('padDot').style.transform='translate(0,0)';});
   cv.addEventListener('pointermove',e=>{if(!d0)return;e.preventDefault();let x=(e.clientX-d0.x)/R0,y=-(e.clientY-d0.y)/R0;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}tgt=[x,y];$('padDot').style.transform='translate('+(x*R0*.6)+'px,'+(-y*R0*.6)+'px)';});
   ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{d0=null;tgt=[0,0];$('pad').hidden=true;}));
-  document.addEventListener('keydown',e=>{if(!S||S.st!=='play'||isHome()||anyModal())return;if(e.key in {ArrowLeft:1,ArrowRight:1,ArrowUp:1,ArrowDown:1}){e.preventDefault();keys[e.key]=true;}});document.addEventListener('keyup',e=>{keys[e.key]=false;});
-  /* tilting the phone itself: level is wherever the phone was when this was switched on */
-  $('bTilt').onclick=async()=>{if(dev){window.removeEventListener('deviceorientation',dev.f);dev=null;hud();return;}try{if(typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted'){toast('Motion access was not allowed, so dragging still works.');return;}}}catch(_){toast('Phone tilt is not available here.');return;}
-    const d={v:null,b0:null,g0:null,n:0};d.f=ev=>{if(ev.beta==null||ev.gamma==null)return;d.n++;if(d.b0==null){d.b0=ev.beta;d.g0=ev.gamma;}d.v=[Math.max(-1,Math.min(1,(ev.gamma-d.g0)/16)),Math.max(-1,Math.min(1,(d.b0-ev.beta)/16))];};window.addEventListener('deviceorientation',d.f);dev=d;hud();setTimeout(()=>{if(dev===d&&!d.n){window.removeEventListener('deviceorientation',d.f);dev=null;hud();toast('This device is not reporting its tilt, so dragging still works.');}},1500);};}
+  document.addEventListener('keydown',e=>{if(!S||S.st!=='play'||isHome()||anyModal())return;if(e.key in {ArrowLeft:1,ArrowRight:1,ArrowUp:1,ArrowDown:1}){e.preventDefault();keys[e.key]=true;}});document.addEventListener('keyup',e=>{keys[e.key]=false;});}
 bindShell();homeTiles();
 window.__g={get S(){return S;},get L3(){return L3;},get ph(){return ph;},LB,tilt(x,y){tgt=[x,y];},open:openLevel};
