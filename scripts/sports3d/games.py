@@ -132,3 +132,18 @@ GAMES['labyrinth'] = dict(dir='labyrinth', path='labyrinth/', name='Labyrinth', 
     howtitle='Tilt and roll',
     steps=[('👆', '<b>Drag anywhere</b> on the board: the board tilts the way you drag and the ball rolls downhill. Let go to level it'), ('🕳️', 'Drop down a <b>hole</b> and you lose 3 seconds and go back to your last <b>blue checkpoint</b>'), ('🏁', 'Reach the <b>green ring</b> before the blue ghost ball of today’s rival')],
     chips=['The clock starts when you first tilt', 'Small tilts give you control', 'Holes beside the route need a steady hand', 'Arrow keys work too', 'Everyone gets the same maze each day', 'Harder boards have no painted route'])
+
+GAMES['coil'] = dict(dir='coil', path='coil/', name='Coil', img='coil.jpg?v=1', kind='Free Daily Snake Game in 3D',
+    seo='Coil – Free Daily Snake Game in 3D', tag='Snake, remade as a race.', og='A new garden every day.',
+    desc='Snake, remade in 3D as a race. You and today’s rival snake share one garden: swipe to steer, eat the apples, and be first to the target. Crash and you lose two apples and shrink back to a hatchling. Free, no sign-up.',
+    about='The classic snake game remade in 3D as a daily race against a rival snake. Free, no sign-up.',
+    goal='Be the first snake to eat the target number of apples.',
+    art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M64 176 H128 V140 H176 V112" fill="none" stroke-width="22" stroke="#141414"/><path d="M64 176 H128 V140 H176 V112" fill="none" stroke-width="15" stroke="#3fae4a"/><circle cx="176" cy="108" r="13" fill="#3fae4a"/><circle cx="171" cy="104" r="2.5" fill="#141414"/><circle cx="181" cy="104" r="2.5" fill="#141414"/><circle cx="92" cy="124" r="12" fill="#d62828"/><path d="M92 112 q4 -8 10 -6" fill="none"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 84 H50 V66 H74" fill="none" stroke-width="9" stroke="#3fae4a"/><circle cx="34" cy="60" r="6" fill="#d62828"/></g>',
+    cvlabel='A garden seen from above with two snakes and apples. Swipe or use the arrow keys to turn your green snake.',
+    bar=bar('<div class="meter"><b id="gYou">0</b><span>You</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div><div class="meter"><b id="gTar">0</b><span>First to</span></div>'),
+    overlay='',
+    ctl='<div class="copad" role="group" aria-label="Turn"><button type="button" data-d="2" aria-label="Left">◀</button><button type="button" data-d="1" aria-label="Up">▲</button><button type="button" data-d="3" aria-label="Down">▼</button><button type="button" data-d="0" aria-label="Right">▶</button></div>',
+    howtitle='Snake, as a race',
+    steps=[('👆', '<b>Swipe</b> anywhere on the garden to turn your green snake. The buttons and arrow keys work too'), ('🍎', 'Eat apples to score and grow. <b>First to the target wins</b>'), ('💥', 'Hit a fence, a rock or any snake and you <b>lose two apples</b>, shrink, and restart from your corner'), ('🐍', 'The orange snake wants the same apples. Cut it off, or make it crash into you')],
+    chips=['Two apples are always out', 'Your body is a wall to the rival too', 'It speeds up as the score climbs', 'You cannot reverse onto yourself', 'Everyone gets the same garden each day', 'Head-on crashes hurt both snakes'])
