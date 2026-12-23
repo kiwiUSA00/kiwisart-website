@@ -77,7 +77,12 @@
 .kaFin .kaPromo a .a{width:100%;height:40px;aspect-ratio:auto;border-radius:9px}.kaFin .kaPromo a .a .kaArt{width:62%}
 .kaFin .kaPromo a b{font-size:.7rem;white-space:normal;line-height:1.1;text-align:center;overflow:visible}
 .kaFin .ducard:empty,.kaFin #duelWrap:empty,.kaFin .lbwrap:empty{display:none!important}
-@media (prefers-color-scheme:dark){.kaFinRow button{border-color:#c8d3e6}.kaPromo a .a{border-color:#c8d3e6}}
+.kaFin{position:relative}
+.kaFin [data-closedone],.kaFin #bSeeBoard,.kaFin [data-r="board"],.kaFin #wNote{display:none!important}
+.kaX{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:2px solid var(--line,rgba(20,20,20,.25));background:transparent;color:inherit;font:900 .95rem/1 var(--body,system-ui,sans-serif);cursor:pointer;display:grid;place-items:center;padding:0;min-height:0;opacity:.8;z-index:2}
+.kaFin .mkbtn{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:2px!important;font-size:.82rem!important;text-decoration:underline;color:inherit!important;width:auto!important;align-self:center}
+.kaFin .kaPlay{border:0!important;padding:0!important;margin:6px 0 0!important}
+@media (prefers-color-scheme:dark){.kaFinRow button{border-color:#c8d3e6}.kaX{border-color:rgba(200,211,230,.5)}.kaPromo a .a{border-color:#c8d3e6}}
 @media (prefers-color-scheme:dark){.kaNc{border-color:#c8d3e6}.kaYou .bt{background:#eef3fa;color:#0f1b2e;border-color:#eef3fa}}`;
   css += '.sa ul.sam a.kaSamI{display:flex!important;align-items:center;gap:10px;padding:8px 10px!important}.kaSamA{flex:none;width:52px;height:52px;border-radius:12px;border:2px solid var(--ink,#141414);display:grid;place-items:center;overflow:hidden}.kaSamA .kaArt{width:120%}.kaSamT{min-width:0}.sa ul.sam a.kaSamI:active .kaSamA{transform:scale(.94)}';
   const st = document.createElement('style'); st.id = 'kaMoreCss'; st.textContent = css; document.head.appendChild(st);
@@ -108,7 +113,7 @@
     const rv = document.querySelector('.kaRevM .sheet'); if (rv) hosts.push(rv);
     const dn = document.getElementById('done'); if (dn && !dn.hidden && dn.getClientRects().length) hosts.push(dn);
     const lw = document.getElementById('lbWrap'); if (lw && lw.parentElement && lw.parentElement.offsetParent) hosts.push(lw.parentElement);
-    hosts.forEach(h => { if (h.id === 'done') h = h.querySelector('.doneCard') || h; if (h.querySelector('.kaNext')) return; const p = picks(); if (!p.length) return;
+    hosts.forEach(h => { if (h.id === 'done') h = h.querySelector('.doneCard') || h; if (h.querySelector('.kaNext,.kaPlay') || h.classList.contains('kaFin')) return; const p = picks(); if (!p.length) return;
       const d = document.createElement('div'); d.className = 'kaNext';
       d.innerHTML = '<h4>Try next</h4><div class="kaNg">' + p.map(x => `<a class="kaNc" href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}">${x.svg}</i><span><b>${esc(x.t)}</b><small>${SEC[x.s] || ''}</small></span></a>`).join('') + '</div>';
       d.querySelectorAll('.kaNc').forEach(a => a.addEventListener('click', () => track('try_next', { from: here, to: a.getAttribute('href') })));
@@ -181,8 +186,22 @@
     d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => track('house_promo', { from: here, to: a.getAttribute('href') })));
     const slot = h.querySelector('.ad,.adslot,.wad,.dad');
     if (slot && !slot.children.length){ slot.after(d); } else h.appendChild(d); }
+  /* One "Play next" row in place of Try next + the family promo (Troy, Dec 23: the card was too busy):
+     two related games, then one from each family while ads are off. */
+  function playNext(h){ if (h.querySelector('.kaPlay')) return; h.querySelectorAll('.kaNext,.kaPromo').forEach(e => e.remove());
+    const ads = !!document.querySelector('script[src*="adsbygoogle"]'), p = picks(), tn = p.map(x => x.g), ok = g => g !== hereF && byId[g] && !tn.includes(g);
+    const T = TALLY.filter(ok), L = LINEUP.filter(ok), one = a => a.length ? [a[DAY % a.length]] : [];
+    const fam = ads ? [] : (LINEUP.includes(hereF) ? one(L).concat(one(T)) : one(T).concat(one(L))).map(g => byId[g]);
+    const list = p.map(x => [x, 'try_next']).concat(fam.map(x => [x, 'house_promo'])); if (!list.length) return;
+    const d = document.createElement('div'); d.className = 'kaPromo kaPlay'; d.style.setProperty('--pn', list.length);
+    d.innerHTML = '<h4>Play next</h4><div class="kaPg">' + list.map(([x]) => `<a href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}${x.f ? ';filter:' + x.f : ''}">${x.svg}</i><b>${esc(x.t)}</b></a>`).join('') + '</div>';
+    d.querySelectorAll('a').forEach((a, i) => a.addEventListener('click', () => track(list[i][1], { from: here, to: a.getAttribute('href') })));
+    h.appendChild(d); }
+  const LOOK = '[data-closedone],#bSeeBoard,[data-r="board"]';
   function finCard(h){ h.classList.add('kaFin');
-    const acts = [...h.querySelectorAll('.acts')].find(a => a.querySelector('button')); if (!acts) { promo(h); return; }
+    if (h.querySelector(LOOK) && ![...h.children].some(c => c.classList && c.classList.contains('kaX'))){ const x = document.createElement('button'); x.type = 'button'; x.className = 'kaX'; x.setAttribute('aria-label', 'Close and see the board'); x.textContent = '✕';
+      x.onclick = () => { const l = h.querySelector(LOOK); track('fin_close', { from: here }); if (l) l.click(); }; h.appendChild(x); }
+    const acts = [...h.querySelectorAll('.acts')].find(a => a.querySelector('button')); if (!acts) { playNext(h); return; }
     const by = sel => h.querySelector(sel);
     const share = by('#bShare') || acts.querySelector('[data-a="share"]');
     const home = by('#bWHome');
@@ -191,13 +210,14 @@
     const items = [];
     if (share) items.push(['📤', 'Share', share]);
     if (duel) items.push(['🎯', 'Challenge', duel]);
+    const again = by('#bWAgain'); if (again && !again.hidden) items.push(['🔁', 'Practice', again]);
     if (home) items.push(['🏠', 'Home', home]);
     const sig = items.map(x => x[1]).join(',');
     let row = h.querySelector('.kaFinRow');
     if (items.length && (!row || row.dataset.sig !== sig)){
       if (row) row.remove(); row = document.createElement('div'); row.className = 'kaFinRow'; row.dataset.sig = sig; row.style.setProperty('--n', items.length);
       items.forEach(([ic, t]) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i>' + ic + '</i>' + t;
-        b.onclick = () => { const o = t === 'Share' ? (by('#bShare') || h.querySelector('[data-a="share"]')) : t === 'Home' ? by('#bWHome') : (by('#bDuel') || h.querySelector('[data-a="duel"]'));
+        b.onclick = () => { const o = t === 'Share' ? (by('#bShare') || h.querySelector('[data-a="share"]')) : t === 'Home' ? by('#bWHome') : t === 'Practice' ? by('#bWAgain') : (by('#bDuel') || h.querySelector('[data-a="duel"]'));
           track('fin_' + t.toLowerCase(), { from: here }); if (!o) return; o.click();
           if (t === 'Share') [120, 700].forEach(ms => setTimeout(() => { const l = String(o.textContent || '').trim(); if (l && !/^share$/i.test(l) && l.length < 30){ b.innerHTML = '<i>✅</i>' + esc(l); setTimeout(() => { b.innerHTML = '<i>' + ic + '</i>' + t; }, 2200); } }, ms)); };
         row.appendChild(b); });
@@ -207,7 +227,7 @@
     if (next){ next.classList.add('primary'); if (share) share.classList.remove('primary'); }
     acts.classList.add('kaA1');
     if (![...acts.children].some(vis)) acts.classList.add('kaFinHid'); else acts.classList.remove('kaFinHid');
-    promo(h); }
+    playNext(h); }
   function fin(){ if (onHub) return; finHosts().forEach(h => { try { finCard(h); } catch(e){} }); }
 
   /* ---------- hub: account button and "You" sheet ---------- */
