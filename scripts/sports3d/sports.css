@@ -47,3 +47,19 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
 .copad{display:flex;gap:8px;justify-content:center}.copad button{width:58px;height:40px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:900 1rem var(--body);cursor:pointer;touch-action:none;box-shadow:0 3px 0 var(--ink)}.copad button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 
 .swpad button{width:auto;padding:0 14px;font-size:.9rem;touch-action:manipulation}.swpad button.on{background:var(--ink);color:var(--card)}
+/* Deal: charms row, charm picker and the deck count on the picture */
+.dlch{position:absolute;left:8px;top:8px;right:52px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}
+.dlch button{pointer-events:auto;width:34px;height:34px;border-radius:10px;border:2px solid #141414;background:#fffdf6;font-size:1.1rem;line-height:1;cursor:pointer;box-shadow:0 2px 0 #141414;padding:0;transition:transform .15s}
+.dlch button.hit{transform:scale(1.25);background:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.6),0 2px 0 #141414}
+.dlpick{z-index:4}
+.dlcount{position:absolute;transform:translate(-50%,-50%);padding:1px 7px;border-radius:999px;background:rgba(20,20,20,.7);color:#fff;font:900 .7rem var(--body);pointer-events:none}.dlcount:empty{display:none}
+.dlpick{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px;background:rgba(10,12,18,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.dlpick[hidden]{display:none}
+.dlpick h3{margin:0 0 2px;text-align:center;color:#fff;font:900 1.1rem var(--body)}
+.dlpick button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;border:2.5px solid #141414;background:#fffdf6;color:#141414;cursor:pointer;box-shadow:0 4px 0 #141414;font:inherit}
+.dlpick button:active{transform:translateY(2px);box-shadow:0 2px 0 #141414}.dlpick button i{flex:none;width:46px;height:46px;border-radius:12px;background:#ffe9a8;border:2px solid #141414;display:grid;place-items:center;font-size:1.6rem;font-style:normal}
+.dlpick button b{display:block;font:900 1rem var(--body)}.dlpick button small{display:block;font:600 .84rem/1.25 var(--body);color:#444}
+.dlpad{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;width:100%}.dlpad .g3btn{padding:11px 4px;font-size:.95rem;touch-action:manipulation}
+.bar .meter small{display:block;font:700 .62rem var(--body);color:var(--mute);line-height:1}
+/* Merge: next-fruit chip and the fruit ladder */
+.mgnext{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#141414;font:900 .74rem var(--body);pointer-events:none}.mgnext i{width:22px;height:22px;border-radius:50%;border:2px solid #141414;display:block}
+.mgladder{display:flex;gap:3px;justify-content:center;align-items:flex-end;width:100%}.mgladder i{flex:none;border-radius:50%;border:2px solid var(--ink);display:block;opacity:.35}.mgladder i.on{opacity:1}.mgladder i.goal{box-shadow:0 0 0 3px var(--gold)}
