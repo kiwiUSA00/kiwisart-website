@@ -1499,29 +1499,30 @@ function lsnText(s){const pc=matchMedia('(hover:hover) and (pointer:fine)').matc
   if(!s.turned)return n+(s.st.up?(s.k===2?'×2 combo! ':'')+'This one goes down a column, so it must stand up. <b>'+tap+' the Next domino</b> to turn it.':'<b>'+tap+' the Next domino</b> to lay it flat again.');
   if(s.aimed)return n+['The dashed outline shows where it stops. <b>'+tap+' it again</b> to drop it: 6 + 6 makes the row’s 12.','<b>'+tap+' again</b> to drop it. Clearing twice in a row is a <b>combo</b>: this one scores ×2.','<b>'+tap+' again</b> to drop it. Third clear in a row: ×3.'][s.k];
   return n+['<b>'+tap+' the glowing square.</b> The next domino slides in along that row.','Row cleared, +12! <b>'+tap+' the glowing square</b> to clear the next row right away.','Now <b>'+tap.toLowerCase()+' the glowing square</b> in the first column.'][s.k];}
-function lsnTick(){if(!LSN)return;if(!lsnOn()){lsnStop();return;}const gr=$('tsGrid');if(gr)[...gr.children].forEach(c=>c.classList.remove('lsn'));const nx=$('tsNx');
+function lsnTick(){if(!LSN)return;if(!lsnOn()){lsnStop(true);return;}const gr=$('tsGrid');if(gr)[...gr.children].forEach(c=>c.classList.remove('lsn'));const nx=$('tsNx');
   if(busy){nx.classList.remove('lsn');return;}/* after each drop the player aims again, so every step is two taps */if(LSN.k!==PR.g.turns){LSN.k=PR.g.turns;if(LSN.k>0){PR.tgt=[2,2];PR.aimed=null;PR.tap=null;tsRender();}}const s=lsnState();
   if(s.done){nx.classList.remove('lsn');document.body.classList.remove('lsnaim');if(!LSN.end){LSN.end=true;setTimeout(lsnEnd,700);}return;}
   nx.classList.toggle('lsn',!s.turned);document.body.classList.toggle('lsnaim',s.aimed);
   if(s.turned&&gr){const N=PR.g.N||6,el=gr.children[s.st.cell[0]*N+s.st.cell[1]];if(el&&!s.aimed)el.classList.add('lsn');}
   const t=lsnText(s),c=$('lsnTxt');if(c&&LSN.txt!==t){LSN.txt=t;c.innerHTML=t;}}
-function lsnStart(){if(!S||busy)return;if(LSN)return;if(tsMode!=='practice'||tsLv)tsSetMode('practice');PR={seed:7,lesson:1,g:lsnGame(),ori:0,lane:{L:2,R:2,U:2,D:2},side:'R'};
+function lsnStart(){if(!S||busy)return;if(LSN)return;/* remember where the player was heading (today's run, Practice or Levels) and go back there afterwards */const back=tsMode==='practice'?(tsLv?'levels':'practice'):'daily';document.querySelectorAll('.tslvintro').forEach(e=>e.remove());if(tsMode!=='practice'||tsLv)tsSetMode('practice');PR={seed:7,lesson:1,g:lsnGame(),ori:0,lane:{L:2,R:2,U:2,D:2},side:'R'};
   let c=$('lsnCoach');if(!c){c=document.createElement('div');c.id='lsnCoach';c.className='lsncoach';c.setAttribute('aria-live','polite');c.innerHTML='<span id="lsnTxt"></span><button type="button" id="lsnSkip">Skip</button>';$('msg').after(c);$('lsnSkip').onclick=()=>{track('lesson_skip',{step:PR&&PR.g?PR.g.turns:0});lsnStop();};}
   document.body.classList.add('tslesson');try{ls.set(P0+'lesson','pending');}catch(e){}$('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Lesson</span>3 moves';
-  LSN={txt:'',end:false,t:setInterval(lsnTick,160)};$('tsLay').innerHTML='';tsRender();lsnTick();track('lesson_start');}
+  LSN={back,txt:'',end:false,t:setInterval(lsnTick,160)};$('tsLay').innerHTML='';tsRender();lsnTick();track('lesson_start');}
 /* leave the lesson: practice carries on with a fresh random board */
-function lsnStop(){if(!LSN)return;clearInterval(LSN.t);LSN=null;document.body.classList.remove('tslesson','lsnaim');const gr=$('tsGrid');if(gr)[...gr.children].forEach(c=>c.classList.remove('lsn'));$('tsNx').classList.remove('lsn');try{ls.set(P0+'lesson','done');}catch(e){}
-  document.querySelectorAll('.lsnend').forEach(e=>e.remove());if(PR&&PR.lesson){PR=null;if(tsMode==='practice'&&!tsLv){tsLoadPR();$('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Practice</span>new dominoes';$('tsLay').innerHTML='';tsRender();updateUI();tsCue();}}}
+function lsnStop(keep){if(!LSN)return;const back=LSN.back;clearInterval(LSN.t);LSN=null;document.body.classList.remove('tslesson','lsnaim');const gr=$('tsGrid');if(gr)[...gr.children].forEach(c=>c.classList.remove('lsn'));$('tsNx').classList.remove('lsn');try{ls.set(P0+'lesson','done');}catch(e){}
+  document.querySelectorAll('.lsnend').forEach(e=>e.remove());if(PR&&PR.lesson){PR=null;if(tsMode==='practice'&&!tsLv){tsLoadPR();$('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Practice</span>new dominoes';$('tsLay').innerHTML='';tsRender();updateUI();tsCue();}}
+  if(!keep&&S&&!busy&&back!=='practice'){if(back==='levels')tsSetMode('practice',true);else tsSetMode('daily');$('tsLay').innerHTML='';tsRender();tsCue();}}
 function lsnEnd(){if(!lsnOn())return;const sc=PR.g.score;track('lesson_done',{score:sc});const m=document.createElement('div');m.className='modal on lsnend';
-  m.innerHTML='<div class="sheet center" role="dialog" aria-modal="true" aria-label="Lesson done"><div class="eyebrow">Lesson done</div><h2>That’s the whole game</h2><div class="big">'+sc+'</div><span class="badge">×3 combo</span><p class="lsnp">Make a row or column hit its number and it clears. Clear on back-to-back moves and the points multiply: 12, then 16 ×2, then 20 ×3.</p><div class="lsnbtns"><button class="btn primary" type="button" id="lsnDaily">Play today’s run</button><button class="btn" type="button" id="lsnMore">Practice first</button></div></div>';
-  document.body.appendChild(m);$('lsnDaily').onclick=()=>{lsnStop();tsSetMode('daily');tsRender();tsCue();};$('lsnMore').onclick=()=>{lsnStop();};}
+  m.innerHTML='<div class="sheet center" role="dialog" aria-modal="true" aria-label="Lesson done"><div class="eyebrow">Lesson done</div><h2>That’s the whole game</h2><div class="big">'+sc+'</div><span class="badge">×3 combo</span><p class="lsnp">Make a row or column hit its number and it clears. Clear on back-to-back moves and the points multiply: 12, then 16 ×2, then 20 ×3.</p><div class="lsnbtns"><button class="btn primary" type="button" id="lsnDaily">'+({levels:'Start the levels',practice:'Practice',daily:'Play today’s run'})[LSN.back]+'</button>'+(LSN.back==='practice'?'':'<button class="btn" type="button" id="lsnMore">Practice first</button>')+'</div></div>';
+  document.body.appendChild(m);$('lsnDaily').onclick=()=>{lsnStop();};{const mb=$('lsnMore');if(mb)mb.onclick=()=>{lsnStop(true);};}}
 /* while the lesson runs, only the taught move goes through */
 {const _aim=tsAim;tsAim=function(cell,keepSide){if(lsnOn()){const o=PR,st=LSN_STEPS[o.g.turns];if(!st||keepSide||(o.ori%2)!==st.up||!cell||cell[0]!==st.cell[0]||cell[1]!==st.cell[1]){tsRender();const c=$('lsnCoach');if(c&&cell&&!keepSide){c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');}return false;}}return _aim.apply(this,arguments);};
  const _sw=tsSwipe;tsSwipe=function(d){if(lsnOn()){const s=lsnState();if(s.done||!s.aimed||d!==s.st.d){const c=$('lsnCoach');if(c){c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');}return;}}return _sw.apply(this,arguments);};
  /* the hidden outline must not swallow a tap before the player has aimed */const _og=tsOnGhost;tsOnGhost=function(){if(lsnOn()){const z=lsnState();if(z.done||!z.aimed)return false;}return _og.apply(this,arguments);};
  const _sv=tsSave;tsSave=function(){if(tsMode==='practice'&&PR&&PR.lesson)return;return _sv.apply(this,arguments);};
- const _sm=tsSetMode;tsSetMode=function(m,lv){if(LSN&&PR&&PR.lesson&&!busy){const stay=m==='practice'&&!lv;lsnStop();if(stay)return;}return _sm.apply(this,arguments);};
- const _gh=goHome;goHome=function(){if(LSN)lsnStop();return _gh.apply(this,arguments);};
+ const _sm=tsSetMode;tsSetMode=function(m,lv){if(LSN&&PR&&PR.lesson&&!busy){const stay=m==='practice'&&!lv;lsnStop(true);if(stay)return;}return _sm.apply(this,arguments);};
+ const _gh=goHome;goHome=function(){if(LSN)lsnStop(true);return _gh.apply(this,arguments);};
  const _hint=doHint;doHint=function(){if(lsnOn()){const c=$('lsnCoach');if(c){c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');}return false;}return _hint.apply(this,arguments);};}
 function _lsnOpen(){if(!S)openLevel(LV[0]);let n=0;const go=()=>{if(S&&!busy&&!document.querySelector('.modal.on')){if(!LSN)lsnStart();}else if(n++<40)setTimeout(go,150);};setTimeout(go,150);}
 window.__lsn={start:lsnStart,stop:lsnStop,get on(){return lsnOn();},state:()=>lsnOn()?lsnState():null};
@@ -1532,6 +1533,7 @@ const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.
 {const b=$('howLesson');if(b)b.onclick=()=>{closeM('mHow');if(!S)openLevel(LV[0]);setTimeout(lsnStart,120);};}}
 /* howfirst:end */
 renderHome();
+if(location.hash==='#levels'){try{history.replaceState(null,'',location.pathname);}catch(e){}openLevel(LV[0]);tsSetMode('practice',true);}
 if(/[?&]lesson=1/.test(location.search)){try{history.replaceState(null,'',location.pathname);}catch(e){}try{ls.set(P0+'seenHow',true);}catch(e){}_lsnOpen();}
 if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
 {const q=new URLSearchParams(location.search),rs=parseInt(q.get('run'),10);if(rs>0){const ch={n:cleanName(q.get('n'))||'A friend',s:Math.max(0,parseInt(q.get('s'),10)||0)};try{history.replaceState(null,'',location.pathname);}catch(e){}openLevel(LV[0]);let tries=0;const go=()=>{if(window.__tsRun&&!document.querySelector('.modal.on'))window.__tsRun(rs,ch);else if(tries++<200)setTimeout(go,150);};setTimeout(go,80);}}
