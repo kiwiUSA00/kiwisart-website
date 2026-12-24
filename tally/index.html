@@ -634,6 +634,7 @@ const HD = (function () {
 if (typeof module !== 'undefined') module.exports = HD;
 
 </script>
+<script src="/lesson.js?v=1"></script>
 <script src="/tally/bank.js?v=1"></script>
 <script>
 const BANK_START = '2026-11-21';
@@ -1859,7 +1860,8 @@ function enterGame(showHow, lv){
   document.body.classList.remove('welcoming');
   let seen = false; try { seen = localStorage.getItem('hd-seen') === '1'; } catch(e) {}
   renderAll();
-  if (showHow || !seen) openRules(!!showHow);
+  if (!showHow && !seen && window.lsnWanted && lsnWanted()) lsnStart(lv || (S && S.level) || 'easy');
+  else if (showHow || !seen) openRules(!!showHow);
   renderAll();
   // Game-screen ad below the tray, requested once per visit (only while the game screen is showing).
   try { const box = $('gAd'); if (box && !box.dataset.done && !document.body.classList.contains('howonly')){ const h = inlineAdHTML(); if (h){ box.dataset.done = '1'; box.innerHTML = h; fillInlineAd(box); } } } catch(e) {}
@@ -1873,6 +1875,58 @@ $('wHow').onclick = () => {
 $('btnHome').onclick = goHome;
 initStore();
 </script>
+<script>
+/* First-run lesson: an old Easy board (no districts) with everything placed except two dominoes. The player places both,
+   coached one tap at a time, and sees the totals turn green. Nothing here is saved or scored, and today's puzzles are untouched. */
+let LSNT = null;
+function lsnWanted(){ try { const v = localStorage.getItem('hd-lesson'); if (v === '"pending"') return true; if (v) return false; return !localStorage.getItem('hd-run') && localStorage.getItem('hd-seen') !== '1'; } catch(e) { return false; } }
+function lsnStart(back){
+  if (!window.KL) { openRules(false); return; }
+  try { localStorage.setItem('hd-seen', '1'); } catch(e) {}
+  const puz = JSON.parse(JSON.stringify(BANK.easy[0])), miss = puz.sol.filter(q => q[0] === 5 || q[0] === 6);
+  puz.givens = puz.sol.filter(q => miss.indexOf(q) < 0).map(q => ({id:q[0], a:q[1], b:q[2], va:q[3], vb:q[4]}));
+  clearInterval(timerId); $('rules').hidden = true; document.body.classList.remove('howonly', 'welcoming');
+  S = {level:'easy', idx:0, dayId: DAY.id, puz, placed: puz.givens.map(g => ({...g, given:true})), sel:null, flip:false, active:null,
+       disc:{}, tier:{}, hints:0, wrong:0, t0:Date.now(), solved:false, revealed:false, metaDone:false, metaMsg:null,
+       history:[], msg:null, warn:false, pick:null, gmsg:{}, glow:null, rating:null, elapsed:0, newBest:false, prevBest:null, confirmReveal:false, doneOpen:false,
+       replay:true, lesson:{miss, back: back || 'easy'}};
+  renderAll(); KL.begin('hd-'); clearInterval(LSNT); LSNT = setInterval(lsnTick, 250); lsnTick();
+  try { window.scrollTo(0, 0); } catch(e) {}
+}
+function lsnGlow(els){ els = els.filter(Boolean); document.querySelectorAll('.klglow').forEach(e => { if (els.indexOf(e) < 0) e.classList.remove('klglow'); }); els.forEach(e => { if (!e.classList.contains('klglow')) e.classList.add('klglow'); }); }
+function lsnTick(){
+  if (!S || !S.lesson){ lsnOff(true); return; }
+  if (document.body.classList.contains('welcoming')){ lsnOff(true); return; }
+  if (S.solved) return;
+  const L = S.lesson, t = KL.tap(), skip = () => lsnQuit('lesson_skip');
+  const right = q => S.placed.some(p => p.id === q[0] && p.a === q[1] && p.b === q[2] && p.va === q[3] && p.vb === q[4]);
+  const k = L.miss.findIndex(q => !right(q)); if (k < 0) return;
+  const q = L.miss[k], cell = i => document.querySelector('#boardGrid .cell[data-i="' + i + '"]'), tray = document.querySelector('#tray .td[data-t="' + q[0] + '"]');
+  const onBoard = S.placed.find(p => p.id === q[0]) || (S.draft && S.draft.id === q[0] ? S.draft : null);
+  let txt;
+  if (onBoard){
+    const d = S.draft && S.draft.id === q[0] ? S.draft : null, a = d ? Math.min(d.pv, d.o) : onBoard.a, b = d ? Math.max(d.pv, d.o) : onBoard.b;
+    lsnGlow([cell(q[1]), cell(q[2])]);
+    if (a === q[1] && b === q[2]){
+      const va = d ? (d.pv < d.o ? d.pvVal : d.oVal) : onBoard.va;
+      txt = va === q[3] ? 'That’s the spot. It settles in a moment.' : 'Right squares, wrong way round. <b>Press Flip ⇄</b> to swap its ends.';
+    } else txt = '<b>' + t + ' the domino</b> to spin it until it covers both glowing squares. Or drag it there.';
+  } else if (S.sel === q[0]){ lsnGlow([cell(q[1]), cell(q[2])]); txt = 'Now <b>' + t.toLowerCase() + ' a glowing square</b> to drop it in.'; }
+  else { lsnGlow([tray]); txt = (k === 0 ? 'Each row and column must add up to the number at its end. ' : 'Row one is green: it adds up. ') + '<b>' + t + ' the glowing domino</b> in the tray.'; }
+  KL.bar($('status'), k + 1, 2, txt, skip);
+}
+function lsnOff(mark){ clearInterval(LSNT); LSNT = null; const was = !!(S && S.lesson); if (S && S.lesson) S.lesson = null; if (window.KL){ if (document.querySelector('.klbar') || was) { KL.off(); if (mark) KL.done('hd-', 'lesson_left'); } } }
+function lsnQuit(how, rules){ const back = (S && S.lesson && S.lesson.back) || 'easy'; lsnOff(false); KL.done('hd-', how); S = null; enterGame(false, back); if (rules) openRules(true); }
+function lsnEnd(){
+  lsnGlow([]); S.doneOpen = false; renderAll(); try { confetti(); } catch(e) {}
+  setTimeout(() => { if (!S || !S.lesson) return; KL.end({title:'That’s Tally', big:'✓', text:'Place every domino so each row and column adds up to its number. Bigger boards add colored districts, each hiding a rule you work out as you play.',
+    buttons:[['Play today’s puzzle', () => lsnQuit('lesson_done'), 1], ['More rules', () => lsnQuit('lesson_done', true)]]}); }, 900);
+}
+{ const _sc = showComplete; showComplete = function(){ if (S && S.lesson){ lsnEnd(); return; } return _sc.apply(this, arguments); };
+  const _rv = reveal; reveal = function(){ if (S && S.lesson){ KL.nudge(); return; } return _rv.apply(this, arguments); }; }
+window.__lsn = {start: lsnStart, get on(){ return !!(S && S.lesson); }, get S(){ return S; }};
+</script>
+
 <script>try { if (typeof APP !== "undefined" && APP) document.querySelectorAll(".hubLink").forEach(e => e.hidden = true); } catch(e) {}</script>
 <script>
 // Day streak for the home screen: consecutive days (ending today, or yesterday if today isn't solved yet)

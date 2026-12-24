@@ -21,7 +21,10 @@
     done(prefix,how){put(prefix+'lesson','done');try{if(window.gtag)gtag('event',how||'lesson_done',{game:prefix});}catch(e){}},
     /* show or update the bar in place of the game's status line */
     bar(anchor,n,of,html,onSkip){addCss();if(!bar){bar=document.createElement('div');bar.className='klbar';bar.setAttribute('aria-live','polite');bar.innerHTML='<span></span><button type="button">Skip</button>';}
-      if(anchor&&bar.previousElementSibling!==anchor){anchor.after(bar);if(hidden)hidden.style.display='';hidden=anchor;}if(hidden)hidden.style.display='none';/* inline, because games rewrite the status line's class */
+      /* anchor: the status line to replace, or {before: element to sit above, hide: status line} when the status line is below a tall board */
+      const isEl=anchor instanceof Element,spot=anchor&&!isEl?anchor.before:null,hide=anchor&&!isEl?anchor.hide:anchor;
+      if(spot){if(bar.nextElementSibling!==spot)spot.before(bar);}else if(hide&&bar.previousElementSibling!==hide)hide.after(bar);
+      if(hide&&hidden!==hide){if(hidden)hidden.style.display='';hidden=hide;}if(hidden)hidden.style.display='none';/* inline, because games rewrite the status line's class */
       bar.lastChild.onclick=onSkip||null;bar.lastChild.style.display=onSkip?'':'none';const t=(n?'<b class="kln">'+n+' of '+of+'</b>':'')+html;if(t!==last){last=t;bar.firstChild.innerHTML=t;}},
     nudge(){if(!bar)return;bar.classList.remove('nudge');void bar.offsetWidth;bar.classList.add('nudge');},
     glow(els){addCss();document.querySelectorAll('.klglow').forEach(e=>e.classList.remove('klglow'));[].concat(els||[]).forEach(e=>{if(e)e.classList.add('klglow');});},
