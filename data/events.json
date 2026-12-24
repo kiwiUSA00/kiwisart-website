@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:31:46.407Z",
+ "updated": "2026-12-24T10:33:34.328Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,42 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10000770-1798012800-1798034400@www.prospectpark.org",
-   "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
-   "start": "2026-12-23T08:00:00",
-   "end": "2026-12-23T14:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
-   "tags": [
-    "Food",
-    "Free",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2026-12-23/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025497-1798030800-1798041600@www.prospectpark.org",
-   "title": "Holiday Week Adult & Youth Tennis Programs",
-   "start": "2026-12-23T13:00:00",
-   "end": "2026-12-23T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Warm up on the courts this holiday season at the Prospect Park Tennis Center! During holiday week, the Tennis Center offers intensive group instruction for adults and children of all levels of experience. Our…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Tennis"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2025/04/RS10576_PP-Tennis-Center-155-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/holiday-week-adult-youth-tennis-programs/2026-12-23/",
-   "source": "ppa",
-   "canceled": false
-  },
   {
    "id": "ppa:10019492-1798106400-1798124400@www.prospectpark.org",
    "title": "Sexual Health Mobile Medical Unit",
