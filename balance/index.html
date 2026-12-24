@@ -1025,6 +1025,7 @@ window.__kb = { get S(){ return S; }, get P(){ return P; }, get M(){ return M; }
 <script>(()=>{const n=document.getElementById('wStreak'),b=document.getElementById('tStreak');if(!n||!b)return;const u=()=>{const v=parseInt(n.textContent,10)||0;b.hidden=v<1;b.setAttribute('aria-label',v+' day streak');};new MutationObserver(u).observe(n,{childList:true,characterData:true,subtree:true});u();})();</script>
 <script src="/games/app.js"></script>
 <script src="/names.js"></script>
+<script src="/daily5.js" defer></script>
 <script>/* duelx:start — challenge links for custom-built games (Tally, Balance): finish, send a link, a friend tries to beat you */
 function kDuel(A){
   const GHOST=false;/* ghosts off until more players */

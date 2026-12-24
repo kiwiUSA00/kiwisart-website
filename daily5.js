@@ -2,10 +2,10 @@
    Any level counts, but only a solved puzzle (not a revealed one). One streak for finishing all five each day.
    Used by the games hub (KD5.card) and by the five game pages (a small "next game" bar). Progress lives in this browser. */
 (function(){
-  /* Puzzle 5 (was the Daily 5; keeps its streak): the Tally family first, with Slide (levels) and Duel in it */
-  const G=[{g:'tally',t:'Tally'},{g:'slide',t:'Tally Slide',n:'Slide',pre:'ktsl1'},{g:'slideduel',t:'Tally Duel',n:'Duel',pre:'ksdu1',any:1},{g:'split',t:'Split'},{g:'sixes',t:'Sixes',pre:'ksx1'}];
-  /* Word 5: the LineUp family (LineUp, Run, Duel) plus Infill and Twofold */
-  const W=[{g:'lineup',t:'LineUp',pre:'kln1'},{g:'lineuprun',t:'LineUp Run',n:'Run',pre:'klr1',any:1},{g:'lineupduel',t:'LineUp Duel',n:'Duel',pre:'kld1',any:1},{g:'infill',t:'Infill',pre:'kif1'},{g:'twofold',t:'Twofold',pre:'ktf1'}];
+  /* Puzzle 5 (was the Daily 5; keeps its streak). Troy, Dec 24 2026: don't fill a set with one family, so only Tally and Tally Duel from the Tally family; Balance added, Tally Slide out. */
+  const G=[{g:'tally',t:'Tally'},{g:'slideduel',t:'Tally Duel',n:'Duel',pre:'ksdu1',any:1},{g:'balance',t:'Balance',pre:'kb1',dn:1},{g:'split',t:'Split',pre:'ks1',dn:1},{g:'sixes',t:'Sixes',pre:'ksx1'}];
+  /* Word 5 (Troy, Dec 24 2026): LineUp only from its family; Wordfall and Hive replace LineUp Run and LineUp Duel */
+  const W=[{g:'lineup',t:'LineUp',pre:'kln1'},{g:'wordfall',t:'Wordfall',pre:'kwfall1',any:1},{g:'hive',t:'Hive',pre:'khive1',any:1},{g:'infill',t:'Infill',pre:'kif1'},{g:'twofold',t:'Twofold',pre:'ktf1'}];
   /* Sports 5 (Troy's pick, Dec 23 2026): Posts, Pin, Archery, Biathlon, Darts. Any level counts. */
   const SP=[{g:'posts',t:'Posts',pre:'kpst2'},{g:'pin',t:'Pin',pre:'kpg1'},{g:'archery',t:'Archery',pre:'karc1'},{g:'biathlon',t:'Biathlon',pre:'kbia1'},{g:'darts',t:'Darts',pre:'kdrt1'}];
   SP.forEach(x=>x.any=1);
@@ -15,8 +15,8 @@
   BR.forEach(x=>x.any=1);
   /* each set can point at its family's levels ladder: lv() returns the level the player is on */
   const top=k=>{const p=get(k)||{};let t=Math.max(1,p.top||1);const st=p.stars||{};while(t<50&&(st[t]||0)>0)t++;return Math.min(50,t);};
-  const SETS=[{id:'w5',name:'Word 5',tab:'Word',sk:'ka-w5',lead:'Five word games, one streak',games:()=>W,lv:{t:'LineUp Levels',href:'/lineup/levels/',n:()=>top('kll1-p')}},
-    {id:'d5',name:'Puzzle 5',tab:'Puzzle',sk:'ka-d5',lead:'Five number puzzles, one streak',games:()=>G,lv:{t:'Slide Levels',href:'/slide/#levels',n:()=>top('ktsl1-lvp')}},
+  const SETS=[{id:'d5',name:'Puzzle 5',tab:'Puzzle',sk:'ka-d5',lead:'Five number puzzles, one streak',games:()=>G,lv:{t:'Slide Levels',href:'/slide/#levels',n:()=>top('ktsl1-lvp')}},
+    {id:'w5',name:'Word 5',tab:'Word',sk:'ka-w5',lead:'Five word games, one streak',games:()=>W,lv:{t:'LineUp Levels',href:'/lineup/levels/',n:()=>top('kll1-p')}},
     {id:'s5',name:'Sports 5',tab:'Sports',sk:'ka-s5',lead:'Five sports, one streak',games:()=>SP},
     {id:'c5',name:'Cards 5',tab:'Cards',sk:'ka-c5',lead:'Five card and dice games, one streak',games:()=>CD},
     {id:'b5',name:'Brain 5',tab:'Brain',sk:'ka-b5',lead:'Five brain games, one streak',games:()=>BR}];
@@ -33,7 +33,7 @@
     if(x.any){const p=`${x.pre}-${D}-`;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(p)===0){const v=get(k);if(v&&v.st==='done')out.push(k.slice(p.length));}}}catch(e){}return out;}
     for(const l of LV){let ok=false;
       if(x.g==='tally'){const k=`${ymd()}:${l}-0`,t=(get('hd-times')||{})[k],r=(get('hd-run')||{})[k];ok=!!((t&&t.best)||(r&&r.solved));}
-      else if(x.g==='split'){const s=get(`ks1-${D}-${l}`);ok=!!(s&&s.done&&!s.done.revealed);}
+      else if(x.dn){const s=get(`${x.pre}-${D}-${l}`);ok=!!(s&&s.done&&!s.done.revealed);}
       else{const s=get(`${x.pre}-${D}-${l}`);ok=!!(s&&s.st==='done');}
       if(ok)out.push(l);}
     return out;}
@@ -45,11 +45,11 @@
     const streak=s.last>=D-1?s.n:0;
     return {id:S.id,set:S,day:D,rows,n,all,streak,best:s.best||0,next:rows.find(r=>!r.done)||null};}
   // e.g. "🟩🟨⬜⬜ Tally": one square per level (Easy, Medium, Hard, Insane), coloured when solved today
-  const ICO={slideduel:'🆚',lineupduel:'🆚',lineuprun:'🏃',infill:'🧩',twofold:'🧵',tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿',deal:'🃏',eights:'🎴',rack:'🀄',shut:'🎲',zilch:'🎲',crowns:'👑',jam:'🚗',sweep:'💣',tiles:'🀄',merge:'🍉'};
+  const ICO={slideduel:'🆚',lineupduel:'🆚',lineuprun:'🏃',infill:'🧩',twofold:'🧵',tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿',deal:'🃏',eights:'🎴',rack:'🀄',shut:'🎲',zilch:'🎲',crowns:'👑',jam:'🚗',sweep:'💣',tiles:'🀄',merge:'🍉',wordfall:'🔤',hive:'🐝',balance:'⚖️'};
   function shareText(st){const n=new Date(),dt=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const head=st.all?`✅ All 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`:`${st.n} of 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`;
     const sp=st.set.games(st.day).every(x=>x.any);/* sets where any level counts show ticks, not level squares */
-    return `🥝 Kiwi ${st.set.name} · ${dt}\n${head}\n\n`+st.rows.map(r=>(sp||/slide|duel|run|twofold|deal/.test(r.g)?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
+    return `🥝 Kiwi ${st.set.name} · ${dt}\n${head}\n\n`+st.rows.map(r=>(sp||/slide|duel|run|twofold|deal|wordfall|hive/.test(r.g)?(r.done?'✅':'⬜'):LV.map(l=>r.lv.includes(l)?EM[l]:'⬜').join(''))+` ${ICO[r.g]||''} ${r.t}`).join('\n')+
       (sp?'\n\n':'\n\n🟩 Easy 🟨 Medium 🟧 Hard 🟥 Insane\n')+'Can you do all five? '+st.set.url;}
   function toast(t){const d=document.createElement('div');d.className='d5toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
   async function share(st){const txt=shareText(st);try{if(window.gtag)gtag('event','daily5_share',{streak:st.streak,set:st.id});}catch(e){}
