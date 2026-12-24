@@ -499,6 +499,7 @@ p.tag{white-space:nowrap;font-size:min(1rem,4vw)!important}
     <div class="rulesHead"><span class="eyebrow">How to play <span id="rStep"></span></span><button class="btn small" id="rClose" type="button">Close</button></div>
     <div class="rbody" id="rBody"></div>
     <div class="howNav"><button class="btn" id="rBack" type="button">Back</button><div class="dots" id="rDots" aria-hidden="true"></div><button class="btn primary" id="rNext" type="button">Next</button></div>
+    <button class="btn" id="rLesson" type="button" style="display:block;width:100%;margin-top:10px">▶ Play the 2-domino lesson</button>
   </section>
   <nav class="levels" id="levels" aria-label="Puzzle selection"></nav>
   <main class="layout">
@@ -1924,6 +1925,8 @@ function lsnEnd(){
 }
 { const _sc = showComplete; showComplete = function(){ if (S && S.lesson){ lsnEnd(); return; } return _sc.apply(this, arguments); };
   const _rv = reveal; reveal = function(){ if (S && S.lesson){ KL.nudge(); return; } return _rv.apply(this, arguments); }; }
+/* the How to play guide can start the lesson too (from the home screen or mid-game; a puzzle in progress keeps its saved place) */
+{ const b = $('rLesson'); if (b){ if (!window.KL) b.hidden = true; b.onclick = () => { const back = (S && !S.lesson && S.level) || 'easy'; try { if (S && !S.lesson){ if (S.draft) settleDraft(); pauseClock(); saveRun(); } } catch(e) {} window.__howFromGame = false; lsnStart(back); }; } }
 window.__lsn = {start: lsnStart, get on(){ return !!(S && S.lesson); }, get S(){ return S; }};
 </script>
 
