@@ -18,6 +18,8 @@ SPORTS = [('wordfall/', 'Wordfall', 'Letters fall. Words clear.'), ('jam/', 'Jam
 # games in a daily set (see /daily5.js) get the small 'next game' bar
 SETGAMES = {'posts', 'pin', 'archery', 'biathlon', 'darts', 'deal', 'crowns', 'jam', 'sweep', 'tiles', 'merge'}
 D5 = '\n<script src="/daily5.js" defer></script>'
+# games with a first-run lesson load the shared lesson kit before the game script
+LESSONS = {'wordfall', 'crowns', 'deal'}
 def page(g):
     url = 'https://kiwisart.com/' + g['path']; img = 'https://kiwisart.com/games/share/' + g['img']; e = html.escape
     ld = [{"@context": "https://schema.org", "@type": "VideoGame", "name": g['name'], "url": url, "description": g['desc'], "genre": ["Sports", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "inLanguage": "en", "image": img, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}},
@@ -89,7 +91,7 @@ def page(g):
   <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
+{'<script src="/lesson.js?v=1"></script>' if g["dir"] in LESSONS else ""}<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
 <script>
 (function(){{
 {rd(LF, 'core.js')}

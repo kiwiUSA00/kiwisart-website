@@ -438,7 +438,7 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
   <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
+<script src="/lesson.js?v=1"></script><script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
 <script>
 (function(){
 /* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
@@ -660,7 +660,7 @@ if(typeof module!=='undefined')module.exports=DL;
    scored card by card, the deck sits top right and the discards top left. Tap cards to pick them, then Play or Discard. */
 G={P0:'kdeal1-',TABLE:'deal_scores',practice:true,LV:['easy','medium','hard','insane'].map((n,i)=>({n,t:DL.CFG[n].t,sub:DL.CFG[n].rounds+' rounds · last target '+DL.CFG[n].T[DL.CFG[n].rounds-1].toLocaleString('en-US')})),
   sub:(L,sv)=>sv&&sv.st==='done'?(sv.res==='w'?'Won · ':'Out in round '+(sv.cl+1)+' · ')+num(sv.total)+' pts':sv&&sv.st==='play'?'In progress · round '+((sv.g&&sv.g.round||0)+1):'',
-  fmtScore:p=>{const cl=9-Math.floor(p/3000);return 'Cleared '+cl;},open:openLevel,again:()=>openLevel('medium',true),leave:()=>{ph='idle';tok++;SND.stopAll();},share:()=>shareTxt()};
+  fmtScore:p=>{const cl=9-Math.floor(p/3000);return 'Cleared '+cl;},open:(lv,prac)=>{if(!prac&&window.KL&&KL.fresh(G.P0))lesson(lv);else openLevel(lv,prac);},again:()=>openLevel('medium',true),leave:()=>{ph='idle';tok++;SND.stopAll();lsnOff();},share:()=>shareTxt()};
 let S=null,X=null,ph='idle',busy=false,sel=[],tok=0,SORT=ls.get('kdeal1-sort','rank'),tw=[];
 const CWd=1.4,CHt=1.98,HZ=3.0,PZ=-.55,TILT=.8,DECK=[3.0,-3.1],DISC=[-3.0,-3.1];
 const num=n=>Math.round(n).toLocaleString('en-US'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -728,7 +728,7 @@ function cam(){const c=X.st.cam,el=.98,v=new THREE.Vector3(),pts=[[-3.5,1.45,HZ+
   c.position.set(0,Math.sin(el)*hi,Math.cos(el)*hi+.4);c.lookAt(0,0,.2);c.updateMatrixWorld();
   const b=v.set(0,0,HZ+.75).project(c).y,t=v.set(0,0,-4.4).project(c).y,off=(t+b)/2;if(c.setViewOffset){const H=X.st.h||1,W=X.st.w||1;c.setViewOffset(W,H,0,Math.round(-off*H/2),W,H);}
   const p=S3D.toScreen(new THREE.Vector3(DECK[0],.6,DECK[1]),c,$('cv'));if(X.dcount){X.dcount.style.left=p.x+'px';X.dcount.style.top=p.y+'px';}X.st.dirty=true;}
-function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);X.sparks.busy=X.sparks.step(dt);if(X.sparks.busy)X.st.dirty=true;
+function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);if(S.lesson){/* the cards to tap glow */const w=busy?[]:LSN[lsnK()].want;S.g.hand.forEach(id=>{const o=X.cards[id];if(o&&o.f){const on=w.indexOf(id)>=0&&sel.indexOf(id)<0;o.f.material.emissive.setHex(on?0xffa000:0);o.f.material.emissiveIntensity=on?.28+.2*Math.sin(now/170):0;}});X.st.dirty=true;}X.sparks.busy=X.sparks.step(dt);if(X.sparks.busy)X.st.dirty=true;
   if(tw.length){X.st.dirty=true;tw=tw.filter(a=>{a.t+=dt;if(a.t<0)return true;const u=Math.min(1,a.t/a.d),e=1-Math.pow(1-u,3),f=a.from,t=a.to,c=a.o.c;c.x=f.x+(t.x-f.x)*e;c.z=f.z+(t.z-f.z)*e;c.y=f.y+(t.y-f.y)*e+Math.sin(Math.PI*u)*a.hop;c.rx=f.rx+(t.rx-f.rx)*e;c.rz=f.rz+(t.rz-f.rz)*e;put(a.o);return u<1;});}
   if(X.labels.length){X.st.dirty=true;X.labels=X.labels.filter(l=>{l.t+=dt;l.s.position.y+=dt*1.3;l.s.material.opacity=Math.max(0,1-l.t/.8);if(l.t>.8){X.st.scene.remove(l.s);return false;}return true;});}
 }
@@ -736,9 +736,9 @@ function float(o,txt,color){const s=S3D.label(txt,{px:58,color:color||'#ffe28a',
 function pickCard(e){const cv=$('cv'),r=cv.getBoundingClientRect(),rc=X.rc||(X.rc=new THREE.Raycaster());rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),X.st.cam);const ms=[];S.g.hand.forEach(id=>{const o=X.cards[id];if(o)ms.push(o.f);});const h=rc.intersectObjects(ms,false);if(!h.length)return -1;
   /* overlapping cards: the one drawn on top (furthest right in the row) wins when the ray passes through more than one */
   const ord=order();let bestId=-1,bi=-1;h.forEach(x=>{const i=ord.indexOf(x.object.userData.id);if(i>bi&&Math.abs(x.distance-h[0].distance)<.6){bi=i;bestId=x.object.userData.id;}});return bestId;}
-function tapCard(id){if(!S||S.st!=='play'||busy||S.g.ph!=='play'||id<0)return;const i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else{if(sel.length>=5){say('Five cards at most. Tap one to put it back.','warn');SND.tone({f:180,d:.08,g:.1,type:'square'});return;}sel.push(id);}
+function tapCard(id){if(!S||S.st!=='play'||busy||S.g.ph!=='play'||id<0)return;if(S.lesson&&LSN[lsnK()].want.indexOf(id)<0){KL.nudge();return;}const i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else{if(sel.length>=5){say('Five cards at most. Tap one to put it back.','warn');SND.tone({f:180,d:.08,g:.1,type:'square'});return;}sel.push(id);}
   SND.noise({f:i>=0?1500:2400,q:1,d:.04,g:.09});layout(.14);hud();preview();}
-async function doPlay(){if(!S||busy||!sel.length||S.g.ph!=='play')return;const my=++tok,g=S.g,D=S.D,ord=order().filter(id=>sel.indexOf(id)>=0),rs0=g.rs,r=DL.play(D,g,ord);if(!r)return;busy=true;sel=[];save();hud(rs0);const s=r.s,alive=()=>tok===my&&S&&S.g===g&&!isHome();
+async function doPlay(){if(!S||busy||!sel.length||S.g.ph!=='play')return;if(S.lesson&&!(LSN[lsnK()].act==='play'&&lsnReady())){KL.nudge();return;}const my=++tok,g=S.g,D=S.D,ord=order().filter(id=>sel.indexOf(id)>=0),rs0=g.rs,r=DL.play(D,g,ord);if(!r)return;busy=true;sel=[];save();hud(rs0);const s=r.s,alive=()=>tok===my&&S&&S.g===g&&!isHome();
   /* lay the cards out in the middle */
   ord.forEach((id,i)=>{const o=X.cards[id];go(o,{x:(i-(ord.length-1)/2)*1.36,y:.03+i*.004,z:PZ,rx:0,rz:0},.3,i*.05,.7);});layout(.2);SND.noise({f:2200,f2:900,q:.7,d:.12,g:.14});await sleep(520);if(!alive())return;
   let pts=s.base[0],mult=s.base[1];big(s.name,'blue',900);say(s.name+': '+num(pts)+' × '+fm(mult));await sleep(380);if(!alive())return;
@@ -751,10 +751,10 @@ async function doPlay(){if(!S||busy||!sel.length||S.g.ph!=='play')return;const m
   if(r.next==='play'){busy=false;dealIn(false);hud();preview();save();return;}
   if(r.next==='pick'){SND.chime();if(!calm())confetti(30);big('Round '+(g.round+1)+' cleared!','',1300);S.g.hand.forEach(id=>{const o=X.cards[id];if(o)go(o,{x:DISC[0],y:.1,z:DISC[1],rz:Math.PI,rx:0},.3,0,.5);});await sleep(1100);if(!alive())return;S.g.hand.forEach(id=>drop(id));busy=false;picker();return;}
   busy=false;end(r.next==='won');}
-function doDiscard(){if(!S||busy||!sel.length||S.g.ph!=='play'||S.g.disc<=0)return;const g=S.g,cs=sel.slice();if(!DL.discard(S.D,g,cs))return;sel=[];cs.forEach((id,i)=>{const o=X.cards[id];if(o){go(o,{x:DISC[0]+(i-2)*.05,y:.05+i*.01,z:DISC[1],rz:Math.PI,rx:0},.3,i*.03,.6);setTimeout(()=>drop(id),480);}});SND.noise({f:1800,f2:700,q:.7,d:.14,g:.14});setTimeout(()=>{if(S&&S.g===g&&!isHome()){dealIn(false);}},260);hud();preview();save();}
+function doDiscard(){if(!S||busy||!sel.length||S.g.ph!=='play'||S.g.disc<=0)return;if(S.lesson&&!(LSN[lsnK()].act==='disc'&&lsnReady())){KL.nudge();return;}const g=S.g,cs=sel.slice();if(!DL.discard(S.D,g,cs))return;sel=[];cs.forEach((id,i)=>{const o=X.cards[id];if(o){go(o,{x:DISC[0]+(i-2)*.05,y:.05+i*.01,z:DISC[1],rz:Math.PI,rx:0},.3,i*.03,.6);setTimeout(()=>drop(id),480);}});SND.noise({f:1800,f2:700,q:.7,d:.14,g:.14});setTimeout(()=>{if(S&&S.g===g&&!isHome()){dealIn(false);}},260);hud();preview();save();}
 function picker(){const g=S.g,box=$('dlOpts');$('dlPickT').textContent='Round '+(g.round+1)+' cleared! Pick a charm';box.innerHTML=g.offer.map(id=>{const c=DL.CH[id];return '<button type="button" data-id="'+id+'"><i>'+c.e+'</i><span><b>'+esc(c.n)+'</b><small>'+esc(c.d)+'</small></span></button>';}).join('');$('dlPick').hidden=false;say('Charms last for the rest of the run.');hud();
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!S||S.g!==g||g.ph!=='pick')return;DL.pick(S.D,g,b.dataset.id);$('dlPick').hidden=true;SND.chime();track('deal_charm',{id:b.dataset.id,round:g.round});chips([b.dataset.id]);setTimeout(()=>{if(S&&S.g===g)chips();},900);hud();save();dealIn(true);intro();});}
-function end(won){const g=S.g,D=S.D,cl=DL.cleared(g);S.st='done';S.sv={st:'done',res:won?'w':'l',cl,rounds:D.C.rounds,total:g.total,best:g.best,ch:g.charms.slice(),p:(9-cl)*3000+(2999-Math.min(2999,Math.round(g.total/8))),secs:Math.round(secs())};if(!S.prac){ls.set(keyOf(S.lv),S.sv);dayDone();}ph='over';hud();
+function end(won){if(S.lesson){lsnEnd();return;}const g=S.g,D=S.D,cl=DL.cleared(g);S.st='done';S.sv={st:'done',res:won?'w':'l',cl,rounds:D.C.rounds,total:g.total,best:g.best,ch:g.charms.slice(),p:(9-cl)*3000+(2999-Math.min(2999,Math.round(g.total/8))),secs:Math.round(secs())};if(!S.prac){ls.set(keyOf(S.lv),S.sv);dayDone();}ph='over';hud();
   if(won){SND.chime();SND.crowd(.2,2);if(!calm())confetti(80);say('Table cleared!','good');}else{SND.thud(.4);say('Short by '+num(D.C.T[g.round]-g.rs)+'. The run ends here.','warn');}const s1=S;setTimeout(()=>{if(S===s1&&!isHome())finish(false);},1500);}
 function finish(quiet){const sv=S.sv,D=S.D;$('big').className='g3big';hud();if(!quiet)track('level_done',{level:S.lv,res:sv.res,cleared:sv.cl,total:sv.total});
   endCard({eyebrow:(S.prac?'Practice · ':'')+D.C.t+' · #'+(DAY+1),title:sv.res==='w'?'You cleared the table!':'Out in round '+(sv.cl+1),big:num(sv.total),badge:'Cleared '+sv.cl+' of '+sv.rounds,stats:[[sv.best?num(sv.best.total):'0','Best hand'],[sv.best?sv.best.name:'–','Made with'],[String((sv.ch||[]).length),'Charms']],
@@ -766,7 +766,19 @@ function bind(cv){let d0=null;
   $('bPlay').addEventListener('click',doPlay);$('bDisc').addEventListener('click',doDiscard);
   $('bSort').addEventListener('click',()=>{if(!S||busy)return;SORT=SORT==='rank'?'suit':'rank';ls.set('kdeal1-sort',SORT);layout(.22);hud();});
   document.addEventListener('keydown',e=>{if(!S||isHome()||anyModal()||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(k==='enter'||k==='p')$('bPlay').click();else if(k==='d')$('bDisc').click();else if(k==='s')$('bSort').click();else if(k>='1'&&k<='8'){const id=order()[+k-1];if(id!=null)tapCard(id);}});}
-bindShell();homeTiles();
+/* ---------- first-run lesson: one fixed round. Play a pair, discard two cards to complete a flush, play the flush. ---------- */
+const LSN=[{act:'play',want:[11,50]},{act:'disc',want:[27,41]},{act:'play',want:[25,20,18,16,13]}];
+const lsnK=()=>{const g=S.g;return g.plays>=S.lp?0:g.disc>=S.ld?1:2;},lsnReady=()=>{const w=LSN[lsnK()].want;return sel.length===w.length&&w.every(id=>sel.indexOf(id)>=0);};
+function lesson(back){ls.set(G.P0+'seenhow',true);openLevel('easy',true);const D=S.D;D.C=Object.assign({},D.C,{T:[250],rounds:1,t:'Lesson'});const g=S.g=DL.start(D);Object.keys(X.cards).forEach(id=>drop(+id));g.hand=[11,50,25,20,18,16,27,41];g.deck=[6,30,13,35,3,44,8,31,45,22];g.rs=0;g.total=0;
+  S.lesson=1;S.back=back||'easy';S.lp=g.plays;S.ld=g.disc;sel=[];$('dayChip').textContent='Lesson · 3 moves';hud();chips();dealIn(true);KL.begin(G.P0);clearInterval(lesson.t);lesson.t=setInterval(lsnTick,200);lsnTick();}
+function lsnTick(){if(!S||!S.lesson){clearInterval(lesson.t);return;}if(isHome()){lsnOff();return;}if(busy||ph==='over')return;const k=lsnK(),t=KL.tap(),rdy=lsnReady(),skip=()=>lsnQuit('lesson_skip');KL.glow(rdy?$(LSN[k].act==='play'?'bPlay':'bDisc'):null);
+  KL.bar($('msg'),k+1,3,k===0?(rdy?'A Pair: 10 for the hand + 20 for the cards, × 2. <b>Press Play hand.</b>':'<b>'+t+' the two Kings.</b> Matching cards make a hand.')
+    :k===1?(rdy?'<b>Press Discard</b> to swap them for new cards.':'Four hearts: one more makes a Flush. <b>'+t+' the 3♦ and 4♣</b> to throw them away.')
+    :(rdy?'A Flush multiplies by 4. <b>Press Play hand.</b>':'A fifth heart! <b>'+t+' all five hearts.</b>'),skip);}
+function lsnOff(){clearInterval(lesson.t);if(S&&S.lesson){S.lesson=0;if(X&&X.cards)Object.keys(X.cards).forEach(id=>{const o=X.cards[id];if(o&&o.f){o.f.material.emissive.setHex(0);o.f.material.emissiveIntensity=0;}});}if(window.KL)KL.off();}
+function lsnQuit(how,prac){const back=(S&&S.back)||'easy';lsnOff();KL.done(G.P0,how);if(prac)openLevel('easy',true);else openLevel(back);}
+function lsnEnd(){const sc=S.g.total;ph='over';KL.glow(null);SND.chime();if(!calm())confetti(50);setTimeout(()=>{if(!S||!S.lesson||isHome())return;KL.end({title:'That’s Deal',big:num(sc),badge:'Round cleared',text:'Every hand scores (hand + cards) × its multiplier, so bigger hands are worth far more. Beat each round’s target, then pick a charm that bends the rules for the rest of the run.',buttons:[['Play today’s run',()=>lsnQuit('lesson_done'),1],['Practice first',()=>lsnQuit('lesson_done',1)]]});},1200);}
+bindShell();homeTiles();if(window.KL)KL.howButton('Play the 3-move lesson',()=>lesson(S&&!S.prac?S.lv:'easy'));
 window.__g={get S(){return S;},get X(){return X;},get X3(){return X;},get ph(){return ph;},get busy(){return busy||tw.length>0;},get sel(){return sel;},DL,tapCard,doPlay,doDiscard,order,open:openLevel};
 
 })();

@@ -276,7 +276,7 @@ body:not(.welcoming) .welcome{display:none}
 .psstep span{grid-column:1/-1;text-align:center;font:800 .62rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.psstep b{text-align:center;font:900 .95rem var(--body);font-variant-numeric:tabular-nums;color:var(--ink)}
 .psstep button{width:26px;height:28px;border-radius:9px;border:2px solid var(--ink);background:var(--tile);color:var(--ink);font:900 .95rem/1 var(--body);padding:0;cursor:pointer}.psstep button:disabled{opacity:.4}
 .psctl .psstep .btn.go{width:100%;height:34px;padding:0 12px;border-radius:12px;font-size:.9rem}</style>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
+<script src="/lesson.js?v=1"></script><script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
 </head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
@@ -761,7 +761,7 @@ function kickNow(auto){if(!S||S.st!=='play'||anim||busy)return;startPlay();const
     save();render();after();});}
 $('bGo').onclick=()=>kickNow(false);
 /* ---------- shot clock ---------- */
-const clockFull=()=>{if(!S||(!S.prac&&S.m.lv==='easy'))return 0;return cur()===S.m.kicks.length-1?20:30;};
+const clockFull=()=>{if(!S||S.lesson||(!S.prac&&S.m.lv==='easy'))return 0;return cur()===S.m.kicks.length-1?20:30;};
 function clockUI(){const c=$('clk');if(!c)return;const full=clockFull();if(!full||S.st!=='play'||viewK!=null){c.hidden=true;return;}
   if(S.clk==null)S.clk=full;const left=Math.max(0,S.clk);c.hidden=false;c.classList.toggle('red',left<=10);c.classList.toggle('wait',!S.started);
   c.style.setProperty('--p',(left/full*100).toFixed(1));c.querySelector('b').textContent=Math.ceil(left);}
@@ -957,9 +957,31 @@ $('bLb').onclick=()=>openLb('easy',1);
 $('mLb').addEventListener('click',e=>{if(e.target===$('mLb'))closeM('mLb');});
 
 window.addEventListener('beforeunload',()=>{pause();});
-/* howfirst:start — show How to play automatically only to someone new to this game (no saved progress, never shown before) */
-{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
-const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* lesson:start — a new player's first match is two guided kicks: kick where the coach says, see the wind carry it right of the ring, then drag the ring left and kick again. */
+LVCFG.lesson={m:1,k:2,dmax:40,t:6};
+let LSNT=null;
+function lsnStart(back){if(!window.KL)return;closeM('mWin');pause();S=load(PLV);S.prac=true;S.lesson=1;S.back=back||LV[0];S.p={s:1};const kk={d:30,a:'C',ws:28,dir:2,rain:0,rush:0,conv:false};
+  S.m={M:{act:['wind'],wind:3.6,rain:.06,turf:.02,rush:.15},turf:0,kicks:[Object.assign({},kk),Object.assign({},kk)],lv:'lesson',light:'Clear',wd:null,tier:0};S.ks=[];S.hintTxt='';S.st='play';S.secs=0;S.hints=0;S.started=false;S.P=75;S.H=45;S.C=-10;S.clk=null;replay(S);flash=null;viewK=null;
+  $('dayChip').innerHTML='<span class="lvtag" style="background:'+PLV.col+'">Lesson</span>2 kicks';showGame();document.body.classList.remove('win');build();updateUI();KL.begin(P0);clearInterval(LSNT);LSNT=setInterval(lsnTick,250);lsnTick();}
+const lsnAimed=()=>S.C<=-25&&S.C>=-40;
+function lsnTick(){if(!S||!S.lesson){clearInterval(LSNT);return;}if(document.body.classList.contains('welcoming')){lsnOff();return;}if(anim||busy)return;const k=S.ks.length,t=KL.tap(),skip=()=>lsnQuit('lesson_skip');if(k>=2)return;
+  if(k===0){KL.bar($('msg'),1,2,'The ring is where the coach expects the ball to go. <b>Pull back from the ball and let go</b> to kick.',skip);return;}
+  const r=S.res[0],dx=Math.abs(r.x-r.ex).toFixed(1);
+  KL.bar($('msg'),2,2,lsnAimed()?'That allows for the wind. <b>Pull back and kick.</b> The last kick counts double.':S.C<-40?'Too far. Bring the ring back toward the left post.':'It went '+dx+' m right of the ring: the wind is stronger than the coach thinks. <b>Drag the ring left</b>, to just inside the left post.',skip);}
+function lsnOff(){clearInterval(LSNT);if(S&&S.lesson)S.lesson=0;if(window.KL)KL.off();}
+function lsnQuit(how,prac){const back=(S&&S.back)||LV[0];lsnOff();KL.done(P0,how);if(prac)startPractice();else openLevel(back);}
+function lsnEnd(){const pts=S.pts;S.st='done';pause();render();updateUI();setTimeout(()=>{if(!S||!S.lesson)return;KL.end({title:'That’s Posts',big:pts+' pts',badge:S.res[1]&&S.res[1].base===3?'Perfect ×2':'',text:'Every match hides something the coach misreads: wind, rain, soft turf or a fast rush. Watch where each kick really lands, read the notes, and aim around it.',buttons:[['Play today’s match',()=>lsnQuit('lesson_done'),1],['Practice first',()=>lsnQuit('lesson_done',1)]]});},1500);}
+{const _kn=kickNow;kickNow=function(auto){if(S&&S.lesson&&S.ks.length===1&&!lsnAimed()){KL.nudge();return;}if(S&&S.lesson){/* power and height are set for the lesson, so only the aim is being taught */S.P=75;S.H=45;}return _kn.apply(this,arguments);};
+ const _af=after;after=function(){if(S&&S.lesson){updateUI();if(S.ks.length>=2)lsnEnd();else lsnTick();return;}return _af.apply(this,arguments);};
+ const _gh=goHome;goHome=function(){if(S&&S.lesson){lsnOff();S=null;renderHome();showHome();document.body.classList.remove('win');return;}return _gh.apply(this,arguments);};
+ /* practice and lesson kicks are never saved: they used to land in the same slot as the day's third level */const _sv=save;save=function(){if(S&&S.prac)return;return _sv.apply(this,arguments);};
+ $('bGo').onclick=()=>kickNow(false);}
+window.__lsn={start:lsnStart,get on(){return !!(S&&S.lesson);},get S(){return S;},get P3(){return P3;}};
+/* lesson:end */
+/* howfirst:start — someone new to this game (no saved progress, never taught) gets the two-kick lesson instead of the How to play sheet */
+{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'lesson','')==='pending')return true;if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
+const _hfOL=openLevel;openLevel=function(lv){const fresh=!_hfDone&&_hfNew()&&!!window.KL;_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(S&&!document.querySelector('.modal.on'))lsnStart(lv);},200);}}catch(e){}};
+if(window.KL)KL.howButton('Play the 2-kick lesson',()=>lsnStart(S&&!S.prac?S.lv:LV[0]));}
 /* howfirst:end */
 /* duel:start — shared challenge links (kiwisart games): finish, send a link, a friend plays the same puzzle and tries to beat you */
 const DU_GHOST=false;/* ghosts off until more players */

@@ -1,7 +1,7 @@
 /* Crowns: the page. An enamel board with brass dividers between the colored regions, and gold crowns you set down on it.
    Tap a square once to cross it out, again for a crown, again to clear it. Drag across squares to cross them out. */
 G={P0:'kcrown1-',TABLE:'crowns_scores',LV:['easy','medium','hard','insane'].map((n,i)=>({n,t:CW.CFG[n].t,sub:['5 crowns · a gentle start','6 crowns','8 crowns · needs some thought','10 crowns · the full court'][i]})),
-  sub:(L,sv)=>sv&&sv.st==='done'?(sv.res==='w'?'Won · ':'Solved · ')+fmtT(sv.p/10):sv&&sv.st==='play'?'In progress':'',fmtScore:p=>fmtT(p/10),open:openLevel,again:()=>openLevel('medium',true),leave:()=>{ph='idle';SND.stopAll();},share:()=>shareTxt()};
+  sub:(L,sv)=>sv&&sv.st==='done'?(sv.res==='w'?'Won · ':'Solved · ')+fmtT(sv.p/10):sv&&sv.st==='play'?'In progress':'',fmtScore:p=>fmtT(p/10),open:(lv,prac)=>{if(!prac&&window.KL&&KL.fresh(G.P0))lesson(lv);else openLevel(lv,prac);},again:()=>openLevel('medium',true),leave:()=>{ph='idle';SND.stopAll();lsnOff();},share:()=>shareTxt()};
 let S=null,X=null,ph='idle',fx=[],AUTO=ls.get('kcrown1-auto',true),grp=1,hintC=-1,hintT=0;
 const TOP=.27,CS=1.24,fmtT=s=>{s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+String(Math.floor(s%60)).padStart(2,'0');};
 const PAL=['#d8351f','#ee7a0c','#f0bd12','#4fa226','#0c8f78','#1877de','#4347d3','#8f3cc7','#de4388','#7f8b9b'];
@@ -10,7 +10,7 @@ const fit=()=>{const a=sizeCv(.94,1.0),w=$('g3wrap').clientWidth||a[0];return [w
 function say(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
 const total=()=>S.t+S.g.pen;
 function save(){if(S.prac||S.st!=='play')return;const g=S.g;ls.set(keyOf(S.lv),{st:'play',m:Array.from(g.m),t:+S.t.toFixed(1),pen:g.pen,hints:g.hints,r:S.run?1:0});}
-function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv),D=board(seed,lv,prac);S={lv,prac:!!prac,seed,D,st:sv&&sv.st==='done'?'done':'play',g:CW.start(D),t:0,run:false,sv};
+function openLevel(lv,prac,fix){const seed=prac?(fix||newSeed()%100000+500):20261206+DAY,sv=prac?null:savedOf(lv),D=board(seed,lv,prac);S={lv,prac:!!prac,seed,D,st:sv&&sv.st==='done'?'done':'play',g:CW.start(D),t:0,run:false,sv};
   if(sv&&sv.st==='play'&&sv.m&&sv.m.length===D.N*D.N){const g=S.g;g.m=Uint8Array.from(sv.m);g.pen=sv.pen||0;g.hints=sv.hints||0;S.t=sv.t||0;S.run=!!sv.r;}
   if(S.st==='done')for(let c=0;c<D.N*D.N;c++)S.g.m[c]=D.sol[c]?2:0;
   ph=S.st==='done'?'over':'play';fx=[];hintC=-1;hintT=0;$('dayChip').textContent=(prac?'Practice · ':'')+D.C.t+(prac?'':' · #'+(DAY+1));showGame();hud();scene();firstHow(G.P0);
@@ -76,16 +76,16 @@ function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);if(X.sparks.st
       if(a.k==='pop'){const u=Math.min(1,a.t/.22);m.visible=true;m.position.set(p.x,p.y+u*.5,p.z);m.scale.setScalar(CS*(1-u));if(u>=1){m.visible=false;m.scale.setScalar(CS);m.position.copy(p);return false;}return true;}
       if(a.k==='win'){const u=Math.min(1,a.t/.8);m.position.y=p.y+Math.sin(u*Math.PI)*.75;m.rotation.y=u*Math.PI*2;if(!a.hit&&u>.5){a.hit=1;X.sparks.emit(new THREE.Vector3(p.x,p.y+.7,p.z),new THREE.Vector3(0,2.4,0),2.6,14);}if(u>=1){m.position.copy(p);m.rotation.y=0;return false;}return true;}
       return false;});if(!fx.length)refresh();}
-  if(hintT>0){hintT-=dt;X.st.dirty=true;const p=pos(hintC);X.glow.visible=true;X.glow.position.set(p.x,p.y+.35,p.z);X.glow.material.opacity=.45+.4*Math.sin(now/110);if(hintT<=0){X.glow.visible=false;hintC=-1;}}
+  if(hintT>0){hintT-=dt;X.st.dirty=true;const p=pos(hintC);X.glow.visible=true;X.glow.position.set(p.x,p.y+.35,p.z);X.glow.material.opacity=.45+.4*Math.sin(now/110);if(hintT<=0&&!(S.lesson===1)){X.glow.visible=false;hintC=-1;}}
   if(ph==='play'&&S.run){S.t+=dt;$('gTime').textContent=fmtT(total());}}
 function cellAt(e){const p=S3D.pick(e,$('cv'),X.st.cam,new THREE.Vector3(0,TOP,0),new THREE.Vector3(0,1,0));if(!p)return -1;const N=S.D.N,x=Math.floor(p.x+N/2),y=Math.floor(p.z+N/2);return x<0||y<0||x>=N||y>=N?-1:y*N+x;}
 function after(c,was,now){const g=S.g,D=S.D;if(!S.run)S.run=true;
   if(now===2){fx=fx.filter(a=>a.c!==c);part(c,'cr').visible=true;fx.push({k:'drop',c,t:0});const cl=CW.clashes(D,g);if(cl[c]){setTimeout(()=>{if(S&&S.g===g&&g.m[c]===2){SND.tone({f:170,d:.12,g:.14,type:'square'});for(let d=0;d<D.N*D.N;d++)if(cl[d]&&g.m[d]===2&&!fx.some(a=>a.c===d))fx.push({k:'shake',c:d,t:0});}},430);say('Those crowns clash: same row, column or color, or touching.','warn');}else say(CW.count(g)+' of '+D.N+' crowns down.',CW.count(g)===D.N?'good':'');}
   else if(was===2){fx=fx.filter(a=>a.c!==c);fx.push({k:'pop',c,t:0});SND.tone({f:500,f2:300,d:.08,g:.08});}
   else SND.tone({f:now===1?520:380,d:.035,g:.07,type:'triangle'});
-  refresh();save();hud();if(CW.won(D,g))end();}
-function tap(c){if(!S||S.st!=='play'||ph!=='play'||c<0)return;const g=S.g,was=g.m[c],now=(was+1)%3;CW.set(S.D,g,c,now);after(c,was,now);}
-function end(){const g=S.g,D=S.D,t=total(),res=t<D.rival.time?'w':'l';S.st='done';S.sv={st:'done',p:Math.round(t*10),hints:g.hints,res};if(!S.prac){ls.set(keyOf(S.lv),S.sv);dayDone();}ph='over';hintT=0;X.glow.visible=false;
+  refresh();save();hud();if(CW.won(D,g)){end();return;}if(S.lesson)lsnStep();}
+function tap(c){if(!S||S.st!=='play'||ph!=='play'||c<0)return;if(S.lesson===1&&c!==S.lc){KL.nudge();return;}const g=S.g,was=g.m[c],now=(was+1)%3;CW.set(S.D,g,c,now);after(c,was,now);}
+function end(){if(S.lesson){lsnEnd();return;}const g=S.g,D=S.D,t=total(),res=t<D.rival.time?'w':'l';S.st='done';S.sv={st:'done',p:Math.round(t*10),hints:g.hints,res};if(!S.prac){ls.set(keyOf(S.lv),S.sv);dayDone();}ph='over';hintT=0;X.glow.visible=false;
   const N=D.N;let k=0;for(let c=0;c<N*N;c++)if(g.m[c]===2){fx=fx.filter(a=>a.c!==c);fx.push({k:'win',c,t:-.45-.11*(k++)});}SND.chime();setTimeout(()=>SND.chime(),420);if(res==='w'){SND.crowd(.2,2);if(!calm())confetti(70);}hud();say('Every crown in place.','good');const s1=S;setTimeout(()=>{if(S===s1&&!isHome())finish(false);},2300);}
 function finish(quiet){const sv=S.sv,D=S.D,R=D.rival;$('big').className='g3big';hud();if(!quiet)track('level_done',{level:S.lv,res:sv.res,secs:Math.round(sv.p/10)});const pen=(sv.hints||0)*CW.HINT;
   endCard({eyebrow:(S.prac?'Practice · ':'')+D.C.t+' · #'+(DAY+1),title:sv.res==='w'?'You beat '+R.name+'!':'Solved. '+R.name+' was quicker',big:fmtT(sv.p/10),badge:R.name+' '+fmtT(R.time),stats:[[String(D.N),'Crowns'],[String(sv.hints||0),'Hints'],[D.C.t,'Board']],
@@ -93,7 +93,7 @@ function finish(quiet){const sv=S.sv,D=S.D,R=D.rival;$('big').className='g3big';
 function shareTxt(){const sv=S.sv,R=S.D.rival;return `Crowns 👑 ${S.prac?'practice':'#'+(DAY+1)} ${S.D.C.t}\n${fmtT(sv.p/10)}${sv.hints?' · '+sv.hints+' hint'+(sv.hints===1?'':'s'):' · no hints'}${sv.res==='w'?' ✅ beat '+R.name:''}\nOne crown per row, column and color. https://kiwisart.com/crowns/`;}
 function bind(cv){let d0=null;
   cv.addEventListener('pointerdown',e=>{if(!S||S.st!=='play')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}const c=cellAt(e);d0={c,paint:false,g:0};});
-  cv.addEventListener('pointermove',e=>{if(!d0||d0.c<0||!S||S.st!=='play')return;const c=cellAt(e);if(c<0||c===d0.last)return;if(!d0.paint){if(c===d0.c)return;if(S.g.m[d0.c]===2)return;/* a drag that starts on an empty or crossed square crosses out what it passes */d0.paint=true;d0.g=++grp;if(S.g.m[d0.c]===0&&CW.set(S.D,S.g,d0.c,1,d0.g))after(d0.c,0,1);}
+  cv.addEventListener('pointermove',e=>{if(!d0||d0.c<0||!S||S.st!=='play')return;const c=cellAt(e);if(c<0||c===d0.last)return;if(S.lesson===1)return;if(!d0.paint){if(c===d0.c)return;if(S.g.m[d0.c]===2)return;/* a drag that starts on an empty or crossed square crosses out what it passes */d0.paint=true;d0.g=++grp;if(S.g.m[d0.c]===0&&CW.set(S.D,S.g,d0.c,1,d0.g))after(d0.c,0,1);}
     d0.last=c;if(S.g.m[c]===0&&CW.set(S.D,S.g,c,1,d0.g))after(c,0,1);});
   cv.addEventListener('pointerup',e=>{if(d0&&!d0.paint)tap(d0.c);d0=null;});cv.addEventListener('pointercancel',()=>{d0=null;});
   $('bUndo').addEventListener('click',()=>{if(!S||S.st!=='play')return;const before=Array.from(S.g.m);if(CW.undo(S.D,S.g)){for(let c=0;c<before.length;c++)if(before[c]===2&&S.g.m[c]!==2){fx=fx.filter(a=>a.c!==c);fx.push({k:'pop',c,t:0});}else if(before[c]!==2&&S.g.m[c]===2){part(c,'cr').visible=true;fx.push({k:'drop',c,t:0});}refresh();save();hud();say('Took that back.');}});
@@ -102,5 +102,22 @@ function bind(cv){let d0=null;
     const c=h.crown,was=g.m[c];CW.set(D,g,c,2);hintC=c;hintT=2.4;after(c,was,2);if(S.st==='play')say('Hint: this is the only square its '+({row:'row',col:'column',reg:'color'}[h.why]||'color')+' can use. '+CW.HINT+' seconds added.','warn');});
   $('bAuto').addEventListener('click',()=>{AUTO=!AUTO;ls.set('kcrown1-auto',AUTO);if(S){refresh();hud();say(AUTO?'Auto ✕ on: squares a crown rules out are crossed for you.':'Auto ✕ off: cross squares out yourself.');}});
   document.addEventListener('keydown',e=>{if(!S||isHome()||anyModal()||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(k==='u'||k==='z')$('bUndo').click();else if(k==='h')$('bHint').click();else if(k==='a')$('bAuto').click();});}
-bindShell();homeTiles();
+/* ---------- first-run lesson: a fixed 5-crown board. The first three crowns are walked through (each is the game's own next hint), the last two are the player's. ---------- */
+let AUTO0=null;
+function lesson(back){ls.set(G.P0+'seenhow',true);AUTO0=AUTO;AUTO=true;openLevel('easy',true,502);S.lesson=1;S.back=back||'easy';S.ln=0;$('dayChip').textContent='Lesson · 5 crowns';KL.begin(G.P0);
+  if(!lesson.b){lesson.b=true;$('ctl').addEventListener('click',e=>{if(S&&S.lesson===1){e.stopImmediatePropagation();e.preventDefault();KL.nudge();}},true);}lsnStep();}
+function lsnStep(){if(!S||!S.lesson)return;const g=S.g,D=S.D,n=CW.count(g),t=KL.tap(),skip=()=>lsnQuit('lesson_skip');
+  if(n>=3||S.lesson===2){if(S.lesson===1){S.lesson=2;hintT=0;hintC=-1;X.glow.visible=false;}KL.bar($('msg'),4,4,'Your turn: place the last '+(D.N-n===1?'crown':'two crowns')+'. Stuck? Press Hint.',skip);return;}
+  const h=lsnFind(D,g);if(!h){S.lesson=2;lsnStep();return;}const c=h.crown,w=({row:'row',col:'column',reg:'color'})[h.why]||'color';S.lc=c;hintC=c;hintT=1e9;X.st.dirty=true;
+  if(g.m[c]===1){KL.bar($('msg'),n+1,4,'One tap marks ✕ (no crown). <b>'+t+' again</b> for a crown.',skip);return;}
+  KL.bar($('msg'),n+1,4,[ 'Each row, column and color gets one crown. This color has just one square. <b>'+t+' it twice.</b>',
+    'The crown put ✕ on its row, column, color and neighbors. One square is left in this '+w+'. <b>'+t+' it twice.</b>',
+    'Same idea: the only square left in its '+w+'. <b>'+t+' it twice.</b>'][n],skip);}
+/* the next teachable move: a color, row or column with no crown yet and exactly one square not crossed out */
+function lsnFind(D,g){const N=D.N,ru=CW.ruled(D,g),open=c=>g.m[c]!==2&&!ru[c],all=[...Array(N*N).keys()],us=[];for(let i=0;i<N;i++)us.push(['reg',all.filter(c=>D.reg[c]===i)]);for(let i=0;i<N;i++){us.push(['row',all.filter(c=>Math.floor(c/N)===i)]);us.push(['col',all.filter(c=>c%N===i)]);}
+  for(const [w,cs] of us){if(cs.some(c=>g.m[c]===2))continue;const o=cs.filter(open);if(o.length===1&&D.sol[o[0]])return {crown:o[0],why:w};}return null;}
+function lsnOff(){if(S&&S.lesson){S.lesson=0;hintT=0;hintC=-1;if(X&&X.glow)X.glow.visible=false;}if(AUTO0!=null){AUTO=AUTO0;AUTO0=null;}if(window.KL)KL.off();}
+function lsnQuit(how,prac){const back=(S&&S.back)||'easy';lsnOff();KL.done(G.P0,how);if(prac)openLevel('easy',true);else openLevel(back);}
+function lsnEnd(){ph='over';hintT=0;X.glow.visible=false;SND.chime();if(!calm())confetti(50);setTimeout(()=>{if(!S||!S.lesson||isHome())return;KL.end({title:'That’s Crowns',big:'👑 × 5',text:'One crown in every row, column and color, and no two crowns touching, not even at a corner. Find the square that has to be a crown, place it, and let the ✕ marks show you the next one.',buttons:[['Play today’s board',()=>lsnQuit('lesson_done'),1],['Practice first',()=>lsnQuit('lesson_done',1)]]});},1100);}
+bindShell();homeTiles();if(window.KL)KL.howButton('Play the lesson',()=>lesson(S&&!S.prac?S.lv:'easy'));
 window.__g={get S(){return S;},get X(){return X;},get X3(){return X;},get ph(){return ph;},get busy(){return fx.length>0;},CW,tap,open:openLevel};
