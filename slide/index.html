@@ -536,14 +536,30 @@ body.tssk-galaxy .tsh+.tsh{border-color:rgba(255,255,255,.5)!important}
   </main>
 </div>
 
+<style id="lsncss">.lsncoach{display:none}
+body.tslesson #msg{display:none}
+body.tslesson .lsncoach{display:flex;align-items:center;gap:10px;min-height:3.9em;margin:6px auto 4px;padding:8px 8px 8px 12px;max-width:420px;border:2px solid var(--ink);border-radius:14px;background:#ffd23f;color:#141414;font:700 .92rem/1.3 var(--body);text-align:left;box-shadow:0 3px 0 var(--ink)}
+.lsncoach span{flex:1}.lsncoach .lsn-n{display:inline-block;margin-right:7px;padding:1px 8px;border-radius:99px;background:#141414;color:#fff;font:900 .72rem/1.5 var(--body);vertical-align:1px;white-space:nowrap}
+.lsncoach button{flex:none;border:0;background:none;color:#141414;font:800 .78rem var(--body);text-decoration:underline;padding:8px 6px;cursor:pointer;opacity:.75}
+.lsncoach.nudge{animation:lsnnudge .35s}@keyframes lsnnudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tsc.lsn{animation:lsnglow 1s ease-in-out infinite!important;background:#ffe98a!important;position:relative;z-index:4}
+@keyframes lsnglow{0%,100%{box-shadow:inset 0 0 0 3px #ffb400}50%{box-shadow:inset 0 0 0 3px #ffb400,0 0 14px 5px rgba(255,180,0,.75)}}
+#tsNx.lsn{animation:lsnglow 1s ease-in-out infinite;border-radius:12px}
+body.tslesson:not(.lsnaim) .tsp.gh,body.tslesson .tscue{display:none!important}
+body.tslesson #tsAgain,body.tslesson #tsSend,body.tslesson #tsRestart,body.tslesson #tsHold{display:none!important}
+.lsnend .lsnp{margin:10px 0 14px;font-size:.95rem;line-height:1.4;color:var(--ink)}.lsnend .lsnbtns{display:flex;flex-direction:column;gap:8px}
+.hmore{margin:2px 0 12px;text-align:left}.hmore summary{cursor:pointer;font:800 .9rem var(--body);color:var(--ink);padding:8px 2px}.hmore ul{margin:4px 0 0;padding-left:20px;font:600 .88rem/1.45 var(--body);color:var(--ink)}.hmore li{margin:4px 0}
+.hbtns{display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:reduce){.tsc.lsn,#tsNx.lsn,.lsncoach.nudge{animation:none!important}}</style>
 <div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
   <div class="eyebrow">How to play</div>
   <h2 id="howTitle">Tally, sliding</h2>
   <style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .92rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink)}.hi .g{color:var(--ok);font-weight:900}.hi .r{color:var(--bad);font-weight:900}</style>
-  <p class="hi"><b>Goal:</b> make rows and columns hit their targets. A line that hits its target exactly clears and <b>scores that target</b> (a 16 line = 16 points). Clear 2 lines at once for double, 3 for triple. Each line shows what it still needs: <span class="g">−6</span> means 6 to go, <span class="r">+2</span> means 2 over. Tap a number to see its target.</p>
-  <ol class="hs"><li><span class="n">1</span><span><b>Swipe</b> up, down, left or right: every domino slides as far as it can.</span></li><li><span class="n">2</span><span><b>Tap a square</b> to bring in the next domino. Lying flat it slides in along that row; standing up, along that column. The whole board slides with it. A dashed outline shows where it will stop: <b>tap again</b> to drop it. Tap the <b>Next</b> domino to turn it.</span></li><li><span class="n">3</span><span>When a row clears, everything above drops down. When a column clears, the gap closes from the right. Clear lines on swipes in a row for a <b>combo</b>: ×2, ×3, ×4. A run is <b>60 dominoes</b>, or less if nothing fits.</span></li><li><span class="n">4</span><span><b>Levels</b>: 50 levels in 5 worlds, each with a new twist: 💎 <b>gems</b> (+30 for clearing through one), odd pips, 🪨 <b>stones</b> that block slides (+10 for smashing one), ❄️ <b>frozen dominoes</b> that only a clear can free, and an 8×8 board.</span></li></ol>
-  <div class="hk"><span>Dots are 0, 2, 4 or 6</span><span>Combos multiply your points</span><span>Daily counts once · Practice is free</span><span>Levels: hit each goal to unlock the next (×2 dominoes, Hold, a 7×7 board, then Endless)</span><span>On a computer: click twice, arrow keys swipe, space turns</span></div>
-<button class="btn primary" onclick="closeM('mHow')">Got it</button>
+  <p class="hi"><b>Goal:</b> make a row or column add up to its number exactly. It clears and <b>scores that number</b>.</p>
+  <ol class="hs"><li><span class="n">1</span><span><b>Tap a square</b> and the next domino slides in along that row. The whole board shifts with it. <b>Tap again</b> to drop it.</span></li><li><span class="n">2</span><span><b>Tap the Next domino</b> to turn it. Standing up, it slides in down a column instead.</span></li><li><span class="n">3</span><span>Clear lines on moves in a row for a <b>combo</b>: ×2, ×3, ×4.</span></li></ol>
+  <details class="hmore"><summary>More rules</summary><ul><li>Each line shows what it still needs: <span class="hi"><span class="g">−6</span></span> means 6 to go, <span class="hi"><span class="r">+2</span></span> means 2 over. Tap a number to see its target.</li><li>Clear 2 lines at once for double points, 3 for triple.</li><li>You can also swipe up, down, left or right: every domino slides as far as it can and the next one follows.</li><li>When a row clears, everything above drops down. When a column clears, the gap closes from the right.</li><li>Dots are 0, 2, 4 or 6. A run is 60 dominoes, or less if nothing fits.</li><li>The daily run counts once. Practice is free.</li><li><b>Levels</b>: 50 levels in 5 worlds, each with a new twist: 💎 gems (+30 for clearing through one), ×2 dominoes, Hold, odd pips, 🪨 stones that block slides (+10 for smashing one), ❄️ frozen dominoes that only a clear can free, and bigger boards.</li><li>On a computer: click twice, arrow keys swipe, space turns.</li></ul></details>
+<div class="hbtns"><button class="btn" type="button" id="howLesson">▶ Play the 3-move lesson</button>
+<button class="btn primary" onclick="closeM('mHow')">Got it</button></div>
 </div></div>
 
 <div class="modal" id="mWin"><div class="sheet center">
@@ -1055,7 +1071,10 @@ function updateUI(){hintMeter();if(tsMode==='practice'){$('hintMeter').textConte
 function duScore(){return Math.max(0,32000-((S&&S.g&&S.g.score)||0));}
 function winMist(){return fmt(S.tot);}
 function winSent(){return S.g.lines+' lines in '+S.g.turns+' swipes. Same dominoes for everyone today.';}
-function shareText(){return `Tally Slide ↔️ #${DAY+1}\nScore ${S.g.score} · ${S.g.lines} lines · ${S.g.turns} swipes\n⏱ ${fmt(S.tot)}\nCan you beat me? https://kiwisart.com/slide/`;}
+function shareText(){const g=S.g,cl=(typeof g.hist==='string'?g.hist:'').replace(/0/g,''),sq=[...cl].map(c=>['','🟩','🟨','🟧','🟥'][Math.min(4,+c)]),best=cl?Math.max(...[...cl].map(Number)):0;
+  /* one square per clear, colored by its combo: 🟩 single, 🟨 ×2, 🟧 ×3, 🟥 ×4 or more (runs started before Dec 24 2026 have no record, so no squares) */
+  let rows='';for(let i=0;i<sq.length&&i<24;i+=12)rows+=sq.slice(i,i+12).join('')+(i+12>=24&&sq.length>24?' +'+(sq.length-24):'')+'\n';
+  return `Tally Slide ↔️ #${DAY+1}\n${rows}Score ${g.score}${best>1?' · best combo ×'+best:''} · ${g.lines} lines\n⏱ ${fmt(S.tot)}\nCan you beat me? https://kiwisart.com/slide/`;}
 {const sw=showWin;showWin=function(a){if(tsMode==='practice')return;const r=sw(a);
   const best=ls.get(P0+'bestscore',0),nb=S.tsNew!=null?S.tsNew:false;$('wTime').textContent=S.g.score+(S.g.score===1?' point':' points');$('wBest').textContent=best;
   const bd=$('wBadge');bd.className='badge'+(nb?' nb':'');bd.textContent=nb?'New best':'Run over';return r;};}
@@ -1463,11 +1482,57 @@ const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const b
   box.before(bn);};
 window.addEventListener('load',duLink);
 /* duel:end */
-/* howfirst:start — show How to play automatically only to someone new to this game (no saved progress, never shown before) */
-{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
-const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{if(typeof pause==='function')pause();openM('mHow');},250);}}catch(e){}};}
+/* share record: each real move adds one character to the run (0 = no clear, else the combo it made), kept inside the saved game */
+{const _cl=TS.clearLines;TS.clearLines=function(g){const r=_cl(g);if(g.hist===undefined)g.hist=g.turns>0?null:'';if(typeof g.hist==='string')g.hist+=r?String(Math.min(9,r.combo||1)):'0';return r;};}
+/* lesson:start — a new player learns by doing: a fixed three-move practice board where the first drop clears a row,
+   the second makes a ×2 combo and the third (after turning the domino) makes ×3. Replaces the automatic How to play.
+   Also opens from the How to play sheet and from /slide/?lesson=1. Daily runs and Levels are untouched. */
+let LSN=null;
+const LSN_STEPS=[{d:'L',lane:5,up:0,cell:[5,3]},{d:'L',lane:5,up:0,cell:[5,3]},{d:'D',lane:0,up:1,cell:[3,0]}];
+function lsnGame(){const g=TS.newGame(7,6,{lim:TS_LIM});g.pieces=[{id:0,c:[[5,0],[5,1]],v:[0,6]},{id:1,c:[[4,0],[4,1]],v:[4,6]},{id:2,c:[[2,0],[3,0]],v:[4,4]}];g.nid=3;g.rows=[14,18,10,20,16,12];g.cols=[20,16,14,18,10,20];
+  g.q[0]=[2,4];g.q[1]=[6,0];g.q[2]=[6,6];g.qi=0;g.tq=g.tq.map(()=>18);g.ti=0;g.score=0;g.lines=0;g.turns=0;g.combo=0;return g;}
+const lsnOn=()=>!!(LSN&&PR&&PR.lesson&&tsMode==='practice'&&!tsLv);
+function lsnState(){const o=PR,k=o.g.turns,st=LSN_STEPS[k];if(!st)return {k,done:true};const turned=(o.ori%2)===st.up;let aimed=false;
+  if(turned&&!o.blocked&&o.side===TS_OPP[st.d]&&tsLane(o,o.side)===st.lane){const gp=tsGhost();aimed=!!(gp&&gp.c.some(([r,c])=>r===st.cell[0]&&c===st.cell[1]));}
+  return {k,st,turned,aimed};}
+function lsnText(s){const pc=matchMedia('(hover:hover) and (pointer:fine)').matches,tap=pc?'Click':'Tap',n='<b class="lsn-n">'+(s.k+1)+' of 3</b>';
+  if(!s.turned)return n+(s.st.up?(s.k===2?'×2 combo! ':'')+'This one goes down a column, so it must stand up. <b>'+tap+' the Next domino</b> to turn it.':'<b>'+tap+' the Next domino</b> to lay it flat again.');
+  if(s.aimed)return n+['The dashed outline shows where it stops. <b>'+tap+' it again</b> to drop it: 6 + 6 makes the row’s 12.','<b>'+tap+' again</b> to drop it. Clearing twice in a row is a <b>combo</b>: this one scores ×2.','<b>'+tap+' again</b> to drop it. Third clear in a row: ×3.'][s.k];
+  return n+['<b>'+tap+' the glowing square.</b> The next domino slides in along that row.','Row cleared, +12! <b>'+tap+' the glowing square</b> to clear the next row right away.','Now <b>'+tap.toLowerCase()+' the glowing square</b> in the first column.'][s.k];}
+function lsnTick(){if(!LSN)return;if(!lsnOn()){lsnStop();return;}const gr=$('tsGrid');if(gr)[...gr.children].forEach(c=>c.classList.remove('lsn'));const nx=$('tsNx');
+  if(busy){nx.classList.remove('lsn');return;}/* after each drop the player aims again, so every step is two taps */if(LSN.k!==PR.g.turns){LSN.k=PR.g.turns;if(LSN.k>0){PR.tgt=[2,2];PR.aimed=null;PR.tap=null;tsRender();}}const s=lsnState();
+  if(s.done){nx.classList.remove('lsn');document.body.classList.remove('lsnaim');if(!LSN.end){LSN.end=true;setTimeout(lsnEnd,700);}return;}
+  nx.classList.toggle('lsn',!s.turned);document.body.classList.toggle('lsnaim',s.aimed);
+  if(s.turned&&gr){const N=PR.g.N||6,el=gr.children[s.st.cell[0]*N+s.st.cell[1]];if(el&&!s.aimed)el.classList.add('lsn');}
+  const t=lsnText(s),c=$('lsnTxt');if(c&&LSN.txt!==t){LSN.txt=t;c.innerHTML=t;}}
+function lsnStart(){if(!S||busy)return;if(LSN)return;if(tsMode!=='practice'||tsLv)tsSetMode('practice');PR={seed:7,lesson:1,g:lsnGame(),ori:0,lane:{L:2,R:2,U:2,D:2},side:'R'};
+  let c=$('lsnCoach');if(!c){c=document.createElement('div');c.id='lsnCoach';c.className='lsncoach';c.setAttribute('aria-live','polite');c.innerHTML='<span id="lsnTxt"></span><button type="button" id="lsnSkip">Skip</button>';$('msg').after(c);$('lsnSkip').onclick=()=>{track('lesson_skip',{step:PR&&PR.g?PR.g.turns:0});lsnStop();};}
+  document.body.classList.add('tslesson');try{ls.set(P0+'lesson','pending');}catch(e){}$('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Lesson</span>3 moves';
+  LSN={txt:'',end:false,t:setInterval(lsnTick,160)};$('tsLay').innerHTML='';tsRender();lsnTick();track('lesson_start');}
+/* leave the lesson: practice carries on with a fresh random board */
+function lsnStop(){if(!LSN)return;clearInterval(LSN.t);LSN=null;document.body.classList.remove('tslesson','lsnaim');const gr=$('tsGrid');if(gr)[...gr.children].forEach(c=>c.classList.remove('lsn'));$('tsNx').classList.remove('lsn');try{ls.set(P0+'lesson','done');}catch(e){}
+  document.querySelectorAll('.lsnend').forEach(e=>e.remove());if(PR&&PR.lesson){PR=null;if(tsMode==='practice'&&!tsLv){tsLoadPR();$('dayChip').innerHTML='<span class="lvtag" style="background:var(--c1)">Practice</span>new dominoes';$('tsLay').innerHTML='';tsRender();updateUI();tsCue();}}}
+function lsnEnd(){if(!lsnOn())return;const sc=PR.g.score;track('lesson_done',{score:sc});const m=document.createElement('div');m.className='modal on lsnend';
+  m.innerHTML='<div class="sheet center" role="dialog" aria-modal="true" aria-label="Lesson done"><div class="eyebrow">Lesson done</div><h2>That’s the whole game</h2><div class="big">'+sc+'</div><span class="badge">×3 combo</span><p class="lsnp">Make a row or column hit its number and it clears. Clear on back-to-back moves and the points multiply: 12, then 16 ×2, then 20 ×3.</p><div class="lsnbtns"><button class="btn primary" type="button" id="lsnDaily">Play today’s run</button><button class="btn" type="button" id="lsnMore">Practice first</button></div></div>';
+  document.body.appendChild(m);$('lsnDaily').onclick=()=>{lsnStop();tsSetMode('daily');tsRender();tsCue();};$('lsnMore').onclick=()=>{lsnStop();};}
+/* while the lesson runs, only the taught move goes through */
+{const _aim=tsAim;tsAim=function(cell,keepSide){if(lsnOn()){const o=PR,st=LSN_STEPS[o.g.turns];if(!st||keepSide||(o.ori%2)!==st.up||!cell||cell[0]!==st.cell[0]||cell[1]!==st.cell[1]){tsRender();const c=$('lsnCoach');if(c&&cell&&!keepSide){c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');}return false;}}return _aim.apply(this,arguments);};
+ const _sw=tsSwipe;tsSwipe=function(d){if(lsnOn()){const s=lsnState();if(s.done||!s.aimed||d!==s.st.d){const c=$('lsnCoach');if(c){c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');}return;}}return _sw.apply(this,arguments);};
+ /* the hidden outline must not swallow a tap before the player has aimed */const _og=tsOnGhost;tsOnGhost=function(){if(lsnOn()){const z=lsnState();if(z.done||!z.aimed)return false;}return _og.apply(this,arguments);};
+ const _sv=tsSave;tsSave=function(){if(tsMode==='practice'&&PR&&PR.lesson)return;return _sv.apply(this,arguments);};
+ const _sm=tsSetMode;tsSetMode=function(m,lv){if(LSN&&PR&&PR.lesson&&!busy){const stay=m==='practice'&&!lv;lsnStop();if(stay)return;}return _sm.apply(this,arguments);};
+ const _gh=goHome;goHome=function(){if(LSN)lsnStop();return _gh.apply(this,arguments);};
+ const _hint=doHint;doHint=function(){if(lsnOn()){const c=$('lsnCoach');if(c){c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');}return false;}return _hint.apply(this,arguments);};}
+function _lsnOpen(){if(!S)openLevel(LV[0]);let n=0;const go=()=>{if(S&&!busy&&!document.querySelector('.modal.on')){if(!LSN)lsnStart();}else if(n++<40)setTimeout(go,150);};setTimeout(go,150);}
+window.__lsn={start:lsnStart,stop:lsnStop,get on(){return lsnOn();},state:()=>lsnOn()?lsnState():null};
+/* lesson:end */
+/* howfirst:start — someone new to this game (no saved progress, never taught) gets the three-move lesson instead of the How to play sheet */
+{let _hfDone=false;const _hfNew=()=>{try{if(ls.get(P0+'lesson','')==='pending')return true;if(ls.get(P0+'seenHow',false))return false;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(P0)===0)return false;}return true;}catch(e){return !_hfDone;}};
+const _hfOL=openLevel;openLevel=function(){const fresh=!_hfDone&&_hfNew();_hfOL.apply(this,arguments);try{if(fresh&&S&&S.st==='play'&&true){_hfDone=true;ls.set(P0+'seenHow',true);setTimeout(()=>{/* not over a friend's challenge run */if(S&&!document.querySelector('.modal.on')&&!(PR&&PR.chal))lsnStart();},200);}}catch(e){}};
+{const b=$('howLesson');if(b)b.onclick=()=>{closeM('mHow');if(!S)openLevel(LV[0]);setTimeout(lsnStart,120);};}}
 /* howfirst:end */
 renderHome();
+if(/[?&]lesson=1/.test(location.search)){try{history.replaceState(null,'',location.pathname);}catch(e){}try{ls.set(P0+'seenHow',true);}catch(e){}_lsnOpen();}
 if(/[?&]open=(\w+)/.test(location.search)){const lv=LV.find(l=>l.n===RegExp.$1);if(lv)openLevel(lv);}
 {const q=new URLSearchParams(location.search),rs=parseInt(q.get('run'),10);if(rs>0){const ch={n:cleanName(q.get('n'))||'A friend',s:Math.max(0,parseInt(q.get('s'),10)||0)};try{history.replaceState(null,'',location.pathname);}catch(e){}openLevel(LV[0]);let tries=0;const go=()=>{if(window.__tsRun&&!document.querySelector('.modal.on'))window.__tsRun(rs,ch);else if(tries++<200)setTimeout(go,150);};setTimeout(go,80);}}
 window.__game={get S(){return S;},LV,DAY,openLevel};
