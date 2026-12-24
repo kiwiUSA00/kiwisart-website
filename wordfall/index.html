@@ -438,7 +438,7 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
   <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
-<script src="/lesson.js?v=1"></script><script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
+<script src="/lesson.js?v=2"></script><script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
 <script>
 (function(){
 /* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
@@ -673,7 +673,7 @@ function spawn(){if(X.fall){X.grp.remove(X.fall);X.fall=null;}const g=S.g,D=S.D,
   if(S.lesson)col=LSN[g.idx];X.fall=block(ch);fy=D.H+1.1;X.fall.position.set(cx(col),fy,0);S.fallT=0;}
 function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);X.sparks.busy=X.sparks.step(dt);
   if(tw.length){tw=tw.filter(a=>{a.t+=dt;if(a.t<0)return true;const u=Math.min(1,a.t/a.d),e=a.bounce?(u<.8?(u/.8)*(u/.8):1-.06*Math.sin((u-.8)/.2*Math.PI)):1-Math.pow(1-u,3);a.o.position.x=a.x0+(a.x1-a.x0)*e;a.o.position.y=a.y0+(a.y1-a.y0)*e;if(a.fade){a.o.scale.setScalar(Math.max(.01,1-u));a.o.rotation.z=u*a.fade;}return u<1;});}
-  if(ph==='play'&&!busy&&X.fall){const g=S.g,D=S.D,land=cy(g.g[col].length);S.fallT+=dt;const u=S.lesson?.12:Math.min(1,S.fallT/D.C.fall);if(S.lesson)X.colGlow.material.opacity=.3+.18*Math.sin(now/180);fy=D.H+1.1-(D.H+1.1-land)*u;X.fall.position.x+=(cx(col)-X.fall.position.x)*Math.min(1,dt*18);X.fall.position.y=Math.max(land,fy);
+  if(ph==='play'&&!busy&&X.fall){const g=S.g,D=S.D,land=cy(g.g[col].length);S.fallT+=dt;const u=S.lesson?.12:Math.min(1,S.fallT/D.C.fall);if(S.lesson){X.colGlow.material.color.setHex(0xffb000);X.colGlow.material.opacity=.55+.3*Math.sin(now/160);}fy=D.H+1.1-(D.H+1.1-land)*u;X.fall.position.x+=(cx(col)-X.fall.position.x)*Math.min(1,dt*18);X.fall.position.y=Math.max(land,fy);
     X.ghost.visible=true;X.ghost.position.set(cx(col),land,0);X.colGlow.visible=true;X.colGlow.position.x=cx(col);if(u>=1)drop(col);}
   X.st.dirty=true;}
 function move(d){if(!S||S.st!=='play'||busy)return;if(S.lesson){KL.nudge();return;}let c=col;for(let k=0;k<WF.W;k++){c+=d;if(c<0||c>=WF.W)return;if(WF.canPlace(S.D,S.g,c)){col=c;SND.tone({f:420,d:.03,g:.06});return;}}}
@@ -703,7 +703,7 @@ const LSN=[5,4];
 function lesson(back){ls.set(G.P0+'seenhow',true);openLevel('easy',true);const D=S.D;D.seq=['d','n'];D.N=2;D.rival={name:'Rival',score:0};S.g=WF.start(D);S.g.g=[['c'],['a'],['s','t'],['u'],[],['g','o']];S.lesson=1;S.back=back||'easy';
   $('dayChip').textContent='Lesson · 2 drops';scene();spawn();hud();KL.begin(G.P0);lsnBar();}
 function lsnBar(){if(!S||!S.lesson)return;const k=S.g.idx,t=KL.tap();KL.bar($('msg'),k+1,2,k===0?'<b>'+t+' the glowing column</b> to drop the D. Columns read top to bottom: D, O, G.':'DOG cleared! Drop the N: SUN clears, the T falls and makes CAT. A <b>chain</b> scores double.',()=>lsnQuit('lesson_skip'));}
-function lsnOff(){if(S&&S.lesson){S.lesson=0;if(X&&X.colGlow)X.colGlow.material.opacity=.12;}if(window.KL)KL.off();}
+function lsnOff(){if(S&&S.lesson){S.lesson=0;if(X&&X.colGlow){X.colGlow.material.opacity=.12;X.colGlow.material.color.setHex(0xffe28a);}}if(window.KL)KL.off();}
 function lsnQuit(how,prac){const back=(S&&S.back)||'easy';lsnOff();KL.done(G.P0,how);if(prac)openLevel('easy',true);else openLevel(back);}
 function lsnEnd(){const sc=S.g.score;ph='over';X.ghost.visible=false;X.colGlow.visible=false;hud();setTimeout(()=>{if(!S||!S.lesson||isHome())return;KL.end({title:'That’s Wordfall',big:num(sc),badge:'Chain ×2',text:'Three letters or more in a line clear: rows read left to right, columns top to bottom. Longer words score much more, and chains multiply.',buttons:[['Play today’s run',()=>lsnQuit('lesson_done'),1],['Practice first',()=>lsnQuit('lesson_done',1)]]});},900);}
 bindShell();homeTiles();if(window.KL)KL.howButton('Play the 2-drop lesson',()=>lesson(S&&!S.prac?S.lv:'easy'));

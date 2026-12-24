@@ -7,8 +7,9 @@
 .klbar button{flex:none;border:0;background:none;color:#141414;font:800 .78rem var(--body,system-ui);text-decoration:underline;padding:8px 6px;cursor:pointer;opacity:.75}
 .klbar.nudge{animation:klnudge .35s}@keyframes klnudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .klhide{display:none!important}
-.klglow{animation:klglow 1s ease-in-out infinite!important;position:relative;z-index:4}
-@keyframes klglow{0%,100%{box-shadow:0 0 0 3px #ffb400}50%{box-shadow:0 0 0 3px #ffb400,0 0 14px 6px rgba(255,180,0,.8)}}
+.klglow{animation:klglow .9s ease-in-out infinite!important;outline:4px solid #ff9d00!important;outline-offset:2px}
+/* three ways to glow at once (shadow, outline, filter), because some games pin one or another on their own buttons */
+@keyframes klglow{0%,100%{box-shadow:0 0 0 2px #ff9d00,0 0 6px 2px rgba(255,157,0,.5);outline-color:#ff9d00;filter:drop-shadow(0 0 3px #ff9d00) drop-shadow(0 0 1px #ff9d00)}50%{box-shadow:0 0 0 2px #ffd23f,0 0 22px 10px rgba(255,170,0,.95);outline-color:#ffd23f;filter:drop-shadow(0 0 9px #ff9d00) drop-shadow(0 0 3px #ffb400)}}
 .klend .klp{margin:10px 0 14px;font-size:.95rem;line-height:1.4;color:var(--ink,#141414)}.klend .klbtns{display:flex;flex-direction:column;gap:8px}
 @media (prefers-reduced-motion:reduce){.klglow,.klbar.nudge{animation:none!important}}`;
   const get=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};

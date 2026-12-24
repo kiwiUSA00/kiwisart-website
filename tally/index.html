@@ -635,7 +635,7 @@ const HD = (function () {
 if (typeof module !== 'undefined') module.exports = HD;
 
 </script>
-<script src="/lesson.js?v=1"></script>
+<script src="/lesson.js?v=2"></script>
 <script src="/tally/bank.js?v=1"></script>
 <script>
 const BANK_START = '2026-11-21';
@@ -1884,7 +1884,7 @@ function lsnWanted(){ try { const v = localStorage.getItem('hd-lesson'); if (v =
 function lsnStart(back){
   if (!window.KL) { openRules(false); return; }
   try { localStorage.setItem('hd-seen', '1'); } catch(e) {}
-  const puz = JSON.parse(JSON.stringify(BANK.easy[0])), miss = puz.sol.filter(q => q[0] === 5 || q[0] === 6);
+  const puz = JSON.parse(JSON.stringify(BANK.easy[0])), miss = [7, 4].map(id => puz.sol.find(q => q[0] === id)); /* the 4|4 and the 2|2: doubles, so there is no wrong way round */
   puz.givens = puz.sol.filter(q => miss.indexOf(q) < 0).map(q => ({id:q[0], a:q[1], b:q[2], va:q[3], vb:q[4]}));
   clearInterval(timerId); $('rules').hidden = true; document.body.classList.remove('howonly', 'welcoming');
   S = {level:'easy', idx:0, dayId: DAY.id, puz, placed: puz.givens.map(g => ({...g, given:true})), sel:null, flip:false, active:null,
@@ -1907,13 +1907,12 @@ function lsnTick(){
   let txt;
   if (onBoard){
     const d = S.draft && S.draft.id === q[0] ? S.draft : null, a = d ? Math.min(d.pv, d.o) : onBoard.a, b = d ? Math.max(d.pv, d.o) : onBoard.b;
-    lsnGlow([cell(q[1]), cell(q[2])]);
-    if (a === q[1] && b === q[2]){
-      const va = d ? (d.pv < d.o ? d.pvVal : d.oVal) : onBoard.va;
-      txt = va === q[3] ? 'That’s the spot. It settles in a moment.' : 'Right squares, wrong way round. <b>Press Flip ⇄</b> to swap its ends.';
-    } else txt = '<b>' + t + ' the domino</b> to spin it until it covers both glowing squares. Or drag it there.';
+    const dom = document.querySelector('#boardGrid .dom[data-id="' + q[0] + '"]');
+    if (a === q[1] && b === q[2]){ lsnGlow([]); txt = 'That’s the spot. It settles in a moment.'; }
+    else { lsnGlow([dom, cell(q[1]), cell(q[2])]); const near = a === q[1] || a === q[2] || b === q[1] || b === q[2];
+      txt = near ? '<b>' + t + ' the glowing domino</b> to spin it until it covers both glowing squares.' : 'Not there. <b>Drag the glowing domino</b> onto the two glowing squares.'; }
   } else if (S.sel === q[0]){ lsnGlow([cell(q[1]), cell(q[2])]); txt = 'Now <b>' + t.toLowerCase() + ' a glowing square</b> to drop it in.'; }
-  else { lsnGlow([tray]); txt = (k === 0 ? 'Each row and column must add up to the number at its end. ' : 'Row one is green: it adds up. ') + '<b>' + t + ' the glowing domino</b> in the tray.'; }
+  else { lsnGlow([tray]); txt = (k === 0 ? 'Each row and column must add up to the number at its end. ' : 'Totals turn green when their line adds up. ') + '<b>' + t + ' the glowing domino</b> in the tray.'; }
   KL.bar($('status'), k + 1, 2, txt, skip);
 }
 function lsnOff(mark){ clearInterval(LSNT); LSNT = null; const was = !!(S && S.lesson); if (S && S.lesson) S.lesson = null; if (window.KL){ if (document.querySelector('.klbar') || was) { KL.off(); if (mark) KL.done('hd-', 'lesson_left'); } } }

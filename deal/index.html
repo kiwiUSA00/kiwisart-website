@@ -438,7 +438,7 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
   <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
-<script src="/lesson.js?v=1"></script><script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
+<script src="/lesson.js?v=2"></script><script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
 <script>
 (function(){
 /* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
@@ -728,7 +728,7 @@ function cam(){const c=X.st.cam,el=.98,v=new THREE.Vector3(),pts=[[-3.5,1.45,HZ+
   c.position.set(0,Math.sin(el)*hi,Math.cos(el)*hi+.4);c.lookAt(0,0,.2);c.updateMatrixWorld();
   const b=v.set(0,0,HZ+.75).project(c).y,t=v.set(0,0,-4.4).project(c).y,off=(t+b)/2;if(c.setViewOffset){const H=X.st.h||1,W=X.st.w||1;c.setViewOffset(W,H,0,Math.round(-off*H/2),W,H);}
   const p=S3D.toScreen(new THREE.Vector3(DECK[0],.6,DECK[1]),c,$('cv'));if(X.dcount){X.dcount.style.left=p.x+'px';X.dcount.style.top=p.y+'px';}X.st.dirty=true;}
-function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);if(S.lesson){/* the cards to tap glow */const w=busy?[]:LSN[lsnK()].want;S.g.hand.forEach(id=>{const o=X.cards[id];if(o&&o.f){const on=w.indexOf(id)>=0&&sel.indexOf(id)<0;o.f.material.emissive.setHex(on?0xffa000:0);o.f.material.emissiveIntensity=on?.28+.2*Math.sin(now/170):0;}});X.st.dirty=true;}X.sparks.busy=X.sparks.step(dt);if(X.sparks.busy)X.st.dirty=true;
+function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);if(S.lesson){/* the cards to tap glow */const w=busy?[]:LSN[lsnK()].want;S.g.hand.forEach(id=>{const o=X.cards[id];if(o&&o.f){const on=w.indexOf(id)>=0&&sel.indexOf(id)<0,p=.5+.5*Math.sin(now/170);if(on)o.f.material.color.setRGB(1,.78+.12*p,.2+.3*p);else o.f.material.color.setHex(0xe4e4e4);o.f.material.emissive.setHex(on?0xff8a00:0);o.f.material.emissiveIntensity=on?.25+.3*p:0;if(!tw.some(a=>a.o===o)){put(o);if(on)o.g.position.y+=.05+.07*p;}}});X.st.dirty=true;}X.sparks.busy=X.sparks.step(dt);if(X.sparks.busy)X.st.dirty=true;
   if(tw.length){X.st.dirty=true;tw=tw.filter(a=>{a.t+=dt;if(a.t<0)return true;const u=Math.min(1,a.t/a.d),e=1-Math.pow(1-u,3),f=a.from,t=a.to,c=a.o.c;c.x=f.x+(t.x-f.x)*e;c.z=f.z+(t.z-f.z)*e;c.y=f.y+(t.y-f.y)*e+Math.sin(Math.PI*u)*a.hop;c.rx=f.rx+(t.rx-f.rx)*e;c.rz=f.rz+(t.rz-f.rz)*e;put(a.o);return u<1;});}
   if(X.labels.length){X.st.dirty=true;X.labels=X.labels.filter(l=>{l.t+=dt;l.s.position.y+=dt*1.3;l.s.material.opacity=Math.max(0,1-l.t/.8);if(l.t>.8){X.st.scene.remove(l.s);return false;}return true;});}
 }
@@ -775,7 +775,7 @@ function lsnTick(){if(!S||!S.lesson){clearInterval(lesson.t);return;}if(isHome()
   KL.bar($('msg'),k+1,3,k===0?(rdy?'A Pair: 10 for the hand + 20 for the cards, × 2. <b>Press Play hand.</b>':'<b>'+t+' the two Kings.</b> Matching cards make a hand.')
     :k===1?(rdy?'<b>Press Discard</b> to swap them for new cards.':'Four hearts: one more makes a Flush. <b>'+t+' the 3♦ and 4♣</b> to throw them away.')
     :(rdy?'A Flush multiplies by 4. <b>Press Play hand.</b>':'A fifth heart! <b>'+t+' all five hearts.</b>'),skip);}
-function lsnOff(){clearInterval(lesson.t);if(S&&S.lesson){S.lesson=0;if(X&&X.cards)Object.keys(X.cards).forEach(id=>{const o=X.cards[id];if(o&&o.f){o.f.material.emissive.setHex(0);o.f.material.emissiveIntensity=0;}});}if(window.KL)KL.off();}
+function lsnOff(){clearInterval(lesson.t);if(S&&S.lesson){S.lesson=0;if(X&&X.cards)Object.keys(X.cards).forEach(id=>{const o=X.cards[id];if(o&&o.f){o.f.material.emissive.setHex(0);o.f.material.emissiveIntensity=0;o.f.material.color.setHex(0xe4e4e4);put(o);}});}if(window.KL)KL.off();}
 function lsnQuit(how,prac){const back=(S&&S.back)||'easy';lsnOff();KL.done(G.P0,how);if(prac)openLevel('easy',true);else openLevel(back);}
 function lsnEnd(){const sc=S.g.total;ph='over';KL.glow(null);SND.chime();if(!calm())confetti(50);setTimeout(()=>{if(!S||!S.lesson||isHome())return;KL.end({title:'That’s Deal',big:num(sc),badge:'Round cleared',text:'Every hand scores (hand + cards) × its multiplier, so bigger hands are worth far more. Beat each round’s target, then pick a charm that bends the rules for the rest of the run.',buttons:[['Play today’s run',()=>lsnQuit('lesson_done'),1],['Practice first',()=>lsnQuit('lesson_done',1)]]});},1200);}
 bindShell();homeTiles();if(window.KL)KL.howButton('Play the 3-move lesson',()=>lesson(S&&!S.prac?S.lv:'easy'));
