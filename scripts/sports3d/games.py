@@ -473,3 +473,6 @@ GAMES['knight'] = dict(dir='knight', path='knight/', name='Knight', img='knight.
     howtitle='Take every pawn',
     steps=[('♞', '<b>Tap a glowing square</b> to jump there. A knight moves in an L: two squares one way, one across'), ('⚫', 'Land on a pawn to <b>capture</b> it. Ringed squares are captures'), ('🛡', '<b>Red squares are guarded</b>: each pawn guards the two squares diagonally in front of it. You can’t land there, so take the guard first'), ('💡', 'Undo and Restart are free. A hint shows the best next jump and adds 2 to your score')],
     chips=['Every board shows the fewest moves possible', 'Missing squares can’t be used', 'The knight can jump over anything', 'Same board for everyone today', 'Keys: U undo, H hint, G guards, R restart'])
+
+GAMES['hoops'].update(libs=['fig3d.js?v=1'])
+GAMES['slugger'].update(libs=['fig3d.js?v=1'])
