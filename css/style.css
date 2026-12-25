@@ -992,3 +992,18 @@ h1 .badge-sold { font-size: 0.8rem; padding: 4px 10px; }
 .colour-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .colour-card span { display: block; padding: 10px 8px 12px; font-weight: 600; }
 @media (max-width: 720px) { .colour-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+
+/* guides */
+.guide{max-width:760px}
+.guide h2{margin-top:2rem}
+.guide h3{margin:1.4rem 0 .3rem;font-size:1.05rem}
+.guide ul{padding-left:1.2rem;margin:.6rem 0 1rem}
+.guide li{margin:.45rem 0;line-height:1.6}
+.guide p{line-height:1.7}
+.guide-crumb{font-size:.9rem;opacity:.8;margin:0 0 .6rem}
+.guide-note{margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(0,0,0,.12);font-size:.92rem;opacity:.85}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:1rem 0 1.5rem}
+.guide-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid rgba(0,0,0,.14);border-radius:12px;text-decoration:none;color:inherit;background:#fff}
+.guide-card:hover{border-color:currentColor}
+.guide-card strong{font-size:1.1rem}
+.guide-fam{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.65}

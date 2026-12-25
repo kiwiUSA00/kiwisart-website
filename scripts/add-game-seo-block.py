@@ -64,6 +64,8 @@ def block(slug,s):
         out.append('<h3>How to play</h3>')
         if goal: out.append(f'<p>{e(goal)}</p>')
         if steps: out.append('<ol>'+''.join(f'<li>{e(x)}</li>' for x in steps)+'</ol>')
+    if os.path.exists(f'guides/{slug}.html'):
+        out.append(f'<p class="sall"><a href="https://kiwisart.com/guides/{slug}.html">Read the full {e(name)} guide &rsaquo;</a></p>')
     if slug in idx:
         rel=related(slug)
         out.append('<h3>More free daily puzzles</h3><ul class="sam">'+''.join(
