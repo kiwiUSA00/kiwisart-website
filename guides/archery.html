@@ -1,11 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How to play Archery: draw, settle and loose against the daily rival | Kiwi's Art</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How to play Archery: draw, settle and loose against the daily rival &middot; Kiwi&#39;s Art Games</title>
 <meta name="description" content="How to play Archery in 3D: drawing the bow, waiting for the sight to settle, reading the wind, and outscoring the daily rival over nine arrows.">
-<meta name="author" content="Kiwi's Art">
 <link rel="canonical" href="https://kiwisart.com/guides/archery.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to play Archery: draw, settle and loose against the daily rival">
@@ -16,19 +15,74 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kiwisart.com/games/share/games.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VX9PJ92T7J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VX9PJ92T7J');
-  gtag('config', 'GT-P845MC3M');
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--bg:#e6f2fd;--card:#ffffff;--tile:#e1ebf7;--ink:#141414;--mute:#4a5b72;--line:#c3d7ee;--ivory:#fffdf6;
+  --c0:#f5a04c;--c1:#46bfae;--c2:#ee7aa9;--c3:#a78bea;
+  --shadow:0 2px 0 rgba(20,20,20,.28),0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1b2e;--card:#17263d;--tile:#223652;--ink:#eef3fa;--mute:#9db0c9;--line:#2e4668;
+  --shadow:0 2px 0 rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.45);color-scheme:dark}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:6px 0 22px}
+header a.home{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit}
+h1{margin:4px 0 0;font:900 1.5rem/1.15 var(--body);letter-spacing:-.02em}
+.kicker{margin:0;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.updated{margin:2px 0 0;color:var(--mute);font-size:.85rem}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px 20px;margin:0 0 14px}
+.intro{}
+h2{display:flex;align-items:flex-start;gap:10px;margin:0 0 6px;font-size:1rem;font-weight:900;letter-spacing:-.01em}
+h2 .pip{flex:none;width:12px;height:12px;margin-top:.42em;border-radius:50%;background:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 25%,transparent)}
+.card:nth-of-type(3n+1) h2 .pip{background:var(--c3);box-shadow:0 0 0 3px color-mix(in srgb,var(--c3) 25%,transparent)}
+.card:nth-of-type(3n+2) h2 .pip{background:var(--c2);box-shadow:0 0 0 3px color-mix(in srgb,var(--c2) 25%,transparent)}
+p,li{max-width:65ch}
+p{margin:0 0 10px} p:last-child{margin-bottom:0}
+ul{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.93rem} li{margin:0}
+a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:999px;border:3px solid var(--ink);font-weight:800;text-decoration:none;color:var(--ink);background:transparent}
+.btn.primary{background:var(--ink);color:var(--bg)}
+footer{text-align:center;color:var(--mute);font-size:.82rem;margin-top:14px}
+.hlogo{width:min(330px,82vw);aspect-ratio:330/200;position:relative}
+.hlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero h1{margin:6px 0 0;font:900 clamp(2.3rem,8vw,3.4rem)/1 var(--body);letter-spacing:-.03em}
+.hero p{margin:0;color:var(--mute);font-size:1.05rem;max-width:26em}
+.today{margin-top:6px;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* characters */
+.dom1{animation:bob 2.8s ease-in-out infinite;transform-origin:30% 70%}
+.kiw1{animation:bob 2.8s ease-in-out 1.4s infinite;transform-origin:70% 60%}
+.wdg1{animation:hop 2.8s cubic-bezier(.45,0,.3,1) 1.6s infinite}
+.shd{animation:shd 2.8s ease-in-out infinite;transform-origin:50% 92%}
+.eyes{animation:blink 4.4s infinite;transform-box:fill-box;transform-origin:center}
+.e2{animation-delay:1.3s}.e3{animation-delay:2.1s}
+.cheek{animation:blush 2.8s ease-in-out infinite;opacity:.7}
+.sp *{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sp :nth-child(2){animation-delay:.5s}.sp :nth-child(3){animation-delay:1s}.sp :nth-child(4){animation-delay:1.5s}.sp :nth-child(5){animation-delay:2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3.5%) rotate(-2deg)}}
+@keyframes hop{0%,100%{transform:translate(0,0) rotate(0)}40%{transform:translate(3%,-7%) rotate(8deg)}55%{transform:translate(3%,-7%) rotate(6deg)}85%{transform:translate(0,.5%) rotate(0)}}
+@keyframes shd{50%{transform:scaleX(.92);opacity:.75}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:.95}}
+@keyframes twinkle{50%{opacity:.3;transform:scale(.7) rotate(20deg)}}
+.hlogo{width:min(220px,60vw)}
+.games{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
+.games a{font:800 .78rem var(--body);padding:3px 10px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line);text-decoration:none}
+
+.card h3{margin:14px 0 4px;font-size:.95rem;font-weight:900}
+.card h3:first-child{margin-top:0}
+.fam{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:999px;background:var(--tile);font:800 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.lede{font-size:1.02rem}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:0 0 14px}
+.gcard{display:flex;flex-direction:column;gap:3px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;text-decoration:none}
+.gcard strong{font-size:1.05rem;font-weight:900}
+.gcard span{color:var(--mute);font-size:.88rem}
+.crumb{margin:0;color:var(--mute);font-size:.85rem}
+.crumb a{text-decoration:none}
+</style>
 <script type="application/ld+json">
 [
  {
@@ -44,12 +98,18 @@
    {
     "@type": "ListItem",
     "position": 2,
+    "name": "Games",
+    "item": "https://kiwisart.com/games/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
     "name": "Guides",
     "item": "https://kiwisart.com/guides/"
    },
    {
     "@type": "ListItem",
-    "position": 3,
+    "position": 4,
     "name": "Archery",
     "item": "https://kiwisart.com/guides/archery.html"
    }
@@ -100,72 +160,66 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/images/kiwi-icon.png" alt="Kiwi's Art logo" class="brand-icon">Kiwi's Art</a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
-    <nav class="main-nav" aria-label="Primary">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/gallery.html">Gallery</a></li>
-        <li><a href="/colouring/">Coloring</a></li>
-        <li><a href="/commission.html">Commission</a></li>
-        <li><a href="/events.html">Events</a></li>
-        <li><a href="/games/">Games</a></li>
-        <li><a href="/guides/" aria-current="page">Guides</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-      </ul>
-    </nav>
+<main>
+<header>
+  <a class="home" href="/games/" aria-label="Back to Games">
+  <div class="hlogo" role="img" aria-label="Kiwi&#39;s Art Games: the Tally domino and the Split kiwi">
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="shd"><ellipse cx="165" cy="188" rx="128" ry="8" fill="rgba(20,20,20,.16)"/></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="kiw1"><g transform="translate(236 104) scale(.95) translate(-130 -118)"><g transform="rotate(-5 130 118)"><circle cx="130" cy="118" r="68" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="130" cy="118" r="57" fill="#b6dc74"/><path d="M130 118L130.0 61.0A57 57 0 0 1 187.0 118.0Z" fill="#f5a04c"/><path d="M130 118L130.0 175.0A57 57 0 0 1 73.0 118.0Z" fill="#46bfae"/><line x1="130.0" y1="88.0" x2="130.0" y2="61.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="160.0" y1="118.0" x2="187.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="130.0" y1="148.0" x2="130.0" y2="175.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><line x1="100.0" y1="118.0" x2="73.0" y2="118.0" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="118" r="57" fill="none" stroke="#141414" stroke-width="4"/><circle cx="130" cy="118" r="29" fill="#fffdf6" stroke="#141414" stroke-width="5"/><g class="eyes"><circle cx="120" cy="113" r="5.6" fill="#141414"/><circle cx="140" cy="113" r="5.6" fill="#141414"/><circle cx="121.6" cy="111" r="1.8" fill="#fffdf6"/><circle cx="141.6" cy="111" r="1.8" fill="#fffdf6"/></g><circle class="cheek" cx="113" cy="123" r="4.5" fill="#f5a04c"/><circle class="cheek" cx="147" cy="123" r="4.5" fill="#f5a04c"/><path d="M122 125 Q130 134 138 125" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g></g></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="dom1"><g transform="translate(-28 22) rotate(-9 130 124)">
+      <rect x="50" y="86" width="160" height="80" rx="20" fill="#fffdf6" stroke="#141414" stroke-width="6"/>
+      <line x1="130" y1="94" x2="130" y2="158" stroke="#141414" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <g class="eyes e3"><circle cx="84" cy="116" r="8.5" fill="#141414"/><circle cx="110" cy="116" r="8.5" fill="#141414"/><circle cx="86.5" cy="113" r="2.6" fill="#fffdf6"/><circle cx="112.5" cy="113" r="2.6" fill="#fffdf6"/></g>
+      <circle class="cheek" cx="74" cy="138" r="7" fill="#f5a04c"/><circle class="cheek" cx="120" cy="138" r="7" fill="#f5a04c"/>
+      <path d="M146 124 Q170 152 194 124" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+    </g></svg>
+    <svg viewBox="0 0 330 200" aria-hidden="true" class="sp"><circle cx="18" cy="40" r="6" fill="#46bfae"/><circle cx="318" cy="22" r="5" fill="#f5a04c"/><circle cx="150" cy="10" r="5" fill="#ee7aa9"/><path d="M306 172 l7 -12 l7 12 z" fill="#a78bea"/><path d="M8 158 l8 -8 l8 8 l-8 8 z" fill="#f2b705"/></svg>
   </div>
+  </a>
+  <p class="kicker">Kiwi&rsquo;s Art Games</p>
+  <h1>How to play Archery: draw, settle and loose against the daily rival</h1>
+  <p class="updated">Free, no sign-up &middot; New puzzle every day</p>
+  <nav class="games" aria-label="Guides"><a href="/guides/tally.html">Tally</a><a href="/guides/slide.html">Tally Slide</a><a href="/guides/lineup.html">LineUp</a><a href="/guides/spark.html">Spark</a><a href="/guides/pin.html">Pin</a><a href="/guides/twofold.html">Twofold</a><a href="/guides/darts.html">Darts</a><a href="/guides/archery.html">Archery</a><a href="/guides/">All guides</a></nav>
 </header>
-<main id="main">
-  <section class="tight">
-    <div class="wrap guide">
-      <p class="guide-crumb"><a href="/guides/">Guides</a> &rsaquo; Archery</p>
-      <div class="eyebrow">Sport &middot; Daily archery game</div>
-      <h1>How to play Archery: draw, settle and loose against the daily rival</h1>
-      <p class="lede">Archery is a daily 3D archery game. You and the day&#x27;s rival each shoot nine arrows, in three ends of three, and the higher score wins. The rival shoots after each of your arrows, and everyone faces the same rival each day.</p>
-      <p><a class="btn btn-primary" href="https://kiwisart.com/archery/">Play Archery free</a></p>
-      <h2>The rules in short</h2>
-<p>Hold the button to draw the bow. The picture zooms in and the sight appears. Drag anywhere on the picture to move the sight, or nudge it with the arrow keys.</p>
-<p>The sight is wild at first, then settles and glows green. Let go then. If you hold too long, your arm starts to shake. The gold center is worth 10, and gold is 9 and 10. The X is the inner ten.</p>
-<p>The wind carries every arrow sideways. The flags and the windsock show it, and longer ranges drift further. The white ring shows where the sight was, so you aim off by the gap.</p>
-      <h2>Tips</h2>
-<ul><li>Wait for green. Releasing while the sight is still wild is the quickest way to drop points.</li><li>Do not hold on. A held draw makes your arm shake, so if you miss the green moment, let the sight settle again.</li><li>Read the wind before you aim. Look at the flags and windsock first, then move the sight upwind of the gold.</li><li>Learn from each arrow. The gap between the white ring and where the arrow landed is the wind and drift you need to correct for.</li><li>Look at the range. Longer ranges drift further, so allow more correction there.</li></ul>
-      <h2>Questions</h2>
-      <h3>How is it scored?</h3>
-      <p>The gold center is worth 10, and gold is 9 and 10. The X is the inner ten. Highest total over nine arrows wins.</p>
-      <h3>How do I see the wind?</h3>
-      <p>Flags and a windsock show it. Longer ranges drift further.</p>
-      <h2>More guides</h2>
-      <ul class="guide-more">
-        <li><a href="/guides/darts.html">Darts: Daily darts game</a></li>
-        <li><a href="/guides/pin.html">Pin: 3D putting puzzle</a></li>
-        <li><a href="/guides/tally.html">Tally: Domino sum puzzle</a></li>
-        <li><a href="/guides/">All guides</a></li>
-      </ul>
-      <p class="guide-note">Written by Kiwi's Art. The rules here match the in-game How to play screen for Archery. Tips are suggestions. All games are free with no sign-up. <a href="/games/">See all games</a>.</p>
-    </div>
-  </section>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <span>&copy; 2026 Kiwi's Art. All rights reserved.</span>
-    <nav aria-label="Footer">
-      <a href="/gallery.html">Gallery</a> &middot; <a href="/colouring/">Coloring</a> &middot;
-      <a href="/commission.html">Commission</a> &middot;
-      <a href="/events.html">Events</a> &middot;
-      <a href="/games/">Games</a> &middot;
-      <a href="/guides/">Guides</a> &middot;
-      <a href="/about.html">About</a> &middot;
-      <a href="/contact.html">Contact</a>
-    </nav>
-  </div>
-</footer>
 
-<script src="/js/nav.js"></script>
+<section class="card intro">
+  <p class="crumb"><a href="/games/">Games</a> &rsaquo; <a href="/guides/">Guides</a> &rsaquo; Archery</p>
+  <span class="fam">Sport &middot; Daily archery game</span>
+  <p class="lede">Archery is a daily 3D archery game. You and the day&#x27;s rival each shoot nine arrows, in three ends of three, and the higher score wins. The rival shoots after each of your arrows, and everyone faces the same rival each day.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>The rules in short</h2>
+  <p>Hold the button to draw the bow. The picture zooms in and the sight appears. Drag anywhere on the picture to move the sight, or nudge it with the arrow keys.</p>
+  <p>The sight is wild at first, then settles and glows green. Let go then. If you hold too long, your arm starts to shake. The gold center is worth 10, and gold is 9 and 10. The X is the inner ten.</p>
+  <p>The wind carries every arrow sideways. The flags and the windsock show it, and longer ranges drift further. The white ring shows where the sight was, so you aim off by the gap.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>Tips</h2>
+  <ul><li>Wait for green. Releasing while the sight is still wild is the quickest way to drop points.</li><li>Do not hold on. A held draw makes your arm shake, so if you miss the green moment, let the sight settle again.</li><li>Read the wind before you aim. Look at the flags and windsock first, then move the sight upwind of the gold.</li><li>Learn from each arrow. The gap between the white ring and where the arrow landed is the wind and drift you need to correct for.</li><li>Look at the range. Longer ranges drift further, so allow more correction there.</li></ul>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>Questions</h2>
+  <h3>How is it scored?</h3>
+  <p>The gold center is worth 10, and gold is 9 and 10. The X is the inner ten. Highest total over nine arrows wins.</p>
+  <h3>How do I see the wind?</h3>
+  <p>Flags and a windsock show it. Longer ranges drift further.</p>
+</section>
+
+<section class="card">
+  <h2><span class="pip"></span>More guides</h2>
+  <ul><li><a href="/guides/darts.html">Darts: Daily darts game</a></li><li><a href="/guides/pin.html">Pin: 3D putting puzzle</a></li><li><a href="/guides/tally.html">Tally: Domino sum puzzle</a></li><li><a href="/guides/">All guides</a></li></ul>
+</section>
+
+<div class="btns">
+  <a class="btn primary" href="https://kiwisart.com/archery/">Play Archery free</a>
+  <a class="btn" href="/games/">All games</a>
+</div>
+
+<footer>&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com">kiwisart.com</a> &middot; <a href="/games/privacy.html">Privacy</a> &middot; <a href="/games/terms.html">Terms</a> &middot; <a href="https://kiwisart.com/contact.html">Contact</a></footer>
+</main>
+<script src="/games/app.js"></script>
 </body>
 </html>

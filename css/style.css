@@ -1007,3 +1007,39 @@ h1 .badge-sold { font-size: 0.8rem; padding: 4px 10px; }
 .guide-card:hover{border-color:currentColor}
 .guide-card strong{font-size:1.1rem}
 .guide-fam{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+
+/* Guides sub menu under Games */
+.main-nav .has-sub { position: relative; padding-bottom: 6px; margin-bottom: -6px; }
+.main-nav .sub {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  min-width: 140px;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 16px;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.1);
+  z-index: 30;
+}
+.main-nav .has-sub:hover > .sub,
+.main-nav .has-sub:focus-within > .sub { display: flex; }
+@media (max-width: 720px) {
+  .main-nav .has-sub { padding-bottom: 0; margin-bottom: 0; }
+  .main-nav .sub {
+    display: flex;
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 18px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    gap: 0;
+  }
+  .main-nav .sub li { border-top: 1px solid var(--line); }
+}
