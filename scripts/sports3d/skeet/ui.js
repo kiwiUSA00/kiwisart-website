@@ -33,6 +33,8 @@ function scene(){const cv=$('cv');$('msg').style.minHeight='2.75em';if(!window.S
   if(!X){X={st:S3D.stage(cv,{bloom:.1,exposure:.62,live:()=>!isHome()&&X&&ph!=='idle'&&ph!=='over'}),key:''};X.st.tick=tick;bind(cv);window.addEventListener('resize',()=>{if(X.st.cam&&S){const [w,h]=fit();X.st.size(w,h);camFit();}});}
   if(X.key!==String(S.seed%4)){X.key=String(S.seed%4);const T=THREE,sc=new T.Scene(),md=S.seed%4;
     S3D.atmos(sc,X.st,{az:[-35,40,-60,25][md],el:[42,30,36,26][md],at:[0,0,-14],box:26,ground:0x4c8a3b,seed:S.seed%7+2,fogNear:220,fogFar:1800,turbidity:.9,rayleigh:1.3,clouds:4,sunPower:4.4});S3D.lens(cv.parentNode);
+    /* a clear sky, so the clays stand out */
+    const skyT=S3D.tex(8,256,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);[[0,'#2f6fc4'],[.3,'#4f8fdc'],[.45,'#9cc4ee'],[.5,'#d9e8f6'],[1,'#d9e8f6']].forEach(q=>g.addColorStop(q[0],q[1]));x.fillStyle=g;x.fillRect(0,0,W,H);}),skyD=new T.Mesh(new T.SphereGeometry(2300,24,16),new T.MeshBasicMaterial({map:skyT,side:T.BackSide,fog:false,toneMapped:false}));sc.add(skyD);
     const gr=new T.Mesh(new T.PlaneGeometry(600,600),S3D.std(0xffffff,{map:S3D.grass('#5aa24b','#519843',10,[60,60],4),roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.z=-100;gr.receiveShadow=true;sc.add(gr);
     house(sc,SK.HOUSE.H[0]-1,4.2,SK.HOUSE.H[1],1);house(sc,SK.HOUSE.L[0]+1,1.9,SK.HOUSE.L[1],-1);
     /* a rail along the back of the range, stakes, trees and hills */
