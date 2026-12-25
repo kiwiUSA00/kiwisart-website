@@ -433,6 +433,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kiwisart.com/hoops/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kiwisart.com/slugger/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kiwisart.com/toss/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
