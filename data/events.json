@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T01:24:12.724Z",
+ "updated": "2026-12-25T10:43:17.148Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -16,40 +16,6 @@
  },
  "errors": [],
  "events": [
-  {
-   "id": "ppa:10019492-1798106400-1798124400@www.prospectpark.org",
-   "title": "Sexual Health Mobile Medical Unit",
-   "start": "2026-12-24T10:00:00",
-   "end": "2026-12-24T15:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Prospect Park Alliance is collaborating with NewYork-Presbyterian to offer comprehensive sexual health services in Brooklyn’s backyard at Grand Army Plaza every Thursday from 10 am to 3 pm and every Monday at the…",
-   "tags": [
-    "Free",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2024/08/News-Banner-2024-06-13-nyp-launches-sexual-health-mobile-medical-unit-in-nyc.jpg",
-   "url": "https://www.prospectpark.org/event/sexual-health-mobile-medical-unit/2026-12-24/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025538-1798106400-1798117200@www.prospectpark.org",
-   "title": "Winter Corps",
-   "start": "2026-12-24T10:00:00",
-   "end": "2026-12-24T13:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Join Prospect Park Alliance every Thursday from early December through the end of March for Winter Corps, a special seasonal volunteer program! Volunteers will assist with raking, light shoveling, litter pickup and other…",
-   "tags": [
-    "Environment",
-    "Volunteer"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS3043_A©2013-Elizabeth-Keegin-Colley-4288x2848-1.jpg",
-   "url": "https://www.prospectpark.org/event/winter-corps-5/2026-12-24/",
-   "source": "ppa",
-   "canceled": false
-  },
   {
    "id": "ppa:10025512-1798243200-1799625599@www.prospectpark.org",
    "title": "Holiday Tree Drop-Off in Prospect Park",
