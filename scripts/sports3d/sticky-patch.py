@@ -21,7 +21,7 @@ rep('</head>','''<style>.skwrap.sk3{position:relative;border:2px solid var(--ink
 .sklenrow{font-size:.9em}.sklenrow .skseg button{padding:5px 2px;font-size:.8rem}</style>
 <script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
 </head>''')
-rep('<span>Pick how to <b>bowl</b> (Pace, Swing or Spin) and a <b>length</b>, then Play ball</span>','<span>Pick <b>Pace, Swing or Spin</b>, <b>drag the red marker</b> to where the ball should pitch, then <b>swipe up</b> from the bottom of the picture</span>')
+rep('<span>Pick how to <b>bowl</b> (Pace, Swing or Spin) and a <b>length</b>, then Play ball</span>','<span>Pick <b>Pace, Swing or Spin</b>, <b>drag the red marker</b> to where the ball should pitch, then <b>swipe up</b> to bowl</span>')
 rep('<span>Read the reaction after each ball</span>','<span>Watch how he plays it, and read the reaction after each ball</span>')
 # everything on one screen: Play ball sits beside the delivery buttons, the picture is as big as the screen allows
 rep('<div class="skrow"><span>Bowl</span><div class="skseg" id="segS"></div></div>','<div class="skrow skbowl"><div class="skseg" id="segS"></div><button class="btn go" id="bGo" type="button">Bowl ▶</button></div>')

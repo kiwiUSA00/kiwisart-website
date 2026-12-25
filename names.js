@@ -196,6 +196,9 @@
   window.addEventListener('ka-name', function(){ setTimeout(compactNames, 0); });
   function watch(){ addShare(); addAll(); addResults(); compactNames(); try { new MutationObserver(function(){ clearTimeout(addT); addT = setTimeout(function(){ addAll(); addResults(); compactNames(); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch(e){} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  /* How to play sheets sized for a phone: /games/howfit.js, loaded straight away on pages that have one */
+  function loadHowFit(){ if (window.__kaHowFit || !(document.getElementById('mHow') || document.getElementById('howModal') || document.getElementById('rules'))) return; window.__kaHowFit = true; var h = document.createElement('script'); h.src = '/games/howfit.js?v=1'; h.charset = 'utf-8'; document.body.appendChild(h); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadHowFit); else loadHowFit();
   /* cross-promotion and the player sheet: load the game catalog, then /games/more.js (after the page itself) */
   function loadMore(){ if (window.__kaMoreLoad) return; window.__kaMoreLoad = true;
     var c = document.createElement('script'); c.src = '/games/catalog.js'; c.async = true; c.charset = 'utf-8';
