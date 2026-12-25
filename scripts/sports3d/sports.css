@@ -84,3 +84,8 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
 #wfNext{left:8px}#wfHold{right:52px}
 .wfpad{display:grid;grid-template-columns:1fr 1.15fr 1.5fr 1fr;gap:7px;width:100%}.wfpad .g3btn{padding:11px 2px;font-size:.95rem;touch-action:manipulation}
 .wfwords span.pg,.hvfound span.pg{background:#ffd23f;color:#141414;font-weight:900}.wfwords span{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}.wfwords em{color:var(--mute);font-style:normal}.wfwords{height:30px;overflow:hidden}
+/* Shove and Knight: control rows */
+.shpad{display:grid;grid-template-columns:1.15fr .7fr .7fr .7fr .7fr;gap:6px;width:100%}.shpad2{display:grid;grid-template-columns:1fr 1.5fr;gap:6px;width:100%;margin-top:6px}
+.shpad .g3btn,.shpad2 .g3btn{padding:10px 2px;font-size:.9rem;touch-action:manipulation}.shpad .g3btn small{display:block;font:700 .58rem var(--body);opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+.shmap{position:absolute;top:8px;right:8px;width:75px;height:165px;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none;transition:opacity .25s}
+.knpad{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr;gap:6px;width:100%}.knpad .g3btn{padding:11px 2px;font-size:.86rem;touch-action:manipulation;white-space:nowrap}.knpad .g3btn.on{background:#ffe1e4;color:#141414}

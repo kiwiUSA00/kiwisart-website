@@ -4,7 +4,7 @@
    WORDS is everyday words of 3 to 8 letters from the open SCOWL lists (scripts/banks/wordfall-list.js rebuilds it). */
 const WF=(function(){
   const WORDS=/*WORDS*/'';
-  const W=6,CFG={easy:{t:'Picture book',H:8,N:40,fall:9,target:700},medium:{t:'Paperback',H:8,N:55,fall:7,target:1100},hard:{t:'Thriller',H:8,N:70,fall:5,target:1500},insane:{t:'Dictionary',H:7,N:90,fall:3.6,target:1900}};
+  const W=6,CFG={/* Dec 25 2026: players found it hard. First two levels: rival about a quarter lower; the first level has no falling clock (fall:0 = the block waits) */easy:{t:'Picture book',H:8,N:40,fall:0,target:520},medium:{t:'Paperback',H:8,N:55,fall:7,target:830},hard:{t:'Thriller',H:8,N:70,fall:5,target:1500},insane:{t:'Dictionary',H:7,N:90,fall:3.6,target:1900}};
   const NAMES=['Paige','Quill','Dewey','Novella','Margin','Serif','Index','Folio','Rune','Verso'];
   function rng(s){s=(s>>>0)||7;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
   let SET=null;const dict=()=>SET||(SET=new Set(WORDS.split(' ')));
