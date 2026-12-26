@@ -7,9 +7,18 @@ for line in open(os.path.join(here,'data.txt'),encoding='utf-8').read().split('\
     if line.startswith('#'):
         k,a,p,lv=line[1:].split('|');cur=dict(k=k,a=a,p=p,lv=['easy','medium','hard','insane'].index(lv),it=[]);cats.append(cur)
     else: cur['it']+=[x.strip() for x in line.split(';') if x.strip()]
+# other names that should be understood when typed but never judged by their own letters (short forms, long official names)
+MATCH_ONLY=set('usa us uk uae drc dc vw mma ufc bjj afl f1 formulaone formula1 nascar america states unitedstatesofamerica greatbritain britain england republicofkorea korea republicofthecongo republicofcongo congobrazzaville drcongo democraticrepublicofcongo congokinshasa washingtondc luxembourgcity djibouticity emirates federatedstatesofmicronesia au asl bsl motogp superbike'.split())
+import re,unicodedata
+def norm(s):
+    s=unicodedata.normalize('NFD',s.lower());s=''.join(ch for ch in s if unicodedata.category(ch)!='Mn');s=s.replace('&','and');s=re.sub(r'^the\s+','',s);return re.sub(r'[^a-z0-9]','',s)
 for c in cats:
     if c['k']=='shakespeare': c['only']=['none','has']
-    c['it']=';'.join(c['it'])
+    whole=c['k'] in ('president','shakespeare')
+    out=[]
+    for it in c['it']:
+        p=it.split('|');out.append('|'.join([p[0]]+[('~'+a.lstrip('~')) if (whole or a.startswith('~') or norm(a) in MATCH_ONLY) else a for a in p[1:]]))
+    c['it']=';'.join(out)
 src=open(os.path.join(here,'rules.src.js'),encoding='utf-8').read()
 open(os.path.join(here,'rules.js'),'w',encoding='utf-8').write(src.replace('__CATS__',json.dumps(cats,ensure_ascii=False,separators=(',',':'))))
 print('rules.js',os.path.getsize(os.path.join(here,'rules.js')))

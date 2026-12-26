@@ -444,8 +444,8 @@ GAMES['outlier'] = dict(dir='outlier', path='outlier/', name='Outlier', img='out
             '<div id="olRev" hidden></div><div id="olReady" hidden></div><div id="olDone" hidden></div><div class="olfb" id="olFb" aria-live="polite"></div></div>',
     ctl='<div class="olnote">Scores run from 1 (what most people say first) to 10 (a deep pull).</div>',
     howtitle='Go past the obvious',
-    steps=[('⌨️', '<b>Type any answer that fits</b> the prompt. Small typos are fine'), ('🚫', 'The <b>most obvious answer is banned</b>, so your first thought will not do'), ('🎯', 'Answers score <b>1 to 10</b>: the fewer people who would think of it, the more it earns'), ('⏱️', '<b>One clock for all five prompts</b>. It stops while you look at a result. A wrong guess costs 3 seconds'), ('✕2', '<b>Double</b> once a day, before you answer: a 7 or better scores twice, anything less scores nothing')],
-    chips=['Same five prompts for everyone', 'Pass scores 0 but saves the clock', 'After each answer you see the rarest ones', 'Unused seconds break ties', 'Top score is 60', 'Harder levels ask for letter counts and odd letters'])
+    steps=[('⌨️', '<b>Type any answer that fits</b> the prompt. Small typos are fine, and other names count (Farsi for Persian)'), ('🚫', 'The <b>most obvious answer is banned</b>, so your first thought will not do'), ('🎯', 'Answers score <b>1 to 10</b>: the fewer people who would think of it, the more it earns'), ('⏱️', '<b>One clock for all five prompts</b>. It stops while you look at a result. A wrong guess costs 3 seconds'), ('✕2', '<b>Double</b> once a day, before you answer: a 7 or better scores twice, anything less scores nothing')],
+    chips=['Same five prompts for everyone', 'Pass for now and the prompt comes back at the end', 'After each answer you see the rarest ones', 'Unused seconds break ties', 'Top score is 60', 'Harder levels ask for letter counts and odd letters'])
 
 GAMES['cipher'] = dict(dir='cipher', path='cipher/', name='Cipher', img='cipher.jpg?v=1', kind='Free Daily Cryptogram Puzzle',
     seo='Cipher – Free Daily Cryptogram Puzzle', tag='Crack the code. Read the saying.', og='A new coded saying every day.',
