@@ -433,6 +433,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kiwisart.com/pyramid/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kiwisart.com/cipher/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kiwisart.com/hoops/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>

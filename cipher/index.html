@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cipher"><meta name="description" content="A daily cryptogram. A well-known saying is hidden behind a letter-for-letter code. Work out which letter stands for which and read the message. Four levels, from letters given and mistakes flagged to no help at all. Free, no sign-up."><meta property="og:title" content="Cipher – Free Daily Cryptogram Puzzle"><meta property="og:description" content="Crack the code. Read the saying. A new coded saying every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<!-- Cipher, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
+<title>Cipher · Free Daily Cryptogram Puzzle | Kiwi’s Art Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
+<style>
+
+:root{
+  --bg:#e6f2fd; --card:#ffffff; --tile:#e1ebf7; --ink:#141414; --mute:#4a5b72; --line:#c3d7ee; --ivory:#fffdf6;
+  --c0:#f5a04c; --c1:#46bfae; --c2:#ee7aa9; --c3:#a78bea; --c4:#f2c94c; --c5:#5aa9ee;
+  --easy:#6cc36c; --med:#f6c344; --hard:#ef6a6a; --insane:#b57bee;
+  --ok:#1f9d57; --bad:#d6382d; --gold:#f2b705;
+  --w1:#cfe6fb; --w2:#9ccbf5; --w3:#6fb2ee; --w4:#4a98e0; --rock:#b7ad9c;
+  --shadow:0 2px 0 rgba(20,20,20,.28), 0 6px 14px rgba(20,20,20,.16);
+  --body:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1b2e; --card:#17263d; --tile:#223652; --ink:#eef3fa; --mute:#9db0c9; --line:#2e4668;
+  --ok:#4fc386; --bad:#ff7b6e; --w1:#244a6e; --w2:#2b5f90; --w3:#3376b3; --w4:#418ad0; --rock:#6d665a;
+  --shadow:0 2px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.45); color-scheme:dark}}
+html{touch-action:manipulation;background:var(--bg);min-height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font:700 .85rem var(--body);color:var(--ink);min-height:42px;transition:transform .08s;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.reveal{background:var(--c2);color:#141414;border-color:#141414}
+.btn.confirm{background:var(--hard);color:#141414;border-color:#141414}
+.help{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font:900 1rem var(--body);flex:none;display:grid;place-items:center}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 24px;text-align:center}
+.welcoming .wrap{display:none}
+body:not(.welcoming) .welcome{display:none}
+.welcome h1{font:900 clamp(2.2rem,9vw,3.2rem)/1 var(--body);letter-spacing:-.03em;margin:2px 0 0}
+.welcome .tag{margin:0;color:var(--mute);font-size:1rem;max-width:22em}
+.wcta{margin:4px 0 0;font-weight:800;font-size:.95rem}
+.welcome p.tag{white-space:nowrap;font-size:min(1rem,4vw)}
+.tstreak{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(242,183,5,.22);color:var(--ink);font-weight:800;font-size:.92em;line-height:1.5;vertical-align:baseline}
+.tstreak[hidden]{display:none}
+.wlogo{width:min(250px,64vw);aspect-ratio:260/200;position:relative}
+.wlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* logo: a kiwi floats on the pond and the ripples spread out around it; eyes blink, sparkles twinkle */
+.wlogo .kiwi{animation:bob 2.6s ease-in-out infinite}
+.wlogo .rp{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite;opacity:0}
+.wlogo .rp2{animation-delay:1s}.wlogo .rp3{animation-delay:2s}
+.wlogo .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.wlogo .e2{animation-delay:1.3s}
+.wlogo .cheek{animation:blush 3s ease-in-out infinite;opacity:.75}
+.wlogo .sp{animation:twinkle 2.6s ease-in-out infinite}
+.wlogo .pad{animation:padb 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+@keyframes ripple{0%{transform:scale(.18);opacity:0}12%{opacity:.95}100%{transform:scale(1.04);opacity:0}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes blush{50%{opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes padb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(3deg)}}
+.wlevels{display:grid;gap:8px;width:min(240px,72vw);margin-top:4px}
+.wl{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #141414;border-radius:14px;padding:8px 16px;font:800 .98rem var(--body);color:#141414;box-shadow:0 2px 0 rgba(20,20,20,.28);text-align:left}
+.wl:active{transform:translateY(2px);box-shadow:none}
+.wl small{font:700 .66rem var(--body);opacity:.75;display:block;margin-top:1px}
+.wl[data-lv=easy]{background:var(--easy)} .wl[data-lv=medium]{background:var(--med)} .wl[data-lv=hard]{background:var(--hard)} .wl[data-lv=insane]{background:var(--insane)}
+.wl .go{font-size:1.1rem}
+.wl .tick{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font-size:.75rem}
+.wrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wrow .btn{padding:6px 14px;min-height:40px;font-size:.85rem}
+.wday{margin:6px 0 0;font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+.copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.umb{margin:0;font:800 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.top .umb{font-size:.56rem;letter-spacing:.14em;margin:0 0 2px}
+@media (max-height:700px){.wlogo{width:min(170px,46vw)}.welcome{gap:6px}.wl{padding:5px 16px}.wcta{display:none}}
+
+/* game */
+.wrap{max-width:560px;margin:0 auto;padding:10px max(14px,env(safe-area-inset-left,0px)) 24px max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.play{margin-block:auto;padding-bottom:4vh}}
+.play{padding-top:6px}
+.top{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0}
+.mlogo{width:30px;height:30px;flex:none}
+.top h1{font:900 clamp(1.05rem,4.2vw,1.6rem)/1 var(--body);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.day{margin:3px 0 0;font:800 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lvtag{display:inline-block;padding:0 7px;border-radius:999px;color:#141414;margin-right:4px}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;flex-wrap:nowrap}
+.meter{display:flex;flex-direction:column;font:700 .7rem/1.15 var(--body);color:var(--mute);min-width:3.6rem;text-align:center}
+.meter b{color:var(--ink);font-weight:900;font-size:.95rem}
+.bar .btn{min-height:34px;padding:3px 12px;font-size:.78rem;min-width:0;white-space:nowrap}
+.status{text-align:center;min-height:2.6em;margin:8px 0 2px;font-size:.84rem;line-height:1.3;color:var(--mute);font-weight:600}
+.status.warn{color:var(--bad);font-weight:800}
+.status.good{color:var(--ok);font-weight:800}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+
+.welcome{position:relative}
+.hubIcon{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .08s}
+.hubIcon:hover{transform:translateY(-1px)}.hubIcon:active{transform:translateY(1px)}
+/* game */
+.wlogo .tiles{animation:bob 2.6s ease-in-out infinite}
+.rgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;width:min(100% - 16px,calc(var(--n) * 60px),max(210px,calc(100dvh - 440px)));margin:2px auto 0}
+.rc{aspect-ratio:1;min-width:0;border:2.5px solid var(--line);border-radius:9px;background:var(--card);display:grid;place-items:center;font:900 calc(min(100vw - 16px,var(--n) * 60px,max(210px,100dvh - 440px)) / var(--n) * .5) var(--body);text-transform:uppercase;color:var(--ink);padding:0;cursor:pointer;transition:background .2s}
+.rc.alt{background:color-mix(in srgb,var(--c5) 16%,var(--card))}
+.rc.sel{border-color:var(--ink);box-shadow:0 2px 0 rgba(20,20,20,.25)}
+.rc.gv{background:color-mix(in srgb,var(--gold) 40%,var(--card));border-color:var(--ink)}
+.rc.cf{color:#e0453a;border-color:#e0453a}
+.rc.g{background:var(--easy);color:#141414;border-color:#141414}
+.rc.y{background:var(--med);color:#141414;border-color:#141414}
+.rc.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card);border-color:transparent}
+.rc.rv{background:var(--c2);color:#141414;border-color:#141414}
+.rhist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px auto 0;min-height:22px;max-width:420px}
+.rhist .hl{font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:2px}
+.hw{display:flex;gap:2px}.hw i{font-style:normal;width:20px;height:22px;border-radius:5px;display:grid;place-items:center;font:900 .72rem var(--body);text-transform:uppercase;color:#141414}
+.hw i.g{background:var(--easy)}.hw i.y{background:var(--med)}.hw i.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card)}
+.rkb{display:grid;gap:6px;width:min(100% - 6px,480px);margin:8px auto 0}
+.kr{display:flex;gap:4px;justify-content:center}
+.ky{flex:1 1 0;max-width:42px;min-height:48px;border:2px solid var(--ink);border-radius:9px;background:var(--card);font:800 .95rem var(--body);text-transform:uppercase;color:var(--ink);padding:0;box-shadow:0 2px 0 rgba(20,20,20,.25)}
+.ky:active{transform:translateY(2px);box-shadow:none}
+.ky.wide{flex:1.6 1 0;max-width:68px;font-size:.78rem}.ky.go{background:var(--ink);color:var(--bg)}
+.ky.g{background:var(--easy);color:#141414}.ky.y{background:var(--med);color:#141414}.ky.x{background:color-mix(in srgb,var(--mute) 45%,var(--card));color:var(--card)}
+.ky:disabled{opacity:.35}
+.mt{display:flex;gap:3px}.mt i{font-style:normal;width:28px;height:28px;border-radius:7px;border:2px solid #141414;background:var(--ivory);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414;text-transform:uppercase}
+.wsent{margin:2px 0 10px;font:800 1.02rem/1.35 var(--body);text-align:center;text-transform:uppercase}
+
+@media (max-height:720px){.ky{min-height:42px}.rkb{gap:5px}.status{min-height:1.4em;margin:4px 0 2px}}
+/* done card + modals */
+.eyebrow{font:800 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font:900 3.2rem/1 var(--body);letter-spacing:-.02em}
+.badge{display:inline-block;font:800 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--c1);color:#141414}
+.badge.nb{background:var(--gold)} .badge.rv{background:var(--c2)}
+.cstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.cstat{background:var(--tile);border-radius:14px;padding:8px 6px}
+.cstat b{display:block;font:900 1.5rem/1.1 var(--body)}
+.cstat span{font:800 .64rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts .btn{padding:7px 4px;white-space:nowrap;min-width:0}
+.acts .wide{grid-column:1/-1}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,10,12,.6);padding:20px;z-index:50}
+.modal.on{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .25s ease-out;max-height:92vh;overflow:auto}
+.sheet.center{text-align:center;align-items:center}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.sheet h2{margin:0;font:900 1.5rem/1.1 var(--body);letter-spacing:-.02em}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:.92rem}
+.sheet .btn{width:100%}
+.vis{background:var(--tile);border-radius:16px;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center}
+.vis .arrow{font:900 1.4rem var(--body);color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.mg i{font-style:normal;width:30px;height:30px;border-radius:8px;border:2px solid #141414;background:var(--w1);display:grid;place-items:center;font:900 .9rem var(--body);color:#141414}
+.mg i.b{background:var(--w2)}.mg i.z{background:var(--card);color:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.mg i.e{border-style:dashed;background:transparent;color:transparent}
+.vis .cap{margin:0;font:800 .78rem var(--body);color:var(--mute);text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-16px;width:10px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font:700 .85rem var(--body);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lbtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.lbt{font:700 .85rem var(--body);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;min-height:36px}
+.lbt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{list-style:none;margin:8px 0 4px;padding:3px;display:grid;gap:4px;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.lbl li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)}
+.lbl li.me{box-shadow:inset 0 0 0 2px var(--ok)}
+.lbl .rk{font-weight:800;width:1.6em;text-align:right}
+.lbl .nm{flex:1 1 0;min-width:3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sc{text-align:right;display:flex;flex-direction:column;line-height:1.15}.lbl .sc b{font-size:.95rem}.lbl .sc small{font-size:.72rem;opacity:.75}
+.lbn{margin:0;font-size:.86rem;color:var(--mute)}
+#postedNote{margin:2px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:var(--ok)}
+#mLb{z-index:55}
+.lbn.warn{color:var(--bad);font-weight:700}
+.lbask{background:#fff3c4;border:2px solid var(--gold);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;width:100%;animation:lbglow 1.6s ease-in-out 2}
+.lbask h3{margin:0;font:800 1rem var(--body);display:flex;align-items:center;justify-content:center;gap:6px;color:#141414}
+.lbask .lbn{color:#4a5b72}
+.lbf{display:flex;gap:8px;margin:2px 0 0}
+.lbf input{flex:1 1 0;width:0;min-width:0;font:600 16px var(--body);padding:8px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#141414}
+.lbf input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.sheet .lbf .btn{width:auto;flex:none;background:var(--gold);color:#141414;border-color:#141414;min-height:40px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.lbask{background:#3b3212}.lbask h3{color:var(--ink)}.lbask .lbn{color:var(--mute)}}
+@keyframes lbglow{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}50%{box-shadow:0 0 0 6px rgba(242,183,5,.35)}}
+.ad{margin:12px 0;min-height:0;text-align:center}.ad:empty{display:none}
+@media (min-width:700px){.wrap{padding-top:22px}.top{margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){*:not(.wlogo *){animation-iteration-count:1!important}.confetti{display:none}}
+
+.mkbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--gold)!important;color:#141414!important}
+.wmake{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:6px 14px;border-radius:999px;border:2px dashed var(--ink);font:800 .85rem var(--body);color:var(--ink);text-decoration:none}
+.wl.wlx{text-decoration:none;background:var(--card,#fff);color:var(--ink,#141414)}.wl.wlx.mk{background:#fff3c9!important;color:#141414!important;border-color:#141414!important}.wl.wlx.vs{background:#d9e0ff!important;color:#141414!important;border-color:#141414!important}.wl.wlx small,.wl.wlx .go{color:#141414!important;opacity:.8}
+</style><style>/* LineUp family extras */
+.welcome .wlevels{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100vw - 32px));gap:8px}
+.welcome .wl{min-width:0;padding:8px 10px 8px 13px;gap:6px;font-size:.95rem;border-radius:14px}
+.welcome .wl>span:first-child{min-width:0}
+.welcome .wl small{line-height:1.2;overflow-wrap:anywhere}
+.welcome .wl .tick,.welcome .wl .go{flex:none}
+.cf1{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:80;pointer-events:none;animation:cfall 2s linear forwards}
+@keyframes cfall{to{top:105vh;transform:rotate(720deg)}}
+.rc.pop{animation:pop .35s ease-out}
+div.rc{cursor:default}
+.rc.ghost{border-style:dashed;background:transparent;opacity:.45}
+.rc.lk{opacity:.92}
+.rc.own1{background:#5aa9ee;color:#141414;border-color:#141414}
+.rc.own2{background:#ee7aa9;color:#141414;border-color:#141414}
+.rc.selr{box-shadow:0 0 0 2px var(--ink)}
+.rc.botlast{box-shadow:0 0 0 3px #ee7aa9}
+.rc.dim{opacity:.45}
+.rkb.wait{opacity:.45;pointer-events:none}
+.hw.by1{box-shadow:0 0 0 2px #5aa9ee;border-radius:6px}
+.hw.by2{box-shadow:0 0 0 2px #ee7aa9;border-radius:6px}
+.bankw{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 6px;font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#bank{display:flex;gap:4px}
+#bank i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:transparent;transition:background .25s,transform .25s}
+#bank i.on{background:var(--gold);transform:scale(1.08)}
+.meter b{font:900 1.15rem/1.1 var(--body);color:var(--ink)}
+.chal{border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:12px 14px;max-width:340px;font:600 .92rem/1.4 var(--body);box-shadow:var(--shadow)}
+.sbd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;width:min(100%,340px);margin:10px auto 4px}
+.sbd .sp{border:2px solid var(--ink);border-radius:14px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 .82rem var(--body);opacity:.6;transition:opacity .2s,transform .2s}
+.sbd .sp b{font:900 1.5rem/1 var(--body)}
+.sbd .sp.me{background:#5aa9ee;color:#141414}.sbd .sp.bot{background:#ee7aa9;color:#141414}
+.sbd .sp.turn{opacity:1;transform:translateY(-2px);box-shadow:0 3px 0 rgba(20,20,20,.3)}
+.sbd .vs{font:900 .8rem var(--body);color:var(--mute)}
+.frn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#d9ccf7!important;color:#141414!important}
+.lvtot{margin:0;font:800 .9rem var(--body)}
+body.lvlook{background:linear-gradient(180deg,color-mix(in srgb,var(--lvA) 22%,var(--bg)),var(--bg) 60%) fixed}
+body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
+.lvbar{height:8px;border-radius:999px;background:var(--tile);overflow:hidden;width:min(100%,340px);margin:4px auto 0;border:1.5px solid var(--ink)}
+.lvbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lvA,#6cc36c),var(--lvB,#f2c94c));transition:width .3s}
+#gClock.low{color:var(--bad)}
+.wstars{font:900 2.6rem/1 var(--body);letter-spacing:.08em;color:var(--gold);text-shadow:0 2px 0 rgba(20,20,20,.25)}
+.wstars.s0{color:var(--line)}
+.inhead{display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:16px;padding:14px 12px;background:linear-gradient(135deg,var(--lvA,#6cc36c),var(--lvB,#f2c94c));color:#141414;width:100%}
+.inhead h2{margin:4px 0 0;font:900 1.8rem/1.1 var(--body)}
+.wnext{margin:0;font:600 .9rem/1.4 var(--body);color:var(--mute)}
+.postedNote{margin:0;font:700 .86rem var(--body);color:var(--ok)}
+.wmiss{margin:0;font:700 .86rem var(--body);color:var(--mute)}
+.bar .btn{white-space:nowrap}
+.quitrow{display:flex;justify-content:center;margin:10px 0 4px}
+.quitrow .btn{padding:6px 16px;font-size:.85rem}
+
+/* juice */
+.rgrid .rc{position:relative}
+.rc.fxw{border-color:var(--ink)}
+.rc.fxflip{animation:fxflip .42s ease-out both}
+@keyframes fxflip{0%{transform:rotateX(90deg) scale(.96)}60%{transform:rotateX(-12deg) scale(1.04)}100%{transform:none}}
+.rc.fxwave{animation:fxwave .5s ease-out both}
+@keyframes fxwave{0%{transform:none}40%{transform:translateY(-9px) scale(1.08)}100%{transform:none}}
+.rc[data-md]::after{content:attr(data-md);position:absolute;top:-8px;right:-8px;font-size:.78rem;line-height:1;filter:drop-shadow(0 1px 0 rgba(20,20,20,.35));pointer-events:none}
+.fxf{position:fixed;z-index:85;transform:translate(-50%,-100%);padding:5px 12px;border-radius:999px;border:2px solid #141414;background:#fffdf6;color:#141414;font:900 .9rem/1.1 var(--body);white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 rgba(20,20,20,.3);animation:fxf 1.4s ease-out forwards}
+.fxf.hot{background:linear-gradient(135deg,#f6c344,#f5a04c)}
+.fxf.ace{background:linear-gradient(135deg,#6cc36c,#b6dc74)}
+@keyframes fxf{0%{opacity:0;transform:translate(-50%,-60%) scale(.7)}15%{opacity:1;transform:translate(-50%,-110%) scale(1.08)}75%{opacity:1;transform:translate(-50%,-170%) scale(1)}100%{opacity:0;transform:translate(-50%,-210%) scale(.96)}}
+.fxp{position:fixed;z-index:84;font-style:normal;font-size:1.05rem;line-height:1;pointer-events:none;transform:translate(-50%,-50%);animation:fxp 1s ease-out forwards}
+@keyframes fxp{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(160deg)}}
+.stk{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;border:2px solid #141414;background:linear-gradient(135deg,#f6c344,#f5a04c);color:#141414;font:900 .78rem/1 var(--body);white-space:nowrap;letter-spacing:0;text-transform:none}
+.stk.s3{background:linear-gradient(135deg,#f5a04c,#ef6a6a)}
+.stk.bump{animation:stkb .45s ease-out}
+@keyframes stkb{0%{transform:scale(.6)}55%{transform:scale(1.25) rotate(-4deg)}100%{transform:none}}
+.gbump{animation:stkb .4s ease-out}
+.gdrop{animation:gdrop .5s ease-out}
+@keyframes gdrop{0%{transform:none}30%{transform:translateY(4px) rotate(5deg);color:var(--bad)}100%{transform:none}}
+/* levels home: worlds */
+.lvw{width:min(340px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px}
+.lvwd{border:2px solid #141414;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 rgba(20,20,20,.28)}
+.lvwh{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;border:0;margin:0;padding:9px 12px;text-align:left;background:linear-gradient(135deg,var(--la),var(--lb));color:#141414;cursor:pointer;font:inherit}
+.lvwh .we{font-size:1.5rem;line-height:1}
+.lvwh .wn{font:900 .98rem/1.15 var(--body);min-width:0}
+.lvwh .wn small{display:block;font:600 .74rem/1.25 var(--body);opacity:.85}
+.lvwh .ws{font:900 .8rem/1 var(--body);white-space:nowrap;padding:4px 8px;border-radius:999px;background:rgba(255,253,246,.75)}
+.lvwd.lock{box-shadow:none;border-color:var(--line)}
+.lvwd.lock .lvwh{background:var(--tile);color:var(--mute)}
+.lvwd.lock .ws{background:transparent}
+.lvg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:9px}
+.lvt{position:relative;border:2px solid #141414;border-radius:12px;padding:7px 0 5px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;cursor:pointer;font:inherit}
+.lvt b{font:900 1.02rem/1 var(--body)}
+.lvt span{font:900 .6rem/1 var(--body);letter-spacing:.02em;color:var(--mute)}
+.lvt.done{background:linear-gradient(135deg,color-mix(in srgb,var(--la) 55%,var(--card)),color-mix(in srgb,var(--lb) 55%,var(--card)));color:#141414}
+.lvt.done span{color:#141414}
+.lvt.s3::after{content:'✓';position:absolute;top:-6px;right:-5px;width:15px;height:15px;border-radius:50%;background:#141414;color:#fff;font:900 .6rem/15px var(--body);text-align:center}
+.lvt.cur{box-shadow:0 0 0 3px var(--la);animation:lvcur 1.6s ease-in-out infinite}
+@keyframes lvcur{50%{transform:translateY(-2px)}}
+.lvt.lock{border-color:var(--line);background:var(--tile);color:var(--mute);cursor:default}
+.lvt.boss b::after{content:' 👑';font-size:.7rem}
+.lvrow{display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,340px);margin:4px auto 0;min-height:24px}
+.lvrow .lvbar{position:relative;flex:1;margin:0;overflow:visible}
+.lvrow .lvbar i{border-radius:999px}
+.lvrow .lvbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
+.wstars span{display:inline-block}
+.wstars span.on{animation:wstar .5s cubic-bezier(.3,1.6,.5,1) both}
+.wstars span.off{color:var(--line);text-shadow:none}
+@keyframes wstar{0%{opacity:0;transform:scale(.2) rotate(-40deg)}100%{opacity:1;transform:none}}
+.inbig{font-size:2.6rem;line-height:1;animation:stkb .6s ease-out}
+.wmed{margin:0;font:800 .88rem/1.4 var(--body);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.rc.fxflip,.rc.fxwave,.fxf,.stk.bump,.gbump,.gdrop,.lvt.cur,.wstars span.on,.inbig{animation:none}}
+.inlv{font:800 .8rem/1 var(--body);color:#141414;opacity:.8}
+</style><style>/* 3D sports games: scene box, overlays and on-screen controls */
+.g3wrap{position:relative;width:min(100vw - 16px,420px);margin:4px calc((100% - min(100vw - 16px,420px))/2) 0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#0b0d14}
+.g3cv{display:block;width:100%;touch-action:none}
+.g3big{position:absolute;left:0;right:0;top:20%;text-align:center;font:900 1.7rem/1.1 var(--body);color:#fff;-webkit-text-stroke:5px #1f7a3a;paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s;padding:0 8px}
+.g3big.on{opacity:1;transform:none}.g3big.no{-webkit-text-stroke-color:#b3261e}.g3big.blue{-webkit-text-stroke-color:#1f4fb8}
+.g3chip{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.9);color:#141414;font:900 .74rem var(--body);pointer-events:none}.g3chip.r{left:auto;right:8px}.g3chip:empty{display:none}
+.g3hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(20,20,20,.62);color:#fff;font:800 .74rem var(--body);pointer-events:none;white-space:nowrap}.g3hint[hidden]{display:none}
+.g3pov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.g3ctl{width:min(100% - 16px,420px);margin:4px auto 0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.g3seg{display:flex;width:100%;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
+.g3seg button{flex:1;padding:8px 2px;border:0;border-right:2px solid var(--ink);background:var(--card);font:800 .86rem var(--body);color:var(--ink);cursor:pointer;min-width:0}
+.g3seg button:last-child{border-right:0}.g3seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}.g3seg button:disabled{opacity:.5}
+.g3row{display:flex;align-items:center;gap:8px;width:100%;font:800 .8rem var(--body);color:var(--ink)}.g3row>span{flex:none;min-width:44px;color:var(--mute);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.g3btn{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font:900 1rem var(--body);padding:10px 14px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 3px 0 rgba(20,20,20,.3)}
+.g3btn:active,.g3btn.down{transform:translateY(2px);box-shadow:none}.g3btn.go{background:#b6dc74;color:#141414}.g3btn.hot{background:#ef6a6a;color:#141414}.g3btn:disabled{opacity:.45}
+.g3pad{display:grid;gap:8px;width:100%}
+.g3frames{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.g3frames i{width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;font:900 .8rem var(--body);font-style:normal;background:var(--card);color:var(--ink)}
+.g3frames i.ok{background:#6cc36c;color:#141414}.g3frames i.no{background:#ef6a6a;color:#141414}.g3frames i.now{box-shadow:0 0 0 3px var(--gold)}
+.g3meter{position:absolute;right:8px;top:36px;bottom:36px;width:14px;border-radius:999px;border:2px solid #141414;background:rgba(255,255,255,.85);overflow:hidden;pointer-events:none}.g3meter i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#6cc36c,#f6c344 60%,#ef6a6a)}
+.bar .meter b{font-variant-numeric:tabular-nums}
+.sprack{position:absolute;right:8px;top:8px;width:74px;height:66px;border-radius:12px;background:rgba(10,12,18,.6);pointer-events:none}
+.sprack i{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);font:800 .5rem/11px var(--body);font-style:normal;text-align:center;color:rgba(255,255,255,.55)}
+.sprack i.up{background:#fffdf6;color:#141414;border-color:#fffdf6}
+.sjwind{display:flex;gap:6px;width:100%;justify-content:center}.sjwind span{flex:1;border:2px solid var(--ink);border-radius:12px;padding:3px 4px;text-align:center;background:var(--card)}
+.sjwind i{display:block;font:800 .6rem var(--body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.sjwind b{font:900 .82rem var(--body);color:var(--ink)}.sjwind b.hd{color:#1f7a45}.sjwind b.tl{color:#b3261e}
+.sjpad{width:100%;min-height:60px;font-size:.92rem;letter-spacing:.03em}
+.sjlean{position:absolute;right:8px;top:34px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;font:900 .56rem var(--body);color:#fff;text-shadow:0 1px 2px #000;text-transform:uppercase;letter-spacing:.06em}.sjlean[hidden]{display:none}
+.sjbar{position:relative;width:16px;flex:1;border-radius:999px;border:2px solid #141414;background:rgba(255,255,255,.85);overflow:hidden}.sjbar i{position:absolute;left:-2px;right:-2px;height:6px;margin-bottom:-3px;background:#141414;border-radius:3px}
+.sjbar u{position:absolute;left:0;right:0;height:20%;background:rgba(60,200,110,.75)}.sjbar u[hidden]{display:none}.sjbar.lift{flex:.6}.sjbar.lift b{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#ef6a6a,#f6c344 55%,#6cc36c)}
+.bihr{position:absolute;left:8px;top:36px;bottom:14px;width:18px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;color:#ff5a5a;font-size:.9rem;text-shadow:0 1px 2px #000}.bihr .sjbar{flex:1}.bihr.red span{animation:stkb .4s infinite}
+.bisight{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #141414;box-shadow:0 0 0 2px rgba(255,255,255,.8),inset 0 0 0 2px rgba(255,255,255,.8);pointer-events:none}.bisight::before,.bisight::after{content:'';position:absolute;background:#141414}.bisight::before{left:50%;top:-8px;bottom:-8px;width:2px;margin-left:-1px}.bisight::after{top:50%;left:-8px;right:-8px;height:2px;margin-top:-1px}.bisight[hidden]{display:none}
+.bilegs i{width:auto;padding:0 7px;font-size:.66rem}
+
+.g3snd{position:absolute;left:6px;bottom:6px;width:34px;height:34px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:15px;line-height:1;padding:0;cursor:pointer;z-index:3}
+.bisight.still{border-color:#1f9d55;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 10px 3px rgba(61,220,132,.9),inset 0 0 0 2px rgba(255,255,255,.8)}
+.bipeep{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2000px rgba(8,10,14,.93),inset 0 0 30px 16px rgba(8,10,14,.9);pointer-events:none}
+.g3hintb{margin-left:6px;height:26px;padding:0 9px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 .72rem var(--body);cursor:pointer}.g3hintb:disabled{opacity:.55}
+.prviews{position:absolute;top:6px;right:6px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:56%;z-index:2}.prviews button{border:2px solid #141414;border-radius:999px;background:rgba(255,255,255,.92);color:#141414;font:800 .7rem var(--body);padding:4px 9px;cursor:pointer}.prviews button.on,.prviews button[aria-pressed="true"]{background:#141414;color:#fff}.prcond{margin:0;font:700 .76rem var(--body);color:var(--mute);text-align:center}
+body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:660px){body:has(.prviews) #aimTxt{display:none}body:has(.prviews) .g3frames i{transform:scale(.9)}}
+.dtvis{display:flex;gap:6px;justify-content:center;align-items:center;min-height:30px}.dtvis i{min-width:56px;height:28px;padding:0 6px;border-radius:9px;border:2px solid var(--ink);display:grid;place-items:center;font:900 .86rem var(--body);font-style:normal;background:var(--card);color:var(--ink)}.dtvis i.ok{background:#6cc36c;color:#141414}.dtvis i.no{background:#ef6a6a;color:#141414}.dtvis i.now{box-shadow:0 0 0 3px var(--gold)}.dtvis b{min-width:40px;font:900 1.05rem var(--body);text-align:left}
+.bisight.dts{width:30px;height:30px;margin:-15px 0 0 -15px;border-width:2.5px}.bisight.tired{border-color:#d62828;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 10px 3px rgba(239,106,106,.9)}
+.arends{display:flex;gap:12px;justify-content:center}.arends span{display:flex;gap:4px}.arends i{width:28px;height:28px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;font:900 .84rem var(--body);font-style:normal;background:var(--card);color:var(--ink)}.arends i.ok{background:#ffd83d;color:#141414}.arends i.no{background:#ef6a6a;color:#141414}.arends i.now{box-shadow:0 0 0 3px var(--gold)}
+.dtvis em{min-width:44px;text-align:right;font:800 .74rem var(--body);font-style:normal;color:var(--mute)}.dtvis.riv i.ok{background:#9fc4ff}.dtvis.riv em{color:#1f4fb8}
+.brballs{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.brballs i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:900 .78rem var(--body);font-style:normal;background:radial-gradient(circle at 50% 50%,#fffdf6 0 42%,var(--c) 44%);color:#141414}.brballs i.now{box-shadow:0 0 0 3px var(--gold)}.brballs i.gone{opacity:.25}.brviews{top:6px;bottom:auto}#pw{flex:1;min-width:60px;accent-color:#2f9e5b}.g3row em{font:800 .74rem var(--body);font-style:normal;min-width:48px;color:var(--mute)}
+.pkdots{display:grid;gap:4px;justify-content:center}.pkdots span{display:flex;gap:4px;align-items:center}.pkdots em{min-width:74px;text-align:right;font:800 .74rem var(--body);font-style:normal;color:var(--mute);margin-right:2px}.pkdots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:900 .7rem var(--body);font-style:normal;background:var(--card);color:var(--ink)}.pkdots i.ok{background:#6cc36c}.pkdots i.no{background:#ef6a6a}.pkdots i.now{box-shadow:0 0 0 3px var(--gold)}
+.lbpad{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(20,20,20,.18);pointer-events:none;z-index:2}.lbpad i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.4)}.lbpad[hidden]{display:none}
+.copad{display:flex;gap:8px;justify-content:center}.copad button{width:58px;height:40px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:900 1rem var(--body);cursor:pointer;touch-action:none;box-shadow:0 3px 0 var(--ink)}.copad button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+.swpad button{width:auto;padding:0 14px;font-size:.9rem;touch-action:manipulation}.swpad button.on{background:var(--ink);color:var(--card)}
+/* Deal: charms row, charm picker and the deck count on the picture */
+.dlch{position:absolute;left:8px;top:8px;right:52px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}
+.dlch button{pointer-events:auto;width:34px;height:34px;border-radius:10px;border:2px solid #141414;background:#fffdf6;font-size:1.1rem;line-height:1;cursor:pointer;box-shadow:0 2px 0 #141414;padding:0;transition:transform .15s}
+.dlch button.hit{transform:scale(1.25);background:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.6),0 2px 0 #141414}
+.dlpick{z-index:4}
+.dlcount{position:absolute;transform:translate(-50%,-50%);padding:1px 7px;border-radius:999px;background:rgba(20,20,20,.7);color:#fff;font:900 .7rem var(--body);pointer-events:none}.dlcount:empty{display:none}
+.dlpick{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px;background:rgba(10,12,18,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.dlpick[hidden]{display:none}
+.dlpick h3{margin:0 0 2px;text-align:center;color:#fff;font:900 1.1rem var(--body)}
+.dlpick button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;border:2.5px solid #141414;background:#fffdf6;color:#141414;cursor:pointer;box-shadow:0 4px 0 #141414;font:inherit}
+.dlpick button:active{transform:translateY(2px);box-shadow:0 2px 0 #141414}.dlpick button i{flex:none;width:46px;height:46px;border-radius:12px;background:#ffe9a8;border:2px solid #141414;display:grid;place-items:center;font-size:1.6rem;font-style:normal}
+.dlpick button b{display:block;font:900 1rem var(--body)}.dlpick button small{display:block;font:600 .84rem/1.25 var(--body);color:#444}
+.dlpad{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;width:100%}.dlpad .g3btn{padding:11px 4px;font-size:.95rem;touch-action:manipulation}
+.bar .meter small{display:block;font:700 .62rem var(--body);color:var(--mute);line-height:1}
+/* Merge: next-fruit chip and the fruit ladder */
+.mgnext{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#141414;font:900 .74rem var(--body);pointer-events:none}.mgnext i{width:22px;height:22px;border-radius:50%;border:2px solid #141414;display:block}
+.mgladder{display:flex;gap:3px;justify-content:center;align-items:flex-end;width:100%}.mgladder i{flex:none;border-radius:50%;border:2px solid var(--ink);display:block;opacity:.35}.mgladder i.on{opacity:1}.mgladder i.goal{box-shadow:0 0 0 3px var(--gold)}
+/* Hive: the word being spelled, the progress bar, the found words */
+.hvword{position:absolute;left:8px;right:8px;top:8px;min-height:38px;display:flex;justify-content:center;align-items:center;gap:1px;padding:2px 10px;border-radius:12px;background:rgba(20,14,8,.55);pointer-events:none;font:900 1.45rem/1.2 var(--body);letter-spacing:.04em;color:#fff}
+.hvword b{font-weight:900}.hvword b.c{color:#ffd23f}.hvword i{font:700 .85rem var(--body);font-style:normal;opacity:.7;letter-spacing:0}.hvword:has(i:empty){display:none}
+.hvword.bad{animation:hvshake .4s}@keyframes hvshake{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.hvprog{position:relative;width:100%;height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:visible}.hvprog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f6c344,#f08a1c);transition:width .3s}
+.hvprog b{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ink)}.hvprog b.on{background:#2ecc71;box-shadow:0 0 0 2px var(--ink)}
+.wfwords,.hvfound{width:100%;height:56px;overflow-y:auto;align-content:flex-start;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font:700 .8rem var(--body);-webkit-overflow-scrolling:touch}
+.hvfound span{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}.hvfound span.pg{background:#ffd23f;color:#141414;font-weight:900}.hvfound span.bn{background:color-mix(in srgb,#7b61ff 22%,transparent)}.hvfound span.ms{opacity:.45;font-style:italic}.hvfound em{color:var(--mute);font-style:normal}
+.hvrow{display:flex;gap:8px;justify-content:center}.hvrow button{padding:5px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 .82rem var(--body);cursor:pointer}.hvrow button:disabled{opacity:.45}
+@media (max-height:680px){.hvfound{height:34px}.hvrow button{padding:3px 12px}}
+.hvfound.all{height:auto;max-height:104px}
+/* Pinball: chips on the picture and the three control buttons */
+.pbmult{position:absolute;left:8px;top:8px;padding:2px 10px;border-radius:999px;background:#9dff8a;color:#141414;font:900 .95rem var(--body);pointer-events:none}.pbmult:empty{display:none}
+.pbfeat{position:absolute;right:52px;left:auto;top:8px;max-width:62%;padding:3px 10px;border-radius:999px;background:rgba(20,20,30,.7);color:#ffd23f;font:800 .7rem var(--body);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbpad{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:8px;width:100%}.pbpad .g3btn{padding:12px 4px;font-size:.95rem}
+/* Wordfall: next and held letters on the picture, the four buttons, the words made */
+.wfchip{position:absolute;top:8px;display:flex;align-items:center;gap:5px;padding:3px 6px 3px 9px;border-radius:12px;background:rgba(20,14,8,.62);color:#fff;font:800 .68rem var(--body);pointer-events:none;letter-spacing:.04em;text-transform:uppercase}.wfchip:empty{display:none}
+.wfchip b{width:26px;height:26px;border-radius:7px;background:#efd3a0;color:#2b1d0e;display:grid;place-items:center;font:900 1rem Georgia,serif;border:2px solid #6e4619}.wfchip b.v{color:#b3261e}.wfchip b.s{width:20px;height:20px;font-size:.78rem;opacity:.8}.wfchip b.e{opacity:.4}
+#wfNext{left:8px}#wfHold{right:52px}
+.wfpad{display:grid;grid-template-columns:1fr 1.15fr 1.5fr 1fr;gap:7px;width:100%}.wfpad .g3btn{padding:11px 2px;font-size:.95rem;touch-action:manipulation}
+.wfwords span.pg,.hvfound span.pg{background:#ffd23f;color:#141414;font-weight:900}.wfwords span{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}.wfwords em{color:var(--mute);font-style:normal}.wfwords{height:30px;overflow:hidden}
+/* Shove and Knight: control rows */
+.shpad{display:grid;grid-template-columns:1.15fr .7fr .7fr .7fr .7fr;gap:6px;width:100%}.shpad2{display:grid;grid-template-columns:1fr 1.5fr;gap:6px;width:100%;margin-top:6px}
+.shpad .g3btn,.shpad2 .g3btn{padding:10px 2px;font-size:.9rem;touch-action:manipulation}.shpad .g3btn small{display:block;font:700 .58rem var(--body);opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+.shmap{position:absolute;top:8px;right:8px;width:75px;height:165px;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none;transition:opacity .25s}
+.knpad{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr;gap:6px;width:100%}.knpad .g3btn{padding:11px 2px;font-size:.86rem;touch-action:manipulation;white-space:nowrap}.knpad .g3btn.on{background:#ffe1e4;color:#141414}
+
+.tspad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.tspad .g3btn{padding:10px 2px;font-size:.9rem;touch-action:manipulation}.tspad .g3btn small,.shpad2 .g3btn small{display:block;font:700 .58rem var(--body);opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+.rppad{display:grid;grid-template-columns:.8fr 1.6fr .8fr;gap:6px;width:100%}.rppad .g3btn{padding:13px 2px;font-size:1rem;touch-action:manipulation}.rppad .g3btn small{display:block;font:700 .58rem var(--body);opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+.rpmeter{position:absolute;top:10px;bottom:10px;right:8px;width:30px;border-radius:9px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5);overflow:visible;pointer-events:none;transition:opacity .2s}.rpmeter.off{opacity:.35}.rpmeter canvas{width:100%;height:100%;display:block;border-radius:7px}
+.rpmeter i{position:absolute;left:-7px;right:-7px;height:6px;margin-top:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #141414,0 0 8px #fff}
+.skx{position:absolute;left:50%;top:42%;width:0;height:0;pointer-events:none;--r:14px}.skx b{position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(20,20,20,.8),inset 0 0 0 1.5px rgba(20,20,20,.8);box-sizing:border-box}
+.skx i{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #141414}.skx.live b{border-color:#ffd23f}.skx::before,.skx::after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(20,20,20,.7)}.skx::before{left:calc(var(--r)*-1 - 9px);width:7px;top:-1px;height:2px}.skx::after{left:calc(var(--r) + 2px);width:7px;top:-1px;height:2px}
+.skgo{width:100%;padding:15px 2px;font-size:1.15rem;touch-action:manipulation}.skgo.fire{background:#ff7a1a;color:#141414}.sksh{letter-spacing:.12em;margin-left:6px;font-size:.9em}
+.skcard{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%;margin-bottom:6px}.skcard span{display:inline-flex;gap:2px}.skcard span.pair{padding:0 3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent)}.skcard i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);box-sizing:border-box;opacity:.35}.skcard i.now{opacity:1;box-shadow:0 0 0 2px #ffd23f}.skcard i.hit{opacity:1;background:#ff6a14}.skcard i.miss{opacity:1;background:var(--card);position:relative}
+@media (max-height:680px){.skgo{padding:10px 2px}.skcard{gap:3px;margin-bottom:3px}.skcard i{width:10px;height:10px}}
+.swnums{position:absolute;inset:0;pointer-events:none}.swnums b{position:absolute;transform:translate(-50%,-50%);min-width:24px;padding:1px 5px;border-radius:999px;background:rgba(20,14,8,.72);color:#fff;font:900 .92rem/1.35 var(--body);text-align:center;box-sizing:border-box}.swnums b.st{font-size:1.15rem;min-width:32px;background:#141414;border:2px solid #fff}.swnums b.me.can{background:#ffd23f;color:#141414}.swnums b.hint{background:#52e07a;color:#141414;box-shadow:0 0 0 3px #fff}.swnums b.rv{background:rgba(30,60,110,.8)}.swnums b.rv.st{background:#1e3c6e}
+.chlist{width:100%;height:50px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:3px 5px;justify-content:center;align-content:flex-start;align-items:center;font:800 .86rem var(--body);-webkit-overflow-scrolling:touch}.chlist span{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);text-transform:uppercase;letter-spacing:.03em}.chlist span b{color:#c77700;font-weight:900}.chlist span u{text-decoration:none;font-weight:900}.chlist i{font-style:normal;color:var(--mute);font-weight:900}.chlist em{color:var(--mute);font-style:normal;font-weight:700}.chlist p{flex-basis:100%;margin:4px 0 0;text-align:center;font:700 .78rem var(--body);color:var(--mute);text-transform:uppercase}.chlist.all{height:auto;max-height:104px}
+.hvrow button.ready{background:#b6dc74;color:#141414}@media (max-height:680px){.chlist{height:30px}}
+.hpballs{display:inline-flex;gap:4px;align-items:center;min-height:1.2em}.hpballs i{width:13px;height:13px;border-radius:50%;background:#d9661c;border:2px solid var(--ink);box-sizing:border-box}.hpballs i.gold{background:#ffd23f}.hpballs i.used{background:transparent;opacity:.3}
+.slcard{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:100%;margin-bottom:6px}.slcard i{font:900 .62rem/1 var(--body);font-style:normal;text-align:center;padding:6px 0;border-radius:6px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);min-height:11px;color:var(--ink)}.slcard i.now{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f}.slcard i.hr{background:#e5484d;color:#fff;border-color:#141414}.slcard i.hit{background:#b6dc74;border-color:#141414}.slcard i.foul,.slcard i.take{background:color-mix(in srgb,var(--ink) 10%,transparent)}.slcard i.miss{background:#141414;color:#fff;border-color:#141414}
+@media (max-height:680px){.slcard{margin-bottom:3px}.slcard i{padding:3px 0}}
+/* Cipher */
+.cibox{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 15px;padding:12px 8px 12px 30px;overflow:auto;box-sizing:border-box}
+.ciw{display:flex;gap:2px;align-items:flex-start}
+.cic{width:var(--cw,22px);padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:var(--body);color:#1d2330;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cic b{display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--cw,22px)*1.25);border-bottom:2.5px solid #1d2330;font-weight:900;font-size:calc(var(--cw,22px)*.84);border-radius:5px 5px 0 0;box-sizing:border-box}
+.cic i{font:700 calc(var(--cw,22px)*.52)/1.5 var(--body);font-style:normal;color:#7a6440}
+.cic.same b{background:rgba(255,210,63,.5)}.cic.on b{background:#ffd23f;box-shadow:0 0 0 2px #1d2330}.cic.lock b{color:#1b6a38;border-bottom-color:#1b6a38}.cic.bad b{color:#c0271f;background:rgba(229,72,77,.2);border-bottom-color:#c0271f}.cic.bad.on b{box-shadow:0 0 0 2px #c0271f}
+.cic.shake b{animation:hvshake .35s}
+.cip{font:900 calc(var(--cw,22px)*.84)/calc(var(--cw,22px)*1.25) var(--body);color:#1d2330;width:calc(var(--cw,22px)*.42);text-align:center}
+.cikb{display:flex;flex-direction:column;gap:5px;width:100%;margin-bottom:7px}.cikb div{display:flex;gap:4px;justify-content:center}
+.cikb button{flex:1 1 0;max-width:40px;height:40px;padding:0;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font:900 1rem var(--body);cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 rgba(20,20,20,.3);-webkit-tap-highlight-color:transparent}
+.cikb button:active{transform:translateY(2px);box-shadow:none}.cikb button.used{opacity:.4}.cikb button.wide{flex:1.7 1 0;max-width:62px}.cikb button:disabled{opacity:.35}
+@media (max-height:680px){.cikb button{height:32px;font-size:.92rem}.cikb{gap:4px;margin-bottom:4px}}
+</style>
+<link rel="canonical" href="https://kiwisart.com/cipher/"><meta property="og:url" content="https://kiwisart.com/cipher/"><meta property="og:site_name" content="Kiwi’s Art Games"><meta property="og:image" content="https://kiwisart.com/games/share/cipher.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cipher: Crack the code. Read the saying."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cipher – Free Daily Cryptogram Puzzle"><meta name="twitter:description" content="A daily cryptogram. A well-known saying is hidden behind a letter-for-letter code. Work out which letter stands for which and read the message. Four levels, from letters given and mistakes flagged to no help at all. Free, no sign-up."><meta name="twitter:image" content="https://kiwisart.com/games/share/cipher.jpg?v=1">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Cipher", "url": "https://kiwisart.com/cipher/", "description": "A daily cryptogram. A well-known saying is hidden behind a letter-for-letter code. Work out which letter stands for which and read the message. Four levels, from letters given and mistakes flagged to no help at all. Free, no sign-up.", "genre": ["Sports", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en", "image": "https://kiwisart.com/games/share/cipher.jpg?v=1", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Kiwi’s Art", "url": "https://kiwisart.com"}, "isPartOf": {"@type": "CollectionPage", "name": "Kiwi’s Art Games", "url": "https://kiwisart.com/games/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://kiwisart.com/games/"}, {"@type": "ListItem", "position": 2, "name": "Cipher", "item": "https://kiwisart.com/cipher/"}]}]</script>
+</head>
+<body class="welcoming">
+<section class="welcome" id="home" aria-label="Welcome">
+  <a class="hubIcon" id="bMore" href="https://kiwisart.com/games/" aria-label="More games" title="More games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  <div class="wlogo" role="img" aria-label="Cipher logo"><svg viewBox="0 0 260 200" aria-hidden="true"><ellipse cx="130" cy="188" rx="96" ry="8" fill="rgba(20,20,20,.16)"/><g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="62" y="104" width="136" height="88" rx="10" fill="#f8f0dc"/><g fill="#ffd23f"><rect x="76" y="118" width="24" height="28" rx="4"/></g><g fill="#fffdf6"><rect x="104" y="118" width="24" height="28" rx="4"/><rect x="132" y="118" width="24" height="28" rx="4"/><rect x="160" y="118" width="24" height="28" rx="4"/></g><path d="M82 140 l6 -16 l6 16 m-9.5 -6 h7" fill="none" stroke-width="3" stroke-linecap="round"/><g stroke-width="3" stroke-linecap="round"><path d="M82 166 h12 M110 166 h12 M138 166 h12 M166 166 h12"/></g><circle cx="116" cy="132" r="3" fill="#141414" stroke="none"/><circle cx="144" cy="132" r="3" fill="#141414" stroke="none"/><circle cx="172" cy="132" r="3" fill="#141414" stroke="none"/></g><g class="kiwi"><circle cx="130" cy="58" r="40" fill="#8a6a43" stroke="#141414" stroke-width="6"/><circle cx="130" cy="58" r="30" fill="#b6dc74"/><circle cx="130" cy="58" r="17" fill="#fffdf6" stroke="#141414" stroke-width="3"/><g class="eyes"><circle cx="124" cy="55" r="3.4" fill="#141414"/><circle cx="136" cy="55" r="3.4" fill="#141414"/></g><path d="M124 63 Q130 69 136 63" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/><circle class="cheek" cx="114" cy="64" r="4" fill="#f5a04c"/><circle class="cheek" cx="146" cy="64" r="4" fill="#f5a04c"/></g></svg></div>
+  <p class="umb">Games</p><h1>Cipher</h1>
+  <p class="tag">Crack the code. Read the saying.<span class="tstreak" id="tStreak" hidden title="Day streak">🔥 <span id="streak">0</span></span></p>
+  <div class="wlevels" id="levels"></div>
+  <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bLb" type="button">Leaderboard</button></div>
+  <div class="ad" id="ad1"></div>
+  <p class="wday" id="dateline" hidden></p>
+  <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
+</section>
+<!-- seo-about -->
+<section class="sa" aria-labelledby="saT"><style>.sa{max-width:560px;margin:0 auto;padding:8px 24px 48px;color:var(--ink);font:400 15px/1.55 var(--body)}.sa h2{font:900 1.25rem/1.2 var(--body);margin:18px 0 6px;letter-spacing:-.01em}.sa h3{font:800 .78rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}.sa p{margin:0 0 10px}.sa ol{margin:0 0 10px;padding-left:1.3em}.sa li{margin:0 0 4px}.sa ul.sam{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sa ul.sam a{display:block;height:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font:700 .92rem/1.25 var(--body)}.sa ul.sam a span{display:block;margin-top:2px;font:400 .78rem/1.3 var(--body);color:var(--mute)}.sa .sall{margin:12px 0 0}.sa .sall a{color:inherit;font-weight:800}body:not(.welcoming) .sa{display:none}@media (max-width:330px){.sa ul.sam{grid-template-columns:1fr}}</style>
+<h2 id="saT">About Cipher</h2>
+<p>A daily cryptogram puzzle. Each letter of a well-known saying has been swapped for another. Crack the code to read it. The same code for everyone. Free, no sign-up.</p>
+<h3>How to play</h3>
+<p>Goal: Work out which real letter each code letter stands for, and read the saying.</p>
+<ol><li>Every letter of the saying has been <b>swapped for another</b>. The small letter under each cell is the code</li><li><b>Tap a cell, then a key</b>. Every cell with the same code letter fills in at once</li><li>A code letter <b>always means the same real letter</b>, and no letter stands for itself</li><li>Start with <b>one-letter words</b> (A or I), then short ones like THE, AND, OF, TO</li><li><b>Reveal letter</b> gives the picked cell away and adds 3 to your penalty</li></ol>
+<h3>More sports games</h3><ul class="sam"><li><a href="https://kiwisart.com/pyramid/">Pyramid<span>Pair cards to 13. Clear the pyramid.</span></a></li><li><a href="https://kiwisart.com/hoops/">Hoops<span>Five spots. Fifteen balls.</span></a></li><li><a href="https://kiwisart.com/slugger/">Slugger<span>Ten pitches. Swing for the fence.</span></a></li><li><a href="https://kiwisart.com/toss/">Toss<span>Read the breeze. Find the hole.</span></a></li><li><a href="https://kiwisart.com/ramp/">Ramp<span>Stop the meter. Land the lit ring.</span></a></li><li><a href="https://kiwisart.com/skeet/">Skeet<span>Call pull. Lead the clay.</span></a></li><li><a href="https://kiwisart.com/sow/">Sow<span>Sow the stones. Fill your store.</span></a></li><li><a href="https://kiwisart.com/chain/">Chain<span>Every word starts where the last one ended.</span></a></li><li><a href="https://kiwisart.com/shove/">Shove<span>Slide four pucks. Deepest wins.</span></a></li><li><a href="https://kiwisart.com/knight/">Knight<span>Take every pawn in the fewest jumps.</span></a></li><li><a href="https://kiwisart.com/wordfall/">Wordfall<span>Letters fall. Words clear.</span></a></li><li><a href="https://kiwisart.com/jam/">Jam<span>Slide the cars. Free the red one.</span></a></li><li><a href="https://kiwisart.com/hive/">Hive<span>Seven letters. How many words?</span></a></li><li><a href="https://kiwisart.com/pinball/">Pinball<span>Same table. Top score wins.</span></a></li><li><a href="https://kiwisart.com/crowns/">Crowns<span>One crown per row, column and color.</span></a></li><li><a href="https://kiwisart.com/deal/">Deal<span>Play poker hands. Beat the targets.</span></a></li><li><a href="https://kiwisart.com/merge/">Merge<span>Drop fruit. Same fruit merge.</span></a></li><li><a href="https://kiwisart.com/tiles/">Tiles<span>Match the free tiles. Clear the stack.</span></a></li><li><a href="https://kiwisart.com/sweep/">Sweep<span>A minefield on a cube. No guessing.</span></a></li><li><a href="https://kiwisart.com/crossing/">Crossing<span>Learn the traffic. Hop the gaps.</span></a></li><li><a href="https://kiwisart.com/puck/">Puck<span>One finger. One table. One rival.</span></a></li><li><a href="https://kiwisart.com/brick/">Brick<span>Aim off the paddle. Clear the wall.</span></a></li><li><a href="https://kiwisart.com/coil/">Coil<span>Snake, remade as a race.</span></a></li><li><a href="https://kiwisart.com/labyrinth/">Labyrinth<span>Tilt the board. Mind the holes.</span></a></li><li><a href="https://kiwisart.com/break/">Break<span>Plan the pot. Leave the next one.</span></a></li><li><a href="https://kiwisart.com/penalty/">Penalty<span>Pick your corner. Read the run-up.</span></a></li><li><a href="https://kiwisart.com/darts/">Darts<span>Find the pull. Finish on a double.</span></a></li><li><a href="https://kiwisart.com/archery/">Archery<span>Draw. Settle. Read the wind.</span></a></li><li><a href="https://kiwisart.com/pinround/">Pin Round<span>Nine greens. One hidden read.</span></a></li><li><a href="https://kiwisart.com/spare/">Spare<span>Read the oil. Pick up the spare.</span></a></li><li><a href="https://kiwisart.com/skijump/">Ski Jump<span>Time the take-off. Ride the wind.</span></a></li><li><a href="https://kiwisart.com/biathlon/">Biathlon<span>Ski hard. Shoot steady.</span></a></li><li><a href="https://kiwisart.com/posts/">Posts<span>Read the conditions. Kick the goal.</span></a></li><li><a href="https://kiwisart.com/sticky/">Sticky<span>Read the batter. Set the trap.</span></a></li><li><a href="https://kiwisart.com/stones/">Stones<span>Read the ice.</span></a></li><li><a href="https://kiwisart.com/bowls/">Bowls<span>Read the green.</span></a></li><li><a href="https://kiwisart.com/slalom/">Slalom<span>Read the river.</span></a></li></ul>
+<p class="sall"><a href="https://kiwisart.com/games/">See all games &rsaquo;</a></p>
+</section>
+<!-- /seo-about -->
+<div class="wrap" id="game">
+  <header class="top">
+    <button class="btn help" id="bBack" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="brand"><svg class="mlogo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="26" fill="#8a6a43" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="19" fill="#b6dc74"/><circle cx="50" cy="34" r="10" fill="#fffdf6" stroke="#141414" stroke-width="3"/><circle cx="46" cy="32" r="2.2" fill="#141414"/><circle cx="54" cy="32" r="2.2" fill="#141414"/><path d="M46 38 Q50 42 54 38" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="20" y="52" width="26" height="30" rx="5" fill="#ffd23f"/><rect x="52" y="52" width="26" height="30" rx="5" fill="#fffdf6"/></g></svg><div><p class="umb">Games</p><h1>Cipher</h1><p class="day" id="dayChip"></p></div></div>
+    <button class="btn help" id="bHelp" type="button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="play">
+  <div class="bar" id="bar"><div class="meter"><b id="gLeft">0</b><span>Letters left</span></div><div class="meter"><b id="gMiss">0</b><span id="gMissL">Mistakes</span></div><div class="meter"><b id="gHints">0</b><span>Reveals</span></div><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>
+  <div class="g3wrap" id="g3wrap"><canvas class="g3cv" id="cv" role="img" aria-label="A coded saying. Each cell shows your letter above its code letter. Tap a cell, then a key."></canvas><div class="cibox" id="ciBox"></div><div class="g3big" id="big"></div><button class="g3snd" id="bSnd" type="button" aria-label="Sound" title="Sound">🔊</button></div>
+  <p class="status" id="msg" aria-live="polite"></p>
+  <div class="g3ctl" id="ctl"><div class="cikb" id="ciKb" aria-label="Letter keys"></div><div class="hvrow"><button type="button" id="bHint">💡 Reveal letter</button><button type="button" id="bCheck">✓ Check</button><button type="button" id="bQuit">Give up</button></div></div>
+  <div class="ad" id="ad2"></div>
+  </main>
+</div>
+<div class="modal" id="mHow"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="eyebrow">How to play</div><h2 id="howTitle">Crack the code</h2><style>.hs{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}.hs li{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:700 .95rem/1.3 var(--body);color:var(--ink);text-align:left}.hs .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:900 .8rem var(--body)}.hs .e{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1}.hk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}.hk span{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 .8rem/1.2 var(--body);color:var(--mute)}.hi{margin:2px 0 4px;font:600 .95rem/1.4 var(--body);color:var(--ink);text-align:left}.hi b{font-weight:800}</style>
+  <p class="hi"><b>Goal:</b> Work out which real letter each code letter stands for, and read the saying.</p><ol class="hs"><li><span class="n">1</span><span class="e">🔐</span><span>Every letter of the saying has been <b>swapped for another</b>. The small letter under each cell is the code</span></li><li><span class="n">2</span><span class="e">👆</span><span><b>Tap a cell, then a key</b>. Every cell with the same code letter fills in at once</span></li><li><span class="n">3</span><span class="e">🔁</span><span>A code letter <b>always means the same real letter</b>, and no letter stands for itself</span></li><li><span class="n">4</span><span class="e">🔎</span><span>Start with <b>one-letter words</b> (A or I), then short ones like THE, AND, OF, TO</span></li><li><span class="n">5</span><span class="e">💡</span><span><b>Reveal letter</b> gives the picked cell away and adds 3 to your penalty</span></li></ol>
+  <div class="hk"><span>Easy and Medium flag a wrong letter at once</span><span>Hard and Expert stay silent; Check shows what is wrong</span><span>A mistake adds 1, a check 2, a reveal 3</span><span>Lowest penalty, then fastest time, ranks best</span><span>You can type on a keyboard too</span><span>Same code for everyone</span></div>
+  <button class="btn primary" onclick="closeM('mHow')">Got it</button></div></div>
+<div class="modal" id="mWin"><div class="sheet center">
+  <div class="eyebrow" id="wEyebrow"></div><h2 id="wTitle"></h2>
+  <div class="big" id="wBig">0</div><span class="badge" id="wBadge"></span>
+  <div class="cstats" id="wStats"></div><p class="wnext" id="wNote" hidden></p>
+  <div class="lbask" id="gp"><h3>🏆 Get on today's leaderboard</h3><div class="lbf"><input id="nm" maxlength="16" placeholder="Your name" autocomplete="nickname" aria-label="Your name"><button class="btn" id="bPost" type="button">Post</button></div></div>
+  <p class="postedNote" id="postedNote" hidden></p>
+  <div class="acts"><button class="btn primary" id="bNext" type="button" hidden>Next level</button><button class="btn" id="bShare" type="button">Share</button><button class="btn" id="bSeeBoard" type="button">👀 Look again</button>
+    <button class="btn" id="bLbOpen" type="button">Leaderboard</button><button class="btn" id="bWAgain" type="button" hidden>Practice</button><button class="btn" id="bWHome" type="button">Home</button></div>
+  <div class="ad" id="ad3"></div></div></div>
+<div class="modal" id="mLb"><div class="sheet" role="dialog" aria-modal="true" aria-label="Leaderboard">
+  <div class="eyebrow" style="text-align:center">Today’s leaderboard</div><div class="lbtabs" id="lbLv"></div><div id="lbBody" style="min-height:80px"></div>
+  <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="/tally/config.js" onerror="void 0"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
+<script>
+(function(){
+/* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
+'use strict';
+const $=id=>document.getElementById(id);
+const TC=window.TALLY_CONFIG||{};
+const CFG=window.LINEUP_CONFIG||{};
+const SB_URL=(TC.url||'').replace(/\/$/,'');
+const SB_KEY=TC.key||'';
+const ONSITE=/(^|\.)kiwisart\.com$/.test(location.hostname);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const DAY0=Date.UTC(2026,11,6); /* same day count as every other game: the score guards check it */
+function dayIdx(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5);}
+const DAY=dayIdx();
+function pid(){let p=null;try{p=localStorage.getItem('hd-pid');}catch(e){}if(p&&p.charAt(0)==='"'){try{p=JSON.parse(p);}catch(e){p=null;}}if(p&&!/^[0-9a-f]{12,}$/.test(p))p=null;if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,'0')).join('');ls.set('hd-pid',p);}return p;}
+function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
+function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
+const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
+function track(ev,o){try{if(window.gtag)gtag('event',ev,o||{});}catch(e){}}
+function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||1800);}
+window.closeM=id=>$(id).classList.remove('on');
+const openM=id=>$(id).classList.add('on');
+const anyModal=()=>!!document.querySelector('.modal.on');
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffled(arr,R){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+const newSeed=()=>Math.floor(Math.random()*2e9)+1;
+
+/* words */
+const BANK=window.LINEUP_BANK||{},DICT=window.LINEUP_DICT||{},DIC={},ANSC={};
+function inDict(w){const L=w.length;if(!DIC[L])DIC[L]=new Set((DICT[L]||'').split(' '));return DIC[L].has(w);}
+function answers(L){if(!ANSC[L]){const lv=L===4?['easy','medium']:L===5?['hard']:['insane'];const s=new Set();lv.forEach(n=>(BANK[n]||[]).forEach(p=>p.w.forEach(w=>s.add(w))));ANSC[L]=Array.from(s).sort();}return ANSC[L];}
+function grade(g,a){const n=g.length,r=new Array(n).fill('x'),c={};
+  for(let i=0;i<n;i++){if(g[i]===a[i])r[i]='g';else c[a[i]]=(c[a[i]]||0)+1;}
+  for(let i=0;i<n;i++)if(r[i]!=='g'&&c[g[i]]>0){r[i]='y';c[g[i]]--;}return r;}
+
+/* analytics (kiwisart.com only) */
+(function(){const ga=CFG.ga||TC.ga;if(ONSITE&&ga){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',ga);}})();
+
+/* keyboard */
+const KBR=['qwertyuiop','asdfghjkl','zxcvbnm'];
+let KB={press(){},del(){},enter(){},on(){return false;}};
+function buildKb(el){el.innerHTML='';
+  KBR.forEach((row,ri)=>{const d=document.createElement('div');d.className='kr';
+    if(ri===2){const b=document.createElement('button');b.type='button';b.className='ky wide go';b.id='bGo';b.textContent='Enter';b.onclick=()=>KB.enter();d.appendChild(b);}
+    row.split('').forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='ky';b.dataset.k=ch;b.textContent=ch;b.onclick=()=>KB.press(ch);d.appendChild(b);});
+    if(ri===2){const b=document.createElement('button');b.type='button';b.className='ky wide';b.textContent='⌫';b.setAttribute('aria-label','Delete');b.onclick=()=>KB.del();d.appendChild(b);}
+    el.appendChild(d);});}
+function paintKb(el,best){el.querySelectorAll('.ky[data-k]').forEach(b=>{const v=best[b.dataset.k];b.className='ky'+(v===3?' g':v===2?' y':v===1?' x':'');});}
+function kbBest(pairs){const best={};pairs.forEach(([g,a])=>{const m=grade(g,a);g.split('').forEach((ch,k)=>{const v={g:3,y:2,x:1}[m[k]];if(!best[ch]||best[ch]<v)best[ch]=v;});});return best;}
+document.addEventListener('keydown',e=>{if(!KB.on()||anyModal()||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  if(e.key==='Enter'){e.preventDefault();KB.enter();}else if(e.key==='Backspace'){e.preventDefault();KB.del();}else if(/^[a-zA-Z]$/.test(e.key))KB.press(e.key.toLowerCase());});
+function histChips(el,label,items){el.innerHTML='';const lab=document.createElement('span');lab.className='hl';lab.textContent=label;el.appendChild(lab);
+  items.forEach(it=>{const m=it.m||grade(it.w,it.a),w=document.createElement('span');w.className='hw'+(it.cls?' '+it.cls:'');it.w.split('').forEach((ch,k)=>{const i=document.createElement('i');i.className=m[k];i.textContent=ch;w.appendChild(i);});el.appendChild(w);});}
+
+/* supabase */
+function sbHeaders(extra){const h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;return Object.assign(h,extra||{});}
+function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({headers:sbHeaders()},opt));}
+async function postRow(table,row){if(!SB_URL)return 'off';try{const r=await sb(table,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(row)});if(r.ok||r.status===409)return 'ok';let why='';try{const j=await r.json();why=j&&(j.message||j.hint||j.details)||'';}catch(e){}return why||'fail';}catch(e){return 'offline';}}
+async function lbRows(table,q){if(!SB_URL)return null;try{const r=await sb(table+'?'+q);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+function lbTable(rows,cols){if(!rows)return '<p class="lbn" style="text-align:center">Leaderboard isn’t available right now.</p>';if(!rows.length)return '<p class="lbn" style="text-align:center">No scores yet. Be the first.</p>';
+  const me=getName().toLowerCase();return '<ol class="lbl">'+rows.slice(0,50).map((x,i)=>'<li'+(String(x.name).toLowerCase()===me&&me?' class="me"':'')+'><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(x.name)+'</span><span class="sc">'+cols(x)+'</span></li>').join('')+'</ol>';}
+
+/* share */
+async function shareText(txt,copied){track('share');try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt);toast(copied||'Copied');}catch(e){toast('Could not copy');}}
+
+/* confetti */
+function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#f5a04c','#46bfae','#ee7aa9','#a78bea','#f2c94c','#5aa9ee','#6cc36c'];
+  for(let i=0;i<(n||60);i++){const e=document.createElement('i');e.className='cf1';e.style.left=Math.random()*100+'vw';e.style.background=cols[i%cols.length];e.style.animationDelay=Math.random()*.4+'s';e.style.animationDuration=1.4+Math.random()*1.2+'s';e.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(e);setTimeout(()=>e.remove(),3200);}}
+
+/* screens */
+/* juice: flip-reveal, floating labels, bursts. State is always saved before an effect starts, so skipping one loses nothing. */
+const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FX={t:null,fn:null,k:0,fast:false};
+function fxAfter(ms,fn){FX.fn=fn;if(FX.fast||ms<=0){fxFlush();return;}FX.t=setTimeout(fxFlush,ms);}
+function fxFlush(){clearTimeout(FX.t);FX.t=null;FX.k++;const f=FX.fn;FX.fn=null;if(f)f();}
+const fxBusy=()=>!!FX.fn;
+function fxLater(ms,fn){const k=FX.k;if(FX.fast)return;setTimeout(()=>{if(FX.k===k)fn();},ms);}
+function flipRow(cells,word,mask){const st=calm()?0:70;cells.forEach((e,c)=>{e.textContent=word[c];e.className='rc fxw';fxLater(c*st,()=>{e.className='rc '+mask[c]+' fxflip';});});return cells.length*st+(calm()?260:430);}
+function waveRow(cells){if(calm())return;cells.forEach((e,c)=>{e.style.animationDelay=c*55+'ms';e.classList.remove('fxflip');void e.offsetWidth;e.classList.add('fxwave');});setTimeout(()=>cells.forEach(e=>{e.style.animationDelay='';}),900);}
+function floatMsg(t,el,cls){if(!el||FX.fast)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fxf'+(cls?' '+cls:'');d.textContent=t;d.style.left=Math.min(window.innerWidth-70,Math.max(70,r.left+r.width/2))+'px';d.style.top=Math.max(40,r.top-6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
+function burst(el,list,n){if(!el||calm()||FX.fast)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<(n||10);i++){const p=document.createElement('i');p.className='fxp';p.textContent=list[i%list.length];const a=Math.random()*6.283,d=50+Math.random()*80;p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');p.style.animationDelay=Math.random()*.12+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),1300);}}
+function bump(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function showHome(){document.body.classList.add('welcoming');window.scrollTo(0,0);}
+function showGame(){document.body.classList.remove('welcoming');window.scrollTo(0,0);}
+const isHome=()=>document.body.classList.contains('welcoming');
+function firstHow(P0){if(!ls.get(P0+'seenhow',false)){ls.set(P0+'seenhow',true);openM('mHow');}}
+
+/* Shared flow for the 3D sports games (after lineup-family/core.js): daily levels on the home screen, one saved
+   state per day and level in the hub's format, the end card, posting a score and the leaderboard.
+   A game sets G = {P0, TABLE, LV:[{n,t,sub,col}], sub(lv,saved), open(lv,practice), fmtScore(putts), share()}. */
+let G=null;
+const keyOf=lv=>G.P0+DAY+'-'+lv;
+const savedOf=lv=>ls.get(keyOf(lv),null);
+function homeTiles(){const box=$('levels');box.innerHTML='';$('dateline').hidden=false;$('dateline').textContent='#'+(DAY+1)+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  G.LV.forEach(L=>{const sv=savedOf(L.n),b=document.createElement('button');b.type='button';b.className='wl';b.dataset.lv=L.n;const done=sv&&sv.st==='done';
+    b.innerHTML='<span>'+esc(L.t)+'<small>'+esc(G.sub(L,sv)||L.sub)+'</small></span>'+(done?'<span class="tick">✓</span>':'<span class="go">›</span>');b.onclick=()=>{track('level_open',{level:L.n});G.open(L.n,false);};box.appendChild(b);});
+  if(G.practice!==false){const b=document.createElement('button');b.type='button';b.className='wl';b.id='bPrac';b.style.background='var(--c1)';b.innerHTML='<span>Practice<small>New conditions every time</small></span><span class="go">›</span>';b.onclick=()=>G.open('hard',true);box.appendChild(b);}
+  const stk=ls.get(G.P0+'streak',{last:-9,count:0}),on=stk.last>=DAY-1&&stk.count>0;$('tStreak').hidden=!on;$('streak').textContent=stk.count;}
+function dayDone(){const stk=ls.get(G.P0+'streak',{last:-9,count:0});if(stk.last!==DAY)ls.set(G.P0+'streak',{last:DAY,count:stk.last===DAY-1?stk.count+1:1});}
+/* ---------- sound: small synthesised effects, no files. The on/off choice is remembered. ---------- */
+const SND=(()=>{let ac=null,on=true,master=null,nb=null;try{on=localStorage.getItem('ka-snd')!=='0';}catch(e){}const loops={};
+  const ctx=()=>{if(!on)return null;try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);const n=ac.sampleRate*2;nb=ac.createBuffer(1,n,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;}if(ac.state==='suspended')ac.resume();return ac;}catch(e){return null;}};
+  const env=(g,t,a,d,pk)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,pk),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);};
+  function noise(o){const c=ctx();if(!c)return;try{const t=c.currentTime+(o.at||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;s.loop=true;f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1000,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.2));f.Q.value=o.q||1;env(g,t,o.a||.005,o.d||.2,o.g||.3);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random());s.stop(t+(o.a||.005)+(o.d||.2)+.05);}catch(e){}}
+  function tone(o){const c=ctx();if(!c)return;try{const t=c.currentTime+(o.at||0),s=c.createOscillator(),g=c.createGain();s.type=o.type||'sine';s.frequency.setValueAtTime(o.f,t);if(o.f2)s.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.2));env(g,t,o.a||.004,o.d||.2,o.g||.2);s.connect(g);g.connect(master);s.start(t);s.stop(t+(o.a||.004)+(o.d||.2)+.05);}catch(e){}}
+  /* a held sound (rolling ball, wind): call every frame with what it should be now, or with null to stop it */
+  function loop(name,o){let L=loops[name];if(!o||!on){if(L){try{L.g.gain.setTargetAtTime(0,ac.currentTime,.06);const s=L.s;setTimeout(()=>{try{s.stop();}catch(e){}},350);}catch(e){}delete loops[name];}return;}const c=ctx();if(!c)return;
+    try{if(!L){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;s.loop=true;f.type=o.type||'bandpass';g.gain.value=0;s.connect(f);f.connect(g);g.connect(master);s.start(0,Math.random());L=loops[name]={s,f,g};}
+      L.f.frequency.setTargetAtTime(o.f||500,c.currentTime,.08);L.f.Q.value=o.q||.7;L.g.gain.setTargetAtTime(o.g||0,c.currentTime,.08);}catch(e){}}
+  const stopAll=()=>Object.keys(loops).forEach(k=>loop(k,null));
+  return {noise,tone,loop,stopAll,get on(){return on;},set(v){on=!!v;try{localStorage.setItem('ka-snd',on?'1':'0');}catch(e){}if(!on)stopAll();else ctx();},
+    crowd:(g,d)=>{noise({f:900,q:.5,a:.3,d:d||1.6,g:g||.2});noise({f:2300,q:.8,a:.35,d:(d||1.6)*.8,g:(g||.2)*.5});},
+    chime:()=>{[660,880,1320].forEach((f,i)=>tone({f,at:i*.09,d:.5,g:.15,type:'triangle'}));},
+    clang:at=>{[1180,1870,2640,3310].forEach((f,i)=>tone({f,at,d:.5-i*.08,g:.11/(i+1)+.03}));noise({f:3000,q:2,d:.05,g:.22,at});},
+    thud:g=>{tone({f:120,f2:45,d:.18,g:g||.45});noise({f:300,type:'lowpass',d:.1,g:(g||.45)*.6});}};})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});
+/* these games are drawn in 3D; say so plainly if the browser can't start it */
+function gl3ok(){try{const c=document.createElement('canvas');return !!(window.THREE&&window.S3D&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){return false;}}
+function goHome3(){SND.stopAll();closeM('mWin');homeTiles();showHome();}
+/* o: {eyebrow,title,big,badge,stats:[[value,label]],note,level,putts,secs,canPost} */
+let END=null;
+function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').textContent=o.title||'';$('wBig').textContent=o.big;$('wBadge').textContent=o.badge||'';$('wNote').textContent=o.note||'';$('wNote').hidden=!o.note;
+  $('wStats').innerHTML=(o.stats||[]).map(s=>'<div class="cstat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('');
+  const posted=ls.get(G.P0+'posted-'+DAY+'-'+o.level,false);$('gp').style.display=o.canPost&&!posted&&SB_URL?'':'none';$('nm').value=getName();$('postedNote').hidden=!(o.canPost&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
+  $('bWAgain').hidden=!o.again;if(o.again)$('bWAgain').textContent=o.again;const i=G.LV.findIndex(L=>L.n===o.level),nx=o.canPost?G.LV[i+1]:null;$('bNext').hidden=!nx;if(nx){$('bNext').textContent='Next: '+nx.t;$('bNext').onclick=()=>{closeM('mWin');G.open(nx.n,false);};}
+  openM('mWin');}
+function bindShell(){
+  {const o=G.open;G.open=function(){if(!gl3ok()){toast('This game needs 3D graphics, which this browser could not start. Try another browser or device.',4200);return;}return o.apply(this,arguments);};if(G.again){const a2=G.again;G.again=function(){if(!gl3ok())return;return a2.apply(this,arguments);};}}
+  {const b=$('bSnd');if(b){const show=()=>{b.textContent=SND.on?'🔊':'🔇';b.setAttribute('aria-pressed',SND.on?'true':'false');};show();b.onclick=e=>{e.stopPropagation();SND.set(!SND.on);show();if(SND.on)SND.tone({f:660,d:.12,g:.15});};b.addEventListener('pointerdown',e=>e.stopPropagation());}}
+  $('bPost').onclick=async function(){const o=END;if(!o)return;const name=cleanName($('nm').value);if(!name){toast('Type a name first');return;}setName(name);this.disabled=true;
+    const r=await postRow(G.TABLE,{day:DAY,level:o.level,name,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))});
+    if(r==='ok'){ls.set(G.P0+'posted-'+DAY+'-'+o.level,true);$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+name+'.';track('post_score');}
+    else toast(r==='offline'?'Offline – try again later':r&&r!=='fail'?'Could not post: '+r:'Could not post right now',2600);this.disabled=false;};
+  let lbLv='easy';const openLb=async lv=>{lbLv=lv||lbLv;openM('mLb');$('lbLv').innerHTML=G.LV.map(L=>'<button type="button" class="'+(L.n===lbLv?'on':'')+'" data-l="'+L.n+'">'+esc(L.t)+'</button>').join('');$('lbLv').querySelectorAll('button').forEach(b=>b.onclick=()=>openLb(b.dataset.l));
+    $('lbBody').innerHTML='<p class="lbn" style="text-align:center">Loading…</p>';const rows=await lbRows(G.TABLE,'select=name,putts,secs&day=eq.'+DAY+'&level=eq.'+lbLv+'&order=putts.asc,secs.asc&limit=50');$('lbBody').innerHTML=lbTable(rows,x=>'<b>'+esc(G.fmtScore(x.putts,lbLv))+'</b>');};
+  $('bLb').onclick=()=>openLb();$('bLbOpen').onclick=()=>{closeM('mWin');openLb(END&&END.level);};
+  $('bHow').onclick=$('bHelp').onclick=()=>openM('mHow');$('bBack').onclick=$('bWHome').onclick=()=>{if(G.leave)G.leave();goHome3();};
+  $('bShare').onclick=()=>shareText(G.share(),'Result copied');$('bWAgain').onclick=()=>{closeM('mWin');if(G.again)G.again();};
+  $('bSeeBoard').onclick=()=>{closeM('mWin');window.scrollTo(0,0);};$('bRes').onclick=()=>{if(END)openM('mWin');};}
+function cvSize(ratio,maxW){const w=Math.max(260,Math.min(document.documentElement.clientWidth-16,maxW||420)-4);return [w,Math.round(w*(ratio||.8))];}
+
+/* size the picture to fit one screen: w is the page width, the height is ratio r0 of it, up to r1 where the screen allows */
+function sizeCv(r0,r1){const w=Math.max(260,Math.min(document.documentElement.clientWidth-16,420)-4),cv=$('cv');let h=Math.round(w*r0);try{const top=cv.getBoundingClientRect().top+window.scrollY,below=($('msg').offsetHeight||22)+$('ctl').offsetHeight+26;h=Math.max(210,Math.min(Math.round(w*r1),Math.min(window.innerHeight,window.visualViewport?window.visualViewport.height:1e9)-top-below));}catch(e){}return [w,h];}
+
+/* Cipher: the rules. A saying is hidden behind a letter-for-letter code: every letter always stands for the same other letter,
+   and no letter stands for itself. Work out which is which. */
+const CI=(()=>{
+  const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
+  const CFG={easy:{t:'Easy',give:4,marks:1,checks:0},medium:{t:'Medium',give:2,marks:1,checks:0},hard:{t:'Hard',give:1,marks:0,checks:3},insane:{t:'Expert',give:0,marks:0,checks:1}};
+  const LV=['easy','medium','hard','insane'],AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',BANK=["A stitch in time saves nine","Actions speak louder than words","All that glitters is not gold","A journey of a thousand miles begins with a single step","A picture is worth a thousand words","A watched pot never boils","Beggars can't be choosers","Birds of a feather flock together","Don't bite the hand that feeds you","Don't count your chickens before they hatch","Don't judge a book by its cover","Don't put all your eggs in one basket","Every cloud has a silver lining","Fortune favors the bold","Good things come to those who wait","Honesty is the best policy","If it ain't broke, don't fix it","Laughter is the best medicine","Necessity is the mother of invention","Practice makes perfect","Rome wasn't built in a day","The early bird catches the worm","The pen is mightier than the sword","There's no place like home","Two heads are better than one","When in Rome, do as the Romans do","Where there's smoke, there's fire","You can't judge a book by its cover","A penny saved is a penny earned","Absence makes the heart grow fonder","An apple a day keeps the doctor away","Great minds think alike","Many hands make light work","Out of sight, out of mind","The grass is always greener on the other side","Time flies when you're having fun","Too many cooks spoil the broth","What goes around comes around","You can't have your cake and eat it too","A rolling stone gathers no moss","Curiosity killed the cat","Half a loaf is better than none","The squeaky wheel gets the grease","There's no smoke without fire","When the cat's away, the mice will play","A leopard can't change its spots","Blood is thicker than water","Don't cry over spilled milk","Home is where the heart is","If the shoe fits, wear it","Lightning never strikes twice in the same place","One man's trash is another man's treasure","The apple doesn't fall far from the tree","You can lead a horse to water but you can't make it drink","A chain is only as strong as its weakest link","All good things must come to an end","Better safe than sorry","Don't look a gift horse in the mouth","Familiarity breeds contempt","Hope for the best, prepare for the worst","Slow and steady wins the race","The best things in life are free","There's more than one way to skin a cat","A fool and his money are soon parted","Barking dogs seldom bite","Cleanliness is next to godliness","Discretion is the better part of valor","Give credit where credit is due","Money doesn't grow on trees","Strike while the iron is hot","The proof of the pudding is in the eating","Variety is the spice of life","A bird in the hand is worth two in the bush","An ounce of prevention is worth a pound of cure","Beauty is in the eye of the beholder","Don't make a mountain out of a molehill","Every rose has its thorn","First come, first served","History repeats itself","It's no use crying over spilled milk","Nothing ventured, nothing gained","People who live in glass houses shouldn't throw stones","The bigger they are, the harder they fall","Time and tide wait for no man","Two wrongs don't make a right","Where there's a will, there's a way","All is fair in love and war","Don't put the cart before the horse","Empty vessels make the most noise","Good fences make good neighbors","If you can't beat them, join them","Keep your friends close and your enemies closer","Make hay while the sun shines","Once bitten, twice shy","The road to success is always under construction","There's no time like the present","You can't teach an old dog new tricks","A little knowledge is a dangerous thing","Charity begins at home","Don't burn your bridges behind you","Every little bit helps","Faith can move mountains","He who laughs last laughs longest","It never rains but it pours","Never put off until tomorrow what you can do today","One good turn deserves another","The darkest hour is just before the dawn","Truth is stranger than fiction","What you see is what you get","A change is as good as a rest","Appearances can be deceiving","Better the devil you know than the devil you don't","Don't throw the baby out with the bathwater","Experience is the best teacher","Hindsight is always twenty-twenty","If you want something done right, do it yourself","Learn to walk before you run","Money can't buy happiness","Opportunity seldom knocks twice","The customer is always right","The end justifies the means","Tomorrow is another day","You win some, you lose some","A house divided against itself cannot stand","All work and no play makes Jack a dull boy","Fool me once, shame on you","God helps those who help themselves","It's better to give than to receive","Love makes the world go round","Measure twice, cut once","Practice what you preach","The first step is always the hardest","The tide turns for those who wait","To err is human, to forgive divine","You can't make an omelet without breaking eggs","A good beginning makes a good ending","A problem shared is a problem halved","Curiosity is the wick in the candle of learning","Don't bite off more than you can chew","East or west, home is best","Good things come in small packages","Hunger is the best sauce","Little strokes fell great oaks","Mighty oaks from little acorns grow","Nothing succeeds like success","One swallow does not make a summer","Rules are made to be broken","The best defense is a good offense","The cure is worse than the disease","There's safety in numbers","Well begun is half done","You scratch my back and I'll scratch yours","A new broom sweeps clean","As you make your bed, so you must lie in it","Cross that bridge when you come to it","Don't change horses in midstream","Every picture tells a story","Fine feathers make fine birds","If wishes were horses, beggars would ride","Jack of all trades, master of none","Never judge a man until you've walked a mile in his shoes","Out of the frying pan and into the fire","Revenge is a dish best served cold","The devil is in the details","The longest journey starts with a single step","There are plenty of fish in the sea","Think before you speak","A drowning man will clutch at a straw","A soft answer turns away wrath","Ask no questions and hear no lies","Don't wash your dirty laundry in public","Enough is as good as a feast","Give a man a fish and you feed him for a day","Half the truth is often a whole lie","In for a penny, in for a pound","Many a true word is spoken in jest","Never look a gift horse in the mouth","Pride comes before a fall","See a penny, pick it up","The exception proves the rule","The leopard does not change his spots","What can't be cured must be endured","A man is known by the company he keeps","Better to light a candle than to curse the darkness","Don't cut off your nose to spite your face","Fair exchange is no robbery","Great oaks from little acorns grow","If you play with fire, you get burned","It's the early bird that gets the worm","Marry in haste, repent at leisure","Old soldiers never die, they just fade away","The grass is greener where you water it","When one door closes, another opens","You never know what you can do until you try","A good name is better than riches","A trouble shared is a trouble halved","Don't teach your grandmother to suck eggs","Every man has his price","Fish and guests smell after three days","He who pays the piper calls the tune","If at first you don't succeed, try, try again","One hand washes the other","Speak softly and carry a big stick","The night is darkest just before the dawn","The truth will set you free","There's no fool like an old fool","What's good for the goose is good for the gander","You can't unring a bell","A closed mouth catches no flies","A thing of beauty is a joy forever","Be careful what you wish for","Don't shoot the messenger","Every journey begins with a single step","Finders keepers, losers weepers","Hard work never did anyone any harm","If the cap fits, wear it","It's always darkest before the dawn","Live for today, for tomorrow never comes","Nothing is certain but death and taxes","One bad apple spoils the whole barrel","Still waters run the deepest","The best is yet to come","The spirit is willing but the flesh is weak","Too much of a good thing can be bad","What doesn't kill you makes you stronger","You are never too old to learn","A good laugh and a long sleep are the best cures","A tidy house is a tidy mind","Better to be alone than in bad company","Don't sweat the small stuff","Everything comes to him who waits","Health is better than wealth","If you snooze, you lose","It's never too late to mend","Like water off a duck's back","Mind your own business","Once a thief, always a thief","Speech is silver, silence is golden","The best way out is always through","The proof is in the pudding","When the going gets tough, the tough get going","You can't please everyone","A calm sea never made a skilled sailor","A wise man changes his mind, a fool never will","Cheaters never prosper","Different strokes for different folks","Fall seven times, stand up eight","If you can't stand the heat, get out of the kitchen","Kill two birds with one stone","Life is what you make it","Never bite off more than you can chew","Rain before seven, fine by eleven","The best mirror is an old friend","The wheel that squeaks the loudest gets the grease","Winners never quit and quitters never win","You're never too old to learn something new","A smile is worth a thousand words","After a storm comes a calm","Beauty is only skin deep","Do unto others as you would have them do unto you","Every man is the architect of his own fortune","Flattery will get you nowhere","He who sleeps forgets his hunger","If you lie down with dogs, you get up with fleas","Lend your money and lose your friend","Mistakes are proof that you are trying","No good deed goes unpunished","Oil and water don't mix","Sticks and stones may break my bones","The eyes are the window to the soul","The pot calls the kettle black","There is honor among thieves","You get what you pay for","A good book is the best of friends","A word to the wise is enough","Big fish eat little fish","Even a broken clock is right twice a day","Fools rush in where angels fear to tread","Hard words break no bones","If it sounds too good to be true, it probably is","Justice delayed is justice denied","Never trouble trouble till trouble troubles you","Once you choose hope, anything is possible","The best advice is found on the pillow","The quiet ones are the ones to watch","When it rains, it pours","You have to take the bitter with the sweet","A candle loses nothing by lighting another candle","A short pencil is better than a long memory","Anger is a bad adviser","Bread is the staff of life","Constant dripping wears away the stone","Diligence is the mother of good luck","Every day is a new beginning","Friendship doubles joy and divides sorrow","He that would eat the fruit must climb the tree","It is better to travel well than to arrive","Kind words cost nothing","Little by little, one travels far","No bees, no honey, no work, no money","One today is worth two tomorrows","Smooth seas do not make skillful sailors","The harder you work, the luckier you get","The only way to have a friend is to be one","Well done is better than well said","You must learn to crawl before you can walk","A light heart lives long","A stumble may prevent a fall","Every oak tree started out as a little nut","Good seed makes a good crop","He who chases two rabbits catches neither","It is easier to pull down than to build up","Laugh and the world laughs with you","Never test the depth of the water with both feet","Promise little and do much","The best time to plant a tree was twenty years ago","The second best time to plant a tree is now","To know the road ahead, ask those coming back","A book is like a garden carried in the pocket","A man who never made a mistake never made anything","Deeds are fruits, words are but leaves","Even the longest day has its end","Fortune knocks once at every door","If you want the rainbow, you have to put up with the rain","In the land of the blind, the one-eyed man is king","Lost time is never found again","No wind favors a ship with no port in mind","One kind word can warm three winter months","Small leaks sink great ships","The used key is always bright","The wise learn many things from their enemies","Wonder is the beginning of wisdom","A wise head keeps a shut mouth","Empty sacks will never stand upright","Good company on the road is the shortest cut","He who asks is a fool for five minutes","It is not the mountain we conquer but ourselves","Light gains make heavy purses","Nothing dries sooner than a tear","Patience is bitter, but its fruit is sweet","Shallow brooks are the noisiest","The fox changes his fur but not his habits","The sun will shine on our side of the fence","Turn your face to the sun and the shadows fall behind you","A good listener is a silent flatterer","Deep rivers move with silent majesty","Every path has its puddle","Great talkers are little doers","He who would climb the ladder must begin at the bottom","Keep a thing seven years and you will find a use for it","Never spend your money before you have it","One of these days is none of these days","The door of opportunity is opened by pushing","There is no substitute for hard work","Under the thorns grow the roses","A full cup must be carried steadily","All things are difficult before they are easy","Courage is the first step to victory","Every cook praises his own broth","Good words are worth much and cost little","It is a long lane that has no turning","Never let the sun go down on your anger","The longest road has an end","The squeaking hinge gets the oil","Three may keep a secret if two of them are away","A good conscience is a soft pillow","Better to wear out than to rust out","Dig the well before you are thirsty","For every thing there is a season","Happy is the man who finds a true friend","A hedge between keeps friendship green","A quiet conscience sleeps in thunder","An idle brain is the devil's workshop","Borrowed garments never fit well","Clear moon, frost soon","Doubt is the key to knowledge","Every shoe fits not every foot","Feed a cold and starve a fever","Grain by grain, the hen fills her belly","He who plants a garden plants happiness","Joy shared is joy doubled","Keep your eyes wide open before marriage","Lazy folk take the most pains","March winds and April showers bring forth May flowers","Open confession is good for the soul","Pour not water on a drowned mouse","Red sky at night, sailor's delight","Six of one and half a dozen of the other","The cobbler's children have no shoes","The mill cannot grind with water that is past","Uneasy lies the head that wears a crown","Virtue is its own reward","When the well is dry, we know the worth of water","You cannot get blood from a stone","Zeal without knowledge is fire without light","The higher the mountain, the sweeter the view","A bad workman always blames his tools","The first cut is the deepest","Many a mickle makes a muckle","A cat may look at a king","The shoemaker's son always goes barefoot","Lend an ear before you lend a hand","A warm welcome is the best cheer"],N=BANK.length;
+  /* one fixed shuffle of the bank decides which saying falls on which day; each level is a quarter-turn further on, so no two levels share one */
+  const PERM=(()=>{const R=rng(424242),p=BANK.map((_,i)=>i);for(let i=N-1;i>0;i--){const j=Math.floor(R()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;})();
+  function key(seed){const R=rng(seed);for(;;){const k=AZ.split('');for(let i=25;i>0;i--){const j=Math.floor(R()*(i+1));[k[i],k[j]]=[k[j],k[i]];}if(k.every((c,i)=>c!==AZ[i]))return k.join('');}}
+  function day(seed,lv){const C=CFG[lv],li=LV.indexOf(lv),d=seed-20261206,R=rng(seed*13+li*7+1),idx=d>=0&&d<4000?PERM[(d+li*Math.floor(N/4))%N]:Math.floor(rng(seed)()*N),text=BANK[idx].toUpperCase(),k=key(seed*31+li*977+5);
+    const enc={},dec={};for(let i=0;i<26;i++){enc[AZ[i]]=k[i];dec[k[i]]=AZ[i];}const cnt={};for(const ch of text)if(enc[ch])cnt[enc[ch]]=(cnt[enc[ch]]||0)+1;const used=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(a<b?-1:1));
+    /* letters handed over at the start: picked from the commonest ones in the saying */
+    const pool=used.slice(0,Math.min(used.length,C.give+3)),given=[];while(given.length<C.give&&pool.length)given.push(pool.splice(Math.floor(R()*pool.length),1)[0]);
+    return {seed,lv,C,idx,text,code:text.split('').map(ch=>enc[ch]||ch).join(''),enc,dec,cnt,used,given};}
+  function start(D){const g={map:{},lock:{},bad:{},mistakes:0,hints:0,checks:0};D.given.forEach(c=>{g.map[c]=D.dec[c];g.lock[c]=1;});return g;}
+  /* say that code letter c stands for plain letter p */
+  function set(D,g,c,p){if(!D.cnt[c]||g.lock[c])return {ok:false,err:'locked'};const other=Object.keys(g.map).find(x=>x!==c&&g.map[x]===p);if(other&&g.lock[other])return {ok:false,err:'taken'};if(p===c)return {ok:false,err:'self'};
+    if(other){delete g.map[other];delete g.bad[other];}g.map[c]=p;delete g.bad[c];const wrong=p!==D.dec[c];if(D.C.marks&&wrong){g.bad[c]=1;g.mistakes++;}return {ok:true,wrong:D.C.marks?wrong:null,moved:other||null,done:solved(D,g)};}
+  function clear(D,g,c){if(g.lock[c]||!g.map[c])return false;delete g.map[c];delete g.bad[c];return true;}
+  function hint(D,g,c){if(!D.cnt[c]||g.lock[c])return {ok:false};const p=D.dec[c],other=Object.keys(g.map).find(x=>x!==c&&g.map[x]===p);if(other){delete g.map[other];delete g.bad[other];}g.map[c]=p;g.lock[c]=1;delete g.bad[c];g.hints++;return {ok:true,p,done:solved(D,g)};}
+  function check(D,g){if(g.checks>=D.C.checks)return {ok:false};g.checks++;const wrong=D.used.filter(c=>g.map[c]&&g.map[c]!==D.dec[c]);g.bad={};wrong.forEach(c=>{g.bad[c]=1;});D.used.forEach(c=>{if(g.map[c]===D.dec[c])g.lock[c]=1;});return {ok:true,wrong};}
+  const filled=(D,g)=>D.used.every(c=>g.map[c]),solved=(D,g)=>D.used.every(c=>g.map[c]===D.dec[c]),leftN=(D,g)=>D.used.filter(c=>!g.map[c]).length;
+  const score=g=>g.mistakes+g.hints*3+g.checks*2;
+  return {CFG,LV,AZ,BANK,N,day,start,set,clear,hint,check,filled,solved,leftN,score,rng};
+})();
+if(typeof module!=='undefined')module.exports=CI;
+
+/* Cipher: the page. The coded saying is written on a codebreaker's pad; each cell shows your letter above the code letter.
+   Tap a cell, then a key. Every cell with the same code letter fills at once. */
+G={P0:'kcipher1-',TABLE:'cipher_scores',LV:CI.LV.map((n,i)=>({n,t:CI.CFG[n].t,sub:['4 letters given · wrong letters turn red','2 letters given · wrong letters turn red','1 letter given · 3 checks','No help · 1 check'][i]})),
+  sub:(L,sv)=>sv&&sv.st==='done'?(sv.res==='w'?'Cracked · '+clock(sv.secs)+(sv.p?' · '+sv.p+' penalty':''):'Gave up'):sv&&sv.st==='play'?'In progress':'',
+  fmtScore:p=>p>=900?'Gave up':p===0?'Clean solve':p+' penalty',open:openLevel,again:()=>openLevel(S?S.lv:'medium',true),leave:()=>{ph='idle';SND.stopAll();},share:()=>shareTxt()};
+let S=null,X=null,ph='idle',cur=0,armed=0,cells=[];
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function say(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
+function big(t,cls,ms){const b=$('big');b.textContent=t;b.className='g3big on'+(cls?' '+cls:'');clearTimeout(big.t);big.t=setTimeout(()=>{b.className='g3big';},ms||1200);}
+const secs=()=>Math.round(S.t+(Date.now()-S.t0)/1000);
+function save(){if(S.prac||S.st!=='play')return;const g=S.g;ls.set(keyOf(S.lv),{st:'play',g:{map:g.map,lock:g.lock,bad:g.bad,mistakes:g.mistakes,hints:g.hints,checks:g.checks},t:secs()});}
+function openLevel(lv,prac){const seed=prac?(window.__seed||newSeed()%100000+5000):20261206+DAY,sv=prac?null:savedOf(lv),D=CI.day(seed,lv);S={lv,prac:!!prac,seed,D,st:sv&&sv.st==='done'?'done':'play',g:CI.start(D),t:0,t0:Date.now(),sv};
+  if(sv&&sv.g){Object.assign(S.g,sv.g);S.t=sv.t||0;}if(S.st==='done'){D.used.forEach(c=>{S.g.map[c]=D.dec[c];S.g.lock[c]=1;});S.g.bad={};}
+  ph=S.st==='done'?'over':'play';armed=0;$('dayChip').textContent=(prac?'Practice · ':'')+D.C.t+(prac?'':' · #'+(DAY+1));showGame();build();scene();cur=firstOpen(0);draw();hud();firstHow(G.P0);
+  if(S.st==='done')setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);else say(D.C.give?'The green letters are given. Tap a cell, then a key. The same code letter is always the same real letter.':'Tap a cell, then a key. The same code letter is always the same real letter.');}
+/* the saying as rows of cells, kept in words so a word never splits across lines */
+function build(){const D=S.D,box=$('ciBox');let h='',n=0;cells=[];D.code.split(' ').forEach(w=>{h+='<span class="ciw">';for(const ch of w){if(D.cnt[ch]){h+='<button type="button" class="cic" data-i="'+n+'"><b></b><i>'+ch+'</i></button>';cells.push(ch);n++;}else h+='<span class="cip">'+ch+'</span>';}h+='</span>';});box.innerHTML=h;X=X||{};X.els=[].slice.call(box.querySelectorAll('.cic'));}
+const firstOpen=from=>{const n=cells.length;for(let k=0;k<n;k++){const i=(from+k)%n;if(!S.g.map[cells[i]])return i;}return Math.min(from,n-1);};
+function draw(shake){const g=S.g,c=cells[cur],done=S.st==='done';X.els.forEach((el,i)=>{const ch=cells[i];el.firstChild.textContent=g.map[ch]||'';el.className='cic'+(g.lock[ch]?' lock':'')+(g.bad[ch]?' bad':'')+(!done&&ch===c?' same':'')+(!done&&i===cur?' on':'')+(shake&&ch===c?' shake':'');});
+  const used={};Object.keys(g.map).forEach(k=>{used[g.map[k]]=1;});[].forEach.call($('ciKb').querySelectorAll('button[data-k]'),b=>{b.classList.toggle('used',!!used[b.dataset.k]);b.disabled=done;});}
+function hud(){const D=S.D,g=S.g,done=S.st==='done';$('gLeft').textContent=CI.leftN(D,g);$('gMiss').textContent=D.C.marks?g.mistakes:Math.max(0,D.C.checks-g.checks);$('gMissL').textContent=D.C.marks?'Mistakes':'Checks left';$('gHints').textContent=g.hints;$('bRes').hidden=!done;
+  $('bHint').disabled=done;$('bCheck').hidden=!D.C.checks;$('bCheck').disabled=done||g.checks>=D.C.checks;$('bCheck').textContent='✓ Check ('+Math.max(0,D.C.checks-g.checks)+')';$('bQuit').disabled=done;$('bQuit').textContent=armed?'Sure?':'Give up';}
+/* ---------- the pad: lined paper drawn once behind the cells ---------- */
+function scene(){const cv=$('cv'),box=$('ciBox'),fit=()=>{const a=sizeCv(.6,.92),w=$('g3wrap').clientWidth||a[0];return [w,Math.round(a[1]*w/a[0])];},paint=()=>{const [w,h]=fit(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';cv.style.display='block';
+    const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f8f0dc');g.addColorStop(1,'#eadcbd');x.fillStyle=g;x.fillRect(0,0,w,h);let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647;};for(let i=0;i<1400;i++){x.fillStyle=R()<.5?'rgba(120,90,40,.05)':'rgba(255,255,255,.12)';x.fillRect(R()*w,R()*h,1+R()*2,1+R());}
+    x.strokeStyle='rgba(60,110,170,.13)';x.lineWidth=1;for(let y=26;y<h;y+=26){x.beginPath();x.moveTo(0,y+.5);x.lineTo(w,y+.5);x.stroke();}x.strokeStyle='rgba(200,60,60,.22)';x.beginPath();x.moveTo(22.5,0);x.lineTo(22.5,h);x.stroke();
+    x.fillStyle='rgba(60,40,20,.5)';[h*.2,h*.5,h*.8].forEach(y=>{x.beginPath();x.arc(11,y,4,0,7);x.fill();});
+    /* the biggest cell size that lets the whole saying show without scrolling */
+    for(let cw=26;cw>=15;cw--){box.style.setProperty('--cw',cw+'px');if(box.scrollHeight<=h+1&&box.scrollWidth<=w+1)break;}};
+  if(!X.bound){X.bound=1;bind();window.addEventListener('resize',()=>{if(S&&!isHome())paint();});}paint();}
+function sel(i){if(!S||S.st!=='play')return;cur=i;armed=0;const c=cells[i],n=S.D.cnt[c];draw();say(S.g.lock[c]?c+' is '+S.g.map[c]+'. That one is settled.':c+' appears '+n+' time'+(n===1?'':'s')+'. Which letter is it?');hud();}
+function type(p){if(!S||S.st!=='play')return;const D=S.D,g=S.g,c=cells[cur];armed=0;if(g.lock[c]){cur=firstOpen(cur+1);draw();return;}const r=CI.set(D,g,c,p);
+  if(!r.ok){SND.tone({f:170,d:.08,g:.1,type:'square'});draw(true);say(r.err==='self'?'No letter stands for itself. '+c+' is not '+c+'.':p+' is already settled for another code letter.','warn');return;}
+  if(r.done){draw();hud();win();return;}
+  if(r.wrong){SND.tone({f:190,d:.12,g:.12,type:'square'});draw(true);say(c+' is not '+p+'. Try another letter.','warn');hud();save();return;}
+  SND.tone({f:520+(p.charCodeAt(0)-65)*12,d:.06,g:.1,type:'triangle'});cur=firstOpen(cur+1);draw();hud();save();
+  if(CI.filled(D,g)){const w=D.used.filter(k=>g.map[k]!==D.dec[k]).length;say('Every cell is filled, but '+(w===1?'one letter is':'some letters are')+' wrong. '+(D.C.checks>g.checks?'Check will show which.':'Read it through and change what does not make sense.'),'warn');}
+  else say(r.moved?p+' moved from '+r.moved+' to '+c+'.':D.C.marks?'Good. '+c+' is '+p+'.':c+' set to '+p+'.',D.C.marks?'good':'');}
+function back(){if(!S||S.st!=='play')return;const g=S.g,c=cells[cur];if(g.map[c]&&!g.lock[c]){CI.clear(S.D,g,c);SND.tone({f:300,d:.04,g:.07});}else{cur=(cur-1+cells.length)%cells.length;}draw();hud();save();}
+function doHint(){if(!S||S.st!=='play')return;const D=S.D,g=S.g;let c=cells[cur];if(g.lock[c]){const i=cells.findIndex(k=>!g.lock[k]);if(i<0)return;cur=i;c=cells[i];}const r=CI.hint(D,g,c);if(!r.ok)return;SND.tone({f:740,d:.1,g:.1});if(r.done){draw();hud();win();return;}cur=firstOpen(cur+1);draw();hud();save();say(c+' is '+r.p+'. That reveal adds 3 to your penalty.','warn');}
+function doCheck(){if(!S||S.st!=='play')return;const D=S.D,g=S.g,r=CI.check(D,g);if(!r.ok)return;SND.tone({f:r.wrong.length?220:820,d:.12,g:.11,type:'triangle'});draw();hud();save();say(r.wrong.length?r.wrong.length+' wrong, shown in red. The right ones are locked green.':'All correct so far. They are locked green.',r.wrong.length?'warn':'good');}
+function win(){const g=S.g;S.st='done';S.sv={st:'done',res:'w',mist:g.mistakes,hints:g.hints,checks:g.checks,p:CI.score(g),secs:secs()};if(!S.prac){ls.set(keyOf(S.lv),S.sv);dayDone();}ph='over';S.D.used.forEach(c=>{g.lock[c]=1;});g.bad={};draw();hud();big('Code cracked!','',1600);SND.chime();SND.crowd(.14,1.4);if(!calm())confetti(S.sv.p?60:110);say(S.D.text.charAt(0)+S.D.text.slice(1).toLowerCase()+'.','good');const s1=S;setTimeout(()=>{if(S===s1&&!isHome())finish(false);},1500);}
+function quit(){const D=S.D,g=S.g;S.st='done';S.sv={st:'done',res:'l',mist:g.mistakes,hints:g.hints,checks:g.checks,p:900,secs:secs()};if(!S.prac){ls.set(keyOf(S.lv),S.sv);dayDone();}ph='over';D.used.forEach(c=>{g.map[c]=D.dec[c];g.lock[c]=1;});g.bad={};draw();hud();say(D.text.charAt(0)+D.text.slice(1).toLowerCase()+'.');const s1=S;setTimeout(()=>{if(S===s1&&!isHome())finish(false);},1600);}
+function finish(quiet){const sv=S.sv,D=S.D;$('big').className='g3big';hud();if(!quiet)track('level_done',{level:S.lv,res:sv.res,p:sv.p});
+  endCard({eyebrow:(S.prac?'Practice · ':'')+D.C.t+' · #'+(DAY+1),title:sv.res==='w'?(sv.p===0?'A clean solve!':'Code cracked!'):'The code held',big:sv.res==='w'?clock(sv.secs):'–',badge:sv.res==='w'?(sv.p?sv.p+' penalty':'No penalty'):'Answer revealed',
+    stats:[[String(sv.hints||0),'Reveals'],[D.C.marks?String(sv.mist||0):String(sv.checks||0),D.C.marks?'Mistakes':'Checks'],[String(D.used.length),'Letters']],note:'“'+D.text.charAt(0)+D.text.slice(1).toLowerCase()+'.”',level:S.lv,putts:sv.p,secs:Math.max(5,sv.secs||5),canPost:!S.prac,again:'Practice code'});}
+function shareTxt(){const sv=S.sv;return `Cipher 🔐 ${S.prac?'practice':'#'+(DAY+1)} ${S.D.C.t}\n${sv.res==='w'?'Cracked in '+clock(sv.secs)+(sv.p?' · penalty '+sv.p:' · clean ✅'):'The code held ❌'}\n${'💡'.repeat(Math.min(8,sv.hints||0))}${'🟥'.repeat(Math.min(8,sv.mist||0))}\nCrack the daily code. https://kiwisart.com/cipher/`.replace(/\n\n/g,'\n');}
+function bind(){const kb=$('ciKb');kb.innerHTML=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((r,i)=>'<div>'+r.split('').map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('')+(i===2?'<button type="button" class="wide" id="bDel" aria-label="Delete">⌫</button>':'')+'</div>').join('');
+  kb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bDel')back();else if(b.dataset.k)type(b.dataset.k);});
+  $('ciBox').addEventListener('click',e=>{const b=e.target.closest('.cic');if(b)sel(+b.dataset.i);});
+  $('bHint').addEventListener('click',doHint);$('bCheck').addEventListener('click',doCheck);
+  $('bQuit').addEventListener('click',()=>{if(!S||S.st!=='play')return;if(!armed){armed=1;hud();say('Give up and see the answer? Press again to confirm.','warn');return;}quit();});
+  document.addEventListener('keydown',e=>{if(!S||isHome()||anyModal()||e.metaKey||e.ctrlKey||e.altKey||S.st!=='play')return;const k=e.key;if(k==='Backspace'||k==='Delete'){e.preventDefault();back();}else if(k==='ArrowRight'){sel((cur+1)%cells.length);}else if(k==='ArrowLeft'){sel((cur-1+cells.length)%cells.length);}else if(k.length===1&&/[a-z]/i.test(k))type(k.toUpperCase());});}
+bindShell();homeTiles();
+window.__g={get S(){return S;},get cur(){return cur;},get cells(){return cells;},get ph(){return ph;},CI,sel,type,back,doHint,doCheck,open:openLevel};
+
+})();
+</script>
+<script src="/games/app.js"></script>
+<script src="/names.js"></script>
+</body></html>
