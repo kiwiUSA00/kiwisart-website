@@ -68,7 +68,10 @@ function place(){const c=X.st.cam;X.lat=Math.max(-86,Math.min(86,X.lat));X.d=Mat
   X.wantTiles=1;X.st.dirty=true;}
 /* sharper tiles for the patches in view once you are close enough to need them */
 function tiles(now){X.wantTiles=0;const T=THREE,c=X.st.cam,dir=c.position.clone().normalize(),v=new T.Vector3();if(X.d>2.15)return;const lim=1/X.d-.02;
-  X.patch.forEach(p=>{let vis=false;for(const q of p.pts){if(q.dot(dir)<lim)continue;v.copy(q).project(c);if(Math.abs(v.x)<1.2&&Math.abs(v.y)<1.2){vis=true;break;}}if(!vis)return;p.seen=now;if(p.tile||p.want||X.loading>=3)return;p.want=true;X.loading++;
+  /* a patch is in view if the part of the Earth on screen overlaps its span of latitude and longitude (the view can be much smaller than one patch) */
+  const half=Math.min(80,Math.atan((X.d-1)*Math.tan(FOV*RAD/2)*1.5)/RAD+4),halfLon=Math.min(180,half/Math.max(.2,Math.cos(X.lat*RAD)));
+  const near=p=>{const dl=((X.lon-(-180+p.c*45+22.5)+540)%360)-180;return Math.abs(dl)*Math.cos(X.lat*RAD)+Math.abs(X.lat-(90-p.r*45-22.5));};
+  X.patch.slice().sort((p,q)=>near(p)-near(q)).forEach(p=>{const latT=90-p.r*45,latB=latT-45,lonL=-180+p.c*45,mid=lonL+22.5;let dl=((X.lon-mid+540)%360)-180;const vis=X.lat+half>=latB&&X.lat-half<=latT&&Math.abs(dl)<=22.5+halfLon;if(!vis)return;p.seen=now;if(p.tile||p.want||X.loading>=3)return;p.want=true;X.loading++;
     X.TL.load('/games/globe/t/'+p.r+'_'+p.c+'.jpg?v=1',t=>{X.prep(t,true);t.repeat.set(8,4);t.offset.set(-p.c,-(3-p.r));p.tile=t;p.want=false;X.loading--;p.mesh.material.map=t;p.mesh.material.needsUpdate=true;X.st.dirty=true;X.wantTiles=1;
       /* keep at most 14 sharp tiles: let go of the ones looked at longest ago */
       const have=X.patch.filter(q=>q.tile).sort((a,b)=>a.seen-b.seen);while(have.length>14){const q=have.shift();q.tile.dispose();q.tile=null;q.mesh.material.map=X.base;q.mesh.material.needsUpdate=true;}},undefined,()=>{p.want=false;X.loading--;});});}
