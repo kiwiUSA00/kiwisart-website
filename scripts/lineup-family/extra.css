@@ -103,3 +103,4 @@ body.lvlook .top h1{color:color-mix(in srgb,var(--lvA) 55%,var(--ink))}
 .wmed{margin:0;font:800 .88rem/1.4 var(--body);color:var(--ink)}
 @media (prefers-reduced-motion: reduce){.rc.fxflip,.rc.fxwave,.fxf,.stk.bump,.gbump,.gdrop,.lvt.cur,.wstars span.on,.inbig{animation:none}}
 .inlv{font:800 .8rem/1 var(--body);color:#141414;opacity:.8}
+/*kshort1: tighter chrome on short phone screens*/@media (max-height:680px) and (max-width:520px){.wrap{padding-top:8px!important;padding-bottom:8px!important}.top{margin-bottom:0!important}.top .umb{display:none!important}.bar{margin:4px 0!important}.play{padding-top:0!important;padding-bottom:0!important}.status{margin-top:4px!important;margin-bottom:4px!important}}
