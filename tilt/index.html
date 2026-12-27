@@ -425,6 +425,7 @@ function load(lv){
 }
 function save(){if(!S)return;ls.set(key(S.lv),{moves:S.moves,hints:S.hints,secs:Math.floor(S.secs),st:S.st,tot:S.tot,mine:S.mine||undefined});}
 function status(lv){const sv=ls.get(key(lv),null);return sv?sv.st:'new';}
+function saved(lv){return ls.get(key(lv),null);}
 const isWon=()=>T.solved(S.goal,S.pos);
 
 /* ---------- home ---------- */

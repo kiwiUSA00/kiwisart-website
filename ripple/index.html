@@ -448,6 +448,7 @@ function load(lv){
 }
 function save(){if(!S)return;ls.set(key(S.lv),{drops:S.drops,bruises:S.bruises,hints:S.hints,secs:Math.floor(S.secs),st:S.st,tot:S.tot});}
 function status(lv){const sv=ls.get(key(lv),null);return sv?sv.st:'new';}
+function saved(lv){return ls.get(key(lv),null);}
 const fp=(i,a)=>foot(S.p.n,S.p.rock,S.p.hand[i],a);
 function curNeed(drops){const nd=S.p.need.slice();(drops||S.drops).forEach(d=>fp(d.i,d.a).forEach(c=>nd[c]--));return nd;}
 const usedSet=drops=>new Set((drops||S.drops).map(d=>d.i));

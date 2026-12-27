@@ -390,6 +390,7 @@ function load(lv){
 }
 function save(){if(!S)return;ls.set(key(S.lv),{w:S.p.join(','),i:S.i,wrong:S.wrong,hl:S.hl,res:S.res,hints:S.hints,bruises:S.bruises,secs:Math.floor(S.secs),st:S.st,tot:S.tot,mine:S.mine||undefined});}
 function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.w===puzzle(lv).join(',')?sv.st:'new';}
+function saved(lv){return ls.get(key(lv),null);}
 
 /* ---------- home ---------- */
 function renderHome(){
