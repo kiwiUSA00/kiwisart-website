@@ -1,0 +1,253 @@
+# question | answer | unit | kind (n = a number, y = a year)
+How many bones are in the adult human body?|206|bones|n
+How many keys does a standard piano have?|88|keys|n
+How many squares are on a chessboard?|64|squares|n
+How many tiles are in an English Scrabble set?|100|tiles|n
+How many spaces are on a Monopoly board?|40|spaces|n
+How many stitches are on a major-league baseball?|108|stitches|n
+How many miles long is a marathon?|26.2|miles|n
+How many minutes are in a day?|1440|minutes|n
+How many seconds are in an hour?|3600|seconds|n
+How many seconds are in a day?|86400|seconds|n
+How many hours are in a week?|168|hours|n
+How many hours are in an ordinary (non-leap) year?|8760|hours|n
+How many feet are in a mile?|5280|feet|n
+How many yards are in a mile?|1760|yards|n
+How many square feet are in an acre?|43560|square feet|n
+How many acres are in a square mile?|640|acres|n
+How many fluid ounces are in a US gallon?|128|fluid ounces|n
+How many pounds are in a US (short) ton?|2000|pounds|n
+How fast does light travel, in miles per second?|186282|miles per second|n
+How many miles is it around the Earth at the equator?|24901|miles|n
+How many miles across is the Earth at the equator?|7926|miles|n
+How many miles away is the Moon, on average?|238855|miles|n
+How many million miles is the Earth from the Sun, on average?|93|million miles|n
+How many miles across is the Moon?|2159|miles|n
+How many billion years old is the Earth?|4.54|billion years|n
+How many billion years old is the universe?|13.8|billion years|n
+At what temperature does water boil at sea level, in degrees Fahrenheit?|212|°F|n
+What is normal human body temperature, in degrees Fahrenheit?|98.6|°F|n
+How many feet tall is Mount Everest?|29032|feet|n
+How many feet tall is Denali, the highest peak in North America?|20310|feet|n
+How many feet tall is Kilimanjaro?|19341|feet|n
+How many feet tall is Mount Fuji?|12389|feet|n
+How many feet tall is K2?|28251|feet|n
+How many feet tall is Aconcagua, the highest peak in South America?|22837|feet|n
+How many miles long is the Great Wall of China, counting all its branches?|13171|miles|n
+How many miles long is the Mississippi River?|2340|miles|n
+How many feet tall is the Statue of Liberty, from the ground to the tip of the torch?|305|feet|n
+How many feet tall is the Eiffel Tower, to its tip?|1083|feet|n
+How many feet tall is the Empire State Building, to its tip?|1454|feet|n
+How many feet tall is the Burj Khalifa in Dubai?|2717|feet|n
+How many feet tall is the Washington Monument?|555|feet|n
+How many feet tall was the Great Pyramid of Giza when it was built?|481|feet|n
+How many feet long is the main span of the Golden Gate Bridge?|4200|feet|n
+How many feet tall are the towers of the Golden Gate Bridge, above the water?|746|feet|n
+How many feet tall is the Hoover Dam?|726|feet|n
+How many feet tall is the Gateway Arch in St. Louis?|630|feet|n
+How many feet tall is the Space Needle in Seattle?|605|feet|n
+How many feet tall is the CN Tower in Toronto?|1815|feet|n
+How many feet does Angel Falls drop, the world's highest waterfall?|3212|feet|n
+How many seats are in the US House of Representatives?|435|seats|n
+How many electoral votes are there in a US presidential election?|538|votes|n
+How many electoral votes does it take to win the US presidency?|270|votes|n
+How many amendments does the US Constitution have?|27|amendments|n
+How many member states does the United Nations have?|193|countries|n
+How many elements are in the periodic table?|118|elements|n
+What is the atomic number of gold?|79|protons|n
+What is the atomic number of uranium?|92|protons|n
+What is the atomic number of iron?|26|protons|n
+How many Earth days does Mars take to go around the Sun?|687|days|n
+How many seconds does sunlight take to reach the Earth?|499|seconds|n
+How many miles across is the Sun?|865370|miles|n
+How many feet deep is Lake Baikal, the world's deepest lake?|5387|feet|n
+How many miles long is the Grand Canyon?|277|miles|n
+How many square miles is Texas?|268596|square miles|n
+How many square miles is California?|163696|square miles|n
+How many miles long is the border between the United States and Canada?|5525|miles|n
+How many miles long was Route 66, from Chicago to Santa Monica?|2448|miles|n
+How many miles wide is the English Channel at its narrowest point?|21|miles|n
+How many miles long is the Panama Canal?|51|miles|n
+How many miles long is the Suez Canal?|120|miles|n
+How many feet long is an Olympic swimming pool?|164|feet|n
+How many feet long is an NBA basketball court?|94|feet|n
+How many feet long is an American football field, including both end zones?|360|feet|n
+How many feet apart are the bases on a major-league baseball diamond?|90|feet|n
+How many feet long is a tennis court?|78|feet|n
+What is a perfect score in ten-pin bowling?|300|points|n
+What is the highest possible break in snooker?|147|points|n
+What is the highest score with three darts?|180|points|n
+How many pockets are on an American roulette wheel?|38|pockets|n
+How many dots are on a pair of dice?|42|dots|n
+How many squares are in a standard sudoku grid?|81|squares|n
+How many bytes are in a kilobyte, counted the binary way?|1024|bytes|n
+What is 2 to the power of 16?|65536||n
+What is 7 factorial (7 x 6 x 5 x 4 x 3 x 2 x 1)?|5040||n
+How many million seconds are in an ordinary year, to one decimal place?|31.5|million seconds|n
+How many letters are in the Greek alphabet?|24|letters|n
+How many letters are in the Russian alphabet?|33|letters|n
+How many letters are in the Arabic alphabet?|28|letters|n
+How many letters are in the Hebrew alphabet?|22|letters|n
+How many books are in the King James Bible?|66|books|n
+How many psalms are in the Book of Psalms?|150|psalms|n
+How many sonnets did Shakespeare publish?|154|sonnets|n
+How many strings does a concert harp have?|47|strings|n
+How many bones are in a human hand, including the wrist?|27|bones|n
+How many bones are in a human foot?|26|bones|n
+How many ribs does a person have?|24|ribs|n
+How many chromosomes are in a human cell?|46|chromosomes|n
+How many chromosomes does a dog have?|78|chromosomes|n
+How many billion neurons are in the human brain, roughly?|86|billion neurons|n
+What is the surface of the Sun, in degrees Fahrenheit, roughly?|10000|°F|n
+What was Usain Bolt's world-record time for 100 meters, in seconds?|9.58|seconds|n
+How many games long was Joe DiMaggio's record hitting streak?|56|games|n
+How many home runs did Barry Bonds hit in his record 2001 season?|73|home runs|n
+How many career home runs did Barry Bonds hit?|762|home runs|n
+How many points did Wilt Chamberlain score in his record NBA game?|100|points|n
+How many NHL regular-season goals did Wayne Gretzky score?|894|goals|n
+How many Olympic medals did Michael Phelps win in all?|28|medals|n
+How many Olympic gold medals did Michael Phelps win?|23|gold medals|n
+How fast did Concorde cruise, in miles per hour?|1350|mph|n
+How fast does the International Space Station travel, in miles per hour?|17500|mph|n
+How fast must a rocket go to escape the Earth's gravity, in miles per hour?|25000|mph|n
+How many miles above the equator do geostationary satellites orbit?|22236|miles|n
+How many feet long was the Titanic?|883|feet|n
+How many passengers sailed on the Mayflower?|102|passengers|n
+How many feet long was the Hindenburg airship?|804|feet|n
+How many words are in the Gettysburg Address?|272|words|n
+How many people signed the US Constitution?|39|signers|n
+How many people signed the Declaration of Independence?|56|signers|n
+How many countries are in Africa?|54|countries|n
+How many time zones does Russia span?|11|time zones|n
+How fast does the Earth spin at the equator, in miles per hour?|1037|mph|n
+How fast does the Earth travel around the Sun, in miles per hour?|67000|mph|n
+How many days does the Moon take to orbit the Earth?|27.3|days|n
+What is air pressure at sea level, in pounds per square inch?|14.7|psi|n
+How many pounds does a US gallon of water weigh?|8.34|pounds|n
+What percentage of the air is oxygen?|21|percent|n
+What percentage of the air is nitrogen?|78|percent|n
+What percentage of the Earth's surface is covered by water?|71|percent|n
+How many feet deep is the ocean, on average?|12100|feet|n
+How many calories are in a pound of body fat, roughly?|3500|calories|n
+How many vertebrae is a person born with?|33|vertebrae|n
+How many feet from the pitcher's rubber to home plate in major-league baseball?|60.5|feet|n
+How many feet from the foul line to the head pin on a bowling lane?|60|feet|n
+How many dominoes are in a double-six set?|28|dominoes|n
+How many cards are in a standard deck with no jokers?|52|cards|n
+How many gallons of water fill an Olympic swimming pool?|660000|gallons|n
+How many miles long is Manhattan?|13.4|miles|n
+What is 2 to the power of 10?|1024||n
+How many degrees is the Earth's axis tilted?|23.4|degrees|n
+How many feet wide is a soccer goal?|24|feet|n
+In what year was the US Declaration of Independence signed?|1776||y
+In what year did Columbus first reach the Americas?|1492||y
+In what year was Magna Carta sealed?|1215||y
+In what year was the Battle of Hastings?|1066||y
+In what year did the US Civil War begin?|1861||y
+In what year did the US Civil War end?|1865||y
+In what year did the First World War begin?|1914||y
+In what year did the First World War end?|1918||y
+In what year did the Second World War begin in Europe?|1939||y
+In what year did the Second World War end?|1945||y
+In what year did people first walk on the Moon?|1969||y
+In what year did the Berlin Wall come down?|1989||y
+In what year was the Berlin Wall built?|1961||y
+In what year did the Titanic sink?|1912||y
+In what year did the Wright brothers first fly?|1903||y
+In what year did the Ford Model T go on sale?|1908||y
+In what year was the telephone patented?|1876||y
+In what year did Edison show his practical light bulb?|1879||y
+In what year did the first iPhone go on sale?|2007||y
+In what year was Google founded?|1998||y
+In what year was Facebook launched?|2004||y
+In what year was YouTube launched?|2005||y
+In what year was Amazon founded?|1994||y
+In what year was Apple founded?|1976||y
+In what year was Microsoft founded?|1975||y
+In what year was the first Star Wars film released?|1977||y
+In what year did Mickey Mouse first appear, in Steamboat Willie?|1928||y
+In what year were the first modern Olympic Games held?|1896||y
+In what year was the first Super Bowl played?|1967||y
+In what year was the first soccer World Cup played?|1930||y
+In what year was William Shakespeare born?|1564||y
+In what year did William Shakespeare die?|1616||y
+In what year was Mozart born?|1756||y
+In what year was Beethoven born?|1770||y
+In what year was Albert Einstein born?|1879||y
+In what year was President Kennedy assassinated?|1963||y
+In what year was Pearl Harbor attacked?|1941||y
+In what year were the D-Day landings?|1944||y
+In what year did the French Revolution begin?|1789||y
+In what year was the US Constitution written?|1787||y
+In what year was the Louisiana Purchase?|1803||y
+In what year did the United States buy Alaska?|1867||y
+In what year did the Panama Canal open?|1914||y
+In what year did the Suez Canal open?|1869||y
+In what year did the Golden Gate Bridge open?|1937||y
+In what year did the Brooklyn Bridge open?|1883||y
+In what year was the Eiffel Tower completed?|1889||y
+In what year was the Statue of Liberty dedicated?|1886||y
+In what year did the Empire State Building open?|1931||y
+In what year did Disneyland open?|1955||y
+In what year did Walt Disney World open?|1971||y
+In what year was Sputnik launched?|1957||y
+In what year did the first person fly in space?|1961||y
+In what year was the Hubble Space Telescope launched?|1990||y
+In what year was the Chernobyl disaster?|1986||y
+In what year did Mount St. Helens erupt?|1980||y
+In what year did Krakatoa erupt?|1883||y
+In what year was the great San Francisco earthquake?|1906||y
+In what year was the Great Fire of London?|1666||y
+In what year was the Great Chicago Fire?|1871||y
+In what year did the Mayflower reach America?|1620||y
+In what year was Jamestown, Virginia, founded?|1607||y
+In what year was the Boston Tea Party?|1773||y
+In what year was the Battle of Waterloo?|1815||y
+In what year did American women win the right to vote nationwide?|1920||y
+In what year did Prohibition end in the United States?|1933||y
+In what year was the Wall Street Crash?|1929||y
+In what year was Queen Elizabeth II crowned?|1953||y
+In what year did Queen Victoria come to the throne?|1837||y
+In what year was Hong Kong handed back to China?|1997||y
+In what year was the Soviet Union dissolved?|1991||y
+In what year was Nelson Mandela released from prison?|1990||y
+In what year did Charles Lindbergh fly solo across the Atlantic?|1927||y
+In what year was Mount Everest first climbed?|1953||y
+In what year did Amundsen reach the South Pole?|1911||y
+In what year was Darwin's On the Origin of Species published?|1859||y
+In what year was Newton's Principia published?|1687||y
+In what year was penicillin discovered?|1928||y
+In what year was the structure of DNA worked out?|1953||y
+In what year was the first human heart transplant?|1967||y
+In what year was Dolly the cloned sheep born?|1996||y
+In what year was the first Harry Potter book published?|1997||y
+In what year was the first Toy Story film released?|1995||y
+In what year was Pac-Man released?|1980||y
+In what year was Tetris created?|1984||y
+In what year was the Rubik's Cube invented?|1974||y
+In what year was the Barbie doll launched?|1959||y
+In what year was Coca-Cola invented?|1886||y
+In what year was Starbucks founded?|1971||y
+In what year was Nintendo founded?|1889||y
+In what year was the Game Boy released?|1989||y
+In what year was Wikipedia launched?|2001||y
+In what year was Netflix founded?|1997||y
+In what year was Tesla founded?|2003||y
+In what year was SpaceX founded?|2002||y
+In what year was ChatGPT released?|2022||y
+In what year was the first Tour de France?|1903||y
+In what year was the first Wimbledon championship?|1877||y
+In what year was the first Kentucky Derby run?|1875||y
+In what year was the first Indianapolis 500?|1911||y
+In what year was the first Boston Marathon?|1897||y
+In what year was the first baseball World Series?|1903||y
+In what year was the NBA founded?|1946||y
+In what year was the NFL founded?|1920||y
+In what year did the euro notes and coins come into use?|2002||y
+In what year did Copernicus publish his Sun-centered theory?|1543||y
+In what year did the Western Roman Empire fall?|476||y
+In what year was Twitter launched?|2006||y
+In what year was the atomic bomb dropped on Hiroshima?|1945||y
+In what year was President Lincoln assassinated?|1865||y
+In what year did the Space Shuttle Challenger break apart?|1986||y
+In what year did the Black Death reach Europe?|1347||y
