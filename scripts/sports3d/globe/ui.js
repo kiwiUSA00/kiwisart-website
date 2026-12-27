@@ -1,7 +1,7 @@
 /* Globe: the page. A real-imagery Earth you can spin and zoom. Tap to drop a pin, lock it in, and see how many miles off you were.
    The picture comes in three sharpness steps: a quick 2K image, then 4K, then 16K tiles for whatever part you have zoomed in on.
    Country outlines, rivers and lakes are drawn as lines so they stay crisp at any zoom. */
-G={P0:'kglobe1-',TABLE:'globe_scores',LV:GL.LV.map((n,i)=>({n,t:GL.CFG[n].t,sub:['Famous cities · borders and country names','Big cities and capitals · borders only','Regional cities · country not given','Any city · no country, no borders'][i]})),
+G={P0:'kglobe1-',TABLE:'globe_scores',LV:GL.LV.map((n,i)=>({n,t:GL.CFG[n].t,sub:['Famous cities · borders and town dots','Big cities and capitals · borders and town dots','Regional cities · borders only','Any city · no borders at all'][i]})),
   sub:(L,sv)=>sv&&sv.st==='done'?fmtN(sv.total)+' of '+fmtN(GL.MAX)+' points':sv&&sv.st==='play'?'In progress · '+(sv.g?sv.g.i:0)+' of 5 placed':'',
   fmtScore:p=>fmtN(GL.MAX-p)+' pts',open:openLevel,again:()=>openLevel(S?S.lv:'medium',true),leave:()=>{ph='idle';SND.stopAll();},share:()=>shareTxt()};
 let S=null,X=null,ph='idle',pin=null;
@@ -98,7 +98,7 @@ function buildDetail(){const T=THREE,D=window.GLOBE_DETAIL;if(!D||X.det)return;c
 function loadDetail(){if(X.det||X.detLoading)return;X.detLoading=1;const s=document.createElement('script');s.src='/games/globe-detail.js?v=1';s.onload=()=>{try{buildDetail();}catch(e){}X.detLoading=2;};s.onerror=()=>{X.detLoading=0;X.detFail=1;};document.head.appendChild(s);}
 /* fade the detail in as you come closer. Town dots and state lines follow the level: none where the level hides borders */
 function detailView(){if(!X||!S)return;if(X.d<1.75&&!X.det&&!X.detLoading&&!X.detFail)loadDetail();const det=X.det;if(!det)return;const C=S.D.C,rev=ph!=='aim',k=Math.max(0,Math.min(1,(1.7-X.d)/.25)),k2=Math.max(0,Math.min(1,(1.4-X.d)/.15)),set=(o,a)=>{o.visible=a>.01;o.material.opacity=a;};
-  set(det.roads,k*.85);set(det.minor,k2*.6);set(det.urban,k*(X.d<1.15?.34:.46));set(det.adm,(C.borders||rev)?k*.38:0);set(det.dots,(C.names||rev||(C.borders&&!C.nocountry))?k*.95:0);det.dots.material.size=X.d<1.15?7:5;}
+  set(det.roads,k*.85);set(det.minor,k2*.6);set(det.urban,k*(X.d<1.15?.34:.46));set(det.adm,(C.borders||rev)?k*.38:0);set(det.dots,(C.dots||rev)?k*.95:0);det.dots.material.size=X.d<1.15?7:5;}
 /* after you lock in: name the towns round the true spot, so you can see what you were near */
 function towns(p){const D=window.GLOBE_DETAIL;if(!D)return;const near=[];for(const c of D.c){const dy=c[2]-p.lat,dx=(c[1]-p.lon)*Math.cos(p.lat*RAD),d=dx*dx+dy*dy;if(d<36&&d>.3&&c[0]!==p.name)near.push([d*(1+c[3]*.6),c]);}near.sort((a,b)=>a[0]-b[0]);near.slice(0,9).forEach(q=>{const c=q[1],s=textSprite(c[0],{size:24,px:10.5,fill:'#e6ecf7'});s.userData.dir=ll2v(c[2],c[1],1);s.center.set(.5,-.6);s.position.copy(ll2v(c[2],c[1],1.004));X.marks.add(s);});}
 /* the great-circle line from the pin to the true spot, lifted a little off the surface */

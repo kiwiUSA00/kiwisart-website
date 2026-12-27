@@ -538,7 +538,7 @@ GAMES['globe'] = dict(dir='globe', path='globe/', name='Globe', img='globe.jpg?v
     ctl='<div class="glpad"><button type="button" class="g3btn" id="bView">🌍 Whole Earth</button><button type="button" class="g3btn go" id="bLock">📍 Lock in pin</button></div>',
     howtitle='Find it on the Earth',
     steps=[('🌍', '<b>Drag to spin</b> the Earth. <b>Pinch</b> or use + and − to zoom. It sharpens as you go in'), ('📍', '<b>Tap to drop your pin</b> where you think the place is. Tap again to move it'), ('🔒', '<b>Lock it in</b> to see the true spot and how many miles off you were'), ('🎯', 'Within 20 miles is a <b>bullseye, 1,000 points</b>. Points fall away with distance'), ('🏆', 'Five places a day, <b>5,000 points</b> to play for')],
-    chips=['Easy shows borders and country names', 'Hard and Expert do not tell you the country', 'Expert shows no borders at all', 'Zoom right in: roads, towns and built-up areas appear', 'Same five places for everyone', 'No clock: take your time', 'Keys: arrows spin, + and − zoom, Enter locks'])
+    chips=['No country names on the map until you lock in', 'Expert shows no borders at all', 'Zoom right in: roads, towns and built-up areas appear', 'Same five places for everyone', 'No clock: take your time', 'Keys: arrows spin, + and − zoom, Enter locks'])
 
 GAMES['outlier'] = dict(dir='outlier', path='outlier/', name='Outlier', img='outlier.jpg?v=1', kind='Free Daily Trivia Game Where Rare Answers Win',
     seo='Outlier – Free Daily Trivia Game Where Rare Answers Win', tag='Five prompts. The less obvious, the better.', og='The obvious answer is banned. How far out can you go?',
