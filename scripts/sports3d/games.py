@@ -430,6 +430,37 @@ GAMES['chain'] = dict(dir='chain', path='chain/', name='Chain', img='chain.jpg?v
     steps=[('🔤', '<b>Tap the letters</b> to spell a word of 3 letters or more, then press <b>Enter</b>. Letters can repeat'), ('🔗', 'The next word must <b>start with the last letter</b> of the word before. That letter is put in for you'), ('📏', 'Your score is the <b>total number of letters</b>. Each level has a set number of words, so long words win'), ('↺', 'End the last word on the letter your first word started with to <b>close the loop</b> for 5 more'), ('↩', '<b>Undo</b> takes the last word off, and it is free. Rework the chain as much as you like, then press <b>Finish</b>')],
     chips=['No proper nouns', 'No word twice', 'Rare words are accepted too', 'A hint costs 2 letters', 'The bar’s mark is the target; the end of the bar is the best possible', 'Shift+Backspace undoes a word'])
 
+GAMES['stackem'] = dict(dir='stackem', path='stackem/', name="Stack 'Em", img='stackem.jpg?v=1', kind='Free Daily 3D Tower Building Game',
+    seo="Stack 'Em – Free Daily 3D Crane and Tower Game", tag='Work the crane. Build the tallest tower that stands.', og='Real physics. One set of blocks a day.',
+    desc='A daily 3D building game with real physics. Work a tower crane to lower crates, slabs, beams and pipes onto a narrow pad, and build the tallest tower you can. It has to survive a five-second wind test. Same blocks for everyone. Free, no sign-up.',
+    about='A daily 3D crane game with real physics. Lower the day\'s blocks onto a narrow pad and build the tallest tower that still stands after a wind test. Free, no sign-up.',
+    goal='Build a tower taller than the target line that is still standing after the wind test.',
+    art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 196 V98 H186" fill="none" stroke="#f2b318" stroke-width="9"/><path d="M78 98 V196 M78 98 H186" fill="none"/><path d="M160 100 V122"/><rect x="146" y="122" width="28" height="18" rx="3" fill="#b98548"/><rect x="128" y="176" width="52" height="16" rx="3" fill="#a7a39b"/><rect x="138" y="158" width="30" height="18" rx="3" fill="#b98548"/><rect x="120" y="192" width="68" height="8" rx="2" fill="#ffd23f"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 94 V30 H80" fill="none"/><path d="M64 30 V46"/><rect x="54" y="46" width="20" height="14" rx="3" fill="#b98548"/><rect x="46" y="78" width="36" height="14" rx="3" fill="#a7a39b"/></g>',
+    cvlabel='A building site with a tower crane. Slide to move the crane, then lower the block.',
+    libs=['planck.min.js?v=1'],
+    bar='<div class="bar" id="bar"><div class="meter"><b id="gFt">0.0</b><span>Height, ft</span></div><div class="meter"><b id="gTg">0</b><span>Target, ft</span></div><div class="meter"><b id="gLeft">0</b><span>Blocks left</span></div><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>',
+    overlay='<div class="sechip" id="seNext" hidden></div>',
+    ctl='<div class="sepad"><button type="button" class="g3btn" id="bTurn">⟳ Turn</button><button type="button" class="g3btn go" id="bDrop">⬇ Lower it</button></div>',
+    howtitle='Build it tall',
+    steps=[('🏗️', '<b>Slide your finger</b> across the picture to move the crane'), ('⟳', '<b>Turn</b> stands a block on end or lays it flat. The outline shows where it will rest'), ('⬇', '<b>Lower it</b>. Real physics takes over: an overhang can tip the lot'), ('📏', 'Get the top of your tower <b>above the gold target line</b>'), ('💨', 'After the last block comes a <b>five-second wind test</b>. Only what is still standing counts')],
+    chips=['Same blocks in the same order for everyone', 'A block that falls off the pad is gone', 'Harder levels: narrower pad, crane sway, pipes and wedges', 'Heavy and wide low down, light and tall up top', 'Keys: arrows move, R turns, Space lowers'])
+
+GAMES['timeline'] = dict(dir='timeline', path='timeline/', name='Timeline', img='timeline.jpg?v=1', kind='Free Daily History Ordering Game',
+    seo='Timeline – Free Daily History Ordering Game', tag='Which came first? Put history in order.', og='Slot each event into the line. Three strikes and you are out.',
+    desc='A daily history game. One event starts the line; slot each new one in where it belongs, from Magna Carta to the first iPhone. A wrong slot is a strike, and three strikes end the round. Same events for everyone. Free, no sign-up.',
+    about='A daily history game. Slot events into a growing timeline in the right order. Three strikes end the round. Free, no sign-up.',
+    goal='Slot every event into the right place on the line with fewer than three strikes.',
+    art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M96 100 V196"/><circle cx="96" cy="116" r="8" fill="#ffd23f"/><circle cx="96" cy="148" r="8" fill="#ffd23f"/><circle cx="96" cy="180" r="8" fill="#ffd23f"/><rect x="114" y="104" width="76" height="22" rx="6" fill="#fffdf6"/><rect x="114" y="136" width="76" height="22" rx="6" fill="#b6dc74"/><rect x="114" y="168" width="76" height="22" rx="6" fill="#fffdf6"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M30 34 V92"/><circle cx="30" cy="46" r="6" fill="#ffd23f"/><circle cx="30" cy="78" r="6" fill="#ffd23f"/><rect x="44" y="38" width="38" height="16" rx="4" fill="#fffdf6"/><rect x="44" y="70" width="38" height="16" rx="4" fill="#b6dc74"/></g>',
+    cvlabel='An event to place, and a timeline with gaps to tap.',
+    bar='<div class="bar" id="bar"><div class="meter"><b id="gScore">0</b><span>Points</span></div><div class="meter"><b id="gNo">0/6</b><span>Placed</span></div><div class="meter"><b id="gStr">···</b><span>Strikes</span></div><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>',
+    overlay='<div class="tlcard" id="tlCard"><div class="tlhead" id="tlNo">EVENT 1</div><div class="tlnow" id="tlNow"></div><div class="tllist" id="tlList"></div></div>',
+    ctl='<div class="olnote">Oldest at the top. Scroll the line if it runs off the card.</div>',
+    howtitle='Put history in order',
+    steps=[('🕰️', 'One event <b>starts the line</b>, with its year showing'), ('👆', 'For each new event, <b>tap the gap</b> where it belongs: before, between or after'), ('✅', 'Right: it <b>slots in and shows its year</b>, which helps with the next one'), ('✕', 'Wrong: it goes to its true place and you take a <b>strike</b>. Three strikes end the round'), ('🏆', '<b>10 points</b> for each one right, and <b>20 more</b> for no strikes')],
+    chips=['Harder levels put events closer together', 'Expert events can be one year apart', 'No two events in a round share a year', 'Same events for everyone', 'No clock: take your time'])
+
 GAMES['ballpark'] = dict(dir='ballpark', path='ballpark/', name='Ballpark', img='ballpark.jpg?v=1', kind='Free Daily Number Guessing Game',
     seo='Ballpark – Free Daily Estimation Game', tag='Guess the number. Bet on how sure you are.', og='How far? How many? What year? Five a day.',
     desc='A daily estimation game. Five questions a day: how far, how many, how tall, what year. Give your number, then choose a tight, fair or wide band around it. A tight band pays more, but only if the true answer is inside it. Same questions for everyone. Free, no sign-up.',
