@@ -86,7 +86,7 @@
 @media (prefers-color-scheme:dark){.kaNc{border-color:#c8d3e6}.kaYou .bt{background:#eef3fa;color:#0f1b2e;border-color:#eef3fa}}`;
   css += '.sa ul.sam a.kaSamI{display:flex!important;align-items:center;gap:10px;padding:8px 10px!important}.kaSamA{flex:none;width:52px;height:52px;border-radius:12px;border:2px solid var(--ink,#141414);display:grid;place-items:center;overflow:hidden}.kaSamA .kaArt{width:120%}.kaSamT{min-width:0}.sa ul.sam a.kaSamI:active .kaSamA{transform:scale(.94)}';
   const st = document.createElement('style'); st.id = 'kaMoreCss'; st.textContent = css; document.head.appendChild(st);
-  const SEC = {secMake:'Stump a friend', secNum:'Number puzzle', secWord:'Word puzzle', secCards:'Cards & dice', secBrain:'Brain game', secSport:'Sports', secBoard:'Board game'};
+  const SEC = {secMake:'Stump a friend', secNum:'Number puzzle', secWord:'Word puzzle', secCards:'Cards & dice', secBrain:'Brain game', secTrivia:'Trivia', secArcade:'Arcade game', secSport:'Sports', secBoard:'Board game'};
   // rotate through every game over the days, skipping this one
   function rotation(n, salt){ const pool = G.filter(x => x.g !== here); if (!pool.length) return []; const out = [], start = ((DAY * 3 + (salt || 0)) % pool.length + pool.length) % pool.length;
     for (let i = 0; i < pool.length && out.length < n; i++) out.push(pool[(start + i) % pool.length]); return out; }
