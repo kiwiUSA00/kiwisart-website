@@ -1,4 +1,4 @@
-/* Daily sets (kiwisart.com): Word 5, Puzzle 5, Sports 5, Cards 5, Brain 5. Five games each, one streak per set.
+/* Daily sets (kiwisart.com): Puzzle 5, Word 5, Trivia 5, Sports 5, Arcade 5, Cards 5, Brain 5. Five games each, one streak per set.
    Any level counts, but only a solved puzzle (not a revealed one). One streak for finishing all five each day.
    Used by the games hub (KD5.card) and by the five game pages (a small "next game" bar). Progress lives in this browser. */
 (function(){
@@ -13,11 +13,17 @@
   const CD=[{g:'deal',t:'Deal',pre:'kdeal1',any:1},{g:'eights',t:'Eights',pre:'kei1'},{g:'rack',t:'Rack',pre:'krk1'},{g:'shut',t:'Shut',pre:'kshu1'},{g:'zilch',t:'Zilch',pre:'kzl1'}];
   const BR=[{g:'crowns',t:'Crowns',pre:'kcrown1'},{g:'jam',t:'Jam',pre:'kjam1'},{g:'sweep',t:'Sweep',pre:'ksweep1'},{g:'tiles',t:'Tiles',pre:'ktiles1'},{g:'merge',t:'Merge',pre:'kmerge1'}];
   BR.forEach(x=>x.any=1);
+  /* Trivia 5 and Arcade 5, added Dec 27 2026 with the hub's new Trivia and Arcade sections. Cipher fills the fifth Trivia place until there is a fifth trivia game. */
+  const TR=[{g:'outlier',t:'Outlier',pre:'koutl2'},{g:'globe',t:'Globe',pre:'kglobe1'},{g:'ballpark',t:'Ballpark',pre:'kbpark1'},{g:'timeline',t:'Timeline',pre:'ktline1'},{g:'cipher',t:'Cipher',pre:'kcipher1'}];
+  const AR=[{g:'siege',t:'Siege',pre:'ksiege1'},{g:'plink',t:'Plink',pre:'kplink1'},{g:'stackem',t:'Stack ’Em',n:'Stack',pre:'kstack1'},{g:'pinball',t:'Pinball',pre:'kpinb1'},{g:'brick',t:'Brick',pre:'kbrk2'}];
+  TR.forEach(x=>x.any=1);AR.forEach(x=>x.any=1);
   /* each set can point at its family's levels ladder: lv() returns the level the player is on */
   const top=k=>{const p=get(k)||{};let t=Math.max(1,p.top||1);const st=p.stars||{};while(t<50&&(st[t]||0)>0)t++;return Math.min(50,t);};
   const SETS=[{id:'d5',name:'Puzzle 5',tab:'Puzzle',sk:'ka-d5',lead:'Five number puzzles, one streak',games:()=>G,lv:{t:'Slide Levels',href:'/slide/#levels',n:()=>top('ktsl1-lvp')}},
     {id:'w5',name:'Word 5',tab:'Word',sk:'ka-w5',lead:'Five word games, one streak',games:()=>W,lv:{t:'LineUp Levels',href:'/lineup/levels/',n:()=>top('kll1-p')}},
+    {id:'t5',name:'Trivia 5',tab:'Trivia',sk:'ka-t5',lead:'Five trivia games, one streak',games:()=>TR},
     {id:'s5',name:'Sports 5',tab:'Sports',sk:'ka-s5',lead:'Five sports, one streak',games:()=>SP},
+    {id:'a5',name:'Arcade 5',tab:'Arcade',sk:'ka-a5',lead:'Five arcade games, one streak',games:()=>AR},
     {id:'c5',name:'Cards 5',tab:'Cards',sk:'ka-c5',lead:'Five card and dice games, one streak',games:()=>CD},
     {id:'b5',name:'Brain 5',tab:'Brain',sk:'ka-b5',lead:'Five brain games, one streak',games:()=>BR}];
   SETS.forEach(x=>{x.sub='today’s set';x.url='https://kiwisart.com/games/';});
@@ -98,7 +104,7 @@
 .d5bar.w5{background:linear-gradient(135deg,#7b61ff,#c653e0 52%,#ff5f7e)}
 .d5tab{padding:4px 6px;gap:5px;font-size:.82rem}
 .d5tab{flex-direction:column;gap:1px;min-height:46px;padding:4px 2px;font-size:.8rem;min-width:0}.d5tab i{font-size:.64rem;padding:0 7px}
-.d5.c5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#e0263c 0%,#b3261e 45%,#3d2a6b 100%)}
+.d5tabs{overflow-x:auto;scrollbar-width:none;padding:0 0 4px;-webkit-overflow-scrolling:touch}.d5tabs::-webkit-scrollbar{display:none}.d5tab{flex:1 0 56px} .d5.t5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#e0559a 0%,#b23fb8 50%,#5a4bd6 100%)} .d5bar.t5{background:linear-gradient(135deg,#e0559a,#b23fb8 50%,#5a4bd6)} .d5.a5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#ff8a3d 0%,#ef5350 50%,#a8326e 100%)} .d5bar.a5{background:linear-gradient(135deg,#ff8a3d,#ef5350 50%,#a8326e)} .d5.c5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#e0263c 0%,#b3261e 45%,#3d2a6b 100%)}
 .d5bar.c5{background:linear-gradient(135deg,#e0263c,#b3261e 45%,#3d2a6b)}
 .d5.b5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#2f7de1 0%,#3a56d8 50%,#16a3a3 100%)}
 .d5bar.b5{background:linear-gradient(135deg,#2f7de1,#3a56d8 50%,#16a3a3)}
@@ -121,7 +127,7 @@
       :`<span>${st.n?`${st.n} of 5 done`:S.lead}${o.others&&id==='d5'?` · + ${o.others} more`:''}</span><a class="btn" href="${st.next.href}">${st.n?'Next':'Play'}: ${esc(st.next.t)} ›</a>`;
     const L=S.lv,ln=L?L.n():0,lvl=L?`<a class="d5lv" href="${L.href}"><b>⭐ ${esc(L.t)}</b><span>${ln>1?'Level '+ln+' of 50':'50 levels'}</span><em>${ln>1?'Continue':'Start'} ›</em></a>`:'';
     box.innerHTML=`<div class="d5 ${id}${st.all?' all':''}"><div class="d5tabs" role="tablist" aria-label="Today’s sets">${tabs}</div><div class="d5top"><div class="d5ttl"><b>${esc(S.name)}</b><span>#${st.day+1} · ${S.sub}</span></div>${stk}</div><div class="d5prog" aria-hidden="true">${prog}</div><div class="d5g">${tiles}</div>${lvl}<div class="d5f">${foot}</div></div>`;
-    box.setAttribute('aria-label',S.name);
+    box.setAttribute('aria-label',S.name);{const on=box.querySelector('.d5tab.on'),tb=box.querySelector('.d5tabs');if(on&&tb)tb.scrollLeft=Math.max(0,on.offsetLeft-tb.clientWidth/2+on.offsetWidth/2);}
     const b=document.getElementById('d5Share');if(b)b.onclick=()=>share(state(id));
     box.querySelectorAll('[data-set]').forEach(t=>t.onclick=()=>{const v=t.getAttribute('data-set');try{sessionStorage.setItem('ka-set',v);}catch(e){}try{if(window.gtag)gtag('event','hub_set',{set:v});}catch(e){}card(box,o);});
     // a little confetti the first time the hub sees a set finished today
