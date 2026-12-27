@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T21:57:38.753Z",
+ "updated": "2026-12-27T05:54:22.152Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -14,7 +14,12 @@
    "home": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx"
   }
  },
- "errors": [],
+ "errors": [
+  "bp: 503 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2027-01-26",
+  "bp: 503 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2027-02-05",
+  "bp: 503 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2027-02-15",
+  "bp: 503 https://www.brooklynbp.nyc.gov/events/list/?ical=1&tribe-bar-date=2027-02-25"
+ ],
  "events": [
   {
    "id": "ppa:10025512-1798243200-1799625599@www.prospectpark.org",
@@ -32,81 +37,6 @@
    ],
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS17360_PPA-NYC-Mulchfest-370.jpg",
    "url": "https://www.prospectpark.org/event/holiday-tree-drop-off-in-prospect-park-4/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10001094-1798272000-1798300800@www.prospectpark.org",
-   "title": "Greenmarket at Grand Army Plaza",
-   "start": "2026-12-26T08:00:00",
-   "end": "2026-12-26T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "At what other market can you do all your food shopping, sample local wine and explore Brooklyn’s favorite park? Established in 1989, the Grand Army Plaza greenmarket is the flagship Brooklyn market. EBT/Food Stamps and…",
-   "tags": [
-    "Food",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/greenmarket-at-grand-army-plaza-2/2026-12-26/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025475-1798279200-1798285800@www.prospectpark.org",
-   "title": "Winter Holiday Clinic",
-   "start": "2026-12-26T10:00:00",
-   "end": "2026-12-26T11:50:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Make the most of your winter break with four days of skating, skill-building, and fun at the LeFrak Center at Lakeside in Prospect Park! Our Winter Holiday Break Clinic is a great opportunity for skaters to develop their…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2023/01/RS4916_photo353.jpg",
-   "url": "https://www.prospectpark.org/event/winter-holiday-clinic/2026-12-26/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025076-1798286400-1798300800@www.prospectpark.org",
-   "title": "Birds of a Feather, Count Together! A Family Winter Bird Count",
-   "start": "2026-12-26T12:00:00",
-   "end": "2026-12-26T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Who’s hiding among the bare branches? Who’s splashing in the icy waters? And whose calls can you hear on a chilly winter day? Bundle up and join Prospect Park Alliance for a fun, free birdwatching adventure as we…",
-   "tags": [
-    "Audubon Center",
-    "Birdwatching",
-    "Free",
-    "Kids"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/ce/ac/ceac86d6-0ee8-46c6-a3d4-87d7d6c960b4/backyard_birds_cyanocitta_cristata_blue_jay-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/birds-of-a-feather-count-together-a-family-winter-bird-count/2026-12-26/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025501-1798290000-1798293600@www.prospectpark.org",
-   "title": "Urban Park Rangers | Animal Tracking",
-   "start": "2026-12-26T13:00:00",
-   "end": "2026-12-26T14:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Join the Urban Park Rangers for a guided hike focused on beginner wildlife tracking and species identification. Discover how to spot and interpret the subtle clues animals leave behind — from tracks and trails to feeding…",
-   "tags": [
-    "Audubon Center",
-    "Free",
-    "Hike",
-    "Kids",
-    "Nature Programs",
-    "Urban Park Rangers"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2026/10/DSC-0202-Nature-Exploration-Kids-Week-Bx-2-21-17-mp-cropped__66904b89bf04a.jpg",
-   "url": "https://www.prospectpark.org/event/urban-park-rangers-animal-tracking/",
    "source": "ppa",
    "canceled": false
   },
