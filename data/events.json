@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:16:23.976Z",
+ "updated": "2026-12-28T11:43:12.563Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -32,76 +32,6 @@
    ],
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS17360_PPA-NYC-Mulchfest-370.jpg",
    "url": "https://www.prospectpark.org/event/holiday-tree-drop-off-in-prospect-park-4/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "permits:898942",
-   "title": "Carroll Gardens Greenmarket Sunday",
-   "start": "2026-12-27T06:00:00",
-   "end": "2026-12-27T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Carroll Street between Smith Street and Court Street",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "permits:898937",
-   "title": "Cortelyou Greenmarket Sunday",
-   "start": "2026-12-27T06:00:00",
-   "end": "2026-12-27T18:00:00",
-   "allDay": false,
-   "timesArePermitWindow": true,
-   "location": "Cortelyou Road between Rugby Road and Argyle Road",
-   "summary": "",
-   "tags": [
-    "Farmers Market"
-   ],
-   "image": null,
-   "url": "https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information/tvpp-9vvx",
-   "source": "permits",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10022392-1798362000-1798380000@www.prospectpark.org",
-   "title": "Sunday Greenmarket at Bartel-Pritchard Square",
-   "start": "2026-12-27T09:00:00",
-   "end": "2026-12-27T14:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
-   "tags": [
-    "Food",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/sunday-greenmarket-at-bartel-pritchard-square-4/2026-12-27/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025077-1798372800-1798387200@www.prospectpark.org",
-   "title": "Birds of a Feather, Count Together! A Family Winter Bird Count",
-   "start": "2026-12-27T12:00:00",
-   "end": "2026-12-27T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Who’s hiding among the bare branches? Who’s splashing in the icy waters? And whose calls can you hear on a chilly winter day? Bundle up and join Prospect Park Alliance for a fun, free birdwatching adventure as we…",
-   "tags": [
-    "Audubon Center",
-    "Birdwatching",
-    "Free",
-    "Kids"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/ce/ac/ceac86d6-0ee8-46c6-a3d4-87d7d6c960b4/backyard_birds_cyanocitta_cristata_blue_jay-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/birds-of-a-feather-count-together-a-family-winter-bird-count/2026-12-27/",
    "source": "ppa",
    "canceled": false
   },
