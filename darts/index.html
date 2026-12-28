@@ -531,7 +531,9 @@ function goHome3(){SND.stopAll();closeM('mWin');homeTiles();showHome();}
 let END=null;
 function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').textContent=o.title||'';$('wBig').textContent=o.big;$('wBadge').textContent=o.badge||'';$('wNote').textContent=o.note||'';$('wNote').hidden=!o.note;
   $('wStats').innerHTML=(o.stats||[]).map(s=>'<div class="cstat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('');
-  const posted=ls.get(G.P0+'posted-'+DAY+'-'+o.level,false);$('gp').style.display=o.canPost&&!posted&&SB_URL?'':'none';$('nm').value=getName();$('postedNote').hidden=!(o.canPost&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
+  const posted=ls.get(G.P0+'posted-'+DAY+'-'+o.level,false);$('gp').style.display=o.canPost&&!posted&&SB_URL?'':'none';
+  /* once the player has a name, post the score automatically (the same as the older games do), so a finished level is stored even while the Post box is hidden */
+  if(o.canPost&&!posted&&SB_URL&&getName()&&!o.autoPost){o.autoPost=1;const nm=cleanName(getName());if(nm)postRow(G.TABLE,{day:DAY,level:o.level,name:nm,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))}).then(r=>{if(r!=='ok')return;ls.set(G.P0+'posted-'+DAY+'-'+o.level,true);track('post_score');if(END===o){$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+nm+'.';}});}$('nm').value=getName();$('postedNote').hidden=!(o.canPost&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
   $('bWAgain').hidden=!o.again;if(o.again)$('bWAgain').textContent=o.again;const i=G.LV.findIndex(L=>L.n===o.level),nx=o.canPost?G.LV[i+1]:null;$('bNext').hidden=!nx;if(nx){$('bNext').textContent='Next: '+nx.t;$('bNext').onclick=()=>{closeM('mWin');G.open(nx.n,false);};}
   openM('mWin');}
 function bindShell(){

@@ -101,6 +101,8 @@ function showEnd(){const me=D.sc[0],bot=D.sc[1],lv=lvOf(D.lv),win=me>bot,rec=(ls
   $('wBig').textContent=me+'–'+bot;$('wRows').textContent=D.solved.filter(x=>x===1).length;$('wSq').textContent=D.claim.filter(x=>x===1).length;$('wRec').textContent=rec[0]+'–'+rec[1];
   if(win)confetti(70);
   const pk=P0+'posted-'+DAY+'-'+D.lv,posted=ls.get(pk,false);$('gp').style.display=D.mode==='daily'&&!posted&&SB_URL?'':'none';$('nm').value=getName();
+  /* once the player has a name, post the score automatically, so a finished duel is stored even while the Post box is hidden */
+  {const AP=window.__ap=window.__ap||{};if(D.mode==='daily'&&!posted&&SB_URL&&getName()&&!AP[pk]){AP[pk]=1;const nm=cleanName(getName()),d0=D;if(nm)postRow(TABLE,{day:DAY,level:D.lv,name:nm,secs:Math.max(8,D.secs||0),hints:0,pid:pid(),putts:32000-(D.sc[0]-D.sc[1]+100)}).then(r=>{if(r!=='ok'){AP[pk]=0;return;}ls.set(pk,true);track('post_score',{level:d0.lv});if(D===d0){$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+nm+'.';}});}}
   $('postedNote').hidden=!(D.mode==='daily'&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
   const i=LV.indexOf(lv);$('bNext').hidden=!(i<LV.length-1);$('bNext').textContent='Try '+(LV[i+1]||{}).t;$('bWAgain').hidden=D.mode==='daily';
   openM('mWin');}

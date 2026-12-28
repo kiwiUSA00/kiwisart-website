@@ -92,6 +92,8 @@ function showEnd(){const rows=R.done.length,best=ls.get(P0+'best',null);
   $('wBig').textContent=rows;$('wPts').textContent=R.pts;$('wUsed').textContent=R.used;$('wAvg').textContent=rows?(R.done.reduce((a,d)=>a+d.k,0)/rows).toFixed(1):'–';$('wBest').textContent=best?best.rows:'–';
   $('wMiss').textContent='Stopped on '+cur().toUpperCase()+((R.bestStk||0)>=2?' · 🔥 best streak '+R.bestStk:'');
   const posted=ls.get(P0+'posted-'+DAY,false);$('gp').style.display=R.mode==='daily'&&rows>0&&!posted&&SB_URL?'':'none';$('nm').value=getName();
+  /* once the player has a name, post the score automatically, so a finished run is stored even while the Post box is hidden */
+  {const AP=window.__ap=window.__ap||{},k='r'+DAY;if(R.mode==='daily'&&rows>0&&!posted&&SB_URL&&getName()&&!AP[k]){AP[k]=1;const nm=cleanName(getName()),r0=R;if(nm)postRow(TABLE,{day:DAY,level:'easy',name:nm,secs:Math.max(5,R.secs),hints:0,pid:pid(),putts:Math.max(0,32000-R.pts)}).then(r=>{if(r!=='ok'){AP[k]=0;return;}ls.set(P0+'posted-'+DAY,true);track('post_score');if(R===r0){$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+nm+'.';}});}}
   $('postedNote').hidden=!(R.mode==='daily'&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
   $('bSend').textContent=R.chal?'Send it back':'Send this run';$('bWAgain').hidden=R.mode==='daily';$('bWPrac').hidden=R.mode!=='daily';
   openM('mWin');}
