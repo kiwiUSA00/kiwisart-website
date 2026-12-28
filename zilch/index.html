@@ -582,7 +582,7 @@ function roll3d(vals,done){if(!init3d()){done();return;}size3d();ensureDice(vals
     for(const o of st){const t=Math.max(0,Math.min(1,(now-t0-o.d)/dur));if(t<1)all=false;const e=1-Math.pow(1-t,3);
       const x=o.from[0]+(o.end[0]-o.from[0])*e,z=o.from[2]+(o.end[2]-o.from[2])*e,b=Math.abs(Math.sin(t*Math.PI*2.5))*(1-t)*1.4;
       o.m.position.set(x,0.5+b+(1-t)*1.2,z);
-      if(t<0.72){o.m.rotation.set(o.spin[0]*t*3,o.spin[1]*t*3,o.spin[2]*t*3);o.qs=o.m.quaternion.clone();}else{o.m.quaternion.slerpQuaternions(o.qs,o.q,(t-0.72)/0.28);}}
+      if(t<0.72){o.m.rotation.set(o.spin[0]*t*3,o.spin[1]*t*3,o.spin[2]*t*3);o.qs=o.m.quaternion.clone();}else{if(!o.qs)o.qs=o.m.quaternion.clone();/* a slow first frame can land here before the spin has run */o.m.quaternion.slerpQuaternions(o.qs,o.q,(t-0.72)/0.28);}}
     if(!all)requestAnimationFrame(tick);else{D3.anim=false;D3.dirty=true;done();}};requestAnimationFrame(tick);}
 window.addEventListener('resize',()=>{if(D3.on)D3.dirty=true;});
 
