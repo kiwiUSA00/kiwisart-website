@@ -7,7 +7,7 @@ const SG=(()=>{
   const LV=['easy','medium','hard','insane'],HZ=60,G=10,R0=[-.3,4.2],BR=.3,FT=3.2808,
     MAT={stone:{d:2.3,f:.72,r:.04},wood:{d:.75,f:.58,r:.08},crown:{d:1.0,f:.65,r:.05},ball:{d:6,f:.55,r:.1}},
     CFG={easy:{t:'Easy',crowns:2,shots:6,walls:0,wind:0,guide:1,tall:0},medium:{t:'Medium',crowns:3,shots:6,walls:1,wind:0,guide:.62,tall:1},
-      hard:{t:'Hard',crowns:4,shots:5,walls:1,wind:.7,guide:.4,tall:1},insane:{t:'Expert',crowns:5,shots:5,walls:2,wind:1.2,guide:.24,tall:2}};
+      hard:{t:'Hard',crowns:4,shots:5,walls:1,wind:.7,guide:.4,tall:1},insane:{t:'Insane',crowns:5,shots:5,walls:2,wind:1.2,guide:.24,tall:2}};
   const speed=p=>6+p*.085,A0=8,A1=78;
   /* ---- building the castle: a list of parts {k:'stone'|'wood'|'crown',x,y,w,h} resting on each other ---- */
   function modules(R,C){

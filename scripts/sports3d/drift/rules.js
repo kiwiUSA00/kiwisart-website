@@ -5,7 +5,7 @@ const DR=(()=>{
   const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
   const LV=['easy','medium','hard','insane'],HZ=120,GR=9.81,M=1150,IZ=1500,A=1.2,B=1.4,WB=A+B,CGH=.5,FMAX=7400,PWR=175000,VTOP=62,DS=2,RUNOFF=8,
     CFG={easy:{t:'Easy',len:400,w:12.5,mu:1.06,n:8,amp:.2,skill:.5,tries:3},medium:{t:'Medium',len:500,w:11.5,mu:1.02,n:10,amp:.3,skill:.57,tries:3},
-      hard:{t:'Hard',len:620,w:10.5,mu:1.0,n:12,amp:.38,skill:.63,tries:3},insane:{t:'Expert',len:680,w:10,mu:.8,n:13,amp:.42,skill:.68,tries:3,wet:1}};
+      hard:{t:'Hard',len:620,w:10.5,mu:1.0,n:12,amp:.38,skill:.63,tries:3},insane:{t:'Insane',len:680,w:10,mu:.8,n:13,amp:.42,skill:.68,tries:3,wet:1}};
   const wrap=(i,n)=>((i%n)+n)%n,clamp=(v,a,b)=>v<a?a:v>b?b:v;
   /* ---- the circuit: a closed loop through points set around an oval ---- */
   function loop(R,C,salt){const n=C.n,cp=[],ea=1.25+R()*.35,rot=R()*Math.PI*2;let prev=1;

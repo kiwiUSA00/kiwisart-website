@@ -5,7 +5,7 @@
 const BP=(()=>{
   const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
   const LV=['easy','medium','hard','insane'],N=5,PTS=[30,20,10],NAMES=['Tight','Fair','Wide'],
-    CFG={easy:{t:'Easy',pct:[10,25,50],yrs:[5,20,60]},medium:{t:'Medium',pct:[7,20,40],yrs:[4,15,50]},hard:{t:'Hard',pct:[5,15,30],yrs:[3,10,35]},insane:{t:'Expert',pct:[3,10,25],yrs:[2,7,25]}};
+    CFG={easy:{t:'Easy',pct:[10,25,50],yrs:[5,20,60]},medium:{t:'Medium',pct:[7,20,40],yrs:[4,15,50]},hard:{t:'Hard',pct:[5,15,30],yrs:[3,10,35]},insane:{t:'Insane',pct:[3,10,25],yrs:[2,7,25]}};
   const FACTS=__FACTS__,CITIES=__CITIES__,COUNTRIES=__COUNTRIES__,H=FACTS.length,RAD=Math.PI/180;
   const PERM=(()=>{const R=rng(771177),p=FACTS.map((_,i)=>i);for(let i=H-1;i>0;i--){const j=Math.floor(R()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;})();
   const miles=(a,b,c,d)=>{const dl=(c-a)*RAD,dn=(d-b)*RAD,h=Math.sin(dl/2)**2+Math.cos(a*RAD)*Math.cos(c*RAD)*Math.sin(dn/2)**2;return 3958.8*2*Math.asin(Math.min(1,Math.sqrt(h)));};

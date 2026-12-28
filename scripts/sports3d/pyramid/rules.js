@@ -2,7 +2,7 @@
    A pyramid card is free once both cards resting on it have gone. Every deal is checked by a solver, so it can always be cleared. */
 const PY=(()=>{
   const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
-  const CFG={easy:{t:'Easy',pass:3,spare:1},medium:{t:'Medium',pass:3,spare:0},hard:{t:'Hard',pass:2,spare:0},insane:{t:'Expert',pass:1,spare:0}};
+  const CFG={easy:{t:'Easy',pass:3,spare:1},medium:{t:'Medium',pass:3,spare:0},hard:{t:'Hard',pass:2,spare:0},insane:{t:'Insane',pass:1,spare:0}};
   const val=c=>c%13+1,suit=c=>Math.floor(c/13),RK='A23456789TJQK',lab=c=>{const r=RK[c%13];return r==='T'?'10':r;};
   const ROW=[],COL=[];for(let r=0;r<7;r++)for(let c=0;c<=r;c++){ROW.push(r);COL.push(c);}
   const kid=i=>{const r=ROW[i];return r===6?null:[(r+1)*(r+2)/2+COL[i],(r+1)*(r+2)/2+COL[i]+1];};

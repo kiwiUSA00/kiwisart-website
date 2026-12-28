@@ -292,6 +292,8 @@ body:not(.welcoming) .welcome{display:none}
 <style>.skwrap.sk3{width:fit-content;margin-left:50%;margin-right:0;transform:translateX(-50%)}.skctl{gap:5px;width:min(100% - 10px,480px)}.skfdesc{display:none!important}body:has(.skwrap.sk3) .sklenrow{display:none!important}.skrow>span{display:none}.skseg button{padding:7px 2px;font-size:.84rem}.skbowl .btn.go{flex:none;padding:7px 14px;font-size:.9rem;margin:0}.skstats{margin:2px 0!important}.skteam{margin:2px auto!important}.status.skout{min-height:1.3em;margin:3px 0 2px}.skovers{margin-top:2px}#sksafe{position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden}.skbar,.skstats,.skteam{margin-top:2px!important;margin-bottom:2px!important}@media(max-height:660px){.skteam{display:none!important}.skstats{font-size:.8rem}}</style>
 <style>.sksnd{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:14px;line-height:1;padding:0;cursor:pointer;z-index:4}</style>
 <style>/*kshort1: tighter chrome on short phone screens*/@media (max-height:680px) and (max-width:520px){.wrap{padding-top:8px!important;padding-bottom:8px!important}.top{margin-bottom:0!important}.top .umb{display:none!important}.bar{margin:4px 0!important}.play{padding-top:0!important;padding-bottom:0!important}.status{margin-top:4px!important;margin-bottom:4px!important}}</style>
+<style>/*kfit1: no blank overhang under the game on phone screens*/@media (max-height:800px) and (max-width:520px){.wrap{padding-bottom:10px!important}}</style>
+<style>/*kshort3: on short phone screens the two header buttons sit side by side and step-by-step strips lose their dots row*/@media (max-height:680px) and (max-width:520px){.top{grid-template-columns:34px minmax(0,1fr) auto!important}.top>div:last-child{display:flex!important;flex-direction:row!important;gap:6px!important;align-items:center!important}.steps ol{display:none!important}.pnote{display:none!important}.wrap{padding-bottom:0!important}.klbar{padding:4px 8px!important;font-size:.74rem!important;line-height:1.22!important;min-height:0!important}.klbar span{font-size:inherit!important;line-height:inherit!important}}</style>
 </head>
 <body class="welcoming">
 <section class="welcome" id="home" aria-label="Welcome">
@@ -1022,7 +1024,7 @@ const tlOf=st=>st.balls.map(x=>x.out).join('');
 const myCodes=()=>ls.get(P0+'mycodes',[]);
 async function fetchRun(code){const r=await sb(`${RUNS}?select=code,day,name,balls,secs,tl,level&code=eq.${encodeURIComponent(code)}`);if(!r.ok)throw 0;const j=await r.json();return j[0]||null;}
 async function uploadRun(name){if(!S||S.prac||S.st!=='done'||!lbOn())return null;if(S.runCode)return S.runCode;
-  const code=mkCode(),body={code,day:DAY,level:S.lv.n,name,balls:S.balls.length,secs:Math.max(5,Math.round(S.tot)),tl:tlOf(S),vs:S.duel&&S.duel.code||S.race&&S.race.code||null,pid:pid()};
+  const code=mkCode(),body={code,day:DAY,level:S.lv.n,name,balls:S.balls.length,secs:Math.max(5,S.balls.length,Math.round(S.tot)),tl:tlOf(S),vs:S.duel&&S.duel.code||S.race&&S.race.code||null,pid:pid()};
   try{const r=await sb(RUNS,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify(body)});if(!r.ok)return null;}catch(e){return null;}
   S.runCode=code;save();const m=myCodes();m.push(code);ls.set(P0+'mycodes',m.slice(-40));return code;}
 function autoRun(){const n=getName();if(n)uploadRun(n).then(()=>{duelCard();if(S&&S.race)raceRows(S.race.code,true).then(()=>duelCard());});}

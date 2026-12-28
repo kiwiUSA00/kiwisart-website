@@ -6,7 +6,7 @@ const PK=(()=>{
   const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
   const LV=['easy','medium','hard','insane'],HZ=120,BW=9,BH=13.4,BR=.2,PR=.11,NS=7,SW=BW/NS,SLOT_H=1.25,DROP_Y=12.7,XMAX=3.8,GOLD=40,
     CFG={easy:{t:'Easy',target:1800,balls:5,gaps:0,bump:0,spin:0,gold:5,see:6},medium:{t:'Medium',target:2000,balls:5,gaps:6,bump:2,spin:0,gold:6,see:3},
-      hard:{t:'Hard',target:2200,balls:5,gaps:8,bump:2,spin:1,gold:6,see:2},insane:{t:'Expert',target:2400,balls:5,gaps:10,bump:3,spin:2,gold:7,see:1}};
+      hard:{t:'Hard',target:2200,balls:5,gaps:8,bump:2,spin:1,gold:6,see:2},insane:{t:'Insane',target:2400,balls:5,gaps:10,bump:3,spin:2,gold:7,see:1}};
   const snap=x=>Math.max(-XMAX,Math.min(XMAX,Math.round(x*20)/20));
   function day(seed,lv){const C=CFG[lv],R=rng(seed*71+LV.indexOf(lv)*4409+11),pegs=[];
     for(let r=0;r<10;r++){const y=10.9-r*.92,odd=r%2,n=odd?7:8;for(let c=0;c<n;c++){const x=(c-(n-1)/2)*1.0;pegs.push({x,y,r:PR,row:r});}}

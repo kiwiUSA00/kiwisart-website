@@ -507,7 +507,7 @@ GAMES['timeline'] = dict(dir='timeline', path='timeline/', name='Timeline', img=
     ctl='<div class="olnote">Oldest at the top. Scroll the line if it runs off the card.</div>',
     howtitle='Put history in order',
     steps=[('🕰️', 'One event <b>starts the line</b>, with its year showing'), ('👆', 'For each new event, <b>tap the gap</b> where it belongs: before, between or after'), ('✅', 'Right: it <b>slots in and shows its year</b>, which helps with the next one'), ('✕', 'Wrong: it goes to its true place and you take a <b>strike</b>. Three strikes end the round'), ('🏆', '<b>10 points</b> for each one right, and <b>20 more</b> for no strikes')],
-    chips=['Harder levels put events closer together', 'Expert events can be one year apart', 'No two events in a round share a year', 'Same events for everyone', 'No clock: take your time'])
+    chips=['Harder levels put events closer together', 'Insane events can be one year apart', 'No two events in a round share a year', 'Same events for everyone', 'No clock: take your time'])
 
 GAMES['ballpark'] = dict(dir='ballpark', path='ballpark/', name='Ballpark', img='ballpark.jpg?v=1', kind='Free Daily Number Guessing Game',
     seo='Ballpark – Free Daily Estimation Game', tag='Guess the number. Bet on how sure you are.', og='How far? How many? What year? Five a day.',
@@ -538,7 +538,7 @@ GAMES['globe'] = dict(dir='globe', path='globe/', name='Globe', img='globe.jpg?v
     ctl='<div class="glpad"><button type="button" class="g3btn" id="bView">🌍 Whole Earth</button><button type="button" class="g3btn go" id="bLock">📍 Lock in pin</button></div>',
     howtitle='Find it on the Earth',
     steps=[('🌍', '<b>Drag to spin</b> the Earth. <b>Pinch</b> or use + and − to zoom. It sharpens as you go in'), ('📍', '<b>Tap to drop your pin</b> where you think the place is. Tap again to move it'), ('🔒', '<b>Lock it in</b> to see the true spot and how many miles off you were'), ('🎯', 'Within 20 miles is a <b>bullseye, 1,000 points</b>. Points fall away with distance'), ('🏆', 'Five places a day, <b>5,000 points</b> to play for')],
-    chips=['No country names on the map until you lock in', 'Expert shows no borders at all', 'Zoom right in: roads, towns and built-up areas appear', 'Same five places for everyone', 'No clock: take your time', 'Keys: arrows spin, + and − zoom, Enter locks'])
+    chips=['No country names on the map until you lock in', 'Insane shows no borders at all', 'Zoom right in: roads, towns and built-up areas appear', 'Same five places for everyone', 'No clock: take your time', 'Keys: arrows spin, + and − zoom, Enter locks'])
 
 GAMES['outlier'] = dict(dir='outlier', path='outlier/', name='Outlier', img='outlier.jpg?v=1', kind='Free Daily Trivia Game Where Rare Answers Win',
     seo='Outlier – Free Daily Trivia Game Where Rare Answers Win', tag='Five prompts. The less obvious, the better.', og='The obvious answer is banned. How far out can you go?',
@@ -570,7 +570,7 @@ GAMES['cipher'] = dict(dir='cipher', path='cipher/', name='Cipher', img='cipher.
     ctl='<div class="cikb" id="ciKb" aria-label="Letter keys"></div><div class="hvrow"><button type="button" id="bHint">💡 Reveal letter</button><button type="button" id="bCheck">✓ Check</button><button type="button" id="bQuit">Give up</button></div>',
     howtitle='Crack the code',
     steps=[('🔐', 'Every letter of the saying has been <b>swapped for another</b>. The small letter under each cell is the code'), ('👆', '<b>Tap a cell, then a key</b>. Every cell with the same code letter fills in at once'), ('🔁', 'A code letter <b>always means the same real letter</b>, and no letter stands for itself'), ('🔎', 'Start with <b>one-letter words</b> (A or I), then short ones like THE, AND, OF, TO'), ('💡', '<b>Reveal letter</b> gives the picked cell away and adds 3 to your penalty')],
-    chips=['Easy and Medium flag a wrong letter at once', 'Hard and Expert stay silent; Check shows what is wrong', 'A mistake adds 1, a check 2, a reveal 3', 'Lowest penalty, then fastest time, ranks best', 'You can type on a keyboard too', 'Same code for everyone'])
+    chips=['Easy and Medium flag a wrong letter at once', 'Hard and Insane stay silent; Check shows what is wrong', 'A mistake adds 1, a check 2, a reveal 3', 'Lowest penalty, then fastest time, ranks best', 'You can type on a keyboard too', 'Same code for everyone'])
 
 GAMES['pyramid'] = dict(dir='pyramid', path='pyramid/', name='Pyramid', img='pyramid.jpg?v=1', kind='Free Daily Pyramid Solitaire in 3D',
     seo='Pyramid – Free Daily Pyramid Solitaire in 3D', tag='Pair cards to 13. Clear the pyramid.', og='The same deal for everyone, every day.',

@@ -9,7 +9,7 @@ const SE=(()=>{
     TYPES={crate:{w:1,h:1,mat:'wood',name:'Wooden crate'},plank:{w:1.9,h:.36,mat:'wood',name:'Timber plank'},slab:{w:1.7,h:.5,mat:'conc',name:'Concrete slab'},block:{w:1.1,h:.72,mat:'conc',name:'Concrete block'},
       beam:{w:2.4,h:.36,mat:'steel',name:'Steel beam'},pipe:{r:.42,mat:'steel',name:'Steel pipe'},wedge:{w:1.2,h:.72,mat:'conc',tri:1,name:'Concrete wedge'}},
     CFG={easy:{t:'Easy',n:9,base:4.4,sway:0,wind:0,k:.9,mix:{crate:3,plank:2,slab:3,block:3}},medium:{t:'Medium',n:11,base:3.6,sway:.1,wind:.1,k:1.0,mix:{crate:3,plank:2,slab:3,block:3,beam:2}},
-      hard:{t:'Hard',n:12,base:3.0,sway:.2,wind:.18,k:1.06,mix:{crate:3,plank:2,slab:2,block:3,beam:2,pipe:1}},insane:{t:'Expert',n:13,base:2.5,sway:.32,wind:.26,k:1.1,mix:{crate:3,plank:2,slab:2,block:3,beam:2,pipe:1,wedge:1.5}}};
+      hard:{t:'Hard',n:12,base:3.0,sway:.2,wind:.18,k:1.06,mix:{crate:3,plank:2,slab:2,block:3,beam:2,pipe:1}},insane:{t:'Insane',n:13,base:2.5,sway:.32,wind:.26,k:1.1,mix:{crate:3,plank:2,slab:2,block:3,beam:2,pipe:1,wedge:1.5}}};
   function day(seed,lv){const C=CFG[lv],R=rng(seed*61+LV.indexOf(lv)*3571+7),keys=Object.keys(C.mix),tot=keys.reduce((n,k)=>n+C.mix[k],0),ps=[];let pipes=0;
     for(let i=0;i<C.n;i++){let t;for(let tr=0;tr<30;tr++){let x=R()*tot;t=keys[0];for(const k of keys){if(x<C.mix[k]){t=k;break;}x-=C.mix[k];}if(i===0&&t!=='slab'&&t!=='block')continue;if(t==='pipe'&&(pipes>=2||i<2))continue;if(i>0&&ps[i-1]===t&&R()<.6)continue;break;}if(t==='pipe')pipes++;ps.push(t);}
     /* the target: the height of every usable block laid flat, times a factor that rises with the level, so harder levels need some blocks stood on end */
