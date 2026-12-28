@@ -71,37 +71,70 @@
     '.kaN input{width:100%;box-sizing:border-box;font:800 1.1rem system-ui;letter-spacing:.15em;text-transform:uppercase;padding:10px 12px;border:2px solid #141414;border-radius:12px;margin:0 0 8px;background:#fff;color:#141414}'+
     '.kaN .r{display:flex;gap:8px}.kaN button{flex:1;min-height:44px;border-radius:999px;border:2px solid #141414;font:800 .92rem system-ui;cursor:pointer;background:#fff;color:#141414}'+
     '.kaN button.y{background:#ffd23f}.kaN .e{min-height:1.2em;font-size:.85rem;color:#b3261e;font-weight:700;margin:0 0 6px}';
+  var takenP = null;
+  function esc1(t){ return String(t).replace(/[&<>"]/g, ''); }
+  function putName(n){ try { localStorage.setItem('hd-name', n); } catch(e){}
+    document.querySelectorAll('#nm,#lbName,#gpName').forEach(function(i){ i.value = n; });
+    try { window.dispatchEvent(new CustomEvent('ka-name', { detail: n })); } catch(e){} }
+  /* A post was refused because the name belongs to someone else. Let the player pick a new name (or link this
+     device with their player code) right here. Resolves to the name to use, or '' if they close it. */
   function show(name){
-    if (document.querySelector('.kaN')) return;
-    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    var d = document.createElement('div'); d.className = 'kaN'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-    d.innerHTML = '<div class="b"><h3>That name is taken</h3><p>' + (name ? '“' + name.replace(/[&<>]/g, '') + '” ' : 'This name ') +
-      'belongs to another player. Pick a different name, or if it’s you on another device, enter your player code. Your code is under the 👤 button on the games page, on a device you’ve played on.</p>' +
-      '<input id="kaNc" maxlength="8" placeholder="Player code" autocomplete="off" aria-label="Player code"><div class="e" id="kaNe"></div>' +
-      '<div class="r"><button type="button" id="kaNx">Pick another name</button><button type="button" class="y" id="kaNy">Use code</button></div></div>';
-    document.body.appendChild(d);
-    function close(){ d.remove(); var i = document.getElementById('nm') || document.getElementById('lbName'); if (i) { try { i.focus(); i.select(); } catch(e){} } }
-    d.querySelector('#kaNx').onclick = close;
-    d.addEventListener('click', function(e){ if (e.target === d) close(); });
-    d.querySelector('#kaNy').onclick = function(){
-      var c = d.querySelector('#kaNc').value.trim(), e = d.querySelector('#kaNe'); if (!c) { e.textContent = 'Type your player code'; return; }
-      this.disabled = true; var b = this;
-      window.kaPlayer.link(c).then(function(n){
-        document.querySelectorAll('#nm,#lbName').forEach(function(i){ i.value = n; });
-        d.querySelector('.b').innerHTML = '<h3>You’re ' + String(n).replace(/[&<>]/g, '') + ' on this device</h3><p>This device now shares your name and leaderboard points. Post your score again.</p><div class="r"><button type="button" class="y">OK</button></div>';
-        d.querySelector('button').onclick = function(){ d.remove(); };
-      }).catch(function(err){ e.textContent = err.message; b.disabled = false; });
-    };
+    if (takenP) return takenP;
+    takenP = new Promise(function(done){
+      var st = document.createElement('style'); st.textContent = css + '.kaN input.nm{letter-spacing:0;text-transform:none}.kaN .or{margin:10px 0 6px;font-size:.82rem;font-weight:700;color:#555}.kaN .x{display:block;margin:8px auto 0;background:none;border:0;min-height:0;font:700 .82rem system-ui;color:#555;text-decoration:underline;flex:none}'; document.head.appendChild(st);
+      var d = document.createElement('div'); d.className = 'kaN'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+      d.innerHTML = '<div class="b"><h3>That name is taken</h3><p>' + (name ? '“' + esc1(name) + '” ' : 'This name ') +
+        'belongs to another player. Pick a different name and your result posts right away.</p>' +
+        '<input class="nm" id="kaNn" maxlength="16" placeholder="New name" autocomplete="off" aria-label="New name"><div class="e" id="kaNe"></div>' +
+        '<div class="r"><button type="button" class="y" id="kaNx">Use this name</button></div>' +
+        '<p class="or">Is it you on another device? Enter your player code. It is under the 👤 button on the games page.</p>' +
+        '<input id="kaNc" maxlength="8" placeholder="Player code" autocomplete="off" aria-label="Player code"><div class="e" id="kaNe2"></div>' +
+        '<div class="r"><button type="button" id="kaNy">Use code</button></div><button type="button" class="x" id="kaNq">Not now</button></div>';
+      document.body.appendChild(d);
+      function fin(n){ d.remove(); takenP = null; done(n || ''); }
+      var inp = d.querySelector('#kaNn');
+      /* offer the name this device already owns if it differs, else a fresh random one */
+      window.kaPlayer.me().then(function(p){ var n = p && p.name; if (n && String(n).toLowerCase() !== String(name || '').toLowerCase()) return n; return window.kaPlayer.suggest(); })
+        .then(function(n){ if (n && !inp.value) inp.value = String(n).slice(0,16); }).catch(function(){});
+      d.querySelector('#kaNx').onclick = function(){
+        var n = inp.value.replace(/\s+/g, ' ').trim(), e = d.querySelector('#kaNe'), b = this; if (!n) { e.textContent = 'Type a name'; return; }
+        b.disabled = true;
+        window.kaPlayer.set(n).then(function(got){ got = String(got || n).slice(0,16); putName(got); fin(got); })
+          .catch(function(err){ e.textContent = err.message; b.disabled = false; });
+      };
+      inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') d.querySelector('#kaNx').click(); });
+      d.querySelector('#kaNq').onclick = function(){ fin(''); };
+      d.addEventListener('click', function(e){ if (e.target === d) fin(''); });
+      d.querySelector('#kaNy').onclick = function(){
+        var c = d.querySelector('#kaNc').value.trim(), e = d.querySelector('#kaNe2'); if (!c) { e.textContent = 'Type your player code'; return; }
+        this.disabled = true; var b = this;
+        window.kaPlayer.link(c).then(function(n){ putName(n); fin(n); }).catch(function(err){ e.textContent = err.message; b.disabled = false; });
+      };
+    });
+    return takenP;
   }
   window.kaNameTaken = show;
+  /* Every post to a table goes through here. If it is refused with "Name taken", ask for a new name and send the
+     same post again with it, so the game sees one answer and carries on as normal. */
   window.fetch = function(input, init){
     var p = realFetch(input, init);
     try {
       var url = typeof input === 'string' ? input : (input && input.url) || '', m = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
       if (m === 'POST' && url.indexOf('/rest/v1/') > -1 && url.indexOf('/rpc/') < 0) {
-        p.then(function(r){ if (r.status >= 400 && r.status < 500 && r.status !== 409) r.clone().json().then(function(j){
-          var msg = j && j.message || ''; if (msg.indexOf('Name taken') === 0) { var mm = msg.match(/"([^"]+)"/); show(mm ? mm[1] : ''); }
-        }).catch(function(){}); }).catch(function(){});
+        return p.then(function(r){
+          if (!(r.status >= 400 && r.status < 500 && r.status !== 409)) return r;
+          return r.clone().json().then(function(j){
+            var msg = j && j.message || ''; if (msg.indexOf('Name taken') !== 0) return r;
+            var mm = msg.match(/"([^"]+)"/);
+            return show(mm ? mm[1] : '').then(function(n){
+              if (!n || typeof input !== 'string' || !init || typeof init.body !== 'string') return r;
+              var b; try { b = JSON.parse(init.body); } catch(e){ return r; }
+              if (!b || typeof b !== 'object' || Array.isArray(b) || !('name' in b)) return r;
+              b.name = n; var i2 = {}; for (var k in init) i2[k] = init[k]; i2.body = JSON.stringify(b);
+              return window.fetch(input, i2);
+            });
+          }).catch(function(){ return r; });
+        });
       }
     } catch(e){}
     return p;
