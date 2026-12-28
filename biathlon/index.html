@@ -528,18 +528,22 @@ function gl3ok(){try{const c=document.createElement('canvas');return !!(window.T
 function goHome3(){SND.stopAll();closeM('mWin');homeTiles();showHome();}
 /* o: {eyebrow,title,big,badge,stats:[[value,label]],note,level,putts,secs,canPost} */
 let END=null;
+/* the score service refuses a time under these (seconds), so a very quick finish is sent as the least it accepts */
+const MINSECS={easy:5,medium:5,hard:6,insane:8};
 function endCard(o){END=o;$('wEyebrow').textContent=o.eyebrow||'';$('wTitle').textContent=o.title||'';$('wBig').textContent=o.big;$('wBadge').textContent=o.badge||'';$('wNote').textContent=o.note||'';$('wNote').hidden=!o.note;
   $('wStats').innerHTML=(o.stats||[]).map(s=>'<div class="cstat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('');
   const posted=ls.get(G.P0+'posted-'+DAY+'-'+o.level,false);$('gp').style.display=o.canPost&&!posted&&SB_URL?'':'none';
   /* once the player has a name, post the score automatically (the same as the older games do), so a finished level is stored even while the Post box is hidden */
-  if(o.canPost&&!posted&&SB_URL&&getName()&&!o.autoPost){o.autoPost=1;const nm=cleanName(getName());if(nm)postRow(G.TABLE,{day:DAY,level:o.level,name:nm,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))}).then(r=>{if(r!=='ok')return;ls.set(G.P0+'posted-'+DAY+'-'+o.level,true);track('post_score');if(END===o){$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+nm+'.';}});}$('nm').value=getName();$('postedNote').hidden=!(o.canPost&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
+  if(o.canPost&&!posted&&SB_URL&&!o.autoPost){o.autoPost=1;const send=n=>{const nm=cleanName(n||'');if(!nm)return;postRow(G.TABLE,{day:DAY,level:o.level,name:nm,secs:Math.max(MINSECS[o.level]||8,Math.round(o.secs||0)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))}).then(r=>{if(r!=='ok')return;ls.set(G.P0+'posted-'+DAY+'-'+o.level,true);track('post_score');if(END===o){$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+nm+'.';}});};
+    /* no name yet (the first request for one failed, say offline at the time): ask again now, then post */
+    if(getName())send(getName());else if(window.kaEnsureName)window.kaEnsureName().then(send).catch(()=>{});}$('nm').value=getName();$('postedNote').hidden=!(o.canPost&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
   $('bWAgain').hidden=!o.again;if(o.again)$('bWAgain').textContent=o.again;const i=G.LV.findIndex(L=>L.n===o.level),nx=o.canPost?G.LV[i+1]:null;$('bNext').hidden=!nx;if(nx){$('bNext').textContent='Next: '+nx.t;$('bNext').onclick=()=>{closeM('mWin');G.open(nx.n,false);};}
   openM('mWin');}
 function bindShell(){
   {const o=G.open;G.open=function(){if(!gl3ok()){toast('This game needs 3D graphics, which this browser could not start. Try another browser or device.',4200);return;}return o.apply(this,arguments);};if(G.again){const a2=G.again;G.again=function(){if(!gl3ok())return;return a2.apply(this,arguments);};}}
   {const b=$('bSnd');if(b){const show=()=>{b.textContent=SND.on?'🔊':'🔇';b.setAttribute('aria-pressed',SND.on?'true':'false');};show();b.onclick=e=>{e.stopPropagation();SND.set(!SND.on);show();if(SND.on)SND.tone({f:660,d:.12,g:.15});};b.addEventListener('pointerdown',e=>e.stopPropagation());}}
   $('bPost').onclick=async function(){const o=END;if(!o)return;const name=cleanName($('nm').value);if(!name){toast('Type a name first');return;}setName(name);this.disabled=true;
-    const r=await postRow(G.TABLE,{day:DAY,level:o.level,name,secs:Math.max(5,Math.round(o.secs||5)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))});
+    const r=await postRow(G.TABLE,{day:DAY,level:o.level,name,secs:Math.max(MINSECS[o.level]||8,Math.round(o.secs||0)),hints:0,pid:pid(),putts:Math.max(0,Math.min(32000,Math.round(o.putts)))});
     if(r==='ok'){ls.set(G.P0+'posted-'+DAY+'-'+o.level,true);$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+name+'.';track('post_score');}
     else toast(r==='offline'?'Offline – try again later':r&&r!=='fail'?'Could not post: '+r:'Could not post right now',2600);this.disabled=false;};
   let lbLv='easy';const openLb=async lv=>{lbLv=lv||lbLv;openM('mLb');$('lbLv').innerHTML=G.LV.map(L=>'<button type="button" class="'+(L.n===lbLv?'on':'')+'" data-l="'+L.n+'">'+esc(L.t)+'</button>').join('');$('lbLv').querySelectorAll('button').forEach(b=>b.onclick=()=>openLb(b.dataset.l));

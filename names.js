@@ -28,9 +28,11 @@
     return namePending; };
   /* Hand out the random name on the first real tap or key press (not on page load), so crawlers that only
      load pages don't create players. Anyone who plays has a name long before they finish. */
-  (function(){ var done = false; function go(){ if (done) return; done = true;
+  (function(){ var done = false, tries = 0; function listen(){ ['pointerdown','touchstart','keydown'].forEach(function(t){ window.addEventListener(t, go, true); }); }
+    function go(){ if (done) return; done = true;
       ['pointerdown','touchstart','keydown'].forEach(function(t){ window.removeEventListener(t, go, true); });
-      window.kaEnsureName(); }
+      /* if the name could not be fetched (offline, or the service was slow), try again on a later tap, a few times */
+      window.kaEnsureName().then(function(nm){ if (!nm && ++tries < 6) setTimeout(function(){ done = false; listen(); }, 4000); }); }
     if (getName()) return;
     ['pointerdown','touchstart','keydown'].forEach(function(t){ window.addEventListener(t, go, true); }); })();
   /* Asked for a name (challenge links): use the player's name; only if that fails (offline) ask. Resolves to '' if cancelled. */
