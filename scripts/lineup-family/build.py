@@ -144,7 +144,7 @@ RUN = dict(path='lineuprun/', name='LineUp Run', js='run.js', img='lineuprun.jpg
     <a class="btn mkbtn" href="/lineupduel/">⚔️ LineUp Duel</a><button class="btn" id="bWHome" type="button">Home</button></div>
   <div class="ad" id="ad3"></div></div></div>''' + LB)
 
-DUEL = dict(path='lineupduel/', name='LineUp Duel', js='duel.js', img='lineupduel.jpg?v=1', kind='Free Word Duel Game vs a Bot',
+DUEL = dict(path='lineupduel/', name='LineUp Duel', js='duel.js+duel-chal-a.js+../sports3d/chal.js+duel-chal-b.js', img='lineupduel.jpg?v=1', kind='Free Word Duel Game vs a Bot',
     seo='LineUp Duel – Free Word Duel Game vs a Bot', tag='Find the greens. Beat the bot.', og='A new duel every day.',
     desc='Take turns with a bot on one hidden word grid. Every green square you find is yours, and solving a row scores three more. A new duel every day. Free, no sign-up.',
     about='A new duel every day at three bot levels, or take turns with a friend on the same rules. Free, no sign-up.',

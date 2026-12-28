@@ -96,6 +96,7 @@ def page(g):
 (function(){{
 {rd(LF, 'core.js')}
 {rd(HERE, 'shell.js')}
+{rd(HERE, 'chal.js')}
 {rd(HERE, g['dir'], 'rules.js')}
 {rd(HERE, g['dir'], 'ui.js')}
 }})();
