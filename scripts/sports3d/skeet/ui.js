@@ -11,7 +11,7 @@ const secs=()=>Math.round(S.t+(Date.now()-S.t0)/1000),flat=a=>[].concat.apply([]
 function save(){if(S.prac||S.st!=='play')return;ls.set(keyOf(S.lv),{st:'play',res:S.res,hits:flat(S.res).filter(Boolean).length,t:secs()});}
 function openLevel(lv,prac){tok++;const seed=prac?newSeed()%100000+500:20261206+DAY,sv=prac?null:savedOf(lv),D=SK.day(seed,lv);
   S={lv,prac:!!prac,seed,D,st:sv&&sv.st==='done'?'done':'play',res:[],t:0,t0:Date.now(),sv,lt:0,sh:0,shots:0};
-  if(sv&&sv.res){S.res=sv.res.slice(0,D.launches.length);S.t=sv.t||0;S.shots=sv.shots||0;}
+  if(sv&&(Array.isArray(sv.res)||Array.isArray(sv.rows))){S.res=(Array.isArray(sv.res)?sv.res:sv.rows).slice(0,D.launches.length);S.t=sv.t||0;S.shots=sv.shots||0;}/* a finished level stores its win/tie/loss letter in res and the shot rows in rows */
   ph='idle';live=[];ax.x=.5;ax.y=.42;$('dayChip').textContent=(prac?'Practice · ':'')+D.C.t+(prac?'':' · #'+(DAY+1));showGame();scene();hud();card();firstHow(G.P0);
   if(S.st==='done'){ph='over';setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);return;}
   if(!S.res.length)say('Beat '+D.rival.name+'’s '+D.rival.score+' of '+D.total+'. Press Pull, then drag to aim.');ready();}
