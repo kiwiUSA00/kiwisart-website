@@ -69,6 +69,9 @@
 .kaFin .kaFinRow{margin:0!important;gap:6px}
 .kaFin .kaFinRow button{flex-direction:row;justify-content:center;gap:6px;padding:6px 4px;border-radius:12px;font-size:.8rem;min-height:36px}
 .kaFin .kaFinRow button i{font-size:1rem}
+.kaFin .kaFinRow button{gap:4px;padding:6px 2px;font-size:.76rem;white-space:nowrap;overflow:hidden}.kaFin .kaFinRow button i{font-size:.95rem;flex:none}
+@media (max-width:380px){.kaFin .kaFinRow{gap:5px}.kaFin .kaFinRow button{font-size:.7rem;gap:3px}.kaFin .kaFinRow button i{font-size:.85rem}}
+.kaFin #bDuel{display:none!important}
 .kaFin .kaNext{margin:4px 0 0!important}.kaFin .kaNext h4,.kaFin .kaPromo h4{margin:0 0 4px!important;font-size:.64rem!important}
 .kaFin .kaNc{padding:3px 6px 3px 3px;border-radius:12px;gap:6px}.kaFin .kaNc .a{width:32px;height:32px;border-radius:8px}
 .kaFin .kaNc b{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kaFin .kaNc small{font-size:.62rem}
@@ -304,4 +307,11 @@
       const ic = document.createElement('span'); ic.className = 'kaSamA'; ic.setAttribute('aria-hidden', 'true'); ic.style.background = x.bg; ic.innerHTML = x.svg; a.appendChild(ic); a.appendChild(box); }); }
   function tick(){ morePill(); revCard(); tryNext(); fin(); acctButton(); samIcons(); }
   tick(); setInterval(tick, 700);
+  /* Rebuild a finish card the moment it opens, before the browser paints it. Waiting for the 700 ms tick let the
+     game's own card show first and then change in front of the player. Runs only while a finish card is up. */
+  if (!onHub && window.MutationObserver){ let busy = false;
+    const mo = new MutationObserver(() => { if (busy) return;
+      if (!document.querySelector('#mWin.on,.kaRevM,.doneOverlay:not([hidden]),#done:not([hidden])') && !(revAt && Date.now() - revAt < 4000)) return;
+      busy = true; try { revCard(); tryNext(); fin(); } catch(e){} mo.takeRecords(); busy = false; });
+    mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] }); }
 })();

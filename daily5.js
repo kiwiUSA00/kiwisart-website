@@ -89,7 +89,8 @@
 @keyframes d5cf{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(240px) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){.d5 .cf{display:none}}
 .d5bar{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);z-index:1000;width:min(94vw,440px);box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:999px;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff);border:2px solid #141414;color:#fff;font:800 .85rem var(--body,system-ui);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.d5bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 0 rgba(20,20,20,.3)}.d5bar .dots{letter-spacing:1px}
+.d5bar.btm{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}
+.d5bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 0 rgba(20,20,20,.3)}.d5bar .dots{letter-spacing:1px;display:inline!important}.d5bar .t{white-space:nowrap!important}
 .d5bar a,.d5bar button{flex:none;border:2px solid #141414;border-radius:999px;padding:6px 12px;font:900 .82rem var(--body,system-ui);background:#fff;color:#141414;text-decoration:none;cursor:pointer}
 .d5bar .x{background:transparent;border:0;color:#fff;padding:4px 8px;font-size:1rem}
 .d5toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:1001}
@@ -101,16 +102,16 @@
 .d5lv{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;border-radius:14px;background:rgba(20,20,20,.3);border:2px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:800 .8rem var(--body,system-ui)}
 .d5lv b{font-weight:900;white-space:nowrap}.d5lv span{flex:1;min-width:0;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.d5lv em{flex:none;font-style:normal;font-weight:900;padding:4px 10px;border-radius:99px;background:#ffd23f;color:#141414;border:2px solid #141414}
 .d5.w5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#7b61ff 0%,#c653e0 52%,#ff5f7e 100%)}
-.d5bar.w5{background:linear-gradient(135deg,#7b61ff,#c653e0 52%,#ff5f7e)}
+.d5bar.kd-w5{background:linear-gradient(135deg,#7b61ff,#c653e0 52%,#ff5f7e)}
 .d5tab{padding:4px 6px;gap:5px;font-size:.82rem}
 .d5tab{flex-direction:column;gap:1px;min-height:46px;padding:4px 2px;font-size:.8rem;min-width:0}.d5tab i{font-size:.64rem;padding:0 7px}
-.d5tabs{overflow-x:auto;scrollbar-width:none;padding:0 0 4px;-webkit-overflow-scrolling:touch}.d5tabs::-webkit-scrollbar{display:none}.d5tab{flex:1 0 56px} .d5.t5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#e0559a 0%,#b23fb8 50%,#5a4bd6 100%)} .d5bar.t5{background:linear-gradient(135deg,#e0559a,#b23fb8 50%,#5a4bd6)} .d5.a5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#ff8a3d 0%,#ef5350 50%,#a8326e 100%)} .d5bar.a5{background:linear-gradient(135deg,#ff8a3d,#ef5350 50%,#a8326e)} .d5.c5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#e0263c 0%,#b3261e 45%,#3d2a6b 100%)}
-.d5bar.c5{background:linear-gradient(135deg,#e0263c,#b3261e 45%,#3d2a6b)}
+.d5tabs{overflow-x:auto;scrollbar-width:none;padding:0 0 4px;-webkit-overflow-scrolling:touch}.d5tabs::-webkit-scrollbar{display:none}.d5tab{flex:1 0 56px} .d5.t5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#e0559a 0%,#b23fb8 50%,#5a4bd6 100%)} .d5bar.kd-t5{background:linear-gradient(135deg,#e0559a,#b23fb8 50%,#5a4bd6)} .d5.a5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#ff8a3d 0%,#ef5350 50%,#a8326e 100%)} .d5bar.kd-a5{background:linear-gradient(135deg,#ff8a3d,#ef5350 50%,#a8326e)} .d5.c5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#e0263c 0%,#b3261e 45%,#3d2a6b 100%)}
+.d5bar.kd-c5{background:linear-gradient(135deg,#e0263c,#b3261e 45%,#3d2a6b)}
 .d5.b5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#2f7de1 0%,#3a56d8 50%,#16a3a3 100%)}
-.d5bar.b5{background:linear-gradient(135deg,#2f7de1,#3a56d8 50%,#16a3a3)}
+.d5bar.kd-b5{background:linear-gradient(135deg,#2f7de1,#3a56d8 50%,#16a3a3)}
 .d5.s5{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),linear-gradient(135deg,#12b886 0%,#1c9cf0 55%,#5b5bf0 100%)}
 .d5f .btn.sm{padding:4px 12px;background:transparent;color:#fff;border-color:rgba(255,255,255,.7);box-shadow:none}
-.d5bar.s5{background:linear-gradient(135deg,#12b886,#1c9cf0 55%,#5b5bf0)}`;
+.d5bar.kd-s5{background:linear-gradient(135deg,#12b886,#1c9cf0 55%,#5b5bf0)}`;
   function addCss(){if(document.getElementById('d5css'))return;const s=document.createElement('style');s.id='d5css';s.textContent=css;document.head.appendChild(s);}
   // the hub card: each tile wears its game's own artwork from the hub
   function art(g){const f=document.querySelector(`a.game.${g} .art .fig`);if(!f)return '';const c=f.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return c.outerHTML;}
@@ -139,12 +140,16 @@
     function draw(){const st=state(S.id),s=st.n+'|'+st.all;if(closed||!mine()){const e=document.getElementById('d5Bar');if(e)e.remove();return;}
       if(!shown&&was&&st.all)return;/* finished earlier: don't nag on a revisit */
       if(s===sig&&document.getElementById('d5Bar'))return;sig=s;shown=true;let e=document.getElementById('d5Bar');
-      if(!e){e=document.createElement('div');e.id='d5Bar';e.className='d5bar '+S.id;e.setAttribute('role','status');document.body.appendChild(e);}
+      if(!e){e=document.createElement('div');e.id='d5Bar';e.className='d5bar kd-'+S.id;e.setAttribute('role','status');document.body.appendChild(e);}
       const dots=st.rows.map(r=>r.done?'●':'○').join('');
       e.innerHTML=st.all?`<span class="t">${esc(S.name)} done!${st.streak>1?' 🔥 '+st.streak:''}</span><button type="button" class="sh">Share</button><button type="button" class="x" aria-label="Close">✕</button>`
         :`<span class="t">${esc(S.name)} <span class="dots">${dots}</span></span><a href="${st.next.href}">Next: ${esc(st.next.t)} ›</a><button type="button" class="x" aria-label="Close">✕</button>`;
       e.querySelector('.x').onclick=()=>{closed=true;e.remove();};const sh=e.querySelector('.sh');if(sh)sh.onclick=()=>share(state(S.id));}
-    draw();setInterval(draw,1500);}
+    /* Where the bar sits: over a finish card it stays at the top; on the game's home screen it drops to the bottom so it
+       does not cover the More games button; during play it is hidden so it never covers the header or the controls. */
+    function place(){const e=document.getElementById('d5Bar');if(!e)return;const fin=document.querySelector('#mWin.on,.doneOverlay:not([hidden]),.kaRevM'),home=document.body.classList.contains('welcoming');
+      e.classList.toggle('btm',!fin&&home);e.style.display=fin||home?'':'none';}
+    draw();place();setInterval(()=>{draw();place();},1500);setInterval(place,300);}
   window.KD5={state,card,bar,shareText,SETS,GAMES:G.map(x=>x.g)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bar);else bar();
 })();
