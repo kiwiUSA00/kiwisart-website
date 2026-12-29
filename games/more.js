@@ -72,6 +72,8 @@
 .kaFin .kaFinRow button{gap:4px;padding:6px 2px;font-size:.76rem;white-space:nowrap;overflow:hidden}.kaFin .kaFinRow button i{font-size:.95rem;flex:none}
 @media (max-width:380px){.kaFin .kaFinRow{gap:5px}.kaFin .kaFinRow button{font-size:.7rem;gap:3px}.kaFin .kaFinRow button i{font-size:.85rem}}
 .kaFin #bDuel{display:none!important}
+.kaFin{position:relative}.kaFin [data-a="view"]{display:none!important}
+.kaRes{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;padding:10px 18px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:900 .9rem var(--body,system-ui,sans-serif);box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
 .kaFin .kaNext{margin:4px 0 0!important}.kaFin .kaNext h4,.kaFin .kaPromo h4{margin:0 0 4px!important;font-size:.64rem!important}
 .kaFin .kaNc{padding:3px 6px 3px 3px;border-radius:12px;gap:6px}.kaFin .kaNc .a{width:32px;height:32px;border-radius:8px}
 .kaFin .kaNc b{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kaFin .kaNc small{font-size:.62rem}
@@ -200,10 +202,12 @@
     d.innerHTML = '<h4>Play next</h4><div class="kaPg">' + list.map(([x]) => `<a href="/${x.g}/"><i class="a" style="background:${esc(x.bg)}${x.f ? ';filter:' + x.f : ''}">${x.svg}</i><b>${esc(x.t)}</b></a>`).join('') + '</div>';
     d.querySelectorAll('a').forEach((a, i) => a.addEventListener('click', () => track(list[i][1], { from: here, to: a.getAttribute('href') })));
     h.appendChild(d); }
-  const LOOK = '[data-closedone],#bSeeBoard,[data-r="board"]';
+  const LOOK = '[data-closedone],#bSeeBoard,[data-r="board"],[data-a="view"]';
   function finCard(h){ h.classList.add('kaFin');
-    if (h.querySelector(LOOK) && ![...h.children].some(c => c.classList && c.classList.contains('kaX'))){ const x = document.createElement('button'); x.type = 'button'; x.className = 'kaX'; x.setAttribute('aria-label', 'Close and see the board'); x.textContent = '✕';
-      x.onclick = () => { const l = h.querySelector(LOOK); track('fin_close', { from: here }); if (l) l.click(); }; h.appendChild(x); }
+    /* every finish card gets a ✕ (Troy, Dec 28: Sixes had none). It presses the game's own "see the board" button when
+       there is one; otherwise it closes the card, and a "See result" pill brings it back. */
+    if (![...h.children].some(c => c.classList && c.classList.contains('kaX'))){ const x = document.createElement('button'); x.type = 'button'; x.className = 'kaX'; x.setAttribute('aria-label', 'Close and see the board'); x.textContent = '✕';
+      x.onclick = () => { const l = h.querySelector(LOOK); track('fin_close', { from: here }); const m = h.closest('.modal'); if (l) { l.click(); if (m) setTimeout(() => { if (!m.classList.contains('on')) { pillFor = m; resPill(); } }, 60); return; } if (m) { m.classList.remove('on'); pillFor = m; resPill(); } }; h.appendChild(x); }
     const acts = [...h.querySelectorAll('.acts')].find(a => a.querySelector('button')); if (!acts) { playNext(h); return; }
     const by = sel => h.querySelector(sel);
     const share = by('#bShare') || acts.querySelector('[data-a="share"]');
@@ -231,6 +235,16 @@
     acts.classList.add('kaA1');
     if (![...acts.children].some(vis)) acts.classList.add('kaFinHid'); else acts.classList.remove('kaFinHid');
     playNext(h); }
+  /* after the finish card is closed on a finished level, a small pill reopens it (games with their own Result button don't need it) */
+  let pillFor = null;   // set when the ✕ closed a card on a page that gives no other sign the level is finished
+  function resPill(){ if (onHub) return; const m = document.getElementById('mWin'), old = document.getElementById('kaRes');
+    const br = document.getElementById('bRes'), hasRes = !!(br && !br.hidden && br.getClientRects().length), home = document.body.classList.contains('welcoming');
+    if (home || (m && m.classList.contains('on'))) pillFor = null;
+    const H = gameHook(), done = (H && H.S && H.S.st === 'done') || (!H && pillFor === m);
+    const want = !!(m && !m.classList.contains('on') && m.querySelector('.sheet.kaFin') && !hasRes && done && !home && !document.querySelector('.modal.on,.kaRevM'));
+    if (!want) { if (old) old.remove(); return; } if (old) return;
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'kaRes'; b.className = 'kaRes'; b.textContent = '🏁 See result';
+    b.onclick = () => { track('fin_reopen', { from: here }); b.remove(); m.classList.add('on'); }; document.body.appendChild(b); }
   function fin(){ if (onHub) return; finHosts().forEach(h => { try { finCard(h); } catch(e){} }); }
 
   /* ---------- hub: account button and "You" sheet ---------- */
@@ -305,7 +319,7 @@
   function samIcons(){ if (onHub) return; document.querySelectorAll('.sa ul.sam a:not(.kaSamI)').forEach(a => { const m = (a.getAttribute('href') || '').match(/kiwisart\.com\/([a-z0-9]+)\/?|^\/([a-z0-9]+)\//); const id = m && (m[1] || m[2]), x = id && byId[id];
       a.classList.add('kaSamI'); if (!x) return; const box = document.createElement('div'); box.className = 'kaSamT'; while (a.firstChild) box.appendChild(a.firstChild);
       const ic = document.createElement('span'); ic.className = 'kaSamA'; ic.setAttribute('aria-hidden', 'true'); ic.style.background = x.bg; ic.innerHTML = x.svg; a.appendChild(ic); a.appendChild(box); }); }
-  function tick(){ morePill(); revCard(); tryNext(); fin(); acctButton(); samIcons(); }
+  function tick(){ morePill(); revCard(); tryNext(); fin(); resPill(); acctButton(); samIcons(); }
   tick(); setInterval(tick, 700);
   /* Rebuild a finish card the moment it opens, before the browser paints it. Waiting for the 700 ms tick let the
      game's own card show first and then change in front of the player. Runs only while a finish card is up. */
