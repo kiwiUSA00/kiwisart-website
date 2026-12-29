@@ -404,7 +404,7 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
   <button class="btn" onclick="closeM('mLb')">Close</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="/tally/config.js" onerror="void 0"></script>
-<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=12"></script>
+<script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=13"></script>
 <script>
 (function(){
 /* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
@@ -663,7 +663,7 @@ const PU=(function(){
   function day(seed,lv){const r=rng(seed*59+{easy:1,medium:2,hard:3,insane:4}[lv]);r();return {lv,C:CFG[lv],seed,name:NAMES[Math.floor(r()*NAMES.length)]};}
   function start(D){const st={p:{x:W/2,y:H*.3,vx:0,vy:0},m:[{x:W/2,y:1.3,vx:0,vy:0},{x:W/2,y:H-1.3,vx:0,vy:0}],score:[0,0],t:0,pause:.8,over:false,win:-1,r:rng(D.seed+17),ai:{tx:W/2,ty:H-1.3,n:0,ax:0},still:0};st.r();return st;}
   function reset(st,toward){st.p.x=W/2;st.p.y=toward===0?H*.3:H*.7;st.p.vx=st.p.vy=0;st.pause=1;st.still=0;}
-  function moveM(m,tx,ty,sp,dt,lo,hi){tx=Math.max(MR,Math.min(W-MR,tx));ty=Math.max(lo,Math.min(hi,ty));let dx=tx-m.x,dy=ty-m.y;const d=Math.hypot(dx,dy),mx=sp*dt;if(d>mx){dx*=mx/d;dy*=mx/d;}const ox=m.x,oy=m.y;m.x+=dx;m.y+=dy;if(dt>0){const k=Math.min(1,dt*30);m.vx+=((m.x-ox)/dt-m.vx)*k;m.vy+=((m.y-oy)/dt-m.vy)*k;}}
+  function moveM(m,tx,ty,sp,dt,lo,hi){tx=Math.max(MR,Math.min(W-MR,tx));ty=Math.max(lo,Math.min(hi,ty));let dx=tx-m.x,dy=ty-m.y;const d=Math.hypot(dx,dy),mx=Math.max(0,sp*dt);if(d>mx){const k=d>0?mx/d:0;dx*=k;dy*=k;}const ox=m.x,oy=m.y;m.x+=dx;m.y+=dy;if(dt>0){const k=Math.min(1,dt*30);m.vx+=((m.x-ox)/dt-m.vx)*k;m.vy+=((m.y-oy)/dt-m.vy)*k;}}
   /* the rival: guards its goal when the puck is in your half, and comes through the puck toward your goal when it is in its own */
   function think(D,st,dt){const C=D.C,p=st.p,a=st.ai,m=st.m[1];a.n-=dt;if(a.n<=0){a.n=C.lag;a.ax=(st.r()-.5)*2*C.aim;
       if(p.y>H/2-.2&&(p.vy>-3||p.y>H*.72)){const gx=W/2+a.ax,dx=p.x-gx,dy=p.y-0,d=Math.hypot(dx,dy)||1,behind=m.y>p.y+.15;a.tx=behind?p.x-dx/d*.1:p.x+(p.x<W/2?.9:-.9)*(Math.abs(m.x-p.x)<.7?1:0);a.ty=behind?p.y-dy/d*.1:Math.min(H-MR,p.y+1.1);a.hit=behind;}
@@ -673,7 +673,7 @@ const PU=(function(){
   function step(D,st,tx,ty,dt){const ev=[];if(st.over)return ev;const p=st.p;moveM(st.m[0],tx,ty,MSP,dt,MR,H/2-MR);if(st.pause>0){st.pause-=dt;moveM(st.m[1],W/2,H-1.5,D.C.sp,dt,H/2+MR,H-MR);return ev;}st.t+=dt;think(D,st,dt);
     const n=Math.max(1,Math.ceil(dt*Math.max(6,Math.hypot(p.vx,p.vy))/(PR*.5))),h=dt/n;
     for(let s=0;s<n;s++){const sp=Math.hypot(p.vx,p.vy);if(sp>0){const ns=Math.max(0,sp-.55*h);p.vx*=ns/sp;p.vy*=ns/sp;}p.x+=p.vx*h;p.y+=p.vy*h;
-      for(let w=0;w<2;w++){const m=st.m[w],dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d>=MR+PR||d===0)continue;const nx=dx/d,ny=dy/d,rv=(p.vx-m.vx)*nx+(p.vy-m.vy)*ny;p.x=m.x+nx*(MR+PR);p.y=m.y+ny*(MR+PR);if(rv<0){p.vx-=(1.86)*rv*nx;p.vy-=(1.86)*rv*ny;ev.push({k:'hit',w,sp:-rv});}}
+      for(let w=0;w<2;w++){const m=st.m[w],dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d>=MR+PR||d===0)continue;const nx=dx/d,ny=dy/d,rv=(p.vx-m.vx)*nx+(p.vy-m.vy)*ny;p.x=Math.max(PR,Math.min(W-PR,m.x+nx*(MR+PR)));p.y=m.y+ny*(MR+PR);/* a mallet cannot press the puck into the side rail */if(rv<0){p.vx-=(1.86)*rv*nx;p.vy-=(1.86)*rv*ny;ev.push({k:'hit',w,sp:-rv});}}
       const v=Math.hypot(p.vx,p.vy);if(v>VMAX){p.vx*=VMAX/v;p.vy*=VMAX/v;}
       if(p.x<PR&&p.vx<0){p.x=PR;p.vx*=-.88;ev.push({k:'wall',sp:Math.abs(p.vx)});}else if(p.x>W-PR&&p.vx>0){p.x=W-PR;p.vx*=-.88;ev.push({k:'wall',sp:Math.abs(p.vx)});}
       const inMouth=Math.abs(p.x-W/2)<GW-PR*.4;

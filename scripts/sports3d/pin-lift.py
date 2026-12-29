@@ -12,7 +12,7 @@ def rep(a,b,n=1):
     assert s.count(a)==n,(s.count(a),a[:70]);s=s.replace(a,b)
 shell=open(os.path.join(root,'scripts','sports3d','shell.js'),encoding='utf-8').read()
 snd=shell[shell.index("const SND=(()=>"):shell.index("document.addEventListener('visibilitychange',()=>{if(document.hidden)SND.stopAll();});")]
-rep('<script src="three-pin.js"></script>','<script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=12"></script>')
+rep('<script src="three-pin.js"></script>','<script src="/games/three-sport.js?v=2"></script><script src="/games/s3d.js?v=13"></script>')
 rep('<canvas id="pcv" aria-label="The green. Drag on it to aim."></canvas>','<canvas id="pcv" aria-label="The green. Drag on it to aim."></canvas><button class="psnd" id="bSnd" type="button" aria-label="Sound" title="Sound">🔊</button>')
 rep('<button type="button" data-v="top">Top</button>','<button type="button" data-v="top">Top</button><button type="button" data-v="read">Read</button>')
 rep('</head>','<style>.psnd{position:absolute;left:6px;bottom:6px;width:32px;height:32px;border-radius:50%;border:2px solid #141414;background:rgba(255,255,255,.9);font-size:14px;line-height:1;padding:0;cursor:pointer;z-index:3}.pviews button{padding-left:8px;padding-right:8px}</style>\n</head>')

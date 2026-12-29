@@ -51,7 +51,7 @@ window.S3D=(function(){
     /* streaking toward the edges at speed: v from 0 (none) to about 1 (flat out). Sharp in the middle, where you are looking. */
     st.setSpeed=v=>{st.spd=v;if(st.blur){const a=Math.max(0,Math.min(.085,v*.085));st.blur.uniforms.amt.value=a;st.blur.enabled=a>.004;}};st.setDof=on=>{if(st.bokeh)st.bokeh.enabled=!!on;};
     st.size=(w,h)=>{st.w=w;st.h=h;r.setSize(w,h,true);if(st.cam&&st.cam.isPerspectiveCamera){st.cam.aspect=w/h;st.cam.updateProjectionMatrix();}if(st.fx)st.fx.setSize(w,h);st.dirty=true;};
-    const loop=now=>{if(st.stop)return;requestAnimationFrame(loop);const dt=Math.min(.05,(now-st.last)/1000);st.last=now;if(document.hidden)return;const on=st.live();if(on&&st.tick)st.tick(dt,now);
+    const loop=now=>{if(st.stop)return;requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(now-st.last)/1000))||0;/* never a negative or missing step: the first frame after a pause can report an earlier time */st.last=now;if(document.hidden)return;const on=st.live();if(on&&st.tick)st.tick(dt,now);
       if((st.dirty||on)&&st.scene&&st.cam){st.dirty=false;if(wantFx&&(st.fxFor!==st.scene||st.fxCam!==st.cam))buildFx();
         if(st.fx)st.fx.render();else r.render(st.scene,st.cam);
         const gap=now-(st.prev||now);st.prev=now;if(st.fx&&on&&force!=='1'&&gap>0&&gap<400){st.frames++;if(st.frames>6){st.slow=st.slow*.88+(gap>42?1:0)*.12;if(st.slow>.7){st.lvl--;st.slow=0;st.frames=0;buildFx();}}}}else st.prev=0;};

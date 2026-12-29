@@ -469,7 +469,7 @@ function flip(i){if(!S||S.st!=='play'||anim)return;startPlay();if(S.lk.includes(
     const f=now=>{const t=Math.min(1,(now-t0)/180);g.setAttribute('transform',`rotate(${(-90*(1-t)).toFixed(1)} ${cx} ${cy})`);if(t<1)requestAnimationFrame(f);};requestAnimationFrame(f);}}
 $('bGo').onclick=()=>{if(!S||S.st!=='play'||anim)return;startPlay();S.ln++;const res=simulate();res.ok=res.tot===S.p.t&&res.ex[0]===S.p.ex[0]&&res.ex[1]===S.p.ex[1];
   trail=null;save();render();const ball=$('ball'),pts=res.pts,spd=95;let seg=0,t0=performance.now(),col=0,hi=0;anim=true;$('bGo').disabled=true;ball.style.opacity=1;
-  const step=now=>{const k=(now-t0)/spd;seg=Math.floor(k);const f=k-seg;
+  const step=now=>{const k=Math.max(0,(now-t0)/spd);/* the first frame's clock can read a hair before t0; a negative k crashed the launch and froze the button */seg=Math.floor(k);const f=k-seg;
     if(seg>=pts.length-1){finish(res);return;}
     const [c1,r1]=pts[seg],[c2,r2]=pts[seg+1];ball.setAttribute('cx',((c1+(c2-c1)*f)*10+5).toFixed(2));ball.setAttribute('cy',((r1+(r2-r1)*f)*10+5).toFixed(2));
     while(hi<res.hits.length&&res.hits[hi].at<=seg){const h=res.hits[hi++];col+=h.v;const e=$('col');if(e)e.textContent=col;const cn=document.querySelector(`.bocoin[data-k="${h.r*NN()+h.c}"]`);if(cn){cn.classList.remove('hit');void cn.getBoundingClientRect();cn.classList.add('hit');}}
