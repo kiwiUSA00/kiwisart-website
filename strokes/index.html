@@ -120,6 +120,7 @@ body:not(.welcoming) .welcome{display:none}
 .ecard .ef b i{font-style:normal;font-size:10px}
 .ecard .ef b.bt{display:none}
 .etable{position:relative;perspective:760px;perspective-origin:50% -10%;width:min(100% - 4px,420px);margin:4px auto 0;height:var(--fh,262px)}
+/* kclip1: the tilted table's near edge may not widen the page (Safari) */html{overflow-x:hidden}
 .efelt{position:relative;margin:0 auto;width:96%;height:var(--fh,262px);box-sizing:border-box;border-radius:24px;transform:rotateX(20deg);transform-origin:50% 0;padding:8px 10px;
   background:radial-gradient(ellipse at 50% 35%,#34a86c,#1d6d44 75%);border:7px solid #6b4a2a;box-shadow:inset 0 0 30px rgba(0,0,0,.35),0 14px 20px rgba(0,0,0,.25),0 7px 0 #4a3119}
 .sscore{display:flex;justify-content:center;gap:14px;margin:2px auto 2px;font:800 .82rem var(--body);color:var(--mute)}.sscore b{color:var(--ink);font-size:1rem}
