@@ -115,7 +115,7 @@ Martin Luther posts his 95 theses|1517
 The Spanish Armada is defeated|1588
 Galileo first turns a telescope on the sky|1609
 The Pilgrims hold the first Thanksgiving|1621
-The Taj Mahal is completed|1653
+The Taj Mahal complex is finished|1653
 The Salem witch trials|1692
 Captain Cook first lands in Australia|1770
 The storming of the Bastille|1789
@@ -124,7 +124,7 @@ Napoleon crowns himself emperor|1804
 Lewis and Clark set out|1804
 The War of 1812 begins|1812
 Mexico wins independence from Spain|1821
-The first photograph is taken|1826
+The oldest surviving photograph is taken|1827
 The Alamo falls|1836
 The Irish potato famine begins|1845
 The California Gold Rush begins|1848
@@ -162,7 +162,7 @@ Jackie Robinson joins the Dodgers|1947
 The sound barrier is broken|1947
 The state of Israel is declared|1948
 The Korean War begins|1950
-The first color TV broadcasts in the US|1954
+The first coast-to-coast color TV broadcast in the US|1954
 Rosa Parks refuses to give up her seat|1955
 Elvis Presley's first number one hit|1956
 NASA is founded|1958
