@@ -211,7 +211,8 @@
     const acts = [...h.querySelectorAll('.acts')].find(a => a.querySelector('button')); if (!acts) { playNext(h); return; }
     const by = sel => h.querySelector(sel);
     const share = by('#bShare') || acts.querySelector('[data-a="share"]');
-    const home = by('#bWHome');
+    const pageHome = h.classList.contains('doneCard') && !acts.querySelector('[data-a="home"]') ? document.getElementById('btnHome') : null;   /* Split and Balance: Home lives in the page header */
+    const home = by('#bWHome') || pageHome;
     const duel = here === 'slideduel' ? null : (by('#bDuel') || acts.querySelector('[data-a="duel"]'));
     const next = by('#bNext');
     const items = [];
@@ -224,13 +225,13 @@
     if (items.length && (!row || row.dataset.sig !== sig)){
       if (row) row.remove(); row = document.createElement('div'); row.className = 'kaFinRow'; row.dataset.sig = sig; row.style.setProperty('--n', items.length);
       items.forEach(([ic, t]) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i>' + ic + '</i>' + t;
-        b.onclick = () => { const o = t === 'Share' ? (by('#bShare') || h.querySelector('[data-a="share"]')) : t === 'Home' ? by('#bWHome') : t === 'Practice' ? by('#bWAgain') : (by('#bDuel') || h.querySelector('[data-a="duel"]'));
+        b.onclick = () => { const o = t === 'Share' ? (by('#bShare') || h.querySelector('[data-a="share"]')) : t === 'Home' ? (by('#bWHome') || document.getElementById('btnHome')) : t === 'Practice' ? by('#bWAgain') : (by('#bDuel') || h.querySelector('[data-a="duel"]'));
           track('fin_' + t.toLowerCase(), { from: here }); if (!o) return; o.click();
           if (t === 'Share') [120, 700].forEach(ms => setTimeout(() => { const l = String(o.textContent || '').trim(); if (l && !/^share$/i.test(l) && l.length < 30){ b.innerHTML = '<i>✅</i>' + esc(l); setTimeout(() => { b.innerHTML = '<i>' + ic + '</i>' + t; }, 2200); } }, ms)); };
         row.appendChild(b); });
       acts.after(row); }
     { const fr = h.querySelector('.kaFinRow'); if (fr && acts.nextElementSibling !== fr) acts.after(fr); }
-    items.forEach(x => { if (x[2].id !== 'bDuel') x[2].classList.add('kaFinHid'); });
+    items.forEach(x => { if (x[2].id !== 'bDuel' && x[2].id !== 'btnHome') x[2].classList.add('kaFinHid'); });
     if (next){ next.classList.add('primary'); if (share) share.classList.remove('primary'); }
     acts.classList.add('kaA1');
     if (![...acts.children].some(vis)) acts.classList.add('kaFinHid'); else acts.classList.remove('kaFinHid');
