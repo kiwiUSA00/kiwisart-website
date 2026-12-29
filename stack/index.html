@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stack"><meta name="description" content="A daily card game based on War. Play from your hand against their deck, build winning streaks for ×2, ×3, ×4, and time your Joker, Flip and Spy. Same deal for everyone. Free, no sign-up."><meta property="og:title" content="Stack – Free Daily Card Game"><meta property="og:description" content="Time your cards. Ride the streak. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f2fd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1b2e" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stack"><meta name="description" content="A daily card game based on War. Play from your hand against their deck, build streaks for ×2 to ×4, and time your Joker, Flip and Spy. Free."><meta property="og:title" content="Stack – Free Daily Card Game"><meta property="og:description" content="Time your cards. Ride the streak. A new puzzle every day."><meta property="og:type" content="website"><meta name="google-adsense-account" content="ca-pub-1918382369099424">
 <!-- Stack, part of Games on kiwisart.com. Copyright (c) 2026 Kiwi’s Art, kiwisart.com. All rights reserved. -->
 <link rel="icon" href="/games/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="/games/icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/games/icons/apple-touch-icon.png"><title>Stack · Free Daily Card Game | Kiwi’s Art Games</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800;900&display=swap">
@@ -534,7 +534,7 @@ function playCard(k){if(!S||S.st!=='play'||busy)return;const G=S.G,s=S.s;const c
   clearTimeout(resT);resT=setTimeout(()=>{busy=false;if(!S)return;render();updateUI();if(s.i>=G.n)finish();},1500);}
 $('bFlip').onclick=()=>{if(!S||S.st!=='play'||!S.s.flip||busy)return;flipOn=!flipOn;render();updateUI();};
 $('bSpy').onclick=()=>{if(!S||S.st!=='play'||!S.s.spy||busy)return;startPlay();act(S.G,S.s,'s');S.acts=S.s.log.slice();S.hintTxt='';save();render();updateUI();};
-function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}pause();S.st='rev';showBest=true;save();build();updateUI();setTimeout(showMissed,900);},1200);}
+function finish(){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.sc.total>=target()){solved();return;}ls.set(P0+'miss-'+DAY+'-'+S.lv.n,1);pause();S.st='rev';showBest=true;save();build();updateUI();setTimeout(showMissed,900);},1200);}
 /* ---------- results ---------- */
 function rating(){const t=S.sc.total;if(t<target())return 'Missed';if(t>=par())return 'Gold';if(t>=Math.round((target()+par())/2))return 'Silver';return 'Bronze';}
 const MEDAL={Gold:'🥇',Silver:'🥈',Bronze:'🥉',Missed:''};
@@ -569,7 +569,11 @@ const WIN_TITLE=$('wTitle').textContent,WIN_EYE=$('wEyebrow').textContent;
 const _swEnd=showWin;showWin=function(){$('wTitle').textContent=WIN_TITLE;$('wEyebrow').textContent=WIN_EYE;$('postedNote').classList.remove('miss');return _swEnd.apply(this,arguments);};
 function nextLevel(){if(!S)return null;const idx=LV.indexOf(S.lv);for(let i=1;i<=LV.length;i++){const c=LV[(idx+i)%LV.length];if(status(c)==='new'||status(c)==='play')return c;}return null;}
 function showMissed(){if(!S||S.st!=='rev')return;S.tot=Math.round(S.secs||0);showWin();$('wTitle').textContent='Missed the target';$('wEyebrow').textContent='Match over';
-  const bd=$('wBadge');bd.className='badge';bd.textContent=`${S.sc.total} of ${target()} points`;$('gp').style.display='none';const pn=$('postedNote');pn.hidden=false;pn.classList.add('miss');pn.textContent='Reach the target to get on the leaderboard. Try the next level, or come back tomorrow.';}
+  const bd=$('wBadge');bd.className='badge';bd.textContent=`${S.sc.total} of ${target()} points`;const pn=$('postedNote'),lbOn=!!(SB_URL&&SB_KEY),mk=ls.get(P0+'miss-'+DAY+'-'+S.lv.n,0),posted=ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false);
+  /* a round played to the end posts its score even when it misses the target; a revealed or hinted round does not */
+  if(!mk||S.hints||S.prac||!lbOn){$('gp').style.display='none';pn.hidden=false;pn.classList.add('miss');pn.textContent=S.hints?'Hinted games don’t go on the leaderboard.':mk?'Try the next level, or come back tomorrow.':'Reach the target to get on the leaderboard. Try the next level, or come back tomorrow.';return;}
+  if(posted)return;
+  if(getName()){$('gp').style.display='none';pn.hidden=false;pn.textContent='Posting your score…';Promise.resolve($('bPost').onclick.call($('bPost'))).finally(()=>{if(!ls.get(P0+'posted-'+DAY+'-'+S.lv.n,false)){$('gp').style.display='flex';showPosted(false);}});}}
 function endButtons(box){if(!S||S.st==='play'||S.prac)return;const nx=nextLevel();const w=document.createElement('div');w.className='endbtns';
   if(nx){const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=`Next level: ${nx.t} ▶`;b.onclick=()=>{pause();save();openLevel(nx);};w.appendChild(b);}
   const r=document.createElement('button');r.type='button';r.className='btn';r.textContent='See results';r.onclick=()=>{if(S.st==='done')showWin();else showMissed();};w.appendChild(r);box.appendChild(w);}
@@ -639,7 +643,7 @@ async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,sec
 $('bPost').onclick=async function(){
   const name=cleanName($('nm').value);
   if(!name){toast('Type a name first');return;}
-  if(S.st!=='done')return;setName(name);this.disabled=true;
+  if(S.st!=='done'&&!(S.st==='rev'&&ls.get(P0+'miss-'+DAY+'-'+S.lv.n,0)))return;/* a played-out miss posts too */setName(name);this.disabled=true;
   try{
     const r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),
       body:JSON.stringify({day:DAY,level:S.lv.n,name,secs:Math.max(S.lv.min,Math.round(S.tot)),hints:S.hints,pts:S.sc.total,pid:pid()})});

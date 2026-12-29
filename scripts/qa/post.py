@@ -7,6 +7,7 @@ TABLES=json.load(open('/tmp/sv/tables.json'));TABLES['tally']=['scores']
 SLOW={'sticky':900,'crossing':900,'biathlon':700,'brick':800,'pinball':1100,'puck':1500,'stones':300,'bowls':300,'slide':300,'drift':400,'zilch':200}
 LVI=int(os.environ.get('LV','0'));RES='/tmp/sv/post_L%d.json'%LVI
 def drv(g):
+    if os.environ.get('MISS') and g in drivers.MISS: return drivers.MISS[g]
     if g in drivers.D: return drivers.D[g]
     d=OLD.get(g)
     return "(()=>{const g=window.__g;%s})()"%d if d and d!='0' else None

@@ -97,3 +97,10 @@ D.update({
 })
 D['lineupduel']="(()=>{if(!D||D.over||busy||D.turn!==1)return;let r=-1;for(let k=0;k<N;k++)if(!D.solved[k]){r=k;break;}if(r<0)return;pickRow(r);const a=D.w[r];for(let c=0;c<N;c++)if(!typed[c])press(a[c]);enter();})()"
 FIN['lineupduel']="D&&D.over&&!!document.querySelector('.modal.on')"
+MISS={
+ 'shoe':"(()=>{if(busy)return;const s=S.s;if(s.phase==='over')return;if(s.phase==='bet')doAct('b1');else doAct('s');})()",
+ 'stack':"(()=>{if(busy)return;const G=S.G,s=S.s;if(s.i>=G.n)return;flipOn=false;playCard(0);})()",
+ 'tumble':"(()=>{if(anim||busy)return;const G=S.G,s=S.s;const used=new Set(s.scored.map(x=>x.h));for(let h=0;h<G.hands.length;h++)if(!used.has(h)){scoreHand(h);return;}})()",
+ 'junction':"(()=>{if(busy)return;const G=S.G,s=S.s;if(s.turn>=G.turns)return;for(let k=0;k<5;k++)if(canDraw(G,s,k)){doAct('d'+k);return;}})()",
+ 'posts':"(()=>{if(anim||busy)return;if(S.ks.length>=S.m.kicks.length)return;S.P=20;S.H=10;S.C=0;kickNow(false);})()",
+}

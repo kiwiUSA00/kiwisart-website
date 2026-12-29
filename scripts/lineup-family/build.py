@@ -123,7 +123,7 @@ G, Y, I, B, P = '#6cc36c', '#f6c344', '#fffdf6', '#5aa9ee', '#ee7aa9'
 
 RUN = dict(path='lineuprun/', name='LineUp Run', js='run.js', img='lineuprun.jpg?v=1', kind='Free Endless Word Guessing Game',
     seo='LineUp Run – Free Endless Word Guessing Game', tag='Solve a row. Earn the next.', og='One daily run, the same words for everyone.',
-    desc='An endless word run. Guess each five-letter row with color clues, win guesses back when you solve it, and never repeat a letter in a column. One daily run. Free, no sign-up.',
+    desc='An endless word run. Guess each five-letter row with color clues, win guesses back when you solve it, and never repeat a letter in a column. Free, no sign-up.',
     about='One run a day, the same words for everyone. Free, no sign-up.',
     goal='Solve as many rows as you can before your guesses run out.',
     logo=logo([[('R', G), ('U', G), ('N', G), ('', Y), ('', I)], [('', I), ('', I), ('', I), ('', I), ('', I)]], 'LineUp Run logo: a smiling kiwi above rows of letter tiles'), mcol=(G, G, Y),
@@ -146,7 +146,7 @@ RUN = dict(path='lineuprun/', name='LineUp Run', js='run.js', img='lineuprun.jpg
 
 DUEL = dict(path='lineupduel/', name='LineUp Duel', js='duel.js+duel-chal-a.js+../sports3d/chal.js+duel-chal-b.js', img='lineupduel.jpg?v=1', kind='Free Word Duel Game vs a Bot',
     seo='LineUp Duel – Free Word Duel Game vs a Bot', tag='Find the greens. Beat the bot.', og='A new duel every day.',
-    desc='Take turns with a bot on one hidden word grid. Every green square you find is yours, and solving a row scores three more. A new duel every day. Free, no sign-up.',
+    desc='Take turns with a bot on one hidden word grid. Every green square you find is yours, and solving a row scores three more. Free, no sign-up.',
     about='A new duel every day at three bot levels, or take turns with a friend on the same rules. Free, no sign-up.',
     goal='Score more than the bot on one shared grid of five hidden words.',
     logo=logo([[('D', B), ('U', P), ('E', B), ('L', P), ('', I)], [('', I), ('', B), ('', I), ('', I), ('', P)]], 'LineUp Duel logo: a smiling kiwi above blue and pink letter tiles'), mcol=(B, P, I),

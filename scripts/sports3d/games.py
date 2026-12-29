@@ -2,7 +2,7 @@ B, P, Y, G_, I, R = '#5aa9ee', '#ee7aa9', '#f6c344', '#6cc36c', '#fffdf6', '#ef6
 def bar(extra): return f'<div class="bar" id="bar"><div class="meter"><b id="gTime">0:00</b><span>Time</span></div>{extra}<button class="btn primary" id="bRes" type="button" hidden>Result</button></div>'
 GAMES['spare'] = dict(dir='spare', path='spare/', name='Spare', img='spare.jpg?v=1', kind='Free Daily Bowling Game in 3D',
     seo='Spare – Free Daily Bowling Game in 3D', tag='Read the oil. Pick up the spare.', og='A new lane every day.',
-    desc='A daily 3D bowling game about spares. Every lane has its own hidden oil. Watch where your ball starts to hook, learn the lane, and pick up each leave with one ball. Free, no sign-up.',
+    desc='A daily 3D bowling game about spares. Every lane has its own hidden oil. Free, no sign-up.',
     about='A daily bowling game in 3D. One ball at each leave, and the same oil on the lane all day. Free, no sign-up.',
     goal='Knock down every pin left standing with one ball, on a lane whose oil you have to work out.',
     art='<g stroke="#141414" stroke-width="4"><path d="M70 196 L104 112 H156 L190 196 Z" fill="#e9c98a"/><g fill="#fffdf6"><rect x="104" y="100" width="14" height="30" rx="7"/><rect x="123" y="94" width="14" height="30" rx="7"/><rect x="142" y="100" width="14" height="30" rx="7"/></g><circle cx="150" cy="170" r="17" fill="#2d4fd8"/></g>',
@@ -16,7 +16,7 @@ GAMES['spare'] = dict(dir='spare', path='spare/', name='Spare', img='spare.jpg?v
     chips=['One ball per leave', 'Same oil all day', 'Faster balls hook less', 'One side of the lane may be drier', 'Hit the target number of spares', 'The dashed arc shows a standard lane', 'The solid line is your last ball'])
 GAMES['skijump'] = dict(dir='skijump', path='skijump/', name='Ski Jump', img='skijump.jpg?v=1', kind='Free Daily Ski Jumping Game in 3D',
     seo='Ski Jump – Free Daily Ski Jumping Game in 3D', tag='Time the take-off. Ride the wind.', og='Two jumps a day on the same hill.',
-    desc='A daily 3D ski jumping game. Press at the edge to take off, lean into the wind to stay in the air, and let go to land a telemark. Two jumps a day in the same air, so the first one teaches you the second. Free, no sign-up.',
+    desc='A daily 3D ski jumping game. Press at the edge to take off, lean into the wind to stay in the air, and let go to land a telemark. Free, no sign-up.',
     about='A daily ski jumping game in 3D. Two jumps a day on the same hill, in the same wind. Free, no sign-up.',
     goal='Fly as far as you can over two jumps and land them cleanly.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M40 110 L120 150 L120 196 L40 196 Z" fill="#eaf3fb"/><path d="M120 162 Q170 176 232 196 L120 196 Z" fill="#cfe2f3"/><path d="M150 118 l46 -16" stroke-width="7" stroke-linecap="round" stroke="#f2b705"/></g>',
@@ -30,7 +30,7 @@ GAMES['skijump'] = dict(dir='skijump', path='skijump/', name='Ski Jump', img='sk
     chips=['Head wind: lean further', 'Tail wind: lean less', 'Too far forward and you stall', 'Two jumps, same wind', 'Points = distance + style', 'Space bar and arrow keys work too'])
 GAMES['biathlon'] = dict(dir='biathlon', path='biathlon/', name='Biathlon', img='biathlon.jpg?v=1', kind='Free Daily Biathlon Game in 3D',
     seo='Biathlon – Free Daily Biathlon Game in 3D', tag='Ski hard. Shoot steady.', og='A new course and wind every day.',
-    desc='A daily 3D biathlon game. Ski three legs and shoot twice. Push too hard and your heart rate shakes the sight; ease off and you lose time. Read the wind from your first shot. Free, no sign-up.',
+    desc='A daily 3D biathlon game. Ski three legs and shoot twice. Push too hard and your heart rate shakes the sight; ease off and you lose time. Free, no sign-up.',
     about='A daily biathlon race in 3D: three ski legs, two visits to the range, one wind to work out. Free, no sign-up.',
     goal='Finish the race inside the target time. Every missed target costs penalty seconds.',
     art='<g stroke="#141414" stroke-width="4"><rect x="62" y="118" width="136" height="44" rx="8" fill="#fffdf6"/><g fill="#141414"><circle cx="84" cy="140" r="9"/><circle cx="107" cy="140" r="9"/><circle cx="153" cy="140" r="9"/><circle cx="176" cy="140" r="9"/></g><circle cx="130" cy="140" r="9" fill="#fffdf6"/><path d="M40 190 H220" stroke-width="6" stroke-linecap="round" stroke="#d62828"/></g>',
@@ -45,7 +45,7 @@ GAMES['biathlon'] = dict(dir='biathlon', path='biathlon/', name='Biathlon', img=
 
 GAMES['pinround'] = dict(dir='pinround', path='pinround/', name='Pin Round', img='pin.jpg?v=1', kind='Free Daily Putting Round in 3D',
     seo='Pin Round – Free Daily Putting Round in 3D', tag='Nine greens. One hidden read.', og='A new nine every day.',
-    desc='A daily 3D putting round. Nine greens, each starting with a long putt, and you keep putting until it drops. The speed of the greens, the pull of the slopes and the wind stay the same all round, so every putt teaches the next. Free, no sign-up.',
+    desc='A daily 3D putting round. Nine greens, each starting with a long putt, and you keep putting until it drops. Free, no sign-up.',
     about='A daily putting round in 3D. Nine greens and one hidden set of conditions. Free, no sign-up.',
     goal='Play nine greens in as few putts as you can. Two putts a hole is par.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><ellipse cx="130" cy="170" rx="92" ry="24" fill="#7ac36c"/><path d="M150 170 V96" stroke-linecap="round"/><path d="M150 98 l38 12 -38 12 z" fill="#ff6b4a"/><circle cx="96" cy="170" r="9" fill="#fffdf6"/></g>',
@@ -60,7 +60,7 @@ GAMES['pinround'] = dict(dir='pinround', path='pinround/', name='Pin Round', img
 
 GAMES['darts'] = dict(dir='darts', path='darts/', name='Darts', img='darts.jpg?v=1', kind='Free Daily Darts Game in 3D',
     seo='Darts – Free Daily Darts Game in 3D', tag='Find the pull. Finish on a double.', og='A new leg every day.',
-    desc='A daily 3D darts game. Count down from 101, 201, 301 or 501 and finish on a double. Your hand sways and every day the darts pull a little one way: read where they land, aim off, and check out in as few darts as you can. Free, no sign-up.',
+    desc='A daily 3D darts game. Count down from 101, 201, 301 or 501 and finish on a double. Free, no sign-up.',
     about='A daily leg of darts in 3D: a swaying hand, a hidden pull to work out, and a double to finish. Free, no sign-up.',
     goal='Beat today’s rival to zero. You throw three darts, then they do. The last dart must land in a double or the bull.',
     art='<g stroke="#141414" stroke-width="4"><circle cx="130" cy="150" r="46" fill="#17181b"/><circle cx="130" cy="150" r="33" fill="#e9dcb8"/><circle cx="130" cy="150" r="20" fill="#1d8a4c"/><circle cx="130" cy="150" r="8" fill="#c9262b"/><path d="M196 96 L140 144" stroke-linecap="round" stroke-width="6"/><path d="M196 96 l16 -4 -4 16 z" fill="#f2b705"/></g>',
@@ -75,7 +75,7 @@ GAMES['darts'] = dict(dir='darts', path='darts/', name='Darts', img='darts.jpg?v
 
 GAMES['archery'] = dict(dir='archery', path='archery/', name='Archery', img='archery.jpg?v=1', kind='Free Daily Archery Game in 3D',
     seo='Archery – Free Daily Archery Game in 3D', tag='Draw. Settle. Read the wind.', og='A new wind every day.',
-    desc='A daily 3D archery game. Shoot three ends of three arrows at 30, 50, 70 or 90 meters. Draw the bow, let the sight settle and loose before your arm tires, while a cross wind carries every arrow. Read the flags, aim off and score out of 90. Free, no sign-up.',
+    desc='A daily 3D archery game. Shoot three ends of three arrows at 30, 50, 70 or 90 meters. Free, no sign-up.',
     about='A daily archery round in 3D: nine arrows, a bow arm that tires, and one wind to work out. Free, no sign-up.',
     goal='Outscore today’s rival over nine arrows each. The gold center is worth 10.',
     art='<g stroke="#141414" stroke-width="4"><circle cx="118" cy="150" r="46" fill="#f4f4f0"/><circle cx="118" cy="150" r="36" fill="#1c1c1c"/><circle cx="118" cy="150" r="26" fill="#3fb4d4"/><circle cx="118" cy="150" r="16" fill="#e23b3b"/><circle cx="118" cy="150" r="7" fill="#ffd83d"/><path d="M206 92 L124 146" stroke-linecap="round" stroke-width="5"/><path d="M206 92 l4 16 M206 92 l-16 2" stroke-linecap="round"/></g>',
@@ -90,7 +90,7 @@ GAMES['archery'] = dict(dir='archery', path='archery/', name='Archery', img='arc
 
 GAMES['break'] = dict(dir='break', path='break/', name='Break', img='break.jpg?v=1', kind='Free Daily Pool Game in 3D',
     seo='Break – Free Daily Pool Puzzle in 3D', tag='Plan the pot. Leave the next one.', og='A new table every day.',
-    desc='A daily 3D pool game. Clear the numbered balls in as few shots as you can: hit the lowest ball first and any ball that drops counts. Every day the cloth and cushions play a little differently, and today’s rival has already set a score to beat. Free, no sign-up.',
+    desc='A daily 3D pool game. Clear the numbered balls in as few shots as you can: hit the lowest ball first and any ball that drops counts. Free, no sign-up.',
     about='A daily pool table in 3D: plan each pot, leave the cue ball for the next, and clear the table in fewer shots than today’s rival. Free, no sign-up.',
     goal='Clear the table in fewer shots than today’s rival. The cue ball must hit the lowest number first.',
     art='<g stroke="#141414" stroke-width="4"><rect x="52" y="112" width="156" height="78" rx="12" fill="#1f7a4d"/><circle cx="60" cy="120" r="7" fill="#141414"/><circle cx="200" cy="120" r="7" fill="#141414"/><circle cx="60" cy="182" r="7" fill="#141414"/><circle cx="200" cy="182" r="7" fill="#141414"/><circle cx="104" cy="160" r="11" fill="#fffdf6"/><circle cx="150" cy="142" r="11" fill="#f2c311"/><circle cx="174" cy="166" r="11" fill="#d62828"/></g>',
@@ -105,7 +105,7 @@ GAMES['break'] = dict(dir='break', path='break/', name='Break', img='break.jpg?v
 
 GAMES['penalty'] = dict(dir='penalty', path='penalty/', name='Penalty', img='penalty.jpg?v=1', kind='Free Daily Penalty Shootout in 3D',
     seo='Penalty – Free Daily Penalty Shootout in 3D', tag='Pick your corner. Read the run-up.', og='A new shootout every day.',
-    desc='A daily 3D penalty shootout. Take five kicks against a keeper who learns where you like to shoot, then go in goal and read the run-up to make the save. Sudden death if it is level. Free, no sign-up.',
+    desc='A daily 3D penalty shootout. Take five kicks against a keeper who learns your habits, then go in goal and make the save. Free, no sign-up.',
     about='A daily penalty shootout in 3D against today’s rival: take a kick, then keep goal. Free, no sign-up.',
     goal='Score more than today’s rival over five kicks each. If it is tied, it goes to sudden death.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M56 190 V118 H204 V190" fill="none" stroke-width="7" stroke="#fafafa"/><path d="M56 190 V118 H204 V190" fill="none"/><path d="M70 130 H190 M70 146 H190 M70 162 H190 M70 178 H190 M88 122 V190 M112 122 V190 M136 122 V190 M160 122 V190 M184 122 V190" stroke-width="1.5" opacity=".45"/><circle cx="176" cy="140" r="13" fill="#fffdf6"/><path d="M176 132 l6 5 -2 8 h-8 l-2 -8 z" fill="#141414" stroke-width="1"/></g>',
@@ -120,7 +120,7 @@ GAMES['penalty'] = dict(dir='penalty', path='penalty/', name='Penalty', img='pen
 
 GAMES['labyrinth'] = dict(dir='labyrinth', path='labyrinth/', name='Labyrinth', img='labyrinth.jpg?v=1', kind='Free Daily Tilting Maze in 3D',
     seo='Labyrinth – Free Daily Tilting Ball Maze in 3D', tag='Tilt the board. Mind the holes.', og='A new maze every day.',
-    desc='A daily 3D wooden labyrinth. Tilt the board to roll a steel ball through the maze and past the holes to the finish, racing the ghost ball of today’s rival. Drag to tilt. Free, no sign-up.',
+    desc='A daily 3D wooden labyrinth. Tilt the board to roll a steel ball through the maze, past the holes, and beat today’s ghost ball. Free, no sign-up.',
     about='A daily wooden tilting maze in 3D: roll the steel ball to the finish without dropping it down a hole, faster than today’s rival. Free, no sign-up.',
     goal='Roll the ball from the start to the green ring faster than today’s rival, whose ghost ball races you in blue.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="58" y="100" width="144" height="92" rx="8" fill="#e8cfa0"/><path d="M58 130 H130 M100 160 H202 M160 100 V136 M100 160 V192" stroke-width="6" stroke-linecap="round"/><circle cx="178" cy="178" r="8" fill="#141414"/><circle cx="82" cy="116" r="9" fill="#dfe3e8"/></g>',
@@ -135,7 +135,7 @@ GAMES['labyrinth'] = dict(dir='labyrinth', path='labyrinth/', name='Labyrinth', 
 
 GAMES['coil'] = dict(dir='coil', path='coil/', name='Coil', img='coil.jpg?v=1', kind='Free Daily Snake Game in 3D',
     seo='Coil – Free Daily Snake Game in 3D', tag='Snake, remade as a race.', og='A new garden every day.',
-    desc='Snake, remade in 3D as a race. You and today’s rival snake share one garden: swipe to steer, eat the apples, and be first to the target. Crash and you lose two apples and shrink back to a hatchling. Free, no sign-up.',
+    desc='Snake, remade in 3D as a race. You and today’s rival snake share one garden: swipe to steer, eat the apples, and be first to the target. Free, no sign-up.',
     about='The classic snake game remade in 3D as a daily race against a rival snake. Free, no sign-up.',
     goal='Be the first snake to eat the target number of apples.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M64 176 H128 V140 H176 V112" fill="none" stroke-width="22" stroke="#141414"/><path d="M64 176 H128 V140 H176 V112" fill="none" stroke-width="15" stroke="#3fae4a"/><circle cx="176" cy="108" r="13" fill="#3fae4a"/><circle cx="171" cy="104" r="2.5" fill="#141414"/><circle cx="181" cy="104" r="2.5" fill="#141414"/><circle cx="92" cy="124" r="12" fill="#d62828"/><path d="M92 112 q4 -8 10 -6" fill="none"/></g>',
@@ -150,7 +150,7 @@ GAMES['coil'] = dict(dir='coil', path='coil/', name='Coil', img='coil.jpg?v=1', 
 
 GAMES['brick'] = dict(dir='brick', path='brick/', name='Brick', img='brick.jpg?v=1', kind='Free Daily Brick Breaker in 3D',
     seo='Brick – Free Daily Brick Breaker in 3D', tag='Aim off the paddle. Clear the wall.', og='A new wall every day.',
-    desc='The classic brick breaker remade in 3D. Slide the paddle, aim the ball off its edges and clear the day’s wall faster than today’s rival. Lose the ball and it costs you five seconds. Free, no sign-up.',
+    desc='The classic brick breaker remade in 3D. Slide the paddle, aim the ball off its edges and clear the day’s wall faster than today’s rival. Free, no sign-up.',
     about='A daily 3D brick breaker: one wall, one ball, and a rival time to beat. Free, no sign-up.',
     goal='Clear every brick faster than today’s rival.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="56" y="104" width="34" height="16" rx="3" fill="#e23b3b"/><rect x="94" y="104" width="34" height="16" rx="3" fill="#f2c311"/><rect x="132" y="104" width="34" height="16" rx="3" fill="#2fae5a"/><rect x="170" y="104" width="34" height="16" rx="3" fill="#2a8fd6"/><rect x="75" y="124" width="34" height="16" rx="3" fill="#f07f1c"/><rect x="151" y="124" width="34" height="16" rx="3" fill="#7b4fb0"/><circle cx="128" cy="158" r="8" fill="#fffdf6"/><rect x="96" y="180" width="64" height="12" rx="6" fill="#fffdf6"/></g>',
@@ -164,7 +164,7 @@ GAMES['brick'] = dict(dir='brick', path='brick/', name='Brick', img='brick.jpg?v
 
 GAMES['puck'] = dict(dir='puck', path='puck/', name='Puck', img='puck.jpg?v=1', kind='Free Daily Air Hockey in 3D',
     seo='Puck – Free Daily Air Hockey Game in 3D', tag='One finger. One table. One rival.', og='A new opponent every day.',
-    desc='Air hockey in 3D against today’s rival. Drag your mallet with one finger, guard your goal and smash the puck past theirs. First to five or seven wins. Free, no sign-up.',
+    desc='Air hockey in 3D against today’s rival. Drag your mallet with one finger, guard your goal and smash the puck past theirs. Free, no sign-up.',
     about='A daily game of 3D air hockey against a rival. Free, no sign-up.',
     goal='Be first to the target number of goals.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="72" y="96" width="116" height="96" rx="10" fill="#f3f6fb"/><path d="M72 144 H188" stroke="#d62828"/><circle cx="130" cy="144" r="14" fill="none" stroke="#d62828"/><circle cx="110" cy="172" r="12" fill="#d62828"/><circle cx="150" cy="116" r="12" fill="#1f5fbf"/><circle cx="140" cy="150" r="7" fill="#f2c311"/></g>',
@@ -178,7 +178,7 @@ GAMES['puck'] = dict(dir='puck', path='puck/', name='Puck', img='puck.jpg?v=1', 
 
 GAMES['crossing'] = dict(dir='crossing', path='crossing/', name='Crossing', img='crossing.jpg?v=1', kind='Free Daily Road-Crossing Game in 3D',
     seo='Crossing – Free Daily Road and River Crossing Game in 3D', tag='Walk the kiwi home.', og='A new walk home every day.',
-    desc='The classic road-crossing game remade in 3D as one long walk home through New Zealand back country. Hop a kiwi across roads, through mobs of sheep, over a railroad, along driftwood and across stepping stones that sink, eating grubs for time off. The day’s course is the same for everyone. Free, no sign-up.',
+    desc='The classic road-crossing game remade in 3D as one long walk home through New Zealand back country. Free, no sign-up.',
     about='A daily 3D walk home for a kiwi: roads, sheep, a railroad, rivers and sinking stones, with grubs to eat for time off. Free, no sign-up.',
     goal='Walk the kiwi all the way home faster than today’s rival. Each grub eaten takes two seconds off.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="52" y="104" width="156" height="28" fill="#34373d"/><rect x="52" y="136" width="156" height="28" fill="#2b86c9"/><rect x="70" y="110" width="40" height="16" rx="5" fill="#d62828"/><rect x="150" y="110" width="40" height="16" rx="5" fill="#f2c311"/><rect x="96" y="142" width="70" height="16" rx="8" fill="#9a6b3c"/><ellipse cx="128" cy="184" rx="17" ry="13" fill="#7a5230"/><circle cx="146" cy="174" r="8" fill="#8a6038"/><path d="M152 176 L176 186" stroke-linecap="round" fill="none"/></g>',
@@ -191,7 +191,7 @@ GAMES['crossing'] = dict(dir='crossing', path='crossing/', name='Crossing', img=
     chips=['The clock starts on your first hop', 'A grub is worth a short wait, not a mishap', 'A stone wobbles just before it sinks', 'Everyone gets the same course each day'])
 GAMES['sweep'] = dict(dir='sweep', path='sweep/', name='Sweep', img='sweep.jpg?v=1', kind='Free Daily 3D Minesweeper on a Cube',
     seo='Sweep – Free Daily 3D Minesweeper on a Cube, No Guessing', tag='A minefield on a cube. No guessing.', og='A new cube every day.',
-    desc='The classic mine-clearing puzzle wrapped around a 3D cube. Turn the cube, read the numbers round its edges and corners, and clear every safe square faster than today’s rival. Every daily cube can be solved by logic alone: no guessing. Free, no sign-up.',
+    desc='The classic mine-clearing puzzle wrapped around a 3D cube. Free, no sign-up.',
     about='A daily 3D minesweeper on a cube you turn with your finger. Every board is solvable without guessing. Free, no sign-up.',
     goal='Open every safe square on the cube, faster than today’s rival, without setting off the mines.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M130 84 L196 112 L130 142 L64 112 Z" fill="#93a36f"/><path d="M64 112 L130 142 V204 L64 174 Z" fill="#66774b"/><path d="M196 112 L130 142 V204 L196 174 Z" fill="#4d5b38"/><path d="M97 98 L163 127 M163 98 L97 127 M97 127 V189 M163 127 V189 M64 143 L130 173 L196 143" fill="none" stroke-width="3"/><path d="M130 104 V78 L150 86 L130 93" fill="#e02626"/></g>',
@@ -205,7 +205,7 @@ GAMES['sweep'] = dict(dir='sweep', path='sweep/', name='Sweep', img='sweep.jpg?v
 
 GAMES['tiles'] = dict(dir='tiles', path='tiles/', name='Tiles', img='tiles.jpg?v=1', kind='Free Daily 3D Tile-Matching Solitaire',
     seo='Tiles – Free Daily 3D Tile-Matching Solitaire', tag='Match the free tiles. Clear the stack.', og='A new stack every day.',
-    desc='Classic tile-matching solitaire on a real 3D stack. Tap two matching tiles that are free, look round the pile to see what is underneath, and clear the table faster than today’s rival. Every daily deal can be cleared. Free, no sign-up.',
+    desc='Classic tile-matching solitaire on a 3D stack. Match free tiles, look round the pile, and clear the table faster than today’s rival. Free.',
     about='A daily 3D tile-matching solitaire. Match free tiles in pairs and clear the stack. Every deal can be cleared. Free, no sign-up.',
     goal='Clear every tile from the table by matching free tiles in pairs, faster than today’s rival.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="62" y="112" width="60" height="78" rx="9" fill="#2f8f5b"/><rect x="62" y="104" width="60" height="78" rx="9" fill="#f6f0dc"/><rect x="138" y="112" width="60" height="78" rx="9" fill="#2f8f5b"/><rect x="138" y="104" width="60" height="78" rx="9" fill="#f6f0dc"/><rect x="100" y="84" width="60" height="78" rx="9" fill="#2f8f5b"/><rect x="100" y="76" width="60" height="78" rx="9" fill="#f6f0dc"/><circle cx="130" cy="115" r="15" fill="#c0392b"/></g>',
@@ -219,7 +219,7 @@ GAMES['tiles'] = dict(dir='tiles', path='tiles/', name='Tiles', img='tiles.jpg?v
 
 GAMES['crowns'] = dict(dir='crowns', path='crowns/', name='Crowns', img='crowns.jpg?v=1', kind='Free Daily Logic Puzzle in 3D',
     seo='Crowns – Free Daily Logic Puzzle in 3D', tag='One crown per row, column and color.', og='A new board every day.',
-    desc='A daily logic puzzle on a real 3D enamel board. Place one crown in every row, every column and every colored region, with no two crowns touching. Every board has exactly one answer and never needs a guess. Free, no sign-up.',
+    desc='A daily logic puzzle on a 3D board. One crown in every row, column and colored region, none touching. One answer, no guessing. Free, no sign-up.',
     about='A daily 3D logic puzzle. One crown in every row, column and colored region, and no two crowns may touch. Every board has one answer and can be solved without guessing. Free, no sign-up.',
     goal='Place one crown in every row, every column and every colored region. Crowns can’t touch each other, not even at a corner.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="62" y="100" width="136" height="90" rx="10" fill="#8a5a2b"/><rect x="72" y="108" width="38" height="36" fill="#3f97e8"/><rect x="110" y="108" width="40" height="36" fill="#f2cf4a"/><rect x="150" y="108" width="38" height="36" fill="#f2cf4a"/><rect x="72" y="144" width="38" height="38" fill="#3f97e8"/><rect x="110" y="144" width="40" height="38" fill="#e5533c"/><rect x="150" y="144" width="38" height="38" fill="#7cc04b"/><path d="M116 136 L118 116 L126 126 L130 113 L134 126 L142 116 L144 136 Z" fill="#f6c344"/><path d="M156 176 L158 156 L166 166 L170 153 L174 166 L182 156 L184 176 Z" fill="#f6c344"/></g>',
@@ -233,7 +233,7 @@ GAMES['crowns'] = dict(dir='crowns', path='crowns/', name='Crowns', img='crowns.
 
 GAMES['deal'] = dict(dir='deal', path='deal/', name='Deal', img='deal.jpg?v=1', kind='Free Daily Poker Run in 3D',
     seo='Deal – Free Daily Poker Run in 3D', tag='Play poker hands. Beat the rising targets.', og='A new run every day.',
-    desc='A daily poker run on a real 3D card table. Play poker hands from eight cards to beat a rising target each round, and pick a charm between rounds that bends the scoring your way. Same decks and charms for everyone. Free, no sign-up.',
+    desc='A daily poker run on a 3D card table. Play poker hands from eight cards to beat a rising target, with a charm between rounds. Free, no sign-up.',
     about='A daily 3D card game. Make poker hands to beat a rising target each round, and choose a charm after every round to boost your scoring. Everyone gets the same decks. Free, no sign-up.',
     goal='Beat every round’s target. A play scores (hand points + the pips on the scoring cards) × the hand’s multiplier.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="66" y="108" width="58" height="82" rx="9" fill="#fffdf6" transform="rotate(-14 95 150)"/><rect x="101" y="100" width="58" height="82" rx="9" fill="#fffdf6"/><rect x="136" y="108" width="58" height="82" rx="9" fill="#fffdf6" transform="rotate(14 165 150)"/><path d="M130 160 C108 142 118 122 130 134 C142 122 152 142 130 160 Z" fill="#c8102e" stroke-width="3"/></g>',
@@ -248,7 +248,7 @@ GAMES['deal'] = dict(dir='deal', path='deal/', name='Deal', img='deal.jpg?v=1', 
 
 GAMES['merge'] = dict(dir='merge', path='merge/', name='Merge', img='merge.jpg?v=1', kind='Free Daily Fruit-Merging Game in 3D',
     seo='Merge – Free Daily Fruit-Merging Game in 3D', tag='Drop fruit. Same fruit merge.', og='The same fruit for everyone, every day.',
-    desc='A daily fruit-merging game with real physics in a 3D glass jar. Drop fruit so two of the same touch and merge into the next one up, from a blueberry all the way to a watermelon, and score as much as you can before the jar fills. Free, no sign-up.',
+    desc='A daily fruit-merging game with real physics in a 3D glass jar. Free, no sign-up.',
     about='A daily 3D physics game. Drop fruit into a glass jar. Two of the same fruit merge into a bigger one. Everyone gets the same fruit in the same order. Free, no sign-up.',
     goal='Score as many points as you can before the jar is full. Two of the same fruit that touch merge into the next fruit up.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M74 104 V182 Q74 192 84 192 H176 Q186 192 186 182 V104" fill="#dff1fb"/><circle cx="104" cy="170" r="16" fill="#e0263c"/><circle cx="140" cy="162" r="24" fill="#2f8f3f"/><circle cx="166" cy="176" r="11" fill="#f08a1c"/><circle cx="112" cy="140" r="10" fill="#3d4fa8"/></g>',
@@ -263,7 +263,7 @@ GAMES['merge'] = dict(dir='merge', path='merge/', name='Merge', img='merge.jpg?v
 
 GAMES['jam'] = dict(dir='jam', path='jam/', name='Jam', img='jam.jpg?v=1', kind='Free Daily Sliding-Car Puzzle in 3D',
     seo='Jam – Free Daily Sliding-Car Puzzle in 3D', tag='Slide the cars. Free the red one.', og='A new jam every day.',
-    desc='A daily sliding-car puzzle in a real 3D car park. Cars and trucks only move along their own length. Slide them out of the way and get the red car to the exit in as few moves as you can. Every board is checked for its shortest solution. Free, no sign-up.',
+    desc='A daily sliding-car puzzle in a real 3D car park. Cars and trucks only move along their own length. Free, no sign-up.',
     about='A daily 3D sliding-block puzzle. Slide cars and trucks along their length to clear a path, and drive the red car out of the car park in as few moves as you can. Free, no sign-up.',
     goal='Get the red car out of the exit on the right, in as few moves as you can.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="62" y="100" width="136" height="92" rx="10" fill="#4a4d54"/><rect x="72" y="110" width="26" height="52" rx="6" fill="#2f7de1"/><rect x="104" y="110" width="52" height="24" rx="6" fill="#f2b21b"/><rect x="164" y="110" width="24" height="72" rx="6" fill="#f3efe4"/><rect x="104" y="140" width="52" height="24" rx="6" fill="#e02626"/><path d="M196 152 h14 m-6 -6 l6 6 l-6 6" fill="none" stroke-linecap="round"/></g>',
@@ -277,7 +277,7 @@ GAMES['jam'] = dict(dir='jam', path='jam/', name='Jam', img='jam.jpg?v=1', kind=
 
 GAMES['hive'] = dict(dir='hive', path='hive/', name='Hive', img='hive.jpg?v=1', kind='Free Daily Seven-Letter Word Game in 3D',
     seo='Hive – Free Daily Seven-Letter Word Game in 3D', tag='Seven letters. How many words?', og='A new hive every day.',
-    desc='A daily word game on a 3D honeycomb. Make as many words as you can from seven letters, always using the gold one in the middle. Longer words score more, and a word that uses all seven scores a big bonus. Everyday words only count toward the target. Free, no sign-up.',
+    desc='A daily word game on a 3D honeycomb. Make as many words as you can from seven letters, always using the gold one in the middle. Free, no sign-up.',
     about='A daily 3D word game. Seven letters on a honeycomb; make words of four letters or more that use the center letter. Letters can be used more than once. Free, no sign-up.',
     goal='Score enough points to beat today’s target by making words from the seven letters. Every word must use the gold letter.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M130 124 l22 13 v26 l-22 13 l-22 -13 v-26 z" fill="#f6c344"/><path d="M84 98 l22 13 v26 l-22 13 l-22 -13 v-26 z" fill="#fbe9b0"/><path d="M176 98 l22 13 v26 l-22 13 l-22 -13 v-26 z" fill="#fbe9b0"/><path d="M84 150 l22 13 v26 l-22 13 l-22 -13 v-26 z" fill="#fbe9b0"/><path d="M176 150 l22 13 v26 l-22 13 l-22 -13 v-26 z" fill="#fbe9b0"/></g>',
@@ -292,7 +292,7 @@ GAMES['hive'] = dict(dir='hive', path='hive/', name='Hive', img='hive.jpg?v=1', 
 
 GAMES['pinball'] = dict(dir='pinball', path='pinball/', name='Pinball', img='pinball.jpg?v=1', kind='Free Daily 3D Pinball',
     seo='Pinball – Free Daily 3D Pinball Table', tag='Same table. Same balls. Top score wins.', og='A new set-up every day.',
-    desc='A daily pinball game on a real 3D table with true ball physics. Work the flippers, light the top lanes for multipliers, drop the targets and hit the jackpot saucer. Everyone gets the same table set-up and the same number of balls each day. Free, no sign-up.',
+    desc='A daily pinball game on a real 3D table with true ball physics. Free, no sign-up.',
     about='A daily 3D pinball table with real physics: flippers, bumpers, slingshots, drop targets, a spinner and a jackpot saucer. Same set-up for everyone each day. Free, no sign-up.',
     goal='Score more than today’s rival before you run out of balls.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M70 192 V124 Q70 96 130 96 Q190 96 190 124 V192 Z" fill="#241a5e"/><circle cx="108" cy="128" r="11" fill="#e0263c"/><circle cx="152" cy="128" r="11" fill="#2f7de1"/><circle cx="130" cy="150" r="8" fill="#dfe5ee"/><path d="M92 176 L122 184" stroke-width="9" stroke-linecap="round" stroke="#fffdf6"/><path d="M168 176 L138 184" stroke-width="9" stroke-linecap="round" stroke="#fffdf6"/></g>',
@@ -307,7 +307,7 @@ GAMES['pinball'] = dict(dir='pinball', path='pinball/', name='Pinball', img='pin
 
 GAMES['wordfall'] = dict(dir='wordfall', path='wordfall/', name='Wordfall', img='wordfall.jpg?v=1', kind='Free Daily Falling-Letters Word Game in 3D',
     seo='Wordfall – Free Daily Falling-Letters Word Game in 3D', tag='Letters fall. Words clear.', og='The same letters for everyone, every day.',
-    desc='A daily word game with falling letter blocks in 3D. Choose the column for each block as it drops. Three or more letters that spell a word, across or down, clear away, and the blocks above fall to set off chains. Everyone gets the same letters in the same order. Free, no sign-up.',
+    desc='A daily word game with falling letter blocks in 3D. Choose the column for each block as it drops. Free, no sign-up.',
     about='A daily 3D word game. Letter blocks fall into a well; drop each one where it helps spell a word across or down. Words clear and the stack falls. Free, no sign-up.',
     goal='Score more than today’s rival before the letters run out, and don’t let the well fill up.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M70 100 V192 H190 V100" fill="#1f3b34"/><rect x="80" y="156" width="32" height="32" rx="5" fill="#efd3a0"/><rect x="114" y="156" width="32" height="32" rx="5" fill="#efd3a0"/><rect x="148" y="156" width="32" height="32" rx="5" fill="#efd3a0"/><rect x="114" y="104" width="32" height="32" rx="5" fill="#f6c344" transform="rotate(-8 130 120)"/><path d="M90 164 v16 m12 -16 v16 m-12 -8 h12 M124 180 l6 -16 l6 16 m-9 -6 h6 M158 164 h12 m-6 0 v16" stroke-width="3" fill="none" stroke-linecap="round"/></g>',
@@ -342,7 +342,7 @@ GAMES['wordfall'].update(chips=['3 letters 90 · 4 letters 160 · 5 letters 250'
 
 GAMES['shove'] = dict(dir='shove', path='shove/', name='Shove', img='shove.jpg?v=1', kind='Free Daily Shuffleboard Game in 3D',
     seo='Shove – Free Daily Shuffleboard Game in 3D', tag='Read the table. Shove last.', og='A new table and a new rival every day.',
-    desc='A daily table shuffleboard game in 3D. Slide four pucks an end down a long maple table against a rival who shoves first. Each day the table has its own speed and lean, the same for everyone. Knock pucks off, hang one over the edge for four. Free, no sign-up.',
+    desc='A daily table shuffleboard game in 3D. Slide four pucks an end down a long maple table against a rival who shoves first. Free, no sign-up.',
     about='Daily 3D table shuffleboard against a rival. Read today’s table speed and lean, knock their pucks off and score with the furthest puck. Free, no sign-up.',
     goal='Outscore today’s rival. Only the side with the furthest puck scores at the end of each end.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M96 196 L112 92 H148 L164 196 Z" fill="#e6b877"/><path d="M107 124 H153 M103 150 H157" stroke-width="3" stroke="#8a1f18"/><ellipse cx="130" cy="108" rx="12" ry="6" fill="#d8342c"/><ellipse cx="120" cy="138" rx="13" ry="6.5" fill="#2f6fe0"/><ellipse cx="136" cy="178" rx="16" ry="8" fill="#d8342c"/></g>',
@@ -357,7 +357,7 @@ GAMES['shove'] = dict(dir='shove', path='shove/', name='Shove', img='shove.jpg?v
 
 GAMES['toss'] = dict(dir='toss', path='toss/', name='Toss', img='toss.jpg?v=1', kind='Free Daily Cornhole Game in 3D',
     seo='Toss – Free Daily Cornhole Game in 3D', tag='Read the breeze. Find the hole.', og='A new breeze and a new rival every day.',
-    desc='A daily cornhole game in 3D. Toss four bags a frame at a sloped board against a rival: one point for a bag on the board, three for the hole. Slide it up the board or lob it in over a blocker. Each day has its own breeze and board, the same for everyone. Free, no sign-up.',
+    desc='A daily cornhole game in 3D. Toss four bags a frame at a sloped board against a rival: one point for a bag on the board, three for the hole. Free, no sign-up.',
     about='Daily 3D cornhole against a rival. Read today’s breeze and board, slide or lob your bags, and outscore the rival frame by frame. Free, no sign-up.',
     goal='Outscore today’s rival. A bag on the board is 1, in the hole is 3, and only the difference counts each frame.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M100 196 L110 100 H150 L160 196 Z" fill="#f2ead8"/><ellipse cx="130" cy="122" rx="11" ry="6" fill="#141414"/><rect x="108" y="158" width="26" height="20" rx="6" fill="#c8372d" transform="rotate(-10 121 168)"/><rect x="134" y="140" width="22" height="17" rx="5" fill="#2c5fb8" transform="rotate(12 145 148)"/></g>',
@@ -372,7 +372,7 @@ GAMES['toss'] = dict(dir='toss', path='toss/', name='Toss', img='toss.jpg?v=1', 
 
 GAMES['ramp'] = dict(dir='ramp', path='ramp/', name='Ramp', img='ramp.jpg?v=1', kind='Free Daily Arcade Ball-Roll Game in 3D',
     seo='Ramp – Free Daily Arcade Ball-Roll Game in 3D', tag='Stop the meter. Land the lit ring.', og='Nine balls, and a new run of lit rings every day.',
-    desc='A daily arcade ball-roll game in 3D. Roll nine balls up the lane, over the hop and into the rings: 10 to 50 up the middle and a 100 in each top corner. Stop the swinging power meter to set how far the ball flies. One ring is lit each ball and pays double, the same sequence for everyone. Free, no sign-up.',
+    desc='A daily arcade ball-roll game in 3D. Roll nine balls up the lane and into the rings; stop the power meter to set the distance. Free, no sign-up.',
     about='Daily 3D arcade ball-roll. Pick a column, stop the power meter, and land nine balls in the rings. A lit ring pays double. Free, no sign-up.',
     goal='Score more than today’s rival with nine balls. The lit ring pays double.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><path d="M92 196 L104 96 H156 L168 196 Z" fill="#15324d"/><circle cx="130" cy="150" r="30" fill="none" stroke="#f4f1ea"/><circle cx="130" cy="140" r="10" fill="#f2c12e"/><circle cx="130" cy="164" r="10" fill="#4fbf63"/><circle cx="112" cy="108" r="6" fill="#e5484d"/><circle cx="148" cy="108" r="6" fill="#e5484d"/></g>',
@@ -387,7 +387,7 @@ GAMES['ramp'] = dict(dir='ramp', path='ramp/', name='Ramp', img='ramp.jpg?v=1', 
 
 GAMES['skeet'] = dict(dir='skeet', path='skeet/', name='Skeet', img='skeet.jpg?v=1', kind='Free Daily Clay Shooting Game in 3D',
     seo='Skeet – Free Daily Clay Target Game in 3D', tag='Call pull. Lead the clay.', og='A new round of clays every day.',
-    desc='A daily clay target game in 3D. Stand between the high house and the low house, call pull, swing the sight and break the clay. The shot takes a moment to arrive, so you have to aim ahead of it. Singles first, then pairs. The same round for everyone each day. Free, no sign-up.',
+    desc='A daily clay target game in 3D. Stand between the high house and the low house, call pull, swing the sight and break the clay. Free, no sign-up.',
     about='Daily 3D clay target shooting. Call pull, swing ahead of the clay and fire. Singles then pairs, two shells a launch, the same round for everyone. Free, no sign-up.',
     goal='Break more clays than today’s rival. You get two shells for every launch.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="62" y="130" width="26" height="62" fill="#eef0ea"/><rect x="176" y="160" width="26" height="32" fill="#eef0ea"/><path d="M88 138 Q130 86 170 120" fill="none" stroke-dasharray="3 9"/><ellipse cx="150" cy="106" rx="15" ry="6" fill="#ff6a14" transform="rotate(-14 150 106)"/><circle cx="168" cy="112" r="13" fill="none" stroke-width="3"/></g>',
@@ -402,7 +402,7 @@ GAMES['skeet'] = dict(dir='skeet', path='skeet/', name='Skeet', img='skeet.jpg?v
 
 GAMES['sow'] = dict(dir='sow', path='sow/', name='Sow', img='sow.jpg?v=1', kind='Free Daily Mancala Game in 3D',
     seo='Sow – Free Daily Mancala Game in 3D', tag='Sow the stones. Fill your store.', og='A new starting board and a new rival every day.',
-    desc='A daily mancala game in 3D. Sow glass stones round a carved wooden board against a rival. Land your last stone in your store to go again, or in an empty pit of yours to capture what is opposite. Each day starts from its own layout, the same for everyone. Free, no sign-up.',
+    desc='A daily mancala game in 3D. Sow glass stones round a carved wooden board against a rival. Free, no sign-up.',
     about='Daily 3D mancala against a rival, played to the Kalah rules. Sow your stones, earn extra turns, capture, and finish with the most. Free, no sign-up.',
     goal='Finish with more stones in your store than today’s rival.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="72" y="104" width="116" height="88" rx="16" fill="#b97a3e"/><g fill="#6e3f1b"><circle cx="100" cy="132" r="12"/><circle cx="130" cy="132" r="12"/><circle cx="160" cy="132" r="12"/><circle cx="100" cy="166" r="12"/><circle cx="130" cy="166" r="12"/><circle cx="160" cy="166" r="12"/></g><g stroke-width="2.5"><circle cx="98" cy="130" r="5" fill="#1fb5a8"/><circle cx="133" cy="135" r="5" fill="#f2a01f"/><circle cx="158" cy="164" r="5" fill="#d8364a"/><circle cx="128" cy="168" r="5" fill="#2f6fe0"/></g></g>',
@@ -417,7 +417,7 @@ GAMES['sow'] = dict(dir='sow', path='sow/', name='Sow', img='sow.jpg?v=1', kind=
 
 GAMES['chain'] = dict(dir='chain', path='chain/', name='Chain', img='chain.jpg?v=1', kind='Free Daily Word Chain Game',
     seo='Chain – Free Daily Word Chain Game', tag='Every word starts where the last one ended.', og='Seven new letters every day.',
-    desc='A daily word chain game. Seven letters; build a chain of words where each one starts with the letter the last one ended on. Longer words score more, and closing the loop back to your first letter earns a bonus. Everyday words set the target. Free, no sign-up.',
+    desc='A daily word chain game. Seven letters; build a chain of words where each one starts with the letter the last one ended on. Free, no sign-up.',
     about='A daily word chain game. Make a chain of words from seven letters, each starting where the last one ended. Longest chain wins. Free, no sign-up.',
     goal='Build a chain with more letters than today’s target. Each word must start with the last letter of the one before.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="66" y="112" width="52" height="30" rx="15" fill="none" stroke="#f2c14e" stroke-width="9"/><rect x="66" y="112" width="52" height="30" rx="15" fill="none"/><rect x="104" y="112" width="52" height="30" rx="15" fill="none" stroke="#9aa3ad" stroke-width="9"/><rect x="104" y="112" width="52" height="30" rx="15" fill="none"/><rect x="142" y="112" width="52" height="30" rx="15" fill="none" stroke="#f2c14e" stroke-width="9"/><rect x="142" y="112" width="52" height="30" rx="15" fill="none"/><circle cx="100" cy="170" r="17" fill="#f3ecd9"/><circle cx="160" cy="170" r="17" fill="#f3ecd9"/></g>',
@@ -432,7 +432,7 @@ GAMES['chain'] = dict(dir='chain', path='chain/', name='Chain', img='chain.jpg?v
 
 GAMES['drift'] = dict(dir='drift', path='drift/', name='Drift', img='drift.jpg?v=1', kind='Free Daily 3D Racing Game',
     seo='Drift – Free Daily 3D Time Trial Racing Game', tag='One lap. One rival. Real car physics.', og='A new circuit every day.',
-    desc='A daily 3D time trial with real car physics. Steer and brake your way round a new circuit and beat the rival\'s lap. Tires that slide, brakes that shift the weight forward, grass that costs you time. Same circuit for everyone. Free, no sign-up.',
+    desc='A daily 3D time trial with real car physics. Steer and brake your way round a new circuit and beat the rival\'s lap. Free, no sign-up.',
     about='A daily 3D time trial with real car physics. One circuit, three laps to set your best time, one rival to beat. Free, no sign-up.',
     goal='Set a lap quicker than the rival. You get three laps; your best one counts.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 170 C44 90 110 60 150 84 C196 112 150 150 196 176" fill="none" stroke="#34363b" stroke-width="26"/><path d="M44 170 C44 90 110 60 150 84 C196 112 150 150 196 176" fill="none" stroke="#f4f4f0" stroke-width="3" stroke-dasharray="2 12"/><g transform="translate(118 78) rotate(14)"><rect x="-22" y="-11" width="44" height="22" rx="7" fill="#d0202a"/><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#0d0f13"/></g></g>',
@@ -448,7 +448,7 @@ GAMES['drift'] = dict(dir='drift', path='drift/', name='Drift', img='drift.jpg?v
 
 GAMES['plink'] = dict(dir='plink', path='plink/', name='Plink', img='plink.jpg?v=1', kind='Free Daily 3D Peg Board Game',
     seo='Plink – Free Daily 3D Peg Board Game', tag='Drop the ball. Read the bounce.', og='Real physics. One board a day.',
-    desc='A daily 3D peg board game with real physics. Slide the chute, drop five steel balls through a board of brass pegs, bumpers and spinners, and land them in the best slots. Same board for everyone. Free, no sign-up.',
+    desc='A daily 3D peg board game with real physics. Drop five steel balls through pegs, bumpers and spinners into the best slots. Free, no sign-up.',
     about='A daily 3D peg board with real physics. Drop five steel balls through brass pegs and land them in the best slots. Free, no sign-up.',
     goal='Score more than the target with five balls.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="56" y="44" width="128" height="156" rx="10" fill="#123a5e"/><g fill="#d8a84a"><circle cx="84" cy="84" r="6"/><circle cx="120" cy="84" r="6"/><circle cx="156" cy="84" r="6"/><circle cx="102" cy="112" r="6"/><circle cx="138" cy="112" r="6"/><circle cx="84" cy="140" r="6"/><circle cx="120" cy="140" r="6" fill="#ffd23f"/><circle cx="156" cy="140" r="6"/></g><circle cx="112" cy="62" r="9" fill="#e9edf2"/><path d="M92 200 V172 M120 200 V172 M148 200 V172"/></g>',
@@ -464,7 +464,7 @@ GAMES['plink'] = dict(dir='plink', path='plink/', name='Plink', img='plink.jpg?v
 
 GAMES['siege'] = dict(dir='siege', path='siege/', name='Siege', img='siege.jpg?v=1', kind='Free Daily 3D Catapult Game',
     seo='Siege – Free Daily 3D Trebuchet and Castle Game', tag='Load the trebuchet. Bring the castle down.', og='Real physics. One castle a day.',
-    desc='A daily 3D siege game with real physics. Set the angle and power of a trebuchet and throw stone balls at a castle of loose blocks and beams. Knock every gold crown off its perch in as few shots as you can. Same castle for everyone. Free, no sign-up.',
+    desc='A daily 3D siege game with real physics. Set the angle and power of a trebuchet and throw stone balls at a castle of loose blocks and beams. Free, no sign-up.',
     about='A daily 3D trebuchet game with real physics. Knock every gold crown off the day\'s castle in as few shots as you can. Free, no sign-up.',
     goal='Knock every gold crown off its perch before you run out of stone balls.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M40 196 H110 M52 196 L74 150 L96 196" fill="none" stroke-width="6" stroke="#8a5d33"/><path d="M50 170 L112 118" stroke="#8a5d33" stroke-width="7"/><circle cx="116" cy="112" r="9" fill="#9a968c"/><path d="M128 96 Q160 60 190 92" fill="none" stroke-dasharray="3 9"/><rect x="170" y="140" width="34" height="56" rx="3" fill="#9a968c"/><rect x="166" y="130" width="42" height="10" rx="2" fill="#8a5d33"/><path d="M174 130 l4 -14 l5 9 l4 -11 l4 11 l5 -9 l4 14 z" fill="#f5c530"/></g>',
@@ -480,7 +480,7 @@ GAMES['siege'] = dict(dir='siege', path='siege/', name='Siege', img='siege.jpg?v
 
 GAMES['stackem'] = dict(dir='stackem', path='stackem/', name="Stack 'Em", img='stackem.jpg?v=1', kind='Free Daily 3D Tower Building Game',
     seo="Stack 'Em – Free Daily 3D Crane and Tower Game", tag='Work the crane. Build the tallest tower that stands.', og='Real physics. One set of blocks a day.',
-    desc='A daily 3D building game with real physics. Work a tower crane to lower crates, slabs, beams and pipes onto a narrow pad, and build the tallest tower you can. It has to survive a five-second wind test. Same blocks for everyone. Free, no sign-up.',
+    desc='A daily 3D building game with real physics. Work a crane to stack crates, beams and pipes into the tallest tower that survives the wind. Free.',
     about='A daily 3D crane game with real physics. Lower the day\'s blocks onto a narrow pad and build the tallest tower that still stands after a wind test. Free, no sign-up.',
     goal='Build a tower taller than the target line that is still standing after the wind test.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 196 V98 H186" fill="none" stroke="#f2b318" stroke-width="9"/><path d="M78 98 V196 M78 98 H186" fill="none"/><path d="M160 100 V122"/><rect x="146" y="122" width="28" height="18" rx="3" fill="#b98548"/><rect x="128" y="176" width="52" height="16" rx="3" fill="#a7a39b"/><rect x="138" y="158" width="30" height="18" rx="3" fill="#b98548"/><rect x="120" y="192" width="68" height="8" rx="2" fill="#ffd23f"/></g>',
@@ -496,7 +496,7 @@ GAMES['stackem'] = dict(dir='stackem', path='stackem/', name="Stack 'Em", img='s
 
 GAMES['timeline'] = dict(dir='timeline', path='timeline/', name='Timeline', img='timeline.jpg?v=1', kind='Free Daily History Ordering Game',
     seo='Timeline – Free Daily History Ordering Game', tag='Which came first? Put history in order.', og='Slot each event into the line. Three strikes and you are out.',
-    desc='A daily history game. One event starts the line; slot each new one in where it belongs, from Magna Carta to the first iPhone. A wrong slot is a strike, and three strikes end the round. Same events for everyone. Free, no sign-up.',
+    desc='A daily history game. One event starts the line; slot each new one in where it belongs, from Magna Carta to the first iPhone. Free, no sign-up.',
     about='A daily history game. Slot events into a growing timeline in the right order. Three strikes end the round. Free, no sign-up.',
     goal='Slot every event into the right place on the line with fewer than three strikes.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M96 100 V196"/><circle cx="96" cy="116" r="8" fill="#ffd23f"/><circle cx="96" cy="148" r="8" fill="#ffd23f"/><circle cx="96" cy="180" r="8" fill="#ffd23f"/><rect x="114" y="104" width="76" height="22" rx="6" fill="#fffdf6"/><rect x="114" y="136" width="76" height="22" rx="6" fill="#b6dc74"/><rect x="114" y="168" width="76" height="22" rx="6" fill="#fffdf6"/></g>',
@@ -511,7 +511,7 @@ GAMES['timeline'] = dict(dir='timeline', path='timeline/', name='Timeline', img=
 
 GAMES['ballpark'] = dict(dir='ballpark', path='ballpark/', name='Ballpark', img='ballpark.jpg?v=1', kind='Free Daily Number Guessing Game',
     seo='Ballpark – Free Daily Estimation Game', tag='Guess the number. Bet on how sure you are.', og='How far? How many? What year? Five a day.',
-    desc='A daily estimation game. Five questions a day: how far, how many, how tall, what year. Give your number, then choose a tight, fair or wide band around it. A tight band pays more, but only if the true answer is inside it. Same questions for everyone. Free, no sign-up.',
+    desc='A daily estimation game. Five questions a day: how far, how many, how tall, what year. Free, no sign-up.',
     about='A daily estimation game. Guess a number, then bet on how sure you are with a tight, fair or wide band. The tighter the band, the more it pays, if the answer is inside. Free, no sign-up.',
     goal='Put the true answer inside your band, with the tightest band you dare.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="62" y="104" width="136" height="88" rx="12" fill="#1f6a3c"/><path d="M78 162 H182" stroke="#fffdf6"/><rect x="104" y="146" width="56" height="16" rx="5" fill="#b6dc74"/><path d="M136 122 l10 0 l-5 14 Z" fill="#ffd23f"/><path d="M92 156 v12 M168 156 v12" stroke="#fffdf6"/></g>',
@@ -526,7 +526,7 @@ GAMES['ballpark'] = dict(dir='ballpark', path='ballpark/', name='Ballpark', img=
 
 GAMES['globe'] = dict(dir='globe', path='globe/', name='Globe', img='globe.jpg?v=1', kind='Free Daily 3D Geography Game',
     seo='Globe – Free Daily 3D Geography Game', tag='Drop a pin on the world. How close can you get?', og='Five places a day on a real 3D Earth.',
-    desc='A daily geography game on a real 3D Earth. Five places a day: spin and zoom the globe, drop a pin where you think each one is, and score by how many miles off you are. Satellite imagery that sharpens as you zoom in. Same places for everyone. Free, no sign-up.',
+    desc='A daily geography game on a real 3D Earth. Spin and zoom, drop a pin on five places, and score by how many miles off you are. Free, no sign-up.',
     about='A daily 3D geography game. Spin a realistic Earth, zoom in, and drop a pin on five named places. Your score depends on how many miles off you are. Free, no sign-up.',
     goal='Drop a pin as close as you can to each of five places.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><circle cx="130" cy="146" r="46" fill="#3f8fd6"/><path d="M104 122 q14 -10 26 -2 q8 8 -2 16 q-12 4 -10 16 q-10 2 -18 -8 q-4 -12 4 -22 Z" fill="#6fbf5e"/><path d="M146 150 q14 -6 22 4 q2 12 -8 20 q-12 2 -16 -8 q-2 -10 2 -16 Z" fill="#6fbf5e"/><path d="M156 96 c-11 0 -19 8 -19 19 c0 13 19 31 19 31 c0 0 19 -18 19 -31 c0 -11 -8 -19 -19 -19 Z" fill="#e5352b"/><circle cx="156" cy="115" r="6.5" fill="#fffdf6"/></g>',
@@ -542,7 +542,7 @@ GAMES['globe'] = dict(dir='globe', path='globe/', name='Globe', img='globe.jpg?v
 
 GAMES['outlier'] = dict(dir='outlier', path='outlier/', name='Outlier', img='outlier.jpg?v=1', kind='Free Daily Trivia Game Where Rare Answers Win',
     seo='Outlier – Free Daily Trivia Game Where Rare Answers Win', tag='Five prompts. The less obvious, the better.', og='The obvious answer is banned. How far out can you go?',
-    desc='A daily trivia game with a twist. Five prompts, one shared clock, and any answer that fits scores, but the less obvious your answer the more it earns. The most obvious one is banned. Same prompts for everyone. Free, no sign-up.',
+    desc='A daily trivia game with a twist. Five prompts, one clock: any answer that fits scores, and the less obvious it is the more it earns. Free, no sign-up.',
     about='A daily trivia game. Five open prompts, one shared clock. Any answer that fits scores, and rarer answers score more. The most obvious answer is banned. Free, no sign-up.',
     goal='Give five answers that fit, each as far from the obvious as you can, before the shared clock runs out.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="64" y="100" width="132" height="92" rx="12" fill="#1d2452"/><g fill="#8f97c9" stroke="none"><circle cx="86" cy="122" r="6"/><circle cx="108" cy="122" r="6"/><circle cx="130" cy="122" r="6"/><circle cx="152" cy="122" r="6"/><circle cx="86" cy="146" r="6"/><circle cx="108" cy="146" r="6"/><circle cx="130" cy="146" r="6"/><circle cx="86" cy="170" r="6"/><circle cx="108" cy="170" r="6"/></g><circle cx="168" cy="164" r="12" fill="#ffd23f"/></g>',
@@ -559,7 +559,7 @@ GAMES['outlier'] = dict(dir='outlier', path='outlier/', name='Outlier', img='out
 
 GAMES['cipher'] = dict(dir='cipher', path='cipher/', name='Cipher', img='cipher.jpg?v=1', kind='Free Daily Cryptogram Puzzle',
     seo='Cipher – Free Daily Cryptogram Puzzle', tag='Crack the code. Read the saying.', og='A new coded saying every day.',
-    desc='A daily cryptogram. A well-known saying is hidden behind a letter-for-letter code. Work out which letter stands for which and read the message. Four levels, from letters given and mistakes flagged to no help at all. Free, no sign-up.',
+    desc='A daily cryptogram. A well-known saying is hidden behind a letter-for-letter code. Free, no sign-up.',
     about='A daily cryptogram puzzle. Each letter of a well-known saying has been swapped for another. Crack the code to read it. The same code for everyone. Free, no sign-up.',
     goal='Work out which real letter each code letter stands for, and read the saying.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="62" y="104" width="136" height="88" rx="10" fill="#f8f0dc"/><g fill="#ffd23f"><rect x="76" y="118" width="24" height="28" rx="4"/></g><g fill="#fffdf6"><rect x="104" y="118" width="24" height="28" rx="4"/><rect x="132" y="118" width="24" height="28" rx="4"/><rect x="160" y="118" width="24" height="28" rx="4"/></g><path d="M82 140 l6 -16 l6 16 m-9.5 -6 h7" fill="none" stroke-width="3" stroke-linecap="round"/><g stroke-width="3" stroke-linecap="round"><path d="M82 166 h12 M110 166 h12 M138 166 h12 M166 166 h12"/></g><circle cx="116" cy="132" r="3" fill="#141414" stroke="none"/><circle cx="144" cy="132" r="3" fill="#141414" stroke="none"/><circle cx="172" cy="132" r="3" fill="#141414" stroke="none"/></g>',
@@ -574,7 +574,7 @@ GAMES['cipher'] = dict(dir='cipher', path='cipher/', name='Cipher', img='cipher.
 
 GAMES['pyramid'] = dict(dir='pyramid', path='pyramid/', name='Pyramid', img='pyramid.jpg?v=1', kind='Free Daily Pyramid Solitaire in 3D',
     seo='Pyramid – Free Daily Pyramid Solitaire in 3D', tag='Pair cards to 13. Clear the pyramid.', og='The same deal for everyone, every day.',
-    desc='A daily pyramid solitaire on a real 3D card table. Tap two free cards that add to 13 and they go; Kings go alone. Turn cards from the stock when you are stuck. Every deal can be cleared and is the same for everyone. Free, no sign-up.',
+    desc='A daily pyramid solitaire on a real 3D card table. Tap two free cards that add to 13 and they go; Kings go alone. Free, no sign-up.',
     about='A daily 3D pyramid solitaire. Pair cards that add to 13 to clear all 28 cards of the pyramid. Every deal can be cleared, and everyone gets the same one. Free, no sign-up.',
     goal='Clear all 28 cards of the pyramid by pairing free cards that add to 13.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="112" y="98" width="36" height="46" rx="6" fill="#fffdf6"/><rect x="92" y="124" width="36" height="46" rx="6" fill="#fffdf6"/><rect x="132" y="124" width="36" height="46" rx="6" fill="#fffdf6"/><rect x="72" y="150" width="36" height="46" rx="6" fill="#fffdf6"/><rect x="112" y="150" width="36" height="46" rx="6" fill="#ffd23f"/><rect x="152" y="150" width="36" height="46" rx="6" fill="#ffd23f"/><path d="M130 180 C123 174 126 167 130 171 C134 167 137 174 130 180 Z" fill="#c8102e" stroke-width="2"/><path d="M170 166 l5 7 l-5 7 l-5 -7 Z" fill="#c8102e" stroke-width="2"/></g>',
@@ -589,7 +589,7 @@ GAMES['pyramid'] = dict(dir='pyramid', path='pyramid/', name='Pyramid', img='pyr
 
 GAMES['hoops'] = dict(dir='hoops', path='hoops/', name='Hoops', img='hoops.jpg?v=1', kind='Free Daily Basketball Shooting Game in 3D',
     seo='Hoops – Free Daily Basketball Shooting Game in 3D', tag='Five spots. Fifteen balls.', og='A new shooting contest every day.',
-    desc='A daily basketball shooting contest in 3D. Five spots round the arc, three balls at each, and the gold ball at the end of every rack is worth two. Pull back to load the shot, slide to aim and let go. The spots move every day and are the same for everyone. Free, no sign-up.',
+    desc='A daily 3D basketball shooting contest. Five spots round the arc, three balls at each, and the gold ball is worth two. Free, no sign-up.',
     about='Daily 3D basketball shooting contest. Pull back, aim and release from five spots round the arc. Gold balls score double. Free, no sign-up.',
     goal='Outscore today’s rival with 15 shots from five spots. A make is 1; the gold ball ending each rack is 2.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="92" y="100" width="76" height="50" rx="4" fill="#eef3f8"/><rect x="116" y="118" width="28" height="22" fill="none"/><ellipse cx="130" cy="150" rx="22" ry="6" fill="none" stroke="#f0561c" stroke-width="6"/><path d="M110 152 L118 184 H142 L150 152" fill="none" stroke-width="3"/><circle cx="188" cy="128" r="15" fill="#d9661c"/><path d="M173 128 h30 M188 113 v30" fill="none" stroke-width="2.5"/></g>',mart='<g stroke="currentColor" stroke-width="4"><circle cx="50" cy="66" r="20" fill="#d9661c"/><path d="M30 66 h40 M50 46 v40" fill="none"/></g>',
@@ -603,7 +603,7 @@ GAMES['hoops'] = dict(dir='hoops', path='hoops/', name='Hoops', img='hoops.jpg?v
 
 GAMES['slugger'] = dict(dir='slugger', path='slugger/', name='Slugger', img='slugger.jpg?v=1', kind='Free Daily Home Run Derby Game in 3D',
     seo='Slugger – Free Daily Home Run Derby Game in 3D', tag='Ten pitches. Swing for the fence.', og='Ten new pitches every day.',
-    desc='A daily home run derby in 3D. Ten pitches come in: fastballs, changeups, curves and sliders. Move the bat to the ball, time your swing, and your score is the total distance of your hits, with a bonus for every home run. The same ten pitches for everyone each day. Free, no sign-up.',
+    desc='A daily home run derby in 3D. Ten pitches come in: fastballs, changeups, curves and sliders. Free, no sign-up.',
     about='Daily 3D home run derby. Read the pitch, put the bat on it and time the swing. Total distance wins, and home runs earn a bonus. Free, no sign-up.',
     goal='Hit the ten pitches farther in total than today’s rival. A home run adds 100.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M70 192 Q130 120 190 192 Z" fill="#479a43"/><path d="M130 192 L96 158 L130 124 L164 158 Z" fill="#b98753"/><path d="M168 176 L212 118" stroke="#e9c58c" stroke-width="11"/><path d="M168 176 L212 118" fill="none" stroke-width="3" stroke="#141414" opacity="0"/><circle cx="182" cy="108" r="9" fill="#f7f4ec"/><path d="M176 104 q6 4 12 0" fill="none" stroke="#c8372d" stroke-width="2"/></g>',
@@ -618,7 +618,7 @@ GAMES['slugger'] = dict(dir='slugger', path='slugger/', name='Slugger', img='slu
 
 GAMES['knight'] = dict(dir='knight', path='knight/', name='Knight', img='knight.jpg?v=1', kind='Free Daily Chess Knight Puzzle in 3D',
     seo='Knight – Free Daily Chess Knight Puzzle in 3D', tag='One knight. Take every pawn.', og='A new board every day, with its fewest moves shown.',
-    desc='A daily chess knight puzzle in 3D. Jump your knight around the board and capture every pawn in as few moves as you can. Pawns guard the squares in front of them, so the order matters. Every board shows the fewest moves possible. Free, no sign-up.',
+    desc='A daily chess knight puzzle in 3D. Jump your knight around the board and capture every pawn in as few moves as you can. Free, no sign-up.',
     about='Daily 3D chess knight puzzle: capture every pawn in the fewest jumps. Pawns guard squares, so take the guards first. Free, no sign-up.',
     goal='Capture every pawn in as few jumps as you can.',
     art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round"><rect x="74" y="150" width="112" height="44" rx="6" fill="#9a6a48"/><path d="M74 172 H186 M111 150 V194 M149 150 V194" stroke-width="3"/><path d="M104 150 q-10 -34 6 -58 q8 -14 22 -18 l4 -14 l10 12 q22 8 30 30 q4 10 -4 14 q-8 2 -14 -4 q-10 6 -20 2 q-2 14 8 22 q6 6 4 14 Z" fill="#f4ead4"/><circle cx="142" cy="92" r="3" fill="#141414"/></g>',
