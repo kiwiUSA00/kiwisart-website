@@ -56,6 +56,10 @@ async def one(br,g):
                 if time.time()-t0>float(os.environ.get('GCAP','330')): out['fail']='ran out of time';break
                 await p.wait_for_timeout(280)
                 if await p.evaluate("!!document.querySelector('#mWin.on .sheet,.doneOverlay:not([hidden]) .doneCard')"): fin=True;break
+                if os.environ.get('MISS') and g=='sticky':
+                    try:
+                        if await p.evaluate("!!__ev('S&&S.lost&&S.st===\\'rev\\'')"): fin=True;break
+                    except Exception: pass
                 if f:
                     try:
                         if await p.evaluate("!!__ev(%s)"%json.dumps(f)): fin=True;break

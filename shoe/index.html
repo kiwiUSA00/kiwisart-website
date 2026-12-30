@@ -628,7 +628,7 @@ function sb(path,opt){return fetch(SB_URL+'/rest/v1/'+path,Object.assign({header
 function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)==='"'){try{v=JSON.parse(v);localStorage.setItem('hd-name',v);}catch(e){}}return String(v);}catch(e){return '';}}
 function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
 const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
-function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent=(S&&S.st==='rev'?'✓ Target missed, score saved to today’s leaderboard':'✓ You’re on today’s leaderboard')+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
 async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints,pts&level=eq.${lvn}&day=eq.${DAY}&order=pts.desc,secs.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
 $('bPost').onclick=async function(){
   const name=cleanName($('nm').value);

@@ -956,7 +956,7 @@ function after(x){if(x.appeal&&x.out==='0'&&S.rvLeft>0&&S.st==='play'){S.appeal=
   if(x.out==='W'&&S.j<S.fm.n){const b=S.bats[S.j-1];say(`${b.nm} is out! Next in: ${S.b.nm} (${S.b.hand==='L'?'left':'right'}-handed). New batter, new weak spot.`,3600);
     if(S.balls.length<S.fm.B)return;}
   if(x.out==='W'&&S.j>=S.fm.n){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: wicket in ${S.balls.length} balls ${'⭐'.repeat(stars(S.balls.length))}`);return;}solved();careerAdd(true);autoRun();},900);return;}
-  if(S.balls.length>=S.fm.B){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;pause();S.st='rev';S.lost=1;save();careerAdd(false);build();updateUI();const B=S.fm.B,nm=S.fm.n>1?`${S.j} of ${S.fm.n} wickets`:'no wicket';toast(S.duel?`${B} balls, ${nm}. ${S.duel.name} wins this one.`:`${B} balls and ${nm}. Here’s who you were bowling to.`);},700);}}
+  if(S.balls.length>=S.fm.B){busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;pause();S.st='rev';S.lost=1;save();careerAdd(false);build();updateUI();postLoss();const B=S.fm.B,nm=S.fm.n>1?`${S.j} of ${S.fm.n} wickets`:'no wicket';toast(S.duel?`${B} balls, ${nm}. ${S.duel.name} wins this one.`:`${B} balls and ${nm}. Here’s who you were bowling to.`);},700);}}
 function review(){if(!S||S.st!=='play'||!S.appeal||S.rvLeft<=0||anim||busy)return;const bi=S.j;const x=S.balls[S.balls.length-1];x.rv=1;S.appeal=false;replay(S);save();
   if(x.out==='W'&&S.j<S.fm.n){flash={out:'W',big:'Overturned! LBW!'};fpos=null;render();after(Object.assign({},x,{appeal:false}));return;}
   if(x.out==='W'){flash={out:'W',big:'Overturned! LBW!'};render();updateUI();busy=true;setTimeout(()=>{busy=false;if(!S||S.st!=='play')return;if(S.prac){S.st='done';pause();render();updateUI();toast(`Practice: wicket in ${S.balls.length} balls`);return;}solved();careerAdd(true);autoRun();},1100);}
@@ -1165,6 +1165,10 @@ function getName(){try{let v=localStorage.getItem('hd-name')||'';if(v.charAt(0)=
 function setName(n){try{localStorage.setItem('hd-name',n);}catch(e){}}
 const cleanName=n=>String(n||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
 function showPosted(on,rank){const p=$('postedNote');p.hidden=!on;$('bNext').classList.toggle('primary',!!on);$('bShare').classList.toggle('primary',!on);if(!on)return;const n=getName();p.textContent='✓ You’re on today’s leaderboard'+(n?' as '+n:'')+(rank?' · #'+rank+' today':'')+'.';}
+/* a lost match is saved as (ball limit + 1) balls, so it ranks below every win; revealed, hinted, practice and challenge matches are not saved */
+async function postLoss(){try{if(!S||!S.lost||S.prac||S.duel||S.hints||!(SB_URL&&SB_KEY)||!S.fm)return;const name=getName(),lvn=S.lv.n;if(!name||ls.get(P0+'posted-'+DAY+'-'+lvn,false))return;
+  const B=S.fm.B,r=await sb(TABLE,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify({day:DAY,level:lvn,name,secs:Math.max(S.lv.min,B+1,Math.round(S.tot)),hints:0,balls:B+1,runs:S.runs,pid:pid()})});
+  if(r.ok||r.status===409){ls.set(P0+'posted-'+DAY+'-'+lvn,true);track('post_score',{level:lvn,lost:1});}}catch(e){}}
 async function findRank(lvn,name){try{const r=await sb(`${TABLE}?select=name,secs,hints,balls,runs&level=eq.${lvn}&day=eq.${DAY}&order=balls.asc,runs.asc,secs.asc&limit=1000`);if(!r.ok)return;const rows=await r.json();const i=rows.findIndex(x=>String(x.name).toLowerCase()===String(name).toLowerCase());if(i>=0&&S&&S.lv.n===lvn)showPosted(true,i+1);}catch(e){}}
 $('bPost').onclick=async function(){
   const name=cleanName($('nm').value);
@@ -1198,7 +1202,7 @@ async function loadLb(){
     rows.forEach((row,i)=>{const li=document.createElement('li');if(row.name===my)li.className='me';
       const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
       const nm=document.createElement('span');nm.className='nm';nm.textContent=row.name;
-      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=row.balls+' ball'+(row.balls>1?'s':'');sc.appendChild(b);const tm=document.createElement('small');tm.textContent=(row.runs!=null?row.runs+' run'+(row.runs===1?'':'s')+' · ':'')+fmt(row.secs);sc.appendChild(tm);
+      const sc=document.createElement('span');sc.className='sc';const b=document.createElement('b');b.textContent=(FMT[lbLv]&&row.balls>FMT[lbLv].B)?'No win':row.balls+' ball'+(row.balls>1?'s':'');sc.appendChild(b);const tm=document.createElement('small');tm.textContent=(row.runs!=null?row.runs+' run'+(row.runs===1?'':'s')+' · ':'')+fmt(row.secs);sc.appendChild(tm);
       if(row.hints){const s=document.createElement('small');s.textContent=row.hints+' hint'+(row.hints>1?'s':'');sc.appendChild(s);}
       li.append(rk,nm,sc);ul.appendChild(li);});
     body.innerHTML='';body.appendChild(ul);

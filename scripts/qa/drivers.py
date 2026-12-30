@@ -98,6 +98,7 @@ D.update({
 D['lineupduel']="(()=>{if(!D||D.over||busy||D.turn!==1)return;let r=-1;for(let k=0;k<N;k++)if(!D.solved[k]){r=k;break;}if(r<0)return;pickRow(r);const a=D.w[r];for(let c=0;c<N;c++)if(!typed[c])press(a[c]);enter();})()"
 FIN['lineupduel']="D&&D.over&&!!document.querySelector('.modal.on')"
 MISS={
+ 'sticky':"(()=>{if(anim||busy)return;if(S.appeal){S.appeal=false;}const k=S.balls.length;let best=null;for(const f of FLD)for(const s of STY)for(const l of LEN){const r=playBall(S.b,S.b.seed,k,f,s,S.pr,l,false,S.fm.B,S.fm.tough);if(r.out!=='W'){best=[f,s,l];break;}}if(best){S.f=best[0];S.s=best[1];S.l=best[2];}bowlNow();})()",
  'shoe':"(()=>{if(busy)return;const s=S.s;if(s.phase==='over')return;if(s.phase==='bet')doAct('b1');else doAct('s');})()",
  'stack':"(()=>{if(busy)return;const G=S.G,s=S.s;if(s.i>=G.n)return;flipOn=false;playCard(0);})()",
  'tumble':"(()=>{if(anim||busy)return;const G=S.G,s=S.s;const used=new Set(s.scored.map(x=>x.h));for(let h=0;h<G.hands.length;h++)if(!used.has(h)){scoreHand(h);return;}})()",
