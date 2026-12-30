@@ -562,6 +562,8 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
 <script src="/tally/config.js" onerror="void 0"></script>
 <script src="/games/three-sport.js?v=1"></script><script src="/games/s3d.js?v=13"></script>
 <script>
+/* katossfresh24: Toss got new rules on Dec 30 2026 (gusts, sharper rival). Rounds saved that day under the old rules are cleared once, so everyone plays the new game. Safe to delete after Dec 31 2026. */
+(function(){try{var L=localStorage;if(L.getItem('ktoss1-fresh24'))return;var rm=[],i,k;for(i=0;i<L.length;i++){k=L.key(i);if(k&&/^ktoss1-(24-|posted-24-|miss-24-)/.test(k))rm.push(k);}L.setItem('ktoss1-fresh24','1');rm.forEach(function(x){L.removeItem(x);});}catch(e){}})();
 (function(){
 /* LineUp family core: shared by LineUp Run, LineUp Duel and LineUp Levels. */
 'use strict';

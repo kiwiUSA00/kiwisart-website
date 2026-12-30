@@ -1,3 +1,5 @@
+/* katossfresh24: Toss got new rules on Dec 30 2026 (gusts, sharper rival). Rounds saved that day under the old rules are cleared once, so everyone plays the new game. Safe to delete after Dec 31 2026. */
+(function(){try{var L=localStorage;if(L.getItem('ktoss1-fresh24'))return;var rm=[],i,k;for(i=0;i<L.length;i++){k=L.key(i);if(k&&/^ktoss1-(24-|posted-24-|miss-24-)/.test(k))rm.push(k);}L.setItem('ktoss1-fresh24','1');rm.forEach(function(x){L.removeItem(x);});if(rm.length&&/^\/games\/?$/.test(location.pathname))location.reload();}catch(e){}})();
 /* kashare1: a share that carries its link inside the text is split into text + link, so AirDrop and other
    targets that only take one thing send the link (tappable) instead of a plain note */
 (function(){try{var o=navigator.share;if(!o||navigator.__kaShare)return;navigator.__kaShare=1;
