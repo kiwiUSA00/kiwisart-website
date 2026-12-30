@@ -2320,7 +2320,7 @@ function line(it){const rows=group(it);
   const score=rows.some(r=>r.putts!=null||r.balls!=null);
   const key=r=>r.balls!=null?[r.balls,r.secs]:r.putts!=null?[r.putts,r.secs]:[r.secs,r.hints||0];
   const by=(a,b)=>{const x=key(a),y=key(b);return x[0]-y[0]||x[1]-y[1];};
-  const opp=it.host?'your friends':esc(it.name||'your friend');
+  const hr=rows.find(r=>r.code===it.code),opp=it.host?'your friends':esc(it.name||(hr&&hr.name)||'your friend');
   if(!my){if(it.done)return {t:'Your result is on its way…',c:''};if(res[it.t]&&it.day<=DAY-2&&!others.length)return {t:'No one joined',c:'stale'};return it.day===DAY?{t:'Your turn · '+(others.length?others.length+' already played':'nobody has played yet'),c:'turn'}:{t:'You didn’t play this one',c:''};}
   if(!others.length)return res[it.t]&&it.day<=DAY-2?{t:'No one joined',c:'stale'}:{t:'Your run is in. Waiting for '+opp+'.',c:'wait'};
   const all=rows.slice().sort(by),lead=all[0],won=mine(lead);
@@ -2346,9 +2346,19 @@ function undo(k){let u=document.getElementById('chUndo');if(u)u.remove();u=docum
   u.querySelector('button').onclick=()=>{hidden=hidden.filter(x=>x!==k);setHid();u.remove();draw();};setTimeout(()=>{if(u.isConnected)u.remove();},5000);}
 const U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
 const SEL={game_runs:'code,name,secs,hints,putts,vs',split_runs:'code,name,secs,hints,vs',sticky_runs:'code,name,balls,secs,vs'};
-Object.keys(SEL).forEach(t=>{const codes=[...new Set(items.filter(i=>i.t===t).map(i=>i.code))];if(!codes.length)return;
+function loadRes(){Object.keys(SEL).forEach(t=>{const codes=[...new Set(items.filter(i=>i.t===t).map(i=>i.code))];if(!codes.length)return;
   const cl=codes.map(encodeURIComponent).join(',');fetch(`${U}/rest/v1/${t}?select=${SEL[t]}&or=(vs.in.(${cl}),code.in.(${cl}))&limit=500`,{headers:{apikey:K,Authorization:'Bearer '+K}})
-    .then(r=>r.ok?r.json():[]).then(j=>{res[t]=Array.isArray(j)?j:[];draw();try{window.kaChal.total=shown().length;}catch(e){}}).catch(()=>{});});
+    .then(r=>r.ok?r.json():[]).then(j=>{res[t]=Array.isArray(j)?j:[];draw();try{window.kaChal.total=shown().length;}catch(e){}}).catch(()=>{});});}
+loadRes();
+/* other1: challenges played on this player's other devices (phone and computer share one list once they are linked on the You page) */
+(function(){let pid='';try{pid=localStorage.getItem('hd-pid')||'';if(pid.charAt(0)==='"')pid=JSON.parse(pid);}catch(e){}if(!pid)return;
+  fetch(U+'/rest/v1/rpc/ch_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:pid})}).then(r=>r.ok?r.json():[]).then(L=>{if(!Array.isArray(L))return;let add=0;
+    L.forEach(r=>{if(!r||!r.t||!/^(easy|medium|hard|insane)$/.test(r.level||'')||r.day<DAY-6)return;
+      if(r.vs){let it=items.find(i=>i.t===r.t&&i.code===r.vs);
+        if(!it){it={g:r.game,day:r.day,lv:r.level,t:r.t,code:r.vs,race:!!r.race,host:!!r.host,name:'',mine:r.code||null,done:!!r.code,hostRow:null};items.push(it);add++;}
+        else{if(r.code&&!it.mine){it.mine=r.code;it.done=true;add++;}if(r.host&&!it.host){it.host=true;add++;}}}
+      else if(r.code&&!items.some(i=>i.t===r.t&&(i.code===r.code||i.mine===r.code))){items.push({g:r.game,day:r.day,lv:r.level,t:r.t,code:r.code,race:false,host:true,sent:true,name:me,mine:r.code,done:true});add++;}});
+    if(add){items.sort((a,b)=>b.day-a.day||(a.done-b.done));loadRes();draw();try{window.kaChal.total=shown().length;}catch(e){}}}).catch(()=>{});})();
 /* the full screen, opened from the You sheet or /games/#challenges */
 function open(g){only=(g&&MAP[g]!==undefined)||g==='tally'||g==='split'||g==='sticky'?g:'';const old=document.getElementById('kaChal');if(old)old.remove();try{if(window.gtag)gtag('event','challenges_open',{n:items.length});}catch(e){}
   const y=document.getElementById('kaYou');if(y)y.remove();

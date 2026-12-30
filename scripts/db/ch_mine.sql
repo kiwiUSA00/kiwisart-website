@@ -1,0 +1,4 @@
+-- Applied as migration ch_mine_cross_device (2026-12-30).
+-- ch_mine(p_pid): races and challenges from the last 7 days for every device linked to the same player,
+-- so "Your challenges" shows the same list on a phone and a computer. Security definer; returns only
+-- game, day, level, run code and challenge code (no names, no device ids).
