@@ -2284,7 +2284,7 @@ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 const LVT={easy:'Easy',medium:'Medium',hard:'Hard',insane:'Insane'},STK={easy:'Club',medium:'T20',hard:'One Day',insane:'Test'};
 const PRE={};for(const g in MAP)PRE[MAP[g][0]]=g;
-let me=get('hd-name');if(typeof me!=='string')me='';
+let me=get('hd-name');if(typeof me!=='string'){try{me=localStorage.getItem('hd-name')||'';}catch(e){me='';}}/* the name is saved as plain text on most devices */
 const items=[];let keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i));}catch(e){}
 keys.forEach(k=>{let m;
   if((m=/^(k[a-z0-9]+)-duel-(-?\d+)-(easy|medium|hard|insane)$/.exec(k))&&PRE[m[1]]){const d=get(k),day=+m[2];if(!d||!d.code||day<DAY-6)return;const g=PRE[m[1]],sv=get(m[1]+'-'+day+'-'+m[3]);

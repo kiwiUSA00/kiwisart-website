@@ -32,7 +32,7 @@
 .kaYou .sh{width:min(100%,560px)!important;max-height:none!important;min-height:100%;margin:0 auto;border:0!important;border-radius:0!important;padding-top:calc(14px + env(safe-area-inset-top,0px))!important;background:var(--bg,#e6f2fd)!important}
 .kaYou .bx{background:var(--card,#fff)}
 .kaYou .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.kaYou .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid #141414;font:900 1.3rem var(--body,system-ui);color:#141414;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff)}
-.kaYou .hd b{font:900 1.2rem var(--body,system-ui)}.kaYou .hd small{display:block;opacity:.7;font-weight:700}.kaYou .x{margin-left:auto;border:0;background:none;color:inherit;font-size:1.3rem;cursor:pointer}
+.kaYou .hd b{font:900 1.2rem var(--body,system-ui)}.kaYou .hd small{display:block;opacity:.7;font-weight:700}.kaYou .x{margin-left:auto;border:0;background:none;color:inherit;font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center}\n#kaMine>p>a,#kaChalB>p>a{display:table;margin:8px 0 0;padding:7px 14px;border:2px solid currentColor;border-radius:999px;text-decoration:none;line-height:1.2}
 .kaYou .kaYt{display:flex;flex-direction:column;gap:6px;margin-top:8px}.kaYou .kaYt a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 10px;border:2px solid currentColor;border-radius:12px;color:inherit;text-decoration:none;font:800 .9rem var(--body,system-ui)}.kaYou .kaYt small{display:block;font:600 .75rem var(--body,system-ui);opacity:.7}.kaYou .kaYt i{font-style:normal;white-space:nowrap;background:#ffd23f;color:#141414;border-radius:999px;padding:3px 8px;font:800 .75rem var(--body,system-ui)}
 .kaYou .bx{border:2px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;padding:12px;margin:0 0 10px}.kaYou h4{margin:0 0 6px;font:900 .8rem var(--body,system-ui);letter-spacing:.04em;text-transform:uppercase;opacity:.7}
 .kaYou .row{display:flex;gap:8px}.kaYou input{flex:1;min-width:0;padding:10px 12px;border:2px solid #141414;border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:#141414}
@@ -301,24 +301,25 @@
           e.after(box); }).catch(() => {});
     } catch(e){} }
     const P = window.kaPlayer;
-    if (P && name) P.me().then(r => { const c = document.getElementById('kaCode'); if (!c) return;
+    const loadCode = () => { if (!P) return; P.me().then(r => { const c = document.getElementById('kaCode'); if (!c) return;
         c.innerHTML = r && r.code ? `<div class="code">${esc(r.code)}</div><p>Use this code to link your phone and computer${r.devices > 1 ? ` (linked on ${r.devices} devices)` : ''}. Keep it private.</p>` : '<p>You get a code after your first solve with a name.</p>'; })
-      .catch(() => { const c = document.getElementById('kaCode'); if (c) c.innerHTML = '<p>Could not load your code right now.</p>'; });
+      .catch(() => { const c = document.getElementById('kaCode'); if (c) c.innerHTML = '<p>Could not load your code right now.</p>'; }); };
+    if (name) loadCode();
     document.getElementById('kaNameF').onsubmit = async e => { e.preventDefault(); const msg = document.getElementById('kaNameM');
       const v = String(document.getElementById('kaNameI').value || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
       if (!v){ msg.className = 'msg er'; msg.textContent = 'Type a name first.'; return; }
       if (P && P.set){ try { await P.set(v); } catch(err){ msg.className = 'msg er'; msg.textContent = /taken/i.test(err.message) ? 'That name is taken. Try another, or link your code below.' : (err.message || 'Could not save right now.'); return; } }
       else if (P && P.free){ try { const ok = await P.free(v); if (ok === false){ msg.className = 'msg er'; msg.textContent = 'That name is taken. Try another, or link your code below.'; return; } } catch(err){} }
-      ls.set('hd-name', v); msg.className = 'msg ok'; msg.textContent = 'Saved.'; track('you_name');
+      ls.set('hd-name', v); msg.className = 'msg ok'; msg.textContent = 'Saved.'; track('you_name'); loadCode();
       const t = document.getElementById('kaYouT'); if (t) t.textContent = v; const av = m.querySelector('.av'); if (av) av.textContent = v.charAt(0).toUpperCase(); };
     document.getElementById('kaNameR').onclick = async () => { const b = document.getElementById('kaNameR'), i = document.getElementById('kaNameI'); b.disabled = true;
       try { const n = P && P.suggest ? await P.suggest() : ''; if (n){ i.value = n; const msg = document.getElementById('kaNameM'); msg.className = 'msg'; msg.textContent = 'Like it? Tap Save.'; } } catch(err){} b.disabled = false; track('you_dice'); };
-    if (!name && window.kaEnsureName) window.kaEnsureName().then(n => { const i = document.getElementById('kaNameI'); if (n && i && !i.value){ i.value = n; const t = document.getElementById('kaYouT'); if (t) t.textContent = n; } });
+    if (!name && window.kaEnsureName) window.kaEnsureName().then(n => { const i = document.getElementById('kaNameI'); if (n && i && !i.value){ i.value = n; const t = document.getElementById('kaYouT'); if (t) t.textContent = n; const sm = m.querySelector('.hd small'); if (sm) sm.textContent = 'Your player name'; const av = m.querySelector('.av'); if (av) av.textContent = String(n).charAt(0).toUpperCase(); loadCode(); } });
     document.getElementById('kaLinkF').onsubmit = async e => { e.preventDefault(); const msg = document.getElementById('kaLinkM'), code = String(document.getElementById('kaLinkI').value || '').trim().toUpperCase();
       if (!/^[A-Z0-9]{4,8}$/.test(code)){ msg.className = 'msg er'; msg.textContent = 'Codes are letters and numbers.'; return; }
       if (!P){ msg.className = 'msg er'; msg.textContent = 'Linking is not available right now.'; return; }
       msg.className = 'msg'; msg.textContent = 'Linking…';
-      try { const n = await P.link(code); if (!n) throw new Error('That code did not work.'); msg.className = 'msg ok'; msg.textContent = `Linked! You’re ${n} on this device now.`; track('you_link');
+      try { const n = await P.link(code); if (!n) throw new Error('That code did not work.'); msg.className = 'msg ok'; msg.textContent = `Linked! You’re ${n} on this device now.`; track('you_link'); loadCode(); { const av = m.querySelector('.av'); if (av) av.textContent = String(n).charAt(0).toUpperCase(); }
         const t = document.getElementById('kaYouT'); if (t) t.textContent = n; const i = document.getElementById('kaNameI'); if (i) i.value = n; }
       catch(err){ msg.className = 'msg er'; msg.textContent = (err && err.message) || 'That code did not work.'; } }; }
 
