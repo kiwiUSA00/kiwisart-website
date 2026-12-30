@@ -1,10 +1,10 @@
 /* Wordfall: rules. Letter blocks fall one at a time into a well 6 wide. You pick the column. Whenever three or more blocks in a
-   line spell a word, reading left to right along a row or top to bottom down a column, they clear and the blocks above drop,
+   line spell a word, reading left to right along a row, or up or down a column, they clear and the blocks above drop,
    which can set off another word. The run ends when the letters run out or a column is full to the top.
    WORDS is everyday words of 3 to 8 letters from the open SCOWL lists (scripts/banks/wordfall-list.js rebuilds it). */
 const WF=(function(){
   const WORDS=/*WORDS*/'';
-  const W=6,CFG={/* Dec 25 2026: players found it hard. First two levels: rival about a quarter lower; the first level has no falling clock (fall:0 = the block waits) */easy:{t:'Picture book',H:8,N:40,fall:0,target:520},medium:{t:'Paperback',H:8,N:55,fall:7,target:830},hard:{t:'Thriller',H:8,N:70,fall:5,target:1500},insane:{t:'Dictionary',H:7,N:90,fall:3.6,target:1900}};
+  const W=6,CFG={/* Dec 25 2026: players found it hard. First two levels: rival about a quarter lower; the first level has no falling clock (fall:0 = the block waits) */easy:{t:'Picture book',H:8,N:40,fall:0,target:520},medium:{t:'Paperback',H:8,N:55,fall:7,target:830},hard:{t:'Thriller',H:8,N:70,fall:5,target:1750},insane:{t:'Dictionary',H:7,N:90,fall:3.6,target:2300}};
   const NAMES=['Paige','Quill','Dewey','Novella','Margin','Serif','Index','Folio','Rune','Verso'];
   function rng(s){s=(s>>>0)||7;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
   let SET=null;const dict=()=>SET||(SET=new Set(WORDS.split(' ')));
@@ -16,10 +16,11 @@ const WF=(function(){
   const start=D=>({g:[...Array(W)].map(()=>[]),idx:0,hold:null,held:false,score:0,words:[],best:null,maxCombo:0,over:false,full:false});
   const cur=(D,st)=>st.idx<D.N?D.seq[st.idx]:null,next=(D,st,k)=>st.idx+k<D.N?D.seq[st.idx+k]:null;
   const canPlace=(D,st,c)=>st.g[c].length<D.H;
-  /* the longest word on the board; rows read left to right, columns top to bottom */
+  /* the longest word on the board; rows read left to right, columns top to bottom or bottom to top */
   function find(D,g){const S=dict();let best=null;const take=(cells,s)=>{for(let a=0;a<s.length;a++)for(let b=s.length;b-a>=3;b--){if(best&&b-a<=best.w.length)break;const w=s.slice(a,b);if(S.has(w)){best={w,cells:cells.slice(a,b)};break;}}};
     for(let r=0;r<D.H;r++){let cells=[],s='';for(let c=0;c<=W;c++){const ch=c<W?g[c][r]:null;if(ch){cells.push([c,r]);s+=ch;}else{if(s.length>=3)take(cells,s);cells=[];s='';}}}
-    for(let c=0;c<W;c++){const col=g[c];if(col.length>=3){const cells=[],n=col.length;let s='';for(let r=n-1;r>=0;r--){cells.push([c,r]);s+=col[r];}take(cells,s);}}
+    for(let c=0;c<W;c++){const col=g[c];if(col.length>=3){const cells=[],n=col.length;let s='';for(let r=n-1;r>=0;r--){cells.push([c,r]);s+=col[r];}take(cells,s);
+      /* and bottom to top, the order the blocks were dropped in */const up=[];let u='';for(let r=0;r<n;r++){up.push([c,r]);u+=col[r];}take(up,u);}}
     return best;}
   /* settle the board: clear words one at a time until none is left. Returns the steps, for the picture to follow. */
   function settle(D,st){const steps=[];let combo=0;for(let guard=0;guard<40;guard++){const f=find(D,st.g);if(!f)break;combo++;const pts=f.w.length*f.w.length*10*combo;st.score+=pts;st.words.push(f.w);if(!st.best||pts>st.best.pts)st.best={w:f.w,pts};st.maxCombo=Math.max(st.maxCombo,combo);
