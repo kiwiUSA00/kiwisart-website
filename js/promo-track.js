@@ -14,6 +14,7 @@
       }, extra || {}));
     } catch (e) {}
   }
+  window.kiwiPromoView = function (a) { send('promo_view', a); };
   links.forEach(function (a) {
     a.addEventListener('click', function () { send('promo_click', a, { transport_type: 'beacon' }); });
     a.addEventListener('auxclick', function () { send('promo_click', a, { transport_type: 'beacon' }); });
@@ -22,6 +23,6 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { send('promo_view', e.target); io.unobserve(e.target); } });
     }, { threshold: 0.5 });
-    links.forEach(function (a) { io.observe(a); });
+    links.forEach(function (a) { if (!a.hasAttribute('data-promo-manual')) io.observe(a); });
   }
 })();

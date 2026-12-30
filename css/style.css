@@ -1049,3 +1049,14 @@ h1 .badge-sold { font-size: 0.8rem; padding: 4px 10px; }
 .promo-banner { display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.12); transition: transform .15s ease, box-shadow .15s ease; }
 .promo-banner:hover, .promo-banner:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.16); }
 .promo-banner img { display: block; width: 100%; height: auto; }
+
+/* Homepage hero: games promo as first hero panel */
+.hero-promo { position: absolute; inset: 0; z-index: 3; display: block; background: #d8e9fb; opacity: 1; transition: opacity .9s ease; }
+.hero-promo picture, .hero-promo img { display: block; width: 100%; height: 100%; }
+.hero-promo img { object-fit: cover; object-position: center; }
+.hero.show-art .hero-promo { opacity: 0; pointer-events: none; }
+.hero-dots { position: absolute; z-index: 4; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; }
+.hero-dots button { width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,.35); cursor: pointer; }
+.hero-dots button[aria-current="true"] { background: #fff; }
+.hero-dots button:focus-visible { outline: 3px solid var(--clay, #c8744a); outline-offset: 2px; }
+@media (max-width: 640px) { .hero.is-promo { min-height: 640px; } }

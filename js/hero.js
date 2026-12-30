@@ -74,4 +74,36 @@
     // Pre-load the one after next
     preload(images[(idx + 1) % images.length]);
   }, 6000);
+
+  // Promo panel <-> painting hero toggle
+  var promo = hero.querySelector(".hero-promo");
+  if (promo) {
+    var showingArt = false, timer = null, paused = false, viewed = false;
+    var dots = document.createElement("div");
+    dots.className = "hero-dots";
+    var b1 = document.createElement("button"), b2 = document.createElement("button");
+    b1.setAttribute("aria-label", "Show Kiwi's Art Games promo");
+    b2.setAttribute("aria-label", "Show paintings");
+    dots.appendChild(b1); dots.appendChild(b2); hero.appendChild(dots);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function render() {
+      hero.classList.toggle("show-art", showingArt);
+      b1.setAttribute("aria-current", String(!showingArt));
+      b2.setAttribute("aria-current", String(showingArt));
+      promo.tabIndex = showingArt ? -1 : 0;
+      if (!showingArt && !viewed && window.kiwiPromoView) { viewed = true; window.kiwiPromoView(promo); }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (reduce || paused) return;
+      timer = setTimeout(function () { showingArt = !showingArt; render(); schedule(); }, showingArt ? 14000 : 8000);
+    }
+    b1.addEventListener("click", function () { showingArt = false; render(); schedule(); });
+    b2.addEventListener("click", function () { showingArt = true; render(); schedule(); });
+    hero.addEventListener("mouseenter", function () { paused = true; clearTimeout(timer); });
+    hero.addEventListener("mouseleave", function () { paused = false; schedule(); });
+    hero.addEventListener("focusin", function () { paused = true; clearTimeout(timer); });
+    hero.addEventListener("focusout", function () { paused = false; schedule(); });
+    render(); schedule();
+  }
 })();
