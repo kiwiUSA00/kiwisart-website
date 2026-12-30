@@ -5,10 +5,11 @@
    x runs across the board, y runs up it from the front edge. All the physics is here so the page and the test bots share it. */
 const TO=(function(){
   const W=.61,L=1.22,HX=0,HY=.99,HR=.076,BR=.082,CAP=.06,A0=3.2,SLIDE=[.5,.1],DT=1/240,THROW=8.2;
-  /* Dec 30 2026: harder on every level. A practiced player holed 99% of bags and never lost. Now the breeze gusts toss by toss (gust = how far it swings from today's breeze),
-     the breeze is stronger and the rival misses by less. hint: the page says when a gust is strong or light (first two levels) */
-  const CFG={easy:{t:'Backyard',frames:3,f:[.9,1.12],wind:.09,gust:.45,hint:1,noise:[.05,.08],see:1},medium:{t:'Tailgate',frames:4,f:[.84,1.2],wind:.13,gust:.6,hint:1,noise:[.036,.055],see:1},
-    hard:{t:'League night',frames:4,f:[.78,1.28],wind:.16,gust:.6,noise:[.036,.056],see:0},insane:{t:'Championship',frames:5,f:[.72,1.34],wind:.2,gust:.75,noise:[.027,.042],see:0}};
+  /* Dec 30 2026: harder on every level. Before, the breeze never changed, so one good spot won every time. Now every toss has its own breeze: it blows harder or
+     softer than today's (gust = how far, as a fraction) and swings to a side (turn = how far, in radians). The rival reads each toss's breeze, then misses by its
+     noise. hint 2: the page says how far this breeze moves a lob. hint 1: strength out of 10 and the side. No hint: the pennant only. */
+  const CFG={easy:{t:'Backyard',frames:3,f:[.9,1.12],wind:.11,gust:.6,turn:.9,hint:2,noise:[.06,.095],see:1},medium:{t:'Tailgate',frames:4,f:[.84,1.2],wind:.14,gust:.7,turn:1.2,hint:1,noise:[.052,.082],see:1},
+    hard:{t:'League night',frames:4,f:[.78,1.28],wind:.16,gust:.7,turn:1.5,noise:[.05,.078],see:0},insane:{t:'Championship',frames:5,f:[.72,1.34],wind:.19,gust:.8,turn:1.9,noise:[.045,.07],see:0}};
   const NAMES=['Buck','Daisy','Otis','Mabel','Cooper','Sadie','Hoss','June','Rusty','Pearl'];
   function rng(s){s=(s>>>0)||7;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
   const gauss=r=>{let u=0;for(let i=0;i<6;i++)u+=r();return (u-3)/.7071;};
@@ -21,9 +22,11 @@ const TO=(function(){
   /* where the bag lands on a still day so that it stops on the mark */
   function plan(tx,ty,loft){const d=dirTo(tx,ty),s=SLIDE[loft];return {lx:tx-d[0]*s,ly:ty-d[1]*s,dx:d[0],dy:d[1],s};}
   /* start a toss: returns the bag, in the air, with the spot it will really land on today */
-  /* gusts: the breeze is never steady. Toss number n of the level (the same for everyone that day) blows this much harder or softer than today's breeze */
-  function gust(D,n){const G=D.C.gust||0;if(!G||n==null)return 1;const r=rng(D.ns+(n+1)*104729);r();return +(1+(r()*2-1)*G).toFixed(3);}
-  function toss(D,w,who,tx,ty,loft,n){const p=plan(tx,ty,loft),k=(loft?1.7:1)*gust(D,n),b={who,loft,tx,ty,lx:p.lx+D.wx*k,ly:p.ly+D.wy*k,dx:p.dx,dy:p.dy,x:0,y:0,vx:0,vy:0,on:false,air:true,inn:false,off:null,sp:0};w.b.push(b);return b;}
+  /* the breeze is never steady. For toss number n of the level (the same for everyone that day) it blows harder or softer than today's breeze (gust) and swings to one side (turn, in radians) */
+  function wind(D,n){const G=D.C.gust||0,T=D.C.turn||0;if(n==null||(!G&&!T))return {wx:D.wx,wy:D.wy,g:1};const r=rng(D.ns+(n+1)*104729);r();const g=1+(r()*2-1)*G,a=(r()*2-1)*T,c=Math.cos(a),sn=Math.sin(a);
+    return {wx:+((D.wx*c-D.wy*sn)*g).toFixed(4),wy:+((D.wx*sn+D.wy*c)*g).toFixed(4),g:+g.toFixed(3)};}
+  const gust=(D,n)=>wind(D,n).g;
+  function toss(D,w,who,tx,ty,loft,n){const p=plan(tx,ty,loft),k=loft?1.7:1,wd=wind(D,n),b={who,loft,tx,ty,lx:p.lx+wd.wx*k,ly:p.ly+wd.wy*k,dx:p.dx,dy:p.dy,x:0,y:0,vx:0,vy:0,on:false,air:true,inn:false,off:null,sp:0};w.b.push(b);return b;}
   const onBoard=(x,y)=>Math.abs(x)<=W/2+.02&&y>=-.02&&y<=L+.02;
   /* the bag comes down */
   function land(D,w,b,ev){b.air=false;b.x=b.lx;b.y=b.ly;if(!onBoard(b.x,b.y)){b.off='ground';if(ev)ev.push({k:'ground',b});return;}
@@ -43,9 +46,9 @@ const TO=(function(){
   const diff=(w,who)=>{const s=score(w);return who===0?s.me-s.riv:s.riv-s.me;};
   const copy=w=>({b:w.b.map(b=>Object.assign({},b)),t:0});
   /* the rival: try a grid of tosses on today's real conditions, keep the best, then miss by a little */
-  function rivalPick(D,w,shotNo){const r=rng(D.ns+shotNo*7919);let best=null;
+  function rivalPick(D,w,shotNo,n){const r=rng(D.ns+shotNo*7919),wd=wind(D,n),D0=D;D=Object.assign({},D0,{wx:wd.wx,wy:wd.wy,C:Object.assign({},D0.C,{gust:0,turn:0})});let best=null;/* the rival reads this toss's breeze too */
     for(let loft=0;loft<2;loft++)for(let i=0;i<7;i++){const tx=-.21+i*.07;for(let k=0;k<11;k++){const ty=.3+k*.085;const c=copy(w),b=toss(D,c,1,tx-D.wx*(loft?1.7:1),ty-D.wy*(loft?1.7:1),loft);run(D,c);let v=diff(c,1)*10;if(b.on)v+=1.2-Math.hypot(b.x-HX,b.y-HY)*1.6;if(b.off)v-=3;v+=r()*.2;if(!best||v>best.v)best={v,tx:b.tx,ty:b.ty,loft};}}
     const C=D.C;return {tx:best.tx+gauss(r)*C.noise[0],ty:best.ty+gauss(r)*C.noise[1],loft:best.loft,plan:best};}
-  return {W,L,HX,HY,HR,BR,CAP,A0,SLIDE,DT,THROW,CFG,day,world,plan,gust,toss,land,step,run,pts,score,diff,copy,rivalPick,onBoard,rng,gauss};
+  return {W,L,HX,HY,HR,BR,CAP,A0,SLIDE,DT,THROW,CFG,day,world,plan,wind,gust,toss,land,step,run,pts,score,diff,copy,rivalPick,onBoard,rng,gauss};
 })();
 if(typeof module!=='undefined')module.exports=TO;

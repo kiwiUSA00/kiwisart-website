@@ -10,7 +10,7 @@ async def main():
             await dismiss(p);await openlevel(p,lvi);await p.wait_for_timeout(1200);await dismiss(p)
             msgs=[];seen=set()
             for k in range(46):
-                r=await p.evaluate("(()=>{const g=window.__g;const S=g.S;const m=document.getElementById('msg').innerText;const o={ph:g.ph,m,km:S.km,kr:S.kr,e:S.e,flag:+(g.X.flagK||0).toFixed(2),st:S.st};if(g.ph==='aim'){o.gust=g.TO?null:null;}return o})()")
+                r=await p.evaluate("(()=>{const g=window.__g;const S=g.S;const m=document.getElementById('msg').innerText;const o={ph:g.ph,m,km:S.km,kr:S.kr,e:S.e,flag:+(g.X.flagK||0).toFixed(2)+'@'+Math.round((g.X.flagA||0)*57),st:S.st};if(g.ph==='aim'){o.gust=g.TO?null:null;}return o})()")
                 key=(r['e'],r['km'],r['kr'],r['ph'])
                 if r['ph']=='aim' and key not in seen:
                     seen.add(key);msgs.append((r['m'][-60:],r['flag']));await p.evaluate("window.__g.toss()")

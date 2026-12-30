@@ -115,11 +115,15 @@ function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);X.busy=X.dust.
 function next(my){if(tok!==my||!S||S.st!=='play')return;const D=S.D;hud();if(S.km>=D.per&&S.kr>=D.per){endFrame(my);return;}if(S.kr<=S.km)rivalTurn(my);else myTurn();}
 function launch(b){b.m=mkBag(b.who);const on=TO.onBoard(b.lx,b.ly),e=on?BW(b.lx,b.ly,.022):GW(b.lx,b.ly);fl={b,t:0,T:b.loft?1.25:.95,H:b.loft?2.5:1.25,s:new THREE.Vector3(b.who?-.3:.3,1.0,TO.THROW*.96),e,r0:Math.random()*2,spin:b.loft?5.5:2.2};b.m.position.copy(fl.s);camU=0;camApply();
   SND.noise({f:700,f2:1500,q:.5,d:fl.T*.8,g:.05});ph='air';}
-function rivalTurn(my){ph='think';flagGust(TO.gust(S.D,tossNo()));hud();say(S.D.rival.name+' steps up…');setTimeout(()=>{if(tok!==my||!S)return;const D=S.D,pk=TO.rivalPick(D,S.w,S.shot++),b=TO.toss(D,S.w,1,pk.tx,pk.ty,pk.loft,tossNo());S.kr++;S.act=b;S.last=1;S.hit=false;X.mark.visible=false;launch(b);hud();},800);}
+function rivalTurn(my){ph='think';flagWind(TO.wind(S.D,tossNo()));hud();say(S.D.rival.name+' steps up…');setTimeout(()=>{if(tok!==my||!S)return;const D=S.D,pk=TO.rivalPick(D,S.w,S.shot++,tossNo()),b=TO.toss(D,S.w,1,pk.tx,pk.ty,pk.loft,tossNo());S.kr++;S.act=b;S.last=1;S.hit=false;X.mark.visible=false;launch(b);hud();},800);}
 /* which toss of the level this is (rival and you, every frame): it picks the gust, the same for everyone today */
 const tossNo=()=>S.e*S.D.per*2+S.km+S.kr;
-function flagGust(g){const D=S.D;X.flagK=Math.min(1,Math.hypot(D.wx,D.wy)*g/.3);}
-function myTurn(){ph='aim';const D=S.D,g=TO.gust(D,tossNo()),G=D.C.gust||0;flagGust(g);aimDraw();hud();const gt=D.C.hint&&G?(g>1+G/3?' The breeze is gusting.':g<1-G/3?' The breeze has dropped.':''):'';say((S.km===0&&S.e===0?'Your toss. Drag on the board to set your mark, then press Toss.':'Your toss: '+(S.D.per-S.km)+' left this frame.')+gt);}
+/* the pennant turns and flaps with this toss's breeze */
+function flagWind(wd){X.flagA=Math.atan2(wd.wy,wd.wx);X.flagK=Math.min(1,Math.hypot(wd.wx,wd.wy)/.3);}
+function windText(D,wd){const h=D.C.hint||0,m=Math.hypot(wd.wx,wd.wy);if(!h)return '';const cm=v=>Math.round(Math.abs(v)*170);
+  if(h===2){const a=cm(wd.wx),b=cm(wd.wy),p=[];if(a>=2)p.push(a+' cm '+(wd.wx>0?'right':'left'));if(b>=2)p.push(b+' cm '+(wd.wy>0?'long':'short'));return p.length?' Lob drift: '+p.join(', ')+'.':' No breeze this toss.';}
+  const side=[];if(Math.abs(wd.wx)>m*.38)side.push(wd.wx>0?'right':'left');if(Math.abs(wd.wy)>m*.38)side.push(wd.wy>0?'long':'short');return ' Breeze '+Math.max(1,Math.min(10,Math.round(m/.03)))+' of 10: '+side.join(' and ')+'.';}
+function myTurn(){ph='aim';const D=S.D,wd=TO.wind(D,tossNo());flagWind(wd);aimDraw();hud();say((S.km===0&&S.e===0?'Set your mark, then Toss.':'Your toss: '+(S.D.per-S.km)+' left.')+windText(D,wd));}
 function toss(){if(!S||ph!=='aim')return;const b=TO.toss(S.D,S.w,0,aim.tx,aim.ty,aim.loft,tossNo());S.km++;S.act=b;S.last=0;S.hit=false;S.mark={tx:aim.tx,ty:aim.ty};onPlane(X.mark,aim.tx,aim.ty,.003);X.mark.visible=true;launch(b);hud();say(aim.loft?'Up it goes…':'Low and flat…');}
 function rest(){const my=tok,b=S.act,D=S.D,nm=D.rival.name;ph='rest';
   if(S.last===0){let t;const p=TO.plan(b.tx,b.ty,b.loft),ddx=b.lx-p.lx,ddy=b.ly-p.ly,cm=v=>Math.round(Math.abs(v)*100),drift=D.C.see&&(cm(ddx)>=2||cm(ddy)>=2)?' The breeze moved it '+(cm(ddx)>=2?cm(ddx)+' cm '+(ddx>0?'right':'left'):'')+(cm(ddx)>=2&&cm(ddy)>=2?' and ':'')+(cm(ddy)>=2?cm(ddy)+' cm '+(ddy>0?'long':'short'):'')+'.':'';
