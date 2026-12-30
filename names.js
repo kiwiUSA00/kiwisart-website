@@ -1,3 +1,10 @@
+/* kashare1: a share that carries its link inside the text is split into text + link, so AirDrop and other
+   targets that only take one thing send the link (tappable) instead of a plain note */
+(function(){try{var o=navigator.share;if(!o||navigator.__kaShare)return;navigator.__kaShare=1;
+  var f=function(d){try{if(d&&d.text&&!d.url&&!d.files){var m=String(d.text).match(/https?:\/\/[^\s]+/g);
+    if(m){var u=m[m.length-1],t=String(d.text).replace(u,'').replace(/[ \t]+\n/g,'\n').replace(/\s+$/,'');d=Object.assign({},d,{url:u});if(t)d.text=t;else delete d.text;}}}catch(e){}
+    return o.call(navigator,d);};
+  Object.defineProperty(navigator,'share',{configurable:true,writable:true,value:f});}catch(e){}})();
 /* Shared leaderboard names: one name per player, linked across devices with a player code. */
 (function(){
   if (window.__kaNames) return; window.__kaNames = true;

@@ -44,6 +44,12 @@
 .kaFinRow button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid var(--ink,#141414);background:var(--card,#fff);color:var(--ink,#141414);font:800 .78rem var(--body,system-ui,sans-serif);cursor:pointer;min-height:0;width:auto}
 .kaFinRow button i{font-style:normal;font-size:1.15rem;line-height:1.1}
 .kaFinHid{display:none!important}
+.kaWon,.kaLost,.kaTie{display:block!important;border-radius:14px!important;padding:9px 12px!important;margin:8px 0!important;color:#fff!important;font-weight:800!important;font-size:.84rem!important;line-height:1.3!important;opacity:1!important;text-align:center!important;border:2px solid #141414!important}
+.kaWon{background:#15803d!important}.kaLost{background:#b42318!important}.kaTie{background:#475569!important}
+.kaWon b,.kaLost b,.kaTie b{color:#fff!important}
+.kaWon::before,.kaLost::before,.kaTie::before{display:block;font:900 1.25rem/1.15 var(--body,system-ui,sans-serif);letter-spacing:.05em;margin-bottom:3px}
+.kaWon::before{content:"🏆 YOU WON"}.kaLost::before{content:"YOU LOST"}.kaTie::before{content:"TIE"}
+.kaVsm{padding:5px 10px!important;margin:4px 0!important;font-size:.8rem!important}.kaVsm::before{display:none!important}
 .kaFin .acts.kaA1{grid-template-columns:1fr!important}.kaFin .acts.kaA1 .btn{width:100%}
 .kaFin #duCard #bDuel{display:none!important}
 .doneCard .mkbtn{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:2px!important;font-size:.85rem!important;text-decoration:underline;text-underline-offset:3px}
@@ -320,13 +326,26 @@
   function samIcons(){ if (onHub) return; document.querySelectorAll('.sa ul.sam a:not(.kaSamI)').forEach(a => { const m = (a.getAttribute('href') || '').match(/kiwisart\.com\/([a-z0-9]+)\/?|^\/([a-z0-9]+)\//); const id = m && (m[1] || m[2]), x = id && byId[id];
       a.classList.add('kaSamI'); if (!x) return; const box = document.createElement('div'); box.className = 'kaSamT'; while (a.firstChild) box.appendChild(a.firstChild);
       const ic = document.createElement('span'); ic.className = 'kaSamA'; ic.setAttribute('aria-hidden', 'true'); ic.style.background = x.bg; ic.innerHTML = x.svg; a.appendChild(ic); a.appendChild(box); }); }
-  function tick(){ morePill(); revCard(); tryNext(); fin(); resPill(); acctButton(); samIcons(); }
+  /* kaverdict1: make a challenge result unmistakable. Every challenge kit writes its result as a line of text;
+     this reads that line and paints it as a green YOU WON, red YOU LOST or grey TIE banner. */
+  function vdOf(t){ t = String(t || '').replace(/^\s*🎯\s*/, '').trim();
+    if (/\(you won\)|you won by|^🏆 You\b|^🏆 Same time; you/i.test(t)) return 'won';
+    if (/\(beat you\)|\bwins:|was [\d:]+ faster|Same time; .+ used fewer hints/i.test(t) && !/^🏆 You\b/.test(t)) return 'lost';
+    if (/^🏆 (?!You\b)/.test(t) && /(^|· )You /.test(t)) return 'lost';
+    if (/^1\. (?!You\b)/.test(t) && /\d\. You /.test(t)) return 'lost';
+    if (/\(tie\)|dead heat/i.test(t)) return 'tie';
+    return ''; }
+  function verdicts(){ if (onHub) return;
+    document.querySelectorAll('.ducard .res,.ducard .rep,.duelres,#raceLine').forEach(el => { const v = vdOf(el.textContent), sm = !!el.closest('#duReplies');
+      [['kaWon','won'],['kaLost','lost'],['kaTie','tie']].forEach(x => { const on = v === x[1]; if (el.classList.contains(x[0]) !== on) el.classList.toggle(x[0], on); });
+      if (el.classList.contains('kaVsm') !== (sm && !!v)) el.classList.toggle('kaVsm', sm && !!v); }); }
+  function tick(){ morePill(); revCard(); tryNext(); fin(); resPill(); acctButton(); samIcons(); verdicts(); }
   tick(); setInterval(tick, 700);
   /* Rebuild a finish card the moment it opens, before the browser paints it. Waiting for the 700 ms tick let the
      game's own card show first and then change in front of the player. Runs only while a finish card is up. */
   if (!onHub && window.MutationObserver){ let busy = false;
     const mo = new MutationObserver(() => { if (busy) return;
       if (!document.querySelector('#mWin.on,.kaRevM,.doneOverlay:not([hidden]),#done:not([hidden])') && !(revAt && Date.now() - revAt < 4000)) return;
-      busy = true; try { revCard(); tryNext(); fin(); } catch(e){} mo.takeRecords(); busy = false; });
+      busy = true; try { revCard(); tryNext(); fin(); verdicts(); } catch(e){} mo.takeRecords(); busy = false; });
     mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] }); }
 })();
