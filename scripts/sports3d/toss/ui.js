@@ -80,7 +80,7 @@ function scene(){const cv=$('cv');if(!window.S3D){say('3D could not load. Check 
     X.dust=S3D.spray(120,{size:.05,life:.55,gravity:2.2,color:0xf4ecd8,opacity:.9});sc.add(X.dust);
     X.st.scene=sc;X.st.cam=new T.PerspectiveCamera(30,w/h,.1,900);}
   while(X.grp.children.length)X.grp.remove(X.grp.children[0]);S.w.b.forEach(b=>{b.m=mkBag(b.who);seatBag(b);});X.mark.visible=false;X.halo.forEach(hm=>hm.visible=false);
-  const D=S.D,wm=Math.hypot(D.wx,D.wy);X.flagA=Math.atan2(D.wy,D.wx);X.flagK=Math.min(1,wm/.17);
+  const D=S.D,wm=Math.hypot(D.wx,D.wy);X.flagA=Math.atan2(D.wy,D.wx);X.flagK=Math.min(1,wm/.3);
   X.st.size(w,h);camFit();X.st.dirty=true;}
 function onPlane(m,x,y,h){m.position.copy(BW(x,y,h));m.rotation.set(TH-Math.PI/2,0,0);}
 /* two views: close on the board for aiming, and from behind the throw */
@@ -115,9 +115,12 @@ function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);X.busy=X.dust.
 function next(my){if(tok!==my||!S||S.st!=='play')return;const D=S.D;hud();if(S.km>=D.per&&S.kr>=D.per){endFrame(my);return;}if(S.kr<=S.km)rivalTurn(my);else myTurn();}
 function launch(b){b.m=mkBag(b.who);const on=TO.onBoard(b.lx,b.ly),e=on?BW(b.lx,b.ly,.022):GW(b.lx,b.ly);fl={b,t:0,T:b.loft?1.25:.95,H:b.loft?2.5:1.25,s:new THREE.Vector3(b.who?-.3:.3,1.0,TO.THROW*.96),e,r0:Math.random()*2,spin:b.loft?5.5:2.2};b.m.position.copy(fl.s);camU=0;camApply();
   SND.noise({f:700,f2:1500,q:.5,d:fl.T*.8,g:.05});ph='air';}
-function rivalTurn(my){ph='think';hud();say(S.D.rival.name+' steps up…');setTimeout(()=>{if(tok!==my||!S)return;const D=S.D,pk=TO.rivalPick(D,S.w,S.shot++),b=TO.toss(D,S.w,1,pk.tx,pk.ty,pk.loft);S.kr++;S.act=b;S.last=1;S.hit=false;X.mark.visible=false;launch(b);hud();},800);}
-function myTurn(){ph='aim';aimDraw();hud();say(S.km===0&&S.e===0?'Your toss. Drag on the board to set your mark, then press Toss.':'Your toss: '+(S.D.per-S.km)+' left this frame.');}
-function toss(){if(!S||ph!=='aim')return;const b=TO.toss(S.D,S.w,0,aim.tx,aim.ty,aim.loft);S.km++;S.act=b;S.last=0;S.hit=false;S.mark={tx:aim.tx,ty:aim.ty};onPlane(X.mark,aim.tx,aim.ty,.003);X.mark.visible=true;launch(b);hud();say(aim.loft?'Up it goes…':'Low and flat…');}
+function rivalTurn(my){ph='think';flagGust(TO.gust(S.D,tossNo()));hud();say(S.D.rival.name+' steps up…');setTimeout(()=>{if(tok!==my||!S)return;const D=S.D,pk=TO.rivalPick(D,S.w,S.shot++),b=TO.toss(D,S.w,1,pk.tx,pk.ty,pk.loft,tossNo());S.kr++;S.act=b;S.last=1;S.hit=false;X.mark.visible=false;launch(b);hud();},800);}
+/* which toss of the level this is (rival and you, every frame): it picks the gust, the same for everyone today */
+const tossNo=()=>S.e*S.D.per*2+S.km+S.kr;
+function flagGust(g){const D=S.D;X.flagK=Math.min(1,Math.hypot(D.wx,D.wy)*g/.3);}
+function myTurn(){ph='aim';const D=S.D,g=TO.gust(D,tossNo()),G=D.C.gust||0;flagGust(g);aimDraw();hud();const gt=D.C.hint&&G?(g>1+G/3?' The breeze is gusting.':g<1-G/3?' The breeze has dropped.':''):'';say((S.km===0&&S.e===0?'Your toss. Drag on the board to set your mark, then press Toss.':'Your toss: '+(S.D.per-S.km)+' left this frame.')+gt);}
+function toss(){if(!S||ph!=='aim')return;const b=TO.toss(S.D,S.w,0,aim.tx,aim.ty,aim.loft,tossNo());S.km++;S.act=b;S.last=0;S.hit=false;S.mark={tx:aim.tx,ty:aim.ty};onPlane(X.mark,aim.tx,aim.ty,.003);X.mark.visible=true;launch(b);hud();say(aim.loft?'Up it goes…':'Low and flat…');}
 function rest(){const my=tok,b=S.act,D=S.D,nm=D.rival.name;ph='rest';
   if(S.last===0){let t;const p=TO.plan(b.tx,b.ty,b.loft),ddx=b.lx-p.lx,ddy=b.ly-p.ly,cm=v=>Math.round(Math.abs(v)*100),drift=D.C.see&&(cm(ddx)>=2||cm(ddy)>=2)?' The breeze moved it '+(cm(ddx)>=2?cm(ddx)+' cm '+(ddx>0?'right':'left'):'')+(cm(ddx)>=2&&cm(ddy)>=2?' and ':'')+(cm(ddy)>=2?cm(ddy)+' cm '+(ddy>0?'long':'short'):'')+'.':'';
     if(b.inn)t=(b.mail?'Straight in the hole!':'It slid in!')+' Three.';else if(b.on){const dy=b.y-b.ty;t=(S.hit?'It bumped a bag and stayed on.':'On the board'+(D.C.see&&Math.abs(dy)>.05?', '+Math.round(Math.abs(dy)*100)+' cm '+(dy>0?'past':'short of')+' your mark.':'.'))+drift;}
