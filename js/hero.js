@@ -65,7 +65,7 @@
   }
   preload(images[(idx + 1) % images.length]);
 
-  setInterval(function () {
+  function advance() {
     var nextIdx = (idx + 1) % images.length;
     var next = makeSlide(images[nextIdx]);
 
@@ -95,6 +95,13 @@
 
     // Pre-load the one after next
     preload(images[(idx + 1) % images.length]);
-  }, 6000);
+    schedule();
+  }
+
+  // The games promo holds for 7 seconds; painting slides hold for 6
+  function schedule() {
+    setTimeout(advance, images[idx] === PROMO ? 7000 : 6000);
+  }
+  schedule();
 
 })();
