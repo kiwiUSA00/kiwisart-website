@@ -91,7 +91,7 @@
       b1.setAttribute("aria-current", String(!showingArt));
       b2.setAttribute("aria-current", String(showingArt));
       promo.tabIndex = showingArt ? -1 : 0;
-      if (!showingArt && !viewed && window.kiwiPromoView) { viewed = true; window.kiwiPromoView(promo); }
+      if (!showingArt && window.kiwiPromoView) window.kiwiPromoView(promo);
     }
     function schedule() {
       clearTimeout(timer);

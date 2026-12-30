@@ -14,7 +14,9 @@
       }, extra || {}));
     } catch (e) {}
   }
-  window.kiwiPromoView = function (a) { send('promo_view', a); };
+  var seen = {};
+  window.kiwiPromoView = function (a) { var k = a.getAttribute('data-promo'); if (seen[k]) return; seen[k] = 1; send('promo_view', a); };
+  links.forEach(function (a) { if (a.hasAttribute('data-promo-manual') && !document.querySelector('.hero.show-art')) window.kiwiPromoView(a); });
   links.forEach(function (a) {
     a.addEventListener('click', function () { send('promo_click', a, { transport_type: 'beacon' }); });
     a.addEventListener('auxclick', function () { send('promo_click', a, { transport_type: 'beacon' }); });
