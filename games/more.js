@@ -284,7 +284,22 @@
     document.body.appendChild(m); document.body.style.overflow = 'hidden'; document.documentElement.classList.remove('kaboot');
     const close = () => { m.remove(); document.body.style.overflow = ''; const b = document.getElementById('kaAcct'); if (b) b.innerHTML = initial(); };
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.x')) close(); });
-    { const o = document.getElementById('kaChalO'); if (o && window.kaChal) o.addEventListener('click', e => { e.preventDefault(); track('you_challenges'); window.kaChal.open(); }); }
+    /* other2: streaks and Played today also count games finished on this player's other linked devices */
+    try { let pid = localStorage.getItem('hd-pid') || ''; if (pid.charAt(0) === '"') pid = JSON.parse(pid);
+      if (pid) fetch('https://azdlmhgpjdasrcuoboia.supabase.co/rest/v1/rpc/my_days', { method: 'POST', headers: { apikey: 'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv', Authorization: 'Bearer sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pid: pid }) })
+        .then(r => r.ok ? r.json() : []).then(L => { const bs = m.querySelectorAll('.st b'); if (!Array.isArray(L) || !L.length || bs.length < 3) return;
+          const n = new Date(), D = Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(2026, 11, 6)) / 864e5);
+          const by = {}; L.forEach(x => { if (x && x.g) (by[x.day] = by[x.day] || new Set()).add(x.g); });
+          let five = ['tally', 'slideduel', 'balance', 'split', 'sixes']; try { const r = KD5.state().rows.map(x => x.g); if (r.length === 5) five = r; } catch(e){}
+          const full = d => !!by[d] && five.every(g => by[d].has(g));
+          let cur = 0; for (let d = full(D) ? D : D - 1; full(d); d--) cur++;
+          let best = 0, run = 0; for (let d = D - 40; d <= D; d++) { run = full(d) ? run + 1 : 0; if (run > best) best = run; }
+          const s0 = stats(), today = by[D] ? by[D].size : 0;
+          bs[0].textContent = '🔥 ' + Math.max(s0.d5, cur); bs[1].textContent = Math.max(s0.best, best, cur); bs[2].textContent = Math.max(s0.played, today); }).catch(() => {}); } catch(e){}
+    { const wire = () => { const o = document.getElementById('kaChalO'); if (o && window.kaChal) o.addEventListener('click', e => { e.preventDefault(); track('you_challenges'); window.kaChal.open(); }); }; wire();
+      /* the list can grow a moment later (challenges from this player's other devices), so keep this box in step for a few seconds */
+      if (window.kaChal) { let was = window.kaChal.total || 0, n = 0; const iv = setInterval(() => { const bx = document.querySelector('#kaChalB p'); if (!bx || ++n > 24) return clearInterval(iv);
+        const now = window.kaChal.total || 0; if (now === was) return; was = now; bx.innerHTML = `${chalTxt()} <a href="/games/#challenges" id="kaChalO" style="color:inherit;font-weight:800">${now ? 'Open ›' : 'See how ›'}</a>`; wire(); }, 500); } }
     document.addEventListener('keydown', function k(e){ if (e.key === 'Escape'){ close(); document.removeEventListener('keydown', k); } });
     if (localStorage.getItem('ka-vs')) { try { let pid = localStorage.getItem('hd-pid') || ''; if (pid.charAt(0) === '"') pid = JSON.parse(pid);
       const K = 'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv';
