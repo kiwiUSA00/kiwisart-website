@@ -120,14 +120,14 @@ function rivalTurn(my){ph='think';flagWind(TO.wind(S.D,tossNo()));hud();say(S.D.
 const tossNo=()=>S.e*S.D.per*2+S.km+S.kr;
 /* the pennant turns and flaps with this toss's breeze */
 function flagWind(wd){X.flagA=Math.atan2(wd.wy,wd.wx);X.flagK=Math.min(1,Math.hypot(wd.wx,wd.wy)/.3);}
-function windText(D,wd){const h=D.C.hint||0,m=Math.hypot(wd.wx,wd.wy);if(!h)return '';const cm=v=>Math.round(Math.abs(v)*170);
-  if(h===2){const a=cm(wd.wx),b=cm(wd.wy),p=[];if(a>=2)p.push(a+' cm '+(wd.wx>0?'right':'left'));if(b>=2)p.push(b+' cm '+(wd.wy>0?'long':'short'));return p.length?' Lob drift: '+p.join(', ')+'.':' No breeze this toss.';}
-  const side=[];if(Math.abs(wd.wx)>m*.38)side.push(wd.wx>0?'right':'left');if(Math.abs(wd.wy)>m*.38)side.push(wd.wy>0?'long':'short');return ' Breeze '+Math.max(1,Math.min(10,Math.round(m/.03)))+' of 10: '+side.join(' and ')+'.';}
+function windText(D,wd){/* no numbers: a figure for the drift is the answer itself. Backyard gets a plain-word read, every other level reads the pennant */
+  if((D.C.hint||0)<2)return '';const m=Math.hypot(wd.wx,wd.wy),side=[];if(Math.abs(wd.wx)>m*.38)side.push(wd.wx>0?'right':'left');if(Math.abs(wd.wy)>m*.38)side.push(wd.wy>0?'long':'short');
+  return ' Breeze: '+(m<.07?'light':m<.13?'steady':'strong')+', pushing '+side.join(' and ')+'.';}
 function myTurn(){ph='aim';const D=S.D,wd=TO.wind(D,tossNo());flagWind(wd);aimDraw();hud();say((S.km===0&&S.e===0?'Set your mark, then Toss.':'Your toss: '+(S.D.per-S.km)+' left.')+windText(D,wd));}
 function toss(){if(!S||ph!=='aim')return;const b=TO.toss(S.D,S.w,0,aim.tx,aim.ty,aim.loft,tossNo());S.km++;S.act=b;S.last=0;S.hit=false;S.mark={tx:aim.tx,ty:aim.ty};onPlane(X.mark,aim.tx,aim.ty,.003);X.mark.visible=true;launch(b);hud();say(aim.loft?'Up it goes…':'Low and flat…');}
 function rest(){const my=tok,b=S.act,D=S.D,nm=D.rival.name;ph='rest';
-  if(S.last===0){let t;const p=TO.plan(b.tx,b.ty,b.loft),ddx=b.lx-p.lx,ddy=b.ly-p.ly,cm=v=>Math.round(Math.abs(v)*100),drift=D.C.see&&(cm(ddx)>=2||cm(ddy)>=2)?' The breeze moved it '+(cm(ddx)>=2?cm(ddx)+' cm '+(ddx>0?'right':'left'):'')+(cm(ddx)>=2&&cm(ddy)>=2?' and ':'')+(cm(ddy)>=2?cm(ddy)+' cm '+(ddy>0?'long':'short'):'')+'.':'';
-    if(b.inn)t=(b.mail?'Straight in the hole!':'It slid in!')+' Three.';else if(b.on){const dy=b.y-b.ty;t=(S.hit?'It bumped a bag and stayed on.':'On the board'+(D.C.see&&Math.abs(dy)>.05?', '+Math.round(Math.abs(dy)*100)+' cm '+(dy>0?'past':'short of')+' your mark.':'.'))+drift;}
+  if(S.last===0){let t;const p=TO.plan(b.tx,b.ty,b.loft),ddx=b.lx-p.lx,ddy=b.ly-p.ly,cm=v=>Math.round(Math.abs(v)*100),drift=D.C.see&&(cm(ddx)>=3||cm(ddy)>=3)?' The breeze took it '+[cm(ddx)>=3?(ddx>0?'right':'left'):'',cm(ddy)>=3?(ddy>0?'long':'short'):''].filter(Boolean).join(' and ')+'.':'';
+    if(b.inn)t=(b.mail?'Straight in the hole!':'It slid in!')+' Three.';else if(b.on){const dy=b.y-b.ty;t=(S.hit?'It bumped a bag and stayed on.':'On the board'+(D.C.see&&Math.abs(dy)>.05?', '+(dy>0?'past':'short of')+' your mark.':'.'))+drift;}
     else t=(b.off==='ground'?'It missed the board.':b.off==='back'?'Too much: off the back.':'It slid off the '+(b.off==='front'?'front':'side')+'.')+drift;
     say(t,b.inn?'good':'');if(b.inn){big(b.mail?'Airmail! 3':'In the hole! 3','',1300);}}
   else say(b.inn?nm+' drops one in the hole.':b.on?nm+' is on the board.':nm+' misses the board.');

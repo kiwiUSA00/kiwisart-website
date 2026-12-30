@@ -7,8 +7,8 @@ const TO=(function(){
   const W=.61,L=1.22,HX=0,HY=.99,HR=.076,BR=.082,CAP=.06,A0=3.2,SLIDE=[.5,.1],DT=1/240,THROW=8.2;
   /* Dec 30 2026: harder on every level. Before, the breeze never changed, so one good spot won every time. Now every toss has its own breeze: it blows harder or
      softer than today's (gust = how far, as a fraction) and swings to a side (turn = how far, in radians). The rival reads each toss's breeze, then misses by its
-     noise. hint 2: the page says how far this breeze moves a lob. hint 1: strength out of 10 and the side. No hint: the pennant only. */
-  const CFG={easy:{t:'Backyard',frames:3,f:[.9,1.12],wind:.11,gust:.6,turn:.9,hint:2,noise:[.06,.095],see:1},medium:{t:'Tailgate',frames:4,f:[.84,1.2],wind:.14,gust:.7,turn:1.2,hint:1,noise:[.052,.082],see:1},
+     noise. hint 2: the page says in plain words how strong this breeze is and which way it pushes, never a number. Otherwise the pennant only. */
+  const CFG={easy:{t:'Backyard',frames:3,f:[.9,1.12],wind:.11,gust:.6,turn:.9,hint:2,noise:[.06,.095],see:1},medium:{t:'Tailgate',frames:4,f:[.84,1.2],wind:.14,gust:.7,turn:1.2,noise:[.052,.082],see:1},
     hard:{t:'League night',frames:4,f:[.78,1.28],wind:.16,gust:.7,turn:1.5,noise:[.05,.078],see:0},insane:{t:'Championship',frames:5,f:[.72,1.34],wind:.19,gust:.8,turn:1.9,noise:[.045,.07],see:0}};
   const NAMES=['Buck','Daisy','Otis','Mabel','Cooper','Sadie','Hoss','June','Rusty','Pearl'];
   function rng(s){s=(s>>>0)||7;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
