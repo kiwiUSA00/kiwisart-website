@@ -39,6 +39,20 @@ CSS=('<style>.sa{max-width:560px;margin:0 auto;padding:8px 24px 48px;color:var(-
  '.sa ul.sam a span{display:block;margin-top:2px;font:400 .78rem/1.3 var(--body);color:var(--mute)}'
  '.sa .sall{margin:12px 0 0}.sa .sall a{color:inherit;font-weight:800}'
  'body:not(.welcoming) .sa{display:none}@media (max-width:330px){.sa ul.sam{grid-template-columns:1fr}}</style>')
+import json as _json
+try: ALIASES=_json.load(open(f'{repo}/scripts/game-aliases.json',encoding='utf-8'))
+except Exception: ALIASES={}
+def orig_line(slug,name):
+    # classic names people search for (kept in scripts/game-aliases.json, the same list the hub search uses)
+    d=ALIASES.get(slug)
+    if not d: return ''
+    e=lambda x: html.escape(x,quote=False); o=d.get('original') or ''
+    al=[x for x in d.get('aliases',[]) if x.lower()!=name.lower()][:6]
+    if o and d.get('sport'): a=(f'{e(name)} is a free daily <b>{e(o.lower() if o not in("Skee-Ball","Home Run Derby") else o)}</b> game.' if o.lower()!=name.lower() else '')
+    elif o: a=f'Looking for <b>{e(o)}</b>? {e(name)} is our own daily take on it.'
+    else: a=''
+    b='Also searched as: '+', '.join(e(x) for x in al)+'.' if al else ''
+    return '<p class="saOrig">'+(a+' '+b).strip()+'</p>'
 def block(slug,s):
     name=order[idx[slug]][1] if slug in idx else slug.title()
     desc=re.search(r'<meta name="description" content="([^"]*)"',s)
@@ -60,6 +74,8 @@ def block(slug,s):
         first=re.split(r'(?<=[.!?])\s',desc,maxsplit=1)[0]
         intro=first+' Free, no sign-up.' if 'sign-up' in desc else first
     if intro: out.append(f'<p>{e(intro)}</p>')
+    ol=orig_line(slug,name)
+    if ol: out.append(ol)
     if goal or steps:
         out.append('<h3>How to play</h3>')
         if goal: out.append(f'<p>{e(goal)}</p>')

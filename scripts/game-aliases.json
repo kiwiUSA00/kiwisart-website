@@ -1,0 +1,1241 @@
+{
+"tally": {
+"name": "Tally",
+"original": "Dominoes",
+"sport": false,
+"aliases": [
+"dominoes",
+"domino puzzle",
+"kakuro",
+"sum puzzle",
+"number puzzle",
+"math puzzle"
+]
+},
+"overlap": {
+"name": "Tally Stack",
+"original": "Dominoes",
+"sport": false,
+"aliases": [
+"dominoes",
+"domino puzzle",
+"kakuro",
+"sum puzzle",
+"tally"
+]
+},
+"slide": {
+"name": "Tally Slide",
+"original": "2048",
+"sport": false,
+"aliases": [
+"2048",
+"sliding numbers",
+"threes",
+"dominoes",
+"slide puzzle",
+"tally"
+]
+},
+"slideduel": {
+"name": "Tally Duel",
+"original": "2048",
+"sport": false,
+"aliases": [
+"2048",
+"sliding numbers",
+"dominoes",
+"duel",
+"bot",
+"tally"
+]
+},
+"split": {
+"name": "Split",
+"original": "",
+"sport": false,
+"aliases": [
+"number wheel",
+"pie puzzle",
+"fractions",
+"pizza puzzle"
+]
+},
+"sixes": {
+"name": "Sixes",
+"original": "Sudoku",
+"sport": false,
+"aliases": [
+"sudoku",
+"mini sudoku",
+"number place",
+"6x6 sudoku"
+]
+},
+"spokes": {
+"name": "Spokes",
+"original": "Dominoes",
+"sport": false,
+"aliases": [
+"dominoes",
+"domino wheel"
+]
+},
+"ripple": {
+"name": "Ripple",
+"original": "Nonogram (Picross)",
+"sport": false,
+"aliases": [
+"nonogram",
+"picross",
+"picture puzzle",
+"griddlers",
+"paint by numbers"
+]
+},
+"balance": {
+"name": "Balance",
+"original": "",
+"sport": false,
+"aliases": [
+"scales",
+"weights",
+"balance puzzle",
+"mobile puzzle"
+]
+},
+"linkup": {
+"name": "LinkUp",
+"original": "Dominoes",
+"sport": false,
+"aliases": [
+"dominoes",
+"domino chain"
+]
+},
+"bounce": {
+"name": "Bounce",
+"original": "",
+"sport": false,
+"aliases": [
+"pinball",
+"bumpers",
+"ball puzzle"
+]
+},
+"crease": {
+"name": "Crease",
+"original": "Origami",
+"sport": false,
+"aliases": [
+"origami",
+"folding puzzle",
+"paper folding"
+]
+},
+"rain": {
+"name": "Rain",
+"original": "Skyscrapers",
+"sport": false,
+"aliases": [
+"skyscrapers",
+"trapped rain",
+"towers puzzle"
+]
+},
+"lineup": {
+"name": "LineUp",
+"original": "Wordle",
+"sport": false,
+"aliases": [
+"wordle",
+"word guess",
+"word grid",
+"five letter word",
+"quordle",
+"sudoku words"
+]
+},
+"lineuprun": {
+"name": "LineUp Run",
+"original": "Wordle",
+"sport": false,
+"aliases": [
+"wordle",
+"word guess",
+"endless wordle",
+"lineup",
+"endless"
+]
+},
+"lineupduel": {
+"name": "LineUp Duel",
+"original": "Wordle",
+"sport": false,
+"aliases": [
+"wordle",
+"word guess",
+"duel",
+"bot",
+"lineup",
+"versus"
+]
+},
+"cipher": {
+"name": "Cipher",
+"original": "Cryptogram",
+"sport": false,
+"aliases": [
+"cryptogram",
+"cryptoquote",
+"code",
+"substitution cipher",
+"decode",
+"secret message",
+"codebreaker",
+"cryptoquip"
+]
+},
+"chain": {
+"name": "Chain",
+"original": "",
+"sport": false,
+"aliases": [
+"word chain",
+"word ladder",
+"shiritori",
+"last letter",
+"linked words"
+]
+},
+"wordfall": {
+"name": "Wordfall",
+"original": "Tetris",
+"sport": false,
+"aliases": [
+"tetris",
+"falling letters",
+"word stack",
+"letter blocks",
+"word drop",
+"word tetris"
+]
+},
+"hive": {
+"name": "Hive",
+"original": "Spelling Bee",
+"sport": false,
+"aliases": [
+"spelling bee",
+"anagram",
+"seven letters",
+"pangram",
+"word hunt",
+"honeycomb"
+]
+},
+"infill": {
+"name": "Infill",
+"original": "Crossword fill-in",
+"sport": false,
+"aliases": [
+"crossword",
+"fill-in",
+"criss-cross",
+"kriss kross",
+"word fit"
+]
+},
+"herd": {
+"name": "Herd",
+"original": "Connections",
+"sport": false,
+"aliases": [
+"connections",
+"word groups",
+"categories",
+"group words",
+"only connect"
+]
+},
+"twofold": {
+"name": "Twofold",
+"original": "Word Search",
+"sport": false,
+"aliases": [
+"word search",
+"wordsearch",
+"strands",
+"word find",
+"hidden words"
+]
+},
+"blanks": {
+"name": "Blanks",
+"original": "Hangman",
+"sport": false,
+"aliases": [
+"hangman",
+"fill in the blanks",
+"wheel of fortune",
+"missing letters"
+]
+},
+"strike": {
+"name": "Strike",
+"original": "",
+"sport": false,
+"aliases": [
+"word grid",
+"word square",
+"letter grid"
+]
+},
+"trace": {
+"name": "Trace",
+"original": "",
+"sport": false,
+"aliases": [
+"swipe words",
+"word swipe",
+"swipe keyboard"
+]
+},
+"wordlite": {
+"name": "WordLite",
+"original": "",
+"sport": false,
+"aliases": [
+"hidden word",
+"word guess",
+"mirrors",
+"laser puzzle",
+"light puzzle"
+]
+},
+"tilt": {
+"name": "Tilt",
+"original": "the 15 Puzzle",
+"sport": false,
+"aliases": [
+"sliding puzzle",
+"sliding tiles",
+"15 puzzle",
+"fifteen puzzle"
+]
+},
+"exitwords": {
+"name": "Exit Words",
+"original": "",
+"sport": false,
+"aliases": [
+"arrow puzzle",
+"arrows",
+"unblock"
+]
+},
+"keypad": {
+"name": "Keypad",
+"original": "",
+"sport": false,
+"aliases": [
+"t9",
+"phone keypad",
+"phone words"
+]
+},
+"wordscales": {
+"name": "Word Scales",
+"original": "",
+"sport": false,
+"aliases": [
+"word balance",
+"letter values",
+"scrabble math"
+]
+},
+"outlier": {
+"name": "Outlier",
+"original": "",
+"sport": false,
+"aliases": [
+"trivia",
+"quiz",
+"pointless",
+"family feud",
+"general knowledge",
+"rare answers",
+"categories",
+"uncommon answers",
+"name a country",
+"scattergories"
+]
+},
+"globe": {
+"name": "Globe",
+"original": "GeoGuessr",
+"sport": false,
+"aliases": [
+"geoguessr",
+"geoguess",
+"geography",
+"map",
+"world map",
+"earth",
+"cities",
+"capitals",
+"countries",
+"where is",
+"globle",
+"worldle",
+"atlas",
+"pin the place"
+]
+},
+"ballpark": {
+"name": "Ballpark",
+"original": "",
+"sport": false,
+"aliases": [
+"estimate",
+"estimation",
+"guess the number",
+"how many",
+"how far",
+"trivia",
+"numbers",
+"quiz",
+"what year",
+"fermi",
+"price is right"
+]
+},
+"timeline": {
+"name": "Timeline",
+"original": "",
+"sport": false,
+"aliases": [
+"timeline",
+"history",
+"dates",
+"years",
+"chronology",
+"order events",
+"which came first",
+"trivia",
+"quiz"
+]
+},
+"drift": {
+"name": "Drift",
+"original": "Racing",
+"sport": true,
+"aliases": [
+"racing",
+"race",
+"driving",
+"time trial",
+"circuit",
+"track",
+"drift",
+"motorsport",
+"formula 1",
+"f1",
+"rally",
+"race car",
+"car racing"
+]
+},
+"slugger": {
+"name": "Slugger",
+"original": "Home Run Derby",
+"sport": true,
+"aliases": [
+"baseball",
+"home run derby",
+"batting",
+"hitting",
+"softball"
+]
+},
+"hoops": {
+"name": "Hoops",
+"original": "Basketball",
+"sport": true,
+"aliases": [
+"basketball",
+"three point contest",
+"shooting",
+"free throws",
+"hoop",
+"nba"
+]
+},
+"skeet": {
+"name": "Skeet",
+"original": "Skeet Shooting",
+"sport": true,
+"aliases": [
+"skeet",
+"clay pigeon",
+"clay shooting",
+"trap",
+"sporting clays",
+"target shooting"
+]
+},
+"ramp": {
+"name": "Ramp",
+"original": "Skee-Ball",
+"sport": true,
+"aliases": [
+"skee ball",
+"skeeball",
+"skee-ball",
+"arcade",
+"ball roll",
+"alley roller"
+]
+},
+"toss": {
+"name": "Toss",
+"original": "Cornhole",
+"sport": true,
+"aliases": [
+"cornhole",
+"bean bag toss",
+"bags",
+"baggo",
+"lawn game",
+"corn hole"
+]
+},
+"shove": {
+"name": "Shove",
+"original": "Shuffleboard",
+"sport": true,
+"aliases": [
+"shuffleboard",
+"table shuffleboard",
+"puck slide",
+"shove ha'penny",
+"curling"
+]
+},
+"posts": {
+"name": "Posts",
+"original": "Rugby goal kicking",
+"sport": true,
+"aliases": [
+"rugby",
+"field goal",
+"kicking",
+"goal kick",
+"conversion",
+"american football",
+"football kick"
+]
+},
+"pin": {
+"name": "Pin",
+"original": "Mini Golf",
+"sport": true,
+"aliases": [
+"golf",
+"putting",
+"mini golf",
+"minigolf",
+"putt",
+"crazy golf"
+]
+},
+"archery": {
+"name": "Archery",
+"original": "Archery",
+"sport": true,
+"aliases": [
+"archery",
+"bow and arrow",
+"target",
+"bullseye",
+"olympics"
+]
+},
+"biathlon": {
+"name": "Biathlon",
+"original": "Biathlon",
+"sport": true,
+"aliases": [
+"biathlon",
+"skiing",
+"cross country skiing",
+"rifle",
+"shooting",
+"winter olympics"
+]
+},
+"darts": {
+"name": "Darts",
+"original": "Darts",
+"sport": true,
+"aliases": [
+"darts",
+"501",
+"301",
+"bullseye",
+"dartboard",
+"pub game"
+]
+},
+"sticky": {
+"name": "Sticky",
+"original": "Cricket",
+"sport": true,
+"aliases": [
+"cricket",
+"bowling",
+"wicket",
+"test match",
+"t20"
+]
+},
+"stones": {
+"name": "Stones",
+"original": "Curling",
+"sport": true,
+"aliases": [
+"curling",
+"winter olympics",
+"bonspiel"
+]
+},
+"slalom": {
+"name": "Slalom",
+"original": "Canoe Slalom",
+"sport": true,
+"aliases": [
+"kayak",
+"canoe slalom",
+"whitewater",
+"rafting",
+"canoe",
+"paddling"
+]
+},
+"bowls": {
+"name": "Bowls",
+"original": "Lawn Bowls",
+"sport": true,
+"aliases": [
+"lawn bowls",
+"bowls",
+"bocce",
+"petanque",
+"boules"
+]
+},
+"spare": {
+"name": "Spare",
+"original": "Ten-Pin Bowling",
+"sport": true,
+"aliases": [
+"bowling",
+"ten pin bowling",
+"tenpin",
+"10 pin",
+"bowling alley"
+]
+},
+"skijump": {
+"name": "Ski Jump",
+"original": "Ski Jumping",
+"sport": true,
+"aliases": [
+"ski jump",
+"ski jumping",
+"skiing",
+"winter olympics"
+]
+},
+"pinround": {
+"name": "Pin Round",
+"original": "Mini Golf",
+"sport": true,
+"aliases": [
+"golf",
+"putting",
+"mini golf",
+"minigolf",
+"nine holes",
+"putt"
+]
+},
+"break": {
+"name": "Break",
+"original": "Pool",
+"sport": true,
+"aliases": [
+"pool",
+"snooker",
+"billiards",
+"8 ball",
+"eight ball",
+"9 ball",
+"cue"
+]
+},
+"penalty": {
+"name": "Penalty",
+"original": "Penalty Shootout",
+"sport": true,
+"aliases": [
+"soccer",
+"football",
+"penalty shootout",
+"penalty kick",
+"penalties",
+"world cup",
+"goalkeeper"
+]
+},
+"siege": {
+"name": "Siege",
+"original": "Angry Birds",
+"sport": false,
+"aliases": [
+"angry birds",
+"catapult",
+"trebuchet",
+"castle",
+"knock down",
+"physics",
+"destroy",
+"tower",
+"crowns",
+"siege",
+"medieval"
+]
+},
+"plink": {
+"name": "Plink",
+"original": "Plinko",
+"sport": false,
+"aliases": [
+"plinko",
+"pachinko",
+"peg board",
+"pegs",
+"ball drop",
+"bounce",
+"arcade",
+"slots",
+"jackpot",
+"physics"
+]
+},
+"stackem": {
+"name": "Stack 'Em",
+"original": "",
+"sport": false,
+"aliases": [
+"tower",
+"stacking",
+"crane",
+"physics",
+"blocks",
+"build",
+"balance",
+"construction",
+"tower bloxx",
+"jenga"
+]
+},
+"pinball": {
+"name": "Pinball",
+"original": "Pinball",
+"sport": true,
+"aliases": [
+"pinball",
+"flippers",
+"arcade",
+"table"
+]
+},
+"brick": {
+"name": "Brick",
+"original": "Breakout",
+"sport": false,
+"aliases": [
+"breakout",
+"brick breaker",
+"arkanoid",
+"bricks",
+"paddle",
+"brickbreaker",
+"block breaker"
+]
+},
+"labyrinth": {
+"name": "Labyrinth",
+"original": "Marble Maze",
+"sport": false,
+"aliases": [
+"labyrinth",
+"marble maze",
+"tilt maze",
+"ball maze",
+"wooden maze",
+"maze"
+]
+},
+"coil": {
+"name": "Coil",
+"original": "Snake",
+"sport": false,
+"aliases": [
+"snake",
+"nokia snake",
+"snake game",
+"worm",
+"slither"
+]
+},
+"puck": {
+"name": "Puck",
+"original": "Air Hockey",
+"sport": true,
+"aliases": [
+"air hockey",
+"hockey",
+"table hockey",
+"pong"
+]
+},
+"crossing": {
+"name": "Crossing",
+"original": "Frogger",
+"sport": false,
+"aliases": [
+"frogger",
+"crossy road",
+"road crossing",
+"cross the road",
+"frog game"
+]
+},
+"chomp": {
+"name": "Chomp",
+"original": "Pac-Man",
+"sport": false,
+"aliases": [
+"pac-man",
+"pacman",
+"pac man",
+"maze",
+"maze game",
+"ghosts",
+"dots"
+]
+},
+"jam": {
+"name": "Jam",
+"original": "Rush Hour",
+"sport": false,
+"aliases": [
+"rush hour",
+"sliding block",
+"traffic jam",
+"parking",
+"unblock",
+"unblock me",
+"car puzzle"
+]
+},
+"crowns": {
+"name": "Crowns",
+"original": "Queens",
+"sport": false,
+"aliases": [
+"queens",
+"star battle",
+"logic puzzle",
+"crown",
+"n queens"
+]
+},
+"merge": {
+"name": "Merge",
+"original": "Suika (Watermelon Game)",
+"sport": false,
+"aliases": [
+"suika",
+"watermelon game",
+"fruit merge",
+"merge game",
+"physics",
+"drop"
+]
+},
+"sweep": {
+"name": "Sweep",
+"original": "Minesweeper",
+"sport": false,
+"aliases": [
+"minesweeper",
+"mines",
+"mine sweeper",
+"bombs",
+"flags"
+]
+},
+"tiles": {
+"name": "Tiles",
+"original": "Mahjong Solitaire",
+"sport": false,
+"aliases": [
+"mahjong",
+"mahjong solitaire",
+"mah jong",
+"mahjongg",
+"shanghai",
+"tile matching"
+]
+},
+"glint": {
+"name": "Glint",
+"original": "Match 3",
+"sport": false,
+"aliases": [
+"match 3",
+"match three",
+"bejeweled",
+"candy crush",
+"gems",
+"jewels",
+"gem matching"
+]
+},
+"snapshot": {
+"name": "Snapshot",
+"original": "Spot the Difference",
+"sport": false,
+"aliases": [
+"spot the difference",
+"find the difference",
+"photo hunt"
+]
+},
+"spark": {
+"name": "Spark",
+"original": "",
+"sport": false,
+"aliases": [
+"minesweeper",
+"logic puzzle",
+"bombs",
+"fuse"
+]
+},
+"twist": {
+"name": "Twist",
+"original": "",
+"sport": false,
+"aliases": [
+"rotating rings",
+"combination lock",
+"ring puzzle"
+]
+},
+"unfold": {
+"name": "Unfold",
+"original": "",
+"sport": false,
+"aliases": [
+"cube net",
+"cube folding",
+"3d puzzle"
+]
+},
+"pyramid": {
+"name": "Pyramid",
+"original": "Pyramid Solitaire",
+"sport": false,
+"aliases": [
+"pyramid solitaire",
+"solitaire",
+"patience",
+"thirteen",
+"card pairs",
+"klondike"
+]
+},
+"deal": {
+"name": "Deal",
+"original": "Balatro",
+"sport": false,
+"aliases": [
+"balatro",
+"poker",
+"poker hands",
+"card run",
+"jokers",
+"video poker"
+]
+},
+"tray": {
+"name": "Tray",
+"original": "Gin Rummy",
+"sport": false,
+"aliases": [
+"gin rummy",
+"rummy",
+"gin",
+"melds"
+]
+},
+"strokes": {
+"name": "Strokes",
+"original": "Golf Solitaire",
+"sport": false,
+"aliases": [
+"golf solitaire",
+"golf card game",
+"card golf"
+]
+},
+"shut": {
+"name": "Shut",
+"original": "Shut the Box",
+"sport": false,
+"aliases": [
+"shut the box",
+"tric-trac",
+"canoga",
+"dice"
+]
+},
+"stack": {
+"name": "Stack",
+"original": "War",
+"sport": false,
+"aliases": [
+"war",
+"war card game",
+"high card"
+]
+},
+"eights": {
+"name": "Eights",
+"original": "Crazy Eights",
+"sport": false,
+"aliases": [
+"crazy eights",
+"uno",
+"card game",
+"switch"
+]
+},
+"zilch": {
+"name": "Zilch",
+"original": "Farkle",
+"sport": false,
+"aliases": [
+"farkle",
+"10000",
+"ten thousand",
+"greed",
+"hot dice",
+"zilch",
+"dice game"
+]
+},
+"shoe": {
+"name": "Shoe",
+"original": "Blackjack",
+"sport": false,
+"aliases": [
+"blackjack",
+"21",
+"twenty-one",
+"pontoon",
+"casino"
+]
+},
+"rack": {
+"name": "Rack",
+"original": "Rummikub",
+"sport": false,
+"aliases": [
+"rummikub",
+"rummy tiles",
+"tile rummy",
+"rummy"
+]
+},
+"line": {
+"name": "Line",
+"original": "Dominoes",
+"sport": false,
+"aliases": [
+"dominoes",
+"draw dominoes",
+"domino game"
+]
+},
+"topdog": {
+"name": "Top Dog",
+"original": "President",
+"sport": false,
+"aliases": [
+"president",
+"scum",
+"card duel",
+"big two",
+"daifugo"
+]
+},
+"tumble": {
+"name": "Tumble",
+"original": "Yahtzee",
+"sport": false,
+"aliases": [
+"yahtzee",
+"yacht dice",
+"dice poker",
+"poker dice",
+"yatzy"
+]
+},
+"speed": {
+"name": "Speed",
+"original": "Spit",
+"sport": false,
+"aliases": [
+"spit",
+"speed card game",
+"card race",
+"slam"
+]
+},
+"huddle": {
+"name": "Huddle",
+"original": "",
+"sport": false,
+"aliases": [
+"dice puzzle",
+"dice"
+]
+},
+"sow": {
+"name": "Sow",
+"original": "Mancala",
+"sport": false,
+"aliases": [
+"mancala",
+"kalah",
+"oware",
+"stones and pits",
+"sowing game"
+]
+},
+"knight": {
+"name": "Knight",
+"original": "the Knight’s Tour",
+"sport": false,
+"aliases": [
+"chess",
+"chess puzzle",
+"knight moves",
+"knights tour",
+"chess knight",
+"horse"
+]
+},
+"drop": {
+"name": "Drop",
+"original": "Connect Four",
+"sport": false,
+"aliases": [
+"connect four",
+"connect 4",
+"four in a row",
+"4 in a row",
+"connect4",
+"connect 4 in a row"
+]
+},
+"junction": {
+"name": "Junction",
+"original": "Ticket to Ride",
+"sport": false,
+"aliases": [
+"ticket to ride",
+"train game",
+"railway",
+"trains",
+"routes"
+]
+},
+"gammon": {
+"name": "Gammon",
+"original": "Backgammon",
+"sport": false,
+"aliases": [
+"backgammon",
+"tavla"
+]
+},
+"hop": {
+"name": "Hop",
+"original": "Chinese Checkers",
+"sport": false,
+"aliases": [
+"chinese checkers",
+"halma",
+"marbles",
+"checkers"
+]
+},
+"wrap": {
+"name": "Wrap",
+"original": "Tic-Tac-Toe",
+"sport": false,
+"aliases": [
+"tic tac toe",
+"noughts and crosses",
+"tic-tac-toe",
+"xs and os",
+"sliding puzzle"
+]
+},
+"flip": {
+"name": "Flip",
+"original": "Reversi (Othello)",
+"sport": false,
+"aliases": [
+"reversi",
+"othello"
+]
+},
+"squeeze": {
+"name": "Squeeze",
+"original": "Hnefatafl",
+"sport": false,
+"aliases": [
+"tafl",
+"hnefatafl",
+"viking chess",
+"checkers"
+]
+},
+"pinch": {
+"name": "Pinch",
+"original": "Pente",
+"sport": false,
+"aliases": [
+"pente",
+"gomoku",
+"five in a row"
+]
+}
+}
