@@ -27,7 +27,9 @@ async def one(br,g):
             rows.append(r)
         return rows[:int(os.environ.get('NOTH','4'))]
     c=await br.new_context(viewport={'width':int(os.environ.get('VW','393')),'height':int(os.environ.get('VH','852'))},has_touch=True,is_mobile=True,color_scheme='dark')
-    await c.add_init_script(INIT2)
+    await c.add_init_script(INIT2+"""
+;(function(){try{window.Notification={permission:'default',requestPermission:async function(){window.Notification.permission=window.__deny?'denied':'granted';return window.Notification.permission;}};window.PushManager=window.PushManager||function(){};
+Object.defineProperty(navigator,'serviceWorker',{configurable:true,value:{register:async function(u){window.__sw=u;return {pushManager:{getSubscription:async()=>null,subscribe:async(o)=>({toJSON:()=>({endpoint:'https://push.example/abc',keys:{p256dh:'P256',auth:'AUTH'}})})}}},ready:Promise.resolve()}});}catch(e){}})();""")
     async def rt(route):
         rq=route.request;u=rq.url;pu=urllib.parse.urlparse(u)
         if pu.netloc in('kiwisart.com','www.kiwisart.com'):
@@ -47,6 +49,9 @@ async def one(br,g):
                 except Exception: body=rq.post_data
                 out['posts'].append([path,body])
                 if isinstance(body,dict) and path.split('?')[0] in('game_runs','split_runs','sticky_runs'): DB.append(dict(body))
+                if 'vs-push' in path:
+                    return await route.fulfill(status=200,content_type='application/json',body=json.dumps({'key':'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U'} if isinstance(body,dict) and body.get('action')=='key' else {'sent':1}))
+                if path=='rpc/push_save': return await route.fulfill(status=200,content_type='application/json',body='true')
                 if path=='rpc/name_new': return await route.fulfill(status=200,content_type='application/json',body='"Swift Kiwi 42"')
                 if path.startswith('rpc/'): return await route.fulfill(status=200,content_type='application/json',body='null')
                 return await route.fulfill(status=201,content_type='application/json',body=json.dumps([body] if isinstance(body,dict) else []))
@@ -97,6 +102,9 @@ async def one(br,g):
         if os.environ.get('SHOT'): await p.screenshot(path=os.environ['SHOT']%g)
         await p.evaluate("(()=>{const t=document.querySelector('.kaGrpB');if(t)t.click()})()");await p.wait_for_timeout(900)
         out['grpAll']=await p.evaluate(G)
+        out['bell0']=await p.evaluate("(()=>{const b=document.querySelector('.kaBell');return b?b.innerText:null})()")
+        await p.evaluate("(()=>{const t=document.querySelector('.kaBellB');if(t)t.click()})()");await p.wait_for_timeout(1500)
+        out['bell1']=await p.evaluate("(()=>{const b=document.querySelector('.kaBell');return [b?b.innerText:null,localStorage.getItem('kg-push'),window.__sw||null]})()")
         out['name']=await p.evaluate("localStorage.getItem('hd-name')");out['pid']=await p.evaluate("localStorage.getItem('hd-pid')")
         out['posted_ui']=await p.evaluate("(()=>{const m=document.querySelector('#mWin.on,.doneOverlay:not([hidden])');return m?m.innerText.replace(/\\s+/g,' ').slice(0,260):''})()")
     except Exception as e: out['fail']=str(e)[:200]
@@ -111,7 +119,7 @@ async def go():
         br=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
         for g in gs:
             o=await one(br,g)
-            print(g,'| banner:',o.get('banner'),'| accept:',o.get('accept'),'| fin',o.get('finished'),o.get('fail',''),'| runs posted',[ (b.get('vs'),b.get('level')) for pth,b in o['posts'] if isinstance(b,dict) and pth.split('?')[0].endswith('_runs')],'\n   GRP',json.dumps(o.get('grp'),ensure_ascii=False),'\n   ALL',json.dumps(o.get('grpAll'),ensure_ascii=False)[:700],'errs',o['errs'][:2],'docW',o.get('docW'),'wide',o.get('wide'),flush=True)
+            print(g,'| banner:',o.get('banner'),'| accept:',o.get('accept'),'| fin',o.get('finished'),o.get('fail',''),'| runs posted',[ (b.get('vs'),b.get('level')) for pth,b in o['posts'] if isinstance(b,dict) and pth.split('?')[0].endswith('_runs')],'\n   GRP',json.dumps(o.get('grp'),ensure_ascii=False),'\n   ALL',json.dumps(o.get('grpAll'),ensure_ascii=False)[:700],'\n   BELL',o.get('bell0'),'->',o.get('bell1'),'| save:',[b for pth,b in o['posts'] if pth=='rpc/push_save'],'| ping:',[b for pth,b in o['posts'] if 'vs-push' in pth and isinstance(b,dict) and b.get('action')=='chal'],'errs',o['errs'][:2],'docW',o.get('docW'),'wide',o.get('wide'),flush=True)
             if not o.get('grp'): print('   gets',[x for x in o['gets'] if 'runs' in x or 'races' in x][-6:],'ui',o.get('posted_ui','')[:160])
         await br.close()
 asyncio.run(go())

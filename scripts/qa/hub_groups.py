@@ -51,6 +51,7 @@ async def go(vp):
         print('expanded:',await p.evaluate("(()=>{const l=document.querySelector('#chalList .chgl');return l?l.innerText.replace(/\\n/g,' '):null})()"),'| sideways overflow',await p.evaluate("document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#kaChal *')].some(e=>e.getBoundingClientRect().right>innerWidth+1)"))
         await p.screenshot(path='/tmp/grp/hub_%d.png'%vp[0])
         await p.evaluate("document.querySelector('#chalList .chgb').click()");await p.wait_for_timeout(300)
+        print('bell on the challenges screen:',await p.evaluate("(()=>{const b=document.querySelector('#kaChal .kaBell');return b?b.innerText:null})()"))
         print('collapsed again:',await p.evaluate("!document.querySelector('#chalList .chgl')"),'| ✕ closes:',await p.evaluate("(()=>{document.querySelector('#kaChal .x').click();return !document.getElementById('kaChal')})()"),'| errors',errs)
         await br.close()
 asyncio.run(go((393,852)));asyncio.run(go((320,568)))

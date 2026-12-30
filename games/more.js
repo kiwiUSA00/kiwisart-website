@@ -390,13 +390,43 @@
     '.kaGrpB{display:block;margin:6px auto 0;padding:5px 12px;border-radius:999px;border:2px solid #141414;background:transparent;color:inherit;font:800 .78rem var(--body,system-ui,sans-serif);cursor:pointer}' +
     '.kaGrpOn>.res,.kaGrpOn>.rep,.kaGrpOn>#duReplies,.kaGrpOn>#duelReplies,.kaGrpOn>.duelres,.kaGrpOn>.duelhd,.kaGrpHide{display:none!important}';
     document.head.appendChild(st); })();
-  function tick(){ morePill(); revCard(); tryNext(); fin(); resPill(); acctButton(); samIcons(); verdicts(); groups(); }
+  /* kabell1: alerts when friends play your challenge. Same web-push service the turn games use (/sw.js, vs-push). */
+  const PUSHFN = GRP.U.replace('/rest/v1/', '/functions/v1/vs-push');
+  const pushOK = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch(e){ return false; } };
+  const myPid = () => { try { let p = localStorage.getItem('hd-pid') || ''; if (p.charAt(0) === '"') p = JSON.parse(p); return /^[0-9a-f]{12,}$/.test(p) ? p : ''; } catch(e){ return ''; } };
+  let bellMsg = '';
+  function bellState(){ if (!pushOK()) return isIOS() && !standalone() ? 'ios' : 'none'; if (Notification.permission === 'denied') return 'blocked';
+    let on = false; try { on = localStorage.getItem('kg-push') === '1'; } catch(e){} return Notification.permission === 'granted' && on ? 'on' : 'ask'; }
+  const b64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+  async function bellOn(){ const pid = myPid(); if (!pid) throw new Error('play one game first');
+    const perm = await Notification.requestPermission(); if (perm !== 'granted') return;
+    const reg = await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
+    const k = await fetch(PUSHFN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'key' }) }).then(r => r.json()); if (!k || !k.key) throw new Error('no key');
+    let sub = await reg.pushManager.getSubscription(); if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(k.key) });
+    const j = sub.toJSON(), r = await fetch(GRP.U + 'rpc/push_save', { method: 'POST', headers: { apikey: GRP.K, Authorization: 'Bearer ' + GRP.K, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pid: pid, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }) });
+    if (!r.ok) throw new Error('could not save'); try { localStorage.setItem('kg-push', '1'); } catch(e){} track('challenge_alerts_on'); }
+  function bellHtml(){ const s = bellState();
+    if (bellMsg) return '<span>' + gEsc(bellMsg) + '</span>';
+    return s === 'on' ? '<span>🔔 Alerts are on. You’ll hear when friends play.</span>' : s === 'ask' ? '<button type="button" class="kaBellB">🔔 Alert me when friends play</button>'
+      : s === 'ios' ? '<span>🔔 For an alert when friends play, add Kiwi’s Art Games to your Home Screen, then open it from there.</span>' : s === 'blocked' ? '<span>🔕 Alerts are blocked for this site in your browser settings.</span>' : ''; }
+  function bell(el, before){ if (!el) return; let b = el.querySelector(':scope > .kaBell'); const h = bellHtml();
+    if (!h){ if (b) b.remove(); return; }
+    if (!b){ b = document.createElement('div'); b.className = 'kaBell'; if (before) el.insertBefore(b, before); else el.appendChild(b); }
+    if (b._h !== h){ b._h = h; b.innerHTML = h; const t = b.querySelector('.kaBellB'); if (t) t.onclick = e => { e.preventDefault(); e.stopPropagation(); t.disabled = true;
+      bellOn().catch(err => { bellMsg = 'Couldn’t turn on alerts (' + String(err && err.message || err).slice(0, 60) + ').'; setTimeout(() => { bellMsg = ''; }, 6000); }).then(() => { b._h = null; bells(); }); }; } }
+  function bells(){ if (onHub){ const sh = document.querySelector('#kaChal .sh'); if (sh) bell(sh, sh.querySelector('.chfl')); return; }
+    document.querySelectorAll('.ducard,#duelWrap,.skduelc').forEach(el => { const g = el._grp; if (!g) return; let code = null; try { code = typeof g.code === 'function' ? g.code() : g.code; } catch(e){} if (code) bell(el); else { const o = el.querySelector(':scope > .kaBell'); if (o) o.remove(); } }); }
+  (function(){ const st = document.createElement('style'); st.textContent = '.kaBell{margin:8px 0 2px;text-align:center;font:700 .76rem/1.3 var(--body,system-ui,sans-serif);color:var(--mute,#666)}.kaBell span{display:block;padding:0 6px}' +
+    '.kaBellB{padding:6px 14px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:800 .8rem var(--body,system-ui,sans-serif);cursor:pointer}.kaBellB:disabled{opacity:.6}#kaChal .kaBell{margin:0 0 10px}'; document.head.appendChild(st); })();
+  function tick(){ morePill(); revCard(); tryNext(); fin(); resPill(); acctButton(); samIcons(); verdicts(); groups(); bells(); }
   tick(); setInterval(tick, 700);
   /* Rebuild a finish card the moment it opens, before the browser paints it. Waiting for the 700 ms tick let the
      game's own card show first and then change in front of the player. Runs only while a finish card is up. */
   if (!onHub && window.MutationObserver){ let busy = false;
     const mo = new MutationObserver(() => { if (busy) return;
       if (!document.querySelector('#mWin.on,.kaRevM,.doneOverlay:not([hidden]),#done:not([hidden])') && !(revAt && Date.now() - revAt < 4000)) return;
-      busy = true; try { revCard(); tryNext(); fin(); verdicts(); groups(); } catch(e){} mo.takeRecords(); busy = false; });
+      busy = true; try { revCard(); tryNext(); fin(); verdicts(); groups(); bells(); } catch(e){} mo.takeRecords(); busy = false; });
     mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] }); }
 })();

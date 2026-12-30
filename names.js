@@ -123,12 +123,18 @@
   window.kaNameTaken = show;
   /* Every post to a table goes through here. If it is refused with "Name taken", ask for a new name and send the
      same post again with it, so the game sees one answer and carries on as normal. */
+  /* kachalping1: a finished challenge run (it carries vs = the link's code) tells the other people on that link, if they
+     turned alerts on. The server decides who hears and what it says, once per run. */
+  function chalPing(url, init){ var t = /\/rest\/v1\/(game_runs|split_runs|sticky_runs)(?:\?|$)/.exec(url); if (!t || !init || typeof init.body !== 'string') return;
+    var b; try { b = JSON.parse(init.body); } catch(e){ return; } if (!b || Array.isArray(b) || !b.vs || !b.code || !b.pid) return;
+    realFetch(cfg().url + '/functions/v1/vs-push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'chal', table: t[1], run: String(b.code), pid: String(b.pid) }) }).catch(function(){}); }
   window.fetch = function(input, init){
     var p = realFetch(input, init);
     try {
       var url = typeof input === 'string' ? input : (input && input.url) || '', m = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
       if (m === 'POST' && url.indexOf('/rest/v1/') > -1 && url.indexOf('/rpc/') < 0) {
         return p.then(function(r){
+          if (r.ok) { try { chalPing(url, init); } catch(e){} }
           if (!(r.status >= 400 && r.status < 500 && r.status !== 409)) return r;
           return r.clone().json().then(function(j){
             var msg = j && j.message || ''; if (msg.indexOf('Name taken') !== 0) return r;
