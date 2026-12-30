@@ -26,7 +26,8 @@
 
   // Games promo is one of the slides: shown first, then once per cycle
   var PROMO = "promo";
-  var promoLink = hero.querySelector(".hero-promo");
+  var promoBlock = hero.querySelector(".hero-content-promo");
+  var promoLink = promoBlock && promoBlock.querySelector("a[data-promo]");
   var promoSrc = (window.matchMedia && window.matchMedia("(max-width: 640px)").matches)
     ? "/images/hero-promo-games-mobile.jpg" : "/images/hero-promo-games.jpg";
   if (promoLink) images.unshift(PROMO);
@@ -36,7 +37,12 @@
   function applyPromo(src) {
     var on = src === PROMO;
     hero.classList.toggle("show-promo", on);
-    if (promoLink) promoLink.tabIndex = on ? 0 : -1;
+    if (promoBlock) {
+      promoBlock.setAttribute("aria-hidden", on ? "false" : "true");
+      var as = promoBlock.querySelectorAll("a"); for (var k = 0; k < as.length; k++) as[k].tabIndex = on ? 0 : -1;
+      var art = hero.querySelector(".hero-content-art");
+      if (art) art.setAttribute("aria-hidden", on ? "true" : "false");
+    }
     if (on && window.kiwiPromoView) window.kiwiPromoView(promoLink);
   }
 

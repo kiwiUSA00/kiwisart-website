@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261230b">
+<link rel="stylesheet" href="/css/style.css?v=20261230c">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VX9PJ92T7J"></script>
 <script>
@@ -81,8 +81,16 @@
 </header>
 <main id="main">
   <section class="hero">
-    <a class="hero-promo" href="https://kiwisgames.com/?utm_source=kiwisart&amp;utm_medium=hero&amp;utm_campaign=home_hero_games" data-promo="kiwis_games_hero" data-promo-location="home_hero" data-promo-manual="1" rel="noopener" aria-label="Kiwi's Art Games: free daily puzzles and 3D sports games, no sign-up. Play free at kiwisgames.com"></a>
-    <div class="hero-content">
+    <div class="hero-content hero-content-promo" aria-hidden="true">
+      <div class="eyebrow">New puzzles every day</div>
+      <h2 class="hero-h">Kiwi’s Art Games</h2>
+      <p class="hero-sub">Free daily puzzles and 3D sports games. No sign-up, just play.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://kiwisgames.com/?utm_source=kiwisart&amp;utm_medium=hero&amp;utm_campaign=home_hero_games" data-promo="kiwis_games_hero" data-promo-location="home_hero" data-promo-manual="1" rel="noopener" tabindex="-1">Play free</a>
+        <a class="btn btn-ghost" href="/games/" data-promo="kiwis_games_hero" data-promo-location="home_hero_all_games" data-promo-manual="1" tabindex="-1">See all games</a>
+      </div>
+    </div>
+    <div class="hero-content hero-content-art">
       <div class="eyebrow">Welcome</div>
       <h1>Vibrant Art Inspired by Nature</h1>
       <p class="hero-sub">Original paintings in oil and mixed media — exploring dynamic color, bold texture, and scenes from the natural world through a unique, unexpected perspective.</p>
@@ -226,8 +234,8 @@
   </div>
 </footer>
 <script src="/js/nav.js"></script>
-<script src="/js/promo-track.js?v=20261230b" defer></script>
-<script src="/js/hero.js?v=20261230b"></script>
+<script src="/js/promo-track.js?v=20261230c" defer></script>
+<script src="/js/hero.js?v=20261230c"></script>
 <script src="/js/lightbox.js"></script>
 <script>
   (function() {

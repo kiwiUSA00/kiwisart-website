@@ -1050,10 +1050,12 @@ h1 .badge-sold { font-size: 0.8rem; padding: 4px 10px; }
 .promo-banner:hover, .promo-banner:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.16); }
 .promo-banner img { display: block; width: 100%; height: auto; }
 
-/* Homepage hero: games promo is one of the rotating slides */
-.hero-promo { position: absolute; inset: 0; z-index: 3; display: block; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
-.hero.show-promo .hero-promo { opacity: 1; pointer-events: auto; }
-.hero.show-promo::after, .hero.show-promo .hero-content { opacity: 0; pointer-events: none; }
-.hero::after, .hero-content { transition: opacity .6s ease; }
-.hero-promo:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+/* Homepage hero: games promo is one of the rotating slides, same look as the painting slides */
+.hero-content-promo { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.hero-content-art { transition: opacity .6s ease; }
+.hero-h { font-size: clamp(2.2rem, 5vw, 3.4rem); color: #fff; max-width: 720px; }
+.hero.show-promo .hero-content-promo { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity .6s ease; }
+.hero.show-promo .hero-content-art { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .hero { min-height: 640px; } }
+.hero::after { transition: opacity .6s ease; }
+.hero.show-promo::after { opacity: .6; }
