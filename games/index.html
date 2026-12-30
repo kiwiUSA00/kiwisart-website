@@ -2301,10 +2301,10 @@ const HID='ka-ch-hidden';let hidden=(()=>{const h=get(HID);return Array.isArray(
 const hkey=it=>it.g+':'+it.code+':'+it.day;const setHid=()=>{try{localStorage.setItem(HID,JSON.stringify(hidden.slice(-120)));}catch(e){}};
 const shown=()=>items.filter(it=>!hidden.includes(hkey(it)));
 const card=g=>document.querySelector('a.game.'+g);
-const title=g=>{const c=card(g);return c?c.querySelector('h2').textContent:g;};
+const title=g=>{const c=card(g),h=c&&c.querySelector('h3,h2');return h?h.textContent:g;};
 const lvName=it=>it.g==='slide'?'Daily':it.g==='sticky'?STK[it.lv]:LVT[it.lv];
 const when=d=>d===DAY?'Today':d===DAY-1?'Yesterday':(DAY-d)+' days ago';
-const art=g=>{const c=card(g);if(!c)return '';const f=c.querySelector('.art').cloneNode(true);f.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));f.removeAttribute('style');f.className='art chart';return f.outerHTML;};
+const art=g=>{const c=card(g),a0=c&&c.querySelector('.art');if(!a0)return '';const f=a0.cloneNode(true);f.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));f.removeAttribute('style');f.className='art chart';return f.outerHTML;};
 const res={};
 function line(it){const rows=(res[it.t]||[]).filter(r=>r.vs===it.code);if(it.hostRow&&it.hostRow.secs!=null)rows.push(it.hostRow);
   const mine=r=>(it.mine&&r.code===it.mine)||(!it.mine&&me&&r.name===me&&!(it.hostRow&&r===it.hostRow));
@@ -2323,8 +2323,8 @@ let only='';
 function draw(){if(!list||!document.body.contains(list))return;const S0=shown(),L0=only?S0.filter(i=>i.g===only):S0;
   const L=L0.map(it=>[it,line(it)]).sort((a,b)=>(a[1].c==='stale')-(b[1].c==='stale')).map(x=>x[0]);
   const fl=document.getElementById('chFl');if(fl)fl.innerHTML=only?'<span>Only '+esc(title(only))+'</span><button type="button" id="chAll">Show all games</button>':'';const ab=document.getElementById('chAll');if(ab)ab.onclick=()=>{only='';draw();};
-  list.innerHTML=L.length?'':'<p class="chnone">No challenges in the last 7 days'+(only?' for '+esc(title(only)):'')+'.<br>Open any game and tap <b>🎯 Challenge a friend</b>.</p>';list.innerHTML+=L.slice(0,30).map(it=>{const l=line(it),c=card(it.g);
-  return `<div class="chwrap"><a class="chrow ${l.c}" href="${c?c.getAttribute('href'):'/'+it.g+'/'}">${art(it.g)}<span class="chtx"><b>${esc(title(it.g))} · ${esc(lvName(it))}${it.race?' race':''}${it.host?'':' with '+esc(it.name||'a friend')}</b><small>${l.t}</small><i>${when(it.day)}</i></span><span class="chgo">›</span></a><button class="chx" type="button" data-k="${esc(hkey(it))}" aria-label="Remove this challenge from the list">✕</button></div>`;}).join('');
+  list.innerHTML=L.length?'':'<p class="chnone">No challenges in the last 7 days'+(only?' for '+esc(title(only)):'')+'.<br>Open any game and tap <b>🎯 Challenge a friend</b>.</p>';list.innerHTML+=L.slice(0,30).map(it=>{try{const l=line(it),c=card(it.g);
+  return `<div class="chwrap"><a class="chrow ${l.c}" href="${c?c.getAttribute('href'):'/'+it.g+'/'}">${art(it.g)}<span class="chtx"><b>${esc(title(it.g))} · ${esc(lvName(it))}${it.race?' race':''}${it.host?'':' with '+esc(it.name||'a friend')}</b><small>${l.t}</small><i>${when(it.day)}</i></span><span class="chgo">›</span></a><button class="chx" type="button" data-k="${esc(hkey(it))}" aria-label="Remove this challenge from the list">✕</button></div>`;}catch(e){return '';}}).join('');
   list.querySelectorAll('.chx').forEach(b=>b.onclick=e=>{e.preventDefault();const k=b.dataset.k;hidden.push(k);setHid();draw();undo(k);});}
 /* a few seconds to change your mind */
 function undo(k){let u=document.getElementById('chUndo');if(u)u.remove();u=document.createElement('div');u.id='chUndo';u.className='chundo';u.setAttribute('role','status');
@@ -2340,7 +2340,7 @@ function open(g){only=(g&&MAP[g]!==undefined)||g==='tally'||g==='split'||g==='st
   const y=document.getElementById('kaYou');if(y)y.remove();
   const m=document.createElement('div');m.id='kaChal';m.className='kaYou chsub';
   m.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="kaChalT"><div class="hd"><button class="bk" type="button" aria-label="Back to You">‹</button><div><b id="kaChalT">🎯 Your challenges</b><small>Races and challenges from the last 7 days</small></div><button class="x" type="button" aria-label="Close">✕</button></div><div class="chfl" id="chFl"></div><div class="chlist" id="chalList"></div>'+(items.length?'<p class="chft">Send a new one from any game’s home screen: tap 🎯 Challenge a friend.</p>':'')+'</div>';
-  document.body.appendChild(m);document.body.style.overflow='hidden';list=document.getElementById('chalList');draw();document.documentElement.classList.remove('kaboot');
+  document.body.appendChild(m);document.body.style.overflow='hidden';list=document.getElementById('chalList');try{draw();}catch(e){list.innerHTML='<p class="chnone">Could not load your challenges. Close and try again.</p>';}document.documentElement.classList.remove('kaboot');
   const close=()=>{m.remove();document.body.style.overflow='';if(/^#challenges/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);};
   m.addEventListener('click',e=>{if(e.target.closest('.bk')){close();if(window.kaOpenYou)window.kaOpenYou();return;}if(e.target===m||e.target.closest('.x'))close();});
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});}
