@@ -1043,3 +1043,9 @@ h1 .badge-sold { font-size: 0.8rem; padding: 4px 10px; }
   }
   .main-nav .sub li { border-top: 1px solid var(--line); }
 }
+
+/* promo banner */
+.promo-banner-section { padding: 28px 0 8px; }
+.promo-banner { display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.12); transition: transform .15s ease, box-shadow .15s ease; }
+.promo-banner:hover, .promo-banner:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+.promo-banner img { display: block; width: 100%; height: auto; }
