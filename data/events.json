@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:44:29.750Z",
+ "updated": "2026-12-30T06:41:34.922Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -32,42 +32,6 @@
    ],
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS17360_PPA-NYC-Mulchfest-370.jpg",
    "url": "https://www.prospectpark.org/event/holiday-tree-drop-off-in-prospect-park-4/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025477-1798534800-1798545000@www.prospectpark.org",
-   "title": "Winter Holiday Clinic",
-   "start": "2026-12-29T09:00:00",
-   "end": "2026-12-29T11:50:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Make the most of your winter break with four days of skating, skill-building, and fun at the LeFrak Center at Lakeside in Prospect Park! Our Winter Holiday Break Clinic is a great opportunity for skaters to develop their…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2023/01/RS4916_photo353.jpg",
-   "url": "https://www.prospectpark.org/event/winter-holiday-clinic/2026-12-29/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025499-1798549200-1798560000@www.prospectpark.org",
-   "title": "Holiday Week Adult & Youth Tennis Programs",
-   "start": "2026-12-29T13:00:00",
-   "end": "2026-12-29T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Warm up on the courts this holiday season at the Prospect Park Tennis Center! During holiday week, the Tennis Center offers intensive group instruction for adults and children of all levels of experience. Our…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Tennis"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2025/04/RS10576_PP-Tennis-Center-155-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/holiday-week-adult-youth-tennis-programs/2026-12-29/",
    "source": "ppa",
    "canceled": false
   },
