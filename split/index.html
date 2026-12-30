@@ -1086,6 +1086,7 @@ function duelLine(){
 async function raceFill(){ if (!S || !S.done || !S.race || S.done.revealed) return; const rows = await raceRows(S.race.code, true), el = $('raceLine'); if (el) el.innerHTML = '🎯 ' + raceTxt(S.race, rows, S.run && S.run.code); }
 async function duelReplies(){
   raceFill();
+  /* group1 */ try { const w0 = $('duelWrap'); if (w0 && S && S.done && !S.done.revealed) w0._grp = { t:'split_runs', g:'', code: () => S.vs || (S.run && S.run.code) || null, run: () => S.run && S.run.code, fmt: x => fmt(x.secs) }; } catch(e){}
   const w = $('duelWrap'); if (!w || !S || !S.run || !S.run.code || !lbOn()) return;
   try {
     const rows = await getRuns('select=name,secs&vs=eq.' + S.run.code + '&order=created_at.asc&limit=20');

@@ -2052,6 +2052,7 @@ function kDuel(A){
   function card(){const c=A.cur(),h=A.cardHost();if(!c||!h||(c.st!=='done'&&c.st!=='rev'))return;let el=$('duCard');
     if(!el||!h.parent.contains(el)){if(el)el.remove();el=document.createElement('div');el.id='duCard';el.className='ducard';h.parent.insertBefore(el,h.before||null);}
     const res=result(c);el.innerHTML=(res?`<p class="res">${res}</p>`:'')+(A.on()&&c.st==='done'?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duReplies"></div>':'');
+  /* group1 */try{const gd=getD(c.lv),gl=c.lv;el._grp={t:T,g:G,code:()=>gd?gd.code:ls.get(key(gl,'run'),null),run:()=>ls.get(key(gl,'run'),null),fmt:x=>fmt(x.secs)+(x.hints?' · '+H(x.hints):'')};}catch(e){}
     const b=$('bDuel');if(b)b.onclick=share;replies(c);
     const n=A.getName();if(n&&c.st==='done'&&!busyUp&&!ls.get(key(c.lv,'run'),null)){busyUp=true;upload(n).then(x=>{busyUp=false;if(x)replies(c);const d=getD(c.lv);if(x&&d&&d.race)stand(d.code,true).then(()=>{card();race();});});}}
   let inc=null;

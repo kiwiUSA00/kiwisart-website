@@ -339,13 +339,64 @@
     document.querySelectorAll('.ducard .res,.ducard .rep,.duelres,#raceLine').forEach(el => { const v = vdOf(el.textContent), sm = !!el.closest('#duReplies');
       [['kaWon','won'],['kaLost','lost'],['kaTie','tie']].forEach(x => { const on = v === x[1]; if (el.classList.contains(x[0]) !== on) el.classList.toggle(x[0], on); });
       if (el.classList.contains('kaVsm') !== (sm && !!v)) el.classList.toggle('kaVsm', sm && !!v); }); }
-  function tick(){ morePill(); revCard(); tryNext(); fin(); resPill(); acctButton(); samIcons(); verdicts(); }
+  /* kagroup1: one challenge link sent to several people is a group challenge. Each kit marks its result card with
+     el._grp = {t: runs table, g: game, code(): the link's code, run(): my run code, fmt(row), key?(row)}; with three or
+     more players this draws who is in front, where you rank and the full standings. */
+  const GRP = { U: 'https://azdlmhgpjdasrcuoboia.supabase.co/rest/v1/', K: 'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv', c: {}, open: {} };
+  const gEsc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const gOrd = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  function gKey(r){ return [r.balls != null ? r.balls : r.putts != null ? r.putts : 0, r.secs != null ? +r.secs : 9e9, r.hints || 0]; }
+  function gCmp(key){ return (a, b) => { const x = key(a), y = key(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; }; }
+  function gLoad(g, code, my){ const c = GRP.c[code], age = c ? Date.now() - c.at : 0;
+    /* my own result is posted a moment after the card opens: look again every few seconds until it shows up */
+    const waitMe = c && my && c.rows && !c.rows.some(r => r.code === my) && (c.tries || 0) < 8;
+    if (c && (c.busy || (waitMe ? age < 3500 : age < 30000))) return;
+    GRP.c[code] = { at: Date.now(), busy: 1, rows: c ? c.rows : null, tries: waitMe ? (c.tries || 0) + 1 : 0 };
+    const sel = g.t === 'sticky_runs' ? 'code,name,balls,secs,tl,vs' : g.t === 'split_runs' ? 'code,name,secs,hints,vs' : 'code,name,secs,hints,putts,vs';
+    const q = encodeURIComponent(code);
+    fetch(GRP.U + g.t + '?select=' + sel + (g.t === 'game_runs' && g.g ? '&game=eq.' + encodeURIComponent(g.g) : '') + '&or=(vs.eq.' + q + ',code.eq.' + q + ')&limit=60', { headers: { apikey: GRP.K, Authorization: 'Bearer ' + GRP.K } })
+      .then(r => r.ok ? r.json() : null).then(j => { const t = GRP.c[code].tries; GRP.c[code] = { at: Date.now(), rows: Array.isArray(j) ? j : (c ? c.rows : null), tries: t }; groups(); })
+      .catch(() => { const t = GRP.c[code].tries; GRP.c[code] = { at: Date.now(), rows: c ? c.rows : null, tries: t }; }); }
+  function gDraw(el, g, code, rows){ const old = el.querySelector(':scope > .kaGrp');
+    const seen = {}; rows = (rows || []).filter(r => r && r.code && !seen[r.code] && (seen[r.code] = 1));
+    if (rows.length < 3){ if (old) old.remove(); el.classList.remove('kaGrpOn'); return; }
+    const key = g.key || gKey, cmp = gCmp(key), all = rows.slice().sort(cmp), my = (() => { try { return g.run ? g.run() : null; } catch(e){ return null; } })();
+    const rank = r => 1 + all.filter(x => cmp(x, r) < 0).length, me = all.find(r => my && r.code === my), n = all.length, lead = all[0];
+    const sc = r => { try { const v = String(g.fmt ? g.fmt(r) : ''); return /null|undefined|NaN/.test(v) ? '' : v; } catch(e){ return ''; } };
+    const mr = me ? rank(me) : 0, tied = me ? all.filter(x => cmp(x, me) === 0).length > 1 : false;
+    const head = me ? (mr === 1 ? (tied ? '🏆 You’re tied for 1st of ' + n : '🏆 You’re 1st of ' + n) : 'You’re ' + (tied ? 'tied ' : '') + gOrd(mr) + ' of ' + n) : n + ' players so far';
+    const sub = me && mr === 1 ? 'You’re in front. It stays open until midnight.' : '🏆 ' + gEsc(lead.name) + ' is in front' + (sc(lead) ? ' with ' + gEsc(sc(lead)) : '') + '.';
+    const full = !!GRP.open[code], top = full ? all : all.slice(0, 3), show = top.slice(); if (!full && me && !top.includes(me)) show.push(me);
+    const li = r => '<li class="' + (r === me ? 'me' : '') + '"><span>' + rank(r) + '</span><b>' + (r === me ? 'You' : gEsc(r.name)) + '</b><i>' + gEsc(sc(r)) + '</i></li>';
+    const html = '<p class="kaGrpH">👥 Group challenge · ' + n + ' players</p><p class="kaGrpV ' + (me ? (mr === 1 ? 'won' : 'mid') : 'none') + '">' + head + '</p><p class="kaGrpS">' + sub + '</p><ol class="kaGrpL">' + show.map(li).join('') + '</ol>' +
+      (n > show.length || full ? '<button type="button" class="kaGrpB">' + (full ? 'Show fewer' : 'See all ' + n) + '</button>' : '');
+    let b = old; if (!b){ b = document.createElement('div'); b.className = 'kaGrp'; el.insertBefore(b, el.firstChild); }
+    if (b._h !== html){ b._h = html; b.innerHTML = html; const t = b.querySelector('.kaGrpB'); if (t) t.onclick = e => { e.preventDefault(); e.stopPropagation(); GRP.open[code] = !GRP.open[code]; groups(); }; }
+    if (b !== el.firstChild) el.insertBefore(b, el.firstChild);
+    el.classList.add('kaGrpOn'); }
+  function groups(){ if (onHub) return;
+    document.querySelectorAll('.ducard,#duelWrap,.skduelc').forEach(el => { const g = el._grp; if (!g) return; let code = null; try { code = typeof g.code === 'function' ? g.code() : g.code; } catch(e){}
+      if (!code || !/^[A-Za-z0-9]{6,16}$/.test(code)){ const o = el.querySelector(':scope > .kaGrp'); if (o) o.remove(); el.classList.remove('kaGrpOn'); return; }
+      let my = null; try { my = g.run ? g.run() : null; } catch(e){} gLoad(g, code, typeof my === 'string' && my.length >= 6 ? my : null); const c = GRP.c[code]; if (c && c.rows) gDraw(el, g, code, c.rows); });
+    const rl = document.getElementById('raceLine'), dw = document.getElementById('duelWrap'); if (rl) rl.classList.toggle('kaGrpHide', !!(dw && dw.classList.contains('kaGrpOn'))); }
+  (function(){ const st = document.createElement('style'); st.textContent =
+    '.kaGrp{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;margin:8px 0;padding:10px 12px;border-radius:16px;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);text-align:left;font-family:var(--body,system-ui,sans-serif)}' +
+    '.kaGrp p{margin:0}.kaGrpH{font:800 .68rem/1.2 var(--body,system-ui,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--mute,#666)}' +
+    '.kaGrpV{margin:5px 0 2px!important;padding:8px 10px;border-radius:12px;font:900 1.12rem/1.15 var(--body,system-ui,sans-serif);color:#fff;background:#475569;text-align:center}.kaGrpV.won{background:#15803d}.kaGrpV.mid{background:#b45309}' +
+    '.kaGrpS{font:600 .8rem/1.3 var(--body,system-ui,sans-serif);color:var(--mute,#666);text-align:center}' +
+    '.kaGrpL{list-style:none;margin:6px 0 0;padding:0;min-width:0}.kaGrpL li{min-width:0;display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:9px;font:700 .86rem/1.2 var(--body,system-ui,sans-serif)}' +
+    '.kaGrpL li.me{background:#ffd23f;color:#141414}.kaGrpL span{flex:none;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-size:.72rem}' +
+    '.kaGrpL b{flex:1 1 0;width:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}.kaGrpL i{flex:0 1 auto;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:700;opacity:.85}' +
+    '.kaGrpB{display:block;margin:6px auto 0;padding:5px 12px;border-radius:999px;border:2px solid #141414;background:transparent;color:inherit;font:800 .78rem var(--body,system-ui,sans-serif);cursor:pointer}' +
+    '.kaGrpOn>.res,.kaGrpOn>.rep,.kaGrpOn>#duReplies,.kaGrpOn>#duelReplies,.kaGrpOn>.duelres,.kaGrpOn>.duelhd,.kaGrpHide{display:none!important}';
+    document.head.appendChild(st); })();
+  function tick(){ morePill(); revCard(); tryNext(); fin(); resPill(); acctButton(); samIcons(); verdicts(); groups(); }
   tick(); setInterval(tick, 700);
   /* Rebuild a finish card the moment it opens, before the browser paints it. Waiting for the 700 ms tick let the
      game's own card show first and then change in front of the player. Runs only while a finish card is up. */
   if (!onHub && window.MutationObserver){ let busy = false;
     const mo = new MutationObserver(() => { if (busy) return;
       if (!document.querySelector('#mWin.on,.kaRevM,.doneOverlay:not([hidden]),#done:not([hidden])') && !(revAt && Date.now() - revAt < 4000)) return;
-      busy = true; try { revCard(); tryNext(); fin(); verdicts(); } catch(e){} mo.takeRecords(); busy = false; });
+      busy = true; try { revCard(); tryNext(); fin(); verdicts(); groups(); } catch(e){} mo.takeRecords(); busy = false; });
     mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] }); }
 })();

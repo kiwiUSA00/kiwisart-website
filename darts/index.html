@@ -647,6 +647,7 @@ function scCard(o){let c=$('scCard');if(c)c.remove();if(SC_OFF()||!o||!o.canPost
   const at=$('wNote')||$('gp');if(!at)return;c=document.createElement('div');c.id='scCard';c.className='ducard';if(at.id==='gp')at.before(c);else at.after(c);const d=scGet(lv);
   if(!d){c.innerHTML='<button class="btn" type="button">🎯 Challenge a friend to beat this</button>';c.querySelector('button').onclick=()=>scSend(lv).then(()=>{if(END===o&&$('scCard')===c)scCard(o);});return;}
   c.innerHTML='<p class="res">🎯 '+esc(scLT(lv))+' race'+(d.host?'':' with '+esc(d.name))+'</p><p class="rep">…</p><button class="btn" type="button">Send the link again</button>';
+  /* group1 */c._grp={t:'game_runs',g:scG(),code:()=>d.code,run:()=>scRun(lv),fmt:x=>scFmt(x.putts,lv)};
   c.querySelector('button').onclick=()=>scSend(lv);
   const fill=()=>scStand(d.code,true).then(rows=>{if($('scCard')===c)c.querySelector('.rep').innerHTML=scTxt(lv,d,rows);});
   scUpload(lv).then(fill);}

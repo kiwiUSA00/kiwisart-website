@@ -1058,6 +1058,7 @@ async function pickGhost(){if(!S||S.balls.length||S.st!=='play')return;
 function duelCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S||S.prac)return;let c=$('skduel');if(!c){c=document.createElement('div');c.id='skduel';c.className='skduelc';m.insertBefore(c,m.querySelector('.acts'));}
   const rl=S.race?(S.st==='done'?(RC[S.race.code]?raceTxt(S.race,RC[S.race.code].rows,S.runCode):'Checking the race…'):'No win this time, so you’re out of the race.'):'';
   c.innerHTML=(S.duel?`<p class="res">${resultLine()}</p>`:'')+(rl?`<p class="res">🎯 ${rl}</p>`:'')+(lbOn()?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duelReplies"></div>':'');
+  /* group1 */try{c._grp={t:'sticky_runs',g:'',code:()=>S.race?S.race.code:(S.duel&&!S.duel.ghost?S.duel.code:S.runCode)||null,run:()=>S.runCode,fmt:x=>x.balls>S.fm.B?'No win':x.balls+(x.balls===1?' ball':' balls'),key:x=>[x.balls,runsOf(x.tl||''),+x.secs]};}catch(e){}
   const b=$('bDuel');if(b)b.onclick=duelShare;replies();}
 async function duelShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
   if(!getName())setName(name);const code=await uploadRun(name);if(!code){toast('Could not create the challenge right now');return;}

@@ -699,6 +699,7 @@ async function duPick(lv){if(!duOn())return false;
 function duCard(){const m=document.querySelector('#mWin .sheet');if(!m||!S)return;let c=$('duCard');
   if(!c){c=document.createElement('div');c.id='duCard';c.className='ducard';m.insertBefore(c,m.querySelector('.acts'));}
   const res=duResult();c.innerHTML=(res?`<p class="res">${res}</p>`:'')+(duOn()&&S.st==='done'?'<button class="btn" id="bDuel" type="button">🎯 Challenge a friend</button><div id="duReplies"></div>':'');
+  /* group1 */try{const gd=duGet(S.lv),gl=S.lv;c._grp={t:DU_T,g:DU_G,code:()=>gd?gd.code:ls.get(duKey(gl,'run'),null),run:()=>ls.get(duKey(gl,'run'),null),fmt:x=>duTgt(x)};}catch(e){}
   const b=$('bDuel');if(b)b.onclick=duShare;duReplies();}
 async function duShare(){let name=getName()||cleanName(($('nm')||{}).value||'');if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name){const n=$('nm');if(n&&n.offsetParent){toast('Type your name first');n.focus();}return;}
   if(!getName())setName(name);const code=await duUpload(name);if(!code){toast('Could not create the challenge right now');return;}
