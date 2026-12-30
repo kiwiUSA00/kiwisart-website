@@ -1,0 +1,227 @@
+mercury:Planets,Metals
+turkey:Countries,Birds
+china:Countries,Table items
+jordan:Countries,Rivers
+georgia:Countries,US states
+brazil:Countries,Nuts
+panama:Countries,Hats
+bass:Fish,Instruments
+sole:Fish,Body parts
+swift:Birds,Fast words
+kite:Birds,Toys
+rook:Birds,Chess pieces
+eagle:Birds,Golf words
+parrot:Birds,Pirate things
+bat:Spooky things,Flying things
+pumpkin:Vegetables,Spooky things
+orange:Fruits,Colors
+lime:Fruits,Colors
+plum:Fruits,Colors
+mandarin:Fruits,Languages
+date:Fruits,Time words
+pineapple:Fruits,Pizza toppings
+cherry:Fruits,Reds
+ruby:Gemstones,Reds
+violet:Flowers,Colors
+lavender:Herbs,Colors
+mint:Herbs,Ice cream flavors
+bay:Herbs,Landforms
+vanilla:Spices,Ice cream flavors
+pepper:Spices,Vegetables
+coffee:Hot drinks,Ice cream flavors
+squash:Vegetables,Sports
+cricket:Insects,Sports
+mouse:Small pets,Gadgets
+monitor:Reptiles,Gadgets
+turtle:Reptiles,Sea creatures
+sponge:Sea creatures,Cleaning things
+king:Chess pieces,Royalty
+queen:Chess pieces,Playing card words
+jack:Playing card words,Tools
+club:Playing card words,Golf words
+ace:Playing card words,Tennis words
+love:Tennis words,Feelings
+court:Tennis words,Courtroom words
+match:Tennis words,Fire words
+net:Tennis words,Internet words
+driver:Golf words,Jobs
+iron:Golf words,Metals
+wood:Golf words,Building materials
+green:Golf words,Colors
+tee:Golf words,Clothing
+bridge:Card games,Road things
+snap:Card games,Sounds
+poker:Card games,Fire words
+crown:Royalty,Hats
+ring:Jewelry,Sounds
+chain:Jewelry,Bike parts
+charm:Jewelry,Magic words
+bell:Bike parts,Winter holiday things
+pedal:Bike parts,Car parts
+pump:Bike parts,Footwear
+gear:Bike parts,Robot words
+horn:Car parts,Instruments
+trunk:Car parts,Tree parts
+bark:Tree parts,Sounds
+branch:Tree parts,Banking words
+root:Tree parts,Math words
+bulb:Flower parts,Lights
+bud:Flower parts,Friend words
+palm:Trees,Body parts
+plane:Trees,Vehicles
+walnut:Trees,Nuts
+chestnut:Trees,Nuts
+holly:Trees,Winter holiday things
+file:Tools,Office items
+bolt:Tools,Fast words
+ruler:School things,Royalty
+chalk:School things,Rocks
+study:School things,Rooms
+pen:School things,Farm places
+temple:Buildings,Face parts
+tower:Buildings,Castle parts
+chest:Furniture,Body parts
+bench:Furniture,Gym words
+calf:Body parts,Baby animals
+nail:Body parts,Tools
+heel:Body parts,Footwear
+foot:Body parts,Units
+drum:Instruments,Containers
+recorder:Instruments,Gadgets
+triangle:Instruments,Shapes
+star:Shapes,Space things
+cloud:Weather,Internet words
+wind:Weather,Energy sources
+coal:Energy sources,Rocks
+flint:Rocks,Fire words
+slate:Rocks,Building materials
+quartz:Rocks,Crystals
+steel:Metals,Building materials
+lead:Metals,Theater words
+nickel:Metals,Money words
+note:Money words,Paper things
+fine:Money words,Yes words
+vault:Banking words,Gym words
+bank:Banking words,Landforms
+cape:Landforms,Clothing
+basin:Landforms,Bathroom items
+delta:Landforms,Greek letters
+channel:Landforms,TV words
+judge:Jobs,Courtroom words
+nurse:Jobs,Hospital words
+coach:Jobs,Vehicles
+boxer:Jobs,Dog breeds
+captain:Ranks,Pirate things
+major:Ranks,Big words
+anchor:Ship parts,TV words
+funnel:Ship parts,Lab gear
+remote:TV words,Gadgets
+wings:Theater words,Plane parts
+cast:Theater words,Hospital words
+tail:Plane parts,Detective words
+bowl:Table items,Containers
+glass:Table items,Building materials
+fork:Garden tools,Road things
+hose:Garden tools,Clothing
+flat:Footwear,Homes
+mule:Footwear,Farm animals
+wellington:Footwear,World capitals
+plank:Gym words,Pirate things
+press:Gym words,Newspaper words
+crunch:Gym words,Sounds
+circuit:Gym words,Robot words
+pop:Soft drinks,Music styles
+swing:Music styles,Dances
+latin:Music styles,Languages
+tap:Dances,Bathroom items
+twist:Dances,Story words
+epic:Poem forms,Big words
+period:Punctuation,Time words
+colon:Punctuation,Organs
+dash:Punctuation,Fast words
+flash:Fast words,Lights
+cool:Cold words,Yes words
+right:Yes words,Directions
+article:Parts of speech,Newspaper words
+troll:Myth creatures,Internet words
+witch:Fairy tale folk,Spooky things
+clue:Puzzle words,Detective words
+case:Detective words,Containers
+jersey:Clothing,Fabrics
+polo:Clothing,Sports
+stocking:Clothing,Winter holiday things
+tie:Clothing,Things you tie
+top:Clothing,Toys
+felt:Fabrics,Art supplies
+canvas:Fabrics,Art supplies
+lace:Fabrics,Things you tie
+brush:Art supplies,Cleaning things
+polish:Cleaning things,Languages
+tart:Desserts,Tastes
+spicy:Tastes,Hot words
+blue:Cheeses,Feelings
+pi:Greek letters,Math words
+yard:Units,Farm places
+knot:Units,Things you tie
+field:Farm places,Football words
+lamb:Baby animals,Cuts and meats
+rib:Cuts and meats,Bones
+skull:Bones,Pirate things
+toast:Breakfast foods,Party things
+balloon:Party things,Flying things
+candle:Party things,Lights
+banner:Party things,Internet words
+web:Internet words,Spooky things
+chat:Internet words,Ways to talk
+drone:Flying things,Gadgets
+rocket:Flying things,Space things
+shuttle:Space things,Vehicles
+salmon:Fish,Colors
+pistachio:Nuts,Ice cream flavors
+strawberry:Berries,Ice cream flavors
+mushroom:Soups,Pizza toppings
+chicken:Soups,Farm animals
+olive:Pizza toppings,Colors
+mustard:Sauces,Colors
+tape:Gift wrap things,Office items
+beam:Lights,Building materials
+howl:Ways to laugh,Sounds
+march:Ways to walk,Seasons and months
+story:Bedtime things,Newspaper words
+flask:Lab gear,Containers
+mask:Hero words,Hospital words
+page:Book parts,Internet words
+count:Royalty,Math words
+pool:Things with balls,Water sports
+pointer:Dog breeds,Office items
+marble:Rocks,Building materials
+king:Chess pieces,Playing card words
+king:Royalty,Playing card words
+queen:Royalty,Playing card words
+queen:Royalty,Chess pieces
+diamond:Shapes,Playing card words
+diamond:Gemstones,Playing card words
+heart:Organs,Playing card words
+heart:Shapes,Playing card words
+spade:Garden tools,Playing card words
+club:Sandwich types,Playing card words
+castle:Buildings,Chess pieces
+bishop:Chess pieces,Jobs
+knight:Chess pieces,Fairy tale folk
+pilot:TV words,Jobs
+prince:Royalty,Fairy tale folk
+princess:Royalty,Fairy tale folk
+gold:Metals,Colors
+silver:Metals,Colors
+bronze:Metals,Colors
+copper:Metals,Colors
+rose:Flowers,Colors
+peach:Fruits,Colors
+lemon:Fruits,Colors
+cream:Colors,Ice cream flavors
+chocolate:Sweets,Ice cream flavors
+emerald:Gemstones,Colors
+jade:Gemstones,Colors
+amber:Gemstones,Colors
+pearl:Gemstones,Colors
+coral:Sea creatures,Colors
