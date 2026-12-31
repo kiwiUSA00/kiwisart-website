@@ -4,7 +4,7 @@
 const PK=(function(){
   function rng(s){s=(s>>>0)||7;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
   const GW=3.66,GH=2.44,BR=.11,MAXR=10;
-  const CFG={easy:{t:'Sunday league',wob:.3,reach:.95,learn:.25,tell:.9,acc:.5,you:1.35},medium:{t:'County cup',wob:.38,reach:1.05,learn:.4,tell:.8,acc:.62,you:1.22},hard:{t:'Pro',wob:.46,reach:1.15,learn:.55,tell:.7,acc:.74,you:1.1},insane:{t:'World final',wob:.54,reach:1.25,learn:.7,tell:.6,acc:.84,you:1.0}};
+  const CFG={easy:{t:'Sunday league',wob:.3,reach:.95,learn:.6,tell:.9,acc:.5,you:1.35},medium:{t:'County cup',wob:.38,reach:1.05,learn:.7,tell:.8,acc:.62,you:1.22},hard:{t:'Pro',wob:.46,reach:1.15,learn:.7,tell:.7,acc:.74,you:1.1},insane:{t:'World final',wob:.54,reach:1.25,learn:.7,tell:.6,acc:.84,you:1.0}};
   const NAMES=['Rovers','Athletic','United','Wanderers','City','Albion','Rangers','Harriers','Town','Corinthians'];
   /* the rival's kicks are fixed for the day: where each one goes, and whether the run-up tells the truth */
   function day(seed,lv){const C=CFG[lv],r=rng(seed*41+{easy:1,medium:2,hard:3,insane:4}[lv]);r();const name=NAMES[Math.floor(r()*NAMES.length)],fav=r()<.5?-1:1,g=()=>(r()+r()+r()+r()-2)*.87,kicks=[];
