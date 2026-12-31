@@ -2324,7 +2324,16 @@ function line(it){const rows=group(it);
   if(!my){if(it.done)return {t:'Your result is on its way…',c:''};if(res[it.t]&&it.day<=DAY-2&&!others.length)return {t:'No one joined',c:'stale'};return it.day===DAY?{t:'Your turn · '+(others.length?others.length+' already played':'nobody has played yet'),c:'turn'}:{t:'You didn’t play this one',c:''};}
   if(!others.length)return res[it.t]&&it.day<=DAY-2?{t:'No one joined',c:'stale'}:{t:'Your run is in. Waiting for '+opp+'.',c:'wait'};
   const all=rows.slice().sort(by),lead=all[0],won=mine(lead);
-  const pts=r=>r.putts!=null&&(it.g==='slide'||it.g==='slideduel')?(32000-r.putts)+' pts '+fmt(r.secs):r.putts!=null&&(it.g==='pin'||it.g==='pinround')?r.putts+' putt'+(r.putts===1?'':'s')+' '+fmt(r.secs):null;
+  /* chf1: what each game's stored challenge key means, so a row can show the real result (points, time, shots) and not just 1st / 2nd */
+  const nf=n=>Math.round(n).toLocaleString('en-US'),sg=m=>(m>0?'+':'')+m,ts=p=>(p/10).toFixed(1)+' s',CHF={archery:p=>Math.floor((1000-p)/10)+' pts',ballpark:p=>(150-p)+' pts',biathlon:p=>fmt(p),break:p=>p>=200?'not cleared':p+' shots',brick:ts,chain:p=>(1000-p)+' letters',
+    cipher:p=>p>=900?'gave up':p===0?'clean solve':p+' penalty',coil:p=>p<9000?ts(p):Math.round((9990-p)/10)+' apples',crossing:ts,crowns:p=>fmt(Math.round(p/10)),darts:p=>p>=200?'not finished':p+' darts',deal:p=>'cleared '+(9-Math.floor(p/3000)),
+    drift:p=>{if(p>=99000)return 'no lap';const t=p/100,m=Math.floor(t/60),x=t-m*60;return (m?m+':':'')+(m&&x<10?'0':'')+x.toFixed(2);},globe:p=>nf(5000-p)+' pts',hive:p=>(30000-p)+' pts',hoops:p=>(100-p)+' pts',jam:p=>p+' moves',knight:p=>p+' moves',labyrinth:ts,
+    merge:p=>nf(30000-p)+' pts',outlier:p=>(60-p)+' pts',penalty:p=>{const d=Math.floor((500-p)/20),gf=(500-p)-20*d;return gf+'–'+(gf-d);},pinball:p=>nf((30000-p)*20),plink:p=>(5000-p)+' pts',puck:p=>p<9000?ts(p):Math.round((9990-p)/10)+' goals',
+    pyramid:p=>p>=100?Math.floor(p/100)+' left':'cleared',ramp:p=>(3000-p)+' pts',shove:p=>sg((400-p)/10),siege:p=>(1000-p)+' pts',skeet:p=>(100-p)+' hits',skijump:p=>((5000-p)/10).toFixed(1)+' pts',slugger:p=>(20000-p)+' ft',sow:p=>sg((400-p)/5),
+    spare:(p,lv)=>{const n={easy:5,medium:6,hard:6,insane:7}[lv]||6;return (n-p)+' of '+n;},stackem:p=>((1000-p)/10).toFixed(1)+' ft',sweep:p=>fmt(Math.round(p/10)),tiles:p=>fmt(Math.round(p/10)),timeline:p=>(110-p)+' pts',toss:p=>sg((400-p)/10),wordfall:p=>nf(30000-p)+' pts',
+    bowls:p=>(8-p)+' pts',stones:p=>(8-p)+' pts',zilch:p=>nf(20000-p)+' pts',hop:p=>p+' moves',slalom:p=>p+' s'};
+  const chf=r=>{const f=r.putts!=null&&CHF[it.g];if(!f)return null;try{return f(+r.putts,it.lv);}catch(e){return null;}};
+  const pts=r=>chf(r)||(r.putts!=null&&(it.g==='slide'||it.g==='slideduel')?(32000-r.putts)+' pts '+fmt(r.secs):r.putts!=null&&(it.g==='pin'||it.g==='pinround')?r.putts+' putt'+(r.putts===1?'':'s')+' '+fmt(r.secs):null);
   const list=all.slice(0,3).map((r,i)=>(mine(r)?'You':esc(r.name))+' '+(pts(r)||(score?['1st','2nd','3rd'][i]:fmt(r.secs)))).join(' · ');
   if(all.length>=3){const rk=r=>1+all.filter(x=>by(x,r)<0).length,mr=rk(my),live=it.day===DAY,n=all.length;
     const sc=r=>pts(r)||(r.balls!=null?r.balls+' balls':r.putts!=null?'':fmt(r.secs));

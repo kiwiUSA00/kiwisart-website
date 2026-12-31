@@ -692,6 +692,8 @@ function finishRun(){const s=run,sc=SL.score(s),t=SL.touches(s),m=SL.misses(s);c
   const parts=`${s.t.toFixed(1)} s${t?` + ${t*SL.TOUCH} s touches`:''}${m?` + ${m*SL.MISS} s missed`:''}`;
   if(w==='watch'){$('pnote').innerHTML=`<b>The pro run: ${sc} s.</b> ${parts}.`;updateUI();return;}
   if(practice||S.st!=='play'){$('pnote').innerHTML=`<b>Practice: ${sc} s</b> (${parts}).${S.res?` Your run today: ${S.res.score} s.`:''} Par ${S.p.par} s.`;updateUI();return;}
+  /* a run that misses more than half the gates does not count: drifting down the river used to post a finished run (Dec 31 2026) */
+  if(m>NG()/2){$('pnote').innerHTML=`<b>Did not finish:</b> ${m} of ${NG()} gates missed. That run doesn’t count. Go again.`;updateUI();return;}
   const lg=[];for(const [k,a] of runLog)lg.push(k,'plr'.indexOf(a));S.res={score:sc,t:+s.t.toFixed(1),tch:t,mis:m,n:s.n,log:lg};save();
   $('pnote').innerHTML=`<b>🏁 ${sc} s</b> (${parts}). Par ${S.p.par} s.`;updateUI();busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},1100);}
 /* ---------- camera, boat and scenery updates ---------- */

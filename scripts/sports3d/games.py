@@ -173,7 +173,7 @@ GAMES['puck'] = dict(dir='puck', path='puck/', name='Puck', img='puck.jpg?v=1', 
     bar=bar('<div class="meter"><b id="gYou">0</b><span>You</span></div><div class="meter"><b id="gNeed">0</b><span id="gRiv">Rival</span></div><div class="meter"><b id="gTar">0</b><span>First to</span></div>'),
     overlay='', ctl='<p class="prcond">Drag your red mallet. It stays in your half.</p>',
     howtitle='Guard and smash',
-    steps=[('👆', '<b>Drag</b> your red mallet anywhere in your half of the table'), ('🥅', 'Knock the puck into the <b>far goal</b>. Keep it out of yours'), ('💥', 'The faster your mallet is moving when it meets the puck, the <b>harder the shot</b>'), ('🏁', '<b>First to the target</b> wins. A quicker win ranks higher')],
+    steps=[('👆', '<b>Drag</b> your red mallet anywhere in your half of the table'), ('🥅', 'Knock the puck into the <b>far goal</b>. Keep it out of yours. Send it back within <b>7 seconds</b> or your rival gets the point'), ('💥', 'The faster your mallet is moving when it meets the puck, the <b>harder the shot</b>'), ('🏁', '<b>First to the target</b> wins. A quicker win ranks higher')],
     chips=['Bank shots off the side rails beat a set keeper', 'Stay between the puck and your goal', 'The rival gets quicker on harder levels', 'A stuck puck gets nudged'])
 
 GAMES['crossing'] = dict(dir='crossing', path='crossing/', name='Crossing', img='crossing.jpg?v=1', kind='Free Daily Road-Crossing Game in 3D',

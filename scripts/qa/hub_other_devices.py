@@ -10,7 +10,7 @@ MINE=[{'t':'game_runs','game':'herd','day':DAY,'level':'hard','code':'MYRUN001',
  {'t':'game_runs','game':'crossing','day':DAY,'level':'easy','code':'MYRUN004','vs':None,'race':False,'host':False},
  {'t':'split_runs','game':'split','day':DAY,'level':'easy','code':'MYRUN005','vs':'SPLRACE1','race':True,'host':False}]
 RUNS={'game_runs':[{'code':'HOSTRUN1','name':'Jen','secs':80,'hints':0,'putts':None,'vs':None},{'code':'MYRUN001','name':'Troy','secs':60,'hints':0,'putts':None,'vs':'HOSTRUN1'},
-  {'code':'MYRUN002','name':'Troy','secs':90,'hints':0,'putts':None,'vs':'RACE0001'},{'code':'R2','name':'PBT','secs':70,'hints':0,'putts':None,'vs':'RACE0001'},{'code':'R3','name':'Jen','secs':95,'hints':0,'putts':None,'vs':'RACE0001'},
+  {'code':'MYRUN002','name':'Troy','secs':90,'hints':0,'putts':30,'vs':'RACE0001'},{'code':'R2','name':'PBT','secs':70,'hints':0,'putts':24,'vs':'RACE0001'},{'code':'R3','name':'Jen','secs':95,'hints':0,'putts':41,'vs':'RACE0001'},
   {'code':'MYRUN003','name':'Troy','secs':50,'hints':0,'putts':None,'vs':None},{'code':'F1','name':'Jen','secs':40,'hints':0,'putts':None,'vs':'MYRUN003'},
   {'code':'MYRUN004','name':'Troy','secs':50,'hints':0,'putts':None,'vs':None}],
  'split_runs':[{'code':'MYRUN005','name':'Troy','secs':30,'hints':0,'vs':'SPLRACE1'},{'code':'S2','name':'PBT','secs':45,'hints':0,'vs':'SPLRACE1'}],'sticky_runs':[]}
@@ -32,7 +32,9 @@ async def run(br,vp,mine,pid=True):
         return await route.abort()
     await c.route('**/*',rt);p=await c.new_page();p.on('pageerror',lambda e:errs.append(str(e)[:150]))
     await p.goto('https://kiwisart.com/games/#challenges',wait_until='load');await p.wait_for_timeout(2500)
-    rows=await p.evaluate("[...document.querySelectorAll('#kaChal .chrow')].map(r=>r.innerText.replace(/\\s+/g,' ').trim().slice(0,110))")
+    await p.evaluate("document.querySelectorAll('#kaChal .chgb').forEach(b=>b.click())");await p.wait_for_timeout(300)
+    grp=await p.evaluate("[...document.querySelectorAll('#kaChal .chgl')].map(r=>r.innerText.replace(/\s+/g,' ').trim())");print('   standings',grp)
+    rows=await p.evaluate("[...document.querySelectorAll('#kaChal .chrow')].map(r=>r.innerText.replace(/\\s+/g,' ').trim().slice(0,200))")
     wide=await p.evaluate("document.documentElement.scrollWidth-innerWidth");await c.close();return rows,errs,wide
 async def main():
     bad=0

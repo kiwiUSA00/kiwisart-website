@@ -454,6 +454,8 @@ function tap(i){if(!S||S.st!=='play'||S.phase!=='find'||S.peek||busy)return;
   if(S.p.c.includes(i)){S.found.push(i);save();render();updateUI();
     if(S.found.length===S.p.c.length){busy=true;setTimeout(()=>{busy=false;if(S&&S.st==='play')solved();},450);}else toast('Spotted one');return;}
   S.miss++;S.bruises++;save();$('gTime').textContent=fmt(S.secs+S.bruises*PENALTY);
+  /* wrong taps are limited: tapping every square used to finish any level (Dec 31 2026) */
+  {const cap=S.p.c.length*2+2,left=cap-S.miss;if(left<=0){pause();S.mine=typeof snapMine==='function'?snapMine():null;S.viewMine=false;S.st='rev';doReveal();save();build();updateUI();toast('Too many wrong taps. The changes are shown.');return;}if(left<=2)toast(left+' wrong tap'+(left===1?'':'s')+' left');}
   const b=document.querySelector('#grid .sn[data-i="'+i+'"]');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
   say('Nothing changed there. +'+PENALTY+' seconds.',1500,'warn');}
 function doHint(){if(S.phase!=='find')return false;S.peek=true;render();updateUI();

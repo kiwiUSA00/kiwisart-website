@@ -717,7 +717,8 @@ function openLevel(lv,prac){const seed=prac?newSeed()%100000+500:20261206+DAY,sv
   const s1=S;setTimeout(()=>{if(S!==s1)return;S.R=BK.rival(D);hud();if(S.st==='play'&&!S.shots)say('You v '+S.R.name+'. Drag to point the cue; hit the '+BK.lowest(S.tb)+' first.');},60);
   clearInterval(clock);clock=setInterval(()=>{if(S&&S.st==='play'&&S.started&&!document.hidden&&!isHome()&&!anyModal()){S.secs++;$('gTime').textContent=fmt(S.secs);}},1000);
   if(S.st==='done')setTimeout(()=>{if(S===s1&&!isHome())finish(true);},500);else say(mid?'Picking up where you left off. The '+BK.lowest(S.tb)+' ball is next.':'Drag on the table to point the cue. Hit the 1 ball first.');}
-function aimAtLow(){const c=S.tb.find(b=>b.id===0),t=S.tb.find(b=>b.id===BK.lowest(S.tb));if(c&&t)ang=Math.atan2(t.y-c.y,t.x-c.x);}
+function aimAtLow(){const c=S.tb.find(b=>b.id===0),t=S.tb.find(b=>b.id===BK.lowest(S.tb));if(c&&t)ang=Math.atan2(t.y-c.y,t.x-c.x)+((aimN++)%2?.13:-.13);}/* the cue starts a little beside the ball, never dead on it: shooting without aiming used to win Three Ball about 1 day in 6 and tie 2 (Dec 31 2026) */
+let aimN=0;
 function say(t,cls){const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');}
 const COL=['#f4f4f0','#f2c311','#1f5fbf','#d62828','#6b3fa0','#f07f1c','#1d8a4c','#8a1f2b','#17181b','#f2c311'];
 function hud(){const play=S.st==='play',low=BK.lowest(S.tb),R=S.R;$('gTime').textContent=fmt(S.secs);$('gShots').textContent=S.shots;$('gLeft').textContent=left();$('gNeed').textContent=R?(R.shots||'–'):'…';$('gRiv').textContent=R?R.name:'Rival';$('bRes').hidden=play;

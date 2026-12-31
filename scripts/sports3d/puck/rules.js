@@ -6,7 +6,7 @@ const PU=(function(){
   const NAMES=['Blitz','Sasha','Rook','Mika','Dash','Nova','Tank','Ivy','Jett','Piper'];
   function day(seed,lv){const r=rng(seed*59+{easy:1,medium:2,hard:3,insane:4}[lv]);r();return {lv,C:CFG[lv],seed,name:NAMES[Math.floor(r()*NAMES.length)]};}
   function start(D){const st={p:{x:W/2,y:H*.3,vx:0,vy:0},m:[{x:W/2,y:1.3,vx:0,vy:0},{x:W/2,y:H-1.3,vx:0,vy:0}],score:[0,0],t:0,pause:.8,over:false,win:-1,r:rng(D.seed+17),ai:{tx:W/2,ty:H-1.3,n:0,ax:0},still:0};st.r();return st;}
-  function reset(st,toward){st.p.x=W/2;st.p.y=toward===0?H*.3:H*.7;st.p.vx=st.p.vy=0;st.pause=1;st.still=0;}
+  function reset(st,toward){st.hold=0;st.p.x=W/2;st.p.y=toward===0?H*.3:H*.7;st.p.vx=st.p.vy=0;st.pause=1;st.still=0;}
   function moveM(m,tx,ty,sp,dt,lo,hi){tx=Math.max(MR,Math.min(W-MR,tx));ty=Math.max(lo,Math.min(hi,ty));let dx=tx-m.x,dy=ty-m.y;const d=Math.hypot(dx,dy),mx=Math.max(0,sp*dt);if(d>mx){const k=d>0?mx/d:0;dx*=k;dy*=k;}const ox=m.x,oy=m.y;m.x+=dx;m.y+=dy;if(dt>0){const k=Math.min(1,dt*30);m.vx+=((m.x-ox)/dt-m.vx)*k;m.vy+=((m.y-oy)/dt-m.vy)*k;}}
   /* the rival: guards its goal when the puck is in your half, and comes through the puck toward your goal when it is in its own */
   function think(D,st,dt){const C=D.C,p=st.p,a=st.ai,m=st.m[1];a.n-=dt;if(a.n<=0){a.n=C.lag;a.ax=(st.r()-.5)*2*C.aim;
@@ -23,6 +23,8 @@ const PU=(function(){
       const inMouth=Math.abs(p.x-W/2)<GW-PR*.4;
       if(p.y<PR&&p.vy<0){if(inMouth){if(p.y<-PR){st.score[1]++;ev.push({k:'goal',w:1});reset(st,0);break;}}else{p.y=PR;p.vy*=-.88;ev.push({k:'wall',sp:Math.abs(p.vy)});}}
       else if(p.y>H-PR&&p.vy>0){if(inMouth){if(p.y>H+PR){st.score[0]++;ev.push({k:'goal',w:0});reset(st,1);break;}}else{p.y=H-PR;p.vy*=-.88;ev.push({k:'wall',sp:Math.abs(p.vy)});}}}
+    /* seven-second rule: the puck may not sit in your half. Leaving it there used to freeze the match at 0-0 for good (Dec 31 2026) */
+    if(p.y<H/2-.25){const h0=st.hold||0;st.hold=h0+dt;if(h0<4&&st.hold>=4)ev.push({k:'hurry'});if(st.hold>7){st.hold=0;st.score[1]++;ev.push({k:'goal',w:1,slow:1});reset(st,0);}}else st.hold=0;
     if(Math.hypot(p.vx,p.vy)<.25&&Math.abs(p.y-H/2)<.25){st.still+=dt;if(st.still>2.5){p.vy=st.r()<.5?-1.5:1.5;st.still=0;}}else st.still=0;
     if(st.score[0]>=D.C.to||st.score[1]>=D.C.to){st.over=true;st.win=st.score[0]>st.score[1]?0:1;ev.push({k:'win',w:st.win});}return ev;}
   /* a stand-in player for testing: the same idea as the rival, mirrored, at a chosen speed */
