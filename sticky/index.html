@@ -386,7 +386,7 @@ body:not(.welcoming) .welcome{display:none}
   <div class="skhd" aria-hidden="true"><div class="r"><span class="c"><small>Field</small>Slips</span><span class="c"><small>Bowl</small>Swing</span><span class="c"><small>Length</small>Full</span><span class="ar">→</span><span class="go">Play ball</span></div><div class="skhb">Played and missed. <b>●●○</b></div></div>
   <ol class="hs"><li><span class="n">1</span><span class="e">🧤</span><span>Pick a <b>field</b>: where your fielders stand</span></li><li><span class="n">2</span><span class="e">🏏</span><span>Pick <b>Pace, Swing or Spin</b>, <b>drag the red marker</b> to where the ball should pitch, then <b>swipe up</b> to bowl</span></li><li><span class="n">3</span><span class="e">🔍</span><span>Watch how he plays it, and read the reaction after each ball</span></li><li><span class="n">4</span><span class="e">🎯</span><span>Keep bowling what troubles him until he’s out. A <b>new batter</b> has a new weak spot</span></li></ol>
   <div class="skhk"><span class="t red">Red text</span><span>He’s struggling. Bowl it again.</span><span class="t grn">Green text</span><span>He’s comfortable. Try something else.</span><span class="t">●●● ●○○</span><span>How sure the clue is. One dot can mislead.</span></div>
-  <div class="hk"><span>Fewer balls is better</span><span>⭐⭐⭐ in half the balls</span><span>Dot balls build pressure</span><span>Fours and sixes ease it</span><span>💡 Hint names a weakness</span><span>📺 1 LBW review (Test: 2)</span><span>Test week: same batters Mon–Fri</span><span>🏏 Career stats on the home screen</span></div>
+  <div class="hk"><span>Fewer balls is better</span><span>⭐⭐⭐ in half the balls (Club: close to the fewest possible)</span><span>Dot balls build pressure</span><span>Fours and sixes ease it</span><span>💡 Hint names a weakness</span><span>📺 1 LBW review (Test: 2)</span><span>Test week: same batters Mon–Fri</span><span>🏏 Career stats on the home screen</span></div>
   
 <button class="btn primary" onclick="closeM('mHow')">Got it</button>
 </div></div>
@@ -929,7 +929,10 @@ function render(){const sv=$('ov');sv.innerHTML='';const cx=100,cy=70;
   stats();team();overs();log();prac();fdesc();drsBox();race();
   $('bGo').disabled=S.st!=='play'||!!anim||busy;sync3();}
 function fdesc(){const d=$('fdesc');if(d)d.textContent=FD[S.f];}
-function stars(n,fm){fm=fm||(S&&S.fm)||FMT.easy;const B=fm.B;return n<=Math.round(B*.5)?3:n<=Math.round(B*2/3)?2:n<=B?1:0;}
+function stars(n,fm){fm=fm||(S&&S.fm)||FMT.easy;const B=fm.B;if(fm===FMT.easy&&S&&S.p&&!S.prac){const q=clubBest(S.p);if(q<900)return n<=Math.min(18,q+3)?3:n<=Math.min(24,q+9)?2:n<=B?1:0;}return n<=Math.round(B*.5)?3:n<=Math.round(B*2/3)?2:n<=B?1:0;}
+/* Club stars are measured against the fewest balls today's batter can be out in (worked out exactly, without the review):
+   three stars within 3 balls of it. Half the balls used to be enough, and random bowling earned three stars about 1 day in 3 (Dec 31 2026) */
+let _cb=null;function clubBest(p){if(_cb&&_cb.p===p)return _cb.n;let n=999;try{const fm=FMT.easy,b=lineup('easy',p)[0];let prs=new Set([0]);out:for(let k=0;k<fm.B;k++){const nx=new Set();for(const pr of prs)for(const f of FLD)for(const st of STY)for(const l of LEN){const r=playBall(b,b.seed,k,f,st,pr,l,false,fm.B,fm.tough);if(r.out==='W'){n=k+1;break out;}nx.add(r.pr);}prs=nx;}}catch(e){}_cb={p,n};return n;}
 function stats(){const n=S.balls.length,pr=Math.min(S.pr,8);
   const B=S.fm.B,ph=phase(Math.min(n,B-1),B),PHN={new:'🔴 New ball',mid:'Middle overs',old:'🟤 Old ball'};
   $('stats').innerHTML=`<span>Ball <b>${Math.min(n+(S.st==='play'?1:0),B)}</b>/${B}</span>`+(S.fm.n>1?`<span>Wkts <b>${S.j}</b>/${S.fm.n}</span>`:'')+`<span>${PHN[ph]}</span><span>${S.b.hand==='L'?'Left-hander':'Right-hander'}</span><span>Runs <b>${S.runs}</b></span><span>Pressure<span class="skpr">${[...Array(8)].map((_,i)=>`<i class="${i<pr?'on':''}"></i>`).join('')}</span></span>`+(S.st==='play'?`<span>${'⭐'.repeat(stars(n+1))||'—'}</span>`:'');}

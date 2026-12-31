@@ -256,7 +256,7 @@
 
   /* ---------- hub: account button and "You" sheet ---------- */
   function initial(){ const n = String(ls.get('hd-name') || '').trim(); return n ? esc(n.charAt(0).toUpperCase()) : '👤'; }
-  function acctButton(){ if (!onHub || document.getElementById('kaAcct')) return;
+  function acctButton(){ if (!onHub) return; const pre = document.getElementById('kaAcct'); if (pre) { if (!pre.__ka) { pre.__ka = 1; pre.innerHTML = initial(); pre.onclick = openYou; const hy0 = () => { if (location.hash === '#you') { history.replaceState(null, '', location.pathname + location.search); openYou(); } }; addEventListener('hashchange', hy0); hy0(); } return; }
     const share = document.querySelector('.kaShare'); if (!share) return;
     const b = document.createElement('button'); b.type = 'button'; b.id = 'kaAcct'; b.className = 'kaAcct'; b.setAttribute('aria-label', 'You: your name and player code'); b.title = 'You';
     b.innerHTML = initial(); b.onclick = openYou; share.parentNode.insertBefore(b, share);

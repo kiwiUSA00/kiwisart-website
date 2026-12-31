@@ -36,6 +36,8 @@ async def run(br,vp,mine,pid=True):
     await p.evaluate("document.querySelectorAll('#kaChal .chgb').forEach(b=>b.click())");await p.wait_for_timeout(300)
     grp=await p.evaluate("[...document.querySelectorAll('#kaChal .chgl')].map(r=>r.innerText.replace(/\s+/g,' ').trim())");print('   standings',grp)
     rows=await p.evaluate("[...document.querySelectorAll('#kaChal .chrow')].map(r=>r.innerText.replace(/\\s+/g,' ').trim().slice(0,200))")
+    cb=await p.evaluate("[...document.querySelectorAll('#kaChal .chcb')].map(a=>{const r=a.getBoundingClientRect();return [a.getAttribute('href'),Math.round(r.width),Math.round(r.height),r.right<=innerWidth]})");print('   challenge back links',cb[:3])
+    if os.environ.get('SHOT'): await p.screenshot(path='/tmp/chal_%d.png'%vp[0])
     wide=await p.evaluate("document.documentElement.scrollWidth-innerWidth");await c.close();return rows,errs,wide
 async def main():
     bad=0

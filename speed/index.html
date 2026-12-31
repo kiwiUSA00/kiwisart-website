@@ -712,7 +712,7 @@ async function duShare(){let name=getName()||cleanName(($('nm')||{}).value||'');
   try{await navigator.clipboard.writeText(txt);toast('Challenge link copied');}catch(e){toast(url);}}
 async function duRaceSend(lv){let name=getName();if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(!name)return;if(!getName())setName(name);
   let rc=duRaceGet(lv);if(!rc){const code=duCode();
-    try{const r=await sb(DU_R,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify({game:DU_G,code,day:DAY,level:lv.n,name,pid:pid()})});if(!r.ok)throw 0;}catch(e){toast('Could not create the challenge right now');return;}
+    try{const r=await sb(DU_R,{method:'POST',headers:sbHeaders({Prefer:'return=minimal'}),body:JSON.stringify({game:DU_G,code,day:DAY,level:lv.n,name,pid:pid(),re:window.__duFrom||undefined})});if(!r.ok)throw 0;}catch(e){toast('Could not create the challenge right now');return;}
     rc={code,name};ls.set(duKey(lv,'race'),rc);const m=duRaces();m.push(code);ls.set('du-myraces',m.slice(-80));}
   if(!duGet(lv))ls.set(duKey(lv,'duel'),{code:rc.code,name:rc.name,race:1,host:1,secs:null});
   const url=location.origin+location.pathname+'?challenge='+rc.code,txt=`🎯 Race me at ${DU_NAME} ${lv.t} #${DAY+1}! Same puzzle, ${duScoreFn?'best score':'fastest time'} wins.\n${url}`;
@@ -730,7 +730,7 @@ const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAu
 // incoming challenge link (old ?duel= links still work)
 let duIn=null;
 async function duLink(){const q=new URLSearchParams(location.search),code=q.get('challenge')||q.get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
-  try{duIn=await duFetch(code);}catch(e){duIn=null;}if(!duIn){try{duIn=await duFetchRace(code);}catch(e){duIn=null;}}if(duIn)renderHome();}
+  try{duIn=await duFetch(code);if(duIn)window.__duFrom=code;}catch(e){duIn=null;}if(!duIn){try{duIn=await duFetchRace(code);if(duIn)window.__duFrom=code;/* a challenge made on this visit is shown to that player as a challenge back */}catch(e){duIn=null;}}if(duIn)renderHome();}
 function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   ls.set(duKey(lv,'duel'),duIn.race?{code:duIn.code,name:duIn.name,race:1,secs:null}:{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0,putts:duIn.putts==null?null:+duIn.putts});duIn=null;openLevel(lv);}
 function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';

@@ -254,5 +254,15 @@
     var c = document.createElement('script'); c.src = '/games/catalog.js'; c.async = true; c.charset = 'utf-8';
     c.onload = function(){ var m = document.createElement('script'); m.src = '/games/more.js'; m.async = true; m.charset = 'utf-8'; document.body.appendChild(m); };
     document.body.appendChild(c); }
-  if (document.readyState === 'complete') setTimeout(loadMore, 300); else window.addEventListener('load', function(){ setTimeout(loadMore, 300); });
+  /* Games hub: show the account button at once (it used to wait for two more scripts after the page had loaded) and fetch those scripts straight away */
+  var kaHub = /^\/games\/(index\.html)?$/.test(location.pathname);
+  function acctEarly(){ try { var sh = document.querySelector('.kaShare'); if (!sh || document.getElementById('kaAcct')) return;
+      var n = ''; try { n = localStorage.getItem('hd-name') || ''; if (n.charAt(0) === '"') n = JSON.parse(n); } catch(e){}
+      var q = document.createElement('button'); q.type = 'button'; q.id = 'kaAcct'; q.className = 'kaAcct'; q.setAttribute('aria-label', 'You: your name and player code'); q.title = 'You';
+      q.style.cssText = 'display:inline-grid;place-items:center;width:32px;height:32px;padding:0;margin-top:4px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:900 .9rem system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 #141414';
+      q.textContent = String(n).trim() ? String(n).trim().charAt(0).toUpperCase() : '\uD83D\uDC64';
+      q.onclick = function(){ if (window.kaOpenYou) window.kaOpenYou(); else location.hash = '#you'; };
+      sh.parentNode.insertBefore(q, sh); } catch(e){} }
+  if (kaHub) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ acctEarly(); loadMore(); }); else { acctEarly(); loadMore(); } }
+  else if (document.readyState === 'complete') setTimeout(loadMore, 300); else window.addEventListener('load', function(){ setTimeout(loadMore, 300); });
 })();
