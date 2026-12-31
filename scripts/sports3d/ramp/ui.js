@@ -93,7 +93,8 @@ function aimDraw(){const zx=aim.u*.8,len=Math.hypot(zx,LANE-.35);X.line.scale.se
 function ready(){if(!S||S.st!=='play')return;if(S.got.length>=S.D.balls){end();return;}ph='aim';lights();queue();aimDraw();hud();const k=S.D.lit[S.got.length];if(S.got.length)say('Ball '+(S.got.length+1)+': the '+litName(k)+' is lit and pays double.');}
 const meterNow=()=>RP.meter(S.D,(performance.now()-S.m0)/1000);
 /* ---------- a roll ---------- */
-function roll(force){if(!S||ph!=='aim')return;const p=force==null?meterNow():force,n=S.got.length,r=RP.roll(S.D,n,aim.u,p);S.cur=r;ph='roll';queue();hud();
+function prevRing(){const g=S.got[S.got.length-1],R=g&&RP.ringOf(g[0]);return R?R.pts:0;}
+function roll(force){if(!S||ph!=='aim')return;const p=force==null?meterNow():force,n=S.got.length,r=RP.roll(S.D,n,aim.u,p,prevRing());S.cur=r;ph='roll';queue();hud();
   const s0=new THREE.Vector3(0,RP.BR,LANE-.35),s1=new THREE.Vector3(r.u*.8,RP.BR,0),s2=new THREE.Vector3(r.u*.86,HOPY+RP.BR,HOPZ),sp=.55+.5*r.p;let e,H;
   if(r.k==='short'){e=new THREE.Vector3(r.u*.9,BO[1]-.12,HOPZ-.12-.14*r.p/.17);H=.05+r.p*.5;}else if(r.k==='over'){e=BWp(r.u,RP.BH+.02,.28);H=.5;}else{e=BWp(r.u,r.v,RP.BR);H=.16+.5*(r.v/RP.BH);}
   an={r,t:0,s0,s1,s2,e,H,T1:(LANE-.35)/(2.2*sp+1.2),T2:.07,T3:r.k==='short'?.3:.38+.12*r.p,i:0,pt:0,stage:0,p};
@@ -103,9 +104,9 @@ function landed(){const r=an.r;if(r.k==='short'){SND.thud(.25);an.stage=9;an.t=0
   if(r.direct){an.stage=4;an.t=0;an.hole=[RP.ringOf(r.k).u,RP.ringOf(r.k).v];an.from=[r.u,r.v];}else{an.stage=3;an.t=0;}}
 function scored(){const r=an.r,n=S.got.length;S.got.push([r.k,r.pts,+r.u.toFixed(3),+an.p.toFixed(3)]);S.score+=r.pts;an=null;ph='rest';X.ball.visible=false;led(true);setTimeout(()=>{if(S)led();},350);hud();
   if(r.k==='short'){big('Short! 0','no');say('It did not clear the hop. Stop the meter higher.','warn');}
-  else{const lit=r.lit;if(lit){big('Lit! '+r.base+' ×2','',1400);SND.chime();SND.crowd(.12,1.2);if(!calm()&&r.pts>=100)confetti(40);}else big('+'+r.pts,r.pts>=40?'':'blue');
+  else{const lit=r.lit;if(lit){big('Lit! '+r.base+' ×2','',1400);SND.chime();SND.crowd(.12,1.2);if(!calm()&&r.pts>=100)confetti(40);}else big(r.rep?'Same ring: 10':'+'+r.pts,r.pts>=40&&!r.rep?'':'blue');
     [0,1,2].forEach(i=>SND.tone({f:[440,560,700][i]+r.base*3,at:i*.07,d:.12,g:.12,type:'triangle'}));const hp=r.direct?RP.ringOf(r.k):r.k==='20'?{u:RP.BIG.hu,v:RP.BIG.hv}:RP.TEN;X.sparks.emit(BWp(hp.u,hp.v,.05),new THREE.Vector3(0,1.2,.8),1.6,lit?40:10+r.base/4);
-    say(r.k==='over'?'Too hard: it hit the net and dropped to the 10.':(lit?'The lit ring! ':'')+r.pts+' points'+(r.base===10&&r.k!=='over'?'. It landed outside the big ring.':'.'),lit||r.pts>=40?'good':'');}
+    say(r.k==='over'?'Too hard: it hit the net and dropped to the 10.':(lit?'The lit ring! ':r.rep?'Same ring as your last ball, so only ':'')+r.pts+' points'+(r.base===10&&r.k!=='over'?'. It landed outside the big ring.':'.'),lit||r.pts>=40?'good':'');}
   save();const my=tok;setTimeout(()=>{if(tok!==my||!S)return;S.m0=performance.now()-((n*733)%900);ready();},r.k==='short'?1000:1150);}
 function tick(dt,now){if(!S||!X.st.cam)return;dt=Math.min(dt,.05);X.sparks.step(dt);const b=X.ball;
   if(ph==='aim'||ph==='roll'){const p=ph==='aim'?meterNow():(an?an.p:0),nd=$('rpNeedle');if(nd)nd.style.top=((1-p)*100)+'%';if(ph==='aim'){const v=RP.vOf(p),ok=v>=.02&&v<=RP.BH;X.dot.visible=ok;if(ok)X.dot.position.set(aim.u,v,.008);}}

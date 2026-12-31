@@ -4,7 +4,7 @@
    WORDS is everyday words of 3 to 8 letters from the open SCOWL lists (scripts/banks/wordfall-list.js rebuilds it). */
 const WF=(function(){
   const WORDS=/*WORDS*/'';
-  const W=6,CFG={/* Dec 25 2026: players found it hard. First two levels: rival about a quarter lower; the first level has no falling clock (fall:0 = the block waits) */easy:{t:'Picture book',H:8,N:40,fall:0,target:520},medium:{t:'Paperback',H:8,N:55,fall:7,target:830},hard:{t:'Thriller',H:8,N:70,fall:5,target:1750},insane:{t:'Dictionary',H:7,N:90,fall:3.6,target:2300}};
+  const W=6,CFG={/* Dec 25 2026: players found it hard. First two levels: rival about a quarter lower; the first level has no falling clock (fall:0 = the block waits) */easy:{t:'Picture book',H:8,N:40,fall:0,target:720},medium:{t:'Paperback',H:8,N:55,fall:7,target:1200},hard:{t:'Thriller',H:8,N:70,fall:5,target:1750},insane:{t:'Dictionary',H:7,N:90,fall:3.6,target:2300}};
   const NAMES=['Paige','Quill','Dewey','Novella','Margin','Serif','Index','Folio','Rune','Verso'];
   function rng(s){s=(s>>>0)||7;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
   let SET=null;const dict=()=>SET||(SET=new Set(WORDS.split(' ')));
@@ -23,7 +23,7 @@ const WF=(function(){
       /* and bottom to top, the order the blocks were dropped in */const up=[];let u='';for(let r=0;r<n;r++){up.push([c,r]);u+=col[r];}take(up,u);}}
     return best;}
   /* settle the board: clear words one at a time until none is left. Returns the steps, for the picture to follow. */
-  function settle(D,st){const steps=[];let combo=0;for(let guard=0;guard<40;guard++){const f=find(D,st.g);if(!f)break;combo++;const pts=f.w.length*f.w.length*10*combo;st.score+=pts;st.words.push(f.w);if(!st.best||pts>st.best.pts)st.best={w:f.w,pts};st.maxCombo=Math.max(st.maxCombo,combo);
+  function settle(D,st){const steps=[];let combo=0;for(let guard=0;guard<40;guard++){const f=find(D,st.g);if(!f)break;combo++;const pts=f.w.length*f.w.length*10/* Dec 30 2026: chain words score at face value. The old ×2, ×3 multiplier let a player who never read the letters beat the rival more often than not */;st.score+=pts;st.words.push(f.w);if(!st.best||pts>st.best.pts)st.best={w:f.w,pts};st.maxCombo=Math.max(st.maxCombo,combo);
       const byCol={};f.cells.forEach(([c,r])=>{(byCol[c]=byCol[c]||[]).push(r);});Object.keys(byCol).forEach(c=>{byCol[c].sort((a,b)=>b-a).forEach(r=>st.g[c].splice(r,1));});steps.push({word:f.w,cells:f.cells,pts,combo});}
     return steps;}
   /* drop the current letter into column c */
