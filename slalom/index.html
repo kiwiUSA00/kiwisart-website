@@ -800,7 +800,7 @@ function solved(){
   setTimeout(()=>showWin(false),900);
 }
 function showWin(){
-  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();
+  $('wTime').textContent=fmt(S.tot);$('wHints').textContent=S.hints;$('wMist').textContent=winMist();$('wSent').textContent=winSent();$('wTitle').textContent=S.res&&S.res.mis?'Run finished':'Clean run!';
   const b=ls.get(P0+'best-'+S.lv.n,null);$('wBest').textContent=b==null?'–':fmt(b);
   const bd=$('wBadge');bd.className='badge'+(S.newBest?' nb':'');bd.textContent=S.newBest?'New best':'Solved';
   const stk=ls.get(P0+'streak',{last:-9,count:0});$('wStreak').textContent=stk.last>=DAY-1?stk.count:0;
