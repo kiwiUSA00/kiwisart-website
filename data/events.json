@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:41:51.251Z",
+ "updated": "2026-12-31T06:37:27.601Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -32,60 +32,6 @@
    ],
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS17360_PPA-NYC-Mulchfest-370.jpg",
    "url": "https://www.prospectpark.org/event/holiday-tree-drop-off-in-prospect-park-4/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10000771-1798617600-1798639200@www.prospectpark.org",
-   "title": "Wednesday Greenmarket at Bartel-Pritchard Square",
-   "start": "2026-12-30T08:00:00",
-   "end": "2026-12-30T14:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Nestled inside Prospect Park’s tree-shaded southwest corner, this much-loved market is where South Slope and Windsor Terrace residents stock up on locally grown staples. The offerings range from a selection of…",
-   "tags": [
-    "Food",
-    "Free",
-    "Wellness"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/filer_public/bc/e9/bce94562-9695-40f8-9cf3-c7124c2d64b4/greenmarket_c_martin_seck-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/wednesday-greenmarket-at-bartel-pritchard-square/2026-12-30/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025478-1798621200-1798631400@www.prospectpark.org",
-   "title": "Winter Holiday Clinic",
-   "start": "2026-12-30T09:00:00",
-   "end": "2026-12-30T11:50:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Make the most of your winter break with four days of skating, skill-building, and fun at the LeFrak Center at Lakeside in Prospect Park! Our Winter Holiday Break Clinic is a great opportunity for skaters to develop their…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Lakeside"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2023/01/RS4916_photo353.jpg",
-   "url": "https://www.prospectpark.org/event/winter-holiday-clinic/2026-12-30/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025500-1798635600-1798646400@www.prospectpark.org",
-   "title": "Holiday Week Adult & Youth Tennis Programs",
-   "start": "2026-12-30T13:00:00",
-   "end": "2026-12-30T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Warm up on the courts this holiday season at the Prospect Park Tennis Center! During holiday week, the Tennis Center offers intensive group instruction for adults and children of all levels of experience. Our…",
-   "tags": [
-    "Holiday",
-    "Kids",
-    "Tennis"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2025/04/RS10576_PP-Tennis-Center-155-scaled.jpg",
-   "url": "https://www.prospectpark.org/event/holiday-week-adult-youth-tennis-programs/2026-12-30/",
    "source": "ppa",
    "canceled": false
   },
