@@ -689,7 +689,7 @@ const _duSW=showWin;showWin=function(){_duSW.apply(this,arguments);duCard();duAu
 // incoming challenge link (old ?duel= links still work)
 let duIn=null;
 async function duLink(){const q=new URLSearchParams(location.search),code=q.get('challenge')||q.get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||!duOn())return;
-  try{duIn=await duFetch(code);if(duIn)window.__duFrom=code;}catch(e){duIn=null;}if(!duIn){try{duIn=await duFetchRace(code);if(duIn)window.__duFrom=code;/* a challenge made on this visit is shown to that player as a challenge back */}catch(e){duIn=null;}}if(duIn)renderHome();}
+  try{duIn=await duFetch(code);if(duIn){window.__duFrom=code;try{const pr=await sb('rpc/ch_mine',{method:'POST',headers:sbHeaders(),body:JSON.stringify({p_pid:pid()})});if(pr.ok){const L=await pr.json(),m=Array.isArray(L)&&L.find(x=>x&&x.vs===code&&x.code);if(m){duIn.played=1;}}}catch(e){}}}catch(e){duIn=null;}if(!duIn){try{duIn=await duFetchRace(code);if(duIn){window.__duFrom=code;try{const pr=await sb('rpc/ch_mine',{method:'POST',headers:sbHeaders(),body:JSON.stringify({p_pid:pid()})});if(pr.ok){const L=await pr.json(),m=Array.isArray(L)&&L.find(x=>x&&x.vs===code&&x.code);if(m){duIn.played=1;}}}catch(e){}}/* a challenge made on this visit is shown to that player as a challenge back */}catch(e){duIn=null;}}if(duIn)renderHome();}
 function duAccept(){const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   ls.set(duKey(lv,'duel'),duIn.race?{code:duIn.code,name:duIn.name,race:1,secs:null}:{code:duIn.code,name:duIn.name,secs:+duIn.secs,hints:+duIn.hints||0,putts:duIn.putts==null?null:+duIn.putts});duIn=null;openLevel(lv);}
 function duMenu(){let m=$('duMenu');if(m)m.remove();m=document.createElement('div');m.id='duMenu';m.className='dumenu';
@@ -718,7 +718,8 @@ const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const b
     c.innerHTML='<b>🎯 Challenge a friend</b>';c.onclick=duMenu;box.appendChild(c);duHomeRaces(box);}
   let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;
   bn=document.createElement('div');bn.id='duBan';bn.className='duban';const st=status(lv),nm=duEsc(duIn.name),sc=`${lv.t}: ${duTgt(duIn)}`;
-  if(duIn.day!==DAY)bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
+  if(duIn.played)bn.innerHTML=`<b>🎯 You already played this challenge.</b><small>See the result in Your challenges on the games page.</small>`;
+  else if(duIn.day!==DAY)bn.innerHTML=`<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>`;
   else if(duMine().includes(duIn.code)||duRaces().includes(duIn.code))bn.innerHTML=`<b>🎯 That’s your own challenge link.</b><small>Send it to a friend.</small>`;
   else if(st==='done'||st==='rev'){const sv=saved(lv);bn.innerHTML=`<b>🎯 ${nm}: ${sc}</b><small>You already ${st==='done'?'finished '+lv.t+' in '+fmt(sv&&sv.tot||0):'revealed '+lv.t} today.</small>`;}
   else{bn.innerHTML=`<b>🎯 ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${duIn.race?lv.t+' · same puzzle, '+(duScoreFn?'best score':'fastest time')+' wins':sc}${st==='play'?' · your clock is already running':''}</small>`;bn.querySelector('button').onclick=duAccept;}

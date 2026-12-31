@@ -789,7 +789,8 @@ function scHome(){const box=$('levels');if(!box||SC_OFF())return;
     draw();items.forEach(x=>{scUpload(x.lv);scStand(x.d.code).then(()=>{if(document.body.contains(w))draw();});});}
   let bn=$('duBan');if(bn)bn.remove();if(!scIn||!G.LV.some(L=>L.n===scIn.level))return;
   bn=document.createElement('div');bn.id='duBan';bn.className='duban';const lv=scIn.level,nm=esc(scIn.name),cur=scGet(lv),t=esc(scLT(lv));
-  if(scIn.day!==DAY)bn.innerHTML='<b>🎯 This challenge was for an earlier day.</b><small>Play today’s games instead.</small>';
+  if(scIn.played)bn.innerHTML='<b>🎯 You already played '+nm+'’s '+t+' challenge.</b><small>'+(scIn.day===DAY?'The result is below.':'See the result in Your challenges.')+'</small>';
+  else if(scIn.day!==DAY)bn.innerHTML='<b>🎯 This challenge was for an earlier day.</b><small>Play today’s games instead.</small>';
   else if(ls.get('du-myraces',[]).includes(scIn.code))bn.innerHTML='<b>🎯 That’s your own challenge link.</b><small>Send it to a friend.</small>';
   else if(cur&&cur.code===scIn.code)bn.innerHTML='<b>🎯 You’re in '+nm+'’s '+t+' race.</b><small>'+(scDone(lv)?'Your result is below.':'Play '+t+' to post your result.')+'</small>';
   else if(cur&&scRun(lv))bn.innerHTML='<b>🎯 '+nm+' challenged you at '+t+'</b><small>Your '+t+' result already went to another race today.</small>';
@@ -809,7 +810,7 @@ function scCard(o){let c=$('scCard');if(c)c.remove();if(SC_OFF()||!o||!o.canPost
 {const h0=homeTiles;homeTiles=function(){h0.apply(this,arguments);try{scHome();}catch(e){}};
  const e0=endCard;endCard=function(o){e0.apply(this,arguments);try{scCard(o);}catch(e){}};}
 window.addEventListener('load',async()=>{try{const code=new URLSearchParams(location.search).get('challenge');if(!code||!/^[A-Za-z0-9]{8}$/.test(code)||SC_OFF())return;
-  const r=await sb('game_races?select=code,day,level,name&game=eq.'+scG()+'&code=eq.'+encodeURIComponent(code));if(!r.ok)return;const j=await r.json();if(!j[0])return;scIn=j[0];scFrom=j[0].code;if(isHome())homeTiles();}catch(e){}});
+  const r=await sb('game_races?select=code,day,level,name&game=eq.'+scG()+'&code=eq.'+encodeURIComponent(code));if(!r.ok)return;const j=await r.json();if(!j[0])return;scIn=j[0];scFrom=j[0].code;/* played1: the server knows if this player already played this challenge somewhere else */try{const pr=await sb('rpc/ch_mine',{method:'POST',headers:sbHeaders(),body:JSON.stringify({p_pid:pid()})});if(pr.ok){const L=await pr.json(),m=Array.isArray(L)&&L.find(x=>x&&x.vs===code&&x.code);if(m){scIn.played=1;const lv=scIn.level;if(scIn.day===DAY){if(!scGet(lv))ls.set(scKey(lv,'duel'),{code:scIn.code,name:scIn.name,race:1,secs:null});if(!scRun(lv))ls.set(scKey(lv,'run'),m.code);}}}}catch(e){}if(isHome())homeTiles();}catch(e){}});
 /* chal:end */
 
 /* Hoops: rules. A shooting contest: five spots round the arc, three balls at each, the last ball of every rack gold and worth 2.
