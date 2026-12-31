@@ -2364,7 +2364,7 @@ loadRes();
   fetch(U+'/rest/v1/rpc/ch_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:pid})}).then(r=>r.ok?r.json():[]).then(L=>{if(!Array.isArray(L))return;let add=0;
     L.forEach(r=>{if(!r||!r.t||!/^(easy|medium|hard|insane)$/.test(r.level||'')||r.day<DAY-6)return;
       if(r.vs){let it=items.find(i=>i.t===r.t&&i.code===r.vs);
-        if(!it){it={g:r.game,day:r.day,lv:r.level,t:r.t,code:r.vs,race:!!r.race,host:!!r.host,name:'',mine:r.code||null,done:!!r.code,hostRow:null};items.push(it);add++;}
+        if(!it){it={g:r.game,day:r.day,lv:r.level,t:r.t,code:r.vs,race:!!r.race,host:!!r.host,name:r.name||'',mine:r.code||null,done:!!r.code,hostRow:null};items.push(it);add++;}
         else{if(r.code&&!it.mine){it.mine=r.code;it.done=true;add++;}if(r.host&&!it.host){it.host=true;add++;}}}
       else if(r.code&&!items.some(i=>i.t===r.t&&(i.code===r.code||i.mine===r.code))){items.push({g:r.game,day:r.day,lv:r.level,t:r.t,code:r.code,race:false,host:true,sent:true,name:me,mine:r.code,done:true});add++;}});
     if(add){items.sort((a,b)=>b.day-a.day||(a.done-b.done));loadRes();draw();try{window.kaChal.total=shown().length;}catch(e){}}}).catch(()=>{});})();

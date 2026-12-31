@@ -4,3 +4,5 @@
 -- game, day, level, run code and challenge code (no names, no device ids).
 -- my_days(p_pid): migration my_days_cross_device (2026-12-30). Game + day pairs with a posted score in the last 40 days
 -- for every device linked to the player; feeds the You page's streaks and Played today.
+-- race_reply_to (2026-12-31): game_races.re = the challenge link the maker arrived on. ch_mine also returns races whose
+-- re is one of my codes (with the maker's name), so "challenged you back" shows without opening the new link.
