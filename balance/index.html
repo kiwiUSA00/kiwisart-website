@@ -1073,7 +1073,7 @@ function kDuel(A){
     return list+(!hostIn?` · ${esc(host)} hasn’t finished yet`:'');}
   async function raceSend(n){let name=A.getName();if(!name&&window.kaAskName)name=String(await kaAskName()||'').slice(0,16);if(!name)return;if(!A.getName())A.setName(name);
     let rc=raceGet(n);if(!rc){const code=(()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of r)s+=a[x%a.length];return s;})();
-      try{const r=await A.sb(R,{method:'POST',headers:A.headers({Prefer:'return=minimal'}),body:JSON.stringify({game:G,code,day:A.day(),level:n,name,pid:A.pid()})});if(!r.ok)throw 0;}catch(e){toast('Could not create the challenge right now');return;}
+      try{const r=await A.sb(R,{method:'POST',headers:A.headers({Prefer:'return=minimal'}),body:JSON.stringify({game:G,code,day:A.day(),level:n,name,pid:A.pid(),re:window.__duFrom||undefined})});if(!r.ok)throw 0;}catch(e){toast('Could not create the challenge right now');return;}
       rc={code,name};ls.set(key(n,'race'),rc);const m=races();m.push(code);ls.set('du-myraces',m.slice(-80));}
     if(!getD(n))ls.set(key(n,'duel'),{code:rc.code,name:rc.name,race:1,host:1,secs:null});
     const url=location.origin+location.pathname+'?challenge='+rc.code,txt=`🎯 Race me at ${A.title} ${lvT(n)}! Same puzzle, fastest time wins.\n${url}`;
@@ -1148,7 +1148,8 @@ function kDuel(A){
         if(GHOST&&!getD(l.n)&&!(await pick(l.n)))return;A.open(l.n);if(!GHOST)toast('Finish it, then tap 🎯 Challenge a friend');};box.appendChild(b);homeRaces(box);}
     let bn=$('duBan');if(bn)bn.remove();if(!inc)return;const lv=A.levels.find(l=>l.n===inc.level);if(!lv)return;
     bn=document.createElement('div');bn.id='duBan';bn.className='duban';const s=A.status(lv.n),nm=esc(inc.name),sc=inc.race?lv.t:`${lv.t} in ${fmt(inc.secs)}${inc.hints?' · '+H(inc.hints):''}`;
-    if(inc.day!==A.day())bn.innerHTML='<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>';
+    if(inc.played)bn.innerHTML='<b>🎯 You already played this challenge.</b><small>See the result in Your challenges on the games page.</small>';
+    else if(inc.day!==A.day())bn.innerHTML='<b>🎯 This challenge was for an earlier day.</b><small>Play today’s puzzles instead.</small>';
     else if(mine().includes(inc.code)||races().includes(inc.code))bn.innerHTML='<b>🎯 That’s your own challenge link.</b><small>Send it to a friend.</small>';
     else if(s==='done'||s==='rev')bn.innerHTML=`<b>🎯 ${nm}: ${sc}</b><small>You already ${s==='done'?'finished':'revealed'} ${lv.t} today.</small>`;
     else{bn.innerHTML=`<b>🎯 ${nm} challenged you</b><button class="btn primary" type="button">Accept</button><small>${inc.race?lv.t+' · same puzzle, fastest time wins':sc}${s==='play'?' · your clock is already running':''}</small>`;
@@ -1157,7 +1158,10 @@ function kDuel(A){
   (async()=>{for(let i=0;i<40&&!A.on();i++)await new Promise(r=>setTimeout(r,250));if(!A.on())return;home();
     const q=new URLSearchParams(location.search),code=q.get('challenge')||q.get('duel');if(!code||!/^[A-Za-z0-9]{8}$/.test(code))return;
     try{const r=await A.sb(`${T}?select=code,day,level,name,secs,hints&game=eq.${G}&code=eq.${code}`);if(r.ok)inc=(await r.json())[0]||null;}catch(e){}
-    if(!inc){try{const r=await A.sb(`${R}?select=code,day,level,name&game=eq.${G}&code=eq.${code}`);if(r.ok){const x=(await r.json())[0];if(x)inc={...x,race:1,secs:null,hints:0};}}catch(e){}}if(inc)home();})();
+    if(!inc){try{const r=await A.sb(`${R}?select=code,day,level,name&game=eq.${G}&code=eq.${code}`);if(r.ok){const x=(await r.json())[0];if(x)inc={...x,race:1,secs:null,hints:0};}}catch(e){}}
+    /* back1: a challenge made on this visit is tagged as a reply to this link; played1: the server knows if this player already played it elsewhere */
+    if(inc){window.__duFrom=code;try{const pr=await A.sb('rpc/ch_mine',{method:'POST',body:JSON.stringify({p_pid:A.pid()})});if(pr.ok){const L=await pr.json();if(Array.isArray(L)&&L.some(x=>x&&x.vs===code&&x.code))inc.played=1;}}catch(e){}}
+    if(inc)home();})();
   return {card,home,race};
 }
 

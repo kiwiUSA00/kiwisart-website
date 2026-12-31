@@ -2362,7 +2362,7 @@ loadRes();
 /* other1: challenges played on this player's other devices (phone and computer share one list once they are linked on the You page) */
 (function(){let pid='';try{pid=localStorage.getItem('hd-pid')||'';if(pid.charAt(0)==='"')pid=JSON.parse(pid);}catch(e){}if(!pid)return;
   fetch(U+'/rest/v1/rpc/ch_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:pid})}).then(r=>r.ok?r.json():[]).then(L=>{if(!Array.isArray(L))return;let add=0;
-    L.forEach(r=>{if(!r||!r.t||!/^(easy|medium|hard|insane)$/.test(r.level||'')||r.day<DAY-6)return;
+    L.forEach(r=>{if(!r||!r.t||!/^(easy|medium|hard|insane)$/.test(r.level||'')||r.day<DAY-6)return;if(r.game==='split')r.t='split_runs';if(r.game==='sticky')r.t='sticky_runs';/* Split races live in game_races but their results are in split_runs */
       if(r.vs){let it=items.find(i=>i.t===r.t&&i.code===r.vs);
         if(!it){it={g:r.game,day:r.day,lv:r.level,t:r.t,code:r.vs,race:!!r.race,host:!!r.host,name:r.name||'',mine:r.code||null,done:!!r.code,hostRow:null};items.push(it);add++;}
         else{if(r.code&&!it.mine){it.mine=r.code;it.done=true;add++;}if(r.host&&!it.host){it.host=true;add++;}}}

@@ -1106,12 +1106,14 @@ async function duelFriend(){
 }
 let PENDING_DUEL = null;
 async function loadDuel(){
-  const m = location.search.match(/[?&]duel=([a-z0-9]{8})\b/); if (!m || !lbOn()) return;
+  const m = location.search.match(/[?&](?:duel|challenge)=([a-z0-9]{8})\b/); if (!m || !lbOn()) return;
   try { history.replaceState(null, '', location.pathname); } catch(e){}
   try {
     let [d] = await getRuns('select=code,day,level,name,secs,hints,tl&code=eq.' + m[1]);
     if (!d){ const x = await fetch(raceBase() + '?select=code,day,level,name&game=eq.split&code=eq.' + m[1], { headers: lbHeaders() }); const j = x.ok ? await x.json() : []; if (j[0]) d = { ...j[0], race: 1 }; }
     if (!d){ toast('That challenge link didn’t work'); return; }
+    /* back1 + played1: tag a challenge made on this visit as a reply to this link, and ask the server whether this player already played it elsewhere */
+    window.__duFrom = d.code; try { const pr = await fetch(lbConf().url.replace(/\/+$/, '') + '/rest/v1/rpc/ch_mine', { method:'POST', headers: lbHeaders(), body: JSON.stringify({ p_pid: playerId() }) }); if (pr.ok){ const L = await pr.json(); if (Array.isArray(L) && L.some(x => x && x.vs === d.code && x.code)) d.played = 1; } } catch(e){}
     if (d.race && myRaces().includes(d.code)){ toast('That’s your own challenge. Send it to a friend!'); return; }
     if (myCodes().includes(d.code)){ toast('That’s your own challenge. Send it to a friend!'); return; }
     PENDING_DUEL = d; duelBanner();
@@ -1120,6 +1122,7 @@ async function loadDuel(){
 function duelBanner(){
   const box = $('duelBanner'), d = PENDING_DUEL; if (!d){ box.hidden = true; return; }
   box.hidden = false;
+  if (d.played){ box.innerHTML = `<p>🎯 You already played <b>${escH(d.name)}</b>’s challenge. See the result in Your challenges on the games page.</p><button class="btn" type="button" data-d="x">OK</button>`; return; }
   if (d.day !== DAY){ box.innerHTML = `<p><b>${escH(d.name)}</b>’s challenge was for an earlier puzzle. Play today’s and send your own!</p><button class="btn" type="button" data-d="x">OK</button>`; return; }
   const st = store.get(key(d.level), null);
   if (st && st.done){
@@ -1164,7 +1167,7 @@ async function raceSend(lv){
   let st = store.get(key(lv), null), r = st && st.race;
   if (!r || !r.host){
     const code = newCode();
-    try { const x = await fetch(raceBase(), { method:'POST', headers: lbHeaders({ Prefer:'return=minimal' }), body: JSON.stringify({ game:'split', code, day: DAY, level: lv, name, pid: playerId() }) }); if (!x.ok) throw 0; }
+    try { const x = await fetch(raceBase(), { method:'POST', headers: lbHeaders({ Prefer:'return=minimal' }), body: JSON.stringify({ game:'split', code, day: DAY, level: lv, name, pid: playerId(), re: window.__duFrom || undefined }) }); if (!x.ok) throw 0; }
     catch(e){ toast('Couldn’t create a challenge right now'); return; }
     r = { code, name, host: 1 }; const m = myRaces(); m.push(code); lsSet('ks1-races', JSON.stringify(m.slice(-60)));
   }

@@ -68,11 +68,13 @@ function scHome(){const box=$('levels');if(!box||SC_OFF())return;
   const items=G.LV.map(L=>({lv:L.n,t:L.t,d:scGet(L.n)})).filter(x=>x.d&&x.d.race);
   {const old=$('duRaces');if(old)old.remove();}
   if(items.length){const w=document.createElement('div');w.className='duraces';w.id='duRaces';box.appendChild(w);
-    const draw=()=>{w.innerHTML=items.map(x=>{const k=scC[x.d.code];return '<p><b>🎯 '+esc(x.t)+' race'+(x.d.host?'':' with '+esc(x.d.name))+':</b> '+(k?scTxt(x.lv,x.d,k.rows):'…')+'</p>';}).join('');};
+    const draw=()=>{w.innerHTML=items.map(x=>{const k=scC[x.d.code],hot=scIn&&scIn.played&&scIn.code===x.d.code;return '<p'+(hot?' style="border:2px solid #ffd23f;box-shadow:0 0 0 4px rgba(255,210,63,.3)"':'')+'><b>🎯 '+esc(x.t)+' race'+(x.d.host?'':' with '+esc(x.d.name))+':</b> '+(k?scTxt(x.lv,x.d,k.rows):'…')+'</p>';}).join('');};
     draw();items.forEach(x=>{scUpload(x.lv);scStand(x.d.code).then(()=>{if(document.body.contains(w))draw();});});}
   let bn=$('duBan');if(bn)bn.remove();if(!scIn||!G.LV.some(L=>L.n===scIn.level))return;
+  /* already played today: no banner, the race line below is highlighted instead (it says the same thing) */
+  if(scIn.played&&scIn.day===DAY&&$('duRaces'))return;
   bn=document.createElement('div');bn.id='duBan';bn.className='duban';const lv=scIn.level,nm=esc(scIn.name),cur=scGet(lv),t=esc(scLT(lv));
-  if(scIn.played)bn.innerHTML='<b>🎯 You already played '+nm+'’s '+t+' challenge.</b><small>'+(scIn.day===DAY?'The result is below.':'See the result in Your challenges.')+'</small>';
+  if(scIn.played)bn.innerHTML='<b>🎯 You already played '+nm+'’s '+t+' challenge.</b><small>See the result in Your challenges.</small>';
   else if(scIn.day!==DAY)bn.innerHTML='<b>🎯 This challenge was for an earlier day.</b><small>Play today’s games instead.</small>';
   else if(ls.get('du-myraces',[]).includes(scIn.code))bn.innerHTML='<b>🎯 That’s your own challenge link.</b><small>Send it to a friend.</small>';
   else if(cur&&cur.code===scIn.code)bn.innerHTML='<b>🎯 You’re in '+nm+'’s '+t+' race.</b><small>'+(scDone(lv)?'Your result is below.':'Play '+t+' to post your result.')+'</small>';
