@@ -8,11 +8,11 @@ const SE=(()=>{
     MAT={wood:{d:.7,f:.62,r:.04},conc:{d:2.2,f:.78,r:.02},steel:{d:3.0,f:.5,r:.03}},
     TYPES={crate:{w:1,h:1,mat:'wood',name:'Wooden crate'},plank:{w:1.9,h:.36,mat:'wood',name:'Timber plank'},slab:{w:1.7,h:.5,mat:'conc',name:'Concrete slab'},block:{w:1.1,h:.72,mat:'conc',name:'Concrete block'},
       beam:{w:2.4,h:.36,mat:'steel',name:'Steel beam'},pipe:{r:.42,mat:'steel',name:'Steel pipe'},wedge:{w:1.2,h:.72,mat:'conc',tri:1,name:'Concrete wedge'}},
-    CFG={easy:{t:'Easy',n:9,base:4.4,sway:0,wind:0,k:.9,mix:{crate:3,plank:2,slab:3,block:3}},medium:{t:'Medium',n:11,base:3.6,sway:.1,wind:.1,k:1.0,mix:{crate:3,plank:2,slab:3,block:3,beam:2}},
+    CFG={easy:{t:'Easy',n:9,base:4.4,sway:0,wind:0,k:1.07,mix:{crate:3,plank:2,slab:3,block:3}},medium:{t:'Medium',n:11,base:3.6,sway:.1,wind:.1,k:1.1,mix:{crate:3,plank:2,slab:3,block:3,beam:2}},
       hard:{t:'Hard',n:12,base:3.0,sway:.2,wind:.18,k:1.06,mix:{crate:3,plank:2,slab:2,block:3,beam:2,pipe:1}},insane:{t:'Insane',n:13,base:2.5,sway:.32,wind:.26,k:1.1,mix:{crate:3,plank:2,slab:2,block:3,beam:2,pipe:1,wedge:1.5}}};
   function day(seed,lv){const C=CFG[lv],R=rng(seed*61+LV.indexOf(lv)*3571+7),keys=Object.keys(C.mix),tot=keys.reduce((n,k)=>n+C.mix[k],0),ps=[];let pipes=0;
     for(let i=0;i<C.n;i++){let t;for(let tr=0;tr<30;tr++){let x=R()*tot;t=keys[0];for(const k of keys){if(x<C.mix[k]){t=k;break;}x-=C.mix[k];}if(i===0&&t!=='slab'&&t!=='block')continue;if(t==='pipe'&&(pipes>=2||i<2))continue;if(i>0&&ps[i-1]===t&&R()<.6)continue;break;}if(t==='pipe')pipes++;ps.push(t);}
-    /* the target: the height of every usable block laid flat, times a factor that rises with the level, so harder levels need some blocks stood on end */
+    /* the target: the height of every usable block laid flat, times a factor that rises with the level, so every level needs some blocks stood on end: laying them all flat in the middle falls short everywhere (checked by scripts/qa/stackem_lazy.js) */
     const D={seed,lv,C,pieces:ps};D.flat=ps.reduce((n,t)=>{const T=TYPES[t];return n+(T.r||T.tri?0:Math.min(T.w,T.h));},0)*FT;D.target=Math.round(D.flat*C.k*10)/10;return D;}
   /* ---- the physics ---- */
   function make(D){const world=new pl.World({gravity:pl.Vec2(0,-10)}),C=D.C,g=world.createBody({type:'static',position:pl.Vec2(0,-.5)});g.createFixture({shape:pl.Box(C.base/2,.5),friction:.85});return {D,world,bodies:[],lost:0,t:0};}
