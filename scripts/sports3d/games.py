@@ -570,7 +570,7 @@ GAMES['cipher'] = dict(dir='cipher', path='cipher/', name='Cipher', img='cipher.
     ctl='<div class="cikb" id="ciKb" aria-label="Letter keys"></div><div class="hvrow"><button type="button" id="bHint">💡 Reveal letter</button><button type="button" id="bCheck">✓ Check</button><button type="button" id="bQuit">Give up</button></div>',
     howtitle='Crack the code',
     steps=[('🔐', 'Every letter of the saying has been <b>swapped for another</b>. The small letter under each cell is the code'), ('👆', '<b>Tap a cell, then a key</b>. Every cell with the same code letter fills in at once'), ('🔁', 'A code letter <b>always means the same real letter</b>, and no letter stands for itself'), ('🔎', 'Start with <b>one-letter words</b> (A or I), then short ones like THE, AND, OF, TO'), ('💡', '<b>Reveal letter</b> gives the picked cell away and adds 3 to your penalty')],
-    chips=['Easy and Medium flag a wrong letter at once', 'Hard and Insane stay silent; Check shows what is wrong', 'A mistake adds 1, a check 2, a reveal 3', 'Lowest penalty, then fastest time, ranks best', 'You can type on a keyboard too', 'Same code for everyone'])
+    chips=['Easy and Medium flag a wrong letter at once', 'Hard and Insane stay silent; Check shows what is wrong', 'A mistake adds 1, a check 2, a reveal 3. Three reveals per code', 'Lowest penalty, then fastest time, ranks best', 'You can type on a keyboard too', 'Same code for everyone'])
 
 GAMES['pyramid'] = dict(dir='pyramid', path='pyramid/', name='Pyramid', img='pyramid.jpg?v=1', kind='Free Daily Pyramid Solitaire in 3D',
     seo='Pyramid – Free Daily Pyramid Solitaire in 3D', tag='Pair cards to 13. Clear the pyramid.', og='The same deal for everyone, every day.',

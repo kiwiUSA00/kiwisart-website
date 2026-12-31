@@ -17,10 +17,12 @@ const CI=(()=>{
   function set(D,g,c,p){if(!D.cnt[c]||g.lock[c])return {ok:false,err:'locked'};const other=Object.keys(g.map).find(x=>x!==c&&g.map[x]===p);if(other&&g.lock[other])return {ok:false,err:'taken'};if(p===c)return {ok:false,err:'self'};
     if(other){delete g.map[other];delete g.bad[other];}g.map[c]=p;delete g.bad[c];const wrong=p!==D.dec[c];if(D.C.marks&&wrong){g.bad[c]=1;g.mistakes++;}return {ok:true,wrong:D.C.marks?wrong:null,moved:other||null,done:solved(D,g)};}
   function clear(D,g,c){if(g.lock[c]||!g.map[c])return false;delete g.map[c];delete g.bad[c];return true;}
-  function hint(D,g,c){if(!D.cnt[c]||g.lock[c])return {ok:false};const p=D.dec[c],other=Object.keys(g.map).find(x=>x!==c&&g.map[x]===p);if(other){delete g.map[other];delete g.bad[other];}g.map[c]=p;g.lock[c]=1;delete g.bad[c];g.hints++;return {ok:true,p,done:solved(D,g)};}
+  /* Reveal is a nudge, not a way to finish: three per code, and never the last two letters (Dec 30 2026: Reveal alone used to crack the code as a win) */
+  const HMAX=3,hintsLeft=(D,g)=>{const open=D.used.filter(c=>!g.lock[c]).length;return open<=2?0:Math.max(0,HMAX-g.hints);};
+  function hint(D,g,c){if(!D.cnt[c]||g.lock[c])return {ok:false};if(!hintsLeft(D,g))return {ok:false,none:true};const p=D.dec[c],other=Object.keys(g.map).find(x=>x!==c&&g.map[x]===p);if(other){delete g.map[other];delete g.bad[other];}g.map[c]=p;g.lock[c]=1;delete g.bad[c];g.hints++;return {ok:true,p,done:solved(D,g)};}
   function check(D,g){if(g.checks>=D.C.checks)return {ok:false};g.checks++;const wrong=D.used.filter(c=>g.map[c]&&g.map[c]!==D.dec[c]);g.bad={};wrong.forEach(c=>{g.bad[c]=1;});D.used.forEach(c=>{if(g.map[c]===D.dec[c])g.lock[c]=1;});return {ok:true,wrong};}
   const filled=(D,g)=>D.used.every(c=>g.map[c]),solved=(D,g)=>D.used.every(c=>g.map[c]===D.dec[c]),leftN=(D,g)=>D.used.filter(c=>!g.map[c]).length;
   const score=g=>g.mistakes+g.hints*3+g.checks*2;
-  return {CFG,LV,AZ,BANK,N,day,start,set,clear,hint,check,filled,solved,leftN,score,rng};
+  return {CFG,LV,AZ,BANK,N,day,start,set,clear,hint,hintsLeft,HMAX,check,filled,solved,leftN,score,rng};
 })();
 if(typeof module!=='undefined')module.exports=CI;
