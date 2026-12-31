@@ -935,7 +935,7 @@ function finish(quiet){const sv=S.sv,D=S.D,R=D.rival;$('big').className='g3big';
 function shareTxt(){const sv=S.sv,R=S.D.rival;return `Sow 🫘 ${S.prac?'practice':'#'+(DAY+1)} ${S.D.C.t}\n${sv.me}–${sv.riv} ${sv.res==='w'?'✅ beat '+R.name:sv.res==='t'?'tied with '+R.name:'lost to '+R.name}\n${sv.cap||0} captured · ${sv.extra||0} extra turns\nSow, capture, count. https://kiwisart.com/sow/`;}
 function bind(cv){cv.addEventListener('pointerdown',e=>{if(!S||ph!=='mine')return;e.preventDefault();const p=S3D.pick(e,cv,X.st.cam,new THREE.Vector3(0,0,0),new THREE.Vector3(0,1,0));if(!p)return;let best=-1,bd=9;for(let i=0;i<6;i++){const c=pitAt(i),d=Math.hypot(p.x-c[0],p.z-c[1]);if(d<bd){bd=d;best=i;}}
     if(best<0||bd>1.05||p.x<0)return;if(S.g.p[best]<=0){say('That pit is empty.','warn');SND.tone({f:170,d:.1,g:.1,type:'square'});return;}myMove(best);});
-  $('bHint').addEventListener('click',()=>{if(!S||ph!=='mine')return;hint=SW.pick(S.D,S.g,0,6,0);S.hints++;SND.tone({f:740,d:.1,g:.1});say('Hint: try the pit with the green ring.');nums();save();});
+  $('bHint').addEventListener('click',()=>{if(!S||ph!=='mine')return;if(S.hints>=3){say('No hints left: three per game.','warn');return;}hint=SW.pick(S.D,S.g,0,6,0);S.hints++;SND.tone({f:740,d:.1,g:.1});say('Hint: try the pit with the green ring.');nums();save();});
   document.addEventListener('keydown',e=>{if(!S||isHome()||anyModal()||e.metaKey||e.ctrlKey||S.st!=='play')return;const k=e.key;if(k>='1'&&k<='6'){e.preventDefault();myMove(+k-1);}else if(k.toLowerCase()==='h')$('bHint').click();});}
 bindShell();homeTiles();
 window.__g={get S(){return S;},get X(){return X;},get ph(){return ph;},get shown(){return shown;},SW,myMove,pitAt,open:openLevel};

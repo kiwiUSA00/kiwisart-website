@@ -98,7 +98,7 @@ function bind(cv){let d0=null;
     d0.last=c;if(S.g.m[c]===0&&CW.set(S.D,S.g,c,1,d0.g))after(c,0,1);});
   cv.addEventListener('pointerup',e=>{if(d0&&!d0.paint)tap(d0.c);d0=null;});cv.addEventListener('pointercancel',()=>{d0=null;});
   $('bUndo').addEventListener('click',()=>{if(!S||S.st!=='play')return;const before=Array.from(S.g.m);if(CW.undo(S.D,S.g)){for(let c=0;c<before.length;c++)if(before[c]===2&&S.g.m[c]!==2){fx=fx.filter(a=>a.c!==c);fx.push({k:'pop',c,t:0});}else if(before[c]!==2&&S.g.m[c]===2){part(c,'cr').visible=true;fx.push({k:'drop',c,t:0});}refresh();save();hud();say('Took that back.');}});
-  $('bHint').addEventListener('click',()=>{if(!S||S.st!=='play')return;const g=S.g,D=S.D,h=CW.hint(D,g);if(!h)return;if(!S.run)S.run=true;g.hints++;g.pen+=CW.HINT;
+  $('bHint').addEventListener('click',()=>{if(!S||S.st!=='play')return;if(S.g.hints>=3){say('No hints left: three per puzzle.','warn');return;}const g=S.g,D=S.D,h=CW.hint(D,g);if(!h)return;if(!S.run)S.run=true;g.hints++;g.pen+=CW.HINT;
     if(h.wrong!=null){const c=h.wrong;CW.set(D,g,c,0);fx=fx.filter(a=>a.c!==c);fx.push({k:'pop',c,t:0});hintC=c;hintT=1.6;refresh();save();hud();say('That crown was in the wrong square, so it is gone. '+CW.HINT+' seconds added.','warn');return;}
     const c=h.crown,was=g.m[c];CW.set(D,g,c,2);hintC=c;hintT=2.4;after(c,was,2);if(S.st==='play')say('Hint: this is the only square its '+({row:'row',col:'column',reg:'color'}[h.why]||'color')+' can use. '+CW.HINT+' seconds added.','warn');});
   $('bAuto').addEventListener('click',()=>{AUTO=!AUTO;ls.set('kcrown1-auto',AUTO);if(S){refresh();hud();say(AUTO?'Auto ✕ on: squares a crown rules out are crossed for you.':'Auto ✕ off: cross squares out yourself.');}});

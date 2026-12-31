@@ -422,7 +422,7 @@ function goHome(){pause();save();S=null;renderHome();showHome();document.body.cl
 function say(t,ms,cls){updateUI.hold=true;const m=$('msg');m.textContent=t;m.className='status'+(cls?' '+cls:'');clearTimeout(say.t);say.t=setTimeout(()=>{updateUI.hold=false;if(S)updateUI();},ms||2000);}
 function startPlay(){if(!S.started){S.started=true;track('puzzle_start',{level:S.lv.n});}if(!timerT)resume();}
 function setMsg(t,cls){if(updateUI.hold)return;const m=$('msg');m.className='status'+(cls?' '+cls:'');m.textContent=t;}
-$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=S.lv.h)return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
+$('bHint').onclick=()=>{if(!S||S.st!=='play'||busy||S.hints>=hintCap())return;if(doHint()){startPlay();S.hints++;save();track('hint',{level:S.lv.n});updateUI();}};
 var armed=0;
 $('bReveal').onclick=function(){
   if(S&&S.st==='rev'){if(S.mine==null)return;S.viewMine=!S.viewMine;viewBoard();build();updateUI();return;}
@@ -435,7 +435,9 @@ $('bHelp').onclick=()=>{pause();openM('mHow');};
 $('bHow').onclick=()=>openM('mHow');
 $('mHow').addEventListener('click',e=>{if(e.target===$('mHow')){closeM('mHow');if(S&&S.st==='play'&&S.started)resume();}});
 document.querySelector('#mHow .btn').addEventListener('click',()=>{if(S&&S.st==='play'&&S.started)resume();});
-function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+S.lv.h;$('bHint').disabled=S.st!=='play'||S.hints>=S.lv.h;const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
+/* a hint places a mirror, so the last mirror is never a hint: Hint alone used to finish the first level (Dec 30 2026) */
+function hintCap(){return Math.max(0,Math.min(S.lv.h,(S.p&&S.p.k||1)-1));}
+function hintMeter(){$('hintMeter').textContent='Hints '+S.hints+'/'+hintCap();$('bHint').disabled=S.st!=='play'||S.hints>=hintCap();const cm=S.st==='rev'&&S.mine!=null;$('bReveal').disabled=S.st!=='play'&&!cm;
   if(!armed)$('bReveal').textContent=cm?(S.viewMine?'Solution':'My board'):'Reveal';}
 
 /* ---------- WordLite ---------- */
