@@ -475,7 +475,7 @@ let R=null,typed=[],busy=false,timerT=null,CH=null,viewAll=false,viewRow=-1; /* 
 const keyOf=m=>m==='daily'?P0+DAY+'-easy':P0+'prac'; /* hub format: <prefix>-<day>-<level> with st */
 {const o=ls.get(P0+'d'+DAY,null);if(o&&!ls.get(P0+DAY+'-easy',null)){o.st=o.over?'done':'play';ls.set(P0+DAY+'-easy',o);}}
 function fresh(mode,seed){return {mode,seed,done:[],gs:[],bank:START,pts:0,used:0,over:false,secs:0,streak:0,bestStk:0};}
-function save(){if(R){R.st=R.over?'done':'play';ls.set(keyOf(R.mode),R);}}
+function save(){if(R){R.st=R.over?'done':'play';ls.set(keyOf(R.mode),R);/* a finished friend's run goes to the server as soon as it ends */if(R.over&&R.chal&&R.chal.c&&R.cp!==R.chal.c){try{const n=cleanName(getName()||'');if(n)chPost(R.chal.c,n);}catch(e){}}}}
 const cur=()=>seqWord(R.seed,R.done.length);
 const locked=()=>R.done.slice(-WIN);
 function clash(c,ch){if(!ch)return false;return locked().some(d=>d.w[c]===ch);}
@@ -486,10 +486,11 @@ function renderHome(){
   const mk=(id,t,sub,col,done)=>{const b=document.createElement('button');b.type='button';b.className='wl';b.id=id;b.style.background=col;b.innerHTML='<span>'+t+'<small>'+sub+'</small></span>'+(done?'<span class="tick">✓</span>':'<span class="go">›</span>');box.appendChild(b);return b;};
   mk('bDaily','Today’s run',d&&d.over?(d.done.length+' rows · '+d.pts+' pts'):d&&d.used?('In progress · '+d.done.length+' rows'):'Same words for everyone','var(--easy)',d&&d.over).onclick=()=>start('daily');
   mk('bPrac','Practice',p&&!p.over&&p.used?('In progress · '+p.done.length+' rows'):'New words every time'+(best?' · best '+best.rows+' rows':''),'var(--med)').onclick=()=>start('practice');
-  const cb=$('chalBox');if(CH){cb.hidden=false;cb.innerHTML='<b>'+esc(CH.n)+'</b> solved <b>'+CH.r+' row'+(CH.r===1?'':'s')+'</b> ('+CH.p+' pts) on this run.<br>Same words. Can you go further?<br><button class="btn primary" id="bChal" type="button" style="margin-top:8px">Play '+esc(CH.n)+'’s run</button>';$('bChal').onclick=()=>start('chal');}else cb.hidden=true;
+  const cb=$('chalBox');if(CH&&CH.played){cb.hidden=false;cb.innerHTML='🎯 You already played <b>'+esc(CH.n)+'</b>’s run. See the result in Your challenges on the games page.';}
+  else if(CH){cb.hidden=false;cb.innerHTML='<b>'+esc(CH.n)+'</b> '+(CH.r?'solved <b>'+CH.r+' row'+(CH.r===1?'':'s')+'</b> ('+CH.p+' pts)':'scored <b>'+CH.p+' pts</b>')+' on this run.<br>Same words. Can you go further?<br><button class="btn primary" id="bChal" type="button" style="margin-top:8px">Play '+esc(CH.n)+'’s run</button>';$('bChal').onclick=()=>start('chal');}else cb.hidden=true;
 }
 function start(mode){
-  if(mode==='chal'){R=fresh('practice',CH.seed);R.chal={n:CH.n,p:CH.p,r:CH.r};save();}
+  if(mode==='chal'){R=fresh('practice',CH.seed);R.chal={n:CH.n,p:CH.p,r:CH.r,c:CH.c||''};save();}
   else{const sv=ls.get(keyOf(mode),null);
     if(mode==='daily')R=sv&&sv.seed===dailySeed()?sv:fresh('daily',dailySeed());
     else R=sv&&!sv.over?sv:fresh('practice',newSeed());}
@@ -555,13 +556,25 @@ function showEnd(){const rows=R.done.length,best=ls.get(P0+'best',null);
   /* once the player has a name, post the score automatically, so a finished run is stored even while the Post box is hidden */
   {const AP=window.__ap=window.__ap||{},k='r'+DAY;if(R.mode==='daily'&&rows>0&&!posted&&SB_URL&&getName()&&!AP[k]){AP[k]=1;const nm=cleanName(getName()),r0=R;if(nm)postRow(TABLE,{day:DAY,level:'easy',name:nm,secs:Math.max(5,R.secs),hints:0,pid:pid(),putts:Math.max(0,32000-R.pts)}).then(r=>{if(r!=='ok'){AP[k]=0;return;}ls.set(P0+'posted-'+DAY,true);track('post_score');if(R===r0){$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+nm+'.';}});}}
   $('postedNote').hidden=!(R.mode==='daily'&&posted);if(posted)$('postedNote').textContent='✓ You’re on today’s leaderboard.';
+  if(R.chal&&R.chal.c&&getName())chPost(R.chal.c,cleanName(getName()));
   $('bSend').textContent=R.chal?'Send it back':'Send this run';$('bWAgain').hidden=R.mode==='daily';$('bWPrac').hidden=R.mode!=='daily';
   openM('mWin');}
-function runLink(){return location.origin+location.pathname+'?run='+R.seed+'&p='+R.pts+'&r='+R.done.length+'&n='+encodeURIComponent(cleanName(getName())||'A friend');}
+function runLink(c){return location.origin+location.pathname+'?run='+R.seed+'&p='+R.pts+'&r='+R.done.length+'&n='+encodeURIComponent(cleanName(getName())||'A friend')+(c?'&c='+c:'');}
+/* srv1 (Dec 31 2026): challenges are also kept on the server, like every other game. A sent run becomes a race (game_races) with the sender's
+   result under it (game_runs, vs = race code), so it shows in Your challenges, friends' results come back, a challenge made after arriving on
+   someone's link is tagged as a reply, and a link you already played is recognised. The link still carries the run itself, so it works offline too. */
+const CG='lineuprun',chLv=seed=>'c'+Math.abs(Math.floor(seed)).toString(36).slice(-10),mkC=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'[b%55]).join('');
+let chBusy='';async function chPost(race,name){if(!SB_URL||!R||!R.over||!name||R.cp===race||chBusy===race)return;chBusy=race;try{await chPost1(race,name);}finally{chBusy='';}}
+async function chPost1(race,name){const r0=R,r=await postRow('game_runs',{game:CG,code:mkC(),day:DAY,level:chLv(R.seed),name,secs:Math.max(5,Math.min(86400,Math.round(R.secs||5))),hints:0,vs:race,pid:pid(),putts:Math.max(0,Math.min(32000,32000-R.pts))});if(r==='ok'&&R===r0){R.cp=race;save();}}
+async function chEnsure(name){if(!SB_URL||!R||!R.over||!name)return '';
+  if(R.chal&&R.chal.c){await chPost(R.chal.c,name);return R.chal.c;}
+  if(!R.cc){const code=mkC(),r0=R,r=await postRow('game_races',{game:CG,code,day:DAY,level:chLv(R.seed),name,pid:pid(),re:window.__duFrom||undefined});if(r!=='ok'||R!==r0)return '';R.cc=code;save();}
+  await chPost(R.cc,name);return R.cc;}
 function squares(){return R.done.map(d=>'🟩'.repeat(5)+' '+d.k).slice(0,14).join('\n')+(R.done.length>14?'\n…':'');}
 $('bShare').onclick=()=>shareText(`LineUp Run 🔠 ${R.mode==='daily'?'#'+(DAY+1):'practice'}\n${R.done.length} rows · ${R.pts} pts · ${R.used} guesses\n${squares()}\nHow far can you run? https://kiwisart.com/lineuprun/`,'Result copied');
 $('bSend').onclick=async()=>{let name=getName();if(!name&&window.kaAskName)name=cleanName(await kaAskName()||'');if(name&&!getName())setName(name);
-  track('run_send');shareText(`🏃 I solved ${R.done.length} rows (${R.pts} pts) on this LineUp Run. Same words for you. Can you go further?\n${runLink()}`,'Run link copied');};
+  let cc='';try{cc=await Promise.race([chEnsure(cleanName(getName())||''),new Promise(r=>setTimeout(()=>r(''),2500))]);}catch(e){}
+  track('run_send');shareText(`🏃 I solved ${R.done.length} rows (${R.pts} pts) on this LineUp Run. Same words for you. Can you go further?\n${runLink(cc)}`,'Run link copied');};
 $('bPost').onclick=async function(){const name=cleanName($('nm').value);if(!name){toast('Type a name first');return;}setName(name);this.disabled=true;
   const r=await postRow(TABLE,{day:DAY,level:'easy',name,secs:Math.max(5,R.secs),hints:0,pid:pid(),putts:Math.max(0,32000-R.pts)});
   if(r==='ok'){ls.set(P0+'posted-'+DAY,true);$('gp').style.display='none';$('postedNote').hidden=false;$('postedNote').textContent='✓ You’re on today’s leaderboard as '+name+'.';track('post_score');}
@@ -579,8 +592,17 @@ $('bAgain').onclick=$('bWAgain').onclick=()=>{closeM('mWin');ls.del(keyOf('pract
 $('bWPrac').onclick=()=>{closeM('mWin');start('practice');};
 KB={press,del,enter,on:()=>!isHome()&&R&&!R.over};
 (function(){const q=new URLSearchParams(location.search),s=parseInt(q.get('run'),10);
-  if(s>0){CH={seed:s,p:Math.max(0,parseInt(q.get('p'),10)||0),r:Math.max(0,parseInt(q.get('r'),10)||0),n:cleanName(q.get('n'))||'A friend'};try{history.replaceState(null,'',location.pathname);}catch(e){}}
-  renderHome();})();
+  const okc=x=>/^[A-Za-z0-9]{8}$/.test(x||'')?x:'';
+  if(s>0){CH={seed:s,p:Math.max(0,parseInt(q.get('p'),10)||0),r:Math.max(0,parseInt(q.get('r'),10)||0),n:cleanName(q.get('n'))||'A friend',c:okc(q.get('c'))};try{history.replaceState(null,'',location.pathname);}catch(e){}}
+  renderHome();
+  /* srv1: has this player already played this run somewhere else? And a bare ?challenge=CODE link (from Your challenges) is turned back into the run */
+  (async()=>{try{const only=okc(q.get('challenge')||q.get('duel'));
+    if(!CH&&only&&SB_URL){const a=await sb('game_races?select=code,level,name&game=eq.'+CG+'&code=eq.'+only),j=a.ok?await a.json():[];if(!j[0]||!/^c[0-9a-z]{1,10}$/.test(j[0].level||''))return;
+      let p=0;try{const b=await sb('game_runs?select=putts&game=eq.'+CG+'&vs=eq.'+only+'&order=putts.asc&limit=1'),k=b.ok?await b.json():[];if(k[0]&&k[0].putts!=null)p=32000-k[0].putts;}catch(e){}
+      CH={seed:parseInt(j[0].level.slice(1),36),p,r:0,n:cleanName(j[0].name)||'A friend',c:only};try{history.replaceState(null,'',location.pathname);}catch(e){}renderHome();}
+    if(!CH||!CH.c||!SB_URL)return;window.__duFrom=CH.c;
+    const pr=await sb('rpc/ch_mine',{method:'POST',headers:sbHeaders(),body:JSON.stringify({p_pid:pid()})});if(!pr.ok)return;const L=await pr.json();
+    if(Array.isArray(L)&&L.some(x=>x&&x.vs===CH.c&&x.code)){CH.played=1;renderHome();}}catch(e){}})();})();
 window.__lr={FX,get R(){return R;},cur:()=>cur(),seqWord,start,press,enter,del};
 
 

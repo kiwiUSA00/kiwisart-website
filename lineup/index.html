@@ -757,6 +757,8 @@ function duHomeRaces(box){const items=LV.map(lv=>({lv,d:duGet(lv)})).filter(x=>x
       return `<p><b>🎯 ${lv.t} race${d.host?'':' with '+duEsc(d.name)}:</b> ${txt||(st==='done'?'':'Not played yet')}</p>`;}).join('');};
   draw();items.forEach(({d})=>duStand(d.code).then(()=>{if(document.body.contains(w))draw();}));}
 const _duRH=renderHome;renderHome=function(){_duRH.apply(this,arguments);const box=$('levels');if(!box)return;
+  /* Challenge a friend (same puzzle, fastest time wins) is back on the home screen, above the family links (Dec 31 2026) */
+  if(duOn()){const c=document.createElement('button');c.type='button';c.className='wl';c.id='bDuelHome';c.innerHTML='<span style="display:block;text-align:center"><b>🎯 Challenge a friend</b><small style="display:block;font-weight:700;opacity:.8">Same puzzle · fastest time wins</small></span>';c.onclick=duMenu;box.appendChild(c);duHomeRaces(box);}
   [['/lineuprun/','mk','🏃 LineUp Run','Endless · how far can you go?'],['/lineupduel/','vs','⚔️ LineUp Duel','Beat the bot'],['/lineup/levels/','mk','⭐ Levels','50 levels · 5 worlds'],['/make/?g=lineup','mk','✏️ Make a LineUp','Build one for a friend'],['/make/?vs=showdown','vs','🆚 Play a friend','LineUp Duel · take turns']].forEach(([h,k,t,s])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;
     a.innerHTML='<span><b>'+t+'</b><small>'+s+'</small></span><span class="go">›</span>';box.appendChild(a);});
   let bn=$('duBan');if(bn)bn.remove();if(!duIn)return;const lv=LV.find(l=>l.n===duIn.level);if(!lv)return;

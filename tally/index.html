@@ -2072,7 +2072,12 @@ function kDuel(A){
       return `<p><b>🎯 ${esc(l.t)} race${d.host?'':' with '+esc(d.name)}:</b> ${txt||(A.status(l.n)==='done'?'':'Not played yet')}</p>`;}).join('');};
     draw();it.forEach(({d})=>stand(d.code).then(()=>{if(document.body.contains(w))draw();}));}
   function home(){const box=A.homeBox();if(!box)return;let b=$('bDuelHome');if(b)b.remove();
-    box.querySelectorAll('.wlx').forEach(e=>e.remove());
+    box.querySelectorAll('.wlx').forEach(e=>e.remove());{const o=$('duRaces');if(o)o.remove();}
+    /* Challenge a friend (same puzzle, fastest time wins) is back on the home screen, above the family links (Dec 31 2026) */
+    if(A.on()){b=document.createElement('button');b.type='button';b.className='wl';b.id='bDuelHome';b.dataset.duel='1';b.innerHTML='<span style="display:block;text-align:center"><b>🎯 Challenge a friend</b><small style="display:block;font-weight:700;opacity:.8">Same puzzle · fastest time wins</small></span>';
+      b.onclick=async ev=>{ev.stopPropagation();if(!GHOST){menu();return;}const l=A.levels.find(l=>A.status(l.n)==='new')||A.levels.find(l=>A.status(l.n)==='play');
+        if(!l){const dn=[...A.levels].reverse().find(l=>A.status(l.n)==='done');if(dn){toast('Tap 🎯 Challenge a friend');A.open(dn.n);}else toast('All revealed today. Come back tomorrow!');return;}
+        if(GHOST&&!getD(l.n)&&!(await pick(l.n)))return;A.open(l.n);if(!GHOST)toast('Finish it, then tap 🎯 Challenge a friend');};box.appendChild(b);homeRaces(box);}
     [['/overlap/','mk','🧱 Tally Stack','Dominoes that overlap'],['/slide/','mk','↔️ Tally Slide','Slide the board'],['/slideduel/','vs','⚔️ Tally Duel','Beat the bot or a friend'],['/make/?g=tally','mk','✏️ Make a Tally','Build one for a friend'],['/slideduel/#friend','vs','🆚 Play a friend','Tally Duel · take turns']].forEach(([h,k,t,sm])=>{const a=document.createElement('a');a.className='wl wlx '+k;a.href=h;
       a.innerHTML='<span>'+t+'<small>'+sm+'</small></span><span class="go">›</span>';a.onclick=ev=>ev.stopPropagation();box.appendChild(a);});
     let bn=$('duBan');if(bn)bn.remove();if(!inc)return;const lv=A.levels.find(l=>l.n===inc.level);if(!lv)return;

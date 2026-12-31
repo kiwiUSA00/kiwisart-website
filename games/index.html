@@ -2308,7 +2308,7 @@ const hkey=it=>it.g+':'+it.code+':'+it.day;const setHid=()=>{try{localStorage.se
 const shown=()=>items.filter(it=>!hidden.includes(hkey(it))&&(!it.sent||group(it).length>1));
 const card=g=>document.querySelector('a.game.'+g);
 const title=g=>{const c=card(g),h=c&&c.querySelector('h3,h2');return h?h.textContent:g;};
-const lvName=it=>it.g==='slide'?'Daily':it.g==='sticky'?STK[it.lv]:LVT[it.lv];
+const lvName=it=>it.g==='lineuprun'?'Same words':it.g==='slide'?'Daily':it.g==='sticky'?STK[it.lv]:LVT[it.lv];
 const when=d=>d===DAY?'Today':d===DAY-1?'Yesterday':(DAY-d)+' days ago';
 const art=g=>{const c=card(g),a0=c&&c.querySelector('.art');if(!a0)return '';const f=a0.cloneNode(true);f.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));f.removeAttribute('style');f.className='art chart';return f.outerHTML;};
 const res={};
@@ -2331,7 +2331,7 @@ function line(it){const rows=group(it);
     merge:p=>nf(30000-p)+' pts',outlier:p=>(60-p)+' pts',penalty:p=>{const d=Math.floor((500-p)/20),gf=(500-p)-20*d;return gf+'–'+(gf-d);},pinball:p=>nf((30000-p)*20),plink:p=>(5000-p)+' pts',puck:p=>p<9000?ts(p):Math.round((9990-p)/10)+' goals',
     pyramid:p=>p>=100?Math.floor(p/100)+' left':'cleared',ramp:p=>(3000-p)+' pts',shove:p=>sg((400-p)/10),siege:p=>(1000-p)+' pts',skeet:p=>(100-p)+' hits',skijump:p=>((5000-p)/10).toFixed(1)+' pts',slugger:p=>(20000-p)+' ft',sow:p=>sg((400-p)/5),
     spare:(p,lv)=>{const n={easy:5,medium:6,hard:6,insane:7}[lv]||6;return (n-p)+' of '+n;},stackem:p=>((1000-p)/10).toFixed(1)+' ft',sweep:p=>fmt(Math.round(p/10)),tiles:p=>fmt(Math.round(p/10)),timeline:p=>(110-p)+' pts',toss:p=>sg((400-p)/10),wordfall:p=>nf(30000-p)+' pts',
-    bowls:p=>(8-p)+' pts',stones:p=>(8-p)+' pts',zilch:p=>nf(20000-p)+' pts',hop:p=>p+' moves',slalom:p=>p+' s'};
+    lineuprun:p=>nf(32000-p)+' pts',bowls:p=>(8-p)+' pts',stones:p=>(8-p)+' pts',zilch:p=>nf(20000-p)+' pts',hop:p=>p+' moves',slalom:p=>p+' s'};
   const chf=r=>{const f=r.putts!=null&&CHF[it.g];if(!f)return null;try{return f(+r.putts,it.lv);}catch(e){return null;}};
   const pts=r=>chf(r)||(r.putts!=null&&(it.g==='slide'||it.g==='slideduel')?(32000-r.putts)+' pts '+fmt(r.secs):r.putts!=null&&(it.g==='pin'||it.g==='pinround')?r.putts+' putt'+(r.putts===1?'':'s')+' '+fmt(r.secs):null);
   const list=all.slice(0,3).map((r,i)=>(mine(r)?'You':esc(r.name))+' '+(pts(r)||(score?['1st','2nd','3rd'][i]:fmt(r.secs)))).join(' · ');
@@ -2362,7 +2362,7 @@ loadRes();
 /* other1: challenges played on this player's other devices (phone and computer share one list once they are linked on the You page) */
 (function(){let pid='';try{pid=localStorage.getItem('hd-pid')||'';if(pid.charAt(0)==='"')pid=JSON.parse(pid);}catch(e){}if(!pid)return;
   fetch(U+'/rest/v1/rpc/ch_mine',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:pid})}).then(r=>r.ok?r.json():[]).then(L=>{if(!Array.isArray(L))return;let add=0;
-    L.forEach(r=>{if(!r||!r.t||!/^(easy|medium|hard|insane)$/.test(r.level||'')||r.day<DAY-6)return;if(r.game==='split')r.t='split_runs';if(r.game==='sticky')r.t='sticky_runs';/* Split races live in game_races but their results are in split_runs */
+    L.forEach(r=>{if(!r||!r.t||!(/^(easy|medium|hard|insane)$/.test(r.level||'')||r.game==='lineuprun')||r.day<DAY-6)return;if(r.game==='split')r.t='split_runs';if(r.game==='sticky')r.t='sticky_runs';/* Split races live in game_races but their results are in split_runs */
       if(r.vs){let it=items.find(i=>i.t===r.t&&i.code===r.vs);
         if(!it){it={g:r.game,day:r.day,lv:r.level,t:r.t,code:r.vs,race:!!r.race,host:!!r.host,name:r.name||'',mine:r.code||null,done:!!r.code,hostRow:null};items.push(it);add++;}
         else{if(r.code&&!it.mine){it.mine=r.code;it.done=true;add++;}if(r.host&&!it.host){it.host=true;add++;}}}

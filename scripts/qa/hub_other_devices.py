@@ -9,8 +9,9 @@ MINE=[{'t':'game_runs','game':'herd','day':DAY,'level':'hard','code':'MYRUN001',
  {'t':'game_runs','game':'sixes','day':DAY-1,'level':'medium','code':'MYRUN003','vs':None,'race':False,'host':False},
  {'t':'game_runs','game':'crossing','day':DAY,'level':'easy','code':'MYRUN004','vs':None,'race':False,'host':False},
  {'t':'game_runs','game':'timeline','day':DAY,'level':'hard','code':None,'vs':'BACK0001','race':True,'host':False,'name':'PluckyOwl80'},
+ {'t':'game_runs','game':'lineuprun','day':DAY,'level':'c39u','code':'MYRUN009','vs':'LRRACE01','race':True,'host':False},
  {'t':'split_runs','game':'split','day':DAY,'level':'easy','code':'MYRUN005','vs':'SPLRACE1','race':True,'host':False}]
-RUNS={'game_runs':[{'code':'HOSTRUN1','name':'Jen','secs':80,'hints':0,'putts':None,'vs':None},{'code':'MYRUN001','name':'Troy','secs':60,'hints':0,'putts':None,'vs':'HOSTRUN1'},
+RUNS={'game_runs':[{'code':'MYRUN009','name':'Troy','secs':200,'hints':0,'putts':32000-310,'vs':'LRRACE01'},{'code':'LR2','name':'PluckyOwl80','secs':180,'hints':0,'putts':32000-240,'vs':'LRRACE01'},{'code':'HOSTRUN1','name':'Jen','secs':80,'hints':0,'putts':None,'vs':None},{'code':'MYRUN001','name':'Troy','secs':60,'hints':0,'putts':None,'vs':'HOSTRUN1'},
   {'code':'MYRUN002','name':'Troy','secs':90,'hints':0,'putts':30,'vs':'RACE0001'},{'code':'R2','name':'PBT','secs':70,'hints':0,'putts':24,'vs':'RACE0001'},{'code':'R3','name':'Jen','secs':95,'hints':0,'putts':41,'vs':'RACE0001'},
   {'code':'MYRUN003','name':'Troy','secs':50,'hints':0,'putts':None,'vs':None},{'code':'F1','name':'Jen','secs':40,'hints':0,'putts':None,'vs':'MYRUN003'},
   {'code':'MYRUN004','name':'Troy','secs':50,'hints':0,'putts':None,'vs':None}],
@@ -46,7 +47,7 @@ async def main():
         for vp in ((1440,900),(393,852)):
             rows,errs,wide=await run(br,vp,MINE);print(vp);[print('  ',r) for r in rows];print('   errs',errs,'wide',wide)
             txt=' | '.join(rows)
-            for want in ('Your turn','You won','Jen','2nd of 3','PBT','Sixes','Split'):
+            for want in ('LineUp Run','310 pts','Your turn','You won','Jen','2nd of 3','PBT','Sixes','Split'):
                 if want.lower() not in txt.lower(): print('  MISSING',want);bad+=1
             if 'Crossing' in txt: print('  a sent link nobody answered should not show');bad+=1
             if errs or wide>0: bad+=1
