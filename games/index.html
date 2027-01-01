@@ -1856,7 +1856,7 @@ a.game,.tcard{position:relative}.d5t .chbdg{top:-9px;right:-9px}
 #todayCard .d5ttl b{font:900 1.3rem/1.1 var(--display,var(--body,system-ui));text-shadow:0 2px 0 rgba(20,20,20,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #todayCard .d5ttl b small{font:800 .85rem var(--body,system-ui)}
 #todayCard .d5st{margin-left:0;flex:none;padding:3px 9px 3px 6px;background:#fff;border:2px solid #141414;color:#141414;font-size:.82rem}#todayCard .d5st.zero{display:none}#todayCard .d5st .fl{font-size:1rem}
-#todayCard .d5top .d5go{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #141414;background:#fff;color:#141414;font:900 .88rem var(--body,system-ui);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 2px 0 #141414}
+#todayCard .d5top .d5go{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:900 .88rem var(--body,system-ui);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 2px 0 #141414}
 #todayCard .d5tabs{order:-1;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible!important;padding:0!important;margin:0!important}
 @media(min-width:700px){#todayCard .d5tabs{grid-template-columns:repeat(8,minmax(0,1fr))}}
 #todayCard .d5tab{flex-direction:row!important;min-height:34px;min-width:0;padding:0 2px!important;gap:3px!important;border:2px solid #141414;background:rgba(255,255,255,.92);color:#141414;font-size:.76rem!important;box-shadow:none;flex:none;white-space:nowrap}
@@ -1870,7 +1870,7 @@ a.game,.tcard{position:relative}.d5t .chbdg{top:-9px;right:-9px}
 #todayCard .d5t .nm{padding:0;background:none!important;color:#fff!important;font-size:.74rem;font-weight:900;max-width:100%;text-shadow:0 1px 2px rgba(20,20,20,.65)}
 #todayCard .d5t.done{opacity:.62}#todayCard .d5t.nx .art{outline:3px solid #ffd23f;outline-offset:2px}#todayCard .d5t .nxt{display:none}
 #todayCard .d5t .ck{top:-8px;right:-8px}
-#todayCard .d5lv{padding:5px 6px 5px 12px}#todayCard .d5lv em{padding:3px 10px}
+/* the Levels row only exists for Puzzle 5 and Word 5, which left five sets with an empty strip: it is hidden here, so every set's card is the same (Levels stay promoted in the Tally & LineUp row and on those games' own home screens) */#todayCard .d5lv{display:none!important}
 
 @media(max-width:360px){#todayCard .d5ttl b{font-size:1.1rem}#todayCard .d5top .d5go{padding:0 10px;font-size:.8rem}#todayCard .d5tab,#todayCard .d5tab i{font-size:.6rem!important;letter-spacing:-.01em}#todayCard .d5tab{gap:2px!important;padding:0 1px!important;border-width:1.5px}#todayCard .d5ttl b{white-space:normal}#todayCard .d5ttl b small{display:block}#todayCard .d5g{gap:7px}}
 .setpill{flex:none;margin-left:auto;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid #141414;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff);color:#141414;font:900 .78rem var(--body);cursor:pointer;white-space:nowrap}
