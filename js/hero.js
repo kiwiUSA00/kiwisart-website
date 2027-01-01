@@ -29,7 +29,7 @@
   var promoBlock = hero.querySelector(".hero-content-promo");
   var promoLink = promoBlock && promoBlock.querySelector("a[data-promo]");
   var promoSrc = (window.matchMedia && window.matchMedia("(max-width: 640px)").matches)
-    ? "/images/hero-promo-games-mobile.jpg" : "/images/hero-promo-games.jpg";
+    ? "/images/hero-promo-games-mobile.jpg?v=2" : "/images/hero-promo-games.jpg?v=2";
   if (promoLink) images.unshift(PROMO);
 
   var idx = 0;
