@@ -53,7 +53,7 @@ def shell(title, desc, url, ld, hdr, body, og='article'):
 <meta property="og:site_name" content="Kiwi's Art">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE}/games/share/games.jpg">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/games/icons/icon-v2.svg" type="image/svg+xml"><link rel="icon" href="/games/icons/icon-192-v2.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/games/icons/apple-touch-icon-v2.png">
 {FONTS}
 {STYLE}
 <script type="application/ld+json">
