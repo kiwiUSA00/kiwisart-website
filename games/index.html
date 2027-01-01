@@ -1856,14 +1856,31 @@ a.game,.tcard{position:relative}.d5t .chbdg{top:-9px;right:-9px}
 /* level dots wear the level colors */
 .lvls i{border-color:#8b97ab}.lvls i:nth-of-type(1){border-color:#4fae55}.lvls i:nth-of-type(2){border-color:#e0a81c}.lvls i:nth-of-type(3){border-color:#e25555}.lvls i:nth-of-type(4){border-color:#9a63dd}
 .lvls i.done:nth-of-type(1){background:#6cc36c}.lvls i.done:nth-of-type(2){background:#f5c242}.lvls i.done:nth-of-type(3){background:#ef6b6b}.lvls i.done:nth-of-type(4){background:#b57bee}
-/* daily set card: all seven sets in view, Play as a small pill beside the name */
-#todayCard .d5tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible!important;padding:0!important;margin:0!important}
-@media(min-width:700px){#todayCard .d5tabs{grid-template-columns:repeat(8,minmax(0,1fr))}}
-#todayCard .d5tab{min-height:36px;padding:2px 4px!important;gap:4px!important;font-size:.78rem!important;min-width:0}
-#todayCard .d5tab i{padding:0 5px!important;font-size:.64rem!important}
-#todayCard .d5tabs::after{content:"7 sets a day";display:flex;align-items:center;justify-content:center;font:900 .74rem var(--body,system-ui);opacity:.95}
+/* daily set card, as in the mockup: label and set name with the Play pill first, then all seven sets as light chips, then five icon tiles with their names under them */
+#todayCard .d5{color:#141414;gap:12px;padding:16px 14px 14px;border-width:3px}
+#todayCard .d5top{order:-2;align-items:center;gap:8px}
+#todayCard .d5ttl{gap:3px;min-width:0;flex:1}
+#todayCard .d5ttl .lab{font:900 .78rem/1.1 var(--body,system-ui);letter-spacing:.12em;opacity:1}
+#todayCard .d5ttl b{font:900 1.3rem/1.1 var(--display,var(--body,system-ui));text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#todayCard .d5ttl b small{font:800 .85rem var(--body,system-ui)}
+#todayCard .d5st{margin-left:0;flex:none;padding:3px 9px 3px 6px;background:rgba(255,255,255,.4);border:2px solid #141414;color:#141414;font-size:.82rem}#todayCard .d5st.zero{display:none}#todayCard .d5st .fl{font-size:1rem}
 #todayCard .d5top .d5go{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #141414;background:#141414;color:#fff;font:900 .88rem var(--body,system-ui);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:none}
-#todayCard .d5top .d5st{margin-left:auto}#todayCard .d5f.solo{font-size:.82rem;min-height:0}
+#todayCard .d5tabs{order:-1;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible!important;padding:0!important;margin:0!important}
+@media(min-width:700px){#todayCard .d5tabs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+#todayCard .d5tab{flex-direction:row!important;min-height:34px;min-width:0;padding:0 2px!important;gap:3px!important;border:2px solid #141414;background:rgba(255,255,255,.4);color:#141414;font-size:.76rem!important;box-shadow:none;flex:none;white-space:nowrap}
+#todayCard .d5tab i{padding:0!important;background:none!important;color:inherit!important;font-size:.76rem!important;font-weight:800}
+#todayCard .d5tab.on{background:#141414;color:#fff}#todayCard .d5tab.ok{background:rgba(108,195,108,.85)}
+#todayCard .d5tabs::after{content:"7 sets a day";display:flex;align-items:center;justify-content:center;font:900 .74rem var(--body,system-ui);text-align:center;line-height:1.1}
+#todayCard .d5prog,#todayCard .d5f.solo{display:none}
+#todayCard .d5g{gap:10px}
+#todayCard .d5t{background:none;border:0;box-shadow:none!important;color:#141414;gap:5px;align-items:center}
+#todayCard .d5t .art{width:100%;border:3px solid #141414;border-radius:16px;box-sizing:border-box;background:#fff}
+#todayCard .d5t .nm{padding:0;background:none!important;color:#141414!important;font-size:.74rem;font-weight:800;max-width:100%}
+#todayCard .d5t.done{opacity:.62}#todayCard .d5t.nx .art{outline:3px solid #ffd23f;outline-offset:2px}#todayCard .d5t .nxt{display:none}
+#todayCard .d5t .ck{top:-8px;right:-8px}
+#todayCard .d5lv{padding:5px 6px 5px 12px;background:rgba(255,255,255,.35);border:2px solid #141414;color:#141414}#todayCard .d5lv em{padding:3px 10px}
+#todayCard .d5f{color:#141414}#todayCard .d5f span{text-shadow:none}#todayCard .d5f .btn.sm{color:#141414;border-color:#141414}
+@media(max-width:360px){#todayCard .d5ttl b{font-size:1.1rem}#todayCard .d5top .d5go{padding:0 10px;font-size:.8rem}#todayCard .d5tab,#todayCard .d5tab i{font-size:.6rem!important;letter-spacing:-.01em}#todayCard .d5tab{gap:2px!important;padding:0 1px!important;border-width:1.5px}#todayCard .d5ttl b{white-space:normal}#todayCard .d5ttl b small{display:block}#todayCard .d5g{gap:7px}}
 .setpill{flex:none;margin-left:auto;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid #141414;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff);color:#141414;font:900 .78rem var(--body);cursor:pointer;white-space:nowrap}
 .shelfh:has(.setpill)>span{display:none}
 #chSheet{position:fixed;inset:0;z-index:90;background:rgba(10,20,35,.55);display:grid;place-items:end center;padding:12px}
@@ -1874,7 +1891,7 @@ a.game,.tcard{position:relative}.d5t .chbdg{top:-9px;right:-9px}
 #chSheet .pk .art{width:100%;aspect-ratio:1;border-radius:14px;border:2px solid #141414;overflow:hidden;position:relative}
 #chSheet .x{display:block;width:100%;min-height:46px;margin-top:12px;border-radius:999px;border:2px solid #141414;background:var(--card);color:var(--ink);font:900 .95rem var(--body);cursor:pointer}
 #chSheet .mkcard{margin:0;grid-template-columns:1fr!important}#chSheet .mkcard .mkh{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:8px;min-width:0}#chSheet .mkcard .mkps{display:flex;flex-wrap:wrap;gap:6px;position:static!important}#chSheet .mkcard .mkps a{white-space:nowrap}
-@media(max-width:360px){#todayCard .d5ttl b{font-size:1.2rem!important;white-space:nowrap}#todayCard .d5st small{display:none}#todayCard .d5st{padding:4px 8px 4px 6px}#todayCard .d5top .d5go{padding:0 10px;font-size:.8rem}#todayCard .d5top{gap:6px}#chFriend small{font-size:.72rem}.setpill{font-size:.72rem;padding:0 9px}}
+@media(max-width:360px){#chFriend small{font-size:.72rem}.setpill{font-size:.72rem;padding:0 9px}}
 </style>
 <script>(function(){
 const $=id=>document.getElementById(id),hub=$('hub2'),tc=$('todayCard'),mk=$('mkCard');if(!hub||!tc)return;
@@ -1913,7 +1930,10 @@ document.addEventListener('ka-chal',paint);
 /* a result badge clears once you open that game from the hub */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.game,a.tcard,a.d5t');if(!a||!window.kaChal||!window.kaChal.markSeen)return;const g=[...a.classList].find(c=>!/^(game|tcard|d5t|more|hide|done|nx|famdup|kaHasCh)$/.test(c));if(g)window.kaChal.markSeen(g);},true);
 /* daily set card: move Play next up beside the set name; repaint badges when the card redraws */
-function card(){const top=tc.querySelector('.d5top'),f=tc.querySelector('.d5f');if(!top||!f||top.querySelector('.d5go'))return;const b=f.querySelector('a.btn');
+function card(){const top=tc.querySelector('.d5top'),f=tc.querySelector('.d5f');if(!top||!f)return;
+  const tt=top.querySelector('.d5ttl');if(tt&&!tt.querySelector('.lab')){const nm=tt.querySelector('b'),sp=tt.querySelector('span'),num=sp?(sp.textContent.match(/#\d+/)||[''])[0]:'',n=tc.querySelectorAll('a.d5t.done').length,tot=tc.querySelectorAll('a.d5t').length;
+    const lab=document.createElement('span');lab.className='lab';lab.textContent='TODAY'+(num?' · '+num:'');if(sp)sp.remove();tt.insertBefore(lab,tt.firstChild);if(nm){const sm=document.createElement('small');sm.textContent=' · '+(n===tot?'all '+tot+' done':n+' of '+tot+' played');nm.appendChild(sm);}}
+  if(top.querySelector('.d5go'))return;const b=f.querySelector('a.btn');
   if(b){b.classList.remove('btn');b.classList.add('d5go');b.textContent=b.textContent.replace(/^Next: /,'Play ').replace(/^Play: /,'Play ');top.appendChild(b);f.classList.add('solo');}}
 /* each category carries its own set */
 const SEC={secNum:'d5',secWord:'w5',secTrivia:'t5',secSport:'s5',secArcade:'a5',secBrain:'b5',secCards:'c5'};

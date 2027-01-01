@@ -8,7 +8,7 @@ localStorage.setItem('du-timeline-duel-%d-hard',JSON.stringify({code:'TURNCODE',
 localStorage.setItem('du-darts-duel-%d-easy',JSON.stringify({code:'WAITCODE',name:'Troy',race:1,host:1,secs:null}));localStorage.setItem('du-darts-run-%d-easy',JSON.stringify('MYRUNWWW'));
 localStorage.setItem('du-toss-duel-%d-medium',JSON.stringify({code:'RESCODE1',name:'MightyTui12',race:1,secs:null}));localStorage.setItem('du-toss-run-%d-medium',JSON.stringify('MYRUNRRR'));}catch(e){}"""%((DAY,)*5)
 async def run(br,w,seed=True):
-    c=await br.new_context(viewport={'width':w,'height':900});errs=[]
+    c=await br.new_context(viewport={'width':w,'height':900},color_scheme=os.environ.get('SCHEME','light'));errs=[]
     if seed: await c.add_init_script(SEED)
     async def rt(route):
         pu=urllib.parse.urlparse(route.request.url)
@@ -48,7 +48,7 @@ async def run(br,w,seed=True):
     r['mkBack']=await p.evaluate("!document.getElementById('chSheet')&&!!document.getElementById('mkCard')&&getComputedStyle(document.getElementById('mkCard')).display==='none'")
     # a set pill switches the daily card to that set
     await p.evaluate("[...document.querySelectorAll('.setpill')].find(x=>/^Word 5/.test(x.textContent)).click()");await p.wait_for_timeout(500)
-    r['pillSwitch']=await p.evaluate("(document.querySelector('#todayCard .d5ttl b')||{}).textContent+' | go '+!!document.querySelector('#todayCard .d5top .d5go')")
+    r['pillSwitch']=await p.evaluate("(document.querySelector('#todayCard .d5ttl b')||{}).textContent+' | '+(document.querySelector('#todayCard .d5ttl .lab')||{}).textContent+' | go '+!!document.querySelector('#todayCard .d5top .d5go')")
     await c.close();return o,r,errs
 async def main():
     bad=0
