@@ -65,7 +65,7 @@ def shell(title, desc, url, ld, hdr, body, og='article'):
 {hdr}
 
 {body}
-<footer>&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com">kiwisart.com</a> &middot; <a href="/games/privacy.html">Privacy</a> &middot; <a href="/games/terms.html">Terms</a> &middot; <a href="https://kiwisart.com/contact.html">Contact</a></footer>
+<footer>&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="/games/privacy.html">Privacy</a> &middot; <a href="/games/terms.html">Terms</a></footer>
 </main>
 <script src="/games/app.js"></script>
 </body>

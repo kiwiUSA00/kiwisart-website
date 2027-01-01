@@ -66,7 +66,7 @@ def page(g):
   <div class="wrow"><button class="btn" id="bHow" type="button">How to play</button>{g.get('homebtn', '')}</div>
   <div class="ad" id="ad1"></div>
   <p class="wday" id="dateline" hidden></p>
-  <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com" target="_blank" rel="noopener">kiwisart.com</a> &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
+  <p class="copy">&copy; 2026 Kiwi&rsquo;s Art &middot; <a href="https://kiwisart.com/games/privacy.html" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://kiwisart.com/games/terms.html" target="_blank" rel="noopener">Terms</a></p>
 </section>
 <!-- seo-about -->
 <section class="sa" aria-labelledby="saT">{SACSS}
