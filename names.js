@@ -267,6 +267,23 @@
   else if (document.readyState === 'complete') setTimeout(loadMore, 300); else window.addEventListener('load', function(){ setTimeout(loadMore, 300); });
 })();
 
+/* xdev (Jan 1 2027): levels finished today on this player's other linked devices count as done here too.
+   The server (my_done) answers only for a device that is linked to others; the answer is kept for the day in ka-xdone.
+   window.KA_XDONE.has(game, level) / .levels(game); a 'ka-xdone' event fires when the list changes. */
+(function(){
+  var K='ka-xdone',n=new Date(),DAY=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,11,6))/864e5),cur=null;
+  try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.d===DAY&&Array.isArray(o.L))cur=o;}catch(e){}
+  window.KA_XDONE={has:function(g,lv){return !!(cur&&cur.L.indexOf(g+':'+lv)>=0);},levels:function(g){var out=[];if(cur)cur.L.forEach(function(x){if(x.indexOf(g+':')===0)out.push(x.slice(g.length+1));});return out;},pull:pull};
+  var busy=false;
+  function pull(force){var pid='';try{pid=localStorage.getItem('hd-pid')||'';if(pid.charAt(0)==='"')pid=JSON.parse(pid);}catch(e){}
+    if(!pid||busy||typeof fetch!=='function'||(!force&&cur&&Date.now()-cur.t<45000))return;busy=true;
+    fetch('https://azdlmhgpjdasrcuoboia.supabase.co/rest/v1/rpc/my_done',{method:'POST',headers:{apikey:'sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv',Authorization:'Bearer sb_publishable_91Slzmuf7Tqwyun2PXTjDg_wrfoVTGv','Content-Type':'application/json'},body:JSON.stringify({p_pid:pid})})
+      .then(function(r){return r.ok?r.json():null;}).then(function(rows){busy=false;if(!Array.isArray(rows))return;var L=[];rows.forEach(function(x){if(x&&x.day===DAY&&x.g&&x.level){var k=x.g+':'+x.level;if(L.indexOf(k)<0)L.push(k);}});L.sort();
+        var was=cur?cur.L.join('|'):'';cur={d:DAY,t:Date.now(),L:L};try{localStorage.setItem(K,JSON.stringify(cur));}catch(e){}
+        if(was!==L.join('|')){try{document.dispatchEvent(new CustomEvent('ka-xdone'));}catch(e){}}}).catch(function(){busy=false;});}
+  /* pages whose own script ran before this one repaint from what is already known */if(cur&&cur.L.length)setTimeout(function(){try{document.dispatchEvent(new CustomEvent('ka-xdone'));}catch(e){}},0);
+  pull();document.addEventListener('visibilitychange',function(){if(!document.hidden)pull();});window.addEventListener('pageshow',function(e){if(e.persisted)pull();});
+})();
 /* home2 (Jan 1 2027): the compact game home screen. One layer for every game page: a top bar (All games, How to play, Share),
    a small badge beside the name, the levels as one row of chips, one yellow Challenge a friend button, the family games as a row
    of icons, a one-line pill for a challenge sent to you, and a countdown once every level is done. It only restyles and regroups
@@ -352,7 +369,7 @@
       var n0=new Date(),dn=Math.floor((Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate()))/864e5),pick=[];for(var k=0;k<3&&k<pool.length;k++)pick.push(pool[(dn*3+k)%pool.length]);
       var sig=d5+'|'+pick.map(function(x){return x.g;}).join(',');var bx=document.getElementById('kh2below');if(!bx){bx=document.createElement('div');bx.id='kh2below';sa.parentNode.insertBefore(bx,sa);}if(bx.getAttribute('data-sig')===sig)return;bx.setAttribute('data-sig',sig);
       bx.innerHTML=d5+'<p class="kh2lab">YOU MIGHT LIKE</p><div class="kh2cards">'+pick.map(function(x){return '<a class="kh2card" href="/'+x.g+'/"><i aria-hidden="true" style="background:'+ESC(x.bg)+'">'+x.svg+'</i><span>'+ESC(x.t)+'</span></a>';}).join('')+'</div><a class="kh2allg" href="/games/">All games ›</a>';}catch(e){}}
-    var busy=false,mo=null;
+    var busy=false,mo=null;document.addEventListener('ka-xdone',function(){try{apply();}catch(e){}});
     function apply(){
       var b=box();if(!b||busy)return;busy=true;if(mo)mo.disconnect();
       try{
@@ -365,11 +382,11 @@
         [].forEach.call(b.querySelectorAll('.frrowb'),function(e){e.classList.add('kh2ch');var bb=e.querySelector('b');if(bb&&!/Challenge/.test(bb.textContent))bb.textContent='🎯 Challenge a friend';});
         var ch1=b.querySelector('#bDuelHome:not([hidden]),.kh2ch,.frcard'),pr1=b.querySelector('.kh2prac');while(ch1&&ch1.parentNode&&ch1.parentNode!==b)ch1=ch1.parentNode;if(ch1&&pr1&&pr1.previousElementSibling!==ch1&&!(pr1.compareDocumentPosition(ch1)&2))b.insertBefore(pr1,ch1.nextSibling);
         b.style.setProperty('--kh2n',Math.min(4,Math.max(1,lv.length)));var done=0,next=null;
-        lv.forEach(function(e){e.classList.add('kh2lv');var s=e.firstElementChild,sm=e.querySelector('small');var t=sm?sm.textContent.trim():'';/* done: the kit's tick, or (Tally) its 'Solved today' line */var d=!!e.querySelector('.tick')||/Solved today|\u2713|\u2714/.test(t);
+        lv.forEach(function(e){e.classList.add('kh2lv');var s=e.firstElementChild,sm=e.querySelector('small');var t=sm?sm.textContent.trim():'';/* done: the kit's tick, or (Tally) its 'Solved today' line */var d=!!e.querySelector('.tick')||/Solved today|\u2713|\u2714/.test(t);/* or finished on another linked device */var xk=(e.dataset&&e.dataset.lv)||NAME(e).toLowerCase(),xd=!d&&!!window.KA_XDONE&&/^(easy|medium|hard|insane)$/.test(xk)&&KA_XDONE.has((location.pathname.split('/')[1]||''),xk);if(xd){d=true;t='Done';}
           if(d){done++;var m=t.match(/(\d+:\d\d(?:\.\d+)?|[\d,.]+ (?:of [\d,.]+ )?(?:pts|points|shots|darts|moves|rows|ft|hits)|[+\-−]?\d+(?:\.\d+)?$)/);t=/Revealed/.test(t)?'Revealed':'✓ '+(m?m[1].replace(/ of [\d,.]+ points/,' pts').replace(' points',' pts'):'Done');}
           else{if(!next&&!/In progress/.test(t))next=e;t=/In progress/.test(t)?'In progress':t.split(' · ')[0];}
           var nm=NAME(e).length;e.classList.toggle('kh2long',nm>8&&nm<=11);e.classList.toggle('kh2xl',nm>11);e.classList.toggle('kh2done',d);e.classList.remove('kh2next');if(s)s.setAttribute('data-kh2',t);});
-        if(!next)next=lv.filter(function(e){return !e.querySelector('.tick');})[0];
+        if(!next)next=lv.filter(function(e){return !e.querySelector('.tick')&&!e.classList.contains('kh2done');})[0];
         if(next&&done<lv.length){next.classList.add('kh2next');}
         /* family games as a row of icons */
         var old=b.querySelector('.kh2ic'),xs=[].filter.call(b.querySelectorAll('.wlx'),function(e){return true;});

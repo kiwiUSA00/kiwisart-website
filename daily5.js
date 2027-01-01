@@ -35,7 +35,8 @@
   function day(){const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,11,6))/864e5);}
   function ymd(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;}
   // levels of one game solved today (revealed puzzles don't count)
-  function solved(x){const D=day(),out=[];
+  function solved(x){const a=solved0(x);try{if(window.KA_XDONE)KA_XDONE.levels(x.g).forEach(l=>{if(a.indexOf(l)<0)a.push(l);});}catch(e){}return a;}
+  function solved0(x){const D=day(),out=[];
     if(x.any){const p=`${x.pre}-${D}-`;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(p)===0){const v=get(k);if(v&&v.st==='done')out.push(k.slice(p.length));}}}catch(e){}return out;}
     for(const l of LV){let ok=false;
       if(x.g==='tally'){const k=`${ymd()}:${l}-0`,t=(get('hd-times')||{})[k],r=(get('hd-run')||{})[k];ok=!!((t&&t.best)||(r&&r.solved));}
