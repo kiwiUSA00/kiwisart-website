@@ -9,8 +9,8 @@
   /* Sports 5 (Troy's pick, Dec 23 2026): Posts, Pin, Archery, Biathlon, Darts. Any level counts. */
   const SP=[{g:'posts',t:'Posts',pre:'kpst2'},{g:'pin',t:'Pin',pre:'kpg1'},{g:'archery',t:'Archery',pre:'karc1'},{g:'biathlon',t:'Biathlon',pre:'kbia1'},{g:'darts',t:'Darts',pre:'kdrt1'}];
   SP.forEach(x=>x.any=1);
-  /* Cards 5 (cards and dice) and Brain 5, added Dec 23 2026. Claude's pick of games; Troy can swap any of them. */
-  const CD=[{g:'deal',t:'Deal',pre:'kdeal1',any:1},{g:'eights',t:'Eights',pre:'kei1'},{g:'rack',t:'Rack',pre:'krk1'},{g:'shut',t:'Shut',pre:'kshu1'},{g:'zilch',t:'Zilch',pre:'kzl1'}];
+  /* Cards 5 (cards and dice) and Brain 5, added Dec 23 2026. Cards 5 is Troy's pick since Jan 1 2027: Pyramid and Strokes in, Rack and Shut out. */
+  const CD=[{g:'deal',t:'Deal',pre:'kdeal1',any:1},{g:'eights',t:'Eights',pre:'kei1'},{g:'pyramid',t:'Pyramid',pre:'kpyr1',any:1},{g:'strokes',t:'Strokes',pre:'kso2'},{g:'zilch',t:'Zilch',pre:'kzl1'}];
   const BR=[{g:'crowns',t:'Crowns',pre:'kcrown1'},{g:'jam',t:'Jam',pre:'kjam1'},{g:'sweep',t:'Sweep',pre:'ksweep1'},{g:'tiles',t:'Tiles',pre:'ktiles1'},{g:'merge',t:'Merge',pre:'kmerge1'}];
   BR.forEach(x=>x.any=1);
   /* Trivia 5 and Arcade 5, added Dec 27 2026 with the hub's new Trivia and Arcade sections. Cipher fills the fifth Trivia place until there is a fifth trivia game. */
@@ -51,7 +51,7 @@
     const streak=s.last>=D-1?s.n:0;
     return {id:S.id,set:S,day:D,rows,n,all,streak,best:s.best||0,next:rows.find(r=>!r.done)||null};}
   // e.g. "🟩🟨⬜⬜ Tally": one square per level (Easy, Medium, Hard, Insane), coloured when solved today
-  const ICO={slideduel:'🆚',lineupduel:'🆚',lineuprun:'🏃',infill:'🧩',twofold:'🧵',tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿',deal:'🃏',eights:'🎴',rack:'🀄',shut:'🎲',zilch:'🎲',crowns:'👑',jam:'🚗',sweep:'💣',tiles:'🀄',merge:'🍉',wordfall:'🔤',hive:'🐝',balance:'⚖️'};
+  const ICO={slideduel:'🆚',lineupduel:'🆚',lineuprun:'🏃',infill:'🧩',twofold:'🧵',tally:'🎲',split:'✂️',sixes:'🔢',lineup:'🔠',slide:'↔️',pin:'⛳',penalty:'⚽',spare:'🎳',darts:'🎯',stones:'🥌',posts:'🏈',pinround:'⛳',archery:'🏹',slalom:'⛷️',break:'🎱',skijump:'🎿',sticky:'🏏',bowls:'🟢',biathlon:'🎿',deal:'🃏',pyramid:'🔺',strokes:'⛳',eights:'🎴',rack:'🀄',shut:'🎲',zilch:'🎲',crowns:'👑',jam:'🚗',sweep:'💣',tiles:'🀄',merge:'🍉',wordfall:'🔤',hive:'🐝',balance:'⚖️'};
   function shareText(st){const n=new Date(),dt=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const head=st.all?`✅ All 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`:`${st.n} of 5 done${st.streak>1?` · 🔥 ${st.streak}-day streak`:''}`;
     const sp=st.set.games(st.day).every(x=>x.any);/* sets where any level counts show ticks, not level squares */
