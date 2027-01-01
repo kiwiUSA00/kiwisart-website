@@ -1841,6 +1841,91 @@ section.mine:not(.on){display:none!important}
 </section>
 <!-- /hub-about -->
 </main>
+<!-- hub3 (Jan 1 2027): challenge badges on the game icons, one slim challenges line, all seven daily sets in view, a small Play pill,
+     a set pill on each category, level dots in the level colors, and one yellow Challenge a friend button (the Play a friend card moves into its sheet) -->
+<style id="hub3css">
+.chbdg{position:absolute;top:6px;right:6px;z-index:3;min-width:26px;height:26px;box-sizing:border-box;padding:0 6px;border-radius:999px;border:3px solid #141414;background:#ffd23f;color:#141414;font:900 14px/20px var(--body,system-ui,sans-serif);text-align:center;display:grid;place-items:center;pointer-events:none}
+.chbdg.w{background:#16243b;color:#fff;border-color:#fff;padding:0}.chbdg.r{background:#6cc36c;padding:0}.chbdg svg{width:14px;height:14px;display:block}
+a.game,.tcard{position:relative}.d5t .chbdg{top:-9px;right:-9px}
+#kaAcct[data-ch]{position:relative;overflow:visible}#kaAcct[data-ch]::after{content:attr(data-ch);position:absolute;top:-11px;right:-11px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:900 11px/16px var(--body,system-ui,sans-serif);text-align:center}
+#chLine{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:999px;border:2px solid #ffd23f;background:var(--card);color:var(--ink);font:800 .88rem var(--body);cursor:pointer;width:100%;box-sizing:border-box;text-align:left}
+#chLine[hidden]{display:none}#chLine .n{flex:none;min-width:24px;height:24px;border-radius:999px;background:#ffd23f;color:#141414;font-weight:900;line-height:24px;text-align:center}#chLine .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#chLine .v{flex:none;font-weight:900}
+#chFriend{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;width:100%;box-sizing:border-box;border-radius:16px;border:3px solid #141414;background:#ffd23f;color:#141414;box-shadow:0 3px 0 #141414;font:900 1.05rem var(--body);cursor:pointer}
+#chFriend small{font:800 .8rem var(--body)}
+.chip.chc{background:#ffd23f;color:#141414;display:inline-flex;align-items:center;gap:6px}.chip.chc i{font-style:normal;min-width:20px;height:20px;border-radius:999px;background:#141414;color:#fff;font-size:.72rem;line-height:20px;text-align:center}
+/* level dots wear the level colors */
+.lvls i{border-color:#8b97ab}.lvls i:nth-of-type(1){border-color:#4fae55}.lvls i:nth-of-type(2){border-color:#e0a81c}.lvls i:nth-of-type(3){border-color:#e25555}.lvls i:nth-of-type(4){border-color:#9a63dd}
+.lvls i.done:nth-of-type(1){background:#6cc36c}.lvls i.done:nth-of-type(2){background:#f5c242}.lvls i.done:nth-of-type(3){background:#ef6b6b}.lvls i.done:nth-of-type(4){background:#b57bee}
+/* daily set card: all seven sets in view, Play as a small pill beside the name */
+#todayCard .d5tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible!important;padding:0!important;margin:0!important}
+@media(min-width:700px){#todayCard .d5tabs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+#todayCard .d5tab{min-height:36px;padding:2px 4px!important;gap:4px!important;font-size:.78rem!important;min-width:0}
+#todayCard .d5tab i{padding:0 5px!important;font-size:.64rem!important}
+#todayCard .d5tabs::after{content:"7 sets a day";display:flex;align-items:center;justify-content:center;font:900 .74rem var(--body,system-ui);opacity:.95}
+#todayCard .d5top .d5go{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #141414;background:#141414;color:#fff;font:900 .88rem var(--body,system-ui);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:none}
+#todayCard .d5top .d5st{margin-left:auto}#todayCard .d5f.solo{font-size:.82rem;min-height:0}
+.setpill{flex:none;margin-left:auto;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid #141414;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff);color:#141414;font:900 .78rem var(--body);cursor:pointer;white-space:nowrap}
+.shelfh:has(.setpill)>span{display:none}
+#chSheet{position:fixed;inset:0;z-index:90;background:rgba(10,20,35,.55);display:grid;place-items:end center;padding:12px}
+#chSheet .sh{width:min(100%,460px);max-height:88vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:18px;box-sizing:border-box}
+#chSheet h2{margin:0 0 4px;font:900 1.25rem var(--body)}#chSheet p{margin:0 0 12px;font:600 .9rem/1.4 var(--body);color:var(--mute)}
+#chSheet .pk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#chSheet .pk a{display:flex;flex-direction:column;align-items:center;gap:5px;color:inherit;text-decoration:none;font:800 .72rem var(--body);text-align:center;min-width:0}
+#chSheet .pk .art{width:100%;aspect-ratio:1;border-radius:14px;border:2px solid #141414;overflow:hidden;position:relative}
+#chSheet .x{display:block;width:100%;min-height:46px;margin-top:12px;border-radius:999px;border:2px solid #141414;background:var(--card);color:var(--ink);font:900 .95rem var(--body);cursor:pointer}
+#chSheet .mkcard{margin:0;grid-template-columns:1fr!important}#chSheet .mkcard .mkh{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:8px;min-width:0}#chSheet .mkcard .mkps{display:flex;flex-wrap:wrap;gap:6px;position:static!important}#chSheet .mkcard .mkps a{white-space:nowrap}
+@media(max-width:360px){#todayCard .d5ttl b{font-size:1.2rem!important;white-space:nowrap}#todayCard .d5st small{display:none}#todayCard .d5st{padding:4px 8px 4px 6px}#todayCard .d5top .d5go{padding:0 10px;font-size:.8rem}#todayCard .d5top{gap:6px}#chFriend small{font-size:.72rem}.setpill{font-size:.72rem;padding:0 9px}}
+</style>
+<script>(function(){
+const $=id=>document.getElementById(id),hub=$('hub2'),tc=$('todayCard'),mk=$('mkCard');if(!hub||!tc)return;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+/* the slim line and the yellow button sit under the daily set card */
+const line=document.createElement('button');line.type='button';line.id='chLine';line.hidden=true;line.onclick=()=>{if(window.kaChal)window.kaChal.open('');};
+const fr=document.createElement('button');fr.type='button';fr.id='chFriend';fr.innerHTML='<span>Challenge a friend</span><small>Pick a game · same puzzle · best result wins</small>';
+tc.after(line);line.after(fr);const mkOff=()=>{if(mk){mk.hidden=true;mk.style.setProperty('display','none','important');}},mkOn=()=>{if(mk){mk.hidden=false;mk.style.removeProperty('display');}};mkOff();
+fr.onclick=()=>{let m=$('chSheet');if(m)m.remove();m=document.createElement('div');m.id='chSheet';
+  const tiles=[...tc.querySelectorAll('a.d5t')].map(a=>{const art=a.querySelector('.art'),nm=a.querySelector('.nm');return '<a href="'+esc(a.getAttribute('href').split('#')[0])+'#challenge-friend"><div class="art">'+(art?art.innerHTML:'')+'</div>'+esc(nm?nm.textContent:'')+'</a>';}).join('');
+  m.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="chShT"><h2 id="chShT">Challenge a friend</h2><p>Pick a game. You choose the level, send the link, and you both play the same puzzle. Any other game works too: open it and tap Challenge a friend.</p><div class="pk">'+tiles+'</div><div id="chShMk"></div><button class="x" type="button">Close</button></div>';
+  document.body.appendChild(m);if(mk){mkOn();$('chShMk').appendChild(mk);}
+  const close=()=>{if(mk){mkOff();fr.after(mk);}m.remove();};m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.x'))close();});
+  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});try{if(window.gtag)gtag('event','hub_challenge_friend');}catch(e){}};
+/* badges */
+function badge(host,p){if(!host)return;const b=document.createElement('span');b.className='chbdg'+(p.turn?'':p.wait?' w':' r');
+  if(p.turn){b.textContent=p.turn;b.setAttribute('aria-label',p.turn+' challenge'+(p.turn===1?'':'s')+' waiting for you');}else if(p.wait){b.innerHTML=CLOCK;b.setAttribute('aria-label','Challenge sent, waiting on friends');}else{b.innerHTML=TICK;b.setAttribute('aria-label','Challenge result is in');}
+  b.setAttribute('role','img');host.appendChild(b);}
+let busy=false;
+function paint(){if(busy||!window.kaChal||!window.kaChal.pend)return;busy=true;try{const P=window.kaChal.pend();
+  document.querySelectorAll('.chbdg').forEach(e=>e.remove());document.querySelectorAll('.kaHasCh').forEach(e=>e.classList.remove('kaHasCh'));
+  let turn=0;const names=[];let any=0;
+  Object.keys(P).forEach(g=>{const p=P[g];if(!p.turn&&!p.wait&&!p.res)return;any++;if(!/^[a-z0-9]+$/.test(g))return;
+    document.querySelectorAll('a.game.'+g+',a.tcard.'+g+',#todayCard a.d5t.'+g).forEach(a=>{a.classList.add('kaHasCh');badge(a,p);});
+    if(p.turn){turn+=p.turn;names.push(window.kaChal.title(g));}});
+  line.hidden=!turn;if(turn)line.innerHTML='<span class="n">'+turn+'</span><span class="t">challenge'+(turn===1?'':'s')+' waiting · '+esc(names.slice(0,3).join(', '))+'</span><span class="v">View ›</span>';
+  const ac=$('kaAcct');if(ac){if(turn)ac.setAttribute('data-ch',turn);else ac.removeAttribute('data-ch');}
+  /* the Challenges filter chip, only while something is pending */
+  let chip=document.querySelector('.chip.chc');const chips=$('chips');
+  if(any&&chips){if(!chip){chip=document.createElement('button');chip.type='button';chip.className='chip chc';chip.dataset.k='chal';chip.setAttribute('aria-pressed','false');chip.onclick=()=>{if(window.kaHubFilter)window.kaHubFilter(window.kaHubF&&window.kaHubF()==='chal'?'all':'chal');};const first=chips.firstElementChild;if(first)first.after(chip);else chips.appendChild(chip);}
+    chip.innerHTML='Challenges <i>'+any+'</i>';}
+  else if(chip){if(window.kaHubF&&window.kaHubF()==='chal'&&window.kaHubFilter)window.kaHubFilter('all');chip.remove();}
+  }catch(e){}busy=false;}
+document.addEventListener('ka-chal',paint);
+/* a result badge clears once you open that game from the hub */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.game,a.tcard,a.d5t');if(!a||!window.kaChal||!window.kaChal.markSeen)return;const g=[...a.classList].find(c=>!/^(game|tcard|d5t|more|hide|done|nx|famdup|kaHasCh)$/.test(c));if(g)window.kaChal.markSeen(g);},true);
+/* daily set card: move Play next up beside the set name; repaint badges when the card redraws */
+function card(){const top=tc.querySelector('.d5top'),f=tc.querySelector('.d5f');if(!top||!f||top.querySelector('.d5go'))return;const b=f.querySelector('a.btn');
+  if(b){b.classList.remove('btn');b.classList.add('d5go');b.textContent=b.textContent.replace(/^Next: /,'Play ').replace(/^Play: /,'Play ');top.appendChild(b);f.classList.add('solo');}}
+/* each category carries its own set */
+const SEC={secNum:'d5',secWord:'w5',secTrivia:'t5',secSport:'s5',secArcade:'a5',secBrain:'b5',secCards:'c5'};
+function pills(){if(!window.KD5)return;Object.keys(SEC).forEach(id=>{const h2=$(id),hd=h2&&h2.closest('.shelfh');if(!hd)return;let st;try{st=window.KD5.state(SEC[id]);}catch(e){return;}
+  let p=hd.querySelector('.setpill');if(!p){p=document.createElement('button');p.type='button';p.className='setpill';p.onclick=()=>{const t=tc.querySelector('.d5tab[data-set="'+SEC[id]+'"]');if(t)t.click();tc.scrollIntoView({block:'start',behavior:'smooth'});try{if(window.gtag)gtag('event','hub_set_pill',{set:SEC[id]});}catch(e){}};hd.appendChild(p);}
+  const tx=st.set.name+' · '+(st.all?'done':st.n+'/'+st.rows.length)+' ›';if(p.textContent!==tx)p.textContent=tx;p.setAttribute('aria-label',st.set.name+', '+st.n+' of '+st.rows.length+' played. Show this set');});}
+let t0=0;const again=()=>{clearTimeout(t0);t0=setTimeout(()=>{card();paint();pills();},30);};
+new MutationObserver(()=>{if(!busy)again();}).observe(tc,{childList:true,subtree:true});
+['mineRow','trendRow','newRow','famRow','famRow2'].forEach(id=>{const r=$(id);if(r)new MutationObserver(()=>{if(!busy)again();}).observe(r,{childList:true});});
+again();setTimeout(again,800);setTimeout(again,2500);addEventListener('pageshow',again);
+})();</script>
+
 
 <style>
 .hubad{max-width:728px;margin:30px auto 0}
@@ -2357,7 +2442,7 @@ const U='https://azdlmhgpjdasrcuoboia.supabase.co',K='sb_publishable_91Slzmuf7Tq
 const SEL={game_runs:'code,name,secs,hints,putts,vs',split_runs:'code,name,secs,hints,vs',sticky_runs:'code,name,balls,secs,vs'};
 function loadRes(){Object.keys(SEL).forEach(t=>{const codes=[...new Set(items.filter(i=>i.t===t).map(i=>i.code))];if(!codes.length)return;
   const cl=codes.map(encodeURIComponent).join(',');fetch(`${U}/rest/v1/${t}?select=${SEL[t]}&or=(vs.in.(${cl}),code.in.(${cl}))&limit=500`,{headers:{apikey:K,Authorization:'Bearer '+K}})
-    .then(r=>r.ok?r.json():[]).then(j=>{res[t]=Array.isArray(j)?j:[];draw();try{window.kaChal.total=shown().length;}catch(e){}}).catch(()=>{});});}
+    .then(r=>r.ok?r.json():[]).then(j=>{res[t]=Array.isArray(j)?j:[];draw();try{window.kaChal.total=shown().length;document.dispatchEvent(new CustomEvent('ka-chal'));}catch(e){}}).catch(()=>{});});}
 loadRes();
 /* other1: challenges played on this player's other devices (phone and computer share one list once they are linked on the You page) */
 (function(){let pid='';try{pid=localStorage.getItem('hd-pid')||'';if(pid.charAt(0)==='"')pid=JSON.parse(pid);}catch(e){}if(!pid)return;
@@ -2367,7 +2452,7 @@ loadRes();
         if(!it){it={g:r.game,day:r.day,lv:r.level,t:r.t,code:r.vs,race:!!r.race,host:!!r.host,name:r.name||'',mine:r.code||null,done:!!r.code,hostRow:null};items.push(it);add++;}
         else{if(r.code&&!it.mine){it.mine=r.code;it.done=true;add++;}if(r.host&&!it.host){it.host=true;add++;}}}
       else if(r.code&&!items.some(i=>i.t===r.t&&(i.code===r.code||i.mine===r.code))){items.push({g:r.game,day:r.day,lv:r.level,t:r.t,code:r.code,race:false,host:true,sent:true,name:me,mine:r.code,done:true});add++;}});
-    if(add){items.sort((a,b)=>b.day-a.day||(a.done-b.done));loadRes();draw();try{window.kaChal.total=shown().length;}catch(e){}}}).catch(()=>{});})();
+    if(add){items.sort((a,b)=>b.day-a.day||(a.done-b.done));loadRes();draw();try{window.kaChal.total=shown().length;document.dispatchEvent(new CustomEvent('ka-chal'));}catch(e){}}}).catch(()=>{});})();
 /* the full screen, opened from the You sheet or /games/#challenges */
 function open(g){only=(g&&MAP[g]!==undefined)||g==='tally'||g==='split'||g==='sticky'?g:'';const old=document.getElementById('kaChal');if(old)old.remove();try{if(window.gtag)gtag('event','challenges_open',{n:items.length});}catch(e){}
   const y=document.getElementById('kaYou');if(y)y.remove();
@@ -2378,8 +2463,15 @@ function open(g){only=(g&&MAP[g]!==undefined)||g==='tally'||g==='split'||g==='st
   m.addEventListener('click',e=>{if(e.target.closest('.bk')){close();if(window.kaOpenYou)window.kaOpenYou();return;}if(e.target===m||e.target.closest('.x'))close();});
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});}
 const turn=shown().filter(it=>it.day===DAY&&!it.done&&!it.mine).length;
-window.kaChal={open,total:shown().length,turn};
-const hc=()=>{const m=/^#challenges(?:=([a-z]+))?$/.exec(location.hash);if(m){const y=document.getElementById('kaYou');if(y)y.remove();open(m[1]||'');}};addEventListener('hashchange',hc);hc();
+/* hubbadge: what is pending on each game, for the badges on the game icons. turn = a friend is waiting for you today, wait = you sent one and nobody else has played, res = a result you have not opened yet */
+const SEENK='ka-ch-seen';let seenR=(()=>{const h=get(SEENK);return Array.isArray(h)?h:[];})();
+function pend(){const o={};shown().forEach(it=>{let l;try{l=line(it);}catch(e){return;}const g=o[it.g]||(o[it.g]={turn:0,wait:0,res:0,keys:[]});
+  if(l.c==='turn'&&it.day===DAY)g.turn++;else if(l.c==='wait'&&it.day===DAY)g.wait++;else if((l.c==='won'||l.c==='lost'||l.c==='grp')&&it.day>=DAY-1&&!seenR.includes(hkey(it))){g.res++;g.keys.push(hkey(it));}});return o;}
+function markSeen(g){const p=pend()[g];if(!p||!p.keys.length)return;seenR=seenR.concat(p.keys).slice(-200);try{localStorage.setItem(SEENK,JSON.stringify(seenR));}catch(e){}}
+function markAll(){const p=pend();Object.keys(p).forEach(markSeen);}
+const tell=()=>{try{window.kaChal.total=shown().length;document.dispatchEvent(new CustomEvent('ka-chal'));}catch(e){}};
+window.kaChal={open:function(g){open(g);markAll();tell();},total:shown().length,turn,pend,markSeen,title};
+const hc=()=>{const m=/^#challenges(?:=([a-z]+))?$/.exec(location.hash);if(m){const y=document.getElementById('kaYou');if(y)y.remove();window.kaChal.open(m[1]||'');}};addEventListener('hashchange',hc);hc();
 })();</script>
 <style>.chsub .sh{min-height:100%}.chsub .bk{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #141414;background:var(--card,#fff);color:var(--ink,#141414);font:900 1.4rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.chsub .chlist{margin-top:8px}
 .chsheet{position:fixed;inset:0;z-index:300;background:rgba(10,20,35,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -2521,10 +2613,11 @@ function apply(){const active=f!=='all'||q;document.querySelectorAll('.chip').fo
   document.querySelectorAll('.shelfsec.trend').forEach(t=>{t.hidden=!!active||!t.querySelector('.tcard');});document.querySelectorAll('.shelfsec.fam').forEach(fam=>{fam.hidden=!!active||!fam.querySelector('.tcard');});
   let shown=0;secs.forEach(sec=>{const id=sec.getAttribute('aria-labelledby'),title=sec.querySelector('h2').textContent.toLowerCase();let n=0;
     sec.querySelectorAll('a.game').forEach(a=>{const g=[...a.classList].find(c=>c!=='game'&&c!=='more'&&c!=='hide')||'',txt=(a.textContent+' '+title).toLowerCase(),al=(ALIAS[g]||'').split(',').filter(Boolean),qn=q.replace(/[^a-z0-9]/g,''),hit=q&&!txt.includes(q)?al.find(x=>{const xn=x.replace(/[^a-z0-9]/g,'');return x.includes(q)||q.includes(x)||(qn.length>2&&(xn.includes(qn)||qn.includes(xn)));}):null;
-      let ok=f==='all'||(f==='new'&&NEW.includes(g))||(f==='todo'&&!played(a))||f===id;if(ok&&q)ok=txt.includes(q)||!!hit;a.classList.toggle('hide',!ok);let tw=a.querySelector('.twTag');if(ok&&hit){if(!tw){tw=document.createElement('span');tw.className='twTag';(a.querySelector('.body')||a).appendChild(tw);}tw.textContent='✨ Our twist on '+hit.replace(/\b\w/g,m=>m.toUpperCase());}else if(tw)tw.remove();if(ok)n++;});
+      let ok=f==='all'||(f==='new'&&NEW.includes(g))||(f==='todo'&&!played(a))||(f==='chal'&&a.classList.contains('kaHasCh'))||f===id;if(ok&&q)ok=txt.includes(q)||!!hit;a.classList.toggle('hide',!ok);let tw=a.querySelector('.twTag');if(ok&&hit){if(!tw){tw=document.createElement('span');tw.className='twTag';(a.querySelector('.body')||a).appendChild(tw);}tw.textContent='✨ Our twist on '+hit.replace(/\b\w/g,m=>m.toUpperCase());}else if(tw)tw.remove();if(ok)n++;});
     sec.classList.toggle('empty',!n);sec.classList.toggle('open',!!active);sec.classList.toggle('filt',!!active);const b=sec.querySelector('.seeall');if(b)b.hidden=!!active;shown+=n;});
   $('noRes').hidden=shown>0;}
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();apply();});
+window.kaHubFilter=k=>{f=k;apply();};window.kaHubF=()=>f;
 $('clearQ').onclick=()=>{q='';$('q').value='';f='all';apply();};
 // today card: how many games you've played today, your best streak, and what to play next
 function today(){if(window.KD5){const d5=KD5.GAMES,others=cards.filter(a=>played(a)&&!d5.includes(a.className.split(' ')[1])).length;KD5.card($('todayCard'),{others});return;}
