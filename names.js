@@ -365,7 +365,7 @@
         [].forEach.call(b.querySelectorAll('.frrowb'),function(e){e.classList.add('kh2ch');var bb=e.querySelector('b');if(bb&&!/Challenge/.test(bb.textContent))bb.textContent='🎯 Challenge a friend';});
         var ch1=b.querySelector('#bDuelHome:not([hidden]),.kh2ch,.frcard'),pr1=b.querySelector('.kh2prac');while(ch1&&ch1.parentNode&&ch1.parentNode!==b)ch1=ch1.parentNode;if(ch1&&pr1&&pr1.previousElementSibling!==ch1&&!(pr1.compareDocumentPosition(ch1)&2))b.insertBefore(pr1,ch1.nextSibling);
         b.style.setProperty('--kh2n',Math.min(4,Math.max(1,lv.length)));var done=0,next=null;
-        lv.forEach(function(e){e.classList.add('kh2lv');var s=e.firstElementChild,sm=e.querySelector('small'),d=!!e.querySelector('.tick');var t=sm?sm.textContent.trim():'';
+        lv.forEach(function(e){e.classList.add('kh2lv');var s=e.firstElementChild,sm=e.querySelector('small');var t=sm?sm.textContent.trim():'';/* done: the kit's tick, or (Tally) its 'Solved today' line */var d=!!e.querySelector('.tick')||/Solved today|\u2713|\u2714/.test(t);
           if(d){done++;var m=t.match(/(\d+:\d\d(?:\.\d+)?|[\d,.]+ (?:of [\d,.]+ )?(?:pts|points|shots|darts|moves|rows|ft|hits)|[+\-−]?\d+(?:\.\d+)?$)/);t=/Revealed/.test(t)?'Revealed':'✓ '+(m?m[1].replace(/ of [\d,.]+ points/,' pts').replace(' points',' pts'):'Done');}
           else{if(!next&&!/In progress/.test(t))next=e;t=/In progress/.test(t)?'In progress':t.split(' · ')[0];}
           var nm=NAME(e).length;e.classList.toggle('kh2long',nm>8&&nm<=11);e.classList.toggle('kh2xl',nm>11);e.classList.toggle('kh2done',d);e.classList.remove('kh2next');if(s)s.setAttribute('data-kh2',t);});
