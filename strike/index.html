@@ -364,9 +364,9 @@ const key=lv=>P0+DAY+'-'+lv.n;
 /* ---------- state ---------- */
 let S=null,timerT=null,last=0,busy=false;
 const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
-function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
-function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
-function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
+/* Strike keeps its board in a field also called k, which overwrote the puzzle's identity, so a finished level never came back as done. The identity is now saved as pk; an older save (k is the board) is accepted, since its key already names the day */function status(lv){const sv=ls.get(key(lv),null);return sv&&(sv.pk===pid0(lv)||sv.k===pid0(lv)||(sv.pk==null&&Array.isArray(sv.k)))?sv.st:'new';}
+function saved(lv){const sv=ls.get(key(lv),null);return sv&&(sv.pk===pid0(lv)||sv.k===pid0(lv)||(sv.pk==null&&Array.isArray(sv.k)))?sv:null;}
+function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra(),{pk:pid0(S.lv)});ls.set(key(S.lv),o);}
 function baseState(lv){const sv=saved(lv);const st={lv,p:puzzle(lv),st:'play',secs:0,tot:0,hints:0,bruises:0,started:false,mine:null,viewMine:false};
   if(sv){st.st=sv.st;st.secs=sv.secs||0;st.tot=sv.tot||0;st.hints=sv.hints||0;st.bruises=sv.bruises||0;st.started=st.secs>0;st.mine=sv.st==='rev'&&sv.mine!=null?sv.mine:null;}return [st,sv];}
 
