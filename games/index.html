@@ -1881,8 +1881,9 @@ a.game,.tcard{position:relative}.d5t .chbdg{top:-9px;right:-9px}
 .shelfh h2::after{left:46px!important;right:auto!important;width:56px!important;height:4px!important;bottom:-5px!important;opacity:1!important}
 .seeall{border:0!important;background:none!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:3px;min-height:44px!important;font-size:.88rem!important;color:var(--ink)!important}
 .shelfsec a.game,.shelfsec .tcard{border:2px solid color-mix(in srgb,var(--ink,#141414) 24%,transparent)!important;box-shadow:none!important;border-radius:16px!important}
-/* header logo no taller than the Games title and date beside it */
-.hero{grid-template-columns:54px 1fr auto!important}header.hero .hlogo.hlogo{width:50px!important;max-width:50px!important;min-width:0!important}
+/* header logo spans exactly from the top of the Games title to the bottom of the date: top-aligned, because the second grid row is taller than the date */
+.hero{grid-template-columns:50px 1fr auto!important}header.hero .hlogo.hlogo{width:46px!important;max-width:46px!important;min-width:0!important;align-self:start!important;margin:0!important}
+@media(max-width:340px){.hero{grid-template-columns:44px 1fr auto!important}header.hero .hlogo.hlogo{width:40px!important;max-width:40px!important}}
 #chSheet{position:fixed;inset:0;z-index:90;background:rgba(10,20,35,.55);display:grid;place-items:end center;padding:12px}
 #chSheet .sh{width:min(100%,460px);max-height:88vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:18px;box-sizing:border-box}
 #chSheet h2{margin:0 0 4px;font:900 1.25rem var(--body)}#chSheet p{margin:0 0 12px;font:600 .9rem/1.4 var(--body);color:var(--mute)}
