@@ -24,3 +24,4 @@ async def main():
         print('replay frames',len(r),'frames with no movement',same,'median step',round(med,4),'jumps over 6x median (one is the camera cut to the landing)',big[:6],out.get('errs') or '')
         await br.close()
 asyncio.run(main())
+# measured Jan 1 2027: 242 of 391 replay frames showed no movement before the fix, 0 after
