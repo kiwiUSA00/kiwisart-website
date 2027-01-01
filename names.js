@@ -404,6 +404,14 @@
       }catch(e){}
       busy=false;if(mo){mo.observe(b,{childList:true,subtree:true,characterData:true});if(b.parentNode)mo.observe(b.parentNode,{childList:true});}}
     function go(){if(frame()===false)return;mo=new MutationObserver(function(){if(!busy)apply();});apply();[60,400,1500,3500].forEach(function(t){setTimeout(apply,t);});
+      /* gamenav: if you were inside a level and come back to this page with Back, Forward or a reload, open that level again (the game's own save has your progress). Going home clears it. */
+      (function(){var K='ka-lv:'+location.pathname,was=null,type='navigate';try{was=JSON.parse(sessionStorage.getItem(K)||'null');}catch(e){}try{type=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate';}catch(e){}
+        var keyOf=function(e){return e.getAttribute('data-lv')||e.getAttribute('data-wlv')||('#'+[].indexOf.call(box().querySelectorAll('.kh2lv'),e));};
+        document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.kh2lv');if(c&&box()&&box().contains(c)){try{sessionStorage.setItem(K,JSON.stringify({k:keyOf(c),t:Date.now()}));}catch(x){}}},true);
+        var watch=function(){var inPlay=!document.body.classList.contains('welcoming');new MutationObserver(function(){var now=!document.body.classList.contains('welcoming');if(inPlay&&!now){try{sessionStorage.removeItem(K);}catch(x){}}inPlay=now;}).observe(document.body,{attributes:true,attributeFilter:['class']});};
+        if(was&&Date.now()-was.t<2*3600e3&&(type==='back_forward'||type==='reload')&&!location.hash&&!/[?&](challenge|c|d5)=/.test(location.search)){var tr=0,ti=setInterval(function(){var b=box(),c=b&&[].filter.call(b.querySelectorAll('.kh2lv'),function(e){return keyOf(e)===was.k;})[0];
+          if(c&&document.body.classList.contains('welcoming')&&!document.querySelector('.modal.on')){clearInterval(ti);c.click();setTimeout(watch,400);}else if(++tr>30){clearInterval(ti);watch();}},150);}
+        else{try{if(type==='navigate')sessionStorage.removeItem(K);}catch(x){}watch();}})();
       /* from the hub's Challenge a friend: open this game's own challenge menu once it is drawn */if(location.hash==='#challenge-friend'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}var tr=0,ti=setInterval(function(){var c=box()&&box().querySelector('#bDuelHome:not([hidden]),.kh2ch');if(c&&document.body.classList.contains('welcoming')){clearInterval(ti);c.click();}else if(++tr>40)clearInterval(ti);},150);}setInterval(function(){if(!document.hidden&&$('.kh2all'))apply();},60000);setInterval(function(){if(!document.hidden&&document.body.classList.contains('welcoming'))below();},4000);}
     if(box()&&box().children.length)go();else{var tries=0,iv=setInterval(function(){if((box()&&box().children.length)||++tries>80){clearInterval(iv);go();}},50);}
     /* About text: three lines, then Read more (the full text stays in the page) */

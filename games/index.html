@@ -1944,8 +1944,30 @@ function card(){const top=tc.querySelector('.d5top'),f=tc.querySelector('.d5f');
 /* each category carries its own set */
 const SEC={secNum:'d5',secWord:'w5',secTrivia:'t5',secSport:'s5',secArcade:'a5',secBrain:'b5',secCards:'c5'};
 function pills(){if(!window.KD5)return;Object.keys(SEC).forEach(id=>{const h2=$(id),hd=h2&&h2.closest('.shelfh');if(!hd)return;let st;try{st=window.KD5.state(SEC[id]);}catch(e){return;}
-  let p=hd.querySelector('.setpill');if(!p){p=document.createElement('button');p.type='button';p.className='setpill';p.onclick=()=>{const t=tc.querySelector('.d5tab[data-set="'+SEC[id]+'"]');if(t)t.click();tc.scrollIntoView({block:'start',behavior:'smooth'});try{if(window.gtag)gtag('event','hub_set_pill',{set:SEC[id]});}catch(e){}};hd.appendChild(p);}
+  let p=hd.querySelector('.setpill');if(!p){p=document.createElement('button');p.type='button';p.className='setpill';p.onclick=()=>{const t=tc.querySelector('.d5tab[data-set="'+SEC[id]+'"]');if(t)t.click();toCard();try{if(window.gtag)gtag('event','hub_set_pill',{set:SEC[id]});}catch(e){}};hd.appendChild(p);}
   const tx=st.set.name+' · '+(st.all?'done':st.n+'/'+st.rows.length)+' ›';if(p.textContent!==tx)p.textContent=tx;p.setAttribute('aria-label',st.set.name+', '+st.n+' of '+st.rows.length+' played. Show this set');});}
+/* a set pill takes you up to the daily card it just changed. Scroll after the card has redrawn, and finish the job if a smooth scroll gets cut short */
+function toCard(){const go=sm=>{const y=Math.max(0,Math.round(tc.getBoundingClientRect().top+scrollY-10));try{scrollTo({top:y,behavior:sm?'smooth':'auto'});}catch(e){scrollTo(0,y);}};
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>go(!calm),40);setTimeout(()=>{if(Math.abs(tc.getBoundingClientRect().top-10)>24)go(false);},900);}
+/* hubnav: coming back to the hub (Back, Forward, a reload, or All games from a game you opened here) puts you where you were: same scroll spot, same filter and search, same sections opened, same swipe position in each row */
+(function(){const KEY='ka-hub-state';let restoring=false;
+  const save=()=>{if(restoring)return;try{const rows={};document.querySelectorAll('.trow[id]').forEach(r=>{if(r.scrollLeft>4)rows[r.id]=Math.round(r.scrollLeft);});
+    sessionStorage.setItem(KEY,JSON.stringify({y:Math.round(scrollY),f:window.kaHubF?window.kaHubF():'all',q:($('q')||{}).value||'',open:[...document.querySelectorAll('.shelfsec.open:not(.filt)')].map(x=>x.getAttribute('aria-labelledby')),rows,t:Date.now()}));}catch(e){}};
+  addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href]'))save();},true);
+  let st=null;try{st=JSON.parse(sessionStorage.getItem(KEY)||'null');}catch(e){}
+  let type='navigate';try{type=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate';}catch(e){}
+  let fromGame=false;try{const r=document.referrer?new URL(document.referrer):null;fromGame=!!r&&r.origin===location.origin&&!/^\/games\/?$/.test(r.pathname)&&r.pathname!=='/';}catch(e){}
+  if(!st||Date.now()-st.t>30*60e3||location.hash||!(type==='back_forward'||type==='reload'||(type==='navigate'&&fromGame)))return;
+  restoring=true;try{if(type==='navigate')history.scrollRestoration='manual';}catch(e){}
+  const state=()=>{try{if(st.q&&$('q')){$('q').value=st.q;$('q').dispatchEvent(new Event('input',{bubbles:true}));}
+    if(st.f&&st.f!=='all'&&window.kaHubFilter&&(st.f!=='chal'||document.querySelector('.chip.chc')))window.kaHubFilter(st.f);
+    (st.open||[]).forEach(id=>{const sec=document.querySelector('.shelfsec[aria-labelledby="'+id+'"]'),b=sec&&sec.querySelector('.seeall');if(sec&&b&&!sec.classList.contains('open'))b.click();});
+    Object.keys(st.rows||{}).forEach(id=>{const r=$(id);if(r)r.scrollLeft=st.rows[id];});}catch(e){}};
+  /* the page builds itself over the first second or two, so put the spot back more than once, and stop as soon as the player scrolls */
+  let touched=false;const stop=()=>{touched=true;restoring=false;};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,stop,{once:true,passive:true}));
+  const place=()=>{if(touched)return;state();if(Math.abs(scrollY-st.y)>4)scrollTo(0,st.y);};
+  const run=()=>{place();[120,400,900,1800,2800].forEach(ms=>setTimeout(place,ms));setTimeout(()=>{restoring=false;},3000);};
+  if(document.readyState==='complete')run();else addEventListener('load',run);})();
 let t0=0;const again=()=>{clearTimeout(t0);t0=setTimeout(()=>{sync();pills();},30);};
 /* the daily card redraws itself on every tab tap: finish it (title, Play pill, badges) inside the same tick, so the old layout is never painted and the page does not jump */
 const mo=new MutationObserver(()=>sync());function sync(){mo.disconnect();try{card();paint();keep();}catch(e){}mo.takeRecords();mo.observe(tc,{childList:true,subtree:true});}
