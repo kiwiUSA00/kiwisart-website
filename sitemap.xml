@@ -469,6 +469,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kiwisart.com/higher/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kiwisart.com/connect/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kiwisart.com/whoami/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kiwisart.com/stackem/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>

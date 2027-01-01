@@ -1,0 +1,270 @@
+# Connect: the links. One per line:  kind | the link | item; item; item ...   (items run from least to most obvious; 4 to 8 of them)
+# kind groups links of the same sort, so harder levels can offer close wrong answers.
+# wa = words that follow the link word (FIRE + fly), wb = words that go before it (foot + BALL). build_rules.py checks those against a dictionary.
+# Written from general knowledge (Jan 2027). To add a link, add a line and run build_rules.py.
+city|Capital cities in Europe|Ljubljana; Bratislava; Helsinki; Lisbon; Vienna; Madrid; Paris
+city|Capital cities in Asia|Ulaanbaatar; Hanoi; Kathmandu; Manila; Seoul; Bangkok; Tokyo
+city|Capital cities in Africa|Windhoek; Accra; Addis Ababa; Kampala; Nairobi; Cairo
+city|Capital cities in South America|Asunción; Montevideo; Quito; Bogotá; Lima; Buenos Aires
+city|US state capitals|Pierre; Olympia; Augusta; Sacramento; Austin; Boston; Honolulu
+city|Biggest city in its country, but not the capital|Casablanca; Auckland; Zurich; Lagos; Istanbul; Toronto; Sydney; New York
+city|Hosted the Summer Olympics, but not a capital|St. Louis; Antwerp; Munich; Montreal; Atlanta; Barcelona; Los Angeles
+city|Boroughs of New York City|Staten Island; The Bronx; Queens; Brooklyn; Manhattan
+country|Landlocked countries|Bolivia; Mongolia; Nepal; Chad; Paraguay; Laos; Austria; Switzerland
+country|Island countries|Madagascar; Sri Lanka; Malta; Fiji; Iceland; Cuba; Japan; New Zealand
+country|Countries the Equator passes through|Gabon; Somalia; Republic of the Congo; Kenya; Ecuador; Colombia; Brazil
+country|Countries where Spanish is the main language|Uruguay; Honduras; Venezuela; Peru; Chile; Argentina; Mexico; Spain
+country|Countries where French is an official language|Senegal; Haiti; Ivory Coast; Belgium; Madagascar; Canada; France
+country|Countries with a flag of only red and white|Monaco; Poland; Indonesia; Denmark; Turkey; Canada; Japan
+country|Nordic countries|Iceland; Finland; Denmark; Norway; Sweden
+country|Countries that drive on the left|Tanzania; Malaysia; Thailand; Pakistan; South Africa; India; Australia
+country|Countries the Danube flows through|Bulgaria; Romania; Croatia; Ukraine; Hungary; Germany
+country|Countries with a king, queen or emperor|Bhutan; Jordan; Morocco; Netherlands; Sweden; Spain; Japan
+country|Members of the G7|Italy; Canada; Japan; Germany; France; United Kingdom; United States
+country|Countries that use the euro|Estonia; Slovenia; Ireland; Portugal; Greece; Italy; Germany
+country|Countries whose money is called the dollar|Guyana; Liberia; Belize; Namibia; Canada; Australia; United States
+country|Countries that border China|Myanmar; Vietnam; North Korea; Mongolia; Pakistan; India; Russia
+animal|Marsupials|quokka; wombat; Tasmanian devil; opossum; wallaby; koala; kangaroo
+animal|Birds that cannot fly|kakapo; cassowary; rhea; emu; kiwi; ostrich; penguin
+animal|Members of the cat family|ocelot; caracal; lynx; cheetah; leopard; tiger; lion
+animal|Primates|lemur; gibbon; baboon; orangutan; chimpanzee; gorilla
+animal|Rodents|capybara; chinchilla; porcupine; beaver; hamster; squirrel; mouse
+animal|Reptiles|gecko; iguana; Komodo dragon; chameleon; tortoise; crocodile
+animal|Amphibians|axolotl; newt; salamander; toad; frog
+animal|Mammals that live in the sea|dugong; narwhal; manatee; walrus; sea lion; dolphin
+animal|Insects|mayfly; weevil; earwig; cricket; dragonfly; beetle; ant
+animal|Arachnids|tick; mite; harvestman; scorpion; tarantula; spider
+animal|Kinds of shark|mako; thresher; nurse; hammerhead; bull; great white
+animal|Dog breeds|Basenji; Whippet; Samoyed; Dalmatian; Beagle; Poodle; Labrador
+animal|Birds of prey|kestrel; osprey; harrier; buzzard; falcon; hawk; eagle
+animal|Dinosaurs|Iguanodon; Ankylosaurus; Diplodocus; Velociraptor; Stegosaurus; Triceratops; Tyrannosaurus
+animal|Names for a baby animal|leveret; cygnet; joey; gosling; foal; cub; kitten
+animal|Names for a group of animals|murder; parliament; gaggle; pride; pod; school; flock
+science|Noble gases|xenon; krypton; radon; argon; neon; helium
+science|Alkali metals|cesium; rubidium; lithium; potassium; sodium
+science|Halogens|astatine; bromine; iodine; fluorine; chlorine
+science|Elements named after a place|ytterbium; americium; francium; germanium; polonium; californium
+science|Alloys|pewter; solder; brass; bronze; steel
+science|States of matter|plasma; gas; liquid; solid
+science|Ranks used to classify living things|phylum; genus; order; class; family; kingdom; species
+science|Geological periods|Ordovician; Devonian; Permian; Triassic; Cretaceous; Jurassic
+science|Units named after a person|pascal; hertz; kelvin; joule; newton; watt; volt
+science|Units of length|fathom; furlong; league; yard; inch; mile
+science|Physicists|Bohr; Feynman; Faraday; Curie; Newton; Einstein
+science|Mathematicians|Ramanujan; Noether; Gauss; Euler; Fermat; Euclid
+space|Moons of Jupiter|Callisto; Ganymede; Io; Europa
+space|Moons of Saturn|Enceladus; Mimas; Iapetus; Rhea; Titan
+space|Dwarf planets|Makemake; Haumea; Eris; Ceres; Pluto
+space|Constellations|Cygnus; Lyra; Cassiopeia; Ursa Major; Orion
+space|NASA space shuttles|Endeavour; Atlantis; Discovery; Columbia; Challenger
+space|Signs of the zodiac|Capricorn; Sagittarius; Libra; Gemini; Taurus; Aries; Leo
+earth|Kinds of cloud|nimbostratus; altocumulus; stratus; cirrus; cumulus; cumulonimbus
+earth|Layers of the atmosphere|exosphere; thermosphere; mesosphere; stratosphere; troposphere
+earth|Layers of the Earth|outer core; inner core; mantle; crust
+earth|Gemstones|peridot; topaz; garnet; opal; sapphire; emerald; ruby
+earth|Deserts|Taklamakan; Atacama; Namib; Kalahari; Mojave; Gobi; Sahara
+earth|Mountain ranges|Pyrenees; Caucasus; Urals; Atlas; Andes; Rockies; Alps; Himalayas
+earth|Volcanoes|Popocatépetl; Krakatoa; Mount St. Helens; Etna; Vesuvius
+earth|The Great Lakes|Ontario; Erie; Huron; Michigan; Superior
+earth|Rivers in Africa|Limpopo; Zambezi; Niger; Congo; Nile
+earth|Rivers in Europe|Dnieper; Elbe; Loire; Rhine; Danube; Thames; Seine
+earth|Rivers in Asia|Irrawaddy; Indus; Mekong; Ganges; Yangtze
+earth|Rivers in North America|Yukon; Rio Grande; Colorado; Missouri; Mississippi
+earth|Each is a sea: ___ Sea|White; Yellow; Coral; Black; Red; Dead
+earth|Each follows New: New ___|Hampshire; Jersey; Mexico; Orleans; Zealand; York
+earth|US states that border Mexico|New Mexico; Arizona; Texas; California
+food|Pasta shapes|orecchiette; farfalle; rigatoni; fusilli; penne; spaghetti
+food|Cheeses|Manchego; Gruyère; Gouda; Brie; Feta; Mozzarella; Cheddar
+food|Citrus fruits|pomelo; kumquat; tangerine; grapefruit; lime; lemon; orange
+food|Fruits with a stone|apricot; nectarine; plum; cherry; peach
+food|Herbs|tarragon; chervil; dill; thyme; oregano; parsley; basil
+food|Spices|cardamom; turmeric; cumin; nutmeg; cloves; cinnamon
+food|Root vegetables|celeriac; parsnip; turnip; radish; beet; carrot
+food|Nuts|macadamia; pecan; hazelnut; cashew; walnut; almond
+food|Breads|focaccia; naan; pita; ciabatta; sourdough; baguette
+food|Japanese dishes|okonomiyaki; takoyaki; tempura; udon; ramen; sushi
+food|Mexican dishes|pozole; tamales; enchiladas; quesadilla; burrito; taco
+food|Cocktails|Negroni; Daiquiri; Mojito; Cosmopolitan; Margarita; Martini
+food|Coffee drinks|cortado; macchiato; flat white; americano; latte; cappuccino; espresso
+arts|Shakespeare tragedies|Coriolanus; Titus Andronicus; King Lear; Othello; Macbeth; Hamlet
+arts|Shakespeare comedies|The Comedy of Errors; Twelfth Night; As You Like It; Much Ado About Nothing; The Taming of the Shrew; A Midsummer Night's Dream
+arts|Novels by Charles Dickens|Dombey and Son; Bleak House; Hard Times; Great Expectations; David Copperfield; Oliver Twist
+arts|Novels by Jane Austen|Northanger Abbey; Persuasion; Mansfield Park; Emma; Sense and Sensibility; Pride and Prejudice
+arts|Paintings by Vincent van Gogh|The Potato Eaters; Café Terrace at Night; Irises; Sunflowers; The Starry Night
+arts|Paintings by Leonardo da Vinci|Ginevra de' Benci; The Virgin of the Rocks; Lady with an Ermine; The Last Supper; Mona Lisa
+arts|Operas by Mozart|Idomeneo; Così fan tutte; Don Giovanni; The Marriage of Figaro; The Magic Flute
+arts|Operas by Puccini|Turandot; Tosca; Madama Butterfly; La bohème
+arts|Albums by the Beatles|Rubber Soul; Revolver; Help!; Let It Be; Abbey Road
+arts|Films directed by Alfred Hitchcock|Rope; Rebecca; Vertigo; North by Northwest; The Birds; Psycho
+arts|Pixar films|Ratatouille; Up; WALL-E; Cars; Finding Nemo; Toy Story
+arts|Studio Ghibli films|Porco Rosso; Ponyo; Princess Mononoke; My Neighbor Totoro; Spirited Away
+arts|James Bond films|Moonraker; Thunderball; Skyfall; Goldfinger; Dr. No
+arts|Stage musicals|Oklahoma!; Cabaret; Chicago; Cats; Hamilton
+arts|Sisters in Little Women|Meg; Jo; Beth; Amy
+arts|Detectives in fiction|Maigret; Miss Marple; Hercule Poirot; Columbo; Sherlock Holmes
+arts|Knights of the Round Table|Bedivere; Gawain; Percival; Galahad; Lancelot
+arts|Forms of poem|villanelle; sestina; limerick; sonnet; haiku; ode
+people|Baroque composers|Telemann; Purcell; Corelli; Handel; Vivaldi; Bach
+people|Impressionist painters|Sisley; Pissarro; Morisot; Degas; Renoir; Monet
+people|Surrealist painters|Tanguy; Ernst; Magritte; Miró; Dalí
+people|Artists of the Italian Renaissance|Titian; Botticelli; Raphael; Donatello; Michelangelo
+people|Roman emperors|Vespasian; Trajan; Hadrian; Marcus Aurelius; Caligula; Augustus; Nero
+people|Ancient Greek philosophers|Heraclitus; Epicurus; Diogenes; Aristotle; Plato; Socrates
+people|Explorers|Abel Tasman; Vasco da Gama; Ferdinand Magellan; James Cook; Marco Polo; Christopher Columbus
+people|Presidents carved on Mount Rushmore|Theodore Roosevelt; Thomas Jefferson; Abraham Lincoln; George Washington
+myth|Greek gods|Hephaestus; Hermes; Artemis; Ares; Apollo; Poseidon; Zeus
+myth|Roman gods|Vulcan; Minerva; Juno; Neptune; Mars; Jupiter
+myth|Norse gods|Tyr; Heimdall; Freya; Loki; Odin; Thor
+myth|Egyptian gods|Thoth; Sekhmet; Horus; Osiris; Anubis; Ra
+myth|Santa's reindeer|Blitzen; Donner; Prancer; Vixen; Dasher; Comet; Cupid
+myth|The seven deadly sins|sloth; gluttony; envy; wrath; greed; lust
+myth|Horsemen of the Apocalypse|Pestilence; Famine; War; Death
+music|String instruments|mandolin; viola; harp; cello; violin; guitar
+music|Woodwind instruments|bassoon; oboe; piccolo; clarinet; flute
+music|Brass instruments|euphonium; cornet; tuba; French horn; trombone; trumpet
+music|Percussion instruments|timpani; marimba; xylophone; tambourine; cymbals
+music|Italian words for musical speed|larghetto; andante; adagio; presto; allegro; largo
+music|Voices in a choir|countertenor; baritone; alto; tenor; bass; soprano
+music|Ballroom dances|paso doble; foxtrot; quickstep; rumba; tango; waltz
+history|Wonders of the ancient world|Mausoleum at Halicarnassus; Temple of Artemis; Colossus of Rhodes; Lighthouse of Alexandria; Hanging Gardens of Babylon; Great Pyramid of Giza
+history|Dynasties of China|Song; Qin; Tang; Han; Ming; Qing
+history|Nobel Prize categories|Physiology or Medicine; Chemistry; Physics; Literature; Peace
+history|Ivy League universities|Dartmouth; Brown; Cornell; Princeton; Yale; Harvard
+history|Art museums|Uffizi; Hermitage; Prado; Tate Modern; Guggenheim; Louvre
+history|Traditional wedding anniversary gifts|paper; tin; china; crystal; silver; gold; diamond
+sport|Sports played with a racket|padel; racquetball; squash; badminton; tennis
+sport|Sports played on ice|bandy; skeleton; luge; curling; speed skating; figure skating; ice hockey
+sport|Track and field events|steeplechase; hammer throw; triple jump; pole vault; javelin; high jump; hurdles
+sport|Martial arts|capoeira; aikido; taekwondo; judo; karate
+sport|Ways to be out in cricket|stumped; leg before wicket; hit wicket; run out; caught; bowled
+sport|Golf scores on a hole|albatross; eagle; bogey; birdie; par
+sport|Poker hands|full house; straight; flush; two pair; three of a kind; royal flush
+sport|Chess pieces|bishop; rook; knight; pawn; queen; king
+sport|Card games|canasta; cribbage; whist; rummy; bridge; snap
+sport|Board games|Catan; Risk; Clue; Battleship; Scrabble; Monopoly
+number|Prime numbers|97; 61; 43; 29; 17; 7
+number|Square numbers|196; 121; 81; 49; 25; 16
+number|Fibonacci numbers|610; 377; 55; 34; 21; 8
+number|Powers of two|2048; 512; 128; 32; 4
+number|Cube numbers|1331; 343; 216; 125; 27; 1000
+number|Triangular numbers|91; 66; 45; 28; 15; 10
+number|Letters used as Roman numerals|D; L; C; M; X; V
+number|Months with 30 days|November; September; June; April
+shape|Four-sided shapes|rhombus; trapezoid; kite; parallelogram; rectangle; square
+shape|Solid shapes|dodecahedron; tetrahedron; prism; cylinder; cone; sphere; cube
+shape|Kinds of triangle|scalene; isosceles; equilateral; right
+shape|Greek letters|kappa; zeta; sigma; omega; delta; beta; alpha
+shape|Words in the NATO spelling alphabet|Quebec; Sierra; Yankee; Whiskey; Zulu; Bravo; Romeo
+body|Bones|scapula; patella; tibia; femur; clavicle; rib
+body|Organs|spleen; pancreas; gallbladder; kidney; liver; heart
+body|Parts of the eye|sclera; cornea; retina; iris; pupil; lens
+body|Parts of the ear|cochlea; stirrup; anvil; hammer; eardrum
+body|Kinds of tooth|incisor; canine; premolar; molar
+lang|Romance languages|Catalan; Romanian; Portuguese; Italian; French; Spanish
+lang|Germanic languages|Afrikaans; Icelandic; Danish; Dutch; Swedish; German; English
+lang|Slavic languages|Slovene; Bulgarian; Serbian; Czech; Ukrainian; Polish; Russian
+lang|Languages written from right to left|Pashto; Yiddish; Urdu; Persian; Hebrew; Arabic
+lang|English words that came from Japanese|tycoon; honcho; futon; tsunami; karaoke; emoji; origami
+lang|English words that came from German|zeitgeist; doppelgänger; wanderlust; angst; rucksack; kindergarten; pretzel
+lang|English words that came from Hindi|bungalow; juggernaut; loot; shampoo; pajamas; jungle
+lang|English words that came from Dutch|yacht; landscape; skipper; coleslaw; waffle; cookie; boss
+lang|Punctuation marks|ellipsis; semicolon; apostrophe; hyphen; colon; comma
+lang|Parts of speech|preposition; conjunction; adverb; pronoun; adjective; verb; noun
+lang|Figures of speech|synecdoche; oxymoron; hyperbole; alliteration; simile; metaphor
+color|Shades of blue|cerulean; azure; cobalt; indigo; navy; turquoise
+color|Shades of red|vermilion; carmine; crimson; scarlet; maroon; burgundy
+color|Shades of green|chartreuse; viridian; sage; jade; olive; mint
+color|Shades of brown|sepia; umber; taupe; russet; chestnut; tan; beige
+color|Colors of the rainbow|violet; indigo; orange; green; blue; red; yellow
+thing|Hats|fez; trilby; fedora; beret; bowler; sombrero; beanie
+thing|Shoes|espadrille; brogue; loafer; moccasin; sneaker; sandal; boot
+thing|Fabrics|chambray; tweed; corduroy; velvet; denim; silk; cotton
+thing|Knots|sheepshank; bowline; clove hitch; reef; granny
+thing|Money of the world|zloty; baht; rand; rupee; peso; yen
+thing|Conifers|yew; juniper; cedar; spruce; fir; pine
+thing|Broadleaf trees|hornbeam; sycamore; beech; elm; birch; maple; oak
+thing|Flowers that grow from bulbs|hyacinth; crocus; snowdrop; daffodil; tulip
+thing|Parts of a flower|sepal; stamen; anther; stigma; petal
+thing|Parts of a castle|barbican; portcullis; keep; moat; drawbridge
+thing|Parts of a ship|bowsprit; keel; rudder; hull; mast; deck; anchor
+thing|Kinds of boat|dhow; sampan; catamaran; trawler; gondola; canoe; ferry
+thing|Parts of a bicycle|derailleur; sprocket; crank; spoke; saddle; pedal; handlebars
+thing|Woodworking tools|adze; awl; chisel; plane; mallet; saw
+thing|Kitchen tools|mandoline; colander; ladle; whisk; spatula; grater; peeler
+tech|Typefaces|Garamond; Baskerville; Futura; Verdana; Helvetica; Arial; Comic Sans
+tech|Programming languages|Haskell; Rust; Kotlin; Ruby; Swift; Java; Python
+tech|Web browsers|Opera; Brave; Edge; Safari; Firefox; Chrome
+tech|Keys on a computer keyboard|Backspace; Tab; Shift; Control; Escape; Enter
+tech|Image file types|TIFF; BMP; SVG; GIF; PNG; JPEG
+tech|Car makers from Japan|Subaru; Mazda; Suzuki; Nissan; Honda; Toyota
+tech|Car makers from Germany|Opel; Porsche; Audi; Volkswagen; BMW; Mercedes-Benz
+tech|Car makers from Italy|Lancia; Maserati; Alfa Romeo; Lamborghini; Fiat; Ferrari
+play|Each hides an animal|spigot; hence; throat; combat; scowl; dogma; education
+play|Each hides a number|canine; freight; attend; money; weight; stone
+play|Each hides a part of the body|elegant; machine; slipper; farmer; whip; pearl; mistletoe
+play|Each contains the word RED|hundred; sacred; predict; credit; bored; shredder
+play|Each reads the same backwards|rotator; deified; kayak; civic; radar; level; noon
+play|Each starts with a silent letter|gnome; psalm; wrist; pneumonia; knight; hour; knee
+play|Anagrams of each other|inlets; tinsel; enlist; silent; listen
+play|Anagrams of each other|opts; tops; pots; spot; post; stop
+play|Anagrams of each other|stela; tales; stale; slate; steal; least
+play|Anagrams of each other|pares; parse; reaps; spare; pears; spear
+play|Each has no a, e, i, o or u|crypt; lynx; rhythm; myth; gym; sky
+wa|FIRE|fly; works; place; wall; side; proof; wood
+wa|SUN|dial; burn; flower; rise; set; light; shine
+wa|RAIN|coat; drop; fall; bow; storm
+wa|SNOW|drift; plow; shoe; flake; ball; man
+wa|WATER|shed; proof; melon; fall; color; mark; front
+wa|BOOK|worm; mark; case; shelf; keeper; store
+wa|FOOT|note; hill; print; step; path; ball; wear
+wa|HAND|cuff; rail; bag; shake; book; made
+wa|HEAD|ache; line; light; phone; band; strong
+wa|EYE|lash; brow; lid; sight; ball
+wa|HOUSE|boat; hold; keeper; work; wife; plant
+wa|HOME|sick; town; made; work; land; page
+wa|BACK|gammon; pack; bone; ground; yard; fire; stage
+wa|OVER|coat; due; flow; night; seas; time; look
+wa|UNDER|dog; study; cover; ground; line; stand; water
+wa|OUT|law; cast; field; side; come; break; door
+wa|DAY|break; dream; light; time
+wa|NIGHT|mare; fall; club; gown; time
+wa|MOON|beam; light; stone; shine; walk
+wa|STAR|fish; light; dust; board; ship
+wa|SEA|gull; shell; weed; horse; food; side; shore
+wa|AIR|craft; port; line; plane; mail; tight; field
+wa|SAND|paper; castle; box; storm; stone; bag; bar
+wa|BLACK|smith; berry; board; bird; mail; out; list
+wa|BLUE|berry; print; bird; bell; grass
+wa|GOLD|fish; smith; finch; field
+wa|TOOTH|pick; paste; brush; ache
+wa|EAR|wig; mark; shot; ring; drum; phone; plug
+wa|BED|rock; bug; spread; side; time; room
+wa|DOOR|knob; bell; mat; step; way; stop
+wa|WIND|mill; fall; shield; pipe; sock; surf; storm
+wa|HONEY|comb; dew; suckle; moon; bee
+wa|BUTTER|scotch; milk; cup; fly; nut
+wa|TEA|cup; pot; spoon; time; cake; bag
+wb|BALL|pin; soft; eye; base; snow; basket; foot
+wb|BOARD|card; cup; chess; surf; skate; black; key
+wb|LIGHT|spot; flash; head; star; day; moon; sun
+wb|HOUSE|ware; farm; club; dog; light; green
+wb|BOOK|check; story; year; hand; cook; text; note
+wb|WORK|frame; net; team; wood; art; house; home
+wb|TIME|some; half; life; over; bed; night; day
+wb|FISH|cray; jelly; sword; shell; cat; star; gold
+wb|BIRD|jail; song; lady; mocking; humming; blue; black
+wb|PAPER|note; wall; sand; news
+wb|ROOM|mush; court; show; class; ball; bath; bed
+wb|WAY|sub; gate; rail; run; path; door; high
+wb|LINE|guide; dead; under; air; out; head; time
+wb|SIDE|hill; road; fire; sea; bed; out; in
+wb|DAY|mid; holi; week; birth; pay; some
+wb|MAN|chair; fore; sales; fire; post; snow
+wb|BOX|sand; tool; mail; lunch; juke; post
+wb|STONE|lime; mile; sand; tomb; cobble; rhine
+wb|SHIP|flag; court; battle; war; space; friend
+wb|CAKE|short; pan; cheese; cup; pound; fruit
+wb|BERRY|cran; goose; rasp; black; blue; straw
+wb|FALL|land; pit; down; rain; water; night
+wb|WOOD|drift; fire; hard; red; ply; dog
+wb|MARK|hall; trade; land; book; water; ear

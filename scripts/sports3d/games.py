@@ -633,3 +633,48 @@ GAMES['knight'] = dict(dir='knight', path='knight/', name='Knight', img='knight.
 
 GAMES['hoops'].update(libs=['fig3d.js?v=1'])
 GAMES['slugger'].update(libs=['fig3d.js?v=1'])
+
+# ---- trivia, Jan 1 2027: Higher or Lower, Connect, Who Am I (plain card games on the shared shell; no 3D) ----
+def _tbar(third, tid): return f'<div class="bar" id="bar"><div class="meter"><b id="gScore">0</b><span>Points</span></div><div class="meter"><b id="gNo">0/0</b><span>Round</span></div><div class="meter"><b id="{tid}">·</b><span>{third}</span></div><button class="btn primary" id="bRes" type="button" hidden>Result</button></div>'
+GAMES['higher'] = dict(dir='higher', path='higher/', name='Higher or Lower', img='higher.jpg?v=1', kind='Free Daily Which-Is-Bigger Trivia Game',
+    seo='Higher or Lower – Free Daily Which-Is-Bigger Trivia Game', tag='Two things. Which one is bigger?', og='Taller, longer, faster, older: pick the bigger one. Three misses and you are out.',
+    desc='A daily trivia game. Two things and one question: which is taller, longer, faster or bigger? Pick right to keep going. Three misses end the round. Free, no sign-up.',
+    about='A daily trivia game. Two things, one question: which is bigger? Three misses end the round. Free, no sign-up.',
+    goal='Pick the bigger of two things in every round with fewer than three misses.',
+    art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="62" y="108" width="62" height="84" rx="10" fill="#fffdf6"/><rect x="136" y="108" width="62" height="84" rx="10" fill="#fffdf6"/><path d="M93 172 V132 M79 146 L93 130 L107 146" fill="none" stroke="#2e9e4f" stroke-width="7"/><path d="M167 130 V170 M153 156 L167 172 L181 156" fill="none" stroke="#e0559a" stroke-width="7"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="58" width="28" height="34" rx="5" fill="#fffdf6"/><rect x="54" y="58" width="28" height="34" rx="5" fill="#fffdf6"/><path d="M32 84 V68 M26 74 L32 67 L38 74" fill="none" stroke="#2e9e4f"/><path d="M68 66 V82 M62 76 L68 83 L74 76" fill="none" stroke="#e0559a"/></g>',
+    cvlabel='A question and two things to choose between.',
+    bar=_tbar('Strikes', 'gStr'),
+    overlay='<div class="hlcard" id="hlCard"><div class="tlhead" id="hlNo">ROUND 1</div><div class="hlq" id="hlQ"></div><div class="hlpair" id="hlPair"><button type="button" class="hlt" id="hlA"></button><div class="hlor">or</div><button type="button" class="hlt" id="hlB"></button></div><div class="hllog" id="hlLog" hidden></div></div>',
+    ctl='<div class="olnote">Both figures show after you pick.</div>',
+    howtitle='Which one is bigger?',
+    steps=[('❓', 'Each round asks <b>one question</b> about two things'), ('👆', '<b>Tap the one</b> you think has the bigger figure'), ('✅', 'Both figures then show, right or wrong'), ('✕', 'A miss is a <b>strike</b>. Three strikes end the round'), ('🏆', '<b>10 points</b> for each one right, and <b>20 more</b> for no strikes')],
+    chips=['Harder levels put the two closer together', 'Easy: one is at least double the other', 'Same rounds for everyone', 'No clock: take your time'])
+GAMES['connect'] = dict(dir='connect', path='connect/', name='Connect', img='connect.jpg?v=1', kind='Free Daily What-Links-Them Trivia Game',
+    seo='Connect – Free Daily What-Links-Them Trivia Game', tag='Four clues. One hidden link.', og='Four things share a link. Spot it early for more points.',
+    desc='A daily trivia game. Four things share a hidden link, shown one clue at a time. Pick the link early for more points. One guess each. Free, no sign-up.',
+    about='A daily trivia game. Four things share a hidden link. Spot it in fewer clues for more points. Free, no sign-up.',
+    goal='Work out what links the clues, using as few clues as you can.',
+    art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M92 124 L168 124 L168 176 L92 176 Z" fill="none" stroke-dasharray="2 9"/><rect x="66" y="106" width="52" height="34" rx="8" fill="#ffd23f"/><rect x="142" y="106" width="52" height="34" rx="8" fill="#b6dc74"/><rect x="66" y="160" width="52" height="34" rx="8" fill="#8fd3f4"/><rect x="142" y="160" width="52" height="34" rx="8" fill="#f6a6c9"/><circle cx="130" cy="150" r="13" fill="#fffdf6"/><path d="M125 150 h10 M130 145 v10" stroke-width="3.5"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="58" width="26" height="15" rx="4" fill="#ffd23f"/><rect x="58" y="58" width="26" height="15" rx="4" fill="#b6dc74"/><rect x="16" y="79" width="26" height="15" rx="4" fill="#8fd3f4"/><rect x="58" y="79" width="26" height="15" rx="4" fill="#f6a6c9"/><path d="M42 66 H58 M42 86 H58"/></g>',
+    cvlabel='Clues that share a link, and a list of possible links to pick from.',
+    bar=_tbar('Worth now', 'gWorth'),
+    overlay='<div class="cncard" id="cnCard"><div class="tlhead" id="cnNo">LINK 1</div><div id="cnPlay"><div class="cnclues" id="cnClues"></div><button type="button" class="cnmore" id="cnMore">Next clue</button><div class="cnq">What links them?</div><div class="cnopts" id="cnOpts"></div></div><div class="hllog" id="cnLog" hidden></div></div>',
+    ctl='<div class="olnote">One guess for each link. Fewer clues, more points.</div>',
+    howtitle='What links them?',
+    steps=[('🔗', 'Four things share <b>one hidden link</b>. You start with one clue'), ('➕', 'Tap <b>Next clue</b> to see another. Each clue lowers what the link is worth'), ('👆', 'When you know it, <b>tap the link</b> in the list below'), ('☝️', 'You get <b>one guess</b> for each link, so be sure'), ('🏆', 'Worth <b>40</b> on the first clue, then 30, 20 and 10')],
+    chips=['Clues go from least to most obvious', 'Harder levels offer closer wrong answers', 'FIRE ___ means words that follow FIRE', 'Same links for everyone', 'No clock: take your time'])
+GAMES['whoami'] = dict(dir='whoami', path='whoami/', name='Who Am I', img='whoami.jpg?v=1', kind='Free Daily Clue-by-Clue Guessing Game',
+    seo='Who Am I – Free Daily Clue-by-Clue Guessing Game', tag='Five clues. How few do you need?', og='A person, place, animal or thing describes itself. Name it early for more points.',
+    desc='A daily guessing game. A person, place, animal or thing describes itself in five clues, from hard to easy. Name it early for more points. Free, no sign-up.',
+    about='A daily guessing game. Someone or something describes itself in five clues. Name it early for more points. Free, no sign-up.',
+    goal='Name each mystery subject using as few clues as you can.',
+    art='<g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="84" y="104" width="92" height="90" rx="12" fill="#fffdf6"/><path d="M114 136 q0 -16 16 -16 q16 0 16 14 q0 10 -10 14 q-6 3 -6 11" fill="none" stroke="#1aa6a0" stroke-width="8"/><circle cx="130" cy="177" r="3" fill="#1aa6a0" stroke="#1aa6a0" stroke-width="5"/></g>',
+    mart='<g stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="58" width="40" height="36" rx="6" fill="#fffdf6"/><path d="M43 70 q0 -7 7 -7 q7 0 7 6 q0 5 -5 7 q-2 1 -2 4" fill="none" stroke="#1aa6a0"/><circle cx="50" cy="88" r="1.2" stroke="#1aa6a0"/></g>',
+    cvlabel='Clues about a mystery subject, and a place to answer.',
+    bar=_tbar('Worth now', 'gWorth'),
+    overlay='<div class="whcard" id="whCard"><div class="tlhead" id="whNo">SUBJECT 1</div><div id="whPlay"><div class="whclues" id="whClues"></div><form class="whtype" id="whType" autocomplete="off" hidden><input id="whIn" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Who or what am I? Type a name" aria-label="Your answer"><div class="whsug" id="whSug"></div></form><button type="button" class="cnmore" id="whMore">Next clue</button><div class="cnopts" id="whOpts"></div></div><div class="hllog" id="whLog" hidden></div></div>',
+    ctl='<div class="olnote">A wrong guess costs a clue.</div>',
+    howtitle='Who, or what, am I?',
+    steps=[('❓', 'A person, place, animal or thing <b>describes itself</b>. You start with the hardest clue'), ('➕', 'Tap <b>Next clue</b> for an easier one. Each clue lowers the points'), ('👆', 'Easy and Medium: <b>tap the answer</b>. Hard and Insane: <b>type a name</b> and pick it from the list'), ('✕', 'A wrong guess <b>costs a clue</b>'), ('🏆', 'Worth <b>50</b> on the first clue, then 40, 30, 20 and 10')],
+    chips=['Three subjects a level', 'Insane gives only three clues', 'You do not need perfect spelling: pick from the list', 'Same subjects for everyone', 'No clock: take your time'])

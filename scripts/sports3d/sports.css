@@ -208,3 +208,74 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
 /*kshort3: on short phone screens the two header buttons sit side by side and step-by-step strips lose their dots row*/@media (max-height:680px) and (max-width:520px){.top{grid-template-columns:34px minmax(0,1fr) auto!important}.top>div:last-child{display:flex!important;flex-direction:row!important;gap:6px!important;align-items:center!important}.steps ol{display:none!important}.pnote{display:none!important}.wrap{padding-bottom:0!important}.klbar{padding:4px 8px!important;font-size:.74rem!important;line-height:1.22!important;min-height:0!important}.klbar span{font-size:inherit!important;line-height:inherit!important}}
 
 /*kover1: the end-of-round summary (Ballpark, Outlier) shows in full instead of scrolling inside a short card*/#g3wrap:has(#bpDone:not([hidden])),#g3wrap:has(#olDone:not([hidden])){height:auto!important;aspect-ratio:auto!important}#g3wrap:has(#bpDone:not([hidden])) #cv,#g3wrap:has(#olDone:not([hidden])) #cv{position:absolute!important;inset:0;width:100%!important;height:100%!important}#g3wrap:has(#bpDone:not([hidden])) .bpcard,#g3wrap:has(#olDone:not([hidden])) .olcard{position:relative!important;inset:auto!important;overflow:visible!important}
+/* ---- trivia cards: Higher or Lower (hl), Connect (cn), Who Am I (wh) ---- */
+.hlcard,.cncard,.whcard{position:absolute;inset:0;display:flex;flex-direction:column;padding:12px 12px 10px;color:#fff;box-sizing:border-box;font-family:var(--body)}
+.hlcard.shake,.cncard.shake,.whcard.shake{animation:hvshake .35s}
+.hlq{flex:none;margin-top:8px;text-align:center;font:900 1.18rem/1.2 var(--body);text-wrap:balance}
+.hlpair{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.hlor{flex:none;text-align:center;font:800 .7rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hlt{flex:1;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:16px;border:2.5px solid #141414;background:#fffdf6;color:#141414;box-shadow:0 4px 0 rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:var(--body)}
+.hlt b{font:900 1.22rem/1.15 var(--body);text-wrap:balance;text-align:center}
+.hlt i{font:800 .95rem var(--body);font-style:normal;opacity:.8;font-variant-numeric:tabular-nums}
+.hlt i.q{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#141414;color:#ffd23f;opacity:1}
+.hlt:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.45);background:#ffd23f}
+.hlt:disabled{cursor:default;opacity:1}
+.hlt.hi{background:#b6dc74}.hlt.lo{background:#e9e4d6;color:#4a463d}.hlt.lo.pk{background:#ffb3a7;color:#141414}.hlt.hi.pk{outline:4px solid #fff;outline-offset:-7px}
+.hllog{flex:1;min-height:0;margin-top:10px;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding-bottom:20px}
+.hlrow{flex:none;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1);font:700 .82rem/1.3 var(--body)}
+.hlrow small{font:800 .66rem var(--body);letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.hlrow b{font-weight:900;color:#ffd23f}
+.hlrow.ok{background:rgba(120,210,110,.3)}.hlrow.bad{background:rgba(240,90,80,.36)}.hlrow.dim{opacity:.62}
+.hlcard.done .hlq{margin-top:4px;color:#ffd23f}
+#cnPlay,#whPlay{flex:1;min-height:0;display:flex;flex-direction:column}
+#cnPlay[hidden],#whPlay[hidden]{display:none}
+.cnclues{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cnclue{display:flex;align-items:center;gap:7px;min-height:44px;padding:5px 9px;border-radius:12px;background:#fffdf6;color:#141414;border:2px solid #141414;box-sizing:border-box}
+.cnclue i,.whclue i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#141414;color:#fff;font:900 .68rem var(--body);font-style:normal}
+.cnclue b{font:900 .92rem/1.15 var(--body);text-wrap:balance;min-width:0;overflow-wrap:anywhere}
+.cnclue.off{background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);border-style:dashed;border-color:rgba(255,255,255,.4)}
+.cnclue.off i,.whclue.off i{background:rgba(255,255,255,.25)}
+.cnclue.new,.whclue.new{animation:cnpop .3s}
+@keyframes cnpop{from{transform:scale(.9);opacity:.3}to{transform:none;opacity:1}}
+.cnmore{flex:none;margin-top:8px;min-height:40px;border-radius:999px;border:2px solid #141414;background:#ffd23f;color:#141414;font:900 .9rem var(--body);cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.cnmore:disabled{background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);border-color:transparent;box-shadow:none;cursor:default}
+.cnmore.quit{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.5);box-shadow:none}
+.cnq{flex:none;margin-top:9px;font:800 .7rem var(--body);letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.cnopts{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px;align-content:start;padding-bottom:4px}
+.cnopts[hidden]{display:none}
+.cnopts.two{grid-template-columns:1fr 1fr}
+.cnopt{min-height:42px;padding:5px 10px;border-radius:11px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;font:800 .88rem/1.18 var(--body);text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-wrap:balance}
+.cnopts.two .cnopt{font-size:.8rem;padding:5px 8px}
+.cnopt:not(:disabled):active{background:#ffd23f;color:#141414;border-color:#141414}
+.cnopt:disabled{cursor:default}
+.cnopt.hi{background:#b6dc74;color:#141414;border-color:#141414}.cnopt.lo{background:#ff8f80;color:#141414;border-color:#141414;text-decoration:line-through}.cnopt.dim{opacity:.45}
+.whclues{flex:none;display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.whclue{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 10px;border-radius:11px;background:#fffdf6;color:#141414;border:2px solid #141414;font:800 .88rem/1.22 var(--body);box-sizing:border-box}
+.whclue.off{min-height:26px;padding:2px 10px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);border:2px dashed rgba(255,255,255,.3);font-size:.72rem}
+.whans{margin-top:2px;padding:9px 12px;border-radius:12px;text-align:center;font:900 1.1rem var(--body);border:2.5px solid #141414;color:#141414}
+.whans.ok{background:#b6dc74}.whans.bad{background:#ffb3a7}
+.whtype{flex:none;position:relative;margin-top:8px}
+.whtype[hidden]{display:none}
+.whtype input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border-radius:12px;border:2.5px solid #141414;background:#fff;color:#141414;font:800 16px var(--body)}
+.whsug{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.whsug:empty{display:none}
+.whs{min-height:40px;padding:6px 12px;border-radius:10px;border:2px solid #141414;background:#ffd23f;color:#141414;font:900 .92rem var(--body);text-align:left;cursor:pointer;touch-action:manipulation}
+.whnone{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.12);font:700 .8rem var(--body)}
+.whcard #whOpts{grid-template-columns:1fr 1fr}
+/* room for the round sound button in the corner */
+.hlcard,.cncard{padding-bottom:46px}
+/* Who Am I grows with its clues instead of sitting in a fixed frame, so nothing is ever cut off on a small phone */
+#g3wrap:has(#whCard){height:auto!important;aspect-ratio:auto!important}
+#g3wrap:has(#whCard) #cv{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+#g3wrap:has(#whCard) .whcard{position:relative!important;inset:auto!important;min-height:min(430px,62vh);padding-bottom:50px}
+.whcard #whOpts,.whcard .cnopts{flex:none;overflow:visible}
+.whcard .cnmore{margin-top:10px}
+.whcard .whtype{margin-top:10px}
+.whcard .hllog{flex:none;overflow:visible}
+/* Connect grows with its answers too: every answer is on screen, none hidden below a scroll */
+#g3wrap:has(#cnCard){height:auto!important;aspect-ratio:auto!important}
+#g3wrap:has(#cnCard) #cv{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+#g3wrap:has(#cnCard) .cncard{position:relative!important;inset:auto!important;min-height:min(430px,62vh);padding-bottom:50px}
+.cncard .cnopts{flex:none;overflow:visible}
+.cncard .hllog{flex:none;overflow:visible}
+.cnopt{height:auto;overflow-wrap:anywhere}
