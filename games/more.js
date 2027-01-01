@@ -107,7 +107,7 @@
     const a = document.querySelector('a#bMore, a.hubBtn.hubLink[aria-label="More games"]'); if (!a || a.classList.contains('kaMorePill')) return;
     const three = rotation(3);
     a.classList.add('kaMorePill');
-    a.innerHTML = `<span class="kmI" aria-hidden="true">${three.map(x => `<i style="background:${esc(x.bg)}">${x.svg}</i>`).join('')}</span><span>More games</span>`;
+    a.innerHTML = `<span class="kmI" aria-hidden="true">${three.map(x => `<i style="background:${esc(x.bg)}">${x.svg}</i>`).join('')}</span><span>All games</span>`;
     a.addEventListener('click', () => track('more_games_pill', { from: here }));
   }
 
