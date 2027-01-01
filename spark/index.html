@@ -380,7 +380,7 @@ const key=lv=>P0+DAY+'-'+lv.n;
 
 /* ---------- state ---------- */
 let S=null,timerT=null,last=0,busy=false;
-const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv)).length;
+/* the puzzle's identity leaves out p, a working field that play adds to the puzzle (it used to change the identity, so a finished level came back as not played after leaving the page) */const pid0=lv=>DAY+':'+JSON.stringify(puzzle(lv),(k,v)=>k==='p'?undefined:v).length;
 function status(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv.st:'new';}
 function saved(lv){const sv=ls.get(key(lv),null);return sv&&sv.k===pid0(lv)?sv:null;}
 function save(){if(!S)return;const o=Object.assign({k:pid0(S.lv),st:S.st,secs:Math.floor(S.secs),tot:S.tot,hints:S.hints,bruises:S.bruises||0,mine:S.mine||undefined},saveExtra());ls.set(key(S.lv),o);}
