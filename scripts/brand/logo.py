@@ -37,11 +37,13 @@ async def render():
         I=ROOT+'/games/icons/'
         for n,f,sc in [(192,'icon-192.png',.72),(512,'icon-512.png',.72),(180,'apple-touch-icon.png',.72),(192,'icon-maskable-192.png',.6),(512,'icon-maskable-512.png',.6)]:
             await shot(wrap(icon_svg(sc),n),n,n,I+f)
+            await shot(wrap(icon_svg(sc),n),n,n,I+f.replace('.png','-v2.png'))   # the names pages and the manifest point at; a new name is what makes an installed app notice
         await shot(promo_html(2400,1200,1740,410,430),2400,1200,ROOT+'/images/hero-promo-games.jpg',True)
         await shot(promo_html(900,1500,450,440,400),900,1500,ROOT+'/images/hero-promo-games-mobile.jpg',True)
         await br.close()
 def apply():
     open(ROOT+'/games/icons/icon.svg','w',encoding='utf-8').write(icon_svg())
+    open(ROOT+'/games/icons/icon-v2.svg','w',encoding='utf-8').write(icon_svg())
     n=0
     for f in glob.glob(ROOT+'/**/*.html',recursive=True)+glob.glob(ROOT+'/scripts/**/*.py',recursive=True):
         if 'node_modules' in f or f.endswith('brand/logo.py'): continue
