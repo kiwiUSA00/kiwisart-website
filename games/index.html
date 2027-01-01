@@ -1883,6 +1883,12 @@ a.game,.tcard{position:relative}.d5t .chbdg{top:-9px;right:-9px}
 @media(max-width:360px){#todayCard .d5ttl b{font-size:1.1rem}#todayCard .d5top .d5go{padding:0 10px;font-size:.8rem}#todayCard .d5tab,#todayCard .d5tab i{font-size:.6rem!important;letter-spacing:-.01em}#todayCard .d5tab{gap:2px!important;padding:0 1px!important;border-width:1.5px}#todayCard .d5ttl b{white-space:normal}#todayCard .d5ttl b small{display:block}#todayCard .d5g{gap:7px}}
 .setpill{flex:none;margin-left:auto;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid #141414;background:linear-gradient(135deg,#ff9b3d,#ff5f7e 52%,#7b61ff);color:#141414;font:900 .78rem var(--body);cursor:pointer;white-space:nowrap}
 .shelfh:has(.setpill)>span{display:none}
+/* sections, as in the mockup: a flat tinted panel outlined in the category color, a straight icon tile, a short bar under the name, See all as a text link, softer cards */
+.shelfsec::before{border:2px solid var(--acc,#888)!important;box-shadow:none!important;background:color-mix(in srgb,var(--acc,#888) 13%,var(--bg,#fff))!important}
+.sico{transform:none!important;width:36px!important;height:36px!important;border-radius:10px!important;box-shadow:none!important}
+.shelfh h2::after{left:46px!important;right:auto!important;width:56px!important;height:4px!important;bottom:-5px!important;opacity:1!important}
+.seeall{border:0!important;background:none!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:3px;min-height:44px!important;font-size:.88rem!important;color:var(--ink)!important}
+.shelfsec a.game,.shelfsec .tcard{border:2px solid color-mix(in srgb,var(--ink,#141414) 24%,transparent)!important;box-shadow:none!important;border-radius:16px!important}
 #chSheet{position:fixed;inset:0;z-index:90;background:rgba(10,20,35,.55);display:grid;place-items:end center;padding:12px}
 #chSheet .sh{width:min(100%,460px);max-height:88vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#141414);border:2px solid #141414;border-radius:24px;padding:18px;box-sizing:border-box}
 #chSheet h2{margin:0 0 4px;font:900 1.25rem var(--body)}#chSheet p{margin:0 0 12px;font:600 .9rem/1.4 var(--body);color:var(--mute)}
@@ -1940,8 +1946,12 @@ const SEC={secNum:'d5',secWord:'w5',secTrivia:'t5',secSport:'s5',secArcade:'a5',
 function pills(){if(!window.KD5)return;Object.keys(SEC).forEach(id=>{const h2=$(id),hd=h2&&h2.closest('.shelfh');if(!hd)return;let st;try{st=window.KD5.state(SEC[id]);}catch(e){return;}
   let p=hd.querySelector('.setpill');if(!p){p=document.createElement('button');p.type='button';p.className='setpill';p.onclick=()=>{const t=tc.querySelector('.d5tab[data-set="'+SEC[id]+'"]');if(t)t.click();tc.scrollIntoView({block:'start',behavior:'smooth'});try{if(window.gtag)gtag('event','hub_set_pill',{set:SEC[id]});}catch(e){}};hd.appendChild(p);}
   const tx=st.set.name+' · '+(st.all?'done':st.n+'/'+st.rows.length)+' ›';if(p.textContent!==tx)p.textContent=tx;p.setAttribute('aria-label',st.set.name+', '+st.n+' of '+st.rows.length+' played. Show this set');});}
-let t0=0;const again=()=>{clearTimeout(t0);t0=setTimeout(()=>{card();paint();pills();},30);};
-new MutationObserver(()=>{if(!busy)again();}).observe(tc,{childList:true,subtree:true});
+let t0=0;const again=()=>{clearTimeout(t0);t0=setTimeout(()=>{sync();pills();},30);};
+/* the daily card redraws itself on every tab tap: finish it (title, Play pill, badges) inside the same tick, so the old layout is never painted and the page does not jump */
+const mo=new MutationObserver(()=>sync());function sync(){mo.disconnect();try{card();paint();keep();}catch(e){}mo.takeRecords();mo.observe(tc,{childList:true,subtree:true});}
+/* sets differ in height (only Puzzle 5 has the Slide Levels row): hold the tallest height seen so what is below does not move */
+let minH=0;function keep(){const d=tc.querySelector('.d5');if(!d)return;d.style.minHeight='';const h=Math.ceil(d.getBoundingClientRect().height);if(h>minH)minH=h;if(innerWidth!==keep.w){keep.w=innerWidth;minH=h;}d.style.minHeight=minH+'px';}
+mo.observe(tc,{childList:true,subtree:true});
 ['mineRow','trendRow','newRow','famRow','famRow2'].forEach(id=>{const r=$(id);if(r)new MutationObserver(()=>{if(!busy)again();}).observe(r,{childList:true});});
 again();setTimeout(again,800);setTimeout(again,2500);addEventListener('pageshow',again);
 })();</script>
@@ -2621,7 +2631,7 @@ const played=a=>!!a.querySelector('.lvls i.done');
 /* each section shows its top 6; the Tally games live in their own shelf, so Number puzzles lists them only when filtering or searching */
 secs.forEach(sec=>{sec.querySelectorAll('a.game').forEach(g=>{if(FAM.includes(g.className.split(' ')[1]))g.classList.add('famdup');});
   const gs=[...sec.querySelectorAll('a.game:not(.famdup)')];gs.forEach((g,i)=>{if(i>=SHOW)g.classList.add('more');});
-  if(gs.length>SHOW){const b=document.createElement('button');b.type='button';b.className='seeall';const lbl='See all '+gs.length+' ›';b.textContent=lbl;b.setAttribute('aria-expanded','false');
+  if(gs.length>SHOW){const b=document.createElement('button');b.type='button';b.className='seeall';const ttl=(sec.querySelector('h2')||{textContent:''}).textContent.trim().toLowerCase(),lbl='See all '+gs.length+' '+ttl+(/(puzzles|games)$/.test(ttl)?'':' games');b.textContent=lbl;b.setAttribute('aria-expanded','false');
     b.onclick=()=>{const o=sec.classList.toggle('open');b.textContent=o?'Show fewer':lbl;b.setAttribute('aria-expanded',o);try{if(window.gtag)gtag('event','hub_see_all',{section:sec.getAttribute('aria-labelledby'),open:o});}catch(e){}if(!o)sec.scrollIntoView({block:'start',behavior:'smooth'});};sec.querySelector('.shelf').after(b);}});
 // filters
 const F=[['all','All'],['new','New'],['todo','Not played'],['secNum','Number'],['secWord','Word'],['secTrivia','Trivia'],['secSport','Sports'],['secArcade','Arcade'],['secBrain','Brain'],['secCards','Cards & dice'],['secBoard','Board']];
