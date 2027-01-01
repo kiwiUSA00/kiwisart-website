@@ -822,7 +822,7 @@ window.addEventListener('load',async()=>{try{const code=new URLSearchParams(loca
    rules.js is built from this file by build_rules.py. */
 const OL=(()=>{
   const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
-  const LV=['easy','medium','hard','insane'],CFG={easy:{t:'Easy',secs:120,min:6,kinds:['none','start','cont']},medium:{t:'Medium',secs:90,min:6,kinds:['none','start','cont','end','words','dbl']},hard:{t:'Hard',secs:75,min:5,kinds:['none','start','cont','end','words','dbl','len','long','short','has']},insane:{t:'Insane',secs:60,min:4,kinds:['start','cont','end','words','dbl','len','long','short','has']}};
+  const LV=['easy','medium','hard','insane'],CFG={easy:{t:'Easy',secs:150,min:6,kinds:['none','start','cont']},medium:{t:'Medium',secs:120,min:6,kinds:['none','start','cont','end','words','dbl']},hard:{t:'Hard',secs:100,min:5,kinds:['none','start','cont','end','words','dbl','len','long','short','has']},insane:{t:'Insane',secs:80,min:4,kinds:['start','cont','end','words','dbl','len','long','short','has']}};
   const N=5,MISS=3,DBL=7,AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',CONT={AF:'Africa',AS:'Asia',EU:'Europe',NA:'North America',SA:'South America',OC:'Oceania'};
   const skel=k=>(k[0]||'')+k.slice(1).replace(/[aeiouy]/g,'').replace(/(.)\1+/g,'$1'),norm0=0;
   const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
@@ -878,7 +878,7 @@ if(typeof module!=='undefined')module.exports=OL;
 
 /* Outlier: the page. One card holds everything so it stays in view with the phone keyboard open:
    the shared clock, the prompt, the banned answer, the box you type in, and after each answer where it sat from obvious to rare. */
-G={P0:'koutl2-',TABLE:'outlier_scores',LV:OL.LV.map((n,i)=>({n,t:OL.CFG[n].t,sub:['120 seconds · everyday lists','90 seconds · more lists, trickier asks','75 seconds · letter counts and odd letters','60 seconds · two answers banned'][i]})),
+G={P0:'koutl2-',TABLE:'outlier_scores',LV:OL.LV.map((n,i)=>({n,t:OL.CFG[n].t,sub:['150 seconds · everyday lists','120 seconds · more lists, trickier asks','100 seconds · letter counts and odd letters','80 seconds · two answers banned'][i]})),
   sub:(L,sv)=>sv&&sv.st==='done'?sv.total+' of '+OL.MAX+' points':sv&&sv.st==='play'?'In progress · '+(sv.g&&sv.g.q?OL.N-sv.g.q.length:0)+' of 5 answered':'',
   fmtScore:p=>(OL.MAX-p)+' pts',open:openLevel,again:()=>openLevel(S?S.lv:'medium',true),leave:()=>{ph='idle';stopClock();SND.stopAll();},share:()=>shareTxt()};
 let S=null,X=null,ph='idle',armed=false,timer=0,tick0=0;

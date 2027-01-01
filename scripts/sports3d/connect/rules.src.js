@@ -3,20 +3,21 @@
 const CN=(()=>{
   const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
   const shuf=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-  const LV=['easy','medium','hard','insane'],WORTH=[40,30,20,10],BASE=210,DAY0=20261206,
+  const LV=['easy','medium','hard','insane'],WORTH=[40,30,20,10],BASE=300,DAY0=20261206,
     /* n links, o options, near = how many of the wrong options are of the same sort as the answer */
-    CFG={easy:{t:'Easy',n:4,o:4,near:0},medium:{t:'Medium',n:4,o:6,near:2},hard:{t:'Hard',n:5,o:6,near:5},insane:{t:'Insane',n:5,o:8,near:7}};
+    CFG={easy:{t:'Easy',n:6,o:4,near:0},medium:{t:'Medium',n:6,o:6,near:2},hard:{t:'Hard',n:7,o:6,near:5},insane:{t:'Insane',n:7,o:8,near:7}};
   const LINKS=__LINKS__,N=LINKS.length,PERDAY=LV.reduce((a,l)=>a+CFG[l].n,0),CYC=Math.floor(N/PERDAY);
   const label=L=>L.k==='wa'?L.t+' ___':L.k==='wb'?'___ '+L.t:L.t,full=(L,i)=>L.k==='wa'?L.t+' + '+i:L.k==='wb'?i+' + '+L.t:i;
   /* the day's links: the whole list is dealt out in a shuffled order over CYC days, so no link comes back until all have been used, and no level shares one with another */
   const CACHE={},KEEP=3*PERDAY;
   /* the whole list is dealt out in a shuffled order over CYC days. The last three days of one shuffle never reappear in the first three of the next, so nothing comes back within a few days. */
   const raw=cyc=>shuf(LINKS.map((_,i)=>i),rng(cyc*7919+101));
+  const tailOf=cyc=>cyc<0?[]:raw(cyc).slice(0,CYC*PERDAY).slice(-KEEP),headOf=cyc=>{const old=new Set(tailOf(cyc-1));return raw(cyc).slice(0,CYC*PERDAY).slice(0,-KEEP).filter(i=>!old.has(i)).slice(0,KEEP);};
   function cycle(cyc){if(CACHE[cyc])return CACHE[cyc];const order=raw(cyc),used=order.slice(0,CYC*PERDAY),spare=order.slice(CYC*PERDAY),tail=used.slice(-KEEP),rest=used.slice(0,-KEEP);
     const old=new Set(cyc>0?raw(cyc-1).slice(0,CYC*PERDAY).slice(-KEEP):[]),head=rest.filter(i=>!old.has(i)).slice(0,KEEP),hs=new Set(head),seq=head.concat(rest.filter(i=>!hs.has(i)),tail),days=[];
     for(let p=0;p<CYC;p++)days.push(seq.slice(p*PERDAY,p*PERDAY+PERDAY));
     /* two links with the same wording (the anagram sets) never share a day: the later one is swapped for a spare */
-    days.forEach(day=>{for(let i=0;i<day.length;i++){const t=LINKS[day[i]].t;if(day.findIndex((x,j)=>j<i&&LINKS[x].t===t)<0)continue;const k=spare.findIndex(x=>!day.some(y=>LINKS[y].t===LINKS[x].t));if(k>=0){day[i]=spare[k];spare.splice(k,1);}}});
+    const near=new Set(tailOf(cyc-1).concat(headOf(cyc+1)));days.forEach(day=>{for(let i=0;i<day.length;i++){const t=LINKS[day[i]].t;if(day.findIndex((x,j)=>j<i&&LINKS[x].t===t)<0)continue;const k=spare.findIndex(x=>!near.has(x)&&!day.some(y=>LINKS[y].t===LINKS[x].t));if(k>=0){day[i]=spare[k];spare.splice(k,1);}}});
     return CACHE[cyc]=days;}
   function deal(seed){const d=((seed-DAY0)%1e6+1e6)%1e6;return cycle(Math.floor(d/CYC))[d%CYC];}
   function day(seed,lv){const C=CFG[lv],li=LV.indexOf(lv),all=deal(seed),off=LV.slice(0,li).reduce((a,l)=>a+CFG[l].n,0),mine=all.slice(off,off+C.n),R=rng(seed*53+li*977+11);

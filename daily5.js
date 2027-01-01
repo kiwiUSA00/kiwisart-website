@@ -13,8 +13,8 @@
   const CD=[{g:'deal',t:'Deal',pre:'kdeal1',any:1},{g:'eights',t:'Eights',pre:'kei1'},{g:'pyramid',t:'Pyramid',pre:'kpyr1',any:1},{g:'strokes',t:'Strokes',pre:'kso2'},{g:'zilch',t:'Zilch',pre:'kzl1'}];
   const BR=[{g:'crowns',t:'Crowns',pre:'kcrown1'},{g:'jam',t:'Jam',pre:'kjam1'},{g:'sweep',t:'Sweep',pre:'ksweep1'},{g:'tiles',t:'Tiles',pre:'ktiles1'},{g:'merge',t:'Merge',pre:'kmerge1'}];
   BR.forEach(x=>x.any=1);
-  /* Trivia 5 and Arcade 5, added Dec 27 2026 with the hub's new Trivia and Arcade sections. Cipher fills the fifth Trivia place until there is a fifth trivia game. */
-  const TR=[{g:'outlier',t:'Outlier',pre:'koutl2'},{g:'globe',t:'Globe',pre:'kglobe1'},{g:'ballpark',t:'Ballpark',pre:'kbpark1'},{g:'timeline',t:'Timeline',pre:'ktline1'},{g:'cipher',t:'Cipher',pre:'kcipher1'}];
+  /* Trivia 5 and Arcade 5, added Dec 27 2026 with the hub's new Trivia and Arcade sections. Connect took the fifth Trivia place from Cipher on Jan 1 2027. */
+  const TR=[{g:'outlier',t:'Outlier',pre:'koutl2'},{g:'globe',t:'Globe',pre:'kglobe1'},{g:'ballpark',t:'Ballpark',pre:'kbpark1'},{g:'timeline',t:'Timeline',pre:'ktline1'},{g:'connect',t:'Connect',pre:'kconn1'}];
   const AR=[{g:'siege',t:'Siege',pre:'ksiege1'},{g:'plink',t:'Plink',pre:'kplink1'},{g:'stackem',t:'Stack ’Em',n:'Stack',pre:'kstack1'},{g:'pinball',t:'Pinball',pre:'kpinb1'},{g:'brick',t:'Brick',pre:'kbrk2'}];
   TR.forEach(x=>x.any=1);AR.forEach(x=>x.any=1);
   /* each set can point at its family's levels ladder: lv() returns the level the player is on */

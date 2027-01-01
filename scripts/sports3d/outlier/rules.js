@@ -4,7 +4,7 @@
    rules.js is built from this file by build_rules.py. */
 const OL=(()=>{
   const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
-  const LV=['easy','medium','hard','insane'],CFG={easy:{t:'Easy',secs:120,min:6,kinds:['none','start','cont']},medium:{t:'Medium',secs:90,min:6,kinds:['none','start','cont','end','words','dbl']},hard:{t:'Hard',secs:75,min:5,kinds:['none','start','cont','end','words','dbl','len','long','short','has']},insane:{t:'Insane',secs:60,min:4,kinds:['start','cont','end','words','dbl','len','long','short','has']}};
+  const LV=['easy','medium','hard','insane'],CFG={easy:{t:'Easy',secs:150,min:6,kinds:['none','start','cont']},medium:{t:'Medium',secs:120,min:6,kinds:['none','start','cont','end','words','dbl']},hard:{t:'Hard',secs:100,min:5,kinds:['none','start','cont','end','words','dbl','len','long','short','has']},insane:{t:'Insane',secs:80,min:4,kinds:['start','cont','end','words','dbl','len','long','short','has']}};
   const N=5,MISS=3,DBL=7,AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',CONT={AF:'Africa',AS:'Asia',EU:'Europe',NA:'North America',SA:'South America',OC:'Oceania'};
   const skel=k=>(k[0]||'')+k.slice(1).replace(/[aeiouy]/g,'').replace(/(.)\1+/g,'$1'),norm0=0;
   const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');

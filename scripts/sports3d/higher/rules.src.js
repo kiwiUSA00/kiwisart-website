@@ -2,9 +2,9 @@
    Levels differ by how close the two figures are. The facts are in facts.txt; rules.js is built by build_rules.py. */
 const HL=(()=>{
   const rng=s=>{s=(s>>>0)||9;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
-  const LV=['easy','medium','hard','insane'],STRIKES=3,PER=10,CLEAN=20,BASE=130,
+  const LV=['easy','medium','hard','insane'],STRIKES=3,PER=10,CLEAN=20,BASE=200,
     /* lo..hi: how many times bigger the larger figure may be */
-    CFG={easy:{t:'Easy',n:8,lo:2,hi:1e9},medium:{t:'Medium',n:9,lo:1.4,hi:2.5},hard:{t:'Hard',n:10,lo:1.15,hi:1.6},insane:{t:'Insane',n:10,lo:1,hi:1.3}};
+    CFG={easy:{t:'Easy',n:12,lo:2,hi:1e9},medium:{t:'Medium',n:14,lo:1.4,hi:2.5},hard:{t:'Hard',n:15,lo:1.15,hi:1.6},insane:{t:'Insane',n:15,lo:1,hi:1.3}};
   const CATS=__CATS__;
   /* every allowed pair for a level, per category: [ci,i,j] with item i the bigger */
   const PAIRS={};LV.forEach(lv=>{const C=CFG[lv];PAIRS[lv]=CATS.map(c=>{const out=[];for(let i=0;i<c.it.length;i++)for(let j=0;j<c.it.length;j++){const a=c.it[i][1],b=c.it[j][1];if(a<=b)continue;const r=a/b;if(r>=Math.max(C.lo,c.m)&&r<=C.hi&&(c.m>1||a!==b))out.push([i,j]);}return out;});});

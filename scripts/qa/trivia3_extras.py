@@ -29,7 +29,7 @@ async def main():
             await p.goto('https://kiwisart.com/%s/'%g,wait_until='load');await p.wait_for_timeout(1300);n0=len(posts)
             await p.evaluate("(document.getElementById('bPrac')||document.querySelector('.kh2prac')).click()");await p.wait_for_timeout(600)
             chip=await p.evaluate("document.getElementById('dayChip').textContent")
-            for _ in range(14):
+            for _ in range(22):
                 if await p.evaluate("__g.ph")=='over': break
                 await p.evaluate(STEP[g]);await p.wait_for_timeout(220)
             await p.wait_for_timeout(1600);win=await p.evaluate("(()=>{const m=document.getElementById('mWin');return m&&m.classList.contains('on')?document.getElementById('wBig').textContent:null})()")

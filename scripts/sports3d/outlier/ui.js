@@ -1,6 +1,6 @@
 /* Outlier: the page. One card holds everything so it stays in view with the phone keyboard open:
    the shared clock, the prompt, the banned answer, the box you type in, and after each answer where it sat from obvious to rare. */
-G={P0:'koutl2-',TABLE:'outlier_scores',LV:OL.LV.map((n,i)=>({n,t:OL.CFG[n].t,sub:['120 seconds · everyday lists','90 seconds · more lists, trickier asks','75 seconds · letter counts and odd letters','60 seconds · two answers banned'][i]})),
+G={P0:'koutl2-',TABLE:'outlier_scores',LV:OL.LV.map((n,i)=>({n,t:OL.CFG[n].t,sub:['150 seconds · everyday lists','120 seconds · more lists, trickier asks','100 seconds · letter counts and odd letters','80 seconds · two answers banned'][i]})),
   sub:(L,sv)=>sv&&sv.st==='done'?sv.total+' of '+OL.MAX+' points':sv&&sv.st==='play'?'In progress · '+(sv.g&&sv.g.q?OL.N-sv.g.q.length:0)+' of 5 answered':'',
   fmtScore:p=>(OL.MAX-p)+' pts',open:openLevel,again:()=>openLevel(S?S.lv:'medium',true),leave:()=>{ph='idle';stopClock();SND.stopAll();},share:()=>shareTxt()};
 let S=null,X=null,ph='idle',armed=false,timer=0,tick0=0;
