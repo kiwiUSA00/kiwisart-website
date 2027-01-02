@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T23:48:01.925Z",
+ "updated": "2027-01-02T06:36:52.613Z",
  "sources": {
   "ppa": {
    "name": "Prospect Park Alliance",
@@ -32,25 +32,6 @@
    ],
    "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS17360_PPA-NYC-Mulchfest-370.jpg",
    "url": "https://www.prospectpark.org/event/holiday-tree-drop-off-in-prospect-park-4/",
-   "source": "ppa",
-   "canceled": false
-  },
-  {
-   "id": "ppa:10025509-1798804800-1798819200@www.prospectpark.org",
-   "title": "Winter Recess in Prospect Park",
-   "start": "2027-01-01T12:00:00",
-   "end": "2027-01-01T16:00:00",
-   "allDay": false,
-   "location": "Prospect Park",
-   "summary": "Make the most of winter break with a wild adventure in Prospect Park! Who’s hiding beneath the leaves? Which animals are still active in the cold? And how do plants and wildlife survive the winter? Join Prospect Park…",
-   "tags": [
-    "Audubon Center",
-    "Free",
-    "Kids",
-    "Nature Programs"
-   ],
-   "image": "https://www.prospectpark.org/wp-content/uploads/2024/11/RS6481_Pop-Up-Audubon_2016_Seck11.jpg",
-   "url": "https://www.prospectpark.org/event/winter-recess-in-prospect-park-4/2027-01-01/",
    "source": "ppa",
    "canceled": false
   },
