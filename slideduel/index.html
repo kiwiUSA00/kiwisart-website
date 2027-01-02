@@ -747,12 +747,16 @@ function tsRender(anim,gShow){const o=T();if(!o||!o.g)return;const g=gShow||o.g,
   {const lb=document.querySelector('.tsbot'),wb=$('tsBw');if(lb)lb.firstChild.textContent=tsMode==='friend'?tsFrOpp():'Bot';if(wb)wb.firstChild.textContent=tsMode==='friend'?'Friend wins':'Wins';}
   $('tsEnd').hidden=!(tsMode==='practice'&&g.over);if(tsMode==='practice'&&g.over)$('tsEndS').textContent='You '+g.sc[0]+' · Bot '+g.sc[1]+'. Practice is not scored.';
   if(!busy)setMsg(tsMsg(gp));}
+function tsWhy(cl,pre){const p0=cl.passes[0],parts=p0.rows.map(i=>'row '+(i+1)+' ('+pre.rows[i]+')').concat(p0.cols.map(i=>'column '+(i+1)+' ('+pre.cols[i]+')'));
+  if(cl.chain>1)return parts.join(' + ')+', then a chain: '+cl.n+' lines in all'+(cl.combo>1?', ×'+cl.combo+' combo':'')+' = +'+cl.pts;
+  const sum=cl.base/cl.n;return parts.join(' + ')+(cl.n>1?' = '+sum+', ×'+cl.n+' for '+cl.n+' lines at once':'')+(cl.combo>1?', ×'+cl.combo+' combo':'')+' = +'+cl.pts;}
 function tsMsg(gp){const o=T();
   if(tsMode==='daily'&&S.st!=='play')return 'Today’s duel is done: you '+S.g.sc[0]+', bot '+S.g.sc[1]+'. Try another level or Practice!';
   if(tsMode==='friend'){const fm=tsFrMsg();if(fm)return fm;}
   if(o.g.over)return 'Game over: you '+o.g.sc[0]+', bot '+o.g.sc[1]+'.';
   if(tsBot)return TS_BOT[tsLvl()]+' bot is playing…';
   const pc=matchMedia('(hover:hover) and (pointer:fine)').matches,dir={L:'right →',R:'← left',U:'down ↓',D:'up ↑'}[o.side],key={L:'→',R:'←',U:'↓',D:'↑'}[o.side];
+  {const lx=o.g.lastX;if(gp&&lx&&lx.who===1&&tsMode!=='friend')return TS_BOT[tsLvl()]+' bot scored: '+lx.txt+'. Your turn: '+(pc?'click':'tap')+' a square, then '+(pc?'click':'tap')+' again to drop.';}
   return gp?(pc?'Your turn. Click a square: it slides in lengthwise and the board shifts with it. Click again to drop it. Space turns it.':'Your turn. Tap a square: it slides in lengthwise and the board shifts with it. Tap again to drop it. Tap Next to turn it.'):'No room there. Pick another square, or turn it.';}
 function tsCue(){const on=tsMine()&&T().g.turns<1;$('tsCue').classList.toggle('on',on);}
 function tsSwipe(d,bot,fl){if(busy||!tsLive()||(tsBot&&!bot)||(!bot&&tsMode==='friend'&&!tsFrMyTurn()))return;const o=T();o.tap=null;o.aimed=null;o.blocked=false;const who=bot?1:0;const s=TS_OPP[d];if(!bot){o.side=s;tsLen(o);}$('tsCue').classList.remove('on');
@@ -761,10 +765,11 @@ function tsSwipe(d,bot,fl){if(busy||!tsLive()||(tsBot&&!bot)||(!bot&&tsMode==='f
   const t=TS.clone(o.g);TS.slide(t,d);const n=t.pieces.length;TS.enter(t,s,ln,o.ori);t.pieces[n].w=who;const np=JSON.parse(JSON.stringify(t.pieces[n]));/* copy: the clear below can cut the real one */window.__ts.lastNew=np.c.map(x=>x.slice());window.__ts.lastSide=s;(window.__ts.log=window.__ts.log||[]).push([s,np.c.map(x=>x.slice())]);
   const r0=Math.min(...np.c.map(x=>x[0])),c0=Math.min(...np.c.map(x=>x[1]));const from={L:[r0,-3],R:[r0,7],U:[-3,c0],D:[7,c0]}[s];
   t.combo=t.cmb[who];const cl=TS.clearLines(t);t.turns++;t.cmb[who]=t.combo;if(cl){t.sc[who]+=cl.pts;cl.who=who;}
+  /* say how the points add up (Jan 2 2027): the totals cleared, times the lines cleared at once, times the combo */t.lastX=cl?{who,txt:tsWhy(cl,o.g)}:null;
   const show=TS.clone(o.g);TS.slide(show,d);show.pieces.push(JSON.parse(JSON.stringify(np)));show.qi++;
   busy=true;const fly=tsFly(s,np);tsEndAt=0;tsRender({newId:np.id,from,delay:fly},show);const wait=Math.max(300,tsEndAt)+40;
   {const nx=$('tsNx');nx.classList.remove('arrive');void nx.offsetWidth;nx.classList.add('arrive');}
-  setTimeout(()=>{if(cl){const nm=who?(tsMode==='friend'?tsFrOpp():'Bot'):'You';tsFlash(cl.passes[0],show);tsPop(cl);say(nm+': '+(cl.combo>1?'combo x'+cl.combo+'! +'+cl.pts:cl.chain>1?'chain! '+cl.n+' lines · +'+cl.pts:cl.n>1?cl.n+' lines at once! +'+cl.pts:'line cleared! +'+cl.pts),1800,who?'bad':'ok');}
+  setTimeout(()=>{if(cl){const nm=who?(tsMode==='friend'?tsFrOpp():'Bot'):'You';tsFlash(cl.passes[0],show);tsPop(cl);say(nm+': '+(t.lastX?t.lastX.txt:'+'+cl.pts),cl.n>1||cl.combo>1?3400:2200,who?'bad':'ok');}
     setTimeout(()=>{o.g=t;if(bot&&o.mine){o.side=o.mine.side;o.tgt=o.mine.tgt;o.ori=o.mine.ori;}{const nv=o.g.q[o.g.qi];if(nv&&nv[0]===nv[1]&&o.ori>=2)o.ori-=2;}
       if(o.g.turns>=TS_TOTAL||!TS.moves(o.g).length)o.g.over=true;
       tsBot=false;busy=false;tsSave();tsRender({cl,fall:!!cl});
