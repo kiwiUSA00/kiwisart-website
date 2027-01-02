@@ -46,7 +46,7 @@ const HL=(()=>{
   /* side: 0 = the first thing, 1 = the second */
   function pick(D,g,side){if(over(D,g))return null;const r=D.rounds[g.i],ok=side===r.ans;g.i++;if(ok)g.right++;else g.strikes++;g.log.push(ok?1:0);return {ok,r,over:over(D,g)};}
   const score=(D,g)=>g.right*PER+(g.i>=D.rounds.length&&g.strikes===0?CLEAN:0);
-  const fmt=(v,u)=>u==='year'?String(v):u==='points'&&v===1?'1 point':u&&u.charAt(0)==='°'?v+u:u==='th president'?'no. '+v:(v>=100?Math.round(v).toLocaleString('en-US'):String(v))+(u?' '+u:'');
+  const fmt=(v,u)=>u==='year'?String(v):u==='points'&&v===1?'1 point':u&&u.charAt(0)==='°'?v+u:u==='th president'||u==='th state'?'no. '+v:(v>=100?Math.round(v).toLocaleString('en-US'):String(v))+(u?' '+u:'');
   return {CFG,LV,STRIKES,PER,CLEAN,BASE,CATS,PAIRS,day,start,over,pick,score,fmt,rng};
 })();
 if(typeof module!=='undefined')module.exports=HL;

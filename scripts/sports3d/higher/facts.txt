@@ -1253,3 +1253,342 @@ Wilma Rudolph|1940
 Ayrton Senna|1960
 Peter Snell|1938
 Katherine Mansfield|1888
+
+# ---- added Jan 2 2027, third pass (in play from Jan 3). Written from general knowledge, not checked against sources. ----
+# Film years are the year of first release; the closest pairs allowed are 2 years apart so a festival-year/wide-release difference cannot flip an answer.
+@ film | Which film came out later? | year | diff:30,12,5,2
+King Kong, the 1933 original|1933
+Snow White and the Seven Dwarfs|1937
+The Wizard of Oz|1939
+Gone with the Wind|1939
+Citizen Kane|1941
+Bambi|1942
+Casablanca|1942
+It's a Wonderful Life|1946
+Cinderella, the Disney cartoon|1950
+Singin' in the Rain|1952
+Peter Pan, the Disney cartoon|1953
+Rear Window|1954
+The Ten Commandments|1956
+Vertigo|1958
+Ben-Hur, with Charlton Heston|1959
+Some Like It Hot|1959
+Sleeping Beauty|1959
+Psycho|1960
+West Side Story, the original|1961
+One Hundred and One Dalmatians, the cartoon|1961
+Lawrence of Arabia|1962
+Dr. No|1962
+Mary Poppins|1964
+Goldfinger|1964
+The Sound of Music|1965
+The Good, the Bad and the Ugly|1966
+The Graduate|1967
+The Jungle Book, the Disney cartoon|1967
+Bonnie and Clyde|1967
+2001: A Space Odyssey|1968
+Planet of the Apes, the original|1968
+Butch Cassidy and the Sundance Kid|1969
+The Godfather|1972
+The Exorcist|1973
+The Sting|1973
+Jaws|1975
+One Flew Over the Cuckoo's Nest|1975
+Rocky|1976
+Star Wars|1977
+Close Encounters of the Third Kind|1977
+Saturday Night Fever|1977
+Grease|1978
+Superman, with Christopher Reeve|1978
+Alien|1979
+Apocalypse Now|1979
+The Empire Strikes Back|1980
+The Shining|1980
+Raiders of the Lost Ark|1981
+E.T. the Extra-Terrestrial|1982
+Blade Runner|1982
+Gandhi|1982
+Return of the Jedi|1983
+Ghostbusters|1984
+The Terminator|1984
+Amadeus|1984
+Beverly Hills Cop|1984
+Gremlins|1984
+The Karate Kid, the original|1984
+Back to the Future|1985
+The Breakfast Club|1985
+Top Gun|1986
+Aliens|1986
+Ferris Bueller's Day Off|1986
+Dirty Dancing|1987
+The Princess Bride|1987
+RoboCop|1987
+Die Hard|1988
+Rain Man|1988
+Who Framed Roger Rabbit|1988
+Big|1988
+Batman, with Michael Keaton|1989
+Dead Poets Society|1989
+The Little Mermaid, the cartoon|1989
+When Harry Met Sally|1989
+Field of Dreams|1989
+Home Alone|1990
+Goodfellas|1990
+Pretty Woman|1990
+Ghost|1990
+Edward Scissorhands|1990
+The Silence of the Lambs|1991
+Beauty and the Beast, the cartoon|1991
+Terminator 2: Judgment Day|1991
+Aladdin, the cartoon|1992
+Jurassic Park|1993
+Schindler's List|1993
+Groundhog Day|1993
+Mrs. Doubtfire|1993
+The Fugitive|1993
+The Lion King, the cartoon|1994
+Forrest Gump|1994
+Pulp Fiction|1994
+The Shawshank Redemption|1994
+Speed|1994
+Toy Story|1995
+Braveheart|1995
+Apollo 13|1995
+Jumanji, with Robin Williams|1995
+Babe|1995
+Independence Day|1996
+Mission: Impossible|1996
+Fargo|1996
+Titanic|1997
+Men in Black|1997
+The Full Monty|1997
+Saving Private Ryan|1998
+The Truman Show|1998
+A Bug's Life|1998
+The Matrix|1999
+The Sixth Sense|1999
+Toy Story 2|1999
+Gladiator|2000
+Cast Away|2000
+Shrek|2001
+Harry Potter and the Sorcerer's Stone|2001
+The Fellowship of the Ring|2001
+Monsters, Inc.|2001
+Moulin Rouge!|2001
+Ocean's Eleven, with George Clooney|2001
+Spider-Man, with Tobey Maguire|2002
+The Bourne Identity|2002
+Chicago|2002
+Ice Age|2002
+Finding Nemo|2003
+Pirates of the Caribbean: The Curse of the Black Pearl|2003
+The Return of the King|2003
+Elf|2003
+The Incredibles|2004
+Mean Girls|2004
+Batman Begins|2005
+Madagascar|2005
+Cars|2006
+Casino Royale, with Daniel Craig|2006
+The Devil Wears Prada|2006
+Ratatouille|2007
+Juno|2007
+The Dark Knight|2008
+Iron Man|2008
+WALL-E|2008
+Slumdog Millionaire|2008
+Mamma Mia!|2008
+Kung Fu Panda|2008
+Avatar|2009
+Up|2009
+The Hangover|2009
+Inception|2010
+Toy Story 3|2010
+The Social Network|2010
+Despicable Me|2010
+The King's Speech|2010
+The Avengers|2012
+The Hunger Games|2012
+Skyfall|2012
+Frozen|2013
+Gravity|2013
+Guardians of the Galaxy|2014
+Interstellar|2014
+The Lego Movie|2014
+Star Wars: The Force Awakens|2015
+Inside Out|2015
+Mad Max: Fury Road|2015
+Jurassic World|2015
+The Martian|2015
+La La Land|2016
+Moana|2016
+Zootopia|2016
+Coco|2017
+Wonder Woman|2017
+Get Out|2017
+Black Panther|2018
+A Quiet Place|2018
+Bohemian Rhapsody|2018
+Avengers: Endgame|2019
+Joker|2019
+Parasite|2019
+Knives Out|2019
+Encanto|2021
+Spider-Man: No Way Home|2021
+Top Gun: Maverick|2022
+Everything Everywhere All at Once|2022
+Barbie|2023
+Oppenheimer|2023
+# Only cities that have hosted once in that season, so the name alone says which Games is meant.
+@ olympics | Which Olympic Games came later? | year | diff:40,16,8,2
+St. Louis (Summer)|1904
+Stockholm (Summer)|1912
+Antwerp (Summer)|1920
+Chamonix (Winter)|1924
+Amsterdam (Summer)|1928
+Berlin (Summer)|1936
+Oslo (Winter)|1952
+Helsinki (Summer)|1952
+Melbourne (Summer)|1956
+Squaw Valley (Winter)|1960
+Rome (Summer)|1960
+Grenoble (Winter)|1968
+Mexico City (Summer)|1968
+Sapporo (Winter)|1972
+Munich (Summer)|1972
+Montreal (Summer)|1976
+Moscow (Summer)|1980
+Sarajevo (Winter)|1984
+Calgary (Winter)|1988
+Seoul (Summer)|1988
+Albertville (Winter)|1992
+Barcelona (Summer)|1992
+Lillehammer (Winter)|1994
+Atlanta (Summer)|1996
+Nagano (Winter)|1998
+Sydney (Summer)|2000
+Salt Lake City (Winter)|2002
+Turin (Winter)|2006
+Beijing (Summer)|2008
+Vancouver (Winter)|2010
+Sochi (Winter)|2014
+Rio de Janeiro (Summer)|2016
+Pyeongchang (Winter)|2018
+Beijing (Winter)|2022
+# Order of admission to the Union. Closest pairs are 2 apart (North and South Dakota were admitted the same day).
+@ statehood | Which state joined the Union later? | th state | diff:20,10,4,2
+Delaware|1
+Pennsylvania|2
+New Jersey|3
+Georgia|4
+Connecticut|5
+Massachusetts|6
+Maryland|7
+South Carolina|8
+New Hampshire|9
+Virginia|10
+New York|11
+North Carolina|12
+Rhode Island|13
+Vermont|14
+Kentucky|15
+Tennessee|16
+Ohio|17
+Louisiana|18
+Indiana|19
+Mississippi|20
+Illinois|21
+Alabama|22
+Maine|23
+Missouri|24
+Arkansas|25
+Michigan|26
+Florida|27
+Texas|28
+Iowa|29
+Wisconsin|30
+California|31
+Minnesota|32
+Oregon|33
+Kansas|34
+West Virginia|35
+Nevada|36
+Nebraska|37
+Colorado|38
+North Dakota|39
+South Dakota|40
+Montana|41
+Washington|42
+Idaho|43
+Wyoming|44
+Utah|45
+Oklahoma|46
+New Mexico|47
+Arizona|48
+Alaska|49
+Hawaii|50
+# Rough height of the city center above sea level; hilly cities vary, so pairs must differ by a quarter or more.
+@ high | Which city sits higher above sea level? | m | 1.25
+El Alto, Bolivia|4150
+Potosí, Bolivia|4090
+Lhasa|3650
+La Paz|3640
+Leh, India|3500
+Cusco|3400
+Quito|2850
+Sucre, Bolivia|2810
+Bogotá|2640
+Addis Ababa|2355
+Arequipa, Peru|2335
+Thimphu|2330
+Asmara|2325
+Sanaa|2250
+Mexico City|2240
+Shimla, India|2200
+Santa Fe, New Mexico|2134
+Flagstaff, Arizona|2106
+Darjeeling|2040
+Kunming|1890
+Cheyenne, Wyoming|1848
+Colorado Springs|1839
+Nairobi|1795
+Kabul|1790
+Johannesburg|1753
+Windhoek|1655
+Albuquerque|1619
+Denver|1609
+Maseru|1600
+Srinagar|1585
+Kigali|1567
+Davos|1560
+Guatemala City|1500
+Medellín|1495
+Harare|1490
+Kathmandu|1400
+Ulaanbaatar|1350
+Salt Lake City|1288
+Antananarivo|1280
+Lusaka|1279
+Mbabane|1240
+Kampala|1200
+Brasília|1172
+San José, Costa Rica|1170
+El Paso|1140
+Calgary|1045
+Andorra la Vella|1023
+Tegucigalpa|990
+Ankara|938
+Bengaluru|920
+São Paulo|760
+Jerusalem|754
+Damascus|680
+Madrid|650
+Riyadh|612
+Las Vegas|610
+Canberra|578
+Bern|540
+Munich|520
+Zurich|408
+Geneva|375
+Phoenix|331
+Atlanta|320
