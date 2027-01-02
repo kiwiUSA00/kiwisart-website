@@ -47,3 +47,26 @@ async def main():
         await br.close()
     print('PROBLEMS',len(bad))
 asyncio.run(main())
+# 5 Outlier "Suggest it": shows on an unknown answer, sends one row with the right fields, and says so
+async def sug():
+    async with async_playwright() as pw:
+        br=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS);sent=[]
+        for vp in [(393,852),(320,568)]:
+            out={};c,p=await newpage(br,'outlier',out,vp)
+            async def h(r):
+                if 'answer_suggestions' in r.request.url: sent.append(r.request.post_data)
+                await r.fulfill(status=201 if r.request.method=='POST' else 200,content_type='application/json',body='[]')
+            await c.route('**/azdlmhgpjdasrcuoboia.supabase.co/**',h)
+            await p.goto('https://kiwisart.com/outlier/',wait_until='load');await p.wait_for_timeout(700);await p.evaluate("document.querySelectorAll('#levels .wl')[0].click()");await p.wait_for_timeout(500);await dismiss(p);await p.wait_for_timeout(300)
+            await p.evaluate("(document.querySelector('#olReady button')||document.getElementById('olGo')).click()");await p.wait_for_timeout(500)
+            await p.fill('#olIn','Zzqq xv');await p.keyboard.press('Enter');await p.wait_for_timeout(400)
+            r=await p.evaluate("(()=>{const b=document.querySelector('.olsug');if(!b)return null;const q=b.getBoundingClientRect();return [b.textContent,q.right<=innerWidth+1&&q.bottom<=innerHeight+1,q.height]})()")
+            chk(bool(r) and r[1] and r[2]>=28,'outlier %d wide: Suggest it button shows and fits'%vp[0],str(r))
+            n0=len(sent);await p.evaluate("document.querySelector('.olsug').click()");await p.wait_for_timeout(600);t=await p.evaluate("document.querySelector('.olsug').textContent")
+            import json;row=json.loads(sent[-1]) if len(sent)>n0 else {}
+            chk(len(sent)==n0+1 and row.get('game')=='outlier' and row.get('answer')=='Zzqq xv' and row.get('cat') and len(row.get('pid',''))>=8 and set(row)=={'game','cat','prompt','answer','pid'},'outlier %d: one suggestion sent with the right fields'%vp[0],str(row)[:150]);chk('Thanks' in t,'outlier: button says thanks',t)
+            await p.fill('#olIn','Zzqq xv');await p.keyboard.press('Enter');await p.wait_for_timeout(400);d=await p.evaluate("(()=>{const b=document.querySelector('.olsug');return b&&[b.disabled,b.textContent]})()")
+            chk(bool(d) and d[0],'outlier: the same answer cannot be suggested twice',str(d));chk(not [e for e in out.get('errs',[]) if e!='no anchor'],'outlier: no script errors');await c.close()
+        await br.close()
+    print('PROBLEMS',len(bad))
+asyncio.run(sug())

@@ -642,10 +642,17 @@ function enter(){if(!S||S.st!=='play'||busy)return;if(fxBusy()){fxFlush();return
 function tick(){clearInterval(timerT);timerT=setInterval(()=>{if(!S||S.st!=='play'||document.hidden||isHome()||anyModal())return;S.secs++;const c=L();
     if(c.clock){$('gClock').textContent='⏱ '+fmt(Math.max(0,c.clock-S.secs));$('gClock').classList.toggle('low',c.clock-S.secs<=30);if(S.secs>=c.clock){if(fxBusy())fxFlush();if(S.st!=='play')return;S.st='fail';S.why='Time’s up. The answers are shown.';save();render();endSoon(900);}}
     if(S.secs%5===0)save();},1000);}
+/* level credit: each level cleared is sent with the player's name (1 point per level on the hidden site leaderboard), like Tally Slide Levels.
+   Sent again on a later visit if it did not get through, and when a name first arrives. */
+let luLvBusy=false;
+async function luLvSync(){if(luLvBusy||typeof sb!=='function'||!SB_URL)return;let nm='';try{nm=String(localStorage.getItem('hd-name')||'').replace(/^"|"$/g,'');}catch(e){}if(!nm)return;
+  const p=prog(),done=ls.get(P0+'sync',{}),best=p.best||{},lv=Object.keys(p.stars||{}).map(Number).filter(k=>k>=1&&k<=50&&(p.stars[k]||0)>(done[k]||0)).map(k=>({l:k,s:Math.max(1,Math.min(3,p.stars[k])),sc:best[k]||0}));if(!lv.length)return;
+  luLvBusy=true;try{const r=await sb('rpc/lineup_level_credit',{method:'POST',body:JSON.stringify({p_pid:pid(),p_name:nm.slice(0,16),p_day:DAY,p_levels:lv})});if(r.ok){lv.forEach(x=>done[x.l]=x.s);ls.set(P0+'sync',done);}}catch(e){}luLvBusy=false;}
+addEventListener('ka-name',()=>setTimeout(luLvSync,300));setTimeout(luLvSync,1500);
 function win(){S.st='done';const p=prog(),u=net(),st=starsFor(S.lvl,u),first=!p.stars[S.lvl];S.first=first;
   if(!p.stars[S.lvl]||st>p.stars[S.lvl])p.stars[S.lvl]=st;if(S.lvl>=p.top&&S.lvl<TOP)p.top=S.lvl+1;
   const b=p.best=p.best||{};if(!b[S.lvl]||u<b[S.lvl])b[S.lvl]=u;ls.set(P0+'p',p);save();render();
-  track('level_done',{level:S.lvl,stars:st});const world=S.lvl%10===0&&first;confetti(world?130:40+st*25);
+  track('level_done',{level:S.lvl,stars:st});luLvSync();const world=S.lvl%10===0&&first;confetti(world?130:40+st*25);
   if(world)burst($('grid'),[LV_WORLDS[L().wi].e,'⭐','✨'],22);endSoon(700);}
 function showEnd(){const c=L(),ok=S.st==='done',u=net(),st=ok?starsFor(S.lvl,u):0,p=prog(),world=ok&&S.lvl%10===0;
   $('wEyebrow').textContent='Level '+S.lvl+' · '+c.t;$('wTitle').textContent=ok?(world?(S.lvl===TOP?'Every level cleared!':'World cleared!'):st===3?'Perfect!':st===2?'Nicely done':'Level cleared'):'Not this time';

@@ -23,7 +23,8 @@ for c in cats:
     whole=c['k'] in ('president','shakespeare')
     out=[]
     for it in c['it']:
-        p=it.split('|');out.append('|'.join([p[0]]+[('~'+a.lstrip('~')) if (whole or a.startswith('~') or norm(a) in MATCH_ONLY or norm(a) in (norm(p[0].split('@')[0])+'s',norm(p[0].split('@')[0])+'es')) else a for a in p[1:]]))
+        bang='!' if it.startswith('!') else '';it=it.lstrip('!')
+        p=it.split('|');out.append(bang+'|'.join([p[0]]+[('~'+a.lstrip('~')) if (whole or a.startswith('~') or norm(a) in MATCH_ONLY or norm(a) in (norm(p[0].split('@')[0])+'s',norm(p[0].split('@')[0])+'es')) else a for a in p[1:]]))
     c['it']=';'.join(out)
 src=open(os.path.join(here,'rules.src.js'),encoding='utf-8').read()
 open(os.path.join(here,'rules.js'),'w',encoding='utf-8').write(src.replace('__CATS__',json.dumps(cats,ensure_ascii=False,separators=(',',':'))))

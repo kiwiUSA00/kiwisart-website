@@ -38,10 +38,15 @@ function submit(){if(!S)return;if(ph==='reveal'){next();return;}if(ph!=='play')r
     view();say(a.dbl?(a.pts?'Doubled! '+a.name+' was rare enough.':'The Double needed a '+OL.DBL+' or better. '+a.name+' was a '+a.score+'.'):a.score>=9?'A deep pull.':a.score>=7?'Nicely off the beaten track.':a.score>=4?'Solid.':'That fits, but plenty of people would say it.',a.dbl&&!a.pts?'warn':a.score>=7?'good':'');save();return;}
   if(r.r==='banned'){SND.tone({f:220,d:.1,g:.1,type:'square'});fb(r.name+' is banned for this one. Go further.','bad');el.select();return;}
   /* a word we do not know costs nothing: our lists have gaps, and a real answer we missed should not be punished */
-  if(r.r==='unknown'){SND.tone({f:240,d:.09,g:.09,type:'square'});el.select();fb('“'+t+'” is not on our list of '+cat.p+'. No time lost: try another.','bad');return;}
+  if(r.r==='unknown'){SND.tone({f:240,d:.09,g:.09,type:'square'});el.select();fb('“'+t+'” is not on our list of '+cat.p+'. No time lost: try another.','bad');suggestBtn(t,P,cat);return;}
   /* an answer we do know that does not fit costs time */
   S.left=Math.max(0,left()-OL.MISS*1000);tick0=Date.now();g.miss++;SND.tone({f:170,d:.12,g:.12,type:'square'});el.select();$('olCard').classList.remove('shake');void $('olCard').offsetWidth;$('olCard').classList.add('shake');
   fb(r.r==='nofit'?r.name+' is on the list, but it does not fit this prompt'+(r.other?' (try its other name)':'')+'. −'+OL.MISS+'s':r.name+' does not count here. −'+OL.MISS+'s','bad');save();if(S.left<=0)timeUp();}
+/* "Suggest it": the player can send a refused answer to us so the list can grow. Only the answer, the list and the prompt are sent, with the device id so one device cannot flood it. */
+function suggestBtn(t,P,cat){const ans=String(t).replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,40);if(ans.length<2||!SB_URL)return;const sent=ls.get('koutl2-sug',[]),key=P.k+'|'+OL.norm(ans);
+  const b=document.createElement('button');b.type='button';b.className='olsug';b.textContent=sent.indexOf(key)>=0?'✓ Suggested':'Should it count? Suggest it';b.disabled=sent.indexOf(key)>=0;
+  b.onclick=()=>{b.disabled=true;b.textContent='✓ Thanks, sent';sent.push(key);ls.set('koutl2-sug',sent.slice(-200));postRow('answer_suggestions',{game:'outlier',cat:P.k,prompt:String(P.text||'').slice(0,80),answer:ans,pid:pid()});track('suggest',{cat:P.k});focusIn();$('olIn').value='';};
+  $('olFb').appendChild(document.createTextNode(' '));$('olFb').appendChild(b);}
 function doPass(){if(!S||ph!=='play')return;const r=OL.pass(S.D,S.g);SND.tone({f:300,d:.08,g:.08});if(r.later){/* the clock keeps running and nothing is given away: the prompt returns after the others */view();fb('Passed for now. It comes back after the others if there is time.');say('Type any answer that fits. Rarer is better.');focusIn();save();return;}
   stopClock();S.last=r.i;armed=false;ph='reveal';fb('');view();say('Given up. Here is what would have scored.');save();}
 function next(){if(!S||ph!=='reveal')return;if(!S.g.q.length){end();return;}ph='play';startClock();view();fb('');say('Type any answer that fits. Rarer is better.');focusIn();save();}
