@@ -9,4 +9,5 @@ echo "== 4. the pages carry the current rules ==";                     for g in 
 import sys;g=sys.argv[1];r=open('scripts/sports3d/%s/rules.js'%g,encoding='utf-8').read().strip();print('  ',g,'OK' if r in open('%s/index.html'%g,encoding='utf-8').read() else 'PAGE IS OUT OF DATE: run python3 scripts/sports3d/swap_rules.py '+g)
 P
 done
+echo "== 4b. Higher or Lower: no pair back inside two weeks, four years ahead =="; node scripts/qa/higher_pairs.js | grep "comes back\|PROBLEMS"
 echo "== 5. in a browser: every level on three future dates (about 9 minutes) =="; echo "   python3 scripts/qa/trivia_future_days.py"

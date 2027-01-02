@@ -12,7 +12,30 @@ const HL=(()=>{
   /* Eight subjects were added on Jan 2 2027. Days before OLD_DAYS use only the first OLD_CATS, exactly as before, so nobody's round changed under them. */
   const OLD_CATS=13,OLD_DAYS=28;
   /* a day's rounds: categories are used in turn so one round rarely repeats another's subject, and no thing appears twice */
-  function day(seed,lv){const C=CFG[lv],li=LV.indexOf(lv),R=rng(seed*61+li*7919+3),P=PAIRS[lv],dd=seed-20261206,nc=dd>=0&&dd<OLD_DAYS?OLD_CATS:CATS.length,order=CATS.map((_,i)=>i).filter(i=>i<nc&&P[i].length);for(let i=order.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  /* From day OLD_DAYS each subject walks through its own pairs in a shuffled order, one step per use, so a pair cannot return until the subject's whole list
+     has been used. A subject with few pairs at a level is rested between uses (GAP days' worth), a subject with thousands may be used twice a day. */
+  const GAPS=[90,90,90,60],YEAR=180,_sh={};
+  const shuf=(ci,li,cyc,L)=>{const k=ci+'/'+li+'/'+cyc;if(_sh[k])return _sh[k];const R=rng(ci*7919+li*104729+cyc*1299721+17),o=[];for(let i=0;i<L;i++)o.push(i);for(let i=L-1;i>0;i--){const j=Math.floor(R()*(i+1));[o[i],o[j]]=[o[j],o[i]];}
+    /* the end of one pass must not meet the start of the next: anything from the last stretch of the previous pass is moved out of the first stretch of this one */
+    if(cyc>0&&L>=6){const W=Math.min(200,Math.floor(L/3)),prev=shuf(ci,li,cyc-1,L),recent={};for(let i=L-W;i<L;i++)recent[prev[i]]=1;let spot=W;for(let i=0;i<W;i++)if(recent[o[i]]){while(spot<L-W&&recent[o[spot]])spot++;if(spot<L-W){[o[i],o[spot]]=[o[spot],o[i]];spot++;}}}
+    if(cyc>0&&L>1&&L<6){const prev=shuf(ci,li,cyc-1,L);if(o[0]===prev[L-1])[o[0],o[1]]=[o[1],o[0]];}
+    const ks=Object.keys(_sh);if(ks.length>600)delete _sh[ks[0]];return _sh[k]=o;};
+  function dealt(dd,lv){const li=LV.indexOf(lv),P=PAIRS[lv],C=CFG[lv],out=[],GAP=GAPS[li];
+    const live=P.map((ps,ci)=>ps.length?ci:-1).filter(ci=>ci>=0),room=live.reduce((a,ci)=>a+Math.min(1,P[ci].length/GAP),0),bigs=live.filter(ci=>P[ci].length>=YEAR*2).length,extra=bigs?Math.max(0,Math.ceil((C.n*1.7-room)/bigs)):0;
+    for(const ci of live){const L=P[ci].length,period=L>=GAP?1:Math.ceil(GAP/L),uses=Math.min(1+extra,4,Math.max(1,Math.floor(L/YEAR))),t=dd+ci*5;if(t%period)continue;
+      for(let u=0;u<uses;u++){const idx=Math.floor(t/period)*uses+u;out.push([ci,P[ci][shuf(ci,li,Math.floor(idx/L),L)[idx%L]]]);}}
+    return out;}
+  function dayNew(seed,lv){const C=CFG[lv],li=LV.indexOf(lv),dd=seed-20261206,R=rng(seed*61+li*7919+5),c0=dealt(dd,lv);for(let i=c0.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[c0[i],c0[j]]=[c0[j],c0[i]];}
+    const used={},rounds=[],take=(ci,p)=>{const c=CATS[ci],ka=ci+':'+p[0],kb=ci+':'+p[1];if(used[ka]||used[kb])return;used[ka]=used[kb]=1;const big=R()<.5?0:1,hi={n:c.it[p[0]][0],v:c.it[p[0]][1]},lo={n:c.it[p[1]][0],v:c.it[p[1]][1]};rounds.push({k:c.k,q:c.q,u:c.u,a:big===0?hi:lo,b:big===0?lo:hi,ans:big});};
+    /* one from each subject first, then second helpings */
+    const first={};c0.forEach(x=>{if(rounds.length<C.n&&!first[x[0]]){first[x[0]]=1;take(x[0],x[1]);x[2]=1;}});c0.forEach(x=>{if(rounds.length<C.n&&!x[2])take(x[0],x[1]);});
+    /* short day: top up from the subjects with the most pairs (their lists are long enough that a repeat is still months away) */
+    const P=PAIRS[lv],big=P.map((ps,ci)=>ci).filter(ci=>P[ci].length>=2000);let top=0,near=null;for(let t=0;rounds.length<C.n&&t<20000&&big.length;t++){top++;if(!near){near={};for(let k=-21;k<=21;k++)if(k)dealt(dd+k,lv).forEach(x=>near[x[0]+':'+x[1][0]+':'+x[1][1]]=1);}const ci=big[Math.floor(R()*big.length)],ps=P[ci],p=ps[Math.floor(R()*ps.length)];if(near[ci+':'+p[0]+':'+p[1]])continue;take(ci,p);}
+    /* spread the subjects out: always play next the subject with the most rounds left that is not the one just played */
+    {const by={};rounds.forEach(r=>(by[r.k]=by[r.k]||[]).push(r));const o=[];let lastk=null;while(o.length<rounds.length){let best=null;for(const k in by)if(by[k].length&&k!==lastk&&(best===null||by[k].length>by[best].length))best=k;if(best===null)for(const k in by)if(by[k].length){best=k;break;}o.push(by[best].shift());lastk=best;}rounds.length=0;o.forEach(r=>rounds.push(r));}
+    return rounds.length===C.n?{seed,lv,C,rounds,max:C.n*PER+CLEAN,top}:null;}
+  function day(seed,lv){{const d0=seed-20261206;if(d0>=OLD_DAYS&&d0<100000){const D=dayNew(seed,lv);if(D)return D;}}
+    const C=CFG[lv],li=LV.indexOf(lv),R=rng(seed*61+li*7919+3),P=PAIRS[lv],dd=seed-20261206,nc=dd>=0&&dd<OLD_DAYS?OLD_CATS:CATS.length,order=CATS.map((_,i)=>i).filter(i=>i<nc&&P[i].length);for(let i=order.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
     const used={},rounds=[];let guard=0;while(rounds.length<C.n&&guard++<4000){const ci=order[rounds.length%order.length+0]!==undefined?order[(rounds.length+Math.floor(guard/ (C.n*3)))%order.length]:order[0],ps=P[ci],p=ps[Math.floor(R()*ps.length)],c=CATS[ci],ka=ci+':'+p[0],kb=ci+':'+p[1];if(used[ka]||used[kb])continue;used[ka]=used[kb]=1;
       const big=R()<.5?0:1,hi={n:c.it[p[0]][0],v:c.it[p[0]][1]},lo={n:c.it[p[1]][0],v:c.it[p[1]][1]};rounds.push({k:c.k,q:c.q,u:c.u,a:big===0?hi:lo,b:big===0?lo:hi,ans:big});}
     /* never come back empty-handed: if the no-repeat rule ever runs dry, fill the last rounds from any allowed pair not already used */
@@ -23,7 +46,7 @@ const HL=(()=>{
   /* side: 0 = the first thing, 1 = the second */
   function pick(D,g,side){if(over(D,g))return null;const r=D.rounds[g.i],ok=side===r.ans;g.i++;if(ok)g.right++;else g.strikes++;g.log.push(ok?1:0);return {ok,r,over:over(D,g)};}
   const score=(D,g)=>g.right*PER+(g.i>=D.rounds.length&&g.strikes===0?CLEAN:0);
-  const fmt=(v,u)=>u==='year'?String(v):u==='th president'?'no. '+v:(v>=100?Math.round(v).toLocaleString('en-US'):String(v))+(u?' '+u:'');
+  const fmt=(v,u)=>u==='year'?String(v):u==='points'&&v===1?'1 point':u&&u.charAt(0)==='°'?v+u:u==='th president'?'no. '+v:(v>=100?Math.round(v).toLocaleString('en-US'):String(v))+(u?' '+u:'');
   return {CFG,LV,STRIKES,PER,CLEAN,BASE,CATS,PAIRS,day,start,over,pick,score,fmt,rng};
 })();
 if(typeof module!=='undefined')module.exports=HL;
