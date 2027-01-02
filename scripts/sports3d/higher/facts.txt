@@ -212,3 +212,208 @@ Russian|147
 Japanese|123
 German|76
 Italian|64
+# ---- added Jan 2 2027 (in play from Jan 3). New subjects go at the end of the file. ----
+# A header may end with  diff:E,M,H,I  instead of a ratio: then levels go by the plain gap between the two figures
+# (Easy: at least E apart; Medium: M up to E; Hard: H up to M; Insane: I up to H). Unit "year" shows the figure as a year.
+@ later | Which came later? | year | diff:120,40,12,3
+The Magna Carta|1215
+Columbus first crossing the Atlantic|1492
+The telescope|1608
+The Great Fire of London|1666
+The US Declaration of Independence|1776
+The French Revolution beginning|1789
+The first steam locomotive|1804
+The Battle of Waterloo|1815
+The first photograph|1826
+The Suez Canal opening|1869
+The telephone|1876
+The electric light bulb|1879
+The Brooklyn Bridge opening|1883
+The Statue of Liberty being dedicated|1886
+The Eiffel Tower opening|1889
+The discovery of X-rays|1895
+The Wright brothers' first flight|1903
+The Model T Ford|1908
+The Titanic sinking|1912
+The Panama Canal opening|1914
+The discovery of penicillin|1928
+The Empire State Building opening|1931
+The Golden Gate Bridge opening|1937
+The transistor|1947
+The structure of DNA being worked out|1953
+Sputnik, the first satellite|1957
+The first human in space|1961
+The first Moon landing|1969
+The first mobile phone call|1973
+The Walkman|1979
+The IBM PC|1981
+The fall of the Berlin Wall|1989
+The Channel Tunnel opening|1994
+Google being founded|1998
+The iPod|2001
+Facebook being founded|2004
+The iPhone|2007
+The Burj Khalifa opening|2010
+@ born | Who was born later? | year | diff:150,50,15,3
+Leonardo da Vinci|1452
+Michelangelo|1475
+William Shakespeare|1564
+Johann Sebastian Bach|1685
+Benjamin Franklin|1706
+George Washington|1732
+Wolfgang Amadeus Mozart|1756
+Napoleon Bonaparte|1769
+Jane Austen|1775
+Abraham Lincoln|1809
+Charles Dickens|1812
+Queen Victoria|1819
+Mark Twain|1835
+Thomas Edison|1847
+Vincent van Gogh|1853
+Nikola Tesla|1856
+Marie Curie|1867
+Mahatma Gandhi|1869
+Winston Churchill|1874
+Albert Einstein|1879
+Pablo Picasso|1881
+Charlie Chaplin|1889
+Walt Disney|1901
+Nelson Mandela|1918
+Queen Elizabeth II|1926
+Martin Luther King Jr.|1929
+Elvis Presley|1935
+Muhammad Ali|1942
+@ pres | Which US president served later? | th president | diff:12,5,2,1
+George Washington|1
+John Adams|2
+Thomas Jefferson|3
+James Madison|4
+James Monroe|5
+Andrew Jackson|7
+Abraham Lincoln|16
+Ulysses S. Grant|18
+Theodore Roosevelt|26
+Woodrow Wilson|28
+Franklin D. Roosevelt|32
+Harry Truman|33
+Dwight Eisenhower|34
+John F. Kennedy|35
+Richard Nixon|37
+Jimmy Carter|39
+Ronald Reagan|40
+Bill Clinton|42
+Barack Obama|44
+@ scrabble | Which letter is worth more in Scrabble? | points | diff:5,3,2,1
+Q|10
+Z|10
+J|8
+X|8
+K|5
+F|4
+H|4
+V|4
+W|4
+Y|4
+B|3
+C|3
+M|3
+P|3
+D|2
+G|2
+E|1
+A|1
+S|1
+T|1
+@ team | Which has more players on the field for one team? | players | diff:6,4,2,1
+Australian rules football|18
+Rugby union|15
+Gaelic football|15
+Rugby league|13
+Soccer|11
+Cricket|11
+American football|11
+Field hockey|11
+Baseball|9
+Water polo|7
+Netball|7
+Handball|7
+Volleyball|6
+Ice hockey|6
+Basketball|5
+Polo|4
+Curling|4
+Beach volleyball|2
+@ lake | Which lake covers more area? | km² | 1.12
+Caspian Sea|371000
+Lake Superior|82100
+Lake Victoria|68900
+Lake Huron|59600
+Lake Tanganyika|32900
+Lake Malawi|29600
+Lake Erie|25700
+Lake Ontario|19000
+Lake Ladoga|17700
+Lake Titicaca|8370
+Lake Geneva|580
+Loch Ness|56
+@ state | Which US state is bigger in area? | thousand sq miles | 1.12
+Alaska|665
+Texas|269
+California|164
+Montana|147
+New Mexico|122
+Colorado|104
+Minnesota|87
+Kansas|82
+Florida|66
+Georgia|59
+New York|55
+Ohio|45
+Maine|35
+West Virginia|24
+Maryland|12.4
+Massachusetts|10.5
+New Jersey|8.7
+Connecticut|5.5
+Delaware|2.5
+Rhode Island|1.5
+@ count2 | Which number is bigger? |  | 1
+Letters in the English alphabet|26
+Squares on a Scrabble board|225
+Pieces in a full chess set|32
+Holes on a full golf course|18
+Pins in tenpin bowling|10
+Red balls in snooker|15
+Legs on a spider|8
+Strings on a concert harp|47
+Bones in a human hand|27
+Chromosomes in a human cell|46
+Baby teeth in a child|20
+Signs of the zodiac|12
+Lines in a sonnet|14
+Syllables in a haiku|17
+Points on the maple leaf of Canada's flag|11
+Member states of the United Nations|193
+US senators|100
+Members of the US House of Representatives|435
+Justices on the US Supreme Court|9
+Amendments to the US Constitution|27
+Provinces of Canada|10
+Moons of Mars|2
+Planets in the solar system|8
+Weeks in a year|52
+Seconds in an hour|3600
+Feet in a mile|5280
+Yards in a mile|1760
+Ounces in a pound|16
+Pounds in a stone|14
+Inches in a yard|36
+Sheets in a ream of paper|500
+A baker's dozen|13
+A gross|144
+Floors in the Empire State Building|102
+Counties on the island of Ireland|32
+Cantons of Switzerland|26
+Books in the King James Bible|66
+Days in February in a leap year|29
+Furlongs in a mile|8

@@ -14,7 +14,7 @@ try:
     from english_words import get_english_words_set
     DICT|=get_english_words_set(['web2','gcide'],lower=True,alpha=True)
 except Exception: print('note: english-words not installed, checking against the Wordfall list only')
-DICT|=set('nightlight teabag lunchbox windsurf homepage moonwalk stardust sandbox sandbar earwig earphone doorstop windsock teacake textbook jailbird ladybird timeline toolbox mailbox nighttime bedside bedtime daytime seaside fireside outside inside airline airfield'.split())
+DICT|=set('birdbrain carpool carwash fishbowl fishcake fishpond hairbrush hairspray hairline horsepower horseplay iceberg icebox icebreaker keypad keyring lifestyle lifelong newsroom newsstand newscast newsreel roadblock roadshow roadkill roadmap schoolbag schoolyard shoebox shoehorn shoestring shoemaker tablecloth tabletop tableware timeshare workload workbench workforce crossfire crosswalk crossbar download downpour update upgrade upload uphill uptown horseback drawback feedback comeback payback quarterback lifeboat houseboat speedboat rowboat tugboat catwalk sidewalk moonwalk sleepwalk boardwalk brainstorm hailstorm firestorm marketplace workplace birthplace showplace commonplace backyard shipyard junkyard vineyard courtyard wetland dreamland mainland wasteland bulletproof soundproof childproof foolproof weatherproof nightlight teabag lunchbox windsurf homepage moonwalk stardust sandbox sandbar earwig earphone doorstop windsock teacake textbook jailbird ladybird timeline toolbox mailbox nighttime bedside bedtime daytime seaside fireside outside inside airline airfield'.split())
 word=lambda L,i:(L['t']+i if L['k']=='wa' else i+L['t']).lower()
 notes=[]
 for L in links:

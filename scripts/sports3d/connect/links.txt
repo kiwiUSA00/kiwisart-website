@@ -268,3 +268,117 @@ wb|BERRY|cran; goose; rasp; black; blue; straw
 wb|FALL|land; pit; down; rain; water; night
 wb|WOOD|drift; fire; hard; red; ply; dog
 wb|MARK|hall; trade; land; book; water; ear
+# ---- added Jan 2 2027 (in play from Jan 3). New links go at the end of the file. ----
+city|Capital cities in North and Central America|Tegucigalpa; Managua; Havana; Ottawa; Kingston; Panama City; Mexico City
+city|Capital cities in Oceania|Suva; Port Moresby; Apia; Wellington; Canberra
+city|Cities in Italy that are not the capital|Bologna; Turin; Genoa; Naples; Milan; Florence; Venice
+city|Cities in Spain that are not the capital|Bilbao; Zaragoza; Valencia; Seville; Granada; Málaga
+city|Cities in Germany that are not the capital|Leipzig; Stuttgart; Cologne; Frankfurt; Hamburg; Dresden
+city|Cities in Japan that are not the capital|Sapporo; Nagoya; Yokohama; Hiroshima; Osaka; Kyoto
+city|Cities in India that are not the capital|Pune; Hyderabad; Chennai; Kolkata; Bengaluru; Mumbai
+city|Cities in Canada that are not the capital|Halifax; Winnipeg; Regina; Calgary; Edmonton; Vancouver
+city|Cities in New Zealand that are not the capital|Invercargill; Napier; Nelson; Hamilton; Dunedin; Christchurch
+city|Cities in Texas|Lubbock; El Paso; Fort Worth; San Antonio; Dallas; Houston
+animal|Kinds of bear|sloth; spectacled; sun; grizzly; polar; panda
+animal|Breeds of horse and pony|Lipizzaner; Appaloosa; Clydesdale; Mustang; Arabian; Shetland
+animal|Freshwater fish|pike; perch; carp; trout; catfish
+animal|Farm animals|goat; donkey; goose; sheep; pig; cow
+animal|Animals of the Chinese zodiac|Rooster; Ox; Rabbit; Dragon; Rat; Monkey
+food|Kinds of apple|Braeburn; Jazz; Fuji; Gala; Pink Lady; Granny Smith
+food|Sauces|béchamel; hollandaise; pesto; salsa; gravy; ketchup
+food|French dishes|cassoulet; bouillabaisse; coq au vin; quiche; crêpes; croissant
+food|Indian dishes|vindaloo; biryani; dal; samosa; korma; tikka masala
+food|Kinds of tea|oolong; Darjeeling; Assam; Earl Grey; matcha; chamomile
+food|Beans|adzuki; cannellini; pinto; lima; kidney; runner
+food|Berries|lingonberry; gooseberry; cranberry; blackberry; raspberry; blueberry
+food|Salad leaves|radicchio; endive; arugula; watercress; romaine; iceberg
+food|Kinds of sandwich|Reuben; club; BLT; grilled cheese; sub
+food|Soups|borscht; gazpacho; bisque; chowder; miso; minestrone
+food|Cuts of beef|brisket; flank; sirloin; ribeye; rump; T-bone
+food|Grape varieties for wine|Tempranillo; Malbec; Riesling; Merlot; Chardonnay; Pinot Noir
+space|The four rocky planets|Mercury; Venus; Earth; Mars
+space|Mars rovers|Sojourner; Spirit; Opportunity; Curiosity; Perseverance
+space|Stars|Rigel; Vega; Antares; Sirius; Polaris; Betelgeuse
+science|Parts of a cell|ribosome; mitochondrion; cytoplasm; membrane; nucleus
+science|Simple machines|wedge; pulley; lever; screw; inclined plane; wheel and axle
+body|Muscles|deltoid; trapezius; hamstring; quadriceps; biceps; triceps
+arts|Books by Roald Dahl|The Twits; Matilda; The BFG; James and the Giant Peach; Charlie and the Chocolate Factory
+arts|The Chronicles of Narnia|The Silver Chair; Prince Caspian; The Horse and His Boy; The Magician's Nephew; The Last Battle
+arts|Nursery rhyme characters|Wee Willie Winkie; Little Bo-Peep; Miss Muffet; Jack Horner; Humpty Dumpty
+arts|Paintings by Claude Monet|Impression, Sunrise; Woman with a Parasol; Haystacks; Rouen Cathedral; Water Lilies
+arts|Ballets|Coppélia; Giselle; The Sleeping Beauty; Swan Lake; The Nutcracker
+arts|The Beatles|Ringo; George; Paul; John
+arts|Star Wars films|Rogue One; The Phantom Menace; Return of the Jedi; A New Hope; The Empire Strikes Back
+arts|Disney animated classics|Fantasia; Dumbo; Bambi; Cinderella; Aladdin; The Lion King
+arts|Films directed by Steven Spielberg|Duel; Jaws; E.T.; Jurassic Park; Schindler's List; Raiders of the Lost Ark
+arts|Shakespeare history plays|Richard II; Henry V; Richard III; King John; Henry IV
+arts|Robin Hood's band|Alan-a-Dale; Will Scarlet; Friar Tuck; Maid Marian; Little John
+myth|Heroes of Greek myth|Perseus; Theseus; Jason; Achilles; Odysseus; Heracles
+myth|Monsters of Greek myth|Chimera; Hydra; Cerberus; Minotaur; Medusa; Cyclops
+people|Pirates|Calico Jack; Anne Bonny; Henry Morgan; Captain Kidd; Blackbeard
+sport|Homes of tennis's four Grand Slams|Roland Garros; Flushing Meadows; Melbourne Park; Wimbledon
+sport|Golf's four major championships|The Open; PGA Championship; US Open; The Masters
+sport|Swimming strokes|butterfly; backstroke; breaststroke; freestyle
+sport|Gymnastics apparatus|pommel horse; uneven bars; vault; balance beam; rings
+sport|Positions in soccer|sweeper; winger; striker; midfielder; goalkeeper
+sport|Positions in rugby union|hooker; prop; lock; flanker; fly-half; scrum-half
+sport|Positions in basketball|small forward; power forward; shooting guard; point guard; center
+sport|Fielding positions in cricket|gully; third man; fine leg; cover; slip; mid-on
+sport|Formula 1 circuits|Interlagos; Suzuka; Spa; Monza; Silverstone; Monaco
+sport|Chess terms|zugzwang; en passant; castling; stalemate; checkmate
+sport|Calls in a tennis score|love; fifteen; thirty; forty; deuce; advantage
+sport|Tenpin bowling terms|turkey; gutter; split; spare; strike
+sport|Card suits|clubs; spades; diamonds; hearts
+thing|Kinds of bridge|cantilever; cable-stayed; suspension; truss; arch; beam
+thing|Styles of architecture|Brutalist; Romanesque; Gothic; Art Deco; Modernist; Neoclassical
+thing|Named winds|sirocco; mistral; chinook; monsoon; zephyr
+thing|Yoga poses|cobra; warrior; tree; downward dog; lotus; child's pose
+thing|Hairstyles|pompadour; mullet; bob; beehive; ponytail; mohawk; crew cut
+thing|Jewelry|brooch; tiara; anklet; bracelet; necklace; earring
+thing|Classic toys|Slinky; Etch A Sketch; yo-yo; Frisbee; hula hoop; teddy bear
+music|British names for the lengths of notes|breve; semibreve; minim; crotchet; quaver
+tech|Parts of a computer|motherboard; heat sink; power supply; processor; hard drive; graphics card
+tech|Amounts of computer data|petabyte; terabyte; gigabyte; megabyte; kilobyte; byte
+lang|Ways to say hello|Konnichiwa; Shalom; Namaste; Ciao; Bonjour; Hola; Aloha; Kia ora
+lang|Ways to say thank you|Arigato; Danke; Gracias; Merci; Grazie; Obrigado
+lang|Latin phrases used in English|carpe diem; et cetera; ad hoc; status quo; vice versa; per se
+lang|French phrases used in English|déjà vu; faux pas; cul-de-sac; bon voyage; à la carte; en route
+lang|English words that came from Spanish|armada; mosquito; patio; siesta; guerrilla; plaza
+lang|English words that came from Arabic|algebra; zenith; alcohol; admiral; sofa; magazine
+lang|English words that came from Italian|graffiti; paparazzi; volcano; balcony; umbrella; studio
+play|Each hides a metal|tinsel; continent; pleading; ironing; marigold
+play|Each hides a tree|cloak; supine; first; smash; overwhelm
+play|Each contains all five vowels|sequoia; facetious; cauliflower; dialogue; tambourine
+play|Each begins and ends with the same letter|aroma; yearly; maximum; dread; gong; eagle
+play|Each has its letters in alphabetical order|almost; chimp; begin; ghost; accent; billowy
+play|Each is typed on the top row of a keyboard|typewriter; proprietor; repertoire; perpetuity; pepper; quote
+play|Each has a silent B|plumber; subtle; doubt; thumb; climb; lamb; comb
+play|Anagrams of each other|salter; staler; slater; alters; alerts
+play|Anagrams of each other|caret; cater; crate; react; trace
+play|Anagrams of each other|ranged; gander; danger; garden
+wa|BIRD|house; bath; cage; seed; song; brain
+wa|CAR|pet; go; pool; port; wash
+wa|FISH|bowl; hook; net; monger; cake; pond
+wa|HAIR|cut; brush; pin; line; spray
+wa|HORSE|back; shoe; power; play; radish; fly
+wa|ICE|berg; cap; cream; box; breaker
+wa|KEY|board; hole; note; pad; ring; stone
+wa|LIFE|boat; guard; line; time; style; long
+wa|NEWS|paper; letter; room; stand; cast; reel
+wa|ROAD|side; block; map; show; work; kill
+wa|SCHOOL|boy; girl; yard; bag; book; room
+wa|SHOE|lace; box; horn; string; maker
+wa|TABLE|cloth; spoon; top; ware; land
+wa|TIME|table; line; piece; keeper; out; share
+wa|WORK|shop; out; force; place; book; bench; load
+wa|CROSS|word; bow; road; walk; fire; bar
+wa|DOWN|town; hill; load; pour; fall; stairs
+wa|UP|date; hill; grade; set; town; stairs; load
+wb|BACK|horse; paper; draw; feed; come; pay; quarter
+wb|BOAT|life; house; sail; steam; tug; row; speed
+wb|WALK|cat; side; moon; cross; sleep; board
+wb|STORM|snow; sand; rain; thunder; brain; hail; fire
+wb|PLACE|fire; market; work; birth; show; common
+wb|YARD|back; ship; grave; farm; court; vine; junk
+wb|LAND|wood; high; farm; waste; wet; dream; main
+wb|PROOF|water; fire; bullet; sound; child; fool; weather
