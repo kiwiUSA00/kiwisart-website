@@ -825,10 +825,10 @@ const GL=(()=>{
   const inTier=(p,lv)=>lv==='easy'?(p[4]<=1||(p[4]<=2&&(p[5]||p[6]>=2e6))):lv==='medium'?(p[4]<=2||!!p[5]):lv==='hard'?(p[4]<=3||!!p[5]):true;
   /* the level's running order, arranged so no day has two places in the same country */
   const POOL={};
-  function pool(lv){if(POOL[lv])return POOL[lv];const R=rng(5501+LV.indexOf(lv)*977),L=[];PLACES.forEach((p,i)=>{if(inTier(p,lv))L.push(i);});for(let i=L.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[L[i],L[j]]=[L[j],L[i]];}
-    const out=[];for(;;){const blk=[],cs={};for(let i=0;i<L.length&&blk.length<N;){const c=PLACES[L[i]][1];if(cs[c])i++;else{cs[c]=1;blk.push(L.splice(i,1)[0]);}}if(blk.length<N)break;out.push.apply(out,blk);}return POOL[lv]=out;}
+  function pool(lv,cyc){cyc=cyc||0;const pk=lv+(cyc?':'+cyc:'');if(POOL[pk])return POOL[pk];const R=rng(5501+LV.indexOf(lv)*977+cyc*7919),L=[];PLACES.forEach((p,i)=>{if(inTier(p,lv))L.push(i);});for(let i=L.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[L[i],L[j]]=[L[j],L[i]];}
+    const out=[];for(;;){const blk=[],cs={};for(let i=0;i<L.length&&blk.length<N;){const c=PLACES[L[i]][1];if(cs[c])i++;else{cs[c]=1;blk.push(L.splice(i,1)[0]);}}if(blk.length<N)break;out.push.apply(out,blk);}return POOL[pk]=out;}
   const place=i=>{const p=PLACES[i];return {i,name:p[0],country:p[1],lat:p[2],lon:p[3],cap:!!p[5]};};
-  function day(seed,lv){const P=pool(lv),d=seed-20261206;let xs;if(d>=0&&d<40000){const at=(d*N)%P.length;xs=P.slice(at,at+N);}else{const R=rng(seed*29+LV.indexOf(lv)),cs={};xs=[];for(let t=0;xs.length<N&&t<900;t++){const i=P[Math.floor(R()*P.length)],c=PLACES[i][1];if(!cs[c]&&xs.indexOf(i)<0){cs[c]=1;xs.push(i);}}}
+  function day(seed,lv){const P=pool(lv),d=seed-20261206;let xs;if(d>=0&&d<40000){const at=(d*N)%P.length,cyc=Math.floor(d*N/P.length);/* each time round the list the places are dealt in a new order (Jan 2 2027), so the same five never come up together again; the first time round is unchanged */const Q=cyc?pool(lv,cyc):P;xs=Q.length>=at+N?Q.slice(at,at+N):pool(lv,cyc+500).slice(0,N);}else{const R=rng(seed*29+LV.indexOf(lv)),cs={};xs=[];for(let t=0;xs.length<N&&t<900;t++){const i=P[Math.floor(R()*P.length)],c=PLACES[i][1];if(!cs[c]&&xs.indexOf(i)<0){cs[c]=1;xs.push(i);}}}
     return {seed,lv,C:CFG[lv],places:xs.map(place)};}
   const RAD=Math.PI/180;
   /* great-circle distance in miles */
