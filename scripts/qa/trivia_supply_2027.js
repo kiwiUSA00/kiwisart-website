@@ -1,7 +1,7 @@
 // Content supply for the seven trivia games, every day from today's puzzle to 31 Dec 2027, every level.
 // For each game: does every day build, how big is the content, how soon does something come back, and are any whole rounds identical.
 //   node scripts/qa/trivia_supply_2027.js [first day index]     (day 0 = 6 Dec 2026; 390 = 31 Dec 2027)
-const D0=+(process.argv[2]||27),D1=390,S=20261206,R='../sports3d/';
+const D0=+(process.argv[2]||27),D1=+(process.argv[3]||390),S=20261206,R='../sports3d/';
 const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[a.length>>1]:null;},min=a=>a.length?Math.min(...a):null;
 function run(name,mod,items,size){const M=require(R+name+'/rules.js'),out=[];let fail=0;
   for(const lv of M.LV){const last={},gaps=[],rounds={};let same=0,n=0,per=0;
@@ -11,7 +11,7 @@ function run(name,mod,items,size){const M=require(R+name+'/rules.js'),out=[];let
   console.log('\n'+name+'  (content: '+size(require(R+name+'/rules.js'))+')'+(fail?'  *** '+fail+' days failed to build or repeated an item inside a round':''));console.table(out);return fail;}
 let bad=0;
 bad+=run('outlier',0,D=>D.prompts.map(p=>p.text+' (first '+p.ban.length+' banned)'),M=>Object.keys(M).join(',').slice(0,0)+'prompt lists');
-bad+=run('globe',0,D=>(D.places||D.ps||D.xs||[]).map(p=>p.name+','+p.country),M=>M.PLACES.length+' places');
+bad+=run('globe',0,D=>(D.places||[]).map(p=>p.name+','+p.region+','+p.country),M=>M.PLACES.length+' places');
 bad+=run('ballpark',0,D=>D.qs.map(q=>q.q||q.text||JSON.stringify(q).slice(0,90)),M=>'facts + worked-out distances and populations');
 bad+=run('timeline',0,D=>D.ev.map(e=>e.name),M=>(M.EVENTS?M.EVENTS.length:'?')+' events');
 bad+=run('higher',0,D=>D.rounds.map(r=>[r.k,[r.a.n,r.b.n].sort().join(' / ')].join(': ')),M=>M.CATS.length+' subjects, '+M.CATS.reduce((a,c)=>a+c.it.length,0)+' things');

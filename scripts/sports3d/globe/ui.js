@@ -16,7 +16,7 @@ function openLevel(lv,prac){const seed=prac?(window.__seed||newSeed()%100000+500
   if(sv&&sv.g){S.g=sv.g;S.t=sv.t||0;}pin=null;$('dayChip').textContent=(prac?'Practice · ':'')+D.C.t+(prac?'':' · #'+(DAY+1));showGame();scene();firstHow(G.P0);
   if(S.st==='done'){ph='over';layers();showAll();hud();setTimeout(()=>{if(S&&S.st==='done'&&!isHome())finish(true);},400);return;}
   if(S.g.i>=GL.N){end();return;}ph='aim';layers();clearMarks();ask();hud();}
-function ask(){const p=S.D.places[S.g.i];$('glAsk').innerHTML='<small>Place '+(S.g.i+1)+' of '+GL.N+'</small><b>'+p.name+'</b>'+(S.D.C.nocountry?'<span>Which country? You tell me.</span>':'<span>'+p.country+'</span>');$('glAsk').className='glchip';$('glRes').className='glres';say(pin?'Tap again to move the pin, or lock it in.':'Spin and zoom the Earth, then tap where '+p.name+' is.');}
+function ask(){const p=S.D.places[S.g.i];$('glAsk').innerHTML='<small>'+(p.kind||'Place')+' '+(S.g.i+1)+' of '+GL.N+'</small><b>'+p.name+'</b>'+(S.D.C.nocountry?'<span>Which country? You tell me.</span>':'<span>'+(p.region?p.region+', ':'')+p.country+'</span>');$('glAsk').className='glchip';$('glRes').className='glres';say(pin?'Tap again to move the pin, or lock it in.':'Spin and zoom the Earth, then tap where '+p.name+' is.');}
 function hud(){const g=S.g,done=S.st==='done',last=g.res[g.i-1];$('gScore').textContent=fmtN(GL.total(g));$('gNo').textContent=Math.min(GL.N,g.i+(ph==='aim'?1:0))+'/'+GL.N;$('gMi').textContent=last?fmtN(last.mi):'–';$('bRes').hidden=!done;
   const b=$('bLock');b.disabled=done||(ph==='aim'&&!pin);b.textContent=ph==='reveal'?(g.i>=GL.N?'See your round':'Next place ▶'):'📍 Lock in pin';$('bView').disabled=false;}
 /* ---------- the Earth ---------- */

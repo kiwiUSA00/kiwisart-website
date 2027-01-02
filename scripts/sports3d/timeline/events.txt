@@ -319,3 +319,83 @@ Minecraft is first released|2009
 Uber is founded|2009
 The last Space Shuttle flight|2011
 Pokémon Go is released|2016
+# ---- added Jan 2 2027 (in play from Jan 3). New events go at the end of the file. ----
+Mount Vesuvius buries Pompeii|79
+Hadrian's Wall is begun|122
+The Western Roman Empire falls|476
+Charlemagne is crowned emperor|800
+The First Crusade sets out|1096
+Work begins on Notre-Dame in Paris|1163
+Genghis Khan unites the Mongols|1206
+The Hundred Years' War begins|1337
+The Battle of Agincourt|1415
+Vasco da Gama reaches India by sea|1498
+Cortés takes the Aztec capital|1521
+The Gregorian calendar is introduced|1582
+The English East India Company is founded|1600
+The Gunpowder Plot|1605
+Don Quixote is first published|1605
+Abel Tasman sights New Zealand|1642
+St. Petersburg is founded|1703
+England and Scotland unite as Great Britain|1707
+Robinson Crusoe is published|1719
+The great Lisbon earthquake|1755
+The British Museum opens|1759
+Uranus is discovered|1781
+The First Fleet reaches Australia|1788
+The Louvre opens as a museum|1793
+The Rosetta Stone is found|1799
+Britain abolishes the slave trade|1807
+Pride and Prejudice is published|1813
+Modern Singapore is founded|1819
+The first public steam railway opens|1825
+The Treaty of Waitangi is signed|1840
+The first postage stamp, the Penny Black|1840
+Neptune is discovered|1846
+Commodore Perry's ships arrive in Japan|1853
+The Charge of the Light Brigade|1854
+The first transatlantic telegraph cable|1858
+The Pony Express begins|1860
+The Meiji Restoration in Japan|1868
+Germany is unified|1871
+Blue jeans are patented|1873
+The first Impressionist exhibition|1874
+The gunfight at the O.K. Corral|1881
+Greenwich is chosen as the prime meridian|1884
+Ellis Island opens|1892
+Tower Bridge opens in London|1894
+The Klondike gold rush begins|1896
+Aspirin goes on sale|1899
+The first Zeppelin flies|1900
+Australia becomes a federation|1901
+The Easter Rising in Dublin|1916
+The Treaty of Versailles is signed|1919
+The first nonstop flight across the Atlantic|1919
+The Hollywood sign goes up|1923
+Christ the Redeemer is completed in Rio|1931
+The Sydney Harbour Bridge opens|1932
+The Hoover Dam is completed|1936
+The Battle of Britain|1940
+NATO is founded|1949
+The People's Republic of China is founded|1949
+Roger Bannister runs a mile in under four minutes|1954
+The Suez Crisis|1956
+Tokyo hosts the Olympics for the first time|1964
+The Sound of Music film opens|1965
+England wins the soccer World Cup|1966
+Apollo 13 returns safely|1970
+Pong is released|1972
+The Voyager probes are launched|1977
+CNN goes on air|1980
+Back to the Future opens|1985
+The European Union is formed|1993
+Windows 95 is released|1995
+The Matrix opens in cinemas|1999
+Concorde makes its last flight|2003
+The Large Hadron Collider is switched on|2008
+London hosts the Olympics for the third time|2012
+New Horizons flies past Pluto|2015
+Fire damages Notre-Dame in Paris|2019
+The COVID-19 pandemic is declared|2020
+King Charles III is crowned|2023
+Paris hosts the Olympics|2024

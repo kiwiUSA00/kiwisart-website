@@ -15,6 +15,8 @@ const HL=(()=>{
   function day(seed,lv){const C=CFG[lv],li=LV.indexOf(lv),R=rng(seed*61+li*7919+3),P=PAIRS[lv],dd=seed-20261206,nc=dd>=0&&dd<OLD_DAYS?OLD_CATS:CATS.length,order=CATS.map((_,i)=>i).filter(i=>i<nc&&P[i].length);for(let i=order.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
     const used={},rounds=[];let guard=0;while(rounds.length<C.n&&guard++<4000){const ci=order[rounds.length%order.length+0]!==undefined?order[(rounds.length+Math.floor(guard/ (C.n*3)))%order.length]:order[0],ps=P[ci],p=ps[Math.floor(R()*ps.length)],c=CATS[ci],ka=ci+':'+p[0],kb=ci+':'+p[1];if(used[ka]||used[kb])continue;used[ka]=used[kb]=1;
       const big=R()<.5?0:1,hi={n:c.it[p[0]][0],v:c.it[p[0]][1]},lo={n:c.it[p[1]][0],v:c.it[p[1]][1]};rounds.push({k:c.k,q:c.q,u:c.u,a:big===0?hi:lo,b:big===0?lo:hi,ans:big});}
+    /* never come back empty-handed: if the no-repeat rule ever runs dry, fill the last rounds from any allowed pair not already used */
+    for(let t=0;rounds.length<C.n&&t<20000;t++){const ci=order[Math.floor(R()*order.length)],ps=P[ci],p=ps[Math.floor(R()*ps.length)],c=CATS[ci],hi={n:c.it[p[0]][0],v:c.it[p[0]][1]},lo={n:c.it[p[1]][0],v:c.it[p[1]][1]};if(rounds.some(r=>r.k===c.k&&((r.a.n===hi.n&&r.b.n===lo.n)||(r.a.n===lo.n&&r.b.n===hi.n))))continue;const big=R()<.5?0:1;rounds.push({k:c.k,q:c.q,u:c.u,a:big===0?hi:lo,b:big===0?lo:hi,ans:big});}
     return rounds.length===C.n?{seed,lv,C,rounds,max:C.n*PER+CLEAN}:null;}
   const start=D=>({i:0,strikes:0,right:0,log:[]});
   const over=(D,g)=>g.i>=D.rounds.length||g.strikes>=STRIKES;
