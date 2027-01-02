@@ -279,3 +279,9 @@ body:has(.prviews) .g3chip{max-width:40%;white-space:normal}@media(max-height:66
 .cncard .cnopts{flex:none;overflow:visible}
 .cncard .hllog{flex:none;overflow:visible}
 .cnopt{height:auto;overflow-wrap:anywhere}
+
+/*ktrv1: trivia fixes from play-test feedback (Jan 2 2027)*/
+.hlt,.hlt:disabled,.hlt b,.hlt i{color:#141414!important;-webkit-text-fill-color:currentColor}.hlt i.q{color:#ffd23f!important}
+.hlt.lo,.hlt.lo b,.hlt.lo i{color:#4a463d!important}.hlt.lo.pk,.hlt.lo.pk b,.hlt.lo.pk i{color:#141414!important}.hlt.hi.pk{outline-color:#141414}.hlt i{opacity:1}
+.bpkeys button[data-k="⌫"],.bpkeys button[data-k="C"]{color:#141414!important}
+.cnopt.hi,.cnopt.lo{color:#141414!important;-webkit-text-fill-color:currentColor}

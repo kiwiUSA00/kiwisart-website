@@ -38,6 +38,9 @@ function scene(){const cv=$('cv'),fit=()=>{const a=sizeCv(1.16,1.5),w=$('g3wrap'
   X=X||{};X.paint=paint;if(!X.bound){X.bound=1;X.w=0;bind();window.addEventListener('resize',()=>{const w=$('g3wrap').clientWidth;if(S&&!isHome()&&w!==X.w){X.w=w;paint();}});}paint();X.w=$('g3wrap').clientWidth;}
 function bind(){$('cnMore').addEventListener('click',more);$('cnOpts').addEventListener('click',e=>{const b=e.target.closest('.cnopt');if(b&&!b.disabled)pick(+b.dataset.o);});}
 /* the clock does not run while the page is hidden (phone locked, another tab) */
-document.addEventListener('visibilitychange',()=>{if(!S||S.st!=='play'||isHome())return;if(document.hidden){S.t=secs();S.t0=Date.now();S.away=1;save();}else{S.t0=Date.now();S.away=0;}});
+document.addEventListener('visibilitychange',()=>{if(!S||S.st!=='play'||isHome())return;if(document.hidden){S.t=secs();S.t0=Date.now();S.away=1;save();}else{S.t0=Date.now();S.away=document.querySelector('.modal.on,.kaN,#kaAsk')?2:0;}});
+/* the clock also waits while a box covers the game (How to play on the first visit, the result card, a name prompt) */
+setInterval(()=>{if(!S||S.st!=='play'||isHome()||document.hidden)return;const cov=!!document.querySelector('.modal.on,.kaN,#kaAsk');if(cov&&!S.away){S.t=secs();S.t0=Date.now();S.away=2;tick();}else if(!cov&&S.away===2){S.t0=Date.now();S.away=0;}},150);
+
 bindShell();homeTiles();
 window.__g={get S(){return S;},get ph(){return ph;},CN,pick,more,open:openLevel};

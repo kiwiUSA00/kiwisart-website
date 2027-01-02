@@ -6,7 +6,13 @@ for line in open(os.path.join(here,'data.txt'),encoding='utf-8').read().split('\
     if not line: continue
     if line.startswith('#'):
         k,a,p,lv=line[1:].split('|');cur=dict(k=k,a=a,p=p,lv=['easy','medium','hard','insane'].index(lv),it=[]);cats.append(cur)
-    else: cur['it']+=[x.strip() for x in line.split(';') if x.strip()]
+    else:
+        # ">>" in a list marks where answers added later begin: days already played keep judging by the list as it was (n0 answers)
+        for x in line.split(';'):
+            x=x.strip()
+            if not x: continue
+            if x=='>>': cur['n0']=sum(1 for y in cur['it'] if '@X' not in y.split('|')[0]);continue
+            cur['it'].append(x)
 # other names that should be understood when typed but never judged by their own letters (short forms, long official names)
 MATCH_ONLY=set('usa us uk uae drc dc vw mma ufc bjj afl f1 formulaone formula1 nascar america states unitedstatesofamerica greatbritain britain england republicofkorea korea republicofthecongo republicofcongo congobrazzaville drcongo democraticrepublicofcongo congokinshasa washingtondc luxembourgcity djibouticity emirates federatedstatesofmicronesia au asl bsl motogp superbike wolves mice geese oxen lice octopi octopuses lillies lilly fuschia feet fettucine gingko vermillion brusselsprout brusselsprouts associationfootball americanfootball beans lentils chickpeas kronor kroner bells toms pawpaw dobermann aluminium'.split())-set(['pawpaw','aluminium'])
 import re,unicodedata

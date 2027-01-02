@@ -20,7 +20,9 @@ const HL=(()=>{
     if(cyc>0&&L>=6){const W=Math.min(200,Math.floor(L/3)),prev=shuf(ci,li,cyc-1,L),recent={};for(let i=L-W;i<L;i++)recent[prev[i]]=1;let spot=W;for(let i=0;i<W;i++)if(recent[o[i]]){while(spot<L-W&&recent[o[spot]])spot++;if(spot<L-W){[o[i],o[spot]]=[o[spot],o[i]];spot++;}}}
     if(cyc>0&&L>1&&L<6){const prev=shuf(ci,li,cyc-1,L);if(o[0]===prev[L-1])[o[0],o[1]]=[o[1],o[0]];}
     const ks=Object.keys(_sh);if(ks.length>600)delete _sh[ks[0]];return _sh[k]=o;};
-  function dealt(dd,lv){const li=LV.indexOf(lv),P=PAIRS[lv],C=CFG[lv],out=[],GAP=GAPS[li];
+  /* Hard felt easy where the bigger figure was half as big again (cheetah v racehorse): the new dealer keeps Hard pairs within 1.4 times */
+  const HARDHI=1.4,PN={};LV.forEach(lv=>{PN[lv]=lv!=='hard'?PAIRS[lv]:PAIRS[lv].map((ps,ci)=>CATS[ci].d?ps:ps.filter(p=>CATS[ci].it[p[0]][1]/CATS[ci].it[p[1]][1]<=HARDHI));});
+  function dealt(dd,lv){const li=LV.indexOf(lv),P=PN[lv],C=CFG[lv],out=[],GAP=GAPS[li];
     const live=P.map((ps,ci)=>ps.length?ci:-1).filter(ci=>ci>=0),room=live.reduce((a,ci)=>a+Math.min(1,P[ci].length/GAP),0),bigs=live.filter(ci=>P[ci].length>=YEAR*2).length,extra=bigs?Math.max(0,Math.ceil((C.n*1.7-room)/bigs)):0;
     for(const ci of live){const L=P[ci].length,period=L>=GAP?1:Math.ceil(GAP/L),uses=Math.min(1+extra,4,Math.max(1,Math.floor(L/YEAR))),t=dd+ci*5;if(t%period)continue;
       for(let u=0;u<uses;u++){const idx=Math.floor(t/period)*uses+u;out.push([ci,P[ci][shuf(ci,li,Math.floor(idx/L),L)[idx%L]]]);}}
@@ -30,12 +32,12 @@ const HL=(()=>{
     /* one from each subject first, then second helpings */
     const first={};c0.forEach(x=>{if(rounds.length<C.n&&!first[x[0]]){first[x[0]]=1;take(x[0],x[1]);x[2]=1;}});c0.forEach(x=>{if(rounds.length<C.n&&!x[2])take(x[0],x[1]);});
     /* short day: top up from the subjects with the most pairs (their lists are long enough that a repeat is still months away) */
-    const P=PAIRS[lv],big=P.map((ps,ci)=>ci).filter(ci=>P[ci].length>=2000);let top=0,near=null;for(let t=0;rounds.length<C.n&&t<20000&&big.length;t++){top++;if(!near){near={};for(let k=-21;k<=21;k++)if(k)dealt(dd+k,lv).forEach(x=>near[x[0]+':'+x[1][0]+':'+x[1][1]]=1);}const ci=big[Math.floor(R()*big.length)],ps=P[ci],p=ps[Math.floor(R()*ps.length)];if(near[ci+':'+p[0]+':'+p[1]])continue;take(ci,p);}
+    const P=PN[lv],big=P.map((ps,ci)=>ci).filter(ci=>P[ci].length>=2000);let top=0,near=null;for(let t=0;rounds.length<C.n&&t<20000&&big.length;t++){top++;if(!near){near={};for(let k=-21;k<=21;k++)if(k)dealt(dd+k,lv).forEach(x=>near[x[0]+':'+x[1][0]+':'+x[1][1]]=1);}const ci=big[Math.floor(R()*big.length)],ps=P[ci],p=ps[Math.floor(R()*ps.length)];if(near[ci+':'+p[0]+':'+p[1]])continue;take(ci,p);}
     /* spread the subjects out: always play next the subject with the most rounds left that is not the one just played */
     {const by={};rounds.forEach(r=>(by[r.k]=by[r.k]||[]).push(r));const o=[];let lastk=null;while(o.length<rounds.length){let best=null;for(const k in by)if(by[k].length&&k!==lastk&&(best===null||by[k].length>by[best].length))best=k;if(best===null)for(const k in by)if(by[k].length){best=k;break;}o.push(by[best].shift());lastk=best;}rounds.length=0;o.forEach(r=>rounds.push(r));}
     return rounds.length===C.n?{seed,lv,C,rounds,max:C.n*PER+CLEAN,top}:null;}
   function day(seed,lv){{const d0=seed-20261206;if(d0>=OLD_DAYS&&d0<100000){const D=dayNew(seed,lv);if(D)return D;}}
-    const C=CFG[lv],li=LV.indexOf(lv),R=rng(seed*61+li*7919+3),P=PAIRS[lv],dd=seed-20261206,nc=dd>=0&&dd<OLD_DAYS?OLD_CATS:CATS.length,order=CATS.map((_,i)=>i).filter(i=>i<nc&&P[i].length);for(let i=order.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+    const C=CFG[lv],li=LV.indexOf(lv),R=rng(seed*61+li*7919+3),dd=seed-20261206,P=dd>=0&&dd<OLD_DAYS?PAIRS[lv]:PN[lv],nc=dd>=0&&dd<OLD_DAYS?OLD_CATS:CATS.length,order=CATS.map((_,i)=>i).filter(i=>i<nc&&P[i].length);for(let i=order.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
     const used={},rounds=[];let guard=0;while(rounds.length<C.n&&guard++<4000){const ci=order[rounds.length%order.length+0]!==undefined?order[(rounds.length+Math.floor(guard/ (C.n*3)))%order.length]:order[0],ps=P[ci],p=ps[Math.floor(R()*ps.length)],c=CATS[ci],ka=ci+':'+p[0],kb=ci+':'+p[1];if(used[ka]||used[kb])continue;used[ka]=used[kb]=1;
       const big=R()<.5?0:1,hi={n:c.it[p[0]][0],v:c.it[p[0]][1]},lo={n:c.it[p[1]][0],v:c.it[p[1]][1]};rounds.push({k:c.k,q:c.q,u:c.u,a:big===0?hi:lo,b:big===0?lo:hi,ans:big});}
     /* never come back empty-handed: if the no-repeat rule ever runs dry, fill the last rounds from any allowed pair not already used */

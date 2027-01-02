@@ -22,7 +22,7 @@ function view(){const D=S.D,g=S.g,done=ph==='over'||(HL.over(D,g)&&!last),n=D.ro
 function pick(side){if(!S||ph!=='play')return;const D=S.D,g=S.g,res=HL.pick(D,g,side);if(!res)return;const r=res.r,hi=r.ans===0?r.a:r.b;last={r,side,ok:res.ok};ph='show';
   if(res.ok){SND.tone({f:560+g.right*24,d:.09,g:.12,type:'triangle'});SND.tone({f:840+g.right*24,at:.08,d:.12,g:.1,type:'triangle'});say('Right. '+hi.n+': '+HL.fmt(hi.v,r.u)+'.','good');}
   else{SND.tone({f:180,d:.25,g:.13,type:'square'});$('hlCard').classList.remove('shake');void $('hlCard').offsetWidth;$('hlCard').classList.add('shake');say('No: '+hi.n+' is bigger. Strike '+g.strikes+' of '+HL.STRIKES+'.','warn');}
-  save();view();const s1=S;setTimeout(()=>{if(S!==s1||isHome())return;last=null;if(res.over){end();return;}ph='play';view();say('Tap the one with the bigger figure.');},window.__fast?30:(res.ok?1100:1900));}
+  save();view();const s1=S;setTimeout(()=>{if(S!==s1||isHome())return;last=null;if(res.over){end();return;}ph='play';view();say('Tap the one with the bigger figure.');},window.__fast?30:(res.ok?1900:2600));}
 function end(){const D=S.D,g=S.g,tot=HL.score(D,g);S.st='done';S.sv={st:'done',total:tot,max:D.max,g,p:HL.BASE-tot,secs:Math.max(5,secs())};if(!S.prac){ls.set(keyOf(S.lv),S.sv);dayDone();}ph='over';last=null;view();clock(false);$('hlLog').scrollTop=0;
   say(g.strikes>=HL.STRIKES&&g.i<D.rounds.length?'Three strikes. Here are all the answers.':'Every round played. Here are the answers.');if(tot>=D.max-10){SND.chime();if(!calm())confetti(tot>=D.max?110:60);}const s1=S;setTimeout(()=>{if(S===s1&&!isHome())finish(false);},window.__fast?50:1300);}
 function finish(quiet){const sv=S.sv,D=S.D,g=sv.g,all=g.i>=D.rounds.length;if(!quiet)track('level_done',{level:S.lv,total:sv.total});
@@ -35,6 +35,9 @@ function scene(){const cv=$('cv'),fit=()=>{const a=sizeCv(1.02,1.42),w=$('g3wrap
   X=X||{};X.paint=paint;if(!X.bound){X.bound=1;X.w=0;bind();window.addEventListener('resize',()=>{const w=$('g3wrap').clientWidth;if(S&&!isHome()&&w!==X.w){X.w=w;paint();}});}paint();X.w=$('g3wrap').clientWidth;}
 function bind(){$('hlA').addEventListener('click',()=>pick(0));$('hlB').addEventListener('click',()=>pick(1));}
 /* the clock does not run while the page is hidden (phone locked, another tab) */
-document.addEventListener('visibilitychange',()=>{if(!S||S.st!=='play'||isHome())return;if(document.hidden){S.t=secs();S.t0=Date.now();S.away=1;save();}else{S.t0=Date.now();S.away=0;}});
+document.addEventListener('visibilitychange',()=>{if(!S||S.st!=='play'||isHome())return;if(document.hidden){S.t=secs();S.t0=Date.now();S.away=1;save();}else{S.t0=Date.now();S.away=document.querySelector('.modal.on,.kaN,#kaAsk')?2:0;}});
+/* the clock also waits while a box covers the game (How to play on the first visit, the result card, a name prompt) */
+setInterval(()=>{if(!S||S.st!=='play'||isHome()||document.hidden)return;const cov=!!document.querySelector('.modal.on,.kaN,#kaAsk');if(cov&&!S.away){S.t=secs();S.t0=Date.now();S.away=2;tick();}else if(!cov&&S.away===2){S.t0=Date.now();S.away=0;}},150);
+
 bindShell();homeTiles();
 window.__g={get S(){return S;},get ph(){return ph;},HL,pick,open:openLevel};
